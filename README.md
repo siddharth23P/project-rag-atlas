@@ -25,7 +25,9 @@ cp .env.example .env
 
 `.env.example` ships local-only Langfuse init keys (`pk-lf-local-smoke` / `sk-lf-local-smoke`) that match `docker-compose` bootstrap. Rotate before any shared host.
 
-### 2. Docker (Qdrant + Langfuse)
+**Qdrant (important for Cloud Agents):** production / parallel agents **must** set `QDRANT_URL` (and optional `QDRANT_API_KEY`) to the **shared** remote Qdrant via Cursor secrets — do not invent a host, and do not rely on a fresh local compose DB. Shared collection is `research_chunks_v1`. Local `http://localhost:6333` is for solo laptop Step 0 only. See [`docs/shared-qdrant.md`](docs/shared-qdrant.md). `index_doc` skips re-embed when that `doc_id` already has points unless you pass `--force`.
+
+### 2. Docker (Qdrant + Langfuse) — solo laptop
 
 ```bash
 docker compose up -d
@@ -143,11 +145,15 @@ python -m scripts.smoke_step2
 
 # Or step-by-step:
 python -m scripts.index_doc --doc-id arxiv:1706.03762
+# If shared Qdrant already has this doc_id, index skips unless --force:
+python -m scripts.index_doc --doc-id arxiv:1706.03762 --from-lock --force
 python -m scripts.retrieve --query "What is multi-head attention?" \
   --doc-id arxiv:1706.03762 --topics transformers -k 5
 ```
 
 **Locked default** `chunk_strategy_id`: `agentic_v1_c1000_o0_std` (LLM section-scoped smart chunking). Cheap alternative: `recursive_v1_c1000_o150_std`. See [`docs/chunk-strategy.md`](docs/chunk-strategy.md).
+
+**Shared Qdrant:** Cloud agents use one remote `research_chunks_v1` (`QDRANT_URL` secret). See [`docs/shared-qdrant.md`](docs/shared-qdrant.md).
 
 **Wave E cost:** OpenAI Batch API (`OPENAI_USE_BATCH=1` / `--batch`) for formal @k answers and multi-doc `--from-lock` embeds; prompt-prefix caching via stable system/protocol first. Interactive smoke stays sync. See [`docs/openai-batch-cache.md`](docs/openai-batch-cache.md).
 
