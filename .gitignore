@@ -32,6 +32,7 @@ data/raw/**
 !data/raw/arxiv_2312.00752.pdf
 !data/raw/arxiv_2305.14314.pdf
 !data/raw/arxiv_2005.14165.pdf
+!data/raw/arxiv_2211.17192.pdf
 !data/raw/url_pydantic-docs.txt
 !data/raw/url_langgraph.txt
 !data/raw/url_langchain-python-docs.txt
@@ -55,6 +56,7 @@ data/meta/**
 !data/meta/arxiv_2312.00752.json
 !data/meta/arxiv_2305.14314.json
 !data/meta/arxiv_2005.14165.json
+!data/meta/arxiv_2211.17192.json
 !data/meta/url_pydantic-docs.json
 !data/meta/url_langgraph.json
 !data/meta/url_langchain-python-docs.json
@@ -79,6 +81,7 @@ data/eval/**
 !data/eval/arxiv_2312.00752.json
 !data/eval/arxiv_2305.14314.json
 !data/eval/arxiv_2005.14165.json
+!data/eval/arxiv_2211.17192.json
 !data/eval/url_pydantic-docs.json
 !data/eval/url_langgraph.json
 !data/eval/url_langchain-python-docs.json
@@ -120,6 +123,9 @@ data/runs/**
 # Wave E GPT-3 formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/gpt3_agentic_formal/
 !data/runs/gpt3_agentic_formal/**
+# Wave E Speculative Decoding formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/speculative_decoding_agentic_formal/
+!data/runs/speculative_decoding_agentic_formal/**
 # Wave E Pydantic docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/pydantic_agentic_formal/
 !data/runs/pydantic_agentic_formal/**

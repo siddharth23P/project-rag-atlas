@@ -1,0 +1,1275 @@
+[
+  {
+    "chunk_id": "arxiv:2211.17192::c0000",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nFast Inference from Transformers via Speculative Decoding\nYaniv Leviathan * 1 Matan Kalman * 1 Yossi Matias 1",
+    "section_path": "Preamble",
+    "token_estimate": 39,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0001",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 1,
+    "text": "[Section: Abstract › Abstract and Introduction]\nInference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs.",
+    "section_path": "Abstract › Abstract and Introduction",
+    "token_estimate": 197,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0002",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 2,
+    "text": "[Section: Abstract › Abstract and Introduction]\n1. Introduction\nLarge autoregressive models, notably large Transformers (Vaswani et al., 2017), are much more capable than smaller models, as is evidenced countless times in recent years e.g., in the text or image domains, like GPT-3 (Brown et al., 2020), LaMDA (Thoppilan et al., 2022), Parti (Yu et al., 2022), and PaLM (Chowdhery et al., 2022). Unfortunately, a single decode step from these larger models is significantly slower than a step from their smaller counterparts, and making things worse, these steps are done serially - decoding K tokens takes K serial runs of the model.",
+    "section_path": "Abstract › Abstract and Introduction",
+    "token_estimate": 158,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0003",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 3,
+    "text": "[Section: Abstract › Abstract and Introduction]\nGiven the importance of large autoregressive models and specifically large Transformers, several approaches were developed to make inference from them faster. Some approaches aim to reduce the inference cost for all inputs equally (e.g. Hinton et al., 2015; Jaszczur et al., 2021; Hubara et al., 2016; So et al., 2021; Shazeer, 2019). Other approaches stem from the observation that not all inference steps are born alike - some require a very large model, while others can be approximated well by more efficient models. These adaptive computation methods (e.g. Han et al., 2021; Sukhbaatar et al., 2019; Schuster et al., 2021; Scardapane et al., 2020; Bapna et al., 2020; Elbayad et al., 2019; Schwartz et al., 2020) aim to use less compute resources for easier inference steps",
+    "section_path": "Abstract › Abstract and Introduction",
+    "token_estimate": 214,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0004",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 4,
+    "text": "[Section: Abstract › Abstract and Introduction]\n. While many of these solutions have proven extremely effective in practice, they usually require changing the model architecture, changing the training-procedure and re-training the models, and don’t maintain identical outputs.",
+    "section_path": "Abstract › Abstract and Introduction",
+    "token_estimate": 48,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0005",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 5,
+    "text": "[Section: Abstract › Abstract and Introduction]\nThe key observation above, that some inference steps are “harder” and some are “easier”, is also a key motivator for our work. We additionally observe that inference from large models is often not bottlenecked on arithmetic operations, but rather on memory bandwidth and communication, so additional computation resources might be available. Therefore we suggest increasing concurrency as a complementary approach to using an adaptive amount of computation. Specifically, we are able to accelerate inference without changing the model architectures, without changing the training-procedures or needing to re-train the models, and without changing the model output distribution. This is accomplished via speculative execution.",
+    "section_path": "Abstract › Abstract and Introduction",
+    "token_estimate": 134,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0006",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 6,
+    "text": "[Section: Abstract › Abstract and Introduction]\nSpeculative execution (Burton, 1985; Hennessy & Patterson, 2012) is an optimization technique, common in processors, where a task is performed in parallel to verifying if it’s actually needed - the payoff being increased concurrency. A well-known example of speculative execution is branch prediction. For speculative execution to be effective, we need an efficient mechanism to suggest tasks to execute that are likely to be needed. In this work, we generalize speculative execution to the stochastic setting - where a task might be needed with some probability. Applying this to decoding from autoregressive models like Transformers, we sample generations from more efficient approximation models as speculative prefixes for the slower target models. With a novel sampling method, speculative sampling, we maximize the probability of these speculative tasks to",
+    "section_path": "Abstract › Abstract and Introduction",
+    "token_estimate": 165,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0007",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 7,
+    "text": "[Section: Abstract › Abstract and Introduction to Speculative Decoding]\nFast Inference from Transformers via Speculative Decoding\nFigure 1. Our technique illustrated in the case of unconditional language modeling. Each line represents one iteration of the algorithm. The green tokens are the suggestions made by the approximation model (here, a GPT-like Transformer decoder with 6M parameters trained on lm1b with 8k tokens) that the target model (here, a GPT-like Transformer decoder with 97M parameters in the same setting) accepted, while the red and blue tokens are the rejected suggestions and their corrections, respectively. For example, in the first line the target model was run only once, and 5 tokens were generated.",
+    "section_path": "Abstract › Abstract and Introduction to Speculative Decoding",
+    "token_estimate": 148,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0008",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 8,
+    "text": "[Section: Abstract › Abstract and Introduction to Speculative Decoding]\nbe accepted, while guaranteeing that the outputs from our system have the same distribution as those from the target model alone. For example, the sentence in Figure 1, consisting of 38 tokens, was generated by our method with only 9 serial runs of a larger target model (97M parameters) thanks to a smaller and more efficient approximation model (6M parameters), while the probability of generating it is unchanged.\nWe analyze our method in a variety of tasks and model sizes: unconditional generation from a 97M parameter GPT-like model trained on lm1b, English to German translation and news article summarization with an 11B parameters T5-XXL model, and a dialog task with a 137B parameter LaMDA model. We implement our method and compare actual walltimes for T5-XXL to those of the robust T5X implementation (Roberts et al., 2022), showing an out-of-the-box latency improvement of 2X-3X, without any change to the outputs (Section 4).",
+    "section_path": "Abstract › Abstract and Introduction to Speculative Decoding",
+    "token_estimate": 227,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0009",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 9,
+    "text": "[Section: Abstract › Abstract and Introduction to Speculative Decoding]\nOur method is easy to employ in actual production settings, doesn’t require training new models, and doesn’t change the outputs. Therefore, in common situations where memory bandwidth is the bottleneck, and compute resources are available, it may be a good default to accelerate sampling from autoregressive models like Transformers.\nTo summarize, our main contributions are: (1) A generalization of speculative execution to the stochastic setting, with a novel sampling method we call speculative sampling, and (2) A decoding mechanism we call speculative decoding that can accelerate decoding from autoregressive models, without any change to the model architectures, training regimes and output distributions.",
+    "section_path": "Abstract › Abstract and Introduction to Speculative Decoding",
+    "token_estimate": 141,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0010",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 10,
+    "text": "[Section: Abstract › Speculative Decoding: Overview]\n2. Speculative Decoding\n2.1. Overview",
+    "section_path": "Abstract › Speculative Decoding: Overview",
+    "token_estimate": 24,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0011",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 11,
+    "text": "[Section: Abstract › Speculative Decoding: Overview]\nLet Mp be the target model, inference from which we’re trying to accelerate, and p(xt|x<t) the distribution we get from the model for a prefix x<t. Let Mq be a more efficient approximation model for the same task, and denote by q(xt|x<t) the distribution we get from the model for a prefix x<t1. The core idea is to (1) use the more efficient model Mq to generate γ ∈ Z+ completions (see Section 3.5 for how to optimally choose this parameter), then (2) use the target model Mp to evaluate all of the guesses and their respective probabilities from Mq in parallel, accepting all those that can lead to an identical distribution, and (3) sampling an additional token from an adjusted distribution to fix the first one that was rejected, or to add an additional one if they are all accepted",
+    "section_path": "Abstract › Speculative Decoding: Overview",
+    "token_estimate": 192,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0012",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 12,
+    "text": "[Section: Abstract › Speculative Decoding: Overview]\n. That way, each parallel run of the target model Mp will produce at least one new token (so the number of serial runs of the target model can never, even in the worst case, be larger than the simple autoregressive method), but it can potentially generate many new tokens, up to γ + 1, depending on how well Mq approximates Mp.",
+    "section_path": "Abstract › Speculative Decoding: Overview",
+    "token_estimate": 87,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0013",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 13,
+    "text": "[Section: Abstract › Speculative Decoding: Standardized Sampling]\n2.2. Standardized Sampling\nFirst, note that while there are many methods and parameters of sampling, like argmax, top-k, nucleus, and setting a temperature, and popular implementations usually treat them differently at the logits level, they can all easily be cast into standard sampling from an adjusted probability distribution. For example, argmax sampling is equivalent to zeroing out non-max elements of the distribution and normalizing. We can therefore only deal with standard sampling from a\n1We’ll use p(x) to denote p(xt|x<t) whenever the prefix x<t is clear from the context, and similarly for q(x).",
+    "section_path": "Abstract › Speculative Decoding: Standardized Sampling",
+    "token_estimate": 142,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0014",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 14,
+    "text": "[Section: Abstract › Speculative Sampling Method]\nTo sample x∼p(x), we instead sample x∼q(x), keeping it if q(x) ≤ p(x), and in case q(x) > p(x) we reject the sample with probability 1−p(x) q(x) and sample x again from an adjusted distribution p′(x) = norm(max(0,p(x) −q(x))) instead. It’s easy to show (see Appendix A.1) that for any distributions p(x) and q(x), and x sampled in this way, indeed x∼p(x).\nGiven the distribution q(x) obtained from running Mq on a conditioning prefix, we can sample a token x1 ∼q(x). We then calculate the distribution p(x) by running Mp on prefix while in parallel speculatively calculating the distribution of the next token x2 by running Mp on prefix+[x1]. Once both computations complete, we proceed as per above: If x1 is rejected, we discard the computation of x2 and re-sample x1 from an adjusted distribution, and if x1 is accepted, we keep both tokens. Algorithm 1 generalizes this idea to sample between 1 and γ + 1 tokens at once.",
+    "section_path": "Abstract › Speculative Sampling Method",
+    "token_estimate": 258,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0015",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 15,
+    "text": "[Section: Abstract › Algorithm 1: Speculative Decoding Step]\nInputs: Mp,Mq,prefix.\n⊿ Sample γ guesses x1,...,γ from Mq autoregressively.\nfor i = 1 to γ do\nqi(x) ←Mq(prefix + [x1,...,xi−1])\nxi ∼qi(x)\nend for\n⊿ Run Mp in parallel.\np1(x),...,pγ+1(x) ← Mp(prefix),...,Mp(prefix + [x1,...,xγ])\n⊿ Determine the number of accepted guesses n.\nr1 ∼U (0, 1),...,rγ ∼U (0, 1)\nn← min({i− 1 | 1 ≤i≤γ,ri > pi(x) qi(x) }∪{γ})\n⊿ Adjust the distribution from Mp if needed.\np′(x) ←pn+1(x)\nif n<γ then\np′(x) ←norm(max(0,pn+1(x) −qn+1(x)))\nend if\n⊿ Return one token from Mp, and n tokens from Mq.\nt∼p′(x)\nreturn prefix + [x1,...,xn,t]",
+    "section_path": "Abstract › Algorithm 1: Speculative Decoding Step",
+    "token_estimate": 265,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0016",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 16,
+    "text": "[Section: Abstract › Analysis: Number of Generated Tokens]\nLet’s analyze the reduction factor in the number of serial calls to the target model, or equivalently, the expected number of tokens produced by a single run of Algorithm 1.\nDefinition 3.1. The acceptance rate βx<t, given a prefix x<t, is the probability of accepting xt ∼ q(xt|x<t) by speculative sampling, as per Section 2.3.\nE(β) is then a natural measure of how well Mq approximates Mp. If we make the simplifying assumption that the βs are i.i.d., and denote α = E(β), then the number of tokens produced by a single run of Algorithm 1 is a capped geometric variable, with success probability 1 −α and cap γ + 1, and the expected number of tokens generated by Algorithm 1 satisfies Equation (1). See Figure 2.\nE(# generatedtokens) = (1 −αγ+1) / (1 −α)",
+    "section_path": "Abstract › Analysis: Number of Generated Tokens",
+    "token_estimate": 210,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0017",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 17,
+    "text": "[Section: Abstract › Calculating α and Divergence DLK]\nWe’ll now derive a simple formula for calculating α given a prefix and the two models Mp and Mq. We start by defining a natural divergence DLK:\nDefinition 3.2. DLK (p,q) = ∑ x|p(x) − M (x)| =∑ x|q(x) −M (x)| where M (x) = (p(x)+q(x)) / 2.\nLemma 3.3. DLK (p,q) = 1 − ∑ x min(p(x),q(x))\nProof. DLK (p,q) = ∑ x|p(x) −M (x)| = ∑ x |p−q| / 2 = 1 − ∑ x (p+q−|p−q|) / 2 = 1 − ∑ x min(p(x),q(x))\nFrom Lemma 3.3 we immediately get the following results:",
+    "section_path": "Abstract › Calculating α and Divergence DLK",
+    "token_estimate": 209,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0018",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 18,
+    "text": "[Section: Abstract › Corollary and Theorems on DLK and Walltime Improvement]\nCorollary 3.4. DLK (p,q) is a symmetric divergence in [0, 1].\nDLK (p,q) = 0 ⇐⇒ p = q.\nDLK (p,q) = 1 ⇐⇒ p and q have disjoint support.\nTheorem 3.5. β = 1 −DLK (p,q)\nProof. β = Ex∼q(x)\n{\n1 q(x) ≤p(x)\np(x)\nq(x) q(x) >p(x) =\nEx∼q(x) min(1, p(x) q(x) ) = ∑ x min(p(x),q(x))\nFinally we get:\nCorollary 3.6. α = 1 −E(DLK (p,q)) = E(min(p,q))\nSee Table 3 for empirically observed α values in our experiments.\n3.3. Walltime Improvement\nWe’ve shown that with the i.i.d. assumption our algorithm reduces the number of calls to the target model by a factor of 1−αγ+1 1−α . Note that speculative execution in general, and our algorithm in particular, assume that we have enough compute resources to support the increased concurrency (Section 3.4). For the walltime anaylsis, we’ll assume that we can run γ + 1 concurrent evaluations of Mp in parallel without increasing the walltime. To get the total walltime improvement, we now consider the cost of running the approximation model Mq.",
+    "section_path": "Abstract › Corollary and Theorems on DLK and Walltime Improvement",
+    "token_estimate": 338,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0019",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 19,
+    "text": "[Section: Abstract › Corollary and Theorems on DLK and Walltime Improvement]\nDeﬁnition 3.7. Let c, the cost coefﬁcient, be the ratio between the time for a single run of Mq and the time for a single run of Mp.\nNote that unlike α which is an intrinsic property of the models and the task, the value of c depends on the hardware conﬁguration and software implementation details. In our experiments where Mq is typically a couple of orders of magnitude smaller than Mp, c was always less than 0.05 and often negligibly close to 0.\nTheorem 3.8. The expected improvement factor in total walltime by Algorithm 1 is 1−αγ+1 (1−α)(γc+1) .\nProof. Denote the cost of running a single step of Mp by T .",
+    "section_path": "Abstract › Corollary and Theorems on DLK and Walltime Improvement",
+    "token_estimate": 187,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0020",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 20,
+    "text": "[Section: Abstract › Corollary and Theorems on DLK and Walltime Improvement]\nNow, each run of Algorithm 1 costs Tcγ + T (for running the approximation model Mq γ times and running Mp once) and according to Equation (1) produces 1−αγ+1 1−α tokens on average. So the overall expected cost for producing a token with Algorithm 1 is (cγ+1)(1−α) 1−αγ+1 T . Since the cost of producing a single token with the standard decoding algorithm is T , we get the desired result.\nNote that Theorem 3.8 assumes long enough generations (for example, since we run Mp at least once, the improvement factor is capped by the number of generated tokens).\nCorollary 3.9. If α>c, there exists γ for which we’ll get an improvement, and the improvement factor will be at least 1+α 1+c .\nProof. If we get an improvement for γ, we’d also get an improvement for any 0 < γ∗ < γ, so for our method to yield an improvement, we can evaluate Theorem 3.8 for γ = 1, yielding 1−α2 (1−α)(c+1) = 1+α 1+c .",
+    "section_path": "Abstract › Corollary and Theorems on DLK and Walltime Improvement",
+    "token_estimate": 277,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0021",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 21,
+    "text": "[Section: Abstract › Speculative Decoding Performance and Trade-offs]\nFast Inference from Transformers via Speculative Decoding\n0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24Optimal \nc = 0.01\nc = 0.02\nc = 0.05\nc = 0.1\nFigure 3. The optimal γ as a function of α for various values of c.\ntime improvement equation (Theorem 3.8): 1−αγ+1 (1−α)(γc+1) .\nSince γ is an integer, it can be easily found numerically, see\nFigure 3.\nTable 1 and Figure 4 illustrate the trade-off between infer-\nence speed and the total number of arithmetic operations for\nvarious values of α and γ, assuming c = ˆc = 0. Figure 5\nshows a simpliﬁed trace diagram.\nTable 1. The total number of arithmetic operations and the infer-\nence speed vs the baseline, for various values of γ and α, assuming\nc = ˆc = 0.\nα γ OPERATIONS SPEED\n0.6 2 1.53X 1.96X\n0.7 3 1.58X 2.53X\n0.8 2 1.23X 2.44X\n0.8 5 1.63X 3.69X\n0.9 2 1.11X 2.71X\n0.9 10 1.60X 6.86X\nInstead of picking a single value for γ based on α, since the",
+    "section_path": "Abstract › Speculative Decoding Performance and Trade-offs",
+    "token_estimate": 422,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0022",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 22,
+    "text": "[Section: Abstract › Speculative Decoding Performance and Trade-offs]\nβs aren’t constant, we could get further improvement by pre-\ndicting the value of β and accordingly varying the value of γ\nduring the run of Algorithm 1. To get an upper bound on the\nadditional improvement factor, assume we had an oracle for\nγ. We would then have E(# generatedtokens) = 1 1−α.\nFor typical values of c and α, and assuming unbounded com-\npute resources, the enhanced walltime improvement factor\ncan be up to ∼60% higher than the improvement factor with\na ﬁxed γ. We leave exploring this for future work4.\n4The above bound assumes that we still run Mp to verify the or-\nacle’s predictions. If we skip those veriﬁcations the bound doesn’t\nhold and we would get a substantial additional improvement.",
+    "section_path": "Abstract › Speculative Decoding Performance and Trade-offs",
+    "token_estimate": 186,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0023",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 23,
+    "text": "[Section: Abstract › Approximation Models in Speculative Decoding]\n3.6. Approximation Models\nSpeculative sampling, and therefore speculative decoding,\nguarantee an identical output distribution for any choice\nof approximation model Mq without restriction (see Ap-\npendix A.1). In our experiments, we mostly tested existing\noff-the-shelf smaller Transformers as the approximation\nmodels. Further, we only tested approximation models of\nthe same architecture as the target models Mp and using the\nsame probability standardization. In this setup, choosing\nMq to be around two orders of magnitude smaller than Mp\nusually performed best, balancing α and c (Theorem 3.8).\nAnother type of approximation models, negligible-cost mod-\nels, are those for which c≈ 0, i.e. approximation models\nwith a negligible cost relative to the target model. In this\ncase, we get an expected walltime improvement of 1−αγ+1 1−α ,\nwhich is bounded from above by 1 1−α (we approach equal-\nity if γ is large). One interesting type of negligible-cost",
+    "section_path": "Abstract › Approximation Models in Speculative Decoding",
+    "token_estimate": 233,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0024",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 24,
+    "text": "[Section: Abstract › Approximation Models in Speculative Decoding]\napproximation models are n-gram models, where the evalu-\nation amounts to a table lookup. Interestingly, in empirical\ntests (Section 4.2) we get non zero αs even for these triv-\nial n-gram models. For example, for the English-German\ntranslation task, with Mp being T5-XXL 11B and Mq being\na trivial bigram model, we get α ≈ 0.2 which leads to an\ninference speed improvement factor of 1.25X with γ = 3.\nOther simple heuristics can be used as negligible-cost ap-\nproximation models. For example, in cases where long se-\nquences are likely to repeat, such as for summarization tasks\nor chat-like interfaces 5, an approximation model that simply\n5E.g. where a user and a language model iterate on content, like\ntext or code (“can you rewrite this story but change the ending”,\n“can you make this function also do X”).",
+    "section_path": "Abstract › Approximation Models in Speculative Decoding",
+    "token_estimate": 224,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0025",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 25,
+    "text": "[Section: Abstract › Speculative Decoding and Approximation Models]\ncopies tokens from the context in case we find a matching prefix, might yield high values of α. These parameter-less approximation models, have the additional advantage of being even simpler to deploy from a production standpoint. Another type of approximation models that can be used by speculative decoding are non-autoregressive models, like those from (Stern et al., 2018). Then, instead of the autoregressive loop in Algorithm 1 we’d just call the non-autoregressive model once. A final example, interesting mostly from a theoretical perspective, is an approximation model which chooses tokens at random, which guarantees some improvement (although very small) for all models Mp.",
+    "section_path": "Abstract › Speculative Decoding and Approximation Models",
+    "token_estimate": 147,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0026",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 26,
+    "text": "[Section: Abstract › Experiments: Empirical Walltime Improvement Setup]\nWe implement our algorithm and compare it to the implementation in the T5X codebase for accelerating T5-XXL. Setup We test a standard encoder-decoder T5 version 1.1 model (Raffel et al., 2020) on two tasks from the T5 paper: (1) English to German translation fine tuned on WMT EnDe, and (2) Text summarization fine tuned on CCN/DM. For both tasks, we use T5-XXL (11B) for Mp. For the approximation model Mq we test several existing configurations, namely T5-large (800M), T5-base (250M), and T5-small (77M) (Raffel et al., 2020). We use existing checkpoints for all models. We measure walltime improvements with a batch size of 1 on a single TPU-v4 for both argmax sampling (temp=0) and standard sampling (temp=1).",
+    "section_path": "Abstract › Experiments: Empirical Walltime Improvement Setup",
+    "token_estimate": 215,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0027",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 27,
+    "text": "[Section: Abstract › Experiments: Empirical Walltime Improvement Results]\nResults Table 2 shows the empirical results from our method. We see that T5-small (77M), with a good balance of c and α, provides the highest speedup out of the tested approximation models. As expected we see that α increases with the size of the approximation model. Interestingly, α and walltime improvement are higher for argmax sampling (temp=0). We observe speedups of 2.6X (temp=1) and 3.4X (temp=0) on the translation task and slightly lower speedups of 2.3X (temp=1) and 3.1X (temp=0) for the summarization task. These empirical results match well with the theoretical predictions, with some variance due to implementation details (see Appendix A.3). Table 2. Empirical results for speeding up inference from a T5-XXL 11B model",
+    "section_path": "Abstract › Experiments: Empirical Walltime Improvement Results",
+    "token_estimate": 200,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0028",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 28,
+    "text": "[Section: Abstract › Experiments: Empirical Walltime Improvement Results]\n. TASK Mq TEMP γ α SPEED ENDE T5-SMALL ⋆ 0 7 0.75 3.4X ENDE T5-BASE 0 7 0.8 2.8X ENDE T5-LARGE 0 7 0.82 1.7X ENDE T5-SMALL ⋆ 1 7 0.62 2.6X ENDE T5-BASE 1 5 0.68 2.4X ENDE T5-LARGE 1 3 0.71 1.4X CNNDM T5-SMALL ⋆ 0 5 0.65 3.1X CNNDM T5-BASE 0 5 0.73 3.0X CNNDM T5-LARGE 0 3 0.74 2.2X CNNDM T5-SMALL ⋆ 1 5 0.53 2.3X CNNDM T5-BASE 1 3 0.55 2.2X CNNDM T5-LARGE 1 3 0.56 1.7X",
+    "section_path": "Abstract › Experiments: Empirical Walltime Improvement Results",
+    "token_estimate": 273,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0029",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 29,
+    "text": "[Section: Abstract › Experiments: Empirical α Values]\nWhile we only implemented our method for T5, we measured α values for various tasks, sampling methods, target models Mp, and approximation models Mq. Specifically, we evaluated the expectation from Corollary 3.6 on 10K tokens generated by Mp, for each of the settings below. GPT-like (97M params) We test a decoder-only Transformer model on unconditional language generation, trained on lm1b (Chelba et al., 2013). The model here is a GPT-like Transformer decoder with Gelu activations (Hendrycks & Gimpel, 2016). For Mq we experimented with a Trans-",
+    "section_path": "Abstract › Experiments: Empirical α Values",
+    "token_estimate": 147,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0030",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 30,
+    "text": "[Section: Abstract › Model Descriptions and Tokenization]\nformer decoder model with 6M parameters: dim 256, dim feed-forward 1024, 2 layers, 4 attention heads, as well as simple unigram and bigram models. Mp has 97M parameters: dim 768, dim feed-forward 3072, 12 layers, 12 attention heads. We used Bert tokenization (Devlin et al., 2019) with 8k tokens for all models.\nLaMDA (137B params) We tested a decoder only LaMDA model on a dialog task (Thoppilan et al., 2022). We used existing checkpoints from LaMDA 137B as Mp and LaMDA 8B, LaMDA 2B, and LaMDA 100M for Mq. See Section 4.1 for the setup of the T5-XXL (11B params) model.",
+    "section_path": "Abstract › Model Descriptions and Tokenization",
+    "token_estimate": 197,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0031",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 31,
+    "text": "[Section: Abstract › Alpha Values and Approximation Models]\nTable 3 summarizes the α values for the tested cases. We observe that approximation models that are a couple of orders of magnitude smaller than the target model tend to produce α values between 0.5 and 0.9. Interestingly, we also note that for all models, the sharper the adjusted distribution, the higher the α values. Finally, we note that even trivial unigram and bigram approximations yield non negligible α values. For example, for the case of English to German translation, the bigram model has an α value of 0.2, and since c = 0 in this case, yields a 1.25X speed improvement, which is surprisingly high for this trivial approximation model (but is still lower than the speedup we get from using T5-small as the approximation model).",
+    "section_path": "Abstract › Alpha Values and Approximation Models",
+    "token_estimate": 176,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0032",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 32,
+    "text": "[Section: Abstract › Related Work on Efficient Inference]\n5. Related work",
+    "section_path": "Abstract › Related Work on Efficient Inference",
+    "token_estimate": 16,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0033",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 33,
+    "text": "[Section: Abstract › Related Work on Efficient Inference]\nThe efﬁciency of inference from large models was studied extensively (Dehghani et al., 2021). Many approaches aim to speed up inference from large models in general, and autoregressive models like Transformers in particular. Numerous techniques try to make inference more efﬁcient for all tokens, e.g. distillation (Hinton et al., 2015), sparciﬁcation (Jaszczur et al., 2021), quantization (Hubara et al., 2016), and architecture modiﬁcation (So et al., 2021; Shazeer, 2019). Closer to our approach are adaptive computation methods which adapt the amount of computation to problem difﬁculty (Han et al., 2021). Examples include attending to a subset of the inputs (Sukhbaatar et al., 2019), and early exits (Schuster et al., 2021; Scardapane et al., 2020; Bapna et al., 2020; Elbayad et al., 2019; Schwartz et al., 2020)",
+    "section_path": "Abstract › Related Work on Efficient Inference",
+    "token_estimate": 249,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0034",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 34,
+    "text": "[Section: Abstract › Related Work on Efficient Inference]\n. Notably, Wisdom of Committees (Schwartz et al., 2020) leverages off-the-shelf smaller models, but is an adaptive computation approach, and so it uses a heuristic to determine when to stop, losing the guarantee of identical outputs to those of the target models. In general, adaptive computation methods usually learn, either within the model itself or with an auxiliary model, when a computation shortcut can be taken. Usually, these methods save on both inference time and arithmetic operations, but require a change of architecture, a change of training procedure and training custom models or re-training of existing models. They usually also change the outputs of the model. We note that while many of the methods above improve the memory to arithmetic-operations ratio, in cases where the ratio remains high, these methods and our speculative decoding method might be effective in tandem.",
+    "section_path": "Abstract › Related Work on Efficient Inference",
+    "token_estimate": 184,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0035",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 35,
+    "text": "[Section: Abstract › Speculative Execution Methods]\nTwo prior methods leverage speculative execution for speeding up decoding from autoregressive models. Blockwise Parallel Decoding (Stern et al., 2018) decodes several tokens in parallel, similarly to our work. However, it only supports greedy decoding (temperature=0) and not the general stochastic setting, it requires additional training of a custom model, and focuses on preserving down-stream task quality, instead of guaranteeing identical outputs. Shallow Aggressive Decoding (SAD) (Sun et al., 2021) also decodes several tokens in parallel, similarly to our work. Unlike our work, SAD only supports copying the input to the out-",
+    "section_path": "Abstract › Speculative Execution Methods",
+    "token_estimate": 144,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0036",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 36,
+    "text": "[Section: Abstract › Discussion and Conclusion]\nWe presented speculative sampling which enables efficient stochastic speculative execution - i.e. speculative execution in the stochastic setting. We analyzed its impact on decoding from autoregressive models like Transformers via speculative decoding and have shown that given enough compute resources, we get meaningful 2X-3X speedups in practice vs T5X, a popular optimized implementation.",
+    "section_path": "Abstract › Discussion and Conclusion",
+    "token_estimate": 78,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0037",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 37,
+    "text": "[Section: Abstract › Discussion and Conclusion]\nOne limitation of speculative execution in general, and of speculative decoding in particular, is that latency is improved through increased concurrency at the cost of an increased number of arithmetic operations. Thus, our method is not helpful for configurations where additional computation resources are not available. However, in common cases where additional computation resources are available (e.g. when memory bandwidth is the bottleneck) our method provides the speedup with significant benefits: the model architecture doesn’t change, retraining isn’t required, and most importantly, the output distribution is guaranteed to stay the same. Our method is easy to implement, and can be used to speedup inference using out-of-the-box models without developing and evaluating custom schemes.",
+    "section_path": "Abstract › Discussion and Conclusion",
+    "token_estimate": 147,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0038",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 38,
+    "text": "[Section: Abstract › Discussion and Conclusion]\nThere are several directions for follow up research, importantly, further investigating the compatibility of speculative decoding with beam search (see Appendix A.4). Also, while our method yields substantial speedups with existing off-the-shelf approximation models, greater improvements might be obtained via custom approximation models (Section 3.6), such as those with custom architectures (e.g. custom sizes, non-autoregressive models, or various heuristics) or with custom training procedures (e.g. standard distillation with soft targets from Mp, or optimizing Mq for α directly). It could also be interesting to explore a hierarchical version of the algorithm, where the approximation model is itself accelerated by an even faster model, which could allow for more capable approximation models. In this work we fixed the approximation model and the number of guesses γ throughout inference, but varying them during inference could yield additional improvements (Section 3.5)",
+    "section_path": "Abstract › Discussion and Conclusion",
+    "token_estimate": 191,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0039",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 39,
+    "text": "[Section: Abstract › Discussion and Conclusion]\n. In our experiments we always performed the same standardization on the distributions generated by the approximation model as the desired one for the target model (Section 2.2), but further improvements might be obtained by applying different transformations. We tested speculative decoding only in the text modality, but it might work well in other domains (e.g. images) which would be interesting to experiment with.",
+    "section_path": "Abstract › Discussion and Conclusion",
+    "token_estimate": 87,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0040",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 40,
+    "text": "[Section: Abstract › Discussion and Conclusion]\nFinally, we note that stochastic speculative execution and speculative sampling can be helpful outside the scope of speculative decoding from autoregressive models. For example, given two slow functions, f (x) and g(y) such that f (x) generates a distribution from which g’s input is sampled, we could use our method to run f and g in parallel. This setup might arise e.g. in physics simulations, or in reinforcement learning where f is a large model that produces a distribution on actions, and g is the world simulation, which would be interesting to explore.",
+    "section_path": "Abstract › Discussion and Conclusion",
+    "token_estimate": 123,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0041",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 41,
+    "text": "[Section: References › References Part 1]\nBapna, A., Arivazhagan, N., and Firat, O. Controlling computation versus quality for neural sequence models. ArXiv, abs/2002.07106, 2020.\nBrown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S., Radford, A., Sutskever, I., and Amodei, D. Language models are few-shot learners. In Proceedings of the 34th International Conference on Neural Information Processing Systems, NIPS’20, Red Hook, NY, USA, 2020. Curran Associates Inc. ISBN 9781713829546.\nBurton, F. W. Speculative computation, parallelism, and functional programming. IEEE Transactions on Computers, C-34(12):1190–1193, 1985. doi: 10.1109/TC.1985.6312218.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 327,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0042",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 42,
+    "text": "[Section: References › References Part 1]\nChelba, C., Mikolov, T., Schuster, M., Ge, Q., Brants, T., Koehn, P. T., and Robinson, T. One billion word benchmark for measuring progress in statistical language modeling. In Interspeech, 2013.\nChen, C., Borgeaud, S., Irving, G., Lespiau, J.-B., Sifre, L., and Jumper, J. M. Accelerating large language model decoding with speculative sampling. ArXiv, abs/2302.01318, 2023.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 134,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0043",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 43,
+    "text": "[Section: References › References Part 1]\nChowdhery, A., Narang, S., Devlin, J., Bosma, M., Mishra, G., Roberts, A., Barham, P., Chung, H. W., Sutton, C., Gehrmann, S., Schuh, P., Shi, K., Tsvyashchenko, S., Maynez, J., Rao, A., Barnes, P., Tay, Y., Shazeer, N. M., Prabhakaran, V., Reif, E., Du, N., Hutchinson, B. C., Pope, R., Bradbury, J., Austin, J., Isard, M., Gur-Ari, G., Yin, P., Duke, T., Levskaya, A., Ghemawat, S., Dev, S., Michalewski, H., García, X., Misra, V., Robinson, K., Fedus, L., Zhou, D., Ippolito, D., Luan, D., Lim, H., Zoph, B., Spiridonov, A., Sepassi, R., Dohan, D., Agrawal, S., Omernick, M., Dai, A. M., Pillai, T. S., Pellat, M., Lewkowycz, A., Moreira, E., Child, R., Polozov, O., Lee, K., Zhou, Z., Wang, X., Saeta, B., Díaz, M., Firat, O., Catasta, M., Wei, J., Meier-Hellstern, K. S., Eck, D., Dean, J., Petrov, S., and Fiedel, N. Palm: Scaling language modeling with pathways. ArXiv, abs/2204.02311, 2022.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 386,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0044",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 44,
+    "text": "[Section: References › References Part 2]\nDehghani, M., Arnab, A., Beyer, L., Vaswani, A., and Tay, Y. The efficiency misnomer. ArXiv, abs/2110.12894, 2021.\nDevlin, J., Chang, M.-W., Lee, K., and Toutanova, K. Bert: Pre-training of deep bidirectional transformers for language understanding. ArXiv, abs/1810.04805, 2019.\nElbayad, M., Gu, J., Grave, E., and Auli, M. Depth-adaptive transformer. ArXiv, abs/1910.10073, 2019.\nHan, Y., Huang, G., Song, S., Yang, L., Wang, H., and Wang, Y. Dynamic neural networks: A survey. IEEE Transactions on Pattern Analysis and Machine Intelligence, 44: 7436–7456, 2021.\nHendrycks, D. and Gimpel, K. Bridging nonlinearities and stochastic regularizers with gaussian error linear units. ArXiv, abs/1606.08415, 2016.\nHennessy, J. L. and Patterson, D. A. Computer Architecture: A Quantitative Approach. Morgan Kaufmann, Amsterdam, 5 edition, 2012. ISBN 978-0-12-383872-8.\nHinton, G. E., Vinyals, O., and Dean, J. Distilling the knowledge in a neural network. ArXiv, abs/1503.02531, 2015.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 343,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0045",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 45,
+    "text": "[Section: References › References Part 2]\nHubara, I., Courbariaux, M., Soudry, D., El-Yaniv, R., and Bengio, Y. Quantized neural networks: Training neural networks with low precision weights and activations. ArXiv, abs/1609.07061, 2016.\nJaszczur, S., Chowdhery, A., Mohiuddin, A., Kaiser, L., Gajewski, W., Michalewski, H., and Kanerva, J. Sparse is enough in scaling transformers. In Neural Information Processing Systems, 2021.\nRaffel, C., Shazeer, N., Roberts, A., Lee, K., Narang, S., Matena, M., Zhou, Y., Li, W., and Liu, P. J. Exploring the limits of transfer learning with a unified text-to-text transformer. The Journal of Machine Learning Research, 21(1):5485–5551, 2020.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 214,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0046",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 46,
+    "text": "[Section: References › References Part 2]\nRoberts, A., Chung, H. W., Levskaya, A., Mishra, G., Bradbury, J., Andor, D., Narang, S., Lester, B., Gaffney, C., Mohiuddin, A., Hawthorne, C., Lewkowycz, A., Salcianu, A., van Zee, M., Austin, J., Goodman, S., Soares, L. B., Hu, H., Tsvyashchenko, S., Chowdhery, A., Bastings, J., Bulian, J., García, X., Ni, J., Chen, A., Kenealy, K., Clark, J., Lee, S., Garrette, D. H., Lee-Thorp, J., Raffel, C., Shazeer, N. M., Ritter, M., Bosma, M., Passos, A., Maitin-Shepard, J. B., Fiedel, N., Omernick, M., Saeta, B., Sepassi, R., Spiridonov, A., Newlan, J., and Gesmundo, A. Scaling up models and data with t5x and seqio. ArXiv, abs/2203.17189, 2022.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 281,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0047",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 47,
+    "text": "[Section: References › References Part 3]\nScardapane, S., Scarpiniti, M., Baccarelli, E., and Uncini, A. Why should we add early exits to neural networks? Cognitive Computation, 12(5):954–966, 2020.\nSchuster, T., Fisch, A., Jaakkola, T., and Barzilay, R. Consistent accelerated inference via confident adaptive transformers. In Conference on Empirical Methods in Natural Language Processing, 2021.\nSchwartz, R., Stanovsky, G., Swayamdipta, S., Dodge, J., and Smith, N. A. The right tool for the job: Matching model and instance complexities. In Annual Meeting of the Association for Computational Linguistics, 2020.\nShazeer, N. M. Fast transformer decoding: One write-head is all you need. ArXiv, abs/1911.02150, 2019.\nSo, D. R., Ma’nke, W., Liu, H., Dai, Z., Shazeer, N. M., and Le, Q. V. Primer: Searching for efficient transformers for language modeling. ArXiv, abs/2109.08668, 2021.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 267,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0048",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 48,
+    "text": "[Section: References › References Part 3]\nStern, M., Shazeer, N., and Uszkoreit, J. Blockwise parallel decoding for deep autoregressive models. Advances in Neural Information Processing Systems, 31, 2018.\nSukhbaatar, S., Grave, E., Bojanowski, P., and Joulin, A. Adaptive attention span in transformers. In Annual Meeting of the Association for Computational Linguistics, 2019.\nSun, X., Ge, T., Wei, F., and Wang, H. Instantaneous grammatical error correction with shallow aggressive decoding. ArXiv, abs/2106.04970, 2021.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 143,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0049",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 49,
+    "text": "[Section: References › References]\nFast Inference from Transformers via Speculative Decoding\nThoppilan, R., Freitas, D. D., Hall, J., Shazeer, N. M., Kul-\nshreshtha, A., Cheng, H.-T., Jin, A., Bos, T., Baker, L.,\nDu, Y., Li, Y., Lee, H., Zheng, H., Ghafouri, A., Mene-\ngali, M., Huang, Y., Krikun, M., Lepikhin, D., Qin, J.,\nChen, D., Xu, Y., Chen, Z., Roberts, A., Bosma, M.,\nZhou, Y., Chang, C.-C., Krivokon, I. A., Rusch, W. J.,\nPickett, M., Meier-Hellstern, K. S., Morris, M. R., Doshi,\nT., Santos, R. D., Duke, T., Søraker, J. H., Zevenber-\ngen, B., Prabhakaran, V., D´ıaz, M., Hutchinson, B., Ol-\nson, K., Molina, A., Hoffman-John, E., Lee, J., Aroyo,\nL., Rajakumar, R., Butryna, A., Lamm, M., Kuzmina,\nV. O., Fenton, J., Cohen, A., Bernstein, R., Kurzweil, R.,\nAguera-Arcas, B., Cui, C., Croak, M., hsin Chi, E. H., and\nLe, Q. Lamda: Language models for dialog applications.\nArXiv, abs/2201.08239, 2022.\nVaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones,\nL., Gomez, A. N., Kaiser, Ł., and Polosukhin, I. At-",
+    "section_path": "References › References",
+    "token_estimate": 421,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0050",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 50,
+    "text": "[Section: References › References]\ntention is all you need. Advances in neural information\nprocessing systems, 30, 2017.\nYu, J., Xu, Y., Koh, J. Y., Luong, T., Baid, G., Wang, Z.,\nVasudevan, V., Ku, A., Yang, Y., Ayan, B. K., Hutchinson,\nB. C., Han, W., Parekh, Z., Li, X., Zhang, H., Baldridge,\nJ., and Wu, Y. Scaling autoregressive models for content-\nrich text-to-image generation. ArXiv, abs/2206.10789,\n2022.",
+    "section_path": "References › References",
+    "token_estimate": 141,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0051",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 51,
+    "text": "[Section: References › Appendix A.1 Correctness of Speculative Sampling]\nA. Appendix\nA.1. Correctness of Speculative Sampling\nWe will now show that for any distributions p(x) and q(x), the tokens sampled via speculative sampling from p(x) and q(x)\nare distributed identically to those sampled from p(x) alone. Let β be the acceptance probability (Deﬁnition 3.1).\nNote that as p′(x) = norm(max(0,p(x) −q(x))) = p(x)−min(q(x),p(x))∑\nx′ (p(x′ )−min(q(x′ ),p(x′ ))) = p(x)−min(q(x),p(x)) 1−β , the normalizing\nconstant for the adjusted distribution p′(x) is 1 −β, where the last equation follows immediately from Lemma 3.3 and\nTheorem 3.5.\nNow:\nP (x = x′) = P (guessaccepted,x = x′) + P (guessrejected,x = x′)\nWhere:\nP (guessaccepted,x = x′) = q(x′) min(1,p(x′) q(x′) ) = min(q(x′),p(x′))\nAnd:\nP (guessrejected,x = x′) = (1 −β)p′(x′) = p(x′) − min(q(x′),p(x′))\nOverall:\nP (x = x′) = min(p(x′),q(x′)) + p(x′) − min(p(x′),q(x′)) = p(x′).\nAs desired. □",
+    "section_path": "References › Appendix A.1 Correctness of Speculative Sampling",
+    "token_estimate": 348,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0052",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 52,
+    "text": "[Section: References › Expected Improvement Factors]\nTable 4. Expected improvement factor (EXP) vs. empirically measured improvement factor (EMP).\nTASK Mq TEMP γ α c EXP EMP\nENDE T5-SMALL 0 7 0.75 0.02 3.2 3.4\nENDE T5-BASE 0 7 0.8 0.04 3.3 2.8\nENDE T5-LARGE 0 7 0.82 0.11 2.5 1.7\nENDE T5-SMALL 1 7 0.62 0.02 2.3 2.6\nENDE T5-BASE 1 5 0.68 0.04 2.4 2.4\nENDE T5-LARGE 1 3 0.71 0.11 2.0 1.4\nCNNDM T5-SMALL 0 5 0.65 0.02 2.4 3.1\nCNNDM T5-BASE 0 5 0.73 0.04 2.6 3.0\nCNNDM T5-LARGE 0 3 0.74 0.11 2.0 2.2\nCNNDM T5-SMALL 1 5 0.53 0.02 1.9 2.3\nCNNDM T5-BASE 1 3 0.55 0.04 1.8 2.2\nCNNDM T5-LARGE 1 3 0.56 0.11 1.6 1.7",
+    "section_path": "References › Expected Improvement Factors",
+    "token_estimate": 372,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0053",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 53,
+    "text": "[Section: References › Application to Beam Search]\nA.4. Application to Beam Search\nOur method can be applied, with some performance penalty, to beam search sampling. Given the original beam width w, we can perform beam search with the approximation model Mq and beam width u≥w for γ steps. Then, we can use Mp to check all of the candidates in parallel (costing a compute budget of (w + uγ) runs of Mp). Finally, for each step, we can accept the guesses of Mq as long as topw(Mp) ⊆topu(Mq) to get identical results to regular beam search with Mp alone (with a more elaborate procedure we could also accept cases where the candidates we got happen to have higher probabilities than those of Mp alone). The analysis of our method in this setting is more involved and we leave it for future work.",
+    "section_path": "References › Application to Beam Search",
+    "token_estimate": 181,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0054",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 54,
+    "text": "[Section: References › Lenience in Speculative Decoding]\nA.5. Lenience\nA strong property of Algorithm 1 is that the output distribution is guaranteed to remain unchanged. That said, if we’re willing to allow some changes, with nice guarantees, we can get further inference speed improvements. To further motivate this, note that when we train two models with identical architectures and sizes on the same dataset, the generated probability distributions will not be identical, so some lenience might make sense. Note that the results in this paper except for this section use the strictest version of Algorithm 1 and don’t allow lenience of any kind.",
+    "section_path": "References › Lenience in Speculative Decoding",
+    "token_estimate": 131,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0055",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 55,
+    "text": "[Section: References › Lenience in Speculative Decoding]\nWe could include a lenience parameter l∈ [0, 1] and multiply q(x) by l before comparing with p(x) in Algorithm 1. This still maintains the nice guarantee that no token can be sampled with probability greater than p(x) l . This means for example, that with l = 1 10 no token can be sampled with more than 10X its ground truth probability, so we can guarantee that extremely rare tokens will remain extremely rare (there is no guarantee on the minimum probability, so lenience could hurt the diversity of the samples).\nSpecifically, with a lenience factor l we have α = Ex∼q(x) { 1 lq(x) ≤p(x) p(x) lq(x) lq(x) >p(x) = Ex∼q(x) p(x) max(p(x),lq(x)) = ∑ x p(x)q(x) max(p(x),lq(x)) = 1 l ∑ x min(p(x),lq(x)) = ∑ x min( p(x) l ,q(x)).",
+    "section_path": "References › Lenience in Speculative Decoding",
+    "token_estimate": 240,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0056",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 56,
+    "text": "[Section: References › Lenience in Speculative Decoding]\nTable 5 shows α values for different values of l when Mp is T5-XXL (11B) and Mq is T5-small (77M). With c = 0.015, using lenience values of 1, 0.5, 0.3, and 0.1 (meaning that no token can be sampled with probability greater than 1X, 2X, 3X and 10X of the ground truth) we get improvement factors of 2.5X, 3.1X, 3.6X, and 5X respectively.",
+    "section_path": "References › Lenience in Speculative Decoding",
+    "token_estimate": 139,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0057",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 57,
+    "text": "[Section: References › Lenience Values Table]\nTable 5. α values for various values of l with standard sampling where Mp is T5-XXL (11B) on the EnDe translation task.\nMq l = 1 l = 0.5 l = 0.3 l = 0.1\nUNIGRAM 0.07 0.1 0.11 0.16\nBIGRAM 0.19 0.23 0.25 0.32\nT5-SMALL (77M) 0.62 0.71 0.76 0.84\nT5-BASE (250M) 0.68 0.8 0.83 0.90",
+    "section_path": "References › Lenience Values Table",
+    "token_estimate": 157,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0058",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 58,
+    "text": "[Section: References › Lenience Values Table]\nNote that when using temperature = 0 (i.e. argmax sampling), we can no longer use lenience as above. Instead, we could allow some lenience before standardizing the distributions. For example, we could accept the token x sampled from Mq in case p(x) ≤l·max(p). In this case, we measure similar empirical increases in α values to those with temperature = 1. For example, when using lenience values of 1, 0.5, 0.3, and 0.1 for Mp T5-XXL Mq T5-small for English-German translation, we get α values of 0.75, 0.75, 0.8, 0.87. Taking for example c = 0.015 and γ = 8 we get speed improvement factors of 3.3X, 3.3X, 3.9X, and 4.9X respectively7.\n7In this case, unlike in the standard sampling case shown in Table 5, a lenience factor of 0.5 doesn’t improve the speed-up.",
+    "section_path": "References › Lenience Values Table",
+    "token_estimate": 244,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0059",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 59,
+    "text": "[Section: Abstract]\nFast Inference from Transformers via Speculative Decoding\nYaniv Leviathan * 1 Matan Kalman * 1 Yossi Matias 1\nAbstract\nInference from large autoregressive models like\nTransformers is slow - decoding K tokens takes\nK serial runs of the model. In this work we in-\ntroduce speculative decoding - an algorithm to\nsample from autoregressive models faster without\nany changes to the outputs, by computing several\ntokens in parallel. At the heart of our approach lie\nthe observations that (1) hard language-modeling\ntasks often include easier subtasks that can be ap-\nproximated well by more efﬁcient models, and\n(2) using speculative execution and a novel sam-\npling method, we can make exact decoding from\nthe large models faster, by running them in par-\nallel on the outputs of the approximation mod-\nels, potentially generating several tokens concur-\nrently, and without changing the distribution. Our\nmethod can accelerate existing off-the-shelf mod-\nels without retraining or archi",
+    "section_path": "Abstract",
+    "token_estimate": 227,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0060",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 60,
+    "text": "[Section: Abstract]\nce from large autoregressive models like\nTransformers is slow - decoding K tokens takes\nK serial runs of the model. In this work we in-\ntroduce speculative decoding - an algorithm to\nsample from autoregressive models faster without\nany changes to the outputs, by computing several\ntokens in parallel. At the heart of our approach lie\nthe observations that (1) hard language-modeling\ntasks often include easier subtasks that can be ap-\nproximated well by more efﬁcient models, and\n(2) using speculative execution and a novel sam-\npling method, we can make exact decoding from\nthe large models faster, by running them in par-\nallel on the outputs of the approximation mod-\nels, potentially generating several tokens concur-\nrently, and without changing the distribution. Our\nmethod can accelerate existing off-the-shelf mod-\nels without retraining or architecture changes. We\ndemonstrate it on T5-XXL and show a 2X-3X\nacceleration compared to the standard T5X imple-\nmentation, with",
+    "section_path": "Abstract",
+    "token_estimate": 228,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0061",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 61,
+    "text": "[Section: 2.2. Standardized Sampling]\ncompletions (see Section 3.5\nfor how to optimally choose this parameter), then (2) use\nthe target model Mp to evaluate all of the guesses and their\nrespective probabilities from Mq in parallel, accepting all\nthose that can lead to an identical distribution, and (3) sam-\npling an additional token from an adjusted distribution to ﬁx\nthe ﬁrst one that was rejected, or to add an additional one\nif they are all accepted. That way, each parallel run of the\ntarget model Mp will produce at least one new token (so the\nnumber of serial runs of the target model can never, even\nin the worst case, be larger than the simple autoregressive\nmethod), but it can potentially generate many new tokens,\nup to γ + 1, depending on how well Mq approximates Mp.\n2.2. Standardized Sampling\nFirst, note that while there are many methods and parame-\nters of sampling, like argmax, top-k, nucleus, and setting\na temperature, and popular implementations usually treat\nthem differently",
+    "section_path": "2.2. Standardized Sampling",
+    "token_estimate": 239,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0062",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 62,
+    "text": "[Section: 3.1. Number of Generated Tokens]\nthe computation of x2 and\nre-sample x1 from an adjusted distribution, and if x1 is ac-\ncepted, we keep both tokens. Algorithm 1 generalizes this\nidea to sample between 1 and γ + 1 tokens at once.\nAlgorithm 1 SpeculativeDecodingStep\nInputs: Mp,Mq,prefix.\n⊿ Sample γ guesses x1,...,γ from Mq autoregressively.\nfor i = 1 to γ do\nqi(x) ←Mq(prefix + [x1,...,xi−1])\nxi ∼qi(x)\nend for\n⊿ Run Mp in parallel.\np1(x),...,pγ+1(x) ←\nMp(prefix),...,Mp(prefix + [x1,...,xγ])\n⊿ Determine the number of accepted guesses n.\nr1 ∼U (0, 1),...,rγ ∼U (0, 1)\nn← min({i− 1 | 1 ≤i≤γ,ri > pi(x) qi(x) }∪{γ})\n⊿ Adjust the distribution from Mp if needed.\np′(x) ←pn+1(x)\nif n<γ then\np′(x) ←norm(max(0,pn+1(x) −qn+1(x)))\nend if\n⊿ Return one token from Mp, and n tokens from Mq.\nt∼p′(x)\nreturn prefix + [x1,...,xn,t]\n3. Analysis\n3.1. Number of Generated Tokens\nLet’s analyze the reduction factor in the number of serial\ncalls to the target model, or equivalently, the expected num-\nber of",
+    "section_path": "3.1. Number of Generated Tokens",
+    "token_estimate": 367,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0063",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 63,
+    "text": "[Section: 3.1. Number of Generated Tokens]\nuts: Mp,Mq,prefix.\n⊿ Sample γ guesses x1,...,γ from Mq autoregressively.\nfor i = 1 to γ do\nqi(x) ←Mq(prefix + [x1,...,xi−1])\nxi ∼qi(x)\nend for\n⊿ Run Mp in parallel.\np1(x),...,pγ+1(x) ←\nMp(prefix),...,Mp(prefix + [x1,...,xγ])\n⊿ Determine the number of accepted guesses n.\nr1 ∼U (0, 1),...,rγ ∼U (0, 1)\nn← min({i− 1 | 1 ≤i≤γ,ri > pi(x) qi(x) }∪{γ})\n⊿ Adjust the distribution from Mp if needed.\np′(x) ←pn+1(x)\nif n<γ then\np′(x) ←norm(max(0,pn+1(x) −qn+1(x)))\nend if\n⊿ Return one token from Mp, and n tokens from Mq.\nt∼p′(x)\nreturn prefix + [x1,...,xn,t]\n3. Analysis\n3.1. Number of Generated Tokens\nLet’s analyze the reduction factor in the number of serial\ncalls to the target model, or equivalently, the expected num-\nber of tokens produced by a single run of Algorithm 1.\nDeﬁnition 3.1. The acceptance rate βx<t, given a preﬁx\nx<t, is the probability of accepting xt ∼ q(xt|x<t) by\nspeculative sampling, as per Section 2.32.\nE(β) is then a natural measure of",
+    "section_path": "3.1. Number of Generated Tokens",
+    "token_estimate": 381,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0064",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 64,
+    "text": "[Section: 4.1. Empirical Walltime Improvement]\nom row shows standard decoding.\ncopies tokens from the context in case we ﬁnd a matching\npreﬁx, might yield high values of α. These parameter-less\napproximation models, have the additional advantage of\nbeing even simpler to deploy from a production standpoint.\nAnother type of approximation models that can be used by\nspeculative decoding are non-autoregressive models, like\nthose from (Stern et al., 2018). Then, instead of the au-\ntogreressive loop in Algorithm 1 we’d just call the non-\nautoregressive model once.\nA ﬁnal example, interesting mostly from a theoretical per-\nspective, is an approximation model which chooses tokens\nat random, which guarantees some improvement (although\nvery small) for all models Mp.\n4. Experiments\n4.1. Empirical Walltime Improvement\nWe implement our algorithm and compare it to the imple-\nmentation in the T5X codebase for accelerating T5-XXL.\nSetup We test a standard encoder-decoder T5 version 1.1\nmodel (Raffel et",
+    "section_path": "4.1. Empirical Walltime Improvement",
+    "token_estimate": 241,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0065",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 65,
+    "text": "[Section: 4.2. Empirical α Values]\ne speedups of 2.6X (temp=1) and 3.4X\n(temp=0) on the translation task and slightly lower speedups\nof 2.3X (temp=1) and 3.1X (temp=0) for the summarization\ntask. These empirical results match well with the theoreti-\ncal predictions, with some variance due to implementation\ndetails (see Appendix A.3).\nTable 2. Empirical results for speeding up inference from a T5-\nXXL 11B model.\nTASK Mq TEMP γ α SPEED\nENDE T5-SMALL ⋆ 0 7 0.75 3.4X\nENDE T5-BASE 0 7 0.8 2.8X\nENDE T5-LARGE 0 7 0.82 1.7X\nENDE T5-SMALL ⋆ 1 7 0.62 2.6X\nENDE T5-BASE 1 5 0.68 2.4X\nENDE T5-LARGE 1 3 0.71 1.4X\nCNNDM T5-SMALL ⋆ 0 5 0.65 3.1X\nCNNDM T5-BASE 0 5 0.73 3.0X\nCNNDM T5-LARGE 0 3 0.74 2.2X\nCNNDM T5-SMALL ⋆ 1 5 0.53 2.3X\nCNNDM T5-BASE 1 3 0.55 2.2X\nCNNDM T5-LARGE 1 3 0.56 1.7X\n4.2. Empirical α Values\nWhile we only implemented our method for T5, we mea-\nsured α values for various tasks, sampling methods, target\nmodels Mp, and approximation models Mq. Speciﬁcally,\nwe evaluated the expectation",
+    "section_path": "4.2. Empirical α Values",
+    "token_estimate": 455,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2211.17192::c0066",
+    "doc_id": "arxiv:2211.17192",
+    "ordinal": 66,
+    "text": "[Section: 6. Discussion]\nFast Inference from Transformers via Speculative Decoding\nput, and not general approximation models, making it only\nsuitable for the cases where the inputs and outputs are very\nsimilar like grammatical error correction. In addition, simi-\nlarly to Blockwise Parallel Decoding, SAD does not support\nthe general stochastic sampling setting.\nAfter we initially published our work, an independent im-\nplementation of speculative decoding (Chen et al., 2023)\nshowed similar 2X-2.5X improvements on Chinchilla 70B.\n6. Discussion\nWe presented speculative sampling which enables efﬁcient\nstochastic speculative execution - i.e. speculative execu-\ntion in the stochastic setting. We analyzed its impact on\ndecoding from autoregressive models like Transformers via\nspeculative decoding and have shown that given enough\ncompute resources, we get meaningful 2X-3X speedups in\npractice vs T5X, a popular optimized implementation.\nOne limitation of speculative execution in general, and of",
+    "section_path": "6. Discussion",
+    "token_estimate": 220,
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-11-30T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

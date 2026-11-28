@@ -1,0 +1,39 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2211.17192",
+  "title": "Fast Inference from Transformers via Speculative Decoding",
+  "authors": [
+    "Yaniv Leviathan",
+    "Matan Kalman",
+    "Yossi Matias"
+  ],
+  "published_date": "2022-11-30",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2211.17192v2",
+  "abstract": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial runs of the model. In this work we introduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel. At the heart of our approach lie the observations that (1) hard language-modeling tasks often include easier subtasks that can be approximated well by more efficient models, and (2) using speculative execution and a novel sampling method, we can make exact decoding from the large models faster, by running them in parallel on the outputs of the approximation models, potentially generating several tokens concurrently, and without changing the distribution. Our method can accelerate existing off-the-shelf models without retraining or architecture changes. We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs.",
+  "topics": [
+    "eval",
+    "llm",
+    "transformers"
+  ],
+  "paper_type": "method",
+  "related_papers": [
+    {
+      "title": "Speculative Decoding for Faster Autoregressive Language Models",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "T5: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "doc_id": null,
+      "relation": "prerequisite"
+    }
+  ],
+  "language": "en",
+  "page_count": 13,
+  "pdf_sha256": "8967e2daab74178b8a73a6f0b0780c5cbb40f9f6dcbd5c456b24a89c128c52ed",
+  "ingested_at": "2026-11-28T18:14:04.880474Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

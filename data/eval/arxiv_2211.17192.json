@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2211.17192",
+  "title": "Fast Inference from Transformers via Speculative Decoding",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=11, llm_fallback=0); coverage carves where windows omitted gold spans; formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "sd_q01",
+      "doc_id": "arxiv:2211.17192",
+      "question": "According to the abstract, why is inference from large Transformers slow?",
+      "answer_reference": "Decoding K tokens takes K serial runs of the model.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Inference from large autoregressive models like Transformers is slow - decoding K tokens takes K serial",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q02",
+      "doc_id": "arxiv:2211.17192",
+      "question": "What algorithm does this paper introduce, and what property of the outputs is preserved?",
+      "answer_reference": "Speculative decoding — faster sampling without any changes to the outputs, by computing several tokens in parallel.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "In this work we in- troduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0059"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0059"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q03",
+      "doc_id": "arxiv:2211.17192",
+      "question": "What two observations underlie speculative decoding according to the abstract?",
+      "answer_reference": "Hard LM tasks include easier subtasks approximable by more efficient models; speculative execution plus a novel sampling method can make exact decoding faster without changing the distribution.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "(1) hard language-modeling tasks often include easier subtasks that can be ap- proximated well by more efﬁcient models, and (2) using speculative execution and a novel sam- pling method, we can make exact decoding from the large models faster, by",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0059"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0059"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q04",
+      "doc_id": "arxiv:2211.17192",
+      "question": "On which model do the authors demonstrate acceleration, and by how much versus T5X?",
+      "answer_reference": "T5-XXL with a 2X–3X acceleration versus the standard T5X implementation, with identical outputs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X imple- mentation, with",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0060"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0060"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q05",
+      "doc_id": "arxiv:2211.17192",
+      "question": "In the Overview, what is Mp and what does p(xt|x<t) denote?",
+      "answer_reference": "Mp is the target model being accelerated; p(xt|x<t) is the distribution from that model for a prefix x<t.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1. Overview",
+          "quote": "Let Mp be the target model, inference from which we’re trying to accelerate, and p(xt|x<t) the distribution we get from the model for a preﬁx x<t. Let Mq be a",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0011"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q06",
+      "doc_id": "arxiv:2211.17192",
+      "question": "How does Speculative Sampling decide whether to keep a sample drawn from q(x)?",
+      "answer_reference": "Keep the sample if q(x) ≤ p(x); if q(x) > p(x), reject with probability 1−p(x)/q(x) and sample again from an adjusted distribution.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.3. Speculative Sampling",
+          "quote": "To sample x∼p(x), we instead sample x∼q(x), keeping it if q(x) ≤ p(x), and in case q(x) > p(x) we reject the sample with probability 1−p(x) q(x) and sample x again from an adjusted distribution p′(x) = norm(max(0,p(x) −q(x))) instead.",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0014"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q07",
+      "doc_id": "arxiv:2211.17192",
+      "question": "Which sampling methods does Standardized Sampling list as common parameters?",
+      "answer_reference": "Argmax, top-k, nucleus, and temperature.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.2. Standardized Sampling",
+          "quote": "First, note that while there are many methods and parame- ters of sampling, like argmax, top-k, nucleus, and setting a temperature, and popular implementations usually treat them differently",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0061"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0061"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q08",
+      "doc_id": "arxiv:2211.17192",
+      "question": "What reduction factor does section 3.1 set out to analyze?",
+      "answer_reference": "The reduction factor in the number of serial calls to the target model (equivalently, expected tokens from one Algorithm 1 run).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.1. Number of Generated Tokens",
+          "quote": "Let’s analyze the reduction factor in the number of serial calls to the target model, or equivalently, the expected num- ber of",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0062"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0062"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q09",
+      "doc_id": "arxiv:2211.17192",
+      "question": "Under the i.i.d. assumption, what does walltime analysis say the algorithm reduces?",
+      "answer_reference": "The number of calls to the target model by a factor of (1−α^(γ+1))/(1−α).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.3. Walltime Improvement",
+          "quote": "We’ve shown that with the i.i.d. assumption our algorithm reduces the number of calls to the target model by a factor of 1−αγ+1 1−α . Note that speculative",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0018"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q10",
+      "doc_id": "arxiv:2211.17192",
+      "question": "What distributional guarantee do speculative sampling and decoding provide for any approximation model Mq?",
+      "answer_reference": "An identical output distribution for any choice of approximation model Mq without restriction.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.6. Approximation Models",
+          "quote": "guarantee an identical output distribution for any choice of approximation model Mq without restriction (see Ap- pendix A.1). In our experiments, we mostly tested",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0023"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q11",
+      "doc_id": "arxiv:2211.17192",
+      "question": "How is the acceptance rate β defined for a given prefix?",
+      "answer_reference": "The probability of accepting xt ∼ q(xt|x<t) by speculative sampling for that prefix.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.1. Number of Generated Tokens",
+          "quote": "The acceptance rate βx<t, given a preﬁx x<t, is the probability of accepting xt ∼ q(xt|x<t) by speculative sampling, as per Section 2.32. E(β) is then a natural measure of",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0063"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0063"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q12",
+      "doc_id": "arxiv:2211.17192",
+      "question": "What empirical comparison do the authors run for walltime improvement?",
+      "answer_reference": "They implement the algorithm and compare it to the T5X implementation for accelerating T5-XXL.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1. Empirical Walltime Improvement",
+          "quote": "We implement our algorithm and compare it to the imple- mentation in the T5X codebase for accelerating T5-XXL. Setup We test a standard encoder-decoder T5 version 1.1 model (Raffel et",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0064"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0064"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q13",
+      "doc_id": "arxiv:2211.17192",
+      "question": "Besides the T5 implementation, what α measurements do the authors report?",
+      "answer_reference": "α values for various tasks, sampling methods, and target models Mp.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.2. Empirical α Values",
+          "quote": "While we only implemented our method for T5, we mea- sured α values for various tasks, sampling methods, target models Mp, and approximation models Mq. Speciﬁcally, we evaluated the expectation",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0065"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0065"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q14",
+      "doc_id": "arxiv:2211.17192",
+      "question": "How does Related work characterize prior study of large-model inference efficiency?",
+      "answer_reference": "The efficiency of inference from large models was studied extensively.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "5. Related work",
+          "quote": "The efﬁciency of inference from large models was studied extensively (Dehghani et al., 2021). Many approaches aim to",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0033"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0033"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sd_q15",
+      "doc_id": "arxiv:2211.17192",
+      "question": "What does the Discussion say speculative sampling enables, and what T5-XXL speedup does the abstract report with identical outputs?",
+      "answer_reference": "Efficient stochastic speculative execution; abstract reports 2X–3X acceleration on T5-XXL versus T5X with identical outputs.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "6. Discussion",
+          "quote": "We presented speculative sampling which enables efﬁcient stochastic speculative execution - i.e. speculative execu- tion in the stochastic setting. We analyzed its impact on decoding from autoregressive models",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0066"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X imple- mentation, with",
+          "chunk_ids": [
+            "arxiv:2211.17192::c0060"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2211.17192::c0066",
+        "arxiv:2211.17192::c0060"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    }
+  ]
+}
