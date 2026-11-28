@@ -1,0 +1,27 @@
+{
+  "doc_id": "url:pydantic-ai-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://ai.pydantic.dev/",
+  "pdf_path": "data/raw/url_pydantic-ai-docs.txt",
+  "pdf_sha256": "9fb7770152d8a30a9a463af5ab7bdd3a40e23e163c978e07d4826d174b4b2db6",
+  "byte_size": 139863,
+  "fetched_at": "2026-11-28T17:43:14.139774Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=8",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://pydantic.dev/docs/ai/overview/",
+    "https://pydantic.dev/docs/ai/overview/install/",
+    "https://pydantic.dev/docs/ai/core-concepts/agent/",
+    "https://pydantic.dev/docs/ai/core-concepts/dependencies/",
+    "https://pydantic.dev/docs/ai/core-concepts/output/",
+    "https://pydantic.dev/docs/ai/core-concepts/message-history/",
+    "https://pydantic.dev/docs/ai/tools-toolsets/tools/",
+    "https://pydantic.dev/docs/ai/models/overview/"
+  ]
+}

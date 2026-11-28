@@ -115,6 +115,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("vllm-docs") == "url:vllm-docs"
     assert doc_id_for_url_slug("httpx-tenacity") == "url:httpx-tenacity"
     assert doc_id_for_url_slug("langsmith-docs") == "url:langsmith-docs"
+    assert doc_id_for_url_slug("pydantic-ai-docs") == "url:pydantic-ai-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

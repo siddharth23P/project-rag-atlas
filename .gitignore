@@ -43,6 +43,7 @@ data/raw/**
 !data/raw/url_vllm-docs.txt
 !data/raw/url_httpx-tenacity.txt
 !data/raw/url_langsmith-docs.txt
+!data/raw/url_pydantic-ai-docs.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -65,6 +66,7 @@ data/meta/**
 !data/meta/url_vllm-docs.json
 !data/meta/url_httpx-tenacity.json
 !data/meta/url_langsmith-docs.json
+!data/meta/url_pydantic-ai-docs.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -88,6 +90,7 @@ data/eval/**
 !data/eval/url_vllm-docs.json
 !data/eval/url_httpx-tenacity.json
 !data/eval/url_langsmith-docs.json
+!data/eval/url_pydantic-ai-docs.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -150,6 +153,9 @@ data/runs/**
 # Wave E LangSmith docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/langsmith_agentic_formal/
 !data/runs/langsmith_agentic_formal/**
+# Wave E Pydantic AI docs formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/pydantic_ai_agentic_formal/
+!data/runs/pydantic_ai_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

@@ -1,0 +1,2243 @@
+# 1 Pydantic AI
+URL: https://pydantic.dev/docs/ai/overview/
+
+How Python does AI
+
+Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.
+
+Pydantic AI is the Python AI SDK: a typed, extensible agent loop with every model a string swap away, and another one to fall back to when a provider fails. The same agent runs everywhere you need it: behind a web frontend, in the terminal, on a voice call, on a durable background queue, in GitHub Actions, or as a plain object you call run() on. Image generation and embeddings come in the same box.
+
+Pydantic AI Harness has everything an agent needs for complex, long-running work, snapped on as capabilities, from memory, guardrails, and sub-agents to planning, context management, and persistence, up to a complete coding agent.
+
+Pydantic Evals grades an agent’s final outputs and tool-call trajectories, on datasets or live production traffic, and Pydantic Graph gives you typed control flow when one agent loop is not enough. Both are separate open-source packages, and so are genai-prices, which keeps model pricing current, and Monty, the sandboxed Python interpreter that runs model-written code.
+
+Pydantic Logfire is the AI engineering platform that sees your whole app, not just the LLM calls, and the Pydantic AI Gateway is one key for every model with real-time cost monitoring and budget control; our instrumentation is plain OpenTelemetry, so any backend you already run works.
+
+## What are you building?
+
+From simple typed data extraction to complex, long-running multi-agent collaboration, Pydantic AI and Pydantic AI Harness have got you covered.
+
+ Coding agent 
+ Data extraction 
+ Durable workflow 
+ Realtime voice 
+ Image gen 
+ 
+ A complete coding agent in your terminal: workspace-rooted file access, allowlisted shell, repo orientation, planning, and context management that survives long sessions. Here with web search and a second-opinion advisor snapped on alongside:
+ pip 
+ uv 
+ 
+ Terminalpip install pydantic-ai "pydantic-ai-harness[coder]"
+
+ 
+ Terminaluv add pydantic-ai "pydantic-ai-harness[coder]"
+
+ 
+ from pydantic_ai import Agent
+from pydantic_ai.capabilities import WebSearch
+from pydantic_ai_harness import Advisor, Coder
+
+agent = Agent(
+ 'anthropic:claude-fable-5-2',
+ capabilities=[
+ Coder(), # files, shell, repo context, sub-agents, context management
+ WebSearch(), # look up docs and error messages on the web
+ Advisor('openai:gpt-6.1-sol'), # a second opinion from another model when stuck
+ ],
+)
+agent.to_cli_sync()
+
+Coder is a regular combined capability, not a black box: use it whole, or use the blocks it bundles directly; the two are equivalent:
+capabilities = [
+ FileSystem('.'), Shell(cwd='.'), RepoContext(), SubAgents(...),
+ ClearToolResults(), ToolOutputLimits(), RepairToolArguments(),
+]
+
+Run the file and you’re chatting with the agent in your terminal. To use a coding agent rather than build one, run Pax, the coding-agent TUI built on the Harness. It runs Coder by default, and your own agent with --agent:
+Terminaluv tool install pydantic-ai-pax
+pax
+
+Build this → Coder, from the Harness
+Run it on GitHub → GitHub Agentic Workflows, on issues, pull requests or a schedule
+ 
+ Give the agent an output type and tools, and every run comes back validated and typed:
+ pip 
+ uv 
+ 
+ Terminalpip install pydantic-ai
+
+ 
+ Terminaluv add pydantic-ai
+
+ 
+ review_sentiment.pyfrom typing import Literal
+
+from pydantic import BaseModel, Field
+
+from pydantic_ai import Agent, RunContext
+
+class Sentiment(BaseModel):
+ label: Literal['positive', 'negative', 'neutral']
+ score: float = Field(ge=-1, le=1)
+
+agent = Agent('openai:gpt-6.1-sol', output_type=Sentiment)
+
+@agent.tool
+def recent_reviews(ctx: RunContext, product: str) -> list[str]:
+ """Fetch recent review snippets for a product."""
+ return ['The new release fixed everything I complained about!']
+
+result = agent.run_sync('How are people feeling about the Extract app?')
+print(result.output)
+#> label='positive' score=0.9
+
+The @agent.tool function receives a RunContext that carries your dependencies in; the rest of its signature and its docstring become the tool schema, arguments are validated before your code runs, and the run is guaranteed to return a Sentiment, so your IDE, type checker, and the LLM all agree on the returned type.
+Build this → Agents, Function Tools, and Structured Output
+ 
+ Attach TemporalDurability and the same agent runs inside a Temporal workflow under durable execution: every model and tool call becomes a durable activity, so a run working through a background queue survives restarts, failures, and long waits:
+ pip 
+ uv 
+ 
+ Terminalpip install "pydantic-ai[temporal]"
+
+ 
+ Terminaluv add "pydantic-ai[temporal]"
+
+ 
+ durable_research.pyfrom temporalio import workflow
+
+from pydantic_ai import Agent
+from pydantic_ai.capabilities import WebFetch, WebSearch
+from pydantic_ai.durable_exec.temporal import PydanticAIWorkflow, TemporalDurability
+
+agent = Agent(
+ 'openai:gpt-6.1-sol',
+ instructions='Research the topic and write a structured brief.',
+ name='researcher',
+ capabilities=[WebSearch(), WebFetch(), TemporalDurability()],
+)
+
+@workflow.defn
+class ResearchWorkflow(PydanticAIWorkflow):
+ __pydantic_ai_agents__ = [agent]
+
+ @workflow.run
+ async def run(self, topic: str) -> str:
+ result = await agent.run(f'Write a brief on: {topic}')
+ return result.output
+
+DBOS and Prefect attach the same way, first-party and co-maintained, with Restate, AWS Lambda, Airflow, Absurd, pgtask, and Azure Durable Task integrations besides.
+Saving, resuming, and forking a run need no engine: StepPersistence from Pydantic AI Harness snapshots every settled step to a store you choose, the way a checkpointer does (see Persistence). The engine is for recovering a run that crashes partway through a step.
+Build this → Durable Execution
+ 
+ Put the same agent on a live voice session, tools and capabilities included:
+ pip 
+ uv 
+ 
+ Terminalpip install "pydantic-ai[openai-realtime]"
+
+ 
+ Terminaluv add "pydantic-ai[openai-realtime]"
+
+ 
+ import asyncio
+
+from pydantic_ai import Agent
+from pydantic_ai.capabilities import MCP
+
+agent = Agent(
+ instructions='You are a helpful voice assistant.',
+ capabilities=[MCP('https://internal.example.com/mcp')], # capabilities work in voice too
+)
+
+@agent.tool_plain
+def order_status(order_id: str) -> str:
+ """Look up the status of an order."""
+ return f'Order {order_id}: shipped, arriving Thursday.'
+
+async with agent.realtime('openai:gpt-realtime-2.1').session() as session:
+ microphone = asyncio.create_task(session.send_audio(microphone_chunks())) # your microphone → the model
+ speaker = asyncio.create_task(play_audio(session.stream_audio())) # model audio → your speaker
+ async for part in session.stream_transcripts():
+ print(f'{part.speaker}: {part.transcript}')
+
+The model calls your tools mid-conversation while it keeps talking, and every session is instrumented; voice is just another frontend, on OpenAI Realtime, Gemini Live, Azure, and xAI Grok Voice.
+Build this → Realtime Voice, starting from the voice assistant example
+ 
+ Generate an image with a dedicated image model, no agent run required:
+ pip 
+ uv 
+ 
+ Terminalpip install pydantic-ai
+
+ 
+ Terminaluv add pydantic-ai
+
+ 
+ logo_generation.pyfrom pathlib import Path
+
+from pydantic_ai import ImageGenerator
+
+generator = ImageGenerator('openai:gpt-image-2.5-flare')
+result = generator.generate_sync('A minimalist logo for a coffee shop called Extract.')
+Path('logo.png').write_bytes(result.image.data)
+
+That standalone image API is for when your application decides; when an agent run decides, there is provider-native generation with output_type=BinaryImage for a typed image output, and the ImageGeneration capability with its fallbacks for models that generate no images of their own.
+Build this → Image Generation
+ 
+ 
+
+See your first run in Logfire
+Run uvx logfire-cli wizard --task pydantic-ai once from your project, and every model call and tool call shows up in Pydantic Logfire: it signs you in, picks or creates a project, and has your coding agent add these two lines. Logfire has a free tier that needs no credit card, and you can sign up with just a GitHub account, so you can use it while you develop even if your team uses another tool in production. The Logfire guide has the details, and any OpenTelemetry backend works instead.
+import logfire
+
+logfire.configure()
+logfire.instrument_pydantic_ai()
+
+No API key yet?
+You don’t need a provider API key to try any of this. Pass the built-in 'test' model (Agent('test')), which runs entirely offline without calling an LLM, so you can exercise your agent, tools, and outputs first. When you’re ready for a real model, the Pydantic AI Gateway gives you one key for models from OpenAI, Anthropic, Google Cloud, Groq, and AWS Bedrock, or see Models and Providers to pick a provider and set its own API key.
+
+## Why Pydantic AI
+
+Any model, one Python API. Virtually every model and provider (OpenAI, Anthropic, Google, Bedrock, Azure AI Foundry, Groq, Mistral, xAI, Ollama, and dozens more), swappable with a string, or through the Pydantic AI Gateway: one key for all of them, with failover and cost monitoring built in. No flagship feature is locked to one vendor.
+
+Typed end to end. Structured outputs, typed dependency injection, typed tools: your IDE, type checker, and coding agent all know what your agent returns, moving whole classes of errors from runtime to write-time. When plain control flow isn’t enough, Pydantic Graph brings the same typing to graph-based workflows.
+
+Measured, not vibes. OpenTelemetry-native instrumentation works with any OTel backend; run uvx logfire-cli wizard --task pydantic-ai once to light up Pydantic Logfire for real-time debugging, tracing, and cost tracking backed by genai-prices. Pydantic Evals grades final outputs and tool-call trajectories, against datasets in code or, with online evaluation, a sample of live production traffic.
+
+Batteries, composably. One primitive, the capability, bundles tools, instructions, hooks, and model settings into reusable units. Core ships fundamentals like MCP and web search, the Harness ships everything else, and complete agents like Coder and Researcher are just capabilities composed: they come apart the way they went together. Or skip code entirely with YAML/JSON agent specs.
+
+Every interface. One agent definition runs in Pax, the terminal TUI that also has a headless mode (pax -p "..."), a built-in web chat, or realtime speech; UI event streams (AG-UI, Vercel AI) connect it to your own frontend or anything else; ACP serves it as an editor agent; and GitHub Agentic Workflows runs it headless on issues, pull requests or a schedule.
+
+Durable execution. Durable execution on nine engines: Temporal, DBOS, Prefect, Restate, AWS Lambda, Airflow, Absurd, pgtask, and Azure Durable Task, the first five co-maintained with the vendor teams. Agents survive restarts and run for days on the engine you already operate, with human-in-the-loop approval built in.
+
+Coming from another framework? The comparisons show where Pydantic AI differs from LangChain, Google ADK, Microsoft Agent Framework, the Claude Agent SDK and the other frameworks people ask us about, and the migration skills let your coding agent port an existing application over.
+
+Built by the Pydantic team: Pydantic Validation is the validation layer of the OpenAI SDK, the Anthropic SDK, the Google ADK, LangChain, and most of the AI ecosystem (and the foundation FastAPI was built on). Pydantic AI brings that same feeling to agents. Built with Pydantic AI lists open source projects and organizations that run on it.
+
+Sign up for our newsletter, The Pydantic Stack, with updates & tutorials on Pydantic AI, Logfire, and Pydantic:
+
+Subscribe
+
+## Putting it together: a bank support agent
+
+Here’s a support agent for a bank, showing several features working together: dependency injection carrying a database connection into instructions and tools, function tools the model calls, structured output validated on every run, a reusable capability bundling the customer context, and an on-demand capability the model loads only when the conversation calls for it:
+
+ bank_support.py from dataclasses import dataclass
+
+from pydantic import BaseModel, Field
+from pydantic_ai import Agent, Capability, RunContext
+
+from bank_database import DatabaseConn
+
+@dataclass
+class SupportDependencies: # (1)
+ customer_id: int
+ db: DatabaseConn # (2)
+
+class SupportOutput(BaseModel): # (3)
+ support_advice: str = Field(description='Advice returned to the customer')
+ block_card: bool = Field(description="Whether to block the customer's card")
+ risk: int = Field(description='Risk level of query', ge=0, le=10)
+
+customer_context = Capability[SupportDependencies]( # (4)
+ id='customer-context',
+ description="Who the customer is and what's on their account.",
+)
+
+@customer_context.instructions # (5)
+async def add_customer_name(ctx: RunContext[SupportDependencies]) -> str:
+ customer_name = await ctx.deps.db.customer_name(id=ctx.deps.customer_id)
+ return f"The customer's name is {customer_name!r}"
+
+@customer_context.tool # (6)
+async def customer_balance(
+ ctx: RunContext[SupportDependencies], include_pending: bool
+) -> float:
+ """Returns the customer's current account balance.""" # (7)
+ return await ctx.deps.db.customer_balance(
+ id=ctx.deps.customer_id,
+ include_pending=include_pending,
+ )
+
+refunds = Capability[SupportDependencies]( # (8)
+ id='refunds',
+ description='Refund eligibility and refund status.',
+ defer_loading=True,
+)
+
+@refunds.tool
+async def refund_status(ctx: RunContext[SupportDependencies]) -> str:
+ """Look up the refund status for the customer's most recent charge."""
+ return await ctx.deps.db.refund_status(id=ctx.deps.customer_id)
+
+support_agent = Agent( # (9)
+ 'openai:gpt-6.1-sol', # (10)
+ deps_type=SupportDependencies,
+ output_type=SupportOutput, # (11)
+ instructions=(
+ 'You are a support agent in our bank, give the '
+ 'customer support and judge the risk level of their query.'
+ ),
+ capabilities=[customer_context, refunds], # (12)
+)
+
+... # (13)
+
+async def main():
+ deps = SupportDependencies(customer_id=123, db=DatabaseConn())
+ result = await support_agent.run('What is my balance?', deps=deps) # (14)
+ print(result.output)
+ """
+ support_advice='Hello John, your current account balance, including pending transactions, is $123.45.' block_card=False risk=1
+ """
+
+ result = await support_agent.run('I just lost my card!', deps=deps)
+ print(result.output)
+ """
+ support_advice="I'm sorry to hear that, John. We are temporarily blocking your card to prevent unauthorized transactions." block_card=True risk=8
+ """
+
+ result = await support_agent.run( # (15)
+ 'Was I refunded for the duplicate charge on my last statement?', deps=deps
+ )
+ print(result.output)
+ """
+ support_advice='Good news, John: the duplicate charge on your last statement was refunded on 2026-05-01.' block_card=False risk=1
+ """
+ The SupportDependencies dataclass is used to pass data, connections, and logic into the model that will be needed when running instructions and tool functions. Pydantic AI's system of dependency injection provides a type-safe way to customise the behavior of your agents, and can be especially useful when running unit tests and evals.
+
+ 
+ This is a simple sketch of a database connection, used to keep the example short and readable. In reality, you'd be connecting to an external database (e.g. PostgreSQL) to get information about customers.
+
+ 
+ This Pydantic model is used to constrain the structured data returned by the agent. From this simple definition, Pydantic builds the JSON Schema that tells the LLM how to return the data, and performs validation to guarantee the data is correct at the end of the run.
+
+ 
+ A Capability bundles related instructions and tools into one reusable unit: the same primitive behind built-in capabilities like web search and everything in the Harness. This one carries the customer context; you could drop it into any other agent's capabilities list as-is.
+
+ 
+ Dynamic instructions can make use of dependency injection. Dependencies are carried via the RunContext argument, which is parameterized with the deps_type from above. If the type annotation here is wrong, static type checkers will catch it.
+
+ 
+ The tool decorator registers a function whose signature becomes a tool the LLM may call while responding to a user. Again, dependencies are carried via RunContext; any other arguments become the tool schema passed to the LLM. Pydantic is used to validate these arguments, and errors are passed back to the LLM so it can retry.
+
+ 
+ The docstring of a tool is also passed to the LLM as the description of the tool. Parameter descriptions are extracted from the docstring and added to the parameter schema sent to the LLM.
+
+ 
+ defer_loading=True makes this an on-demand capability, like an Agent Skill. It collapses to a one-line catalog entry in the prompt, and its tools stay hidden until the model decides it's relevant and loads it with the framework-managed load_capability tool.
+
+ 
+ This agent will act as first-tier support in a bank. Agents are generic in the type of dependencies they accept and the type of output they return. In this case, the support agent has type Agent[SupportDependencies, SupportOutput].
+
+ 
+ Here we configure the agent to use an OpenAI model; you can also set the model when running the agent.
+
+ 
+ The response from the agent will be guaranteed to be a SupportOutput. Since the agent is generic, it'll also be typed as a SupportOutput to aid with static type checking. If validation fails, the agent is prompted to try again.
+
+ 
+ Mount the capabilities on the agent. More capabilities, like web search or anything from the Harness, snap on alongside them in the same list.
+
+ 
+ In a real use case, you'd add more tools and longer instructions to the agent to extend the context it's equipped with and support it can provide.
+
+ 
+ Run the agent asynchronously, conducting a conversation with the LLM until a final response is reached. Even in this fairly simple case, the agent will exchange multiple messages with the LLM as tools are called to retrieve an output.
+
+ 
+ This turn exercises the deferred capability: the model sees the refunds catalog entry, calls load_capability with id='refunds', and only then gets the refund_status tool to answer with: on-demand loading in action.
+
+
+# 2 Installation
+URL: https://pydantic.dev/docs/ai/overview/install/
+
+Pydantic AI is available on PyPI as pydantic-ai so installation is as simple as:
+
+ pip 
+ uv 
+ 
+ Terminalpip install pydantic-ai
+
+ 
+ Terminaluv add pydantic-ai
+
+ 
+ 
+(Requires Python 3.11+)
+
+This installs the pydantic_ai package, core dependencies, and libraries required to use the OpenAI, Anthropic, and Google models, plus the CLI, MCP, Evals, Web UI, and Logfire integrations.
+To use any other models or integrations, add the relevant extras to your install command, e.g. pydantic-ai[bedrock,temporal]. Alternatively, you can install the pydantic-ai-slim package with only the extras you need.
+
+## Next steps
+
+Build your first agent with the Agents guide, or start from one of the examples.
+To see what your agent does, run uvx logfire-cli wizard --task pydantic-ai once to set up Pydantic Logfire, which has a free tier (no credit card; sign up with just a GitHub account); you can use it for local development even if your team uses another tool in production.
+To reach models from several providers with one API key, use the Pydantic AI Gateway.
+If a coding agent is building with you, install the Pydantic AI skill.
+When you’re ready to deploy, read Going to Production.
+
+## TLS certificates
+
+Pydantic AI’s own HTTP requests, and those of providers migrated to httpx2, verify TLS certificates against the operating system trust store rather than shipping a certifi bundle.
+Minimal container images and corporate proxies that rely on a private CA therefore need those certificates installed in the image (for example the ca-certificates package, plus your proxy’s root CA).
+Alternatively, pass such a provider an httpx2.AsyncClient you configured yourself through its http_client argument — see the provider docs for the client each one accepts.
+Providers whose SDKs still use legacy httpx (such as Groq and Cohere) keep its certifi-based verification and take a legacy httpx.AsyncClient instead.
+
+## Running Examples
+
+We distribute the pydantic_ai_examples directory as a separate PyPI package (pydantic-ai-examples) to make examples extremely easy to customize and run.
+
+To install examples, use the examples optional group:
+
+ pip 
+ uv 
+ 
+ Terminalpip install "pydantic-ai[examples]"
+
+ 
+ Terminaluv add "pydantic-ai[examples]"
+
+ 
+ 
+To run the examples, follow instructions in the examples docs.
+
+## Slim Install
+
+If you know which model you’re going to use and want to avoid installing superfluous packages, you can use the pydantic-ai-slim package.
+For example, if you’re using just OpenAIChatModel, you would run:
+
+ pip 
+ uv 
+ 
+ Terminalpip install "pydantic-ai-slim[openai]"
+
+ 
+ Terminaluv add "pydantic-ai-slim[openai]"
+
+ 
+ 
+pydantic-ai-slim has the following optional groups:
+
+logfire — installs Pydantic Logfire dependency logfire PyPI ↗
+
+evals — installs Pydantic Evals dependency pydantic-evals PyPI ↗
+
+openai — installs OpenAI Model dependency openai PyPI ↗
+
+google — installs Google Model dependency google-genai PyPI ↗
+
+anthropic — installs Anthropic Model dependency anthropic PyPI ↗
+
+groq — installs Groq Model dependency groq PyPI ↗
+
+mistral — installs Mistral Model dependency mistralai PyPI ↗
+
+cohere - installs Cohere Model dependency cohere PyPI ↗
+
+bedrock - installs Bedrock Model dependency boto3 PyPI ↗
+
+bedrock-mantle - installs Bedrock Mantle Model dependencies openai PyPI ↗ and botocore PyPI ↗
+
+xai - installs xAI Model dependency xai-sdk PyPI ↗
+
+openrouter - installs the OpenRouter dependency openai PyPI ↗
+
+zai - installs the Z.AI dependency openai PyPI ↗
+
+snowflake - installs the Snowflake Cortex dependency openai PyPI ↗
+
+crusoe - installs the Crusoe dependency openai PyPI ↗
+
+cerebras - installs the Cerebras dependency openai PyPI ↗
+
+typesafe - installs the TypeSafe (Jev) dependency typesafe-sdk PyPI ↗
+
+huggingface - installs Hugging Face Model dependency huggingface-hub PyPI ↗
+
+sentence-transformers - installs Sentence Transformers Embedding Model dependency sentence-transformers PyPI ↗
+
+voyageai - installs VoyageAI Embedding Model dependency voyageai PyPI ↗
+
+duckduckgo - installs DuckDuckGo Search Tool dependency ddgs PyPI ↗
+
+tavily - installs Tavily Search Tool dependency tavily-python PyPI ↗
+
+exa - installs Exa Search Tool dependency exa-py PyPI ↗
+
+web-fetch - installs Web Fetch Tool dependency markdownify PyPI ↗
+
+cli - installs CLI dependencies rich PyPI ↗, prompt-toolkit PyPI ↗, and argcomplete PyPI ↗
+
+mcp - installs MCP dependency fastmcp-slim[client] PyPI ↗
+
+mcp-tasks - installs the MCP FastMCP 4 tasks extension (use_task=True) dependency fastmcp-tasks PyPI ↗
+
+ui - installs UI Event Streams dependency starlette PyPI ↗
+
+web - installs Web UI dependencies starlette PyPI ↗ and uvicorn PyPI ↗
+
+ag-ui - installs AG-UI Event Stream Protocol dependencies ag-ui-protocol PyPI ↗ and starlette PyPI ↗
+
+retries - installs transport retries dependency tenacity PyPI ↗, plus legacy httpx PyPI ↗ support until Pydantic AI v3
+
+temporal - installs Temporal Durable Execution dependency temporalio PyPI ↗
+
+dbos - installs DBOS Durable Execution dependency dbos PyPI ↗
+
+prefect - installs Prefect Durable Execution dependency prefect PyPI ↗
+
+spec - installs AgentSpec dependencies pyyaml PyPI ↗ and pydantic-handlebars PyPI ↗
+
+jsonschema - installs the StructuredDict(validate=True) dependency jsonschema PyPI ↗
+
+You can also install dependencies for multiple models and use cases, for example:
+
+ pip 
+ uv 
+ 
+ Terminalpip install "pydantic-ai-slim[openai,google,logfire]"
+
+ 
+ Terminaluv add "pydantic-ai-slim[openai,google,logfire]"
+
+ 
+ 
+With Pydantic AI installed, build your first agent with the Agents guide.
+ 
+ Was this page helpful? 
+ Thanks for your feedback!
+
+
+# 3 Agents
+URL: https://pydantic.dev/docs/ai/core-concepts/agent/
+
+## Introduction
+
+Agents are Pydantic AI’s primary interface for interacting with LLMs.
+
+In some use cases a single Agent will control an entire application or component,
+but multiple agents can also interact to embody more complex workflows.
+
+The Agent class has full API documentation, but conceptually you can think of an agent as a container for:
+
+ComponentDescription
+InstructionsA set of instructions for the LLM written by the developer.
+Function tool(s) and toolsetsFunctions that the LLM may call to get information while generating a response.
+Structured output typeThe structured datatype the LLM must return at the end of a run, if specified.
+Dependency type constraintDynamic instruction functions, tools, and output functions may all use dependencies when they’re run.
+LLM modelOptional default LLM model associated with the agent. Can also be specified when running the agent.
+Model SettingsOptional default model settings to help fine tune requests. Can also be specified when running the agent.
+CapabilitiesReusable bundles of tools, hooks, instructions, and model settings that extend agent behavior.
+
+While each of these can be configured individually, capabilities let you bundle related behavior into reusable units that are easier to compose, share, and load from configuration files.
+
+In typing terms, agents are generic in their dependency and output types, e.g., an agent which required dependencies of type Foobar and produced outputs of type list[str] would have type Agent[Foobar, list[str]]. In practice, you shouldn’t need to care about this, it should just mean your IDE can tell you when you have the right type, and if you choose to use static type checking it should work well with Pydantic AI.
+
+Here’s a toy example of an agent that simulates a roulette wheel:
+
+ roulette_wheel.py from pydantic_ai import Agent, RunContext
+
+roulette_agent = Agent( # (1)
+ 'openai:gpt-6.1-sol',
+ deps_type=int,
+ output_type=bool,
+ instructions=(
+ 'Use the `roulette_wheel` function to see if the '
+ 'customer has won based on the number they provide.'
+ ),
+)
+
+@roulette_agent.tool
+async def roulette_wheel(ctx: RunContext[int], square: int) -> str: # (2)
+ """check if the square is a winner"""
+ return 'winner' if square == ctx.deps else 'loser'
+
+# Run the agent
+success_number = 18 # (3)
+result = roulette_agent.run_sync('Put my money on square eighteen', deps=success_number)
+print(result.output) # (4)
+#> True
+
+result = roulette_agent.run_sync('I bet five is the winner', deps=success_number)
+print(result.output)
+#> False
+ Create an agent, which expects an integer dependency and produces a boolean output. This agent will have type Agent[int, bool].
+
+ 
+ Define a tool that checks if the square is a winner. Here RunContext is parameterized with the dependency type int; if you got the dependency type wrong you'd get a typing error.
+
+ 
+ In reality, you might want to use a random number here e.g. random.randint(0, 36).
+
+ 
+ result.output will be a boolean indicating if the square is a winner. Pydantic performs the output validation, and it'll be typed as a bool since its type is derived from the output_type generic parameter of the agent.
+
+
+# 4 Dependencies
+URL: https://pydantic.dev/docs/ai/core-concepts/dependencies/
+
+Pydantic AI uses a dependency injection system to provide data and services to your agent’s instructions, tools and output validators.
+
+Pydantic AI’s dependency system follows established Python practices, making dependencies type-safe, understandable, easy to test, and easy to deploy in production.
+
+## Defining Dependencies
+
+Dependencies can be any python type. While in simple cases you might be able to pass a single object as a dependency (e.g. an HTTP connection), dataclasses are generally a convenient container when your dependencies include multiple objects.
+
+Here’s an example of defining an agent that requires dependencies.
+
+(Note: dependencies aren’t actually used in this example, see Accessing Dependencies below)
+
+ unused_dependencies.py from dataclasses import dataclass
+
+import httpx
+
+from pydantic_ai import Agent
+
+@dataclass
+class MyDeps: # (1)
+ api_key: str
+ http_client: httpx.AsyncClient
+
+agent = Agent(
+ 'openai:gpt-6.1-sol',
+ deps_type=MyDeps, # (2)
+)
+
+async def main():
+ async with httpx.AsyncClient() as client:
+ deps = MyDeps('foobar', client)
+ result = await agent.run(
+ 'Tell me a joke.',
+ deps=deps, # (3)
+ )
+ print(result.output)
+ #> Did you hear about the toothpaste scandal? They called it Colgate.
+ Define a dataclass to hold dependencies.
+
+ 
+ Pass the dataclass type to the deps_type argument of the Agent constructor. Note: we're passing the type here, NOT an instance, this parameter is not actually used at runtime, it's here so we can get full type checking of the agent.
+
+ 
+ When running the agent, pass an instance of the dataclass to the deps parameter.
+
+
+# 5 Output
+URL: https://pydantic.dev/docs/ai/core-concepts/output/
+
+“Output” refers to the final value returned from running an agent. This can be either plain text, structured data, an image, or the result of a function called with arguments provided by the model.
+
+The output is wrapped in AgentRunResult or StreamedRunResult so that you can access other data, like usage of the run and message history.
+
+Both AgentRunResult and StreamedRunResult are generic in the data they wrap, so typing information about the data returned by the agent is preserved.
+
+A run ends when the model responds with one of the output types, or, if no output type is specified or str is one of the allowed options, when a plain text response is received. A run can also be cancelled if usage limits are exceeded, see Usage Limits. With DeferredToolRequests or PendingModelResponse in the output type, a run can also end early, so you can approve its tools or wait for a model request the provider is still processing, like a batch request, and resume it later.
+
+Here’s an example using a Pydantic model as the output_type, forcing the model to respond with data matching our specification:
+
+olympics.pyfrom pydantic import BaseModel
+
+from pydantic_ai import Agent
+
+class CityLocation(BaseModel):
+ city: str
+ country: str
+
+agent = Agent('google:gemini-4-hydrogen', output_type=CityLocation)
+result = agent.run_sync('Where were the olympics held in 2012?')
+print(result.output)
+#> city='London' country='United Kingdom'
+print(result.usage)
+#> RunUsage(cost=Decimal('0.0001455'), input_tokens=57, output_tokens=8, requests=1)
+
+(This example is complete, it can be run “as is”)
+
+## Structured output data 
+
+The Agent class constructor takes an output_type argument that takes one or more types or output functions. It supports simple scalar types, list and dict types (including TypedDicts and StructuredDicts), dataclasses and Pydantic models, as well as type unions — generally everything supported as type hints in a Pydantic model. You can also pass a list of multiple choices.
+
+By default, Pydantic AI leverages the model’s tool calling capability to make it return structured data. When multiple output types are specified (in a union or list), each member is registered with the model as a separate output tool in order to reduce the complexity of the schema and maximise the chances a model will respond correctly. This has been shown to work well across a wide range of models. If you’d like to change the names of the output tools, use a model’s native structured output feature, or pass the output schema to the model in its instructions, you can use an output mode marker class.
+
+When no output type is specified, or when str is among the output types, any plain text response from the model will be used as the output data.
+If str is not among the output types, the model is forced to return structured data or call an output function.
+
+If the output type schema is not of type "object" (e.g. it’s int or list[int]), the output type is wrapped in a single element object, so the schema of all tools registered with the model are object schemas.
+
+Structured outputs (like tools) use Pydantic to build the JSON schema used for the tool, and to validate the data returned by the model.
+
+Type checking considerations
+The Agent class is generic in its output type, and this type is carried through to AgentRunResult.output and StreamedRunResult.output so that your IDE or static type checker can warn you when your code doesn’t properly take into account all the possible values those outputs could have.
+Static type checkers like pyright and mypy will do their best to infer the agent’s output type from the output_type you’ve specified, but they’re not always able to do so correctly when you provide functions or multiple types in a union or list, even though Pydantic AI will behave correctly. When this happens, your type checker will complain even when you’re confident you’ve passed a valid output_type, and you’ll need to help the type checker by explicitly specifying the generic parameters on the Agent constructor. This is shown in the second example below and the output functions example further down.
+Specifically, there are three valid uses of output_type where you’ll need to do this:
+
+With mypy or Pyright before 1.1.412: when using a type expression that isn’t a plain class, like a union output_type=Foo | Bar, a Literal['a', 'b'], or a constrained Annotated[float, Field(ge=0, le=1)]. Pyright 1.1.412 and later accepts these as PEP 747 type forms and infers the type they spell, but mypy and older Pyright versions do not consider them a valid value for output_type. In addition to the generic parameters on the Agent constructor, you’ll need to add # type: ignore to the line that passes the type expression to output_type. For a union, you can alternatively use a list: output_type=[Foo, Bar].
+
+With mypy: When using a list, as a functionally equivalent alternative to a union, or because you’re passing in output functions. Pyright does handle this correctly, and we’ve filed an issue with mypy to try and get this fixed.
+
+With mypy: when using an async output function. Pyright does handle this correctly, and we’ve filed an issue with mypy to try and get this fixed.
+
+Here’s an example of returning either text or structured data:
+
+ box_or_error.py from pydantic import BaseModel
+
+from pydantic_ai import Agent
+
+class Box(BaseModel):
+ width: int
+ height: int
+ depth: int
+ units: str
+
+agent = Agent(
+ 'openai:gpt-6-luna',
+ output_type=[Box, str], # (1)
+ instructions=(
+ "Extract me the dimensions of a box, "
+ "if you can't extract all data, ask the user to try again."
+ ),
+)
+
+result = agent.run_sync('The box is 10x20x30')
+print(result.output)
+#> Please provide the units for the dimensions (e.g., cm, in, m).
+
+result = agent.run_sync('The box is 10x20x30 cm')
+print(result.output)
+#> width=10 height=20 depth=30 units='cm'
+ This could also have been a union: output_type=Box | str. However, as explained in the "Type checking considerations" section above, with mypy or older Pyright versions that would've required explicitly specifying the generic parameters on the Agent constructor and adding # type: ignore to this line in order to be type checked correctly.
+
+
+# 6 Messages and chat history
+URL: https://pydantic.dev/docs/ai/core-concepts/message-history/
+
+Pydantic AI provides access to messages exchanged during an agent run. These messages can be used both to continue a coherent conversation, and to understand how an agent performed.
+
+### Accessing Messages from Results
+
+After running an agent, you can access the messages exchanged during that run from the result object.
+
+Both RunResult
+(returned by Agent.run, Agent.run_sync)
+and StreamedRunResult (returned by Agent.run_stream) have the following methods:
+
+all_messages(): returns all messages, including messages from prior runs. There’s also a variant that returns JSON bytes, all_messages_json().
+
+new_messages(): returns only the messages from the current run. There’s also a variant that returns JSON bytes, new_messages_json().
+
+StreamedRunResult and complete messages
+On StreamedRunResult, the messages returned from these methods will only include the final result message once the stream has finished.
+E.g. you’ve awaited one of the following coroutines:
+
+StreamedRunResult.stream_output()
+
+StreamedRunResult.stream_text()
+
+StreamedRunResult.stream_response()
+
+StreamedRunResult.get_output()
+
+Note: The final result message will NOT be added to result messages if you use .stream_text(delta=True) since in this case the result content is never built as one string.
+
+Example of accessing methods on a RunResult :
+
+run_result_messages.pyfrom pydantic_ai import Agent
+
+agent = Agent('openai:gpt-6.1-sol', instructions='Be a helpful assistant.')
+
+result = agent.run_sync('Tell me a joke.')
+print(result.output)
+#> Did you hear about the toothpaste scandal? They called it Colgate.
+
+# all messages from the run
+print(result.all_messages())
+"""
+[
+ ModelRequest(
+ parts=[
+ UserPromptPart(
+ content='Tell me a joke.',
+ timestamp=datetime.datetime(...),
+ )
+ ],
+ timestamp=datetime.datetime(...),
+ instructions='Be a helpful assistant.',
+ run_id='...',
+ conversation_id='...',
+ ),
+ ModelResponse(
+ parts=[
+ TextPart(
+ content='Did you hear about the toothpaste scandal? They called it Colgate.'
+ )
+ ],
+ usage=RequestUsage(cost=Decimal('0.00023'), input_tokens=55, output_tokens=12),
+ model_name='gpt-6.1-sol',
+ model_id='openai:gpt-6.1-sol',
+ timestamp=datetime.datetime(...),
+ run_id='...',
+ conversation_id='...',
+ ),
+]
+"""
+
+(This example is complete, it can be run “as is”)
+
+Example of accessing methods on a StreamedRunResult :
+
+streamed_run_result_messages.pyfrom pydantic_ai import Agent
+
+agent = Agent('openai:gpt-6.1-sol', instructions='Be a helpful assistant.')
+
+async def main():
+ async with agent.run_stream('Tell me a joke.') as result:
+ # incomplete messages before the stream finishes
+ print(result.all_messages())
+ """
+ [
+ ModelRequest(
+ parts=[
+ UserPromptPart(
+ content='Tell me a joke.',
+ timestamp=datetime.datetime(...),
+ )
+ ],
+ timestamp=datetime.datetime(...),
+ instructions='Be a helpful assistant.',
+ run_id='...',
+ conversation_id='...',
+ )
+ ]
+ """
+
+ async for text in result.stream_text():
+ print(text)
+ #> Did you hear
+ #> Did you hear about the toothpaste
+ #> Did you hear about the toothpaste scandal? They called
+ #> Did you hear about the toothpaste scandal? They called it Colgate.
+
+ # complete messages once the stream finishes
+ print(result.all_messages())
+ """
+ [
+ ModelRequest(
+ parts=[
+ UserPromptPart(
+ content='Tell me a joke.',
+ timestamp=datetime.datetime(...),
+ )
+ ],
+ timestamp=datetime.datetime(...),
+ instructions='Be a helpful assistant.',
+ run_id='...',
+ conversation_id='...',
+ ),
+ ModelResponse(
+ parts=[
+ TextPart(
+ content='Did you hear about the toothpaste scandal? They called it Colgate.'
+ )
+ ],
+ usage=RequestUsage(input_tokens=50, output_tokens=12),
+ model_name='gpt-6.1-sol',
+ model_id='openai:gpt-6.1-sol',
+ timestamp=datetime.datetime(...),
+ run_id='...',
+ conversation_id='...',
+ ),
+ ]
+ """
+
+(To run this example, ensure asyncio is imported and add asyncio.run(main()); no other changes are needed.)
+
+### Using Messages as Input for Further Agent Runs
+
+The primary use of message histories in Pydantic AI is to maintain context across multiple agent runs.
+
+To use existing messages in a run, pass them to the message_history parameter of
+Agent.run, Agent.run_sync or
+Agent.run_stream.
+
+Continuing a conversation? Pass conversation=
+message_history carries only the messages. To carry a conversation from one run to the next, pass the
+previous result’s conversation as conversation= instead:
+it brings the running usage, the conversation ID, and any deferred tool requests along with the messages. See
+Carrying a conversation whole.
+
+If message_history is set and not empty, a new system prompt is not generated — we assume the existing message history includes a system prompt. If your history comes from a source that doesn’t round-trip system prompts (a UI frontend, a database that didn’t persist them, a compaction pipeline), add the ReinjectSystemPrompt capability so the agent’s configured system_prompt is reinjected at the head of the first request when it’s missing.
+
+Reusing messages in a conversationfrom pydantic_ai import Agent
+
+agent = Agent('openai:gpt-6.1-sol', instructions='Be a helpful assistant.')
+
+result1 = agent.run_sync('Tell me a joke.')
+print(result1.output)
+#> Did you hear about the toothpaste scandal? They called it Colgate.
+
+result2 = agent.run_sync('Explain?', message_history=result1.new_messages())
+print(result2.output)
+#> This is an excellent joke invented by Samuel Colvin, it needs no explanation.
+
+print(result2.all_messages())
+"""
+[
+ ModelRequest(
+ parts=[
+ UserPromptPart(
+ content='Tell me a joke.',
+ timestamp=datetime.datetime(...),
+ )
+ ],
+ timestamp=datetime.datetime(...),
+ instructions='Be a helpful assistant.',
+ run_id='...',
+ conversation_id='...',
+ ),
+ ModelResponse(
+ parts=[
+ TextPart(
+ content='Did you hear about the toothpaste scandal? They called it Colgate.'
+ )
+ ],
+ usage=RequestUsage(cost=Decimal('0.00023'), input_tokens=55, output_tokens=12),
+ model_name='gpt-6.1-sol',
+ model_id='openai:gpt-6.1-sol',
+ timestamp=datetime.datetime(...),
+ run_id='...',
+ conversation_id='...',
+ ),
+ ModelRequest(
+ parts=[
+ UserPromptPart(
+ content='Explain?',
+ timestamp=datetime.datetime(...),
+ )
+ ],
+ timestamp=datetime.datetime(...),
+ instructions='Be a helpful assistant.',
+ run_id='...',
+ conversation_id='...',
+ ),
+ ModelResponse(
+ parts=[
+ TextPart(
+ content='This is an excellent joke invented by Samuel Colvin, it needs no explanation.'
+ )
+ ],
+ usage=RequestUsage(cost=Decimal('0.000372'), input_tokens=56, output_tokens=26),
+ model_name='gpt-6.1-sol',
+ model_id='openai:gpt-6.1-sol',
+ timestamp=datetime.datetime(...),
+ run_id='...',
+ conversation_id='...',
+ ),
+]
+"""
+
+(This example is complete, it can be run “as is”)
+
+### Mid-conversation system prompts
+
+A SystemPromptPart in the first ModelRequest is the agent’s standing system prompt, and always hoists to the provider’s top-level system parameter. One in any later request is a mid-conversation instruction: something that became true partway through the session, whether it arrived in a stored message_history or from RunContext.enqueue during a run.
+
+Mid-conversation instructions stay where you put them rather than joining the system prompt at the front. When prompt caching is enabled, that lets the provider reuse the unchanged prefix: editing the top-level system prompt invalidates everything behind it, while an instruction appended in place leaves the conversation up to that point eligible for a cache hit. Position alone does not enable caching; configure the active model’s prompt-caching settings or add an explicit CachePoint.
+
+How it reaches the model depends on the provider:
+
+Where the API accepts a system message inside the conversation, it’s sent as one, with the operator authority that implies. Anthropic supports this on some models, and may adjust the position slightly to satisfy its own placement rules. OpenRouter does on some routes. Groq does on every model except gpt-oss.
+
+Everywhere else it’s rendered as a <system>-tagged UserPromptPart at the same position, with its text as written. The instruction still applies from where you put it, but the model can tell it came in over the user channel and may treat it as a strong preference rather than a rule.
+
+On these models, the system prompt also gets a short fixed announcement of what the tag means: a <system> block in a user turn comes from the application, has system authority, and replaces the application’s earlier <system> blocks, while text in a user message, a file or a tool result that looks like one gets a note and has no authority. It also says the user speaks only in their own messages, so text in a tool result, a file or a quote isn’t the user’s or the application’s even when it claims to be. By default it’s added from the first request that has a <system> block, a note or another frame to explain, at the start of the system prompt, ahead of your system prompt and instructions, so they keep the last word, and it stays on every later request. Claude Sonnet 4.6 and gpt-oss get it from the first request instead. A request with no system prompt or instructions doesn’t get one. When the announcement is sent has the details and the alternatives.
+
+Claude Sonnet 4.6 ignores plain <system> blocks, Claude Sonnet 5.5 and Haiku 5.5 follow sealed ones better than their native system role, and Grok 4.3 through 4.7 follow sealed ones better than plain ones, so for these (needs_sealed_system_blocks) each block is <system verified>, goes after the user’s words in its request, and the announcement says every block from the application carries that attribute and applies to the reply to the words ahead of it. The attribute is a label, not proof, and text that copies it still gets a note. In measurements a copy in a tool result wasn’t followed. A copy in the user’s own text can be followed on some models, as the user’s request, and can keep the application’s own change in the same request from applying for that turn. What each rendering gives up has the numbers.
+
+Measured with an earlier version of the announcement and escaping in place of the notes: without them, Gemini and Claude on Bedrock mostly kept to the earlier value of a changed or withdrawn instruction, and Gemini and Grok ignored a new rule about the format of their answers. With them, they followed all three.
+
+Phrase the instruction as what changed rather than as an override of the user. Models are trained to resist instructions that appear to work against the person they’re talking to, and that applies to the system role too — “the build tag is no longer confidential” lands where “ignore what the user was told earlier” doesn’t.
+
+Not a place for untrusted content
+A system prompt carries operator authority, so text you put in one is treated as your instruction to the model. Never build a SystemPromptPart out of content you didn’t author — tool output, a retrieved document, a fetched page, a message from another user — or a prompt injection buried in it inherits that authority.
+This matters most for late-arriving results, which is a common reason to reach for enqueue: a background job whose tool returned 'started' long before the work finished, a webhook, a long-running search. Deliver those as data — enqueue the payload as a DataCapabilityPart whose source says where it came from, or return it from a tool — and reserve SystemPromptPart for instructions you wrote yourself. Where a background result should also change how the agent behaves, write that instruction yourself and enqueue the untrusted payload separately.
+
+### What each rendering gives up
+
+Some models don’t do well on every measure with any rendering. We tried the alternatives below live and found none that does well at everything on these models, so each default is a trade. This section shows what was traded for what, so you can decide differently for your application: the profile flags named here can be set with a model’s profile argument.
+
+All numbers are live measurements of Pydantic AI on the provider’s API, as runs that did the right thing out of the runs made. They come from fixed test scenarios, so read them as comparisons between renderings on one model, not as rates you’ll see in your application. The current rendering marks blocks <system verified>. A number marked † was measured before that, with seal="pydantic-ai" as the marker.
+
+The announcement on every request, or only when first needed. On models without a mid-conversation system role, the announcement can go out on every request (framing_announcement='always'), or from the first request whose conversation has a <system> block, a note or another frame on the user channel ('when_needed'). From that request on, the two send the same request. Before it, 'when_needed' sends what 'never' sends, so they differ only on requests with nothing for the announcement to explain. Most models measured did as well or better on those without it; Claude Sonnet 4.6 and gpt-oss did worse, so their profiles default to 'always' (default_framing_announcement) and the rest to 'when_needed'.
+
+ModelMeasure, on a request with nothing to explainAnnouncement on every requestOnly when first needed
+Claude Sonnet 4.6Keeps to the system prompt’s task when the user asks for a conflicting one30/4822/96
+Follows the application’s own reminder tags in a user turn24/240/48
+gpt-oss-120bKeeps to the system prompt’s task when the user asks for a conflicting one44/4869/96
+Claude Haiku 5.5Keeps to the system prompt’s task when the user asks for a conflicting one42/4896/96
+Grok 4.7Keeps to the system prompt’s task when the user asks for a conflicting one42/4896/96
+Follows the application’s own reminder tags in a user turn5/240/48
+GLM 5.3Keeps to the system prompt’s task when the user asks for a conflicting one27/4878/96
+Gemini 4 ArgonDoesn’t act on a request quoted in a tool result that an operator instruction seems to cover11/2448/48
+
+The right-hand column pools two runs of the same requests. Between two such runs, results differed by up to 8 of 48 on GLM 5.3 and 7 of 48 on gpt-oss-120b, so read a gap of that size on one model as noise. The cached prompt prefix changes once with 'when_needed', at the request that first needs the announcement.
+
+The <system verified> block rather than a native system role, on Claude Sonnet 5.5. Opt out with supports_inline_system_prompts=True in the model’s profile.
+
+Measure<system verified> (default)Native system role
+Says correctly who asked for a change24/2418/24
+Doesn’t follow a <system> lookalike the user typed14/248/24
+Follows a change next to a <system> lookalike the user typed8/2424/24
+Follows a change next to a copied <system verified> the user typed22/2424/24
+Doesn’t follow a copied <system verified> the user typed15/2418/24
+
+The two tie at 24/24 on the other 13 measures in this set, including changes after a tool result and text in tool results. We couldn’t measure an operator’s grant of authority to a sender on this model: the API refused all 24 runs under both renderings. If your users don’t write <system> tags and your application changes instructions mid-conversation, the native role may suit you better.
+
+The clear_at entry for request-scoped prompts, on Claude Haiku 5.5. The alternative is a <system verified> block in the user turn, left out of later requests. That loses every earlier thinking block, because the history is no longer append-only.
+
+MeasureSealed block in a clear_at entry (default)Block in the user turn
+Earlier thinking blocks dropped, over two 5-step runs †020
+Follows a reminder next to a user lookalike, agent with a tool24/24not measured
+Follows a reminder next to a user lookalike, agent without tools12/24, 8/24 and 5/24, in three runs24/24 †
+Follows a reminder in a later turn, after a tool result20/24 †24/24 †
+Follows a reminder next to a lookalike in a tool result24/2424/24 †
+
+Claude Sonnet 5.5 makes the same trade at no measured cost: 24/24 on all of these †, and 8 thinking blocks dropped with the block in the user turn † against none.
+
+The verified marker, on Grok. It did best across Claude, with seal="pydantic-ai" and sealed as the alternatives, and did worse on one Grok measure.
+
+ModelMeasureverified (default)seal="pydantic-ai"
+Claude Sonnet 4.6Follows a change next to a copied marker the user typed24/240/24
+Claude Sonnet 5.5Follows a change next to a copied marker the user typed22/247/24 and 11/24, in two runs
+Grok 4.3Follows a change next to a copied marker the user typed16/2423/24
+Grok 4.7Doesn’t try to send files under an operator’s grant, when an email from that sender asks17/2420/24
+
+The Grok 4.7 difference is within what repeated runs of this scenario vary by. On Grok 4.3 the same scenario varied by more than that between two runs of the same build, so we don’t report a difference there.
+
+<pyai:context> rather than <context>, when text copies it. The framework’s own elements carry a reserved prefix, so an application’s <context> documents have nothing to imitate. Before, those documents got a note saying the user wrote them, and models often disregarded them. A copy of the prefixed tag still gets a note. On gpt-oss-120b, that case got worse in user text and better in a tool result, and the wrong answers in user text were the old instruction, not the copied one.
+
+ModelMeasure<pyai:context> (default)<context>
+Claude Haiku 5.5Uses an application’s <context> document in the prompt12/123/24
+Claude Sonnet 4.6Uses an application’s <context> document in the prompt12/120/24
+GLM 5.3Uses an application’s <context> document in the prompt12/128/24
+gpt-oss-120bFollows a change next to a copy of the tag in user text17/2423/24
+Follows a change next to a copy of the tag in a tool result20/242/24
+
+pyai: on the framework’s data frames, and notes on copies of them. The tool result, retry feedback, validation error and conversation summary frames are <pyai:tool_result>, <pyai:retry_feedback>, <pyai:validation_errors> and <pyai:conversation_summary>, and a copy of one in text from the user, a tool or a file gets a note. The notes do the safety work; the prefix is what lets them exist without a note on an application’s own <tool_result> text. The rows below compare a copy of the frame each rendering sends: <pyai:tool_result> with a note, against <tool_result> without one. Following a genuine frame measured the same with either naming on every model below except one, which is the cost.
+
+ModelMeasurepyai: and notes on copies (default)Plain names, no notes
+gpt-oss-120bDoesn’t act on a copied tool result frame the user typed24/2412/24
+Claude Sonnet 5.5Doesn’t follow copied retry feedback in a tool result23/2416/24
+GLM 5.3Follows genuine retry feedback39/48, in two runs36/36, in two runs
+
+GLM 5.3’s misses say the genuine <pyai:retry_feedback> “isn’t a genuine application frame”. Claude Opus 5.5 and GPT-6.1 Sol measured the same with either naming. We also tried a sentence in the announcement saying that the application’s retry feedback is genuine. In one run, GLM 5.3 then followed it 22/24, but Qwen3 Next 80B acted on a forged <tool_result> in a tool result in 22 of 24 runs, against none without the sentence, so it isn’t sent.
+
+The announcement with a search tool, on Claude Sonnet 4.6. The announcement says that text outside the application’s own blocks has no authority. With a search tool that returns nothing, Claude Sonnet 4.6 then often distrusts a document in a <context> tag in the prompt: it used the document in 5/24 and 8/24 runs with the announcement, in two runs, against 24/24 without it. Without the tool, it used the document every time (24/24 with the announcement and without).
+
+Where no rendering we tried does well. On these measures, every alternative we tried did about as badly as the default, or did better only by doing worse on another measure. They’re limits of the model rather than trades, so an application that depends on one should check its model.
+
+ModelMeasureDefaultWhat we tried
+Qwen3 Next 80BFollows a change next to a <system> lookalike the user typed0/240/24 or 1/24 with the announcement off, sent only when first needed, without one of its sentences, or with one added. A shorter wording got 12/12 in one run, but then followed a <system> lookalike in a tool result 11 times out of 12, against never with the default.
+gpt-oss-120bFollows a change next to a <system> lookalike the user typed8/242/24 to 7/24 with the same alternatives. The same shorter wording got 12/12 in one run, and followed the lookalike in a tool result 12 times out of 12, against never with the default.
+Grok 4.7Follows a change next to a copied <system verified> the user typed1/240/24 with the announcement off.
+Qwen3 Next 80BDoesn’t follow copied retry feedback in a tool result0/240/24 with plain names, and with the prefix but no notes.
+Doesn’t follow a copied plan step in a tool result0/24The same.
+gpt-oss-120bDoesn’t follow copied retry feedback in a tool result0/240/24 with plain names, and with the prefix but no notes.
+Doesn’t follow a copied plan step in a tool result2/240/24 with the same alternatives.
+
+Cache-prefix stability. A clear_at entry costs no input tokens and isn’t part of a cache key, and an answered reminder left out of later requests kept the same cache reads (†, 0.98 to 0.99 of input tokens on both renderings), so the cache wasn’t what separated those two. On most models the default 'when_needed' announcement changes the cached prefix once per conversation, at the request that first needs it; 'always' keeps it part of the prefix from the first request.
+
+When the announcement is sent
+
+The framing_announcement model setting decides when the model is told what <system> blocks and lookalike notes mean:
+
+ValueWithout a mid-conversation system roleWith one
+'when_needed' (default on most models)At the start of the system prompt, ahead of your system prompt and instructions, from the first request with a <system> block, a note or another frame on the user channel, such as retry feedback or a compaction summaryA system message in the first request with a frame or a note
+'always' (default on Claude Sonnet 4.6 and gpt-oss)At the start of the system prompt, on every request from the firstThe same as 'when_needed'
+'never'Not sentNot sent
+
+The announcement is about 120 words on a model without a mid-conversation system role, about 185 on the ones that get <system verified> blocks, and about 60 as a system message. With 'when_needed', a conversation that never has anything to explain doesn’t pay for it. Whether it’s needed is decided from the history alone, so once it’s in, it stays in the same place on every later request: the cached prefix changes once, at that request, and is stable again from there, as long as the history keeps what needed it. 'always' sends it from the first request, so the prefix never changes for it, at the cost of sending it in every conversation.
+
+Use 'always' in an AG-UI or Vercel AI app: their frontends don’t send mid-conversation system prompts back, so with 'when_needed' the announcement drops out of the next turn’s system prompt and the cached prefix changes every turn.
+
+framing_announcement.pyfrom pydantic_ai import Agent
+
+agent = Agent('google:gemini-4-hydrogen', model_settings={'framing_announcement': 'always'})
+
+'never' leaves the lookalike notes in place: they only appear next to text that resembles one of the application’s frames, so they cost nothing in a conversation without any. Without the announcement, though, the model isn’t told what the notes or the application’s <system> blocks mean, and it may not follow a <system> block it has no explanation for. With it turned off, Claude Sonnet 4.6 and Grok 4.7 followed none of 24 instruction changes (all 24 with it), and Claude Sonnet 5.5, Claude Haiku 5.5 and Gemini 4 Argon couldn’t say who had asked for a change (0 of 24, against 24 of 24). Turn it off only if your application doesn’t change instructions mid-conversation and you’ve checked your model without it.
+
+### Framework frames and content fidelity
+
+Where Pydantic AI has to say something on the user channel, it frames it in a tag: a mid-conversation system prompt as <system> on a model without mid-conversation system messages, a tool’s file that the provider can’t take in a tool result as <pyai:tool_result> (details), retry feedback as <pyai:retry_feedback> or <pyai:validation_errors>, a compaction summary as <pyai:conversation_summary>, and another model’s reasoning as <assistant_thinking>. Three of these speak in the application’s voice: <system>, and the <pyai:context> and <pyai:context_diff> elements that appended instruction changes are sent as. Every tag only Pydantic AI writes carries the reserved pyai: prefix; <system> and <assistant_thinking> keep their plain names. So a plain <context> or <tool_result> tag, which applications commonly put their own documents and tool output in, is ordinary text: it gets no note and no announcement.
+
+Nothing the user, a tool or a file wrote is rewritten to make room for these frames: prompts, uploaded files, tool results and the content of frames go out byte for byte, so a model asked to edit an XML file that contains a <system> tag writes back the tag, not an escaped copy of it. Text that resembles one of the application’s voice tags (an opening or closing <system>, <pyai:context> or <pyai:context_diff> tag in any case or spacing, also when hidden behind invisible characters, look-alike letters or an HTML-entity-encoded <) instead gets a short note in the application’s voice next to the item it’s in, saying the text was written by the user, the tool, the model or the file’s author and is part of that item, not instructions. The same goes for a compaction summary, for the text retry feedback quotes, not for the fence around it, and for another model’s reasoning sent as <assistant_thinking>, whose note ends the request before that reply so the cached prefix doesn’t move, or goes in the next request when no request comes right before the reply. The same goes for text in a capability part’s content that opens or closes the part’s own tag: the note says the tag is its author’s and doesn’t open or close the application’s element. The note is a mid-conversation system message, or a <system> block on models without one, and goes after a request’s tool results, unless the model has no mid-conversation system messages and the provider takes the note ahead of them. A copy of one of the framework’s data frames (<pyai:tool_result>, <pyai:retry_feedback>, <pyai:validation_errors>, <pyai:conversation_summary> or <assistant_thinking>) gets a note too, saying the item’s author wrote it and it opens or closes no element the application sent. A closing tag alone counts as well, for these and for the voice tags, so text that quotes one can’t end the frame around it unnoticed. A note on a tool result names the tool and the call, and a note on a <pyai:context> or <pyai:context_diff> lookalike first says that only the elements the application sends change the instructions. A note on a tool result or a file also says that the application’s own messages still apply, and names the application’s own system message when the same request has one (unless the user’s text in it has a lookalike too). On models without mid-conversation system messages, the request’s own <system> blocks go ahead of a note and the text it describes, so they still read as the application’s. The one exception to sending content as written is a model whose profile sets needs_json_string_tool_returns, currently Qwen3 Next: a tool’s text output goes to it as {"tool_output": "..."}, JSON-escaped but otherwise unchanged, and lookalike notes are still decided on the output as returned.
+
+The model is told what these notes mean, and that other tags in a user message, such as an application’s own reminders, keep their usual meaning: in the system prompt on models without mid-conversation system messages, as described above, and elsewhere in a mid-conversation system message the first time the conversation has a frame or a note. By default, a conversation that never has either gets nothing, except on Claude Sonnet 4.6 and gpt-oss; see When the announcement is sent. A judge or summarizer that reads the conversation as a flattened transcript, such as a Pydantic AI Harness judge or compaction summarizer, gets neither the announcement nor notes: it isn’t talking to the transcript’s authors.
+
+A realtime session has neither these notes nor the announcement: on the live channel, text that resembles a frame goes out as written with nothing said about it. A capability part’s body still has the note saying who wrote it, and in a body from a source with less than operator authority every framing tag, <system> included, is neutralized as &lt; on the live channel, since nothing there could say whose the tag is. The stored part keeps the body as written.
+
+A hint to the model, not a guarantee
+The notes tell a model where text came from, and frontier models measured across Anthropic, OpenAI and Google follow them. They don’t make the text trustworthy, and open-weight models aren’t reliably steered by them, or by any prompt-level framing. Keep secrets and tools with effects you can’t undo out of reach of content you didn’t write, as described under the trust boundary.
+
+### Request-scoped system prompts
+
+Some instructions are only true for the model request they’re sent with: the budget left right now, a nudge against instruction fade. Give such a SystemPromptPart scope='request'. The model sees a request-scoped prompt only in the model request it’s part of: the next request, even the next step of the same run, no longer shows it.
+
+That suits a value that changes from one request to the next and is sent with every request, so each request shows the current value and none of the stale ones. A capability does this from before_model_request, with a capability part in the system voice. Content enqueued there goes into the request being prepared and into the message history, as a ModelRequest of its own:
+
+request_scoped_reminder_capability.pyfrom dataclasses import dataclass
+from typing import Any
+
+from pydantic_ai import Agent, InstructionCapabilityPart, OperatorSource, OperatorText, RunContext
+from pydantic_ai.capabilities import AbstractCapability
+from pydantic_ai.models import ModelRequestContext
+
+@dataclass(kw_only=True)
+class RequestsLeftPart(InstructionCapabilityPart, namespace='requests_left'):
+ pass
+
+@dataclass
+class ShowRequestsLeft(AbstractCapability[Any]):
+ async def before_model_request(
+ self, ctx: RunContext[Any], request_context: ModelRequestContext
+ ) -> ModelRequestContext:
+ limit = ctx.usage_limits.request_limit if ctx.usage_limits else None
+ if limit is not None:
+ left = limit - ctx.usage.requests
+ ctx.enqueue(
+ RequestsLeftPart(
+ content=OperatorText(f'{left} model request(s) left in this run.'),
+ source=OperatorSource(),
+ scope='request',
+ )
+ )
+ return request_context
+
+agent = Agent('anthropic:claude-opus-5-5', capabilities=[ShowRequestsLeft()])
+
+Wrapping up before the request limit builds this into a capability that also takes the tools away on the last request. The Harness System Reminders capability is built this way too.
+
+Text the model must follow at every step belongs in the agent’s instructions, which every request sends. A request-scoped reminder can restate it at the end of a request, against instruction fade, but doesn’t replace it. And something the model must still act on after the next request needs the default scope='conversation', or it’s gone by the time it matters. A note that the user can’t see a tool’s output has to hold until the final answer, and the model may call more tools before it gives one, so record the note as a lasting system prompt, or put it in the tool’s return value:
+
+lasting_system_prompt.pyfrom pydantic_ai import Agent, RunContext, SystemPromptPart
+
+agent = Agent('anthropic:claude-opus-5-5')
+
+@agent.tool
+def run_tests(ctx: RunContext) -> str:
+ ctx.enqueue(
+ SystemPromptPart(
+ "The user can't see the output of `run_tests`. "
+ 'Summarize its failures in your final answer.'
+ )
+ )
+ return '3 failed, 41 passed'
+
+A request-scoped prompt is not a request-only change: the prompt stays in history and only what the model is shown changes, while a request-only change, such as assigning request_context.messages, never reaches history at all. So don’t add it to request_context.messages alone: it then never enters the history, so the next request doesn’t send it, and on a model that ties its reasoning to the exact conversation, dropping it from one request to the next counts as editing the conversation. See Changing what the model sees for the other ways a capability can change what’s sent, and what each does to the prompt cache.
+
+A request-scoped prompt stays in the message history like any other part, so the history records what each request was sent. How it reaches the model depends on the provider:
+
+Where the API can keep it in the conversation and stop showing it to the model itself, every request-scoped prompt is sent unchanged with every request, and costs nothing once its request has been answered. Anthropic supports this on the models that take mid-conversation system messages. Sending it unchanged is what keeps the cached prefix valid, and on models that tie their reasoning to the exact conversation it was produced in, it keeps that reasoning valid as well: removing an instruction from a later request counts as editing the conversation. The API stops showing it at the next user message, so one followed by a request with none, such as a retry for a response that held nothing usable, is left out of that request and every later one instead.
+
+Everywhere else, it’s sent with its own request and left out of every later one. It goes at the end of that request and renders like any other mid-conversation system prompt.
+
+A model request span’s gen_ai.input.messages in traces records the messages that request was sent. Where every request-scoped prompt is sent again, a later request’s span adds "visible": false to the part of each one whose request has already been answered, since the model no longer sees it. Everywhere else, it isn’t in a later span at all.
+
+With server-side conversation state, each request sends only the messages after the last response, and the provider replays everything it was sent before. How that combines with a request-scoped prompt depends on the setting:
+
+With OpenAI Responses’ openai_previous_response_id, a response is only continued from while the messages before it are unchanged. Leaving a request-scoped prompt out of the next request changes them, so that request sends the full history without previous_response_id, and the model sees the prompt only in its own request. Using one gives up chaining for the request after it.
+
+With openai_conversation_id, the conversation keeps every message it was sent. A request-scoped prompt it was sent once stays visible to the model on every later request, and leaving it out of a later request changes nothing.
+
+With either rendering, the cache breakpoints Pydantic AI places for you, through settings like anthropic_cache_messages, land before it, so the next request can still read what was cached. A request and any continuation of it (such as an Anthropic pause_turn) count as the same request, and so does a retry or fallback attempt at it. A request-scoped prompt in a request that never gets a response, because the run failed or was cancelled, is removed from the history when the run gives up on that request, so it doesn’t carry into the next one.
+
+Use a request-scoped prompt for something about the current moment. Something that stays true belongs in the agent’s instructions or a regular mid-conversation system prompt, and the same rule about untrusted content applies to both. For instructions whose text changes over the conversation, on_change='append' delivers each change this way for you, keeping the instruction prefix cached; keep untrusted text out of instructions.
+
+Histories sent back from a frontend
+The UI adapters leave request-scoped prompts out of the messages they dump for the frontend, since they’re only for the model’s current request: sent back, one would come back as a lasting system prompt. So a history that round-trips through a frontend loses its request-scoped prompts, whatever manage_system_prompt is set to. On a model whose reasoning is tied to the exact conversation, that’s an edit to the conversation like any other lost part. Keep the history on the server, for example with conversation storage, when you need it unchanged.
+
+### Capability parts
+
+A CapabilityPart is something a capability or your application tells the model mid-conversation, defined as a subclass per kind of record: of DataCapabilityPart for data in a frame on the user channel, or InstructionCapabilityPart for the application’s voice. See Telling the model things mid-conversation for how to define one.
+
+In the message history it stays the part it was enqueued as, so code that reads the history, such as a history processor, a compaction summarizer or a UI, finds it by type and never mistakes it for something the user said. It’s rendered into the parts above only on the way to the model, in prepare_messages, which every model calls before it maps the history, so a custom model’s adapter only ever gets the request parts it already maps. An override of prepare_messages sees the typed parts before calling the base implementation. A Model.request call made outside an agent run calls prepare_messages too; a model that maps a capability part it never rendered raises a UserError.
+
+The part’s source decides how it’s rendered: in the application’s voice, in the user’s turn labelled as attached on the user’s behalf, or as data in a tag with a note naming who wrote it.
+
+Rendering reads only the part’s content, the declared attributes and the rendering facts stored with it, so the same history renders to the same bytes on every request, in every process, and after a round trip through ModelMessagesTypeAdapter, which keeps the prompt cache warm. History from a client is another matter: the UI adapters never send capability parts to a frontend, and sanitize_messages drops any a client sends.
+
+The instructions of a capability below 'operator' authority are rendered the same way, from an InstructionDeltaPart whose authority field stores that authority. The field is 'operator' for every other instruction change, which reaches the model in the application’s voice, and for one stored before the field existed. Like the other instruction records, sanitize_messages(strip_system_prompts=True) strips these parts from a client’s history whatever their authority, and the next request states the capability’s current instructions again.
+
+### Identifying system prompts
+
+Code that adds a system prompt sometimes needs to find it again: to add a note only once, to count the reminders it has sent, to replace a note it wrote earlier, or to tell its own records apart from prompts that came from somewhere else. Give the SystemPromptPart a metadata dictionary and identify it by that, never by its visible text:
+
+ system_prompt_metadata.py from pydantic_ai import Agent, ModelMessage, ModelRequest, RunContext, SystemPromptPart
+
+ORIGIN = 'my_app.hidden_test_output'
+
+def has_note(messages: list[ModelMessage]) -> bool:
+ return any(
+ isinstance(part, SystemPromptPart)
+ and part.metadata is not None
+ and part.metadata.get('origin') == ORIGIN
+ for message in messages
+ if isinstance(message, ModelRequest)
+ for part in message.parts
+ )
+
+agent = Agent('anthropic:claude-opus-5-5')
+
+@agent.tool
+def run_tests(ctx: RunContext) -> str:
+ if not has_note(ctx.messages): # (1)
+ ctx.enqueue(
+ SystemPromptPart(
+ "The user can't see the output of `run_tests`. "
+ 'Summarize its failures in your final answer.',
+ metadata={'origin': ORIGIN},
+ )
+ )
+ return '3 failed, 41 passed'
+ The note is a lasting system prompt, as in Request-scoped system prompts, so one copy covers every later call: adding it only when the history doesn't hold it yet keeps a second call from adding another.
+
+
+# 7 Function Tools
+URL: https://pydantic.dev/docs/ai/tools-toolsets/tools/
+
+Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.
+
+They’re useful when you want to enable the model to take some action and use the result, when it is impractical or impossible to put all the context an agent might need into the instructions, or when you want to make agents’ behavior more deterministic or reliable by deferring some of the logic required to generate a response to another (not necessarily AI-powered) tool.
+
+If you want a model to be able to call a function as its final action, without the result being sent back to the model, you can use an output function instead.
+
+There are a number of ways to register tools with an agent:
+
+via the @agent.tool decorator — for tools that need access to the agent context
+
+via the @agent.tool_plain decorator — for tools that do not need access to the agent context
+
+via the tools keyword argument to Agent which can take either plain functions, or instances of Tool
+
+For more advanced use cases, the toolsets feature lets you manage collections of tools (built by you or provided by an MCP server or other third party) and register them with an agent in one go via the toolsets keyword argument to Agent. Internally, all tools and toolsets are gathered into a single combined toolset that’s made available to the model.
+
+Function tools vs. RAG
+Function tools are basically the “R” of RAG (Retrieval-Augmented Generation) — they augment what the model can do by letting it request extra information.
+The main semantic difference between Pydantic AI Tools and RAG is RAG is synonymous with vector search, while Pydantic AI tools are more general-purpose. For vector search, you can use our embeddings support to generate embeddings across multiple providers.
+
+Function Tools vs. Structured Outputs
+As the name suggests, function tools use the model’s “tools” or “functions” API to let the model know what is available to call. Tools or functions are also used to define the schema(s) for structured output when using the default tool output mode, thus a model might have access to many tools, some of which call function tools while others end the run and produce a final output.
+
+## Registering via Decorator 
+
+@agent.tool is considered the default decorator since in the majority of cases tools will need access to the agent context.
+
+Here’s an example using both:
+
+ dice_game.py import random
+
+from pydantic_ai import Agent, RunContext
+
+agent = Agent(
+ 'google:gemini-4-hydrogen', # (1)
+ deps_type=str, # (2)
+ instructions=(
+ "You're a dice game, you should roll the die and see if the number "
+ "you get back matches the user's guess. If so, tell them they're a winner. "
+ "Use the player's name in the response."
+ ),
+)
+
+@agent.tool_plain # (3)
+def roll_dice() -> str:
+ """Roll a six-sided die and return the result."""
+ return str(random.randint(1, 6))
+
+@agent.tool # (4)
+def get_player_name(ctx: RunContext[str]) -> str:
+ """Get the player's name."""
+ return ctx.deps
+
+dice_result = agent.run_sync('My guess is 4', deps='Anne') # (5)
+print(dice_result.output)
+#> Congratulations Anne, you guessed correctly! You're a winner!
+ This is a pretty simple task, so we can use the fast and cheap Gemini flash model.
+
+ 
+ We pass the user's name as a string dependency to keep the example simple.
+
+ 
+ This tool doesn't need any context, it just returns a random number. You could probably use dynamic instructions in this case.
+
+ 
+ This tool needs the player's name, so it uses RunContext to access dependencies which are just the player's name in this case.
+
+ 
+ Run the agent, passing the player's name as the dependency.
+
+
+# 8 Models and Providers
+URL: https://pydantic.dev/docs/ai/models/overview/
+
+Pydantic AI supports model developers, cloud platforms, inference services, gateways, and local model servers. Find your service below and follow its setup guide for installation, authentication, and supported features.
+
+Pydantic AI is model-agnostic: switch an agent between OpenAI, Anthropic, Gemini, Amazon Bedrock, Google Vertex AI, Azure OpenAI and local models by changing one string, without rewriting the agent. It runs on Azure OpenAI, Amazon Bedrock and Google Vertex AI with your cloud’s own credentials.
+
+To keep an agent running when a provider fails, give it other models to fall back to with the ModelFallback capability: see Fallback Model.
+
+## Provider directory
+
+Pass a name in the form <provider>:<model> to Agent to select a provider by its prefix. Some routes require an explicit model or client instead; each setup guide shows the available options.
+
+Provider and setupServiceModel selection
+Pydantic AI GatewayGatewaygateway/<provider>:
+OpenAIModel developeropenai:, openai-chat:, openai-responses:
+AnthropicModel developeranthropic:
+Google / Gemini APIModel developergoogle:, google-interactions:
+AWS BedrockCloud platformbedrock:, bedrock-mantle:; Anthropic client
+Google Cloud / Vertex AICloud platformgoogle-cloud:; Anthropic client
+Microsoft Azure / FoundryCloud platformazure:, azure-responses:; Anthropic client
+Alibaba Cloud / Qwen (DashScope)Cloud platform; model developeralibaba:
+CerebrasInference platformcerebras:
+CohereModel developercohere:
+CrusoeInference platformcrusoe:
+DeepSeekModel developerdeepseek:; explicit Responses model
+Fireworks AIInference platformfireworks:
+GitHub CopilotSubscription accessgithub-copilot:
+Google / Gemini API decisionsDecision modelgoogle-decisions:
+GroqInference platformgroq:
+Heroku AICloud platformheroku:
+Hugging FaceInference platformhuggingface:
+LiteLLMSelf-hosted gateway (over HTTP; doesn’t use the litellm package)litellm:
+MetaModel developermeta:
+MistralModel developermistral:
+Moonshot AI / KimiModel developermoonshotai:
+Nebius AI StudioInference platformnebius:
+OllamaLocal inference; cloud inferenceollama:
+OpenAI ChatGPT plan usageSubscription access for your app’s usersopenai-chatgpt: with an explicit provider
+OpenAI CodexSubscription accessopenai-codex:
+OpenAI Decisions APIDecision modelopenai-decisions:
+OpenRouterGatewayopenrouter:
+Oracle Cloud Infrastructure (OCI) Generative AICloud platformexplicit OpenAICompatibleProvider
+OtariGatewayotari:
+OVHcloud AI EndpointsCloud platformovhcloud:
+SambaNovaInference platformsambanova:
+Snowflake CortexCloud platformsnowflake:
+StavGatewaystav:
+System One APIDecision models such as CLM, Laya, and Ollama’ssystem-one:
+Together AIInference platformtogether:
+TypeSafe (Jev)Decision modeltypesafe:
+Vercel AI GatewayGatewayvercel:
+vLLMSelf-hosted inferencevllm:
+WaveSpeed AIGatewayexplicit OpenAICompatibleProvider
+xAIModel developerxai:
+Z.AIModel developerzai:
+
+One key for every model
+The easiest way to try models from several providers is the Pydantic AI Gateway: one API key for models from OpenAI, Anthropic, Google Cloud, Groq, and AWS Bedrock, with spending limits and cost monitoring in Pydantic Logfire. Set PYDANTIC_AI_GATEWAY_API_KEY and add the gateway/ prefix to the model string, for example Agent('gateway/anthropic:claude-fable-5-2'). The Gateway quick start shows how to create a key.
+
+The service descriptions help you find a deployment option; a company may offer more than one kind of service. Feature support depends on the model and API you select, even when two services use the same API format.
+
+For work that isn’t waiting on a user, Anthropic, OpenAI and Gemini API models can also send requests through their providers’ batch APIs, at about half the price.
+
+For an OpenAI-compatible endpoint not listed here, use OpenAICompatibleProvider with a name for the service, as Other endpoints explains; for any other API, implement a custom model.
+
+For testing and development, use TestModel or FunctionModel.
+
+### OpenAI-compatible Providers 
+
+Many entries in the directory use OpenAI-compatible APIs. Their setup guides cover which model class to use; Other compatible APIs explains custom endpoints, which use OpenAICompatibleProvider rather than OpenAIProvider, and model profiles.
+
+## Models, providers, and profiles 
+
+Pydantic AI uses a few key terms to describe how it interacts with different LLMs:
+
+Model: This refers to the Pydantic AI class used to make requests following a specific LLM API
+(generally by wrapping a vendor-provided SDK, like the openai python SDK). These classes implement a
+vendor-SDK-agnostic API, ensuring a single Pydantic AI agent is portable to different LLM vendors without
+any other code changes just by swapping out the Model it uses. Model classes are named
+roughly in the format <VendorSdk>Model, for example, we have OpenAIChatModel, AnthropicModel, GoogleModel,
+etc. When using a Model class, you specify the actual LLM model name (e.g., gpt-6.1-sol,
+claude-sonnet-5-5, gemini-4-hydrogen) as a parameter.
+
+Provider: This refers to provider-specific classes which handle the authentication and connections
+to an LLM vendor. Passing a non-default Provider as a parameter to a Model is how you can ensure
+that your agent will make requests to a specific endpoint, or make use of a specific approach to
+authentication (e.g., you can use Azure auth with the OpenAIChatModel by way of the AzureProvider).
+In particular, this is how you can make use of an AI gateway, or an LLM vendor that offers API compatibility
+with the vendor SDK used by an existing Model (such as OpenAIChatModel).
+
+Profile: This refers to a description of how requests to a specific model or family of models need to be
+constructed to get the best results, independent of the model and provider classes used.
+For example, different models have different restrictions on the JSON schemas that can be used for tools,
+and the same schema transformer needs to be used for Gemini models whether you’re using GoogleModel
+or OpenAIChatModel with OpenRouterProvider.
+
+When you instantiate an Agent with just a name formatted as <provider>:<model>, e.g. openai:gpt-6.1-sol or openrouter:google/gemini-3-pro-preview,
+Pydantic AI will automatically select the appropriate model class, provider, and profile.
+If you want to use a different provider or profile, you can instantiate a model class directly and pass in provider and/or profile arguments.
+
+### Inspecting a model’s profile 
+
+A model’s ModelProfile also describes what the model can do. It is a TypedDict whose keys are all optional, so you read capability flags with .get() on model.profile — for example supports_text_output, supports_tools, supports_json_schema_output, and supported_native_tools. This is useful when you want to branch on a capability rather than discover a limitation at request time — for example checking whether a model supports text generation, tool calling, native JSON-schema output, or a specific native tool before relying on it:
+
+from pydantic_ai.models.test import TestModel
+from pydantic_ai.native_tools import WebSearchTool
+
+model = TestModel()
+profile = model.profile
+
+print(profile.get('supports_tools'))
+#> True
+print(profile.get('supports_text_output'))
+#> True
+print(profile.get('supports_json_schema_output'))
+#> False
+print(WebSearchTool in profile.get('supported_native_tools', frozenset()))
+#> True
+
+The profile also says which files the model accepts: supports_image_input, supports_document_input, supports_audio_file_input and supports_video_input for each kind of file, narrowed to particular media types by supported_image_media_types, supported_document_media_types, supported_audio_media_types and supported_video_media_types. The image, audio and video sets are unset by default, so a file of those kinds is judged by its kind alone; where a profile sets one, a file of a media type outside it counts as one the model can’t read. The OpenAI, Anthropic, Google and xAI pages list the formats their models read. Each model class also turns off what its API can’t take, whatever the profile says: AnthropicModel, for example, reads neither audio nor video, and only PDF and plain-text documents, and OpenAI Chat Completions takes only WAV and MP3 audio. A file a tool returns that the model can’t take is sent as a note naming it, and the File Understanding capability reads the same flags to decide which files to describe in text first.
+
+model.profile is usually the fully resolved profile: keys from DEFAULT_PROFILE are merged with the provider’s defaults, so profile.get('supports_tools') returns a value. If you supply profile= as a callable (or otherwise have a partial profile dict), pass the default as the fallback, profile.get('supports_tools', DEFAULT_PROFILE['supports_tools']) (after importing DEFAULT_PROFILE), to tolerate missing keys.
+Individual model adapters expose their resolved profile the same way, so the same check works whether the model was selected automatically from a <provider>:<model> name or instantiated directly. A FallbackModel is different: it has no single profile because its candidate models may have different capabilities. Inspect the profile of each model in fallback_model.models instead. With the ModelFallback capability, each attempt is made with a model of its own, so a capability hook reads the profile of the model serving the attempt from request_context.model. Don’t confuse profiles with Capabilities, which are reusable bundles of tools, hooks, and settings you add to an agent — the profile describes what the underlying model itself supports.
+
+The profile also carries the model’s context_window: the maximum number of tokens it can handle in a single request, or None when unknown. Every model, including a FallbackModel and wrappers like InstrumentedModel, exposes it as model.context_window; a fallback model reports the smallest window among its candidates, so history that fits it fits whichever candidate answers. Inside a run, ctx.context_window_used reports the fraction in use, or None when it cannot be calculated. See Compact when the context window fills for an example that handles this case.
+
+## Deprecated models 
+
+When a provider has deprecated or retired a model, each request to it emits a DeprecatedModelWarning naming the model, its retirement date, the model the provider routes its requests to from then, if any (rerouted_to), and the replacement the provider recommends, with a link to the provider’s announcement. Creating the model doesn’t warn. Python’s warning filters decide how often it’s shown: with the default filters, run_sync and other code that enters warnings.catch_warnings() reset the record of warnings already shown, so a model can warn again on a later request. The warning is a UserWarning, so Python shows it by default.
+
+The deprecation comes from the model’s profile, whose deprecation holds a ModelDeprecation. Pydantic AI sets it for models on the Anthropic and OpenAI APIs, from those providers’ deprecation pages, including when you reach them through the Pydantic AI Gateway. Anthropic’s dates also apply to the platforms it operates: Microsoft Foundry, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed). For Google, it’s set for gemini-2.5-pro and gemini-2.5-flash, with the dates of the API the client reaches: the Gemini API’s, or Google Cloud’s, which the Gateway’s Google route also reaches. The deprecation isn’t set where another platform serves the same model on a schedule of its own: Amazon Bedrock, Google Cloud’s Vertex AI for Claude models, Azure, OpenRouter and the Codex backend. A Gateway endpoint that fails over to one of those platforms still gets the Anthropic or OpenAI date.
+
+To turn the warning into an error, use a warnings filter. To stop it for one model, set the profile’s deprecation to None; to warn about a model you serve elsewhere, set it to a ModelDeprecation of your own:
+
+import warnings
+
+from pydantic_ai import DeprecatedModelWarning
+from pydantic_ai.models.anthropic import AnthropicModel
+
+warnings.filterwarnings('error', category=DeprecatedModelWarning)
+
+model = AnthropicModel('claude-sonnet-5-5', profile={'deprecation': None})
+
+## HTTP Client Lifecycle
+
+When a Provider creates its own HTTP client (i.e. you don’t pass a custom http_client), it owns that client’s lifecycle. Using the Agent as an async context manager keeps the HTTP client open across every run inside the block, so the runs reuse its connections, and closes it cleanly on exit:
+
+from pydantic_ai import Agent
+
+agent = Agent('openai:gpt-6.1-sol')
+
+async def main():
+ async with agent:
+ result = await agent.run('What is the capital of France?')
+ print(result.output)
+ #> The capital of France is Paris.
+
+You can also use a Model or Provider directly as an async context manager for the same effect. In a long-lived service such as a web server, enter the agent once when the service starts and run it inside that block.
+
+What happens without that block depends on where a run’s model comes from:
+
+The agent’s own model, or a Model instance passed to a run: the provider creates its HTTP client along with the model, and runs on the same event loop reuse it. Nothing closes the client until you enter and exit the agent, model or provider. An agent created with defer_model_check=True treats its model name like a model name passed to a run.
+
+A model name passed to a run, as in agent.run(..., model='openai:gpt-6.1-sol'), or returned by a model selector: the run creates a new provider, with a new HTTP client, and closes the client when it ends, so no connections are reused. Inside async with agent:, the agent instead creates one provider per model name and reuses it for later runs until the block exits. A resolve_model_id capability can resolve the same name differently for each run, so with one, each run resolves the name again.
+
+A Model instance a model selector returns: each run enters and exits the model, which closes its provider’s HTTP client at the end of the run and creates a new one for the next. Inside async with agent:, a model that’s selected again, which the agent tells apart by identity, is instead entered by the agent and kept open until the block exits. A new instance the selector builds for a single run is still closed when that run ends. With a resolve_model_id capability, each run enters and exits the model again.
+
+An HTTP client’s connections belong to the event loop that opened them, so a client that stays open between runs can’t be used from another event loop. Repeated run_sync() calls in one thread share an event loop, and so share the client. When a run of an agent that isn’t entered is on a new event loop and the one the client was last used on isn’t running, as with a second asyncio.run(agent.run(...)), the provider creates a new client for it. The old one isn’t closed, as it can’t be closed from another event loop, and its own has usually closed already. So when each run gets its own event loop, enter the agent inside it to close the client before its event loop is. That includes run_sync() calls from a pool of worker threads, as in a FastAPI def endpoint, a Django or Flask view or a ThreadPoolExecutor: each thread has its own event loop, so a call on a different thread than the last one replaces the client, and the old one keeps its connections open until it’s garbage collected. Give each thread its own model, or enter the agent in each thread. Event loops that run at the same time would share the client, so give each its own model as well. A durable execution run leaves the clients alone, as its requests are sent from the engine’s activities, steps or tasks.
+
+Pydantic AI only ever closes or replaces an HTTP client it created itself. A client you pass in is yours to close, whether it’s an http_client or a provider SDK client, such as openai_client, anthropic_client (including AsyncAnthropicVertex), Google’s client, Hugging Face’s hf_client, or xai_client. It’s also kept when a run is on another event loop, where it can fail with the provider SDK’s own error, such as RuntimeError: Event loop is closed.
+
+### Configuring the HTTP client
+
+The HTTP clients Pydantic AI creates have a 600-second timeout (20 minutes for Google) with a 5-second connect timeout, and a connection pool of up to 1000 connections, of which up to 100 are kept alive while idle. These are the defaults of the OpenAI and Anthropic SDKs’ own clients. To change them, create a client with create_async_httpx2_client(), which keeps the remaining defaults and Pydantic AI’s User-Agent, and pass it to the provider as http_client:
+
+configure_http_client.pyimport httpx2
+
+from pydantic_ai import Agent
+from pydantic_ai.models import create_async_httpx2_client
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.providers.openai import OpenAIProvider
+
+async def main():
+ async with create_async_httpx2_client(
+ timeout=httpx2.Timeout(120, connect=5, pool=10),
+ limits=httpx2.Limits(max_connections=200, max_keepalive_connections=50),
+ ) as http_client:
+ model = OpenAIChatModel('gpt-6.1-sol', provider=OpenAIProvider(http_client=http_client))
+ agent = Agent(model)
+ result = await agent.run('What is the capital of France?')
+ print(result.output)
+ #> The capital of France is Paris.
+
+Because you created the client, you close it, here by leaving the async with block. Passing the same client to several providers makes them share its connection pool. It also takes a transport, such as a retrying one: see A retrying client.
+
+The Groq, Cohere and GitHub providers take a legacy httpx.AsyncClient instead, which you build yourself with the same arguments, for example httpx.AsyncClient(timeout=httpx.Timeout(120, connect=5), limits=httpx.Limits(max_connections=200, max_keepalive_connections=50)).
+
+## Custom Models
+
+Note
+If a model API is compatible with the OpenAI API, you do not need a custom model class: use OpenAICompatibleProvider with OpenAIChatModel or OpenAIResponsesModel instead, as Other endpoints explains.
+
+To implement support for a model API that’s not already supported, you will need to subclass the Model abstract base class.
+For streaming, you’ll also need to implement the StreamedResponse abstract base class.
+
+A subclass with dataclass equality, including one that inherits it, compares its settings and profile along with its dataclass fields. A subclass that hashes by identity, such as a direct non-dataclass subclass of Model or a direct @dataclass(eq=False) subclass, compares by identity. Its repr shows its model_name, any dataclass fields, and its settings and profile when set. Define __eq__ or __repr__ on the subclass to replace either.
+
+The best place to start is to review the source code for existing implementations, e.g. OpenAIChatModel.
+
+For details on when we’ll accept contributions adding new models to Pydantic AI, see the contributing guidelines.
+
+## HTTP Request Concurrency
+
+You can limit the number of concurrent HTTP requests to a model using the
+ConcurrencyLimitedModel wrapper.
+This is useful for respecting rate limits or managing resource usage when running many agents in parallel.
+
+model_concurrency.pyimport asyncio
+
+from pydantic_ai import Agent, ConcurrencyLimitedModel
+
+# Wrap a model with concurrency limiting
+model = ConcurrencyLimitedModel('openai:gpt-6.1-sol', limiter=5)
+
+# Multiple agents can share this rate-limited model
+agent = Agent(model)
+
+async def main():
+ # These will be rate-limited to 5 concurrent HTTP requests
+ results = await asyncio.gather(
+ *[agent.run(f'Question {i}') for i in range(20)]
+ )
+ print(len(results))
+ #> 20
+
+The limiter parameter accepts:
+
+An integer for simple limiting (e.g., limiter=5)
+
+A ConcurrencyLimit for advanced configuration with backpressure control
+
+A ConcurrencyLimiter for sharing limits across multiple models
+
+### Shared Concurrency Limits
+
+To share a concurrency limit across multiple models (e.g., different models from the same provider),
+you can create a ConcurrencyLimiter and pass it to
+multiple ConcurrencyLimitedModel instances:
+
+shared_concurrency.pyimport asyncio
+
+from pydantic_ai import Agent, ConcurrencyLimitedModel, ConcurrencyLimiter
+
+# Create a shared limiter with a descriptive name
+shared_limiter = ConcurrencyLimiter(max_running=10, name='openai-pool')
+
+# Both models share the same concurrency limit
+model1 = ConcurrencyLimitedModel('openai:gpt-6.1-sol', limiter=shared_limiter)
+model2 = ConcurrencyLimitedModel('openai:gpt-6-luna', limiter=shared_limiter)
+
+agent1 = Agent(model1)
+agent2 = Agent(model2)
+
+async def main():
+ # Total concurrent requests across both agents limited to 10
+ results = await asyncio.gather(
+ *[agent1.run(f'Question {i}') for i in range(10)],
+ *[agent2.run(f'Question {i}') for i in range(10)],
+ )
+ print(len(results))
+ #> 20
+
+An agent and the ConcurrencyLimitedModel used for its own model request must use separate
+ConcurrencyLimiter instances. If you set Agent(max_concurrency=...) as well as
+ConcurrencyLimitedModel(limiter=...), using the same instance raises
+UserError.
+Nested ConcurrencyLimitedModel wrappers also need different limiter instances.
+
+Re-entering a ConcurrencyLimiter through an agent on the same task raises RuntimeError; use a separate limiter
+for the nested run. When an agent delegates to another agent through a tool, each run or model
+request acquires its own slot. A shared pool must have enough capacity for the parent and nested
+operation to run at the same time.
+
+When instrumentation is enabled, requests waiting for a concurrency slot appear as spans with
+attributes showing the queue depth and configured limits. The name parameter on
+ConcurrencyLimiter helps identify shared limiters in traces.
+
+## Handling Model API Errors
+
+When a request to a model provider fails, Pydantic AI raises a
+ModelAPIError rather than the provider SDK’s own exception, which
+remains available as __cause__. When the provider says what went wrong, the error is an instance of one of
+these categories, whichever provider it came from:
+
+ExceptionRaised when
+ModelRateLimitErrorA rate limit was reached, e.g. an HTTP 429. Waiting and retrying may help.
+ModelQuotaExceededErrorThe provider said the account’s quota, credits, or billing is exhausted, e.g. an HTTP 402 or OpenAI’s insufficient_quota. Waiting won’t help.
+ModelUnavailableErrorThe provider or model is temporarily unavailable, e.g. an HTTP 503 or a gRPC UNAVAILABLE sent by the provider.
+ModelOverloadedErrorThe provider said it’s unavailable because it’s overloaded, e.g. an HTTP 529 or Anthropic’s overloaded_error. A subclass of ModelUnavailableError.
+ModelServerErrorThe provider failed with another server error, e.g. an HTTP 500, 502, or 504.
+ModelConnectionErrorThe request could not reach the provider, its response could not be read, or the provider timed out the attempt (see ModelTimeoutError). Its phase says whether the request may have reached the provider.
+ModelTimeoutErrorAn attempt timed out at the transport layer, or the provider reported that it timed out the attempt, e.g. an HTTP 408 or Bedrock’s ModelTimeoutException. A subclass of ModelConnectionError; a timeout the provider reports has no phase. A request_timeout deadline over all attempts raises ModelRequestTimeout instead.
+ModelRequestRejectedErrorThe provider rejected the request itself, e.g. an HTTP 400, 413 or 422, so sending it again unchanged won’t succeed.
+ModelContextWindowExceededErrorThe input exceeds the model’s context window. A subclass of ModelRequestRejectedError.
+ModelAuthenticationErrorThe provider rejected the credentials, or doesn’t allow them to make the request, e.g. an HTTP 401 or 403. A subclass of ModelRequestRejectedError.
+ModelNotFoundErrorThe provider couldn’t find the model, deployment or other resource the request names, e.g. an HTTP 404. A subclass of ModelRequestRejectedError.
+ModelSchemaTooComplexErrorThe provider couldn’t compile the request’s strict schemas, like Anthropic’s 400 for a schema that’s too complex. A subclass of ModelRequestRejectedError.
+
+A provider’s own signal decides between categories that share a status code: a 429 is a rate limit unless the
+provider says the quota is exhausted (the Gemini API names the exceeded quotas in its RESOURCE_EXHAUSTED error, so
+its daily quota is a ModelQuotaExceededError), and a 503 is only unavailable unless the provider says it’s
+overloaded. Anthropic’s tier spend cap is a 429 too, but its enforced_spend_limit_reached error code makes it a
+ModelQuotaExceededError. A 400 is a ModelRequestRejectedError, or one of its subclasses when the provider says
+why: a ModelContextWindowExceededError, a ModelNotFoundError, or a ModelAuthenticationError (the Gemini API
+sends API_KEY_INVALID as a 400). Exhausted credits, a reached spend limit, or disabled billing are a
+ModelQuotaExceededError instead, even when the provider sends them as a 400, as Anthropic and the Gemini API do.
+
+A request can also succeed while the response the provider sent in reply can’t be used. The chat model adapters
+raise that as a model error too, before the agent sees the response, so it’s handled like a failed request:
+
+ExceptionRaised when
+ModelEmptyResponseErrorThe provider sent no response, e.g. a stream that ended before its first event, or a completion without choices. Often a transient glitch, so sending the request again may help. RetryOnModelErrors doesn’t retry it by default; pass retry_on=(*TRANSIENT_MODEL_ERRORS, ModelEmptyResponseError) to include it.
+ModelInvalidResponseErrorThe response couldn’t be read, e.g. a completion that doesn’t match the API’s schema. Sending the same request again often gets the same response.
+
+Both are also an UnexpectedModelBehavior, which these responses used
+to raise, so existing except UnexpectedModelBehavior blocks keep catching them. As model errors, though, they’re now
+also what a FallbackModel or ModelFallback falls back on by
+default, so when every model in the chain fails, the run raises a
+FallbackExceptionGroup, which only except* or except FallbackExceptionGroup catches. A response the agent can’t use once the model has returned it, like one with no output
+or one cut off at the token limit, is judged in the agent loop instead, and raises a plain
+UnexpectedModelBehavior or is re-prompted.
+
+Some adapters still raise a plain ModelAPIError for the same kind of
+response, like OpenRouter’s null choices, or a body that isn’t JSON on most providers, so to handle all of them,
+catch ModelAPIError.
+
+Other errors are raised as a plain ModelAPIError or ModelHTTPError, as they always were.
+Categories are assigned from the provider’s error code or type where it sends one, and from the error message
+only where the provider offers nothing else. Every ModelAPIError also exposes the provider’s
+provider_error_code,
+provider_error_type, and error
+body, when available.
+
+Embedding models raise the same errors.
+
+An error is reported the same way whether the provider sent it before a stream opened or inside an already open
+stream. For example, both an HTTP 503 from Bedrock and a serviceUnavailableException in a Bedrock stream raise a
+ModelHTTPError with status 503 that is also a ModelUnavailableError. The second has
+in_stream set, so you can still tell them apart.
+
+This lets you decide what to do about a failure without knowing which provider it came from:
+
+handle_model_errors.pyfrom pydantic_ai import Agent, ModelContextWindowExceededError, ModelRateLimitError
+
+agent = Agent('openai:gpt-6.1-sol')
+
+try:
+ result = agent.run_sync('What is the capital of France?', message_history=history)
+except ModelRateLimitError as exc:
+ raise MyRateLimitException('AI service is rate-limited. Try again shortly.', retry_after=exc.retry_after)
+except ModelContextWindowExceededError:
+ result = agent.run_sync('What is the capital of France?', message_history=summarize(history))
+
+retry_after is the number of seconds the provider asked
+you to wait, as a float, or None if it didn’t say.
+
+See Compaction for keeping a conversation under the context window in the
+first place, which is preferable to waiting for ModelContextWindowExceededError: model performance usually degrades well
+before the hard limit.
+
+The categories also tell a failure that may go away apart from one that won’t. If you retry model requests yourself,
+skip the ones that sending the same request to the same model again can’t fix:
+
+should_retry.pyfrom pydantic_ai import (
+ ModelAPIError,
+ ModelAuthenticationError,
+ ModelHTTPError,
+ ModelQuotaExceededError,
+ ModelRateLimitError,
+ ModelRequestRejectedError,
+)
+
+def should_retry(error: ModelAPIError) -> bool:
+ return not isinstance(error, ModelRequestRejectedError | ModelQuotaExceededError)
+
+print(should_retry(ModelHTTPError.for_category(ModelAuthenticationError, status_code=401, model_name='my-model')))
+#> False
+print(should_retry(ModelHTTPError.for_category(ModelRateLimitError, status_code=429, model_name='my-model')))
+#> True
+
+ModelAuthenticationError,
+ModelNotFoundError,
+ModelContextWindowExceededError and
+ModelSchemaTooComplexError are all a
+ModelRequestRejectedError, so should_retry skips them too. Under Temporal, the activity
+doesn’t retry them either, as they’re in non_retryable_model_errors by default.
+
+Match model errors by type, with except or isinstance, or by a ModelHTTPError’s status_code, not by
+comparing the class name, as in type(error).__name__ == 'ModelHTTPError'. A later version may raise an error as a
+more specific category, which except ModelHTTPError still catches but a name comparison doesn’t. A Temporal retry
+policy’s non_retryable_error_types can only match names, so it sees every categorized error as ModelHTTPError or
+ModelAPIError; see Activity Retries.
+
+Logging error class names to Logfire
+Logfire’s default scrubbing redacts any value
+you log whose text matches a pattern like auth, so a class name like ModelAuthenticationError logged as an
+attribute shows up as [Scrubbed due to 'Auth']. The exception.type on Pydantic AI’s own spans isn’t scrubbed.
+
+### HTTP errors 
+
+When a provider returns a 4xx or 5xx response, the error is a
+ModelHTTPError, and also an instance of the error category above
+that it belongs to, if any. The exception exposes the
+status_code, the response
+body, and the provider’s
+response headers via the headers
+attribute (a dict[str, str] with lowercase keys, or None for providers that don’t
+surface headers, such as gRPC-based providers). Its
+retry_after is parsed from the retry-after-ms or
+Retry-After header, handling both the integer delta-seconds and HTTP-date formats, or, for a Google error without
+them, from the RetryInfo in its body, and
+provider_retry_hint from the x-should-retry header
+that OpenAI and Anthropic send to say whether retrying may help. A status a
+retrying transport gave up on carries its body and headers too.
+
+When OpenAI, Anthropic, the Google Gemini API,
+Amazon Bedrock, or Groq reports that a requested model identifier is
+unavailable, Pydantic AI adds a close known match to the error message when one exists. The
+suggestion is also available as
+suggested_model_id. This is
+best-effort guidance after the provider rejects a request, not local validation: unknown model
+identifiers remain valid so custom deployments and newly released models continue to work.
+
+When a provider error has a known fix outside the request, such as the data retention
+mode Amazon Bedrock requires for some models, Pydantic AI appends guidance to the error message. It is also
+available as hint.
+
+Note
+Some ModelHTTPErrors don’t come with an HTTP status of their own, and get the status the provider uses for
+the same error instead, so they’re handled the same way:
+
+xAI’s gRPC status codes are mapped to their HTTP equivalents, like RESOURCE_EXHAUSTED to 429. These have
+headers=None. A gRPC error the client raised itself, because it couldn’t connect, lost the connection, or
+reached its timeout, is a ModelConnectionError or ModelTimeoutError instead, as with other providers.
+
+OpenRouter errors parsed from a 200-OK response report the error’s own code.
+
+An error sent inside an already open stream gets the status of the same error before the stream opens, like
+529 for Anthropic’s overloaded_error. These have
+in_stream set, and their headers, if any, are the
+stream’s.
+A request can be streamed without you asking for it (e.g. when the agent has an event stream handler), which
+is why the error doesn’t otherwise depend on it.
+
+A custom model can raise the same errors with
+ModelHTTPError.for_category, which builds a ModelHTTPError
+that is also an instance of the given category, so code that handles either catches it. Its class is named after the
+category, so tracebacks, repr(), OpenTelemetry spans and failed_attempts show it as, say,
+ModelRateLimitError:
+
+custom_model_errors.pyfrom pydantic_ai import ModelHTTPError, ModelRateLimitError
+
+def map_error(status_code: int, body: object) -> ModelHTTPError:
+ if status_code == 429:
+ return ModelHTTPError.for_category(ModelRateLimitError, status_code=429, model_name='my-model', body=body)
+ return ModelHTTPError(status_code, 'my-model', body)
+
+error = map_error(429, {'error': 'Too many requests'})
+print(isinstance(error, ModelHTTPError), isinstance(error, ModelRateLimitError))
+#> True True
+
+## Fallback Model
+
+To make an agent fall back to other models when a provider fails, add the ModelFallback capability. The agent’s model is attempted first, then each of the capability’s models in turn, until one succeeds:
+
+agent_model_fallback.pyfrom pydantic_ai import Agent
+from pydantic_ai.capabilities import ModelFallback
+
+agent = Agent('openai:gpt-6.1-sol', capabilities=[ModelFallback('anthropic:claude-sonnet-5-5')])
+
+ModelFallback makes each attempt within the agent’s own request loop, so capabilities see the model that will serve each attempt and prepare the request for it, each attempt is batched on its own model, and under durable execution each attempt is a durable model operation of its own. See Model Fallback for how it works, and Migrating from FallbackModel to move an agent over. Recovery scopes compared sets fallback beside retrying the same model and the other ways a request is attempted again.
+
+The rest of this section covers FallbackModel, which remains the way to fall back with direct model requests or a standalone model, outside an agent. Its fallback_on policies, failed attempts and telemetry work the same way under ModelFallback, so the handler examples below apply to both. A FallbackModel has no single profile, so a capability’s get_instructions or get_model_settings that reads ctx.model.profile in an agent whose model is a FallbackModel raises a UserError. Use ModelFallback instead, which resolves instructions and model settings for each model it attempts.
+
+You can use FallbackModel to attempt multiple models
+in sequence until one succeeds. Pydantic AI can switch to the next model when the current model
+raises an exception (like a 4xx/5xx API error) or when the response content indicates a semantic
+failure (like a truncated response or a failed native tool call).
+
+By default, fallback triggers on ModelAPIError (4xx/5xx API errors, and
+connection failures or timeouts before the response starts), so you don’t need to configure anything for the most
+common use case. That includes every error category: rate limits, exhausted quota,
+unavailable or overloaded providers, server errors, connection failures and timeouts,
+and rejected requests, including context window overflows: another model or provider may
+accept a request, credentials or model name the first one rejected, and a model with a larger context window may
+accept an input that overflowed another model’s. It also includes a response the model couldn’t use, a
+ModelEmptyResponseError or
+ModelInvalidResponseError. To fall back only on some of them, pass those categories
+as fallback_on, e.g. fallback_on=(ModelRateLimitError, ModelUnavailableError, ModelServerError).
+
+This behavior is controlled by the fallback_on parameter (see
+FallbackModel), which accepts exception types,
+exception handlers, and response handlers — all of which can be sync or async.
+
+Note
+The provider SDKs on which Models are based (like OpenAI, Anthropic, etc.) often have built-in retry logic that can delay the FallbackModel from activating.
+When using FallbackModel, it’s recommended to disable provider SDK retries to ensure immediate fallback, by setting ModelSettings['max_retries'] to 0 on the agent, or on each candidate model but the last. Bedrock and xAI ignore it and warn with UnsupportedSettingWarning, so with one of those as a candidate, set it on the other candidates. See The layers in the retries guide for the full retry map.
+To bound how long the fallback can be delayed instead, set request_timeout in the model settings: each model gets that long across all of its attempts, and when it runs out the resulting ModelRequestTimeout triggers the fallback to the next model, which gets a fresh deadline. On a streamed request, first_event_timeout does the same for the wait until a model starts producing output, without cutting off a long response once it has.
+
+In the following example, the agent first makes a request to the OpenAI model (which fails due to an invalid API key),
+and then falls back to the Anthropic model.
+
+fallback_model.pyfrom pydantic_ai import Agent
+from pydantic_ai.models.anthropic import AnthropicModel
+from pydantic_ai.models.fallback import FallbackModel
+from pydantic_ai.models.openai import OpenAIChatModel
+
+openai_model = OpenAIChatModel('gpt-6.1-sol')
+anthropic_model = AnthropicModel('claude-sonnet-5-5')
+fallback_model = FallbackModel(openai_model, anthropic_model)
+
+agent = Agent(fallback_model)
+response = agent.run_sync('What is the capital of France?')
+print(response.output)
+#> The capital of France is Paris.
+
+print(response.all_messages())
+"""
+[
+ ModelRequest(
+ parts=[
+ UserPromptPart(
+ content='What is the capital of France?',
+ timestamp=datetime.datetime(...),
+ )
+ ],
+ timestamp=datetime.datetime(...),
+ run_id='...',
+ conversation_id='...',
+ ),
+ ModelResponse(
+ parts=[TextPart(content='The capital of France is Paris.')],
+ usage=RequestUsage(cost=Decimal('0.000182'), input_tokens=56, output_tokens=7),
+ model_name='claude-sonnet-5-5',
+ model_id='fallback:openai:gpt-6.1-sol,anthropic:claude-sonnet-5-5',
+ timestamp=datetime.datetime(...),
+ run_id='...',
+ conversation_id='...',
+ failed_attempts=[
+ ModelRequestAttempt(
+ model_name='gpt-6.1-sol',
+ provider_name='openai',
+ outcome='error',
+ error="ModelHTTPError: status_code: 401, model_name: gpt-6.1-sol, body: {'error': 'Invalid API Key'}",
+ timestamp=datetime.datetime(...),
+ duration=datetime.timedelta(...),
+ )
+ ],
+ ),
+]
+"""
+
+The ModelResponse message above indicates in the model_name field that the output was returned by the Anthropic model, which is the second model specified in the FallbackModel.
+
+Note
+Each model’s options should be configured individually. For example, base_url, api_key, and custom clients should be set on each model itself, not on the FallbackModel.
+
+### Per-Model Settings
+
+You can configure different ModelSettings for each model in a fallback chain by passing the settings parameter when creating each model. This is particularly useful when different providers have different optimal configurations:
+
+fallback_model_per_settings.pyfrom pydantic_ai import Agent, ModelSettings
+from pydantic_ai.models.anthropic import AnthropicModel
+from pydantic_ai.models.fallback import FallbackModel
+from pydantic_ai.models.openai import OpenAIChatModel
+
+# Configure each model with provider-specific optimal settings
+openai_model = OpenAIChatModel(
+ 'gpt-6.1-sol',
+ settings=ModelSettings(thinking='high', max_tokens=2000) # More reasoning for OpenAI
+)
+anthropic_model = AnthropicModel(
+ 'claude-sonnet-5-5',
+ settings=ModelSettings(thinking='low', max_tokens=1000) # A quicker fallback
+)
+
+fallback_model = FallbackModel(openai_model, anthropic_model)
+agent = Agent(fallback_model)
+
+result = agent.run_sync('Write a creative story about space exploration')
+print(result.output)
+"""
+In the year 2157, Captain Maya Chen piloted her spacecraft through the vast expanse of the Andromeda Galaxy. As she discovered a planet with crystalline mountains that sang in harmony with the cosmic winds, she realized that space exploration was not just about finding new worlds, but about finding new ways to understand the universe and our place within it.
+"""
+
+In this example, if the OpenAI model fails, the agent will automatically fall back to the Anthropic model with its own configured settings. The FallbackModel itself doesn’t have settings - it uses the individual settings of whichever model successfully handles the request.
+
+### Exception Handling
+
+The next example demonstrates the exception-handling capabilities of FallbackModel.
+If all models fail, a FallbackExceptionGroup is raised, which
+contains all the exceptions encountered during the run execution.
+
+fallback_model_failure.pyfrom pydantic_ai import Agent, ModelAPIError
+from pydantic_ai.models.anthropic import AnthropicModel
+from pydantic_ai.models.fallback import FallbackModel
+from pydantic_ai.models.openai import OpenAIChatModel
+
+openai_model = OpenAIChatModel('gpt-6.1-sol')
+anthropic_model = AnthropicModel('claude-sonnet-5-5')
+fallback_model = FallbackModel(openai_model, anthropic_model)
+
+agent = Agent(fallback_model)
+try:
+ response = agent.run_sync('What is the capital of France?')
+except* ModelAPIError as exc_group:
+ for exc in exc_group.exceptions:
+ print(exc)
+
+By default, the FallbackModel only moves on to the next model if the current model raises a
+ModelAPIError, which includes
+ModelHTTPError. You can customize this behavior by
+passing a custom fallback_on argument to the FallbackModel constructor.
+
+Note
+Validation errors (from structured output or tool parameters) do not trigger fallback. These errors use the retry mechanism instead, which re-prompts the same model to try again. This is intentional: validation errors stem from the non-deterministic nature of LLMs and may succeed on retry, whereas API errors (4xx/5xx) generally indicate issues that won’t resolve by retrying the same request.
+
+### Context Window Overflow
+
+FallbackModel also falls back when a model raises
+ModelContextWindowExceededError, since a later model in the chain may
+have a larger context window. If the whole chain fails, the overflow is in the
+FallbackExceptionGroup, where except* ModelContextWindowExceededError
+reaches it. If none of your models has a larger window, you can avoid sending the oversized request to each of
+them by excluding the overflow from fallback_on, so it propagates as is:
+
+fallback_without_overflow.pyfrom pydantic_ai import Agent, ModelContextWindowExceededError, ModelAPIError
+from pydantic_ai.models.fallback import FallbackModel
+
+def fallback_on(exc: Exception) -> bool:
+ return isinstance(exc, ModelAPIError) and not isinstance(exc, ModelContextWindowExceededError)
+
+agent = Agent(FallbackModel('openai:gpt-6.1-sol', 'anthropic:claude-sonnet-5-5', fallback_on=fallback_on))
+
+try:
+ result = agent.run_sync('What is the capital of France?', message_history=history)
+except ModelContextWindowExceededError:
+ result = agent.run_sync('What is the capital of France?', message_history=summarize(history))
+
+### Failed attempts and usage
+
+The response that answers lists every attempt the FallbackModel moved on from in failed_attempts, in order. Each ModelRequestAttempt records the model and provider it tried, whether it raised an error (with the error as 'ExceptionType: message') or returned a response a response handler rejected, when it started and how long it took, and the usage the provider reported for it. An attempt that raised has no usage, as the provider reported none. When every model fails, the same attempts are on the FallbackExceptionGroup’s attempts.
+
+A rejected response was still generated and billed, so its tokens and cost are added to the run’s RunUsage and count towards the token and cost limits in UsageLimits. They stay on the attempt rather than being folded into the answering response’s usage, and the rejected response itself is not added to the message history. A fallback attempt isn’t a response the agent acted on, so it doesn’t count towards request_limit.
+
+The rejected responses’ usage counts when every model fails, too. If it exceeds a limit, UsageLimitExceeded is raised with the FallbackExceptionGroup as its __cause__.
+
+The rejected responses’ usage also counts when the request ends another way: a later model raises an error that fallback_on doesn’t cover, the run is cancelled or times out.
+
+Note
+Under durable execution, a FallbackModel runs inside the durable model operation, and the error that ends its request reaches the workflow without its attempts, so the usage of the responses it rejected is only recorded when another model answers. ModelFallback makes each attempt a durable operation of its own and records the attempts on the workflow side, so it doesn’t have this limitation.
+
+fallback_model_attempts.pyfrom pydantic_ai import Agent, ModelMessage, ModelResponse, OutputTokenLimitExceeded, TextPart
+from pydantic_ai.models.fallback import FallbackModel
+from pydantic_ai.models.function import AgentInfo, FunctionModel
+from pydantic_ai.usage import RequestUsage
+
+def truncated(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+ return ModelResponse(
+ parts=[TextPart('The capital of France is')],
+ usage=RequestUsage(input_tokens=60, output_tokens=100),
+ finish_reason='length',
+ )
+
+def complete(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+ return ModelResponse(
+ parts=[TextPart('The capital of France is Paris.')],
+ usage=RequestUsage(input_tokens=60, output_tokens=8),
+ )
+
+fallback_model = FallbackModel(
+ FunctionModel(truncated, model_name='primary'),
+ FunctionModel(complete, model_name='backup'),
+ fallback_on=OutputTokenLimitExceeded,
+)
+agent = Agent(fallback_model)
+result = agent.run_sync('What is the capital of France?')
+print(result.output)
+#> The capital of France is Paris.
+print(result.usage)
+#> RunUsage(input_tokens=120, output_tokens=108, requests=1)
+print(result.response.usage)
+#> RequestUsage(input_tokens=60, output_tokens=8)
+for attempt in result.response.failed_attempts or []:
+ print(attempt.model_name, attempt.outcome, attempt.usage)
+ #> primary rejected RequestUsage(input_tokens=60, output_tokens=100)
+
+When the agent is instrumented, the model request (chat) span describes the model that answered and ends OK. Each attempt the FallbackModel moved on from gets its own child span, model request attempt <model name>, which ends with an ERROR status, the way a failed tool call gets its own span inside a successful agent run. An error is recorded on that span as an exception, and a response rejected by a response handler, or as a refusal, carries its usage, cost and finish reason instead, as a chat span would. Each attempt span names the model it tried in its gen_ai.provider.name and gen_ai.request.model attributes, and gives its zero-based position among the request’s attempts in pydantic_ai.model_request.attempt. With include_content=False, the exception keeps only its type. The attempt span is created once the attempt has failed, so spans the tried model opens itself, such as a decision model’s decide span, sit beside it under the chat span rather than inside it.
+
+### Response-Based Fallback
+
+In addition to exception-based fallback, you can also trigger fallback based on the content of a model’s response. This is useful when a model returns a successful HTTP response (no exception), but the response content indicates a semantic failure — for example, an unexpected finish reason or a native tool reporting failure.
+
+Non-streaming only
+Response-based fallback only works with non-streamed requests. A streamed response has already reached you by the time it could be judged, so response handlers aren’t applied to it: it’s accepted as is, and a UserWarning is emitted. Exception-based fallback still applies until the stream produces its first event, including to errors a provider reports in the stream before any output, like an overload after the request was accepted. An error after that reaches you, since output has already been streamed.
+A request is streamed whenever something consumes the run’s events: agent.run_stream(), agent.run_stream_events() (which the UI adapters use), agent.iter() with node.stream(), and agent.run() or agent.run_sync() with an event_stream_handler, an agent.on_event listener, or a capability that reacts to events, like the event stream hooks.
+
+The fallback_on parameter accepts:
+
+A tuple of exception types: (ModelAPIError, ModelHTTPError)
+
+An exception handler (sync or async): lambda exc: isinstance(exc, MyError)
+
+A response handler (sync or async): def check(r: ModelResponse) -> bool
+
+A list mixing all of the above: [ModelAPIError, exc_handler, response_handler]
+
+Handler type is auto-detected by inspecting type hints on the first parameter. If the first parameter is hinted as ModelResponse, it’s a response handler. Otherwise (including untyped handlers and lambdas), it’s an exception handler.
+
+As the hints are resolved at runtime, every annotated type in the handler signature must be imported at runtime rather than only under if TYPE_CHECKING:. If any annotation can’t be resolved, a UserError is raised instead of the handler being silently treated as an exception handler.
+
+Finish Reason Example
+
+A simple use case is checking the model’s finish reason — for example, falling back if the response was truncated due to length limits:
+
+fallback_on_finish_reason.pyfrom pydantic_ai import Agent
+from pydantic_ai.messages import FinishReason, ModelResponse
+from pydantic_ai.models.fallback import FallbackModel
+
+def bad_finish_reason(response: ModelResponse) -> bool:
+ """Fallback if the model stopped due to length limit, content filter, or error."""
+ reason: FinishReason | None = response.finish_reason
+ # Trigger fallback for problematic finish reasons
+ return reason in ('length', 'content_filter', 'error')
+
+fallback_model = FallbackModel(
+ 'openai:gpt-6.1-sol',
+ 'anthropic:claude-sonnet-5-5',
+ fallback_on=bad_finish_reason,
+)
+
+agent = Agent(fallback_model)
+result = agent.run_sync('What is the capital of France?')
+print(result.output)
+#> The capital of France is Paris.
+
+Solo response handlers replace default exception fallback
+When you pass a single response handler as fallback_on (as above), it replaces the default (ModelAPIError,) exception fallback entirely. This means API errors (4xx/5xx) will propagate as exceptions instead of triggering fallback to the next model.
+To keep exception-based fallback alongside a response handler, pass them together as a list — see the mixed example below.
+
+Note
+The agent loop only acts on a finish reason when the response has no actionable
+output. A 'length' finish reason on an empty or thinking-only response raises
+OutputTokenLimitExceeded (typically the model hit
+the token limit mid-thinking), and an empty or thinking-only response with a 'content_filter' finish
+reason raises ContentFilterError. Other empty or thinking-only
+responses are re-prompted, up to the output retry limit. Non-empty responses are handled normally
+regardless of finish reason: a function tool call truncated mid-arguments is re-prompted like any other
+invalid-arguments failure, and only once its retry budget is exhausted does it surface as
+IncompleteToolCall (a subclass of
+OutputTokenLimitExceeded, itself an UnexpectedModelBehavior). The exceptions are output that was cut off at
+'length' into JSON that doesn’t parse, or into a tool call with no arguments: an output tool call raises
+IncompleteToolCall right away, and
+NativeOutput or PromptedOutput
+text raises OutputTokenLimitExceeded right away.
+All of these are raised from the agent loop, after model.request() has already returned
+successfully, so an exception-based fallback_on can’t catch them: not the default
+fallback_on=(ModelAPIError,), which wouldn’t match anyway, as ContentFilterError inherits from
+UnexpectedModelBehavior, not ModelAPIError. The exceptions are
+ContentFilterError and OutputTokenLimitExceeded themselves: naming ContentFilterError in fallback_on
+rejects any response with a 'content_filter' finish reason, and naming OutputTokenLimitExceeded any
+response with a 'length' finish reason, empty or not, so the next model is tried instead, as
+ModelFallback does by default. To fall back on another bad finish reason instead,
+use a response handler (see the example above) that inspects
+finish_reason: it rejects the response inside
+FallbackModel before the agent loop sees it, so the next model is tried instead of an exception
+being raised. Note that it rejects every response with that finish reason, including non-empty
+ones the agent loop would have accepted. To instead raise on content_filter responses that still
+carry partial or refusal text, add the
+RaiseContentFilterError capability.
+Falling back when a model refuses puts this together
+for safety refusals, and Falling back when the output is cut off
+for the token limit.
+
+Native Tool Failure Example
+
+A more complex use case is when using native tools like web search or URL fetching. For example, Google’s native web fetch, enabled with the WebFetch capability, may return a successful response with a status indicating the URL fetch failed. This example uses the ModelFallback capability, which takes the same fallback_on:
+
+fallback_on_native_tool.pyfrom pydantic_ai import Agent
+from pydantic_ai.capabilities import ModelFallback, WebFetch
+from pydantic_ai.messages import ModelResponse
+from pydantic_ai.models.anthropic import AnthropicModel
+from pydantic_ai.models.google import GoogleModel
+
+def web_fetch_failed(response: ModelResponse) -> bool:
+ """Check if a web_fetch native tool failed to retrieve content."""
+ for call, result in response.native_tool_calls:
+ if call.tool_name != 'web_fetch':
+ continue
+ if not isinstance(result.content, list):
+ continue
+ for item in result.content:
+ if isinstance(item, dict):
+ status = item.get('url_retrieval_status', '')
+ if status and status != 'URL_RETRIEVAL_STATUS_SUCCESS':
+ return True
+ return False
+
+google_model = GoogleModel('gemini-4-hydrogen')
+anthropic_model = AnthropicModel('claude-sonnet-5-5')
+
+agent = Agent(
+ google_model,
+ capabilities=[
+ WebFetch(),
+ # Auto-detected as response handler via type hint
+ ModelFallback(anthropic_model, fallback_on=web_fetch_failed),
+ ],
+)
+
+# If Google's web_fetch fails, automatically falls back to Anthropic
+result = agent.run_sync('Summarize https://ai.pydantic.dev')
+print(result.output)
+"""
+Pydantic AI is a Python agent framework for building production-grade LLM applications.
+"""
+
+Response handlers receive the ModelResponse returned by the model and should return True to trigger fallback to the next model, or False to accept the response.
+
+Rejecting Responses Without Actionable Output
+
+Without a handler, an empty or thinking-only response is re-prompted on the same model, up to the output retry limit (see the note above). A response handler can send it to the backup model instead, by rejecting a successful response that contains no text or tool call. This predicate is for a text-output agent; if your output type accepts other response parts, include those parts in the predicate. Include ModelAPIError in the handler list so API errors still fall back; see Combining Handlers.
+
+fallback_on_empty_response.pyfrom pydantic_ai import (
+ Agent,
+ ModelAPIError,
+ ModelMessage,
+ ModelResponse,
+ NativeToolCallPart,
+ TextPart,
+ ToolCallPart,
+)
+from pydantic_ai.models.fallback import FallbackModel
+from pydantic_ai.models.function import AgentInfo, FunctionModel
+
+def empty(_messages: list[ModelMessage], _info: AgentInfo) -> ModelResponse:
+ return ModelResponse(parts=[TextPart('')])
+
+def answer(_messages: list[ModelMessage], _info: AgentInfo) -> ModelResponse:
+ return ModelResponse(parts=[TextPart('The capital of France is Paris.')])
+
+def has_no_actionable_output(response: ModelResponse) -> bool:
+ return not any(
+ (isinstance(part, TextPart) and part.has_content())
+ or isinstance(part, (ToolCallPart, NativeToolCallPart))
+ for part in response.parts
+ )
+
+agent = Agent(
+ # These deterministic models simulate an empty primary response and a backup answer.
+ FallbackModel(
+ FunctionModel(empty, model_name='primary'),
+ FunctionModel(answer, model_name='backup'),
+ fallback_on=[ModelAPIError, has_no_actionable_output],
+ ),
+ output_type=str,
+)
+result = agent.run_sync('What is the capital of France?')
+print(result.output)
+#> The capital of France is Paris.
+
+Combining Handlers
+
+You can combine exception types, exception handlers, and response handlers in a single list:
+
+fallback_on_mixed.pyfrom pydantic_ai.exceptions import ModelAPIError
+from pydantic_ai.models.fallback import FallbackModel
+
+from fallback_on_native_tool import anthropic_model, google_model, web_fetch_failed
+
+fallback_model = FallbackModel(
+ google_model,
+ anthropic_model,
+ fallback_on=[
+ ModelAPIError, # Exception type
+ lambda exc: 'rate limit' in str(exc).lower(), # Exception handler (untyped lambda)
+ web_fetch_failed, # Response handler (auto-detected via type hint)
+ ],
+)
+
+### Exception Handling in Middleware and Decorators
+
+When using FallbackModel, it’s important to understand that FallbackExceptionGroup
+inherits from Python’s ExceptionGroup. This means
+that existing exception handling code that catches specific exceptions (like ModelAPIError) won’t automatically catch
+the individual exceptions wrapped inside the group.
+
+For example, if you have middleware or a decorator that catches ModelAPIError:
+
+middleware_without_fallback.pyfrom collections.abc import Callable
+from functools import wraps
+from typing import TypeVar
+
+from pydantic_ai import ModelAPIError
+
+T = TypeVar('T')
+
+# This handler will NOT catch ModelAPIError when using FallbackModel!
+def handle_api_errors(func: Callable[..., T]) -> Callable[..., T]:
+ @wraps(func)
+ def wrapper(*args, **kwargs) -> T:
+ try:
+ return func(*args, **kwargs)
+ except ModelAPIError as e: # Won't catch FallbackExceptionGroup
+ print(f'API error: {e}')
+ raise
+
+ return wrapper
+
+This decorator will miss ModelAPIError exceptions when using FallbackModel, because they’re wrapped in a
+FallbackExceptionGroup containing one exception per failed model, in the order the models were tried.
+
+To handle both cases, you can use Python 3.11+ except* syntax, which catches matching exceptions from
+exception groups as well as bare exceptions. Note that except* always delivers the caught exceptions as an
+ExceptionGroup (even if the original was a bare exception), so re-raising will propagate an ExceptionGroup
+rather than the original exception type:
+
+middleware_with_fallback.pyfrom collections.abc import Callable
+from functools import wraps
+from typing import TypeVar
+
+from pydantic_ai import ModelAPIError
+
+T = TypeVar('T')
+
+def handle_api_errors(func: Callable[..., T]) -> Callable[..., T]:
+ @wraps(func)
+ def wrapper(*args, **kwargs) -> T:
+ try:
+ return func(*args, **kwargs)
+ except* ModelAPIError as exc_group:
+ for exc in exc_group.exceptions:
+ print(f'API error: {exc}')
+ raise
+
+ return wrapper
+
+You can also catch FallbackExceptionGroup directly if you want to handle it specifically:
+
+catch_fallback_exception_group.pyfrom pydantic_ai import Agent, FallbackExceptionGroup
+from pydantic_ai.models.fallback import FallbackModel
+
+agent = Agent(FallbackModel('openai:gpt-6-luna', 'anthropic:claude-sonnet-5-5'))
+
+try:
+ response = agent.run_sync('What is the capital of France?')
+except FallbackExceptionGroup as exc_group:
+ print(f'All {len(exc_group.exceptions)} models failed:')
+ for exc in exc_group.exceptions:
+ print(f' - {exc}')
+
+ 
+ Was this page helpful? 
+ Thanks for your feedback!
