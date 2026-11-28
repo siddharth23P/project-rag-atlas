@@ -1,0 +1,26 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:kubernetes-docs",
+  "title": "Kubernetes Concepts Documentation (official)",
+  "authors": [
+    "Kubernetes Authors",
+    "CNCF"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://kubernetes.io/docs/concepts/",
+  "abstract": "Official Kubernetes Concepts documentation: platform overview and architecture, API objects and namespaces, Pods and Deployments, Services and Ingress, Volumes, ConfigMaps, and cluster security overview.",
+  "topics": [
+    "containers",
+    "kubernetes"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 11,
+  "pdf_sha256": "f8a88f1fc066e3ba288393d2dec69dd73555af0fd234b87ec7f0ff845a33400e",
+  "ingested_at": "2026-11-28T20:08:08.170250Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

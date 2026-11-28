@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:kubernetes-docs",
+  "title": "Kubernetes Concepts Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "k8s_q01",
+      "doc_id": "url:kubernetes-docs",
+      "question": "How does the Kubernetes overview define Kubernetes?",
+      "answer_reference": "A portable, extensible, open source platform for managing containerized workloads and services with declarative configuration and automation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Overview",
+          "quote": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration and automation.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q02",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What does the name Kubernetes mean, and what is the K8s abbreviation?",
+      "answer_reference": "Greek for helmsman or pilot; K8s counts the eight letters between K and s.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Overview",
+          "quote": "The name Kubernetes originates from Greek, meaning helmsman or pilot. K8s as an abbreviation\nresults from counting the eight letters between the \"K\" and the \"s\".",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q03",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What is the kube-apiserver's role in the control plane?",
+      "answer_reference": "It exposes the Kubernetes API and is the front end for the control plane; designed to scale horizontally.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Cluster Architecture › kube-apiserver",
+          "quote": "The API server is a component of the Kubernetes\ncontrol plane that exposes the Kubernetes API.\nThe API server is the front end for the Kubernetes control plane.\nThe main implementation of a Kubernetes API server is kube-apiserver.\nkube-apiserver is designed to scale horizontally—that is, it scales by deploying more instances.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q04",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What is etcd used for in a Kubernetes cluster?",
+      "answer_reference": "Consistent, highly-available key-value store used as Kubernetes' backing store for all cluster data.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Cluster Architecture › etcd",
+          "quote": "Consistent and highly-available key value store used as Kubernetes' backing store for all cluster data.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0031"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q05",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What do namespaces provide in Kubernetes?",
+      "answer_reference": "A mechanism for isolating groups of resources within a single cluster; names unique within a namespace but not across.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Namespaces",
+          "quote": "In Kubernetes, namespaces provide a mechanism for isolating groups of resources within a single cluster. Names of resources need to be unique within a namespace, but not across namespaces.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0077"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0077"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q06",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What is a Pod according to the Kubernetes concepts docs?",
+      "answer_reference": "The smallest deployable unit: one or more containers with shared storage/network, always co-located and co-scheduled.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Pods",
+          "quote": "Pods are the smallest deployable units of computing that you can create and manage in Kubernetes.\nA Pod (as in a pod of whales or pea pod) is a group of one or more\ncontainers, with shared storage and network resources, and a specification for how to run the containers. A Pod's contents are always co-located and\nco-scheduled, and run in a shared context.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0096"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0096"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q07",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What does a Deployment manage, and how does it update state?",
+      "answer_reference": "Manages Pods for usually-stateless workloads; declarative updates via Deployment Controller at a controlled rate.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Deployments",
+          "quote": "A Deployment manages a set of Pods to run an application workload, usually one that doesn't maintain state.\nA Deployment provides declarative updates for Pods and\nReplicaSets.\nYou describe a desired state in a Deployment, and the Deployment Controller changes the actual state to the desired state at a controlled rate.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0148"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0148"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q08",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What is a Service in Kubernetes?",
+      "answer_reference": "A method for exposing a network application running as one or more Pods behind a single outward-facing endpoint.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Service",
+          "quote": "Expose an application running in your cluster behind a single outward-facing endpoint, even when the workload is split across multiple backends.\nIn Kubernetes, a Service is a method for exposing a network application that is running as one or more\nPods in your cluster.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0242"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0242"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q09",
+      "doc_id": "url:kubernetes-docs",
+      "question": "Why do you typically need a Service when using Deployments?",
+      "answer_reference": "Deployments create/destroy Pods dynamically so you don't know healthy Pod names; Services provide a stable network endpoint.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Service",
+          "quote": "If you use a Deployment to run your app,\nthat Deployment can create and destroy Pods dynamically. From one moment to the next,\nyou don't know how many of those Pods are working and healthy; you might not even know\nwhat those healthy Pods are named.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0243"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0243"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q10",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What does Ingress manage for cluster services?",
+      "answer_reference": "External access (typically HTTP), with optional load balancing, SSL termination, and name-based virtual hosting.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Ingress",
+          "quote": "An API object that manages external access to the services in a cluster, typically HTTP.\nIngress may provide load balancing, SSL termination and name-based virtual hosting.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0332"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0332"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q11",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What do Kubernetes volumes enable for containers in a Pod?",
+      "answer_reference": "Access and share data via the filesystem for config, scratch space, sharing, durable storage, and more.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "Volumes",
+          "quote": "Kubernetes volumes provide a way for containers in a Pod\nto access and share data via the filesystem. There are different kinds of volume that you can use for different purposes,\nsuch as:\npopulating a configuration file based on a ConfigMap\nor a Secret\nproviding some temporary scratch space for a Pod\nsharing a filesystem between two different containers in the same Pod",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0385"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0385"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q12",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What is a ConfigMap and how can Pods consume it?",
+      "answer_reference": "API object storing non-confidential key-value data; Pods use as env vars, args, or volume files.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "ConfigMaps",
+          "quote": "A ConfigMap is an API object used to store non-confidential data in key-value pairs.\nPods can consume ConfigMaps as\nenvironment variables, command-line arguments, or as configuration files in a\nvolume.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0448"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0448"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q13",
+      "doc_id": "url:kubernetes-docs",
+      "question": "Why does the docs caution against using ConfigMaps for confidential data?",
+      "answer_reference": "ConfigMap does not provide secrecy or encryption; use a Secret or third-party tools instead.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "ConfigMaps",
+          "quote": "ConfigMap does not provide secrecy or encryption.\nIf the data you want to store are confidential, use a\nSecret rather than a ConfigMap,\nor use additional (third party) tools to keep your data private.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0449"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0449"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q14",
+      "doc_id": "url:kubernetes-docs",
+      "question": "What key control-plane security mechanism does the security overview emphasize?",
+      "answer_reference": "Control access to the Kubernetes API, and configure TLS for encryption in transit.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "Security",
+          "quote": "A key security mechanism for any Kubernetes cluster is to\ncontrol access to the Kubernetes API.\nKubernetes expects you to configure and use TLS to provide\ndata encryption in transit\nwithin the control plane, and between the control plane and its clients.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0479"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0479"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "k8s_q15",
+      "doc_id": "url:kubernetes-docs",
+      "question": "How do Pods and Deployments relate when running a typically-stateless app?",
+      "answer_reference": "Pods are the smallest deployable units; a Deployment manages a set of Pods and declaratively updates them via ReplicaSets.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Pods",
+          "quote": "Pods are the smallest deployable units of computing that you can create and manage in Kubernetes.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0096"
+          ]
+        },
+        {
+          "page": 6,
+          "section": "Deployments",
+          "quote": "A Deployment manages a set of Pods to run an application workload, usually one that doesn't maintain state.\nA Deployment provides declarative updates for Pods and\nReplicaSets.",
+          "chunk_ids": [
+            "url:kubernetes-docs::c0148"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:kubernetes-docs::c0096",
+        "url:kubernetes-docs::c0148"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T20:15:00Z",
+      "notes": "Multi-hop across Pods + Deployments concept pages."
+    }
+  ]
+}

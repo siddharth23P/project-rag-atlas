@@ -137,6 +137,12 @@ python -m scripts.ingest_url --slug docker-docs
 python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.index_doc --doc-id url:docker-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:docker-docs --batch
+
+# Kubernetes Concepts (Batch 6A; bounded seeds, no crawl):
+python -m scripts.ingest_url --slug kubernetes-docs
+python -m scripts.validate_eval --doc-id url:kubernetes-docs
+python -m scripts.index_doc --doc-id url:kubernetes-docs --from-lock --batch
+python -m scripts.run_eval --doc-id url:kubernetes-docs --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.
