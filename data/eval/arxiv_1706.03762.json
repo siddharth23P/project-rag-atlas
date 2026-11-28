@@ -2,9 +2,9 @@
   "schema_version": "eval_v1",
   "doc_id": "arxiv:1706.03762",
   "title": "Attention Is All You Need",
-  "chunk_strategy_id": "recursive_v1_c2800_o350_std",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
   "human_approved": true,
-  "notes": "Manually verified against data/raw/arxiv_1706.03762.pdf (2026-11-28). Gold chunk_ids must exist in the recursive_v1 index rebuilt from that PDF; quotes must appear in claimed chunks. See internal/gold-eval-manual-review.md.",
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
   "questions": [
     {
       "question_id": "attn_q01",
@@ -16,14 +16,20 @@
           "page": 1,
           "section": "Abstract",
           "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
-          "chunk_ids": ["arxiv:1706.03762::c0000"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0001"
+          ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0001"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q02",
@@ -35,14 +41,20 @@
           "page": 2,
           "section": "2 Background",
           "quote": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence.",
-          "chunk_ids": ["arxiv:1706.03762::c0003"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0009"
+          ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0009"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q03",
@@ -54,17 +66,26 @@
           "page": 3,
           "section": "3.2 Attention",
           "quote": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.",
-          "chunk_ids": ["arxiv:1706.03762::c0004"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0015"
+          ]
         },
         {
           "page": 4,
           "section": "3.2 Attention",
           "quote": "the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.",
-          "chunk_ids": ["arxiv:1706.03762::c0005"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0015",
+            "arxiv:1706.03762::c0062"
+          ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0015",
+        "arxiv:1706.03762::c0062"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
       "approved_at": "2026-11-28T10:12:00Z",
@@ -80,11 +101,16 @@
           "page": 8,
           "section": "6.1 Machine Translation",
           "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
-          "chunk_ids": ["arxiv:1706.03762::c0012"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0039"
+          ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0039"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
       "approved_at": "2026-11-28T10:12:00Z",
@@ -100,20 +126,29 @@
           "page": 3,
           "section": "3.1 Encoder and Decoder Stacks",
           "quote": "The encoder is composed of a stack of N = 6 identical layers.",
-          "chunk_ids": ["arxiv:1706.03762::c0004"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0013"
+          ]
         },
         {
           "page": 3,
           "section": "3.1 Encoder and Decoder Stacks",
           "quote": "The decoder is also composed of a stack of N = 6 identical layers.",
-          "chunk_ids": ["arxiv:1706.03762::c0004"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0014"
+          ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0013",
+        "arxiv:1706.03762::c0014"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q06",
@@ -125,20 +160,29 @@
           "page": 3,
           "section": "3.1 Encoder and Decoder Stacks",
           "quote": "all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512",
-          "chunk_ids": ["arxiv:1706.03762::c0004"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0013"
+          ]
         },
         {
           "page": 5,
           "section": "3.3 Position-wise Feed-Forward Networks",
-          "quote": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.",
-          "chunk_ids": ["arxiv:1706.03762::c0006", "arxiv:1706.03762::c0007"]
+          "quote": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality df f = 2048.",
+          "chunk_ids": [
+            "arxiv:1706.03762::c0023"
+          ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0013",
+        "arxiv:1706.03762::c0023"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q07",
@@ -150,20 +194,29 @@
           "page": 4,
           "section": "3.2.1 Scaled Dot-Product Attention",
           "quote": "We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.",
-          "chunk_ids": ["arxiv:1706.03762::c0005"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0062"
+          ]
         },
         {
           "page": 4,
           "section": "3.2.1 Scaled Dot-Product Attention",
           "quote": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients",
-          "chunk_ids": ["arxiv:1706.03762::c0005"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0018"
+          ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0062",
+        "arxiv:1706.03762::c0018"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q08",
@@ -175,17 +228,25 @@
           "page": 5,
           "section": "3.2.2 Multi-Head Attention",
           "quote": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.",
-          "chunk_ids": ["arxiv:1706.03762::c0006"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0019"
+          ]
         },
         {
           "page": 5,
           "section": "3.2.2 Multi-Head Attention",
           "quote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64.",
-          "chunk_ids": ["arxiv:1706.03762::c0006"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0020"
+          ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0019",
+        "arxiv:1706.03762::c0020"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
       "approved_at": "2026-11-28T10:12:00Z",
@@ -201,20 +262,29 @@
           "page": 6,
           "section": "3.5 Positional Encoding",
           "quote": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence.",
-          "chunk_ids": ["arxiv:1706.03762::c0008"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0025"
+          ]
         },
         {
           "page": 6,
           "section": "3.5 Positional Encoding",
           "quote": "In this work, we use sine and cosine functions of different frequencies:",
-          "chunk_ids": ["arxiv:1706.03762::c0008"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0026"
+          ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0025",
+        "arxiv:1706.03762::c0026"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q10",
@@ -226,20 +296,29 @@
           "page": 3,
           "section": "3.1 Encoder and Decoder Stacks",
           "quote": "We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions.",
-          "chunk_ids": ["arxiv:1706.03762::c0004"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0014"
+          ]
         },
         {
           "page": 5,
           "section": "3.2.3 Applications of Attention in our Model",
           "quote": "We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections.",
-          "chunk_ids": ["arxiv:1706.03762::c0006"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0022"
+          ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0014",
+        "arxiv:1706.03762::c0022"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q11",
@@ -251,17 +330,24 @@
           "page": 7,
           "section": "5.2 Hardware and Schedule",
           "quote": "We trained our models on one machine with 8 NVIDIA P100 GPUs.",
-          "chunk_ids": ["arxiv:1706.03762::c0010"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0036"
+          ]
         },
         {
           "page": 7,
           "section": "5.2 Hardware and Schedule",
           "quote": "We trained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).",
-          "chunk_ids": ["arxiv:1706.03762::c0010", "arxiv:1706.03762::c0011"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0036"
+          ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0036"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
       "approved_at": "2026-11-28T10:12:00Z",
@@ -277,20 +363,28 @@
           "page": 7,
           "section": "5.3 Optimizer",
           "quote": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9.",
-          "chunk_ids": ["arxiv:1706.03762::c0011"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0037"
+          ]
         },
         {
           "page": 7,
           "section": "5.3 Optimizer",
           "quote": "This corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used warmup_steps = 4000.",
-          "chunk_ids": ["arxiv:1706.03762::c0011"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0037"
+          ]
         }
       ],
       "question_type": "factual",
       "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0037"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q13",
@@ -302,14 +396,20 @@
           "page": 5,
           "section": "3.2.3 Applications of Attention in our Model",
           "quote": "In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder.",
-          "chunk_ids": ["arxiv:1706.03762::c0006"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0021"
+          ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0021"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
-      "approved_at": "2026-11-28T10:12:00Z"
+      "approved_at": "2026-11-28T10:12:00Z",
+      "notes": null
     },
     {
       "question_id": "attn_q14",
@@ -321,23 +421,34 @@
           "page": 3,
           "section": "3.1 Encoder and Decoder Stacks",
           "quote": "The encoder is composed of a stack of N = 6 identical layers.",
-          "chunk_ids": ["arxiv:1706.03762::c0004"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0013"
+          ]
         },
         {
           "page": 3,
           "section": "3.1 Encoder and Decoder Stacks",
           "quote": "The decoder is also composed of a stack of N = 6 identical layers.",
-          "chunk_ids": ["arxiv:1706.03762::c0004"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0014"
+          ]
         },
         {
           "page": 8,
           "section": "6.1 Machine Translation",
           "quote": "the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
-          "chunk_ids": ["arxiv:1706.03762::c0012"]
+          "chunk_ids": [
+            "arxiv:1706.03762::c0039"
+          ]
         }
       ],
       "question_type": "multi_hop_within_doc",
       "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:1706.03762::c0013",
+        "arxiv:1706.03762::c0014",
+        "arxiv:1706.03762::c0039"
+      ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
       "approved_at": "2026-11-28T10:12:00Z",

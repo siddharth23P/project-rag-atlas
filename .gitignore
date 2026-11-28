@@ -31,6 +31,8 @@ data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
 !data/eval/arxiv_1706.03762.json
+!data/eval/locks/
+!data/eval/locks/**
 data/runs/**
 !data/runs/.gitkeep
 # Step 5 ablation comparison (stable aliases; per-run JSON stays ignored)

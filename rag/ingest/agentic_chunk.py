@@ -30,7 +30,7 @@ _WINDOW_HARD_CAP = 6000  # chars sent to the LLM per call (leave room for instru
 
 class _AgenticPiece(BaseModel):
     title: str = Field(default="", description="Short topic label for the chunk.")
-    text: str = Field(description="Verbatim or lightly cleaned span from the source.")
+    text: str = Field(description="Verbatim span copied from the source section.")
 
 
 class _AgenticResponse(BaseModel):
@@ -41,7 +41,8 @@ _SYSTEM = """You are a document chunking agent for scientific PDF RAG.
 Split the given section into coherent retrieval chunks.
 
 Rules:
-- Preserve factual wording; do not invent claims or citations.
+- Copy chunk text VERBATIM from the source section — no paraphrasing, no
+  lightly cleaned wording, no invented claims or citations.
 - Each chunk must be self-contained enough to answer questions about its topic.
 - Respect the max_chars budget per chunk (hard limit).
 - Prefer natural topic boundaries (definitions, method steps, results) over
@@ -50,6 +51,19 @@ Rules:
 - Titles are short labels only (not new content).
 - Return JSON matching the schema only.
 """
+
+
+# Ablation / index diagnostics: counts of LLM vs recursive fallback windows.
+_FALLBACK_STATS: dict[str, int] = {"llm_ok": 0, "llm_fallback": 0}
+
+
+def reset_fallback_stats() -> None:
+    _FALLBACK_STATS["llm_ok"] = 0
+    _FALLBACK_STATS["llm_fallback"] = 0
+
+
+def get_fallback_stats() -> dict[str, int]:
+    return dict(_FALLBACK_STATS)
 
 
 def _recursive_fallback(text: str, config: ChunkConfig) -> list[str]:
@@ -62,7 +76,21 @@ def _recursive_fallback(text: str, config: ChunkConfig) -> list[str]:
         length_function=len,
         is_separator_regex=False,
     )
-    return [p for p in splitter.split_text(text) if p.strip()]
+    out: list[str] = []
+    for p in splitter.split_text(text):
+        p = p.strip()
+        if not p:
+            continue
+        # Hard-slice when separators cannot cut (e.g. unbroken runs).
+        if len(p) <= config.chunk_size:
+            out.append(p)
+            continue
+        step = max(1, config.chunk_size - config.overlap)
+        for i in range(0, len(p), step):
+            piece = p[i : i + config.chunk_size].strip()
+            if piece:
+                out.append(piece)
+    return out
 
 
 def _windows(text: str, max_chars: int = _WINDOW_HARD_CAP) -> list[str]:
@@ -129,7 +157,12 @@ def _llm_split_window(
         raw = resp.choices[0].message.content or "{}"
         data = json.loads(raw)
         parsed = _AgenticResponse.model_validate(data)
-    except Exception:  # noqa: BLE001 — fall back, never fake silent empty
+    except Exception as exc:  # noqa: BLE001 — fall back, never fake silent empty
+        _FALLBACK_STATS["llm_fallback"] += 1
+        print(
+            f"agentic_chunk: LLM fallback for {section_path!r}: {exc}",
+            flush=True,
+        )
         return [
             (section_path, p) for p in _recursive_fallback(window, config)
         ]
@@ -150,7 +183,13 @@ def _llm_split_window(
             pieces.append((label, body))
 
     if not pieces:
+        _FALLBACK_STATS["llm_fallback"] += 1
+        print(
+            f"agentic_chunk: empty LLM JSON → fallback for {section_path!r}",
+            flush=True,
+        )
         return [(section_path, p) for p in _recursive_fallback(window, config)]
+    _FALLBACK_STATS["llm_ok"] += 1
     return pieces
 
 
@@ -175,6 +214,7 @@ def agentic_pieces(
     client = OpenAI(api_key=settings.openai_api_key)
     model = settings.openai_chat_model
     section_list = sections if sections is not None else split_into_sections(text)
+    reset_fallback_stats()
 
     out: list[tuple[str | None, str]] = []
     for section_path, body in section_list:

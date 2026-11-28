@@ -79,13 +79,24 @@ Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear b
 
 ## Step 3 (gold eval set)
 
-Done when `data/eval/` has 8–15 schema-valid, **PDF-verified** questions for *Attention Is All You Need* with `human_approved: true`. Validator rebuilds chunks from the PDF and rejects invented / empty / quote-mismatched gold (`rag/eval/integrity.py`).
+Done when `data/eval/` has 8–15 schema-valid, **PDF-verified** questions for *Attention Is All You Need* with `human_approved: true`. Validator rebuilds chunks from the PDF (or the locked agentic snapshot under `data/eval/locks/`) and rejects invented / empty / quote-mismatched gold (`rag/eval/integrity.py`). Quotes must match **in full** (no half-quote). Use `--skip-integrity` for schema-only checks.
 
 ```bash
 python -m scripts.validate_eval --doc-id arxiv:1706.03762
+# Schema only:
+python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 ```
 
 See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) must not treat unapproved drafts as the metrics gate.
+
+### Tests / CI
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+```
+
+GitHub Actions runs the same on `push` to `main` / `cursor/**` and PRs to `main` (no live OpenAI/Qdrant).
 
 ## Step 4 (eval harness)
 
