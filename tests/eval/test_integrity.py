@@ -125,13 +125,17 @@ def test_parse_chunk_strategy_id_round_trip() -> None:
     assert cfg.strategy_id() == SID
 
 
-def test_parse_chunk_strategy_id_rejects_agentic_and_non_std() -> None:
-    with pytest.raises(ValueError, match="unparseable"):
-        parse_chunk_strategy_id("agentic_v1_c1000_o0_std")
+def test_parse_chunk_strategy_id_supports_agentic_and_rejects_non_std() -> None:
+    agentic = parse_chunk_strategy_id("agentic_v1_c1000_o0_std")
+    assert agentic.strategy == ChunkStrategy.agentic
+    assert agentic.chunk_size == 1000
+    assert agentic.overlap == 0
+    fixed = parse_chunk_strategy_id("fixed_v1_c1000_o0_std")
+    assert fixed.strategy == ChunkStrategy.fixed
     with pytest.raises(ValueError, match="sep_tag=std"):
         parse_chunk_strategy_id("recursive_v1_c2800_o350_custom")
-    with pytest.raises(ValueError, match="recursive only"):
-        parse_chunk_strategy_id("fixed_v1_c1000_o0_std")
+    with pytest.raises(ValueError, match="unparseable"):
+        parse_chunk_strategy_id("not_a_strategy_id")
 
 
 # --- integrity rejects --------------------------------------------------
