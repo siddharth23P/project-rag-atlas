@@ -1,4 +1,4 @@
-"""Eval package: gold loaders (Step 3); RAGAS + @k harness (Step 4)."""
+"""Eval package: gold loaders (Step 3); @k + RAGAS (Step 4); remap for ablation (Step 5)."""
 
 from rag.eval.harness import EvalRunResult, format_metric_table, run_eval
 from rag.eval.integrity import IntegrityReport, validate_eval_integrity

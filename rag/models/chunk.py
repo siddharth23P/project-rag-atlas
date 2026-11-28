@@ -15,7 +15,7 @@ class ChunkStrategy(str, Enum):
 
 
 class ChunkConfig(BaseModel):
-    """Tunable chunking knobs. Change one lever per ablation (Step 5)."""
+    """Tunable chunking knobs. Step 5 locked default: recursive_v1_c2800_o350_std."""
 
     strategy: ChunkStrategy = ChunkStrategy.recursive
     chunk_size: int = Field(default=2800, ge=64, description="Splitter unit size (chars).")

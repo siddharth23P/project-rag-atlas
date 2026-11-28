@@ -179,8 +179,13 @@ def run_eval(
     skip_ragas: bool = False,
     chunk_strategy_id: str | None = None,
     persist: bool = True,
+    gold_chunk_ids_by_question: dict[str, list[str]] | None = None,
 ) -> EvalRunResult:
-    """Run retrieval eval for one doc. Exits early with blocked note if no OpenAI key."""
+    """Run retrieval eval for one doc. Exits early with blocked note if no OpenAI key.
+
+    ``gold_chunk_ids_by_question`` overrides per-question gold ids (used by Step 5
+    ablation after quote→chunk remapping).
+    """
     settings = get_settings()
     eval_set: EvalSet = load_eval_set_for_doc(doc_id)
     strategy_id = chunk_strategy_id or eval_set.chunk_strategy_id
@@ -298,7 +303,10 @@ def run_eval(
         input={"n": len(cases), "ks": ks_list},
     ) as span:
         for case in cases:
-            gold_ids = _relevant_ids_for_case(case)
+            if gold_chunk_ids_by_question is not None:
+                gold_ids = list(gold_chunk_ids_by_question.get(case.question_id, []))
+            else:
+                gold_ids = _relevant_ids_for_case(case)
             try:
                 hits = retrieve(
                     case.question,

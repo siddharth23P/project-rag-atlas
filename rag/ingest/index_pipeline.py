@@ -132,7 +132,7 @@ def run_index(
     ensure_collection(client)
 
     if replace_doc_points:
-        # Delete prior points for this doc_id so re-index is clean.
+        # Drop prior points for this doc + strategy so ablations can coexist.
         from qdrant_client.http import models as qm
 
         client.delete(
@@ -142,7 +142,11 @@ def run_index(
                     must=[
                         qm.FieldCondition(
                             key="doc_id", match=qm.MatchValue(value=doc_id)
-                        )
+                        ),
+                        qm.FieldCondition(
+                            key="chunk_strategy_id",
+                            match=qm.MatchValue(value=strategy_id),
+                        ),
                     ]
                 )
             ),
