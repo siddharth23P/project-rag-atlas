@@ -43,3 +43,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:langgraph
           python -m scripts.validate_eval --doc-id url:langchain-python-docs
           python -m scripts.validate_eval --doc-id url:ragas-docs
+          python -m scripts.validate_eval --doc-id url:openai-api-docs

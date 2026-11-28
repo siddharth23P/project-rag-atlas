@@ -1,0 +1,27 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:openai-api-docs",
+  "title": "OpenAI API Platform Documentation",
+  "authors": [
+    "OpenAI"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://platform.openai.com/docs/",
+  "abstract": "Official OpenAI API platform docs: quickstart, text generation, embeddings, reasoning, tools, prompt engineering, models, and Chat/Embeddings API reference.",
+  "topics": [
+    "agents",
+    "llm",
+    "rag",
+    "tool-use"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "90d1be4d9b5f9b5186e4a58f9eeec4c153086e32325bb2d656bb72c06cb063c3",
+  "ingested_at": "2026-11-28T15:30:24.517247Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

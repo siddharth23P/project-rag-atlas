@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas done (source=url).",
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -115,6 +115,16 @@
       "priority": 4,
       "status": "done",
       "seed_pages": 8
+    },
+    {
+      "doc_id": "url:openai-api-docs",
+      "source": "url",
+      "title": "OpenAI API Platform Documentation",
+      "primary_url": "https://platform.openai.com/docs/",
+      "bucket": "libraries_docs",
+      "priority": 5,
+      "status": "done",
+      "seed_pages": 10
     }
   ]
 }

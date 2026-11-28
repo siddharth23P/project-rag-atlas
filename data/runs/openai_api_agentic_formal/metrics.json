@@ -1,0 +1,11 @@
+{
+  "doc_id": "url:openai-api-docs",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "blocked": true,
+  "blocked_reason": "openai_no_credits_429",
+  "n_questions_approved": 15,
+  "n_chunks_lock": 714,
+  "integrity_ok": true,
+  "metrics": null,
+  "notes": "Formal @k deferred until OpenAI credits restored; lock + integrity OK without embeddings. No fake scores."
+}

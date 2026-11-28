@@ -29,6 +29,8 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "docs.smith.langchain.com",
         "ai.pydantic.dev",
         "platform.openai.com",
+        # platform.openai.com/docs → developers.openai.com/api/docs
+        "developers.openai.com",
         "qdrant.tech",
         "docs.ragas.io",
         "huggingface.co",
@@ -58,6 +60,8 @@ def host_allowed(url: str) -> bool:
     # Allow langchain.com docs subdomains (Mintlify / product docs)
     if host.endswith(".langchain.com"):
         return True
+    if host.endswith(".openai.com"):
+        return True
     return False
 
 
@@ -71,5 +75,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".pydantic.dev"):
         return True
     if host.endswith(".langchain.com"):
+        return True
+    if host.endswith(".openai.com"):
         return True
     return False
