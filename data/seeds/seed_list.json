@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -128,6 +128,14 @@
       "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
       "bucket": "serving_latency",
       "priority": 16,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2401.10774",
+      "arxiv_id": "2401.10774",
+      "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+      "bucket": "serving_latency",
+      "priority": 17,
       "status": "done"
     }
   ],
