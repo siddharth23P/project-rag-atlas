@@ -1,0 +1,48 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2205.14135",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "authors": [
+    "Tri Dao",
+    "Daniel Y. Fu",
+    "Stefano Ermon",
+    "Atri Rudra",
+    "Christopher Ré"
+  ],
+  "published_date": "2022-05-27",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2205.14135v2",
+  "abstract": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware -- accounting for reads and writes between levels of GPU memory. We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. We analyze the IO complexity of FlashAttention, showing that it requires fewer HBM accesses than standard attention, and is optimal for a range of SRAM sizes. We also extend FlashAttention to block-sparse attention, yielding an approximate attention algorithm that is faster than any existing approximate attention method. FlashAttention trains Transformers faster than existing baselines: 15% end-to-end wall-clock speedup on BERT-large (seq. length 512) compared to the MLPerf 1.1 training speed record, 3$\\times$ speedup on GPT-2 (seq. length 1K), and 2.4$\\times$ speedup on long-range arena (seq. length 1K-4K). FlashAttention and block-sparse FlashAttention enable longer context in Transformers, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy).",
+  "topics": [
+    "attention",
+    "llm",
+    "long-context",
+    "memory",
+    "transformers"
+  ],
+  "paper_type": "method",
+  "related_papers": [
+    {
+      "title": "Attention Is All You Need",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "Longformer: The Long-Document Transformer",
+      "doc_id": null,
+      "relation": "extends"
+    },
+    {
+      "title": "Sparse Transformers",
+      "doc_id": null,
+      "relation": "extends"
+    }
+  ],
+  "language": "en",
+  "page_count": 34,
+  "pdf_sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+  "ingested_at": "2026-11-28T19:16:50.022487Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

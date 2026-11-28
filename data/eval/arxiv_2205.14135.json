@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2205.14135",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=29, llm_fallback=0); coverage carves where windows omitted gold spans; formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "fa_q01",
+      "doc_id": "arxiv:2205.14135",
+      "question": "According to the abstract, why are Transformers slow and memory-hungry on long sequences?",
+      "answer_reference": "Self-attention time and memory complexity are quadratic in sequence length.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity\nof self-attention are quadratic in sequence length.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q02",
+      "doc_id": "arxiv:2205.14135",
+      "question": "What is FlashAttention according to the abstract?",
+      "answer_reference": "An IO-aware exact attention algorithm that uses tiling to cut HBM↔SRAM reads/writes.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose FlashAttention,\nan IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes\nbetween GPU high bandwidth memory (HBM) and GPU on-chip SRAM.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q03",
+      "doc_id": "arxiv:2205.14135",
+      "question": "What end-to-end training speedups does the abstract report for BERT-large, GPT-2, and long-range arena?",
+      "answer_reference": "15% vs MLPerf 1.1 on BERT-large (512), 3× on GPT-2 (1K), 2.4× on LRA (1K–4K).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "15% end-to-end wall-clock speedup\non BERT-large (seq. length 512) compared to the MLPerf 1.1 training speed record, 3× speedup on\nGPT-2 (seq. length 1K), and 2.4× speedup on long-range arena (seq. length 1K-4K).",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q04",
+      "doc_id": "arxiv:2205.14135",
+      "question": "What Path-X and Path-256 accuracies does the abstract report for the first Transformers to beat chance?",
+      "answer_reference": "Path-X 61.4% at seq 16K; Path-256 63.1% at seq 64K.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "the ﬁrst Transformers to achieve better-than-chance performance on the Path-X challenge\n(seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy).",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q05",
+      "doc_id": "arxiv:2205.14135",
+      "question": "How do the authors implement FlashAttention to control memory access?",
+      "answer_reference": "In CUDA, fusing all attention ops into one GPU kernel for fine-grained memory control.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We implement FlashAttention in CUDA to achieve ﬁne-grained control over memory access and\nfuse all the attention operations into one GPU kernel.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0152"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0152"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q06",
+      "doc_id": "arxiv:2205.14135",
+      "question": "What speedup and memory scaling does FlashAttention claim versus standard attention in the introduction?",
+      "answer_reference": "Up to 7.6× faster on GPT-2 and linear memory in sequence length.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "our algorithm both runs faster (up to 7.6x on GPT-2 [67], Figure 1 right) and uses less memory—linear\nin sequence length—than standard attention",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q07",
+      "doc_id": "arxiv:2205.14135",
+      "question": "What A100 HBM and SRAM sizes/bandwidths does Section 2.1 cite?",
+      "answer_reference": "HBM 40–80GB at 1.5–2.0TB/s; ~192KB SRAM per SM at ~19TB/s across 108 SMs.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.1 Hardware Performance",
+          "quote": "As an example, the A100 GPU\nhas 40-80GB of high bandwidth memory (HBM) with bandwidth 1.5-2.0TB/s and 192KB of on-chip SRAM\nper each of 108 streaming multiprocessors with bandwidth estimated around 19TB/s",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0016"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q08",
+      "doc_id": "arxiv:2205.14135",
+      "question": "What do standard attention implementations materialize to HBM, and at what asymptotic memory cost?",
+      "answer_reference": "Matrices S and P, taking O(N²) memory.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Standard Attention Implementation",
+          "quote": "Standard attention implementations materialize the matrices S and P to HBM, which takes 𝑂(𝑁 2) memory.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0020"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0020"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q09",
+      "doc_id": "arxiv:2205.14135",
+      "question": "Which two techniques does Section 3.1 use for exact attention with sub-quadratic HBM accesses?",
+      "answer_reference": "Tiling and recomputation.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "quote": "We apply two established techniques (tiling, recomputation) to overcome the technical challenge of\ncomputing exact attention in sub-quadratic HBM accesses.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0022"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q10",
+      "doc_id": "arxiv:2205.14135",
+      "question": "How does FlashAttention avoid storing O(N²) intermediates for the backward pass?",
+      "answer_reference": "Store O plus softmax stats (m, ℓ) and recompute S/P from Q,K,V blocks in SRAM.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 An Efficient Attention Algorithm With Tiling and Recomputation",
+          "quote": "by storing the output O and the softmax normalization statistics (𝑚𝑊ℓ), we can recompute the\nattention matrix S and P easily in the backward pass from blocks of Q𝑊 K𝑊 V in SRAM.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0024"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q11",
+      "doc_id": "arxiv:2205.14135",
+      "question": "Per Theorem 2, how do HBM accesses compare for standard attention versus FlashAttention?",
+      "answer_reference": "Standard Θ(Nd+N²); FlashAttention Θ(N² d² M⁻¹).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Analysis: IO Complexity of FlashAttention",
+          "quote": "Standard attention (Algorithm 0) requires Θ(𝑁𝑑+𝑁 2) HBM accesses, while FlashAttention (Algorithm 1)\nrequires Θ(𝑁 2 𝑑2 𝑀−1) HBM accesses.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0153"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0153"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q12",
+      "doc_id": "arxiv:2205.14135",
+      "question": "What lower bound does Proposition 3 state about exact attention HBM accesses?",
+      "answer_reference": "No algorithm achieves o(N² d² M⁻¹) HBM accesses for all M in [d, Nd].",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Analysis: IO Complexity of FlashAttention",
+          "quote": "There does not exist an algorithm to compute exact attention with 𝑜(𝑁 2 𝑑2 𝑀−1) HBM accesses\nfor all 𝑀 in the range [𝑑𝑊𝑁𝑑].",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0154"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0154"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q13",
+      "doc_id": "arxiv:2205.14135",
+      "question": "Per Proposition 4, how does block-sparsity change FlashAttention's IO complexity?",
+      "answer_reference": "Θ(Nd + N² d² M⁻¹ s) where s is the fraction of nonzero blocks.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.3 Extension: Block-Sparse FlashAttention",
+          "quote": "Block-sparse FlashAttention (Algorithm 5) requires Θ(𝑁𝑑+𝑁 2 𝑑2 𝑀−1 𝑠) HBM accesses\nwhere 𝑠 is the fraction of nonzero blocks in the block-sparsity mask.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0155"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0155"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q14",
+      "doc_id": "arxiv:2205.14135",
+      "question": "How does GPT-2 with FlashAttention at context 4K compare to Megatron GPT-2 at 1K?",
+      "answer_reference": "Still 30% faster while achieving 0.7 better perplexity.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4.2 Better Models with Longer Sequences",
+          "quote": "GPT-2 with FlashAttention and context\nlength 4K is still 30% faster than GPT-2 from Megatron with context length 1K, while achieving 0.7 better\nperplexity.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0043"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0043"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q15",
+      "doc_id": "arxiv:2205.14135",
+      "question": "How do the abstract's Path-X/Path-256 claims connect to the Section 4.2 accuracy numbers?",
+      "answer_reference": "Abstract claims first better-than-chance Path-X/Path-256 Transformers; §4.2 reports FlashAttention 61.4 on Path-X and block-sparse 63.1 on Path-256 at 64K.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "the ﬁrst Transformers to achieve better-than-chance performance on the Path-X challenge\n(seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy).",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0003"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "4.2 Better Models with Longer Sequences",
+          "quote": "FlashAttention achieves 61.4 accuracy on Path-X. Additionally, block-sparse\nFlashAttention enables the Transformers to scale to sequence length 64K, achieving 63.1 accuracy4 on\nPath-256.",
+          "chunk_ids": [
+            "arxiv:2205.14135::c0048"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2205.14135::c0003",
+        "arxiv:2205.14135::c0048"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": "Multi-hop across Abstract speedups + Path-X/Path-256 results."
+    }
+  ]
+}
