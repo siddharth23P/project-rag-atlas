@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2305.14314",
+  "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "qlora_q01",
+      "doc_id": "arxiv:2305.14314",
+      "question": "What is QLoRA as presented in this paper?",
+      "answer_reference": "An efficient finetuning approach that backpropagates gradients through a frozen 4-bit quantized pretrained LM into LoRA adapters, reducing memory enough to finetune a 65B model on a single 48GB GPU while preserving 16-bit finetuning performance.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We present QLORA, an efficient finetuning approach that reduces memory us- age enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLORA backpropagates gradi- ents through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters (LoRA).",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0129"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0129"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q02",
+      "doc_id": "arxiv:2305.14314",
+      "question": "How does Guanaco compare to ChatGPT on the Vicuna benchmark according to the abstract?",
+      "answer_reference": "Guanaco reaches 99.3% of ChatGPT’s performance level after 24 hours of finetuning on a single GPU.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q03",
+      "doc_id": "arxiv:2305.14314",
+      "question": "What three memory-saving innovations does QLoRA introduce?",
+      "answer_reference": "4-bit NormalFloat (NF4), Double Quantization of quantization constants, and Paged Optimizers for memory spikes.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "(a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) Double Quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) Paged Optimizers to manage memory spikes.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q04",
+      "doc_id": "arxiv:2305.14314",
+      "question": "How much GPU memory does regular 16-bit finetuning of LLaMA 65B require?",
+      "answer_reference": "More than 780 GB of GPU memory.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "regular 16-bit finetuning of a LLaMA 65B parameter model [57] requires more than 780 GB of GPU memory.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q05",
+      "doc_id": "arxiv:2305.14314",
+      "question": "What capability do the authors claim to demonstrate for the first time regarding 4-bit models?",
+      "answer_reference": "That it is possible to finetune a quantized 4-bit model without any performance degradation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "We demonstrate for the first time that it is possible to finetune a quantized 4-bit model without any performance degradation.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0003"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q06",
+      "doc_id": "arxiv:2305.14314",
+      "question": "By how much does QLoRA reduce average memory for finetuning a 65B model?",
+      "answer_reference": "From >780GB to <48GB without degrading runtime or predictive performance versus a 16-bit fully finetuned baseline.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "QLORA reduces the average memory requirements of finetuning a 65B parameter model from >780GB of GPU memory to <48GB without degrading the runtime or predictive performance compared to a 16- bit fully finetuned baseline.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0130"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0130"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q07",
+      "doc_id": "arxiv:2305.14314",
+      "question": "What storage and computation data types does QLoRA use when a weight tensor is applied?",
+      "answer_reference": "Usually 4-bit storage and BFloat16 computation: the tensor is dequantized to BFloat16 then multiplied in 16-bit.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 QLORA Finetuning",
+          "quote": "QLORA has one low-precision storage data type, in our case usually 4-bit, and one computation data type that is usually BFloat16. In practice, this means whenever a QLORA weight tensor is used, we dequantize the tensor to BFloat16, and then perform a matrix multiplication in 16-bit.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0016"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q08",
+      "doc_id": "arxiv:2305.14314",
+      "question": "What is the NormalFloat (NF) data type built on, and what optimality property does it claim?",
+      "answer_reference": "It builds on Quantile Quantization and is information-theoretically optimal so each quantization bin gets an equal number of input values.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4-bit NormalFloat Quantization",
+          "quote": "The NormalFloat (NF) data type builds on Quantile Quantization [15] which is an information-theoretically optimal data type that ensures each quantization bin has an equal number of values assigned from the input tensor.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0017"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0017"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q09",
+      "doc_id": "arxiv:2305.14314",
+      "question": "What is Double Quantization (DQ) and why is it used?",
+      "answer_reference": "Quantizing the quantization constants for additional memory savings when small blocksizes make constant overhead large.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Double Quantization",
+          "quote": "We introduce Double Quantization (DQ), the process of quantizing the quantization constants for additional memory savings.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0022"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q10",
+      "doc_id": "arxiv:2305.14314",
+      "question": "How do Paged Optimizers avoid OOM during gradient checkpointing?",
+      "answer_reference": "They use NVIDIA unified memory for automatic page-to-page CPU↔GPU transfers when the GPU occasionally runs out of memory, allocating paged memory for optimizer states.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Paged Optimizers",
+          "quote": "Paged Optimizers use the NVIDIA unified memory 3 feature wich does automatic page-to-page transfers between the CPU and GPU for error-free GPU processing in the scenario where the GPU occasionally runs out-of-memory.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0024"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": "PDF extract quirk: 'wich' retained verbatim."
+    },
+    {
+      "question_id": "qlora_q11",
+      "doc_id": "arxiv:2305.14314",
+      "question": "On MMLU, how does NF4 with double quantization compare to 16-bit LoRA?",
+      "answer_reference": "NF4 with double quantization fully recovers the 16-bit LoRA MMLU performance; FP4 lags by about 1 percentage point.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "k-bit QLORA matches 16-bit full finetuning and 16-bit LoRA performance",
+          "quote": "we see that NF4 with double quantization fully recovers the 16-bit LoRA MMLU performance. In addition, we also note that QLORA with FP4 lags behind the 16-bit brain float LoRA baseline by about 1 percentage point.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0035"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0035"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q12",
+      "doc_id": "arxiv:2305.14314",
+      "question": "In Table 4, what mean 5-shot MMLU accuracy does NFloat4 + DQ report across LLaMA sizes?",
+      "answer_reference": "53.1 mean (vs BFloat16 53.0 and Float4 52.2).",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Table 4",
+          "quote": "NFloat4 + DQ 39.0 44.5 47.5 50.7 57.3 59.2 61.8 63.9 53.1",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0039"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qlora_q13",
+      "doc_id": "arxiv:2305.14314",
+      "question": "How does QLoRA make 65B finetuning accessible on one GPU, and what do the authors conclude about NF4 versus 16-bit methods on academic benchmarks?",
+      "answer_reference": "It cuts average 65B finetuning memory from >780GB to <48GB, and 4-bit QLoRA with NF4 matches 16-bit full finetuning and 16-bit LoRA on academic benchmarks.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "QLORA reduces the average memory requirements of finetuning a 65B parameter model from >780GB of GPU memory to <48GB without degrading the runtime or predictive performance compared to a 16- bit fully finetuned baseline.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0130"
+          ]
+        },
+        {
+          "page": 6,
+          "section": "Summary",
+          "quote": "4-bit QLORA with NF4 data type matches 16- bit full finetuning and 16-bit LoRA finetuning performance on academic benchmarks with well- established evaluation setups.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0131"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0130",
+        "arxiv:2305.14314::c0131"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": "Multi-hop: Intro memory claim + Summary NF4/16-bit match."
+    },
+    {
+      "question_id": "qlora_q14",
+      "doc_id": "arxiv:2305.14314",
+      "question": "How does LoRA compute the augmented linear projection Y given XW = Y?",
+      "answer_reference": "Y = XW + s X L1 L2, with L1 ∈ R^{h×r}, L2 ∈ R^{r×o}, and scalar s.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Background",
+          "quote": "Given a projection XW = Y with X ∈ Rb×h, W ∈ Rh×o LoRA computes: Y = XW + sXL1L2, (3) where L1 ∈ Rh×r and L2 ∈ Rr×o, and s is a scalar.",
+          "chunk_ids": [
+            "arxiv:2305.14314::c0012"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.14314::c0012"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ + ReAct + Mamba done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ + ReAct + Mamba + QLoRA done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -56,6 +56,14 @@
       "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
       "bucket": "architecture_ssm",
       "priority": 7,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2305.14314",
+      "arxiv_id": "2305.14314",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "bucket": "efficiency",
+      "priority": 8,
       "status": "done"
     }
   ]
