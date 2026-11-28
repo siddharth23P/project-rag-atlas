@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ + ReAct done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -40,6 +40,14 @@
       "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
       "bucket": "quantization",
       "priority": 5,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2210.03629",
+      "arxiv_id": "2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "bucket": "agentic",
+      "priority": 6,
       "status": "done"
     }
   ]
