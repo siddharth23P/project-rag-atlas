@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2005.14165",
+  "title": "Language Models are Few-Shot Learners",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). No coverage carves \u2014 all gold quotes hit natural agentic windows.",
+  "questions": [
+    {
+      "question_id": "gpt3_q01",
+      "doc_id": "arxiv:2005.14165",
+      "question": "What is GPT-3 as introduced in this paper, and how does its parameter count compare to prior non-sparse language models?",
+      "answer_reference": "GPT-3 is an autoregressive language model with 175 billion parameters, 10\u00d7 larger than any previous non-sparse language model.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we train GPT-3, an autoregressive language model with 175 billion\nparameters, 10x more than any previous non-sparse language model",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q02",
+      "doc_id": "arxiv:2005.14165",
+      "question": "How is GPT-3 applied to tasks in the few-shot experiments (regarding updates and task specification)?",
+      "answer_reference": "Without any gradient updates or fine-tuning; tasks and few-shot demonstrations are specified purely via text interaction.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "For all tasks, GPT-3 is applied without any gradient updates or \ufb01ne-tuning,\nwith tasks and few-shot demonstrations speci\ufb01ed purely via text interaction with the model.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0002"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q03",
+      "doc_id": "arxiv:2005.14165",
+      "question": "What term do the authors use for the inner loop where the model adapts to a task within a forward pass?",
+      "answer_reference": "In-context learning.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "We use the term \u201cin-context learning\u201d to describe the inner loop of this process",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0013"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q04",
+      "doc_id": "arxiv:2005.14165",
+      "question": "Under which three in-context conditions do the authors evaluate GPT-3 on each task?",
+      "answer_reference": "Few-shot (as many demos as fit, typically 10\u2013100), one-shot (one demo), and zero-shot (instruction only, no demos).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "1 Introduction",
+          "quote": "For each task, we evaluate GPT-3 under 3 conditions: (a) \u201cfew-shot learning\u201d, or in-context learning where we\nallow as many demonstrations as will \ufb01t into the model\u2019s context window (typically 10 to 100), (b) \u201cone-shot learning\u201d,\nwhere we allow only one demonstration, and (c) \u201czero-shot\u201d learning, where no demonstrations are allowed and only\nan instruction in natural language is given to the model.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0021"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q05",
+      "doc_id": "arxiv:2005.14165",
+      "question": "How do the authors define the Few-Shot (FS) setting in this work?",
+      "answer_reference": "The model is given a few demonstrations of the task at inference time as conditioning, but no weight updates are allowed.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "2 Approach",
+          "quote": "Few-Shot (FS) is the term we will use in this work to refer to the setting where the model is given a few\ndemonstrations of the task at inference time as conditioning",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0031"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q06",
+      "doc_id": "arxiv:2005.14165",
+      "question": "How does Zero-Shot (0S) differ from one-shot in this paper?",
+      "answer_reference": "No demonstrations are allowed; the model is only given a natural language instruction describing the task.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "2 Approach",
+          "quote": "Zero-Shot (0S) is the same as one-shot except that no demonstrations are allowed, and the model is only given\na natural language instruction describing the task.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0034"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q07",
+      "doc_id": "arxiv:2005.14165",
+      "question": "How does GPT-3\u2019s attention pattern differ from GPT-2\u2019s architecture?",
+      "answer_reference": "It uses alternating dense and locally banded sparse attention patterns in the transformer layers, similar to Sparse Transformer.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "2.1 Model and Architectures",
+          "quote": "we use alternating dense and locally banded sparse\nattention patterns in the layers of the transformer, similar to the Sparse Transformer",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0038"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q08",
+      "doc_id": "arxiv:2005.14165",
+      "question": "For how many tokens were all GPT-3 model sizes trained?",
+      "answer_reference": "300 billion tokens.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "2.1 Model and Architectures",
+          "quote": "All models were trained for a total of 300 billion tokens.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0037"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q09",
+      "doc_id": "arxiv:2005.14165",
+      "question": "What context window size (nctx) do all GPT-3 models use?",
+      "answer_reference": "2048 tokens.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "2.1 Model and Architectures",
+          "quote": "All models use a context window of nctx = 2048 tokens.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0039"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q10",
+      "doc_id": "arxiv:2005.14165",
+      "question": "What CoQA F1 scores does GPT-3 report in zero-, one-, and few-shot settings?",
+      "answer_reference": "81.5 (zero-shot), 84.0 (one-shot), and 85.0 (few-shot).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "1 Introduction",
+          "quote": "GPT-3 achieves 81.5 F1 on CoQA in the zero-shot setting, 84.0 F1 on CoQA in\nthe one-shot setting, 85.0 F1 in the few-shot setting.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0023"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q11",
+      "doc_id": "arxiv:2005.14165",
+      "question": "What TriviaQA accuracies does GPT-3 achieve in zero-, one-, and few-shot closed-book settings?",
+      "answer_reference": "64.3% zero-shot, 68.0% one-shot, and 71.2% few-shot.",
+      "relevant_anchors": [
+        {
+          "page": 13,
+          "section": "3.2 Closed Book Question Answering",
+          "quote": "On TriviaQA, we achieve 64.3% in the zero-shot setting, 68.0% in the\none-shot setting, and 71.2% in the few-shot setting.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0065"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0065"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q12",
+      "doc_id": "arxiv:2005.14165",
+      "question": "What few-shot LAMBADA accuracy does GPT-3 achieve with the fill-in-the-blank framing, and by how much does it beat prior SOTA?",
+      "answer_reference": "86.4% accuracy, an increase of over 18% from the previous state-of-the-art.",
+      "relevant_anchors": [
+        {
+          "page": 12,
+          "section": "3.1.2 LAMBADA",
+          "quote": "When presented with examples formatted this way, GPT-3 achieves 86.4% accuracy in the few-shot setting, an increase\nof over 18% from the previous state-of-the-art.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0059"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0059"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q13",
+      "doc_id": "arxiv:2005.14165",
+      "question": "How many model sizes did the authors train, and what parameter range do they span?",
+      "answer_reference": "Eight sizes from 125 million to 175 billion parameters; the largest is called GPT-3.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "2.1 Model and Architectures",
+          "quote": "we train 8 different sizes of model, ranging over three orders of magnitude from 125\nmillion parameters to 175 billion parameters, with the last being the model we call GPT-3.",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0038"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gpt3_q14",
+      "doc_id": "arxiv:2005.14165",
+      "question": "What is GPT-3\u2019s parameter scale, and what sparse-attention change relative to GPT-2 do the authors introduce?",
+      "answer_reference": "175 billion parameters; alternating dense and locally banded sparse attention similar to Sparse Transformer.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we train GPT-3, an autoregressive language model with 175 billion\nparameters, 10x more than any previous non-sparse language model",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0001"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "2.1 Model and Architectures",
+          "quote": "we use alternating dense and locally banded sparse\nattention patterns in the layers of the transformer, similar to the Sparse Transformer",
+          "chunk_ids": [
+            "arxiv:2005.14165::c0038"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2005.14165::c0001",
+        "arxiv:2005.14165::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    }
+  ]
+}

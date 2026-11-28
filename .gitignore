@@ -31,6 +31,7 @@ data/raw/**
 !data/raw/arxiv_2210.03629.pdf
 !data/raw/arxiv_2312.00752.pdf
 !data/raw/arxiv_2305.14314.pdf
+!data/raw/arxiv_2005.14165.pdf
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -41,6 +42,7 @@ data/meta/**
 !data/meta/arxiv_2210.03629.json
 !data/meta/arxiv_2312.00752.json
 !data/meta/arxiv_2305.14314.json
+!data/meta/arxiv_2005.14165.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -52,6 +54,7 @@ data/eval/**
 !data/eval/arxiv_2210.03629.json
 !data/eval/arxiv_2312.00752.json
 !data/eval/arxiv_2305.14314.json
+!data/eval/arxiv_2005.14165.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -78,6 +81,9 @@ data/runs/**
 # Wave E QLoRA formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/qlora_agentic_formal/
 !data/runs/qlora_agentic_formal/**
+# Wave E GPT-3 formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/gpt3_agentic_formal/
+!data/runs/gpt3_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ + ReAct + Mamba + QLoRA done.",
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ + ReAct + Mamba + QLoRA + GPT-3 done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -64,6 +64,14 @@
       "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
       "bucket": "efficiency",
       "priority": 8,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2005.14165",
+      "arxiv_id": "2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "bucket": "foundations_llms",
+      "priority": 9,
       "status": "done"
     }
   ]
