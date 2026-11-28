@@ -36,3 +36,16 @@ def test_approved_agentic_gold_passes_integrity_via_lock() -> None:
     report = validate_eval_integrity(eval_set)
     assert report.ok, [i.message for i in report.issues if i.level == "error"]
     assert report.n_chunks == len(locked)
+
+
+def test_bert_approved_agentic_gold_passes_integrity_via_lock() -> None:
+    eval_set = load_eval_set_for_doc("arxiv:1810.04805")
+    assert eval_set.human_approved is True
+    assert eval_set.chunk_strategy_id == "agentic_v1_c1000_o0_std"
+    assert 8 <= len(eval_set.questions) <= 14
+    locked = load_locked_chunks(eval_set.doc_id, eval_set.chunk_strategy_id)
+    assert locked is not None
+    assert len(locked) > 0
+    report = validate_eval_integrity(eval_set)
+    assert report.ok, [i.message for i in report.issues if i.level == "error"]
+    assert report.n_chunks == len(locked)
