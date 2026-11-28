@@ -12,7 +12,7 @@ from rag.config.paths import meta_path_for, pdf_path_for
 from rag.ingest.chunk import chunk_document
 from rag.ingest.embed import MissingOpenAIKeyError, embed_texts, require_openai_api_key
 from rag.ingest.parse import extract_full_text
-from rag.models.chunk import Chunk, ChunkConfig
+from rag.models.chunk import Chunk, ChunkConfig, ChunkStrategy
 from rag.models.document_meta import DocumentMeta
 from rag.observability.langfuse_tracing import traced_span
 from rag.retrieve.qdrant_ops import (
@@ -81,6 +81,21 @@ def run_index(
         "embed_model": settings.openai_embedding_model,
     }
 
+    # Agentic chunking needs the chat API during split; refuse early (no fakes).
+    if config.strategy == ChunkStrategy.agentic:
+        try:
+            require_openai_api_key()
+        except MissingOpenAIKeyError as exc:
+            return IndexResult(
+                doc_id=doc_id,
+                chunk_strategy_id=strategy_id,
+                chunk_count=0,
+                points_upserted=0,
+                collection_points=-1,
+                meta_path=meta_path_for(doc_id),
+                blocked=str(exc),
+            )
+
     with traced_span(
         "chunk.split",
         trace_name="step2-index",
@@ -89,12 +104,23 @@ def run_index(
         input={"pdf": str(pdf), "strategy": config.strategy.value},
     ) as span:
         text = extract_full_text(pdf)
-        chunks = chunk_document(
-            text,
-            meta,
-            config,
-            embed_model=settings.openai_embedding_model,
-        )
+        try:
+            chunks = chunk_document(
+                text,
+                meta,
+                config,
+                embed_model=settings.openai_embedding_model,
+            )
+        except MissingOpenAIKeyError as exc:
+            return IndexResult(
+                doc_id=doc_id,
+                chunk_strategy_id=strategy_id,
+                chunk_count=0,
+                points_upserted=0,
+                collection_points=-1,
+                meta_path=meta_path_for(doc_id),
+                blocked=str(exc),
+            )
         span.update(
             output={
                 "chunk_count": len(chunks),
