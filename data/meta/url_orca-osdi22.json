@@ -1,0 +1,30 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:orca-osdi22",
+  "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+  "authors": [
+    "Gyeong-In Yu",
+    "Joo Seong Jeong",
+    "Geon-Woo Kim",
+    "Soojeong Kim",
+    "Byung-Gon Chun"
+  ],
+  "published_date": "2022-07-11",
+  "source": "url",
+  "source_url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+  "abstract": "Large-scale Transformer-based models trained for generation tasks (e.g., GPT-3) have recently attracted huge interest, emphasizing the need for system support for serving models in this family. Since these models generate a next token in an autoregressive manner, one has to run the model multiple times to process an inference request where each iteration of the model generates a single output token for the request. Existing systems for inference serving do not perform well on this multi-iteration workload due to inflexible request-level scheduling. We propose iteration-level scheduling and selective batching, and implement a distributed serving system called ORCA that significantly outperforms NVIDIA FasterTransformer on GPT-3 175B (36.9× throughput at the same latency).",
+  "topics": [
+    "llm"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 19,
+  "pdf_sha256": "b8038438ad8ff99bb131c1a6e16f7df10cf2f962aeb1bf4f1c00cc37e70658ca",
+  "ingested_at": "2026-11-28T18:15:38.887419Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "related_papers"
+  ]
+}

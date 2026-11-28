@@ -123,9 +123,15 @@ python -m scripts.ingest_url --slug pydantic-ai-docs
 python -m scripts.validate_eval --doc-id url:pydantic-ai-docs
 python -m scripts.index_doc --doc-id url:pydantic-ai-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:pydantic-ai-docs --batch
+
+# Orca OSDI 2022 OA PDF (USENIX; not on arXiv):
+python -m scripts.ingest_oa_pdf --slug orca-osdi22
+python -m scripts.validate_eval --doc-id url:orca-osdi22
+python -m scripts.index_doc --doc-id url:orca-osdi22 --from-lock --batch
+python -m scripts.run_eval --doc-id url:orca-osdi22 --batch
 ```
 
-Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.
+Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.
 
 ## Step 2 (chunk + index + retrieve)
 

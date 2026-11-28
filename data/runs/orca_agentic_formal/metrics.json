@@ -1,0 +1,35 @@
+{
+  "doc_id": "url:orca-osdi22",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "run_id": "20261128T182211Z_url_orca-osdi22_agentic_v1_c1000_o0_std",
+  "n_questions_used": 15,
+  "collection_points": 127,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.43333333333333335,
+      "precision_at_k": 0.15555555555555553,
+      "mrr": 0.3
+    },
+    "k5": {
+      "recall_at_k": 0.5666666666666667,
+      "precision_at_k": 0.12000000000000001,
+      "mrr": 0.33
+    },
+    "k10": {
+      "recall_at_k": 0.7666666666666667,
+      "precision_at_k": 0.08666666666666667,
+      "mrr": 0.3601587301587302
+    }
+  },
+  "ragas": {
+    "mean_context_recall": 1.0,
+    "mean_context_precision": 0.7137129629407332,
+    "mean_faithfulness": 0.95,
+    "mean_answer_relevancy": 0.8357856951449609,
+    "n_scored": 15,
+    "n_errors": 7,
+    "judge_model": "gpt-4.1-mini"
+  },
+  "path": "batch",
+  "lock_chunks": 127
+}

@@ -13,6 +13,9 @@ ALLOWED_PDF_HOSTS: frozenset[str] = frozenset(
         # CDN / mirrors commonly used by arXiv redirects
         "cfcdn.arxiv.org",
         "ar5iv.labs.arxiv.org",
+        # Wave E Batch 7B — USENIX OA PDFs (e.g. OSDI Orca)
+        "www.usenix.org",
+        "usenix.org",
     }
 )
 
@@ -60,6 +63,8 @@ def host_allowed(url: str) -> bool:
         return True
     # Allow arxiv.org subdomains (e.g. regional CDN)
     if host.endswith(".arxiv.org"):
+        return True
+    if host.endswith(".usenix.org"):
         return True
     # Allow pydantic.dev docs CDN / subdomains
     if host.endswith(".pydantic.dev"):

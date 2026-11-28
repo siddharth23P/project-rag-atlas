@@ -17,6 +17,12 @@ def test_pydantic_hosts_allowlisted() -> None:
     # Host check is scheme-agnostic; fetch_seed_page enforces HTTPS separately.
 
 
+def test_usenix_pdf_hosts_allowlisted() -> None:
+    assert host_allowed("https://www.usenix.org/system/files/osdi22-yu.pdf")
+    assert host_allowed("https://usenix.org/system/files/osdi22-yu.pdf")
+    assert host_allowed("https://cdn.usenix.org/system/files/osdi22-yu.pdf")
+
+
 def test_langgraph_hosts_allowlisted() -> None:
     assert url_host_allowed("https://docs.langchain.com/oss/python/langgraph/overview.md")
     assert url_host_allowed("https://langchain-ai.github.io/langgraph/")

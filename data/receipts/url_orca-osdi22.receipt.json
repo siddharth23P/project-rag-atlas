@@ -1,0 +1,22 @@
+{
+  "doc_id": "url:orca-osdi22",
+  "arxiv_id": null,
+  "pdf_url": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+  "pdf_path": "/agent/repos/project-rag-atlas/data/raw/url_orca-osdi22.pdf",
+  "pdf_sha256": "b8038438ad8ff99bb131c1a6e16f7df10cf2f962aeb1bf4f1c00cc37e70658ca",
+  "byte_size": 3906936,
+  "fetched_at": "2026-11-28T18:15:38.887925Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=19",
+    "no_crawl",
+    "usenix_osdi22"
+  ],
+  "seed_urls": [
+    "https://www.usenix.org/system/files/osdi22-yu.pdf"
+  ]
+}
