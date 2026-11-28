@@ -65,6 +65,8 @@ def host_allowed(url: str) -> bool:
     # Allow qdrant.tech docs CDN / subdomains (seed host remains qdrant.tech)
     if host.endswith(".qdrant.tech"):
         return True
+    if host.endswith(".tiangolo.com"):
+        return True
     return False
 
 
@@ -82,5 +84,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".openai.com"):
         return True
     if host.endswith(".qdrant.tech"):
+        return True
+    if host.endswith(".tiangolo.com"):
         return True
     return False

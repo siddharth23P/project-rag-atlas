@@ -1,0 +1,36 @@
+{
+  "doc_id": "url:fastapi-docs",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
+  "n_questions": 15,
+  "collection_points": 196,
+  "run_id": "20261128T160738Z_url_fastapi-docs_agentic_v1_c1000_o0_std",
+  "blocked": false,
+  "batch": true,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.533,
+      "precision_at_k": 0.178,
+      "mrr": 0.333
+    },
+    "k5": {
+      "recall_at_k": 0.667,
+      "precision_at_k": 0.133,
+      "mrr": 0.363
+    },
+    "k10": {
+      "recall_at_k": 0.833,
+      "precision_at_k": 0.087,
+      "mrr": 0.394
+    }
+  },
+  "ragas": {
+    "context_recall": 1.0,
+    "context_precision": 0.573,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.839,
+    "judge": "gpt-4.1-mini",
+    "n_scored": 15,
+    "n_errors": 7
+  }
+}

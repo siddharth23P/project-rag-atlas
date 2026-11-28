@@ -55,12 +55,21 @@ def test_qdrant_hosts_allowlisted() -> None:
     assert url_host_allowed("https://docs.qdrant.tech/anything")
 
 
+def test_fastapi_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://fastapi.tiangolo.com/")
+    assert url_host_allowed("https://fastapi.tiangolo.com/tutorial/first-steps/")
+    assert host_allowed("https://fastapi.tiangolo.com/features/")
+    assert url_host_allowed("https://docs.tiangolo.com/fastapi/")
+    assert not url_host_allowed("https://evil.example/fastapi/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("ragas-docs") == "url:ragas-docs"
     assert doc_id_for_url_slug("openai-api-docs") == "url:openai-api-docs"
     assert doc_id_for_url_slug("qdrant-docs") == "url:qdrant-docs"
+    assert doc_id_for_url_slug("fastapi-docs") == "url:fastapi-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

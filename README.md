@@ -83,6 +83,12 @@ python -m scripts.validate_eval --doc-id url:openai-api-docs
 python -m scripts.index_doc --doc-id url:openai-api-docs --from-lock
 python -m scripts.run_eval --doc-id url:openai-api-docs
 
+# FastAPI example:
+python -m scripts.ingest_url --slug fastapi-docs
+python -m scripts.validate_eval --doc-id url:fastapi-docs
+python -m scripts.index_doc --doc-id url:fastapi-docs --from-lock --batch
+python -m scripts.run_eval --doc-id url:fastapi-docs --batch
+
 # Qdrant example:
 python -m scripts.ingest_url --slug qdrant-docs
 python -m scripts.validate_eval --doc-id url:qdrant-docs

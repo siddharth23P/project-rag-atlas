@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:fastapi-docs",
+  "title": "FastAPI Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL-verified quotes from allowlisted FastAPI docs seeds (source=url). Remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Agentic windows used recursive fallback for deterministic lock; strategy id remains agentic_v1_c1000_o0_std. Natural-chunk rematch only (no coverage carve).",
+  "questions": [
+    {
+      "question_id": "fa_q01",
+      "doc_id": "url:fastapi-docs",
+      "question": "How does the FastAPI docs introduce FastAPI as a web framework?",
+      "answer_reference": "A modern, fast (high-performance) web framework for building APIs with Python based on standard Python type hints.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 FastAPI - FastAPI",
+          "quote": "FastAPI is a modern, fast (high-performance), web framework for building APIs with Python based on standard Python type hints.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q02",
+      "doc_id": "url:fastapi-docs",
+      "question": "What performance claim does FastAPI make relative to NodeJS and Go?",
+      "answer_reference": "Very high performance, on par with NodeJS and Go (thanks to Starlette and Pydantic).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 FastAPI - FastAPI › Features",
+          "quote": "Fast: Very high performance, on par with NodeJS and Go (thanks to Starlette and Pydantic). One of the fastest Python frameworks available.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q03",
+      "doc_id": "url:fastapi-docs",
+      "question": "By about how much does FastAPI claim to increase feature development speed?",
+      "answer_reference": "About 200% to 300%.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 FastAPI - FastAPI › Features",
+          "quote": "Fast to code: Increase the speed to develop features by about 200% to 300%. *",
+          "chunk_ids": [
+            "url:fastapi-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q04",
+      "doc_id": "url:fastapi-docs",
+      "question": "Which standards does FastAPI use for API creation and documentation?",
+      "answer_reference": "OpenAPI for API creation and JSON Schema for automatic data model documentation.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Features - FastAPI",
+          "quote": "OpenAPI for API creation, including declarations of path operations, parameters, request bodies, security, etc.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0034"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q05",
+      "doc_id": "url:fastapi-docs",
+      "question": "How is the FastAPI tutorial structured for learning and reference?",
+      "answer_reference": "It builds step by step but separates topics so you can jump to specific needs and use it as a future reference.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Tutorial - User Guide - FastAPI",
+          "quote": "This tutorial shows you how to use FastAPI with most of its features, step by step.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0050"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q06",
+      "doc_id": "url:fastapi-docs",
+      "question": "How do you declare path parameters in FastAPI?",
+      "answer_reference": "With the same syntax used by Python format strings.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Path Parameters - FastAPI",
+          "quote": "You can declare path \"parameters\" or \"variables\" with the same syntax used by Python format strings:",
+          "chunk_ids": [
+            "url:fastapi-docs::c0086"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q07",
+      "doc_id": "url:fastapi-docs",
+      "question": "What happens to the value of a path parameter like item_id?",
+      "answer_reference": "It is passed to your function as the argument item_id.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Path Parameters - FastAPI",
+          "quote": "The value of the path parameter item_id will be passed to your function as the argument item_id.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0086"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q08",
+      "doc_id": "url:fastapi-docs",
+      "question": "How does FastAPI interpret function parameters that are not path parameters?",
+      "answer_reference": "They are automatically interpreted as query parameters.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Query Parameters - FastAPI",
+          "quote": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0107"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0107"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q09",
+      "doc_id": "url:fastapi-docs",
+      "question": "What is a request body versus a response body?",
+      "answer_reference": "A request body is data sent by the client to your API; a response body is data your API sends to the client.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Request Body - FastAPI",
+          "quote": "A request body is data sent by the client to your API. A response body is the data your API sends to the client.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0117"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0117"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q10",
+      "doc_id": "url:fastapi-docs",
+      "question": "What does dependency injection mean for FastAPI path operation functions?",
+      "answer_reference": "A way for path operation functions to declare things they require; FastAPI provides those dependencies.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Dependencies - FastAPI",
+          "quote": "\"Dependency Injection\" means, in programming, that there is a way for your code (in this case, your path operation functions) to declare things that it requires to work and use: \"dependencies\".",
+          "chunk_ids": [
+            "url:fastapi-docs::c0132"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q11",
+      "doc_id": "url:fastapi-docs",
+      "question": "Who injects the declared dependencies in a FastAPI app?",
+      "answer_reference": "FastAPI takes care of providing the needed dependencies.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Dependencies - FastAPI",
+          "quote": "And then, that system (in this case FastAPI) will take care of doing whatever is needed to provide your code with those needed dependencies (\"inject\" the dependencies).",
+          "chunk_ids": [
+            "url:fastapi-docs::c0132"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q12",
+      "doc_id": "url:fastapi-docs",
+      "question": "What does the async docs page cover regarding path operation functions?",
+      "answer_reference": "Details about async def syntax and background on asynchronous code, concurrency, and parallelism.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 Concurrency and async / await - FastAPI",
+          "quote": "Details about the async def syntax for path operation functions and some background about asynchronous code, concurrency, and parallelism.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0151"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0151"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q13",
+      "doc_id": "url:fastapi-docs",
+      "question": "How does FastAPI position its security tooling?",
+      "answer_reference": "Tools to deal with security easily, rapidly, in a standard way without learning all security specifications.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "10 Security - FastAPI",
+          "quote": "FastAPI provides several tools to help you deal with Security easily, rapidly, in a standard way, without having to study and learn all the security specifications.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0187"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0187"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q14",
+      "doc_id": "url:fastapi-docs",
+      "question": "In many frameworks, how much effort can security and authentication take?",
+      "answer_reference": "A big amount of effort and code — often 50% or more of all code written.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "10 Security - FastAPI",
+          "quote": "In many frameworks and systems just handling security and authentication takes a big amount of effort and code (in many cases it can be 50% or more of all the code written).",
+          "chunk_ids": [
+            "url:fastapi-docs::c0187"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0187"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "fa_q15",
+      "doc_id": "url:fastapi-docs",
+      "question": "Across the intro and dependencies guide, what is FastAPI and how does it supply path-operation dependencies?",
+      "answer_reference": "A modern high-performance Python API framework based on type hints; FastAPI injects declared dependencies into path operations.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 FastAPI - FastAPI",
+          "quote": "FastAPI is a modern, fast (high-performance), web framework for building APIs with Python based on standard Python type hints.",
+          "chunk_ids": [
+            "url:fastapi-docs::c0001"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 Dependencies - FastAPI",
+          "quote": "And then, that system (in this case FastAPI) will take care of doing whatever is needed to provide your code with those needed dependencies (\"inject\" the dependencies).",
+          "chunk_ids": [
+            "url:fastapi-docs::c0132"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:fastapi-docs::c0001",
+        "url:fastapi-docs::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T16:10:00Z",
+      "notes": null
+    }
+  ]
+}

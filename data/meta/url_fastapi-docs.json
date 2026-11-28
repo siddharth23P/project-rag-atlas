@@ -1,0 +1,26 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:fastapi-docs",
+  "title": "FastAPI Documentation (official)",
+  "authors": [
+    "Sebastián Ramírez",
+    "FastAPI contributors"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://fastapi.tiangolo.com/",
+  "abstract": "Official FastAPI documentation: high-performance Python web APIs, features overview, tutorial (first steps, path/query/body, dependencies), async concurrency, and security overview.",
+  "topics": [
+    "llm",
+    "validation"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "762816a6a6ce3ad8aebb7369037a635130e58cf273cb1644226f6d0aae2dea51",
+  "ingested_at": "2026-11-28T16:04:39.464908Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

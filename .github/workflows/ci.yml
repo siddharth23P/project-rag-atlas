@@ -45,3 +45,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:ragas-docs
           python -m scripts.validate_eval --doc-id url:openai-api-docs
           python -m scripts.validate_eval --doc-id url:qdrant-docs
+          python -m scripts.validate_eval --doc-id url:fastapi-docs
