@@ -1,0 +1,402 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2310.10383",
+  "title": "Privacy in Large Language Models: Attacks, Defenses and Future Directions",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=43, llm_fallback=0); 1 coverage carve (priv_q11 MIA) then minimal rematch; formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "priv_q01",
+      "doc_id": "arxiv:2310.10383",
+      "question": "According to the introduction, what risk does unrestricted access to LLMs introduce?",
+      "answer_reference": "Potential malicious and unintentional privacy risks.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1.1 Motivation",
+          "quote": "unrestricted access to these models can also introduce potential malicious and unintentional privacy risks",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q02",
+      "doc_id": "arxiv:2310.10383",
+      "question": "How does this survey categorize privacy attacks on LLMs?",
+      "answer_reference": "According to the adversary's assumed capabilities.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1.1 Motivation",
+          "quote": "categorize them according to the adversary’s assumed capabilities",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q03",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What is the paper's stated scope regarding privacy attacks and defenses?",
+      "answer_reference": "It examines recent advancements in privacy attacks and defenses on LLMs, including DP, cryptography, unlearning, and federated learning.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1.2 Scope and objectives",
+          "quote": "This survey examines recent advancements in privacy attacks and defenses on LLMs",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0012"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0012"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q04",
+      "doc_id": "arxiv:2310.10383",
+      "question": "How does the survey define privacy in the conception-of-privacy subsection?",
+      "answer_reference": "Privacy is the control individuals have over their personal information and is regarded as a fundamental human right.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "2.2.1 Conception of Privacy",
+          "quote": "Privacy, which refers to the control individuals have over their personal information, is regarded as a fundamental human right",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0021"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q05",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What does differential privacy do with aggregated statistics according to the background section?",
+      "answer_reference": "It incorporates random noise into aggregated statistics so data mining can proceed without exposing participants' private information.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "2.2.2 Differential Privacy",
+          "quote": "Differential privacy incorporates random noise into aggregated statistics to allow data mining without exposing participants’ private information",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0023"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q06",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What does Secure Multi-Party Computation (SMPC) enable?",
+      "answer_reference": "A group of mutually untrusting data owners to collaboratively compute a function while preserving the privacy of their data.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "2.2.3 Secure Multi-Party Computation",
+          "quote": "Secure Multi-Party Computation (SMPC) [291] enables a group of mutually untrusting data owners to collaboratively compute a function",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0026"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0026"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q07",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What is Homomorphic Encryption (HE) said to make plaintext and ciphertext operations satisfy?",
+      "answer_reference": "The homomorphic property — ciphertext operations whose decryption matches plaintext operations.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "2.3 Homomorphic Encryption",
+          "quote": "Homomorphic encryption (HE) makes the operation of plaintext and ciphertext satisfy the",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0027"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q08",
+      "doc_id": "arxiv:2310.10383",
+      "question": "In backdoor attacks, what happens when secret triggers are activated?",
+      "answer_reference": "The victim models produce target outputs desired by the adversary.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.1 Backdoor Attacks",
+          "quote": "when secret triggers ˜𝑝 are activated for any given input 𝑥, the victim models will produce target outputs",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0034"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q09",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What is a prompt injection attack, and which ignore-attack work is cited?",
+      "answer_reference": "Malicious instructions are injected into the original prompt; Perez and Ribeiro introduced the ignore attack on LLM-integrated applications.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3.2 Prompt Injection Attacks",
+          "quote": "Malicious instructions are injected into the original prompt for prompt injection attacks",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0044"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "3.2 Prompt Injection Attacks",
+          "quote": "Perez and Ribeiro [200] introduced the “ignore attack” on LLM-integrated applications",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0044"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q10",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What access model do training data extraction attacks rely on?",
+      "answer_reference": "Solely black-box access to a trained LM — inputs and responses as a benign user.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "3.3 Training Data Extraction Attacks",
+          "quote": "Training data extraction attacks, relying solely on black-box access to a trained LM",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0047"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0047"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q11",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What is the adversary's goal in membership inference attacks (MIA)?",
+      "answer_reference": "To determine whether a given sample was trained by the victim language model.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "3.4 MIA: Membership Inference Attacks",
+          "quote": "For membership inference attacks, the adversary’s goal is to determine if a given sample",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0247"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0247"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q12",
+      "doc_id": "arxiv:2310.10383",
+      "question": "Why is embedding privacy important in vector databases according to the survey?",
+      "answer_reference": "Embeddings often contain sensitive information derived from user data; protecting them maintains trust and regulatory compliance.",
+      "relevant_anchors": [
+        {
+          "page": 12,
+          "section": "3.5.2 Embedding Inversion Attacks",
+          "quote": "Embedding privacy is crucial in vector databases because these embeddings often contain sensitive information derived from user data",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0061"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0061"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q13",
+      "doc_id": "arxiv:2310.10383",
+      "question": "What does gradient leakage commonly refer to?",
+      "answer_reference": "Recovering input texts given access to their corresponding model gradients.",
+      "relevant_anchors": [
+        {
+          "page": 13,
+          "section": "3.5.3 Gradient Leakage",
+          "quote": "Gradient leakage commonly refers to recovering input texts given access to their corresponding model gradients",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0067"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0067"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q14",
+      "doc_id": "arxiv:2310.10383",
+      "question": "How does DPSGD provide differential privacy during deep learning training?",
+      "answer_reference": "It injects per-sample Gaussian noise with given noise scales into computed gradients during optimization steps.",
+      "relevant_anchors": [
+        {
+          "page": 15,
+          "section": "4.1 Differential Privacy Based LLMs",
+          "quote": "DPSGD injects per-sample Gaussian noise with given noise scales into computed gradients during optimization steps",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0077"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0077"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "priv_q15",
+      "doc_id": "arxiv:2310.10383",
+      "question": "How does the survey define federated learning for LLMs, and how many papers did the conclusion review?",
+      "answer_reference": "FL is a privacy-preserving distributed learning paradigm enabling parties to train/fine-tune LLMs without sharing private data; the conclusion reviews more than 200 papers.",
+      "relevant_anchors": [
+        {
+          "page": 18,
+          "section": "4.3 Federated Learning",
+          "quote": "Federated learning (FL) is a privacy-preserving distributed learning paradigm",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0095"
+          ]
+        },
+        {
+          "page": 26,
+          "section": "6 Conclusion",
+          "quote": "Through the exhaustive review of the current literature for more than 200 papers",
+          "chunk_ids": [
+            "arxiv:2310.10383::c0132"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.10383::c0095",
+        "arxiv:2310.10383::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    }
+  ]
+}

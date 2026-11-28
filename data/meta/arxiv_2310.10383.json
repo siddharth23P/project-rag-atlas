@@ -1,0 +1,37 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2310.10383",
+  "title": "Privacy in Large Language Models: Attacks, Defenses and Future Directions",
+  "authors": [
+    "Haoran Li",
+    "Yulin Chen",
+    "Jinglong Luo",
+    "Jiecong Wang",
+    "Hao Peng",
+    "Yan Kang",
+    "Xiaojin Zhang",
+    "Qi Hu",
+    "Chunkit Chan",
+    "Zenglin Xu",
+    "Bryan Hooi",
+    "Yangqiu Song"
+  ],
+  "published_date": "2023-10-16",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2310.10383v2",
+  "abstract": "The advancement of large language models (LLMs) has significantly enhanced the ability to effectively tackle various downstream NLP tasks and unify these tasks into generative pipelines. On the one hand, powerful language models, trained on massive textual data, have brought unparalleled accessibility and usability for both models and users. On the other hand, unrestricted access to these models can also introduce potential malicious and unintentional privacy risks. Despite ongoing efforts to address the safety and privacy concerns associated with LLMs, the problem remains unresolved. In this paper, we provide a comprehensive analysis of the current privacy attacks targeting LLMs and categorize them according to the adversary's assumed capabilities to shed light on the potential vulnerabilities present in LLMs. Then, we present a detailed overview of prominent defense strategies that have been developed to counter these privacy attacks. Beyond existing works, we identify upcoming privacy concerns as LLMs evolve. Lastly, we point out several potential avenues for future exploration.",
+  "topics": [
+    "eval",
+    "llm",
+    "transformers"
+  ],
+  "paper_type": "survey",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 42,
+  "pdf_sha256": "36b19e0799a87f6bd36a934c7b4c4f2e75ab24b8574268cf198832247e03f025",
+  "ingested_at": "2026-11-28T19:17:03.151084Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}
