@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2309.17453",
+  "title": "Efficient Streaming Language Models with Attention Sinks",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "sll_q01",
+      "doc_id": "arxiv:2309.17453",
+      "question": "What streaming application setting motivates StreamingLLM in the abstract?",
+      "answer_reference": "Multi-round dialogue and other long-interaction streaming LLM deployments.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Deploying Large Language Models (LLMs) in streaming applications such as\nmulti-round dialogue, where long interactions are expected, is urgently needed but\nposes two major challenges.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q02",
+      "doc_id": "arxiv:2309.17453",
+      "question": "What is the attention sink phenomenon described in the abstract?",
+      "answer_reference": "Keeping the KV of initial tokens largely recovers window attention performance.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "namely attention sink, that keeping the KV of initial\ntokens will largely recover the performance of window attention.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q03",
+      "doc_id": "arxiv:2309.17453",
+      "question": "Why do initial tokens act as an attention sink even when not semantically important?",
+      "answer_reference": "Strong attention scores toward initial tokens make them a sink.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "the emergence of attention sink is due to the strong attention\nscores towards initial tokens as a “sink” even if they are not semantically important.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0093"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0093"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q04",
+      "doc_id": "arxiv:2309.17453",
+      "question": "What capability does StreamingLLM claim for finite-window LLMs without fine-tuning?",
+      "answer_reference": "Generalize to infinite sequence length without any fine-tuning.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we introduce StreamingLLM, an efficient framework\nthat enables LLMs trained with a finite length attention window to generalize to\ninfinite sequence length without any fine-tuning.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q05",
+      "doc_id": "arxiv:2309.17453",
+      "question": "Which model families does StreamingLLM demonstrate stable long modeling for, and up to what length?",
+      "answer_reference": "Llama-2, MPT, Falcon, and Pythia up to 4 million tokens and more.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language\nmodeling with up to 4 million tokens and more.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q06",
+      "doc_id": "arxiv:2309.17453",
+      "question": "What pre-training change can further improve streaming deployment?",
+      "answer_reference": "Add a placeholder token as a dedicated attention sink during pre-training.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "adding a placeholder token as a dedicated attention sink during pre-training can\nfurther improve streaming deployment.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0002"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q07",
+      "doc_id": "arxiv:2309.17453",
+      "question": "By how much can StreamingLLM speed up versus sliding window recomputation in streaming settings?",
+      "answer_reference": "Up to 22.2× speedup.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "outperforms the sliding window recomputation baseline by up to 22.2× speedup.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q08",
+      "doc_id": "arxiv:2309.17453",
+      "question": "Do attention sinks need semantic importance to collect large attention scores?",
+      "answer_reference": "No — they collect significant attention scores despite lack of semantic significance.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Despite their lack of semantic significance, they collect significant attention scores.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q09",
+      "doc_id": "arxiv:2309.17453",
+      "question": "What Softmax property helps explain attention sinks?",
+      "answer_reference": "Softmax requires attention scores to sum to one over contextual tokens.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We attribute the reason to the Softmax operation, which requires attention scores to sum up to one\nfor all contextual tokens.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0010"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q10",
+      "doc_id": "arxiv:2309.17453",
+      "question": "What happens to dense attention when input length exceeds the pre-training window?",
+      "answer_reference": "Dense attention fails once input length surpasses the pre-training attention window size.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 StreamingLLM",
+          "quote": "Dense attention fails once the input length surpasses the pre-training attention window\nsize.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0094"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0094"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q11",
+      "doc_id": "arxiv:2309.17453",
+      "question": "When does window attention collapse according to the paper?",
+      "answer_reference": "Once input length exceeds the cache size (initial tokens are evicted).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.1 The Failure of Window Attention and Attention Sinks",
+          "quote": "Window attention collapses once the input length exceeds the cache size, i.e., the initial tokens are\nevicted.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0094"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0094"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q12",
+      "doc_id": "arxiv:2309.17453",
+      "question": "How does StreamingLLM recover window attention perplexity for already-trained LLMs?",
+      "answer_reference": "A method that recovers window attention’s perplexity without model finetuning.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Rolling KV Cache with Attention Sinks",
+          "quote": "To enable LLM streaming in already trained LLMs, we\npropose a straightforward method that can recover win-\ndow attention’s perplexity without any model finetuning.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0095"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0095"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q13",
+      "doc_id": "arxiv:2309.17453",
+      "question": "What does StreamingLLM reintroduce into the KV cache alongside the sliding window?",
+      "answer_reference": "A few starting tokens’ KV (attention sink tokens) in the attention computation.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Rolling KV Cache with Attention Sinks",
+          "quote": "Alongside the current sliding window tokens, we reintro-\nduce a few starting tokens’ KV in the attention computa-\ntion.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0096"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0096"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q14",
+      "doc_id": "arxiv:2309.17453",
+      "question": "How many initial tokens are said to suffice as attention sink KVs with the sliding window?",
+      "answer_reference": "Just 4 initial tokens sufficing.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "with just 4 initial tokens sufficing",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sll_q15",
+      "doc_id": "arxiv:2309.17453",
+      "question": "How do attention sinks and StreamingLLM’s cache design jointly address window attention collapse at long lengths?",
+      "answer_reference": "Window attention collapses when the cache exceeds length; StreamingLLM keeps initial sink KVs with the sliding window without finetuning.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.1 The Failure of Window Attention and Attention Sinks",
+          "quote": "Window attention collapses once the input length exceeds the cache size, i.e., the initial tokens are\nevicted.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0094"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "3.2 Rolling KV Cache with Attention Sinks",
+          "quote": "Alongside the current sliding window tokens, we reintro-\nduce a few starting tokens’ KV in the attention computa-\ntion.",
+          "chunk_ids": [
+            "arxiv:2309.17453::c0096"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2309.17453::c0094",
+        "arxiv:2309.17453::c0096"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T18:20:00Z",
+      "notes": null
+    }
+  ]
+}

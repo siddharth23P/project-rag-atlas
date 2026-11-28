@@ -17,6 +17,7 @@ data/eval/arxiv_2312.00752.json   # Mamba (Wave E Batch 2)
 data/eval/arxiv_2305.14314.json   # QLoRA (Wave E)
 data/eval/arxiv_2005.14165.json   # GPT-3 (Wave E)
 data/eval/arxiv_2211.17192.json   # Speculative Decoding (Wave E Batch 7B)
+data/eval/arxiv_2309.17453.json   # StreamingLLM (Wave E Batch 7B)
 data/eval/url_pydantic-docs.json  # Pydantic v2 docs (Batch 3, source=url)
 data/eval/url_langgraph.json      # LangGraph docs (Batch 3, source=url)
 data/eval/url_langchain-python-docs.json  # LangChain Python docs (Batch 3, source=url)
@@ -46,6 +47,7 @@ python -m scripts.validate_eval --doc-id arxiv:2312.00752
 python -m scripts.validate_eval --doc-id arxiv:2305.14314
 python -m scripts.validate_eval --doc-id arxiv:2005.14165
 python -m scripts.validate_eval --doc-id arxiv:2211.17192
+python -m scripts.validate_eval --doc-id arxiv:2309.17453
 python -m scripts.validate_eval --doc-id url:pydantic-docs
 python -m scripts.validate_eval --doc-id url:langgraph
 python -m scripts.validate_eval --doc-id url:langchain-python-docs
@@ -78,7 +80,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 
 ### Chunk strategy lock / remap (Step 5)
 
-Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, ReAct, Mamba, QLoRA, GPT-3, Speculative Decoding, and Batch 3 URL docs (Pydantic / LangGraph / LangChain / Ragas / OpenAI API / Qdrant / FastAPI / HF Transformers / vLLM / httpx+tenacity / LangSmith) is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct/QLoRA/Speculative Decoding) depresses R@k/MRR vs Attention; GPT-3 / LangChain / Ragas / OpenAI API / FastAPI / httpx+tenacity / LangSmith needed no coverage carve — still compare within-doc, not 1:1 to the Attention ablation table.
+Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, ReAct, Mamba, QLoRA, GPT-3, Speculative Decoding, StreamingLLM, and Batch 3 URL docs (Pydantic / LangGraph / LangChain / Ragas / OpenAI API / Qdrant / FastAPI / HF Transformers / vLLM / httpx+tenacity / LangSmith) is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct/QLoRA/Speculative Decoding/StreamingLLM) depresses R@k/MRR vs Attention; GPT-3 / LangChain / Ragas / OpenAI API / FastAPI / httpx+tenacity / LangSmith needed no coverage carve — still compare within-doc, not 1:1 to the Attention ablation table.
 
 
 Per question:

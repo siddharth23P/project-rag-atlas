@@ -1,0 +1,43 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2309.17453",
+  "title": "Efficient Streaming Language Models with Attention Sinks",
+  "authors": [
+    "Guangxuan Xiao",
+    "Yuandong Tian",
+    "Beidi Chen",
+    "Song Han",
+    "Mike Lewis"
+  ],
+  "published_date": "2023-09-29",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2309.17453v4",
+  "abstract": "Deploying Large Language Models (LLMs) in streaming applications such as multi-round dialogue, where long interactions are expected, is urgently needed but poses two major challenges. Firstly, during the decoding stage, caching previous tokens' Key and Value states (KV) consumes extensive memory. Secondly, popular LLMs cannot generalize to longer texts than the training sequence length. Window attention, where only the most recent KVs are cached, is a natural approach -- but we show that it fails when the text length surpasses the cache size. We observe an interesting phenomenon, namely attention sink, that keeping the KV of initial tokens will largely recover the performance of window attention. In this paper, we first demonstrate that the emergence of attention sink is due to the strong attention scores towards initial tokens as a \"sink\" even if they are not semantically important. Based on the above analysis, we introduce StreamingLLM, an efficient framework that enables LLMs trained with a finite length attention window to generalize to infinite sequence lengths without any fine-tuning. We show that StreamingLLM can enable Llama-2, MPT, Falcon, and Pythia to perform stable and efficient language modeling with up to 4 million tokens and more. In addition, we discover that adding a placeholder token as a dedicated attention sink during pre-training can further improve streaming deployment. In streaming settings, StreamingLLM outperforms the sliding window recomputation baseline by up to 22.2x speedup. Code and datasets are provided at https://github.com/mit-han-lab/streaming-llm.",
+  "topics": [
+    "attention",
+    "llm",
+    "long-context",
+    "memory",
+    "transformers"
+  ],
+  "paper_type": "method",
+  "related_papers": [
+    {
+      "title": "Long-Range Arena: A Benchmark for Efficient Transformers",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+      "doc_id": null,
+      "relation": "prerequisite"
+    }
+  ],
+  "language": "en",
+  "page_count": 21,
+  "pdf_sha256": "e8a7de67c7c57642648362651b4cf64fd852467e18865a298916a36098314819",
+  "ingested_at": "2026-11-28T18:14:13.677507Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

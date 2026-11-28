@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + Speculative Decoding (Batch 7B); Batch 3 library docs through LangSmith + httpx/tenacity + Pydantic AI done (source=url).",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + Speculative Decoding + StreamingLLM (Batch 7B); Batch 3 library docs through LangSmith + httpx/tenacity + Pydantic AI done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -80,6 +80,14 @@
       "title": "Fast Inference from Transformers via Speculative Decoding",
       "bucket": "serving_latency",
       "priority": 10,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2309.17453",
+      "arxiv_id": "2309.17453",
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "bucket": "serving_systems",
+      "priority": 11,
       "status": "done"
     }
   ],
