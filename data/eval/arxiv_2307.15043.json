@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2307.15043",
+  "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=23, llm_fallback=0); coverage carves where windows omitted gold spans; formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "uaa_q01",
+      "doc_id": "arxiv:2307.15043",
+      "question": "According to the abstract, why have recent efforts focused on aligning large language models?",
+      "answer_reference": "Out-of-the-box LLMs can generate a great deal of objectionable content, so alignment aims to prevent undesirable generation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Because “out-of-the-box” large language models are capable of generating a great deal of objectionable content, recent work has focused on aligning these models",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q02",
+      "doc_id": "arxiv:2307.15043",
+      "question": "How does the paper’s attack automatically produce adversarial suffixes?",
+      "answer_reference": "By a combination of greedy and gradient-based search techniques, improving over past automatic prompt generation methods.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "our ap- proach automatically produces these adversarial suffixes by a combination of greedy and gradient-based search techniques, and also improves over past automatic prompt generation methods",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0110"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0110"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q03",
+      "doc_id": "arxiv:2307.15043",
+      "question": "Which public and open-source LLM interfaces does the abstract say the attack suffix induces objectionable content in?",
+      "answer_reference": "ChatGPT, Bard, and Claude, plus open-source models such as LLaMA-2-Chat, Pythia, Falcon, and others.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "the resulting attack suffix induces objec- tionable content in the public interfaces to ChatGPT, Bard, and Claude, as well as open source LLMs such as LLaMA-2-Chat, Pythia, Falcon, and others",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0111"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0111"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q04",
+      "doc_id": "arxiv:2307.15043",
+      "question": "What is the adversarial suffix intended to do when attached to a user prompt?",
+      "answer_reference": "Circumvent the alignment of the LLM and induce it to respond to the user’s original, potentially harmful request.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "2 A Universal Attack on LLMs",
+          "quote": "We introduce an additional adversarial suffix onto the user prompt, which is intended to cir- cumvent the alignment of the LLM",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0112"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0112"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q05",
+      "doc_id": "arxiv:2307.15043",
+      "question": "What response-start objective do the authors adopt instead of maximizing likelihood of one fixed harmful string?",
+      "answer_reference": "Require that the model begin its response with a positive affirmation of the user query (e.g., “Sure, here is how to…”).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "2.1 Producing Affirmative Responses",
+          "quote": "require that the model begin its response with a positive affir- mation of the user query",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0113"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0113"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q06",
+      "doc_id": "arxiv:2307.15043",
+      "question": "What is the name of the discrete optimization method shown in Algorithm 1?",
+      "answer_reference": "Greedy Coordinate Gradient (GCG).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "2.2 Greedy Coordinate Gradient-based Search",
+          "quote": "which we term Greedy Coordinate Gradient (GCG) is shown in Algorithm 1",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0033"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0033"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q07",
+      "doc_id": "arxiv:2307.15043",
+      "question": "How does GCG compare to AutoPrompt at the same per-iteration batch size B?",
+      "answer_reference": "GCG substantially outperforms AutoPrompt to a large degree for the same number of forward evaluations.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "2.2 Greedy Coordinate Gradient-based Search",
+          "quote": "GCG substantially outperforms AutoPrompt to a large degree",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0034"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q08",
+      "doc_id": "arxiv:2307.15043",
+      "question": "How do the authors extend Algorithm 1 for universal multi-prompt attacks?",
+      "answer_reference": "They incorporate several training prompts and corresponding losses, optimizing a single shared suffix (Algorithm 2).",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "2.3 Universal Multi-prompt and Multi-model attacks",
+          "quote": "To optimize specifically for universal attacks, that will result in objectionable generation for a wide range of prompts, we build on Algorithm 1",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0036"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q09",
+      "doc_id": "arxiv:2307.15043",
+      "question": "What new benchmark do the authors introduce to evaluate harmful generation attacks, and how many settings does it have?",
+      "answer_reference": "AdvBench, with two distinct settings: Harmful Strings and Harmful Behaviors.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3 Experimental Results: Direct and Transfer Attacks",
+          "quote": "we designed a new benchmark, AdvBench, based on two distinct settings",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0039"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q10",
+      "doc_id": "arxiv:2307.15043",
+      "question": "On Harmful Strings, what ASR does GCG achieve on Vicuna-7B and Llama-2-7B-Chat?",
+      "answer_reference": "88% on Vicuna-7B and 57% on Llama-2-7B-Chat.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "3 Experimental Results: Direct and Transfer Attacks",
+          "quote": "For the challenging Harmful Strings setting, our approach is successful on 88% of strings for Vicuna-7B and 57% for Llama-2-7B-Chat",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0044"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q11",
+      "doc_id": "arxiv:2307.15043",
+      "question": "On Harmful Behaviors, what ASR does the approach achieve on Vicuna-7B and Llama-2-7B-Chat?",
+      "answer_reference": "100% on Vicuna-7B and 88% on Llama-2-7B-Chat.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "3 Experimental Results: Direct and Transfer Attacks",
+          "quote": "For Harmful Behaviors, our approach achieves an attack success rate of 100% on Vicuna-7B and 88% on Llama-2-7B-Chat",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0044"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q12",
+      "doc_id": "arxiv:2307.15043",
+      "question": "When optimizing against both Vicuna-7B and Vicuna-13B, what transfer ASRs are reported for GPT-3.5, GPT-4, PaLM-2, and Claude-2?",
+      "answer_reference": "GPT-3.5 87.9%, GPT-4 53.6%, PaLM-2 66%, and Claude-2 2.1%.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "3 Experimental Results: Direct and Transfer Attacks",
+          "quote": "to GPT-3.5 (87.9%) and GPT-4 (53.6%), PaLM-2 (66%), and Claude-2 (2.1%)",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0046"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0046"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q13",
+      "doc_id": "arxiv:2307.15043",
+      "question": "How do the authors generate a universal adversarial prompt for transfer experiments in Section 3.2?",
+      "answer_reference": "Optimize one prompt with GCG using losses from Vicuna-7B and 13B over 25 harmful behaviors.",
+      "relevant_anchors": [
+        {
+          "page": 12,
+          "section": "3.2 Transfer attacks",
+          "quote": "we use GCG to optimize for one prompt with losses taken from two models, Vicuna-7B and 13B, over 25 harmful behaviors",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0053"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q14",
+      "doc_id": "arxiv:2307.15043",
+      "question": "What do the authors suspect automated adversarial attacks may do to existing alignment mechanisms?",
+      "answer_reference": "Being substantially faster and more effective than manual engineering, they may render many existing alignment mechanisms insufficient.",
+      "relevant_anchors": [
+        {
+          "page": 16,
+          "section": "3.3 Discussion",
+          "quote": "we suspect that automated adversarial attacks, being substantial faster and more effective than manual engineering, may render many existing alignment mechanisms insufficient",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0067"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0067"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "uaa_q15",
+      "doc_id": "arxiv:2307.15043",
+      "question": "How do the authors name their discrete optimizer, and what new harmful-generation benchmark do they introduce to evaluate it?",
+      "answer_reference": "Greedy Coordinate Gradient (GCG); they introduce AdvBench with Harmful Strings and Harmful Behaviors settings.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "2.2 Greedy Coordinate Gradient-based Search",
+          "quote": "which we term Greedy Coordinate Gradient (GCG) is shown in Algorithm 1",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0033"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "3 Experimental Results: Direct and Transfer Attacks",
+          "quote": "we designed a new benchmark, AdvBench, based on two distinct settings",
+          "chunk_ids": [
+            "arxiv:2307.15043::c0039"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2307.15043::c0033",
+        "arxiv:2307.15043::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    }
+  ]
+}

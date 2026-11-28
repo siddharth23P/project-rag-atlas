@@ -18,6 +18,7 @@ data/eval/arxiv_2305.14314.json   # QLoRA (Wave E)
 data/eval/arxiv_2005.14165.json   # GPT-3 (Wave E)
 data/eval/arxiv_2211.17192.json   # Speculative Decoding (Wave E Batch 7B)
 data/eval/arxiv_2309.17453.json   # StreamingLLM (Wave E Batch 7B)
+data/eval/arxiv_2307.15043.json   # Universal Adversarial Attacks (Wave E Batch 7A)
 data/eval/url_pydantic-docs.json  # Pydantic v2 docs (Batch 3, source=url)
 data/eval/url_langgraph.json      # LangGraph docs (Batch 3, source=url)
 data/eval/url_langchain-python-docs.json  # LangChain Python docs (Batch 3, source=url)
@@ -49,6 +50,7 @@ python -m scripts.validate_eval --doc-id arxiv:2305.14314
 python -m scripts.validate_eval --doc-id arxiv:2005.14165
 python -m scripts.validate_eval --doc-id arxiv:2211.17192
 python -m scripts.validate_eval --doc-id arxiv:2309.17453
+python -m scripts.validate_eval --doc-id arxiv:2307.15043
 python -m scripts.validate_eval --doc-id url:pydantic-docs
 python -m scripts.validate_eval --doc-id url:langgraph
 python -m scripts.validate_eval --doc-id url:langchain-python-docs
