@@ -59,6 +59,20 @@ Expected:
 
 Re-running is idempotent for the collection; each run emits another hello span.
 
+## URL docs ingest (Wave E Batch 3)
+
+Allowlisted HTTPS library docs (`DocumentMeta.v1` `source=url`; no open crawl):
+
+```bash
+python -m scripts.ingest_url --slug langchain-python-docs
+python -m scripts.validate_eval --doc-id url:langchain-python-docs
+# Formal @k (needs OPENAI credits + Qdrant):
+python -m scripts.index_doc --doc-id url:langchain-python-docs --from-lock
+python -m scripts.run_eval --doc-id url:langchain-python-docs
+```
+
+Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.
+
 ## Step 2 (chunk + index + retrieve)
 
 Done when search returns chunks for *Attention Is All You Need* filtered by `doc_id` / `topics`.

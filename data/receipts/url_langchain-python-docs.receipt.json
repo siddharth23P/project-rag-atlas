@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:langchain-python-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://python.langchain.com/docs/",
+  "pdf_path": "data/raw/url_langchain-python-docs.txt",
+  "pdf_sha256": "7cc7c64a59eb337710bdb19d25b1be65df31b361c3179a54772f564cd79387ed",
+  "byte_size": 266937,
+  "fetched_at": "2026-11-28T15:04:46.195099Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "allowlisted_https",
+    "markdown_seed_concat",
+    "pages=10",
+    "seed_count=10"
+  ],
+  "seed_urls": [
+    "https://docs.langchain.com/oss/python/langchain/overview.md",
+    "https://docs.langchain.com/oss/python/langchain/install.md",
+    "https://docs.langchain.com/oss/python/langchain/philosophy.md",
+    "https://docs.langchain.com/oss/python/langchain/agents.md",
+    "https://docs.langchain.com/oss/python/langchain/tools.md",
+    "https://docs.langchain.com/oss/python/langchain/short-term-memory.md",
+    "https://docs.langchain.com/oss/python/langchain/long-term-memory.md",
+    "https://docs.langchain.com/oss/python/langchain/knowledge-base.md",
+    "https://docs.langchain.com/oss/python/langchain/chunking.md",
+    "https://docs.langchain.com/oss/python/langchain/retrieval-optimization.md"
+  ]
+}

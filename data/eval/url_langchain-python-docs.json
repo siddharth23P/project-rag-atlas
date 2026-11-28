@@ -1,0 +1,378 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:langchain-python-docs",
+  "title": "LangChain Python documentation (core + RAG seed)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL-verified quotes from allowlisted LangChain Markdown seed (source=url). Remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Agentic windows used recursive fallback (OpenAI 429 no credits); strategy id remains agentic_v1_c1000_o0_std.",
+  "questions": [
+    {
+      "question_id": "lc_q01",
+      "doc_id": "url:langchain-python-docs",
+      "question": "What does LangChain's create_agent provide, and what does the harness include around the model loop?",
+      "answer_reference": "A minimal, highly configurable harness including the prompt, tools, and middleware that shapes behavior.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "LangChain overview",
+          "quote": "LangChain provides `create_agent`: a minimal, highly configurable harness. The harness is everything around the model loop: the prompt, the tools, and any middleware that shapes behavior.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q02",
+      "doc_id": "url:langchain-python-docs",
+      "question": "When do the docs recommend using LangGraph instead of LangChain's create_agent harness?",
+      "answer_reference": "For advanced needs combining deterministic and agentic workflows (low-level orchestration).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "LangChain overview",
+          "quote": "Use [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview.md), our low-level orchestration framework, for advanced needs combining deterministic and agentic workflows.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q03",
+      "doc_id": "url:langchain-python-docs",
+      "question": "What pip command installs LangChain, and what Python version is required?",
+      "answer_reference": "pip install -U langchain; Requires Python 3.10+.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Install LangChain",
+          "quote": "pip install -U langchain\n# Requires Python 3.10+",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0016"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q04",
+      "doc_id": "url:langchain-python-docs",
+      "question": "How does LangChain's philosophy describe where it aims to sit for builders?",
+      "answer_reference": "The easiest place to start building with LLMs, while also being flexible and production-ready.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Philosophy",
+          "quote": "easiest place to start building with LLMs, while also being flexible and production-ready.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0020"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0020"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q05",
+      "doc_id": "url:langchain-python-docs",
+      "question": "What is an agent in LangChain's definition?",
+      "answer_reference": "A model calling tools in a loop until a given task is complete.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Agents",
+          "quote": "An agent is a model calling tools in a loop until a given task is complete.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0031"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q06",
+      "doc_id": "url:langchain-python-docs",
+      "question": "What capabilities do tools add for LangChain agents?",
+      "answer_reference": "Fetch real-time data, execute code, query external databases, and take actions.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Tools",
+          "quote": "fetch real-time data, execute code, query external databases, and take actions.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0116"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0116"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q07",
+      "doc_id": "url:langchain-python-docs",
+      "question": "What is memory for AI agents according to the short-term memory docs?",
+      "answer_reference": "A system that remembers information about previous interactions.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Short-term memory",
+          "quote": "Memory is a system that remembers information about previous interactions.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0195"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0195"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q08",
+      "doc_id": "url:langchain-python-docs",
+      "question": "What does long-term memory let an agent do across conversations?",
+      "answer_reference": "Store and recall information across different conversations and sessions.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Long-term memory",
+          "quote": "Long-term memory lets your agent store and recall information across different conversations and sessions.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0239"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0239"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q09",
+      "doc_id": "url:langchain-python-docs",
+      "question": "What does the semantic search tutorial build over a PDF?",
+      "answer_reference": "A semantic search engine with LangChain embeddings and vector stores.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Build a semantic search engine with LangChain",
+          "quote": "Build a semantic search engine over a PDF with LangChain [embeddings](https://docs.langchain.com/oss/python/integrations/embeddings.md) and [vector stores](https://docs.langchain.com/oss/python/integrations/vectorstores.md)",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0286"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0286"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q10",
+      "doc_id": "url:langchain-python-docs",
+      "question": "Why does chunking matter before embedding and indexing documents?",
+      "answer_reference": "It splits source documents into smaller pieces; boundaries decide what a retriever can return, and mixed-topic chunks dilute embeddings.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "Chunk documents for retrieval",
+          "quote": "Chunking splits your source documents into smaller pieces before you embed and index them. Chunk boundaries decide what a retriever can return: a chunk that mixes several topics dilutes its embedding,",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0343"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0343"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q11",
+      "doc_id": "url:langchain-python-docs",
+      "question": "Which retrieval techniques does the retrieval-optimization page list alongside metadata filtering and query transformation?",
+      "answer_reference": "Hybrid search, maximal marginal relevance, and reranking.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "Improve retrieval quality",
+          "quote": "hybrid search, maximal marginal relevance, and reranking.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0361"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0361"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q12",
+      "doc_id": "url:langchain-python-docs",
+      "question": "Why does retrieval quality set a ceiling for RAG applications?",
+      "answer_reference": "A model can only answer from the context it receives.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "Improve retrieval quality",
+          "quote": "Retrieval quality sets the ceiling for a [RAG](https://docs.langchain.com/oss/python/deepagents/retrieval.md) application: a model can only answer from the context it receives.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0361"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0361"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lc_q13",
+      "doc_id": "url:langchain-python-docs",
+      "question": "How do agent loops and tools work together in LangChain?",
+      "answer_reference": "An agent is a model calling tools in a loop until the task is complete; tools let agents fetch data, execute code, query databases, and take actions.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Agents",
+          "quote": "An agent is a model calling tools in a loop until a given task is complete.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0031"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "Tools",
+          "quote": "fetch real-time data, execute code, query external databases, and take actions.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0116"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0031",
+        "url:langchain-python-docs::c0116"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": "Multi-hop across Agents + Tools seed pages."
+    },
+    {
+      "question_id": "lc_q14",
+      "doc_id": "url:langchain-python-docs",
+      "question": "How do short-term and long-term memory differ in scope for LangChain agents?",
+      "answer_reference": "Short-term memory remembers previous interactions; long-term memory stores and recalls information across different conversations and sessions.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Short-term memory",
+          "quote": "Memory is a system that remembers information about previous interactions.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0195"
+          ]
+        },
+        {
+          "page": 7,
+          "section": "Long-term memory",
+          "quote": "Long-term memory lets your agent store and recall information across different conversations and sessions.",
+          "chunk_ids": [
+            "url:langchain-python-docs::c0239"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:langchain-python-docs::c0195",
+        "url:langchain-python-docs::c0239"
+      ],
+      "human_approved": true,
+      "approved_by": "url-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": "Multi-hop across short-term + long-term memory pages."
+    }
+  ]
+}

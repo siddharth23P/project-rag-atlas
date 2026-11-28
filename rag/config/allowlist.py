@@ -55,6 +55,9 @@ def host_allowed(url: str) -> bool:
     # Allow pydantic.dev docs CDN / subdomains
     if host.endswith(".pydantic.dev"):
         return True
+    # Allow langchain.com docs subdomains (Mintlify / product docs)
+    if host.endswith(".langchain.com"):
+        return True
     return False
 
 
@@ -65,4 +68,8 @@ def url_host_allowed(url: str) -> bool:
         return False
     if host in ALLOWED_URL_HOSTS:
         return True
-    return host.endswith(".pydantic.dev")
+    if host.endswith(".pydantic.dev"):
+        return True
+    if host.endswith(".langchain.com"):
+        return True
+    return False
