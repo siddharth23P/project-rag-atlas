@@ -38,6 +38,7 @@ data/raw/**
 !data/raw/arxiv_2302.12173.pdf
 !data/raw/arxiv_2211.10438.pdf
 !data/raw/arxiv_2310.10383.pdf
+!data/raw/arxiv_2205.14135.pdf
 !data/raw/url_pydantic-docs.txt
 !data/raw/url_langgraph.txt
 !data/raw/url_langchain-python-docs.txt
@@ -68,6 +69,7 @@ data/meta/**
 !data/meta/arxiv_2302.12173.json
 !data/meta/arxiv_2211.10438.json
 !data/meta/arxiv_2310.10383.json
+!data/meta/arxiv_2205.14135.json
 !data/meta/url_pydantic-docs.json
 !data/meta/url_langgraph.json
 !data/meta/url_langchain-python-docs.json
@@ -99,6 +101,7 @@ data/eval/**
 !data/eval/arxiv_2302.12173.json
 !data/eval/arxiv_2211.10438.json
 !data/eval/arxiv_2310.10383.json
+!data/eval/arxiv_2205.14135.json
 !data/eval/url_pydantic-docs.json
 !data/eval/url_langgraph.json
 !data/eval/url_langchain-python-docs.json
@@ -147,6 +150,9 @@ data/runs/**
 # Wave E StreamingLLM formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/streamingllm_agentic_formal/
 !data/runs/streamingllm_agentic_formal/**
+# Wave E FlashAttention formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/flashattention_agentic_formal/
+!data/runs/flashattention_agentic_formal/**
 # Wave E Pydantic docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/pydantic_agentic_formal/
 !data/runs/pydantic_agentic_formal/**

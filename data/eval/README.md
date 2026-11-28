@@ -22,6 +22,7 @@ data/eval/arxiv_2307.15043.json   # Universal Adversarial Attacks (Wave E Batch 
 data/eval/arxiv_2302.12173.json   # Indirect Prompt Injection (Wave E Batch 7A)
 data/eval/arxiv_2211.10438.json   # SmoothQuant (Wave E Batch 5B)
 data/eval/arxiv_2310.10383.json   # LLM Privacy survey (Wave E Batch 7A)
+data/eval/arxiv_2205.14135.json   # FlashAttention (Wave E Batch 7B)
 data/eval/url_pydantic-docs.json  # Pydantic v2 docs (Batch 3, source=url)
 data/eval/url_langgraph.json      # LangGraph docs (Batch 3, source=url)
 data/eval/url_langchain-python-docs.json  # LangChain Python docs (Batch 3, source=url)
@@ -57,6 +58,7 @@ python -m scripts.validate_eval --doc-id arxiv:2307.15043
 python -m scripts.validate_eval --doc-id arxiv:2302.12173
 python -m scripts.validate_eval --doc-id arxiv:2211.10438
 python -m scripts.validate_eval --doc-id arxiv:2310.10383
+python -m scripts.validate_eval --doc-id arxiv:2205.14135
 python -m scripts.validate_eval --doc-id url:pydantic-docs
 python -m scripts.validate_eval --doc-id url:langgraph
 python -m scripts.validate_eval --doc-id url:langchain-python-docs

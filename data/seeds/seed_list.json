@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -120,6 +120,14 @@
       "title": "Privacy in Large Language Models: Attacks, Defenses and Future Directions",
       "bucket": "security_privacy",
       "priority": 15,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2205.14135",
+      "arxiv_id": "2205.14135",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "bucket": "serving_latency",
+      "priority": 16,
       "status": "done"
     }
   ],
