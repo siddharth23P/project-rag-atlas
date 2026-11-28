@@ -87,6 +87,24 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762
 
 See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) must not treat unapproved drafts as the metrics gate.
 
+## Step 4 (eval harness)
+
+Primary gate: classic **Recall@k / Precision@k / MRR** on gold chunk ids. Secondary: RAGAS context recall/precision. Artifacts land under `data/runs/<slug>/`.
+
+```bash
+# Index first (needs OPENAI_API_KEY + Qdrant)
+python -m scripts.index_doc --doc-id arxiv:1706.03762
+
+# Draft dry-run (all Qs still human_approved=false)
+pip install -e ".[eval]"
+python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft
+
+# Approved-only metrics gate (after human sets human_approved=true)
+python -m scripts.run_eval --doc-id arxiv:1706.03762
+```
+
+Without `OPENAI_API_KEY`, or with an empty Qdrant collection, the harness exits `2` and writes a blocked run artifact — scores are never faked. Langfuse tags every eval span with `doc_id`, `chunk_strategy_id`, `embed_model`.
+
 ## Layout
 
 ```
@@ -96,7 +114,7 @@ rag/
   ingest/       # fetch/parse/chunk/embed/index
   retrieve/     # Qdrant upsert + filtered search
   observability/# Langfuse span helpers
-  eval/         # gold loaders (Step 3); RAGAS + @k (Step 4)
+  eval/         # gold loaders + @k + RAGAS harness (Step 4)
   graphs/       # LangGraph (later)
 scripts/
   smoke_step0.py
@@ -104,6 +122,7 @@ scripts/
   index_doc.py
   retrieve.py
   validate_eval.py
+  run_eval.py
 data/
   raw/ meta/ eval/ runs/
 ```

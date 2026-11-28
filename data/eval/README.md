@@ -70,3 +70,15 @@ Step 4 harness should also refuse empty gold and unapproved drafts (unless `--al
 3. Run `python -m scripts.validate_eval --doc-id …` (integrity must pass).
 4. Set each question (and the file) to `human_approved: true` with `approved_by` + `approved_at`.
 5. Step 4 metrics gate uses approved questions only.
+
+## Step 4 harness
+
+```bash
+# Approved-only (default metrics gate)
+python -m scripts.run_eval --doc-id arxiv:1706.03762
+
+# Dry-run on drafts
+python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft
+```
+
+Requires `OPENAI_API_KEY`, indexed Qdrant points, and `pip install -e ".[eval]"` for RAGAS. Run JSON → `data/runs/<slug>/`.
