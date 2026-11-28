@@ -118,6 +118,16 @@ def test_docker_hosts_allowlisted() -> None:
     assert not url_host_allowed("https://evil.example/docker/")
 
 
+def test_redis_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://redis.io/docs/")
+    assert url_host_allowed(
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
+    )
+    assert host_allowed("https://www.redis.io/docs/latest/get-started/")
+    assert url_host_allowed("https://docs.redis.io/anything")
+    assert not url_host_allowed("https://evil.example/redis/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -131,6 +141,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("langsmith-docs") == "url:langsmith-docs"
     assert doc_id_for_url_slug("pydantic-ai-docs") == "url:pydantic-ai-docs"
     assert doc_id_for_url_slug("docker-docs") == "url:docker-docs"
+    assert doc_id_for_url_slug("redis-docs") == "url:redis-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

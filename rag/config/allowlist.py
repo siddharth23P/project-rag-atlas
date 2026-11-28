@@ -49,6 +49,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 6A — Docker Engine + Compose
         "docs.docker.com",
         "www.docs.docker.com",
+        # Wave E Batch 6A — Redis docs
+        "redis.io",
+        "www.redis.io",
     }
 )
 
@@ -94,6 +97,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".docker.com"):
         return True
+    if host.endswith(".redis.io"):
+        return True
     return False
 
 
@@ -125,5 +130,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".github.com"):
         return True
     if host.endswith(".docker.com"):
+        return True
+    if host.endswith(".redis.io"):
         return True
     return False

@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker Engine+Compose (url:docker-docs) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker Engine+Compose (url:docker-docs) done; Batch 6A Redis docs (url:redis-docs) in progress.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -297,6 +297,16 @@
       "status": "done",
       "seed_pages": 10,
       "notes": "Wave E Batch 6A; Engine + Compose bounded seeds"
+    },
+    {
+      "doc_id": "url:redis-docs",
+      "source": "url",
+      "title": "Redis Documentation (official)",
+      "primary_url": "https://redis.io/docs/",
+      "bucket": "backend_dbms",
+      "priority": 15,
+      "status": "in_progress",
+      "seed_pages": 10
     }
   ]
 }
