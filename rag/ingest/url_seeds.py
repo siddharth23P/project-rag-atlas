@@ -45,6 +45,33 @@ PYDANTIC_DOCS = UrlSeedSpec(
 )
 
 
+# Primary catalog: https://langchain-ai.github.io/langgraph/ (meta-refresh stub).
+# Content seeds are markdown endpoints on docs.langchain.com (bounded; no crawl).
+LANGGRAPH_DOCS = UrlSeedSpec(
+    slug="langgraph",
+    title="LangGraph Documentation (official)",
+    source_url="https://langchain-ai.github.io/langgraph/",
+    seed_urls=(
+        "https://docs.langchain.com/oss/python/langgraph/overview.md",
+        "https://docs.langchain.com/oss/python/langgraph/quickstart.md",
+        "https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api.md",
+        "https://docs.langchain.com/oss/python/langgraph/graph-api.md",
+        "https://docs.langchain.com/oss/python/langgraph/persistence.md",
+        "https://docs.langchain.com/oss/python/langgraph/workflows-agents.md",
+        "https://docs.langchain.com/oss/python/langgraph/interrupts.md",
+    ),
+    topics=("agents", "tool-use", "memory"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "LangGraph is a low-level orchestration framework and runtime for "
+        "long-running, stateful agents. Official docs cover the Graph API, "
+        "persistence, workflows vs agents, and human-in-the-loop interrupts."
+    ),
+    authors=("LangChain",),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
+    LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
 }

@@ -104,14 +104,31 @@ def fetch_seed_page(
         data = resp.content
         if not (MIN_HTML_BYTES <= len(data) <= MAX_HTML_BYTES):
             raise ValueError(
-                f"HTML size {len(data)} outside bounds "
+                f"body size {len(data)} outside bounds "
                 f"[{MIN_HTML_BYTES}, {MAX_HTML_BYTES}] for {url}"
             )
-        html = data.decode(resp.encoding or "utf-8", errors="replace")
-        text = html_to_text(html)
+        body = data.decode(resp.encoding or "utf-8", errors="replace")
+        ctype = (resp.headers.get("content-type") or "").lower()
+        path = urlparse(final).path.lower()
+        is_markdown = (
+            path.endswith(".md")
+            or path.endswith(".markdown")
+            or "text/markdown" in ctype
+            or "text/plain" in ctype
+        )
+        if is_markdown and "<html" not in body[:500].lower():
+            text = body.strip()
+            html = body  # raw markdown stored for provenance
+            leaf = path.rsplit("/", 1)[-1].removesuffix(".md").removesuffix(".markdown")
+            title = leaf or urlparse(final).path.rsplit("/", 2)[-2] or url
+        else:
+            html = body
+            text = html_to_text(html)
+            title = _page_title(
+                html, fallback=urlparse(final).path.rsplit("/", 2)[-2] or url
+            )
         if len(text.strip()) < 80:
             raise ValueError(f"Extracted text too short for {url}")
-        title = _page_title(html, fallback=urlparse(final).path.rsplit("/", 2)[-2] or url)
         return SeedPage(
             url=url,
             title=title,

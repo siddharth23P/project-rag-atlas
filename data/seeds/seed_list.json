@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs start with Pydantic (source=url).",
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -85,6 +85,16 @@
       "priority": 1,
       "status": "in_progress",
       "seed_pages": 8
+    },
+    {
+      "doc_id": "url:langgraph",
+      "source": "url",
+      "title": "LangGraph Documentation (official)",
+      "primary_url": "https://langchain-ai.github.io/langgraph/",
+      "bucket": "libraries_docs",
+      "priority": 2,
+      "status": "in_progress",
+      "seed_pages": 7
     }
   ]
 }

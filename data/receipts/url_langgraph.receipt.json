@@ -1,0 +1,27 @@
+{
+  "doc_id": "url:langgraph",
+  "arxiv_id": null,
+  "pdf_url": "https://langchain-ai.github.io/langgraph/",
+  "pdf_path": "data/raw/url_langgraph.txt",
+  "pdf_sha256": "aac81d7a52a7a3870beedd649dfe6cac1738ef8f14d3f7f7e392970ca1831163",
+  "byte_size": 158422,
+  "fetched_at": "2026-11-28T15:04:21.502278Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "allowlisted_https",
+    "seed_pages=7",
+    "format=markdown_concat_txt",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://docs.langchain.com/oss/python/langgraph/overview.md",
+    "https://docs.langchain.com/oss/python/langgraph/quickstart.md",
+    "https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api.md",
+    "https://docs.langchain.com/oss/python/langgraph/graph-api.md",
+    "https://docs.langchain.com/oss/python/langgraph/persistence.md",
+    "https://docs.langchain.com/oss/python/langgraph/workflows-agents.md",
+    "https://docs.langchain.com/oss/python/langgraph/interrupts.md"
+  ]
+}

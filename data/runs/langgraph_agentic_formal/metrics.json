@@ -1,0 +1,10 @@
+{
+  "doc_id": "url:langgraph",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "blocked": true,
+  "blocked_reason": "openai_no_credits_429",
+  "gold_approved": 14,
+  "lock_chunks": 333,
+  "metrics": null,
+  "notes": "Formal @k deferred until OpenAI credits restored; lock + integrity OK without embeddings."
+}

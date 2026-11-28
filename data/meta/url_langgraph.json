@@ -1,0 +1,32 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:langgraph",
+  "title": "LangGraph Documentation (official)",
+  "authors": [
+    "LangChain"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://langchain-ai.github.io/langgraph/",
+  "abstract": "LangGraph is a low-level orchestration framework and runtime for long-running, stateful agents. Official docs cover the Graph API, persistence, workflows vs agents, and human-in-the-loop interrupts.",
+  "topics": [
+    "agents",
+    "memory",
+    "tool-use"
+  ],
+  "paper_type": "systems",
+  "related_papers": [
+    {
+      "title": "LangChain Documentation",
+      "doc_id": "url:langchain",
+      "relation": "prerequisite"
+    }
+  ],
+  "language": "en",
+  "page_count": 7,
+  "pdf_sha256": "aac81d7a52a7a3870beedd649dfe6cac1738ef8f14d3f7f7e392970ca1831163",
+  "ingested_at": "2026-11-28T15:04:20.368294Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

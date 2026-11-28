@@ -17,6 +17,12 @@ def test_pydantic_hosts_allowlisted() -> None:
     # Host check is scheme-agnostic; fetch_seed_page enforces HTTPS separately.
 
 
+def test_langgraph_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.langchain.com/oss/python/langgraph/overview.md")
+    assert url_host_allowed("https://langchain-ai.github.io/langgraph/")
+    assert host_allowed("https://docs.langchain.com/oss/python/langgraph/overview.md")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
