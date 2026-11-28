@@ -17,6 +17,7 @@ def _sample(qid: str = "q1") -> dict[str, Any]:
         "user_input": "What is attention?",
         "retrieved_contexts": ["ctx"],
         "reference": "Attention is …",
+        "response": "ans",
     }
 
 
@@ -27,6 +28,7 @@ def test_empty_api_key_blocks() -> None:
     assert "OPENAI_API_KEY" in result.blocked
     assert result.mean_context_recall is None
     assert result.mean_context_precision is None
+    assert result.mean_faithfulness is None
     assert result.per_question == []
 
 
@@ -69,15 +71,22 @@ def test_per_question_exception_recorded_without_abort(
 
     monkeypatch.setitem(sys.modules, "openai", type(sys)("openai"))
     sys.modules["openai"].OpenAI = _FakeOpenAI  # type: ignore[attr-defined]
+    sys.modules["openai"].AsyncOpenAI = _FakeOpenAI  # type: ignore[attr-defined]
 
     ragas_llms = type(sys)("ragas.llms")
     ragas_llms.llm_factory = lambda *a, **k: object()  # type: ignore[attr-defined]
     monkeypatch.setitem(sys.modules, "ragas", type(sys)("ragas"))
     monkeypatch.setitem(sys.modules, "ragas.llms", ragas_llms)
 
+    ragas_emb = type(sys)("ragas.embeddings")
+    ragas_emb.OpenAIEmbeddings = lambda **k: object()  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "ragas.embeddings", ragas_emb)
+
     collections = type(sys)("ragas.metrics.collections")
     collections.ContextRecall = lambda llm=None: _Boom()  # type: ignore[attr-defined]
     collections.ContextPrecisionWithReference = lambda llm=None: _Boom()  # type: ignore[attr-defined]
+    collections.Faithfulness = lambda llm=None: _Boom()  # type: ignore[attr-defined]
+    collections.AnswerRelevancy = lambda llm=None, embeddings=None: _Boom()  # type: ignore[attr-defined]
     monkeypatch.setitem(sys.modules, "ragas.metrics", type(sys)("ragas.metrics"))
     monkeypatch.setitem(sys.modules, "ragas.metrics.collections", collections)
 
@@ -94,3 +103,5 @@ def test_per_question_exception_recorded_without_abort(
     assert "all 2 questions failed" in result.blocked
     assert result.mean_context_recall is None
     assert result.mean_context_precision is None
+    assert result.mean_faithfulness is None
+    assert result.mean_answer_relevancy is None

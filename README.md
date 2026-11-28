@@ -91,7 +91,7 @@ See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) mus
 
 ## Step 4 (eval harness)
 
-Primary gate: classic **Recall@k / Precision@k / MRR@k** on gold chunk ids (`k ∈ {3,5,10}`). Secondary: RAGAS context recall/precision. Artifacts land under `data/runs/<slug>/`. Attention gold is `human_approved` (14/14); use `--allow-draft` only for dry runs that include unapproved drafts.
+Primary gate: classic **Recall@k / Precision@k / MRR@k** on gold chunk ids (`k ∈ {3,5,10}`). Secondary: RAGAS context recall/precision plus faithfulness / answer relevancy (answers generated from retrieved context). Artifacts land under `data/runs/<slug>/`. Attention gold is `human_approved` (14/14); use `--allow-draft` only for dry runs that include unapproved drafts.
 
 ```bash
 # Index first (needs OPENAI_API_KEY + Qdrant)

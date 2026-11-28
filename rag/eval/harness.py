@@ -1,7 +1,8 @@
 """Eval harness: retrieve gold questions → classic @k (+ optional RAGAS) → persist.
 
 Primary gate: Recall@k / Precision@k / MRR on chunk_id (or page-mapped) anchors.
-Secondary: RAGAS context recall / precision (needs OpenAI judge).
+Secondary: RAGAS context recall / precision + faithfulness / answer relevancy
+(needs OpenAI judge; gen metrics need a grounded answer from retrieved context).
 """
 
 from __future__ import annotations
@@ -12,11 +13,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from openai import OpenAI
+
 from rag.config import get_settings
 from rag.config.paths import doc_id_to_slug, ensure_data_dirs, runs_dir_for
+from rag.eval.generate import generate_answer_from_contexts, prepare_generation_contexts
 from rag.eval.loader import filter_eval_cases, load_eval_set_for_doc
 from rag.eval.metrics_atk import AtKScores, mean_ignore_none, score_atk
-from rag.eval.ragas_secondary import RagasRunResult, run_ragas_context_metrics
+from rag.eval.ragas_secondary import RagasRunResult, run_ragas_metrics
 from rag.ingest.embed import MissingOpenAIKeyError, require_openai_api_key
 from rag.models.eval_case import EvalCase, EvalSet
 from rag.observability.langfuse_tracing import traced_span
@@ -38,9 +42,13 @@ class QuestionEvalRow:
     retrieved_scores: list[float]
     retrieved_contexts: list[str]
     atk: dict[str, dict[str, float | int | None]]
+    generated_answer: str | None = None
     ragas_context_recall: float | None = None
     ragas_context_precision: float | None = None
+    ragas_faithfulness: float | None = None
+    ragas_answer_relevancy: float | None = None
     ragas_error: str | None = None
+    generate_error: str | None = None
 
 
 @dataclass
@@ -121,7 +129,9 @@ def _persist_run(result: EvalRunResult) -> Path:
         "ragas": result.ragas,
         "per_question": [asdict(q) for q in result.per_question],
         "primary_gate": "classic_atk",
-        "secondary": "ragas_context_recall_precision",
+        "secondary": (
+            "ragas_context_recall_precision_faithfulness_answer_relevancy"
+        ),
     }
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
@@ -154,8 +164,11 @@ def format_metric_table(result: EvalRunResult) -> str:
         n_err = ragas.get("n_errors", 0)
         err_bit = f"  n_errors={n_err}" if n_err else ""
         lines.append(
-            f"RAGAS (secondary): context_recall={_fmt_opt(ragas.get('mean_context_recall'))}  "
+            "RAGAS (secondary): "
+            f"context_recall={_fmt_opt(ragas.get('mean_context_recall'))}  "
             f"context_precision={_fmt_opt(ragas.get('mean_context_precision'))}  "
+            f"faithfulness={_fmt_opt(ragas.get('mean_faithfulness'))}  "
+            f"answer_relevancy={_fmt_opt(ragas.get('mean_answer_relevancy'))}  "
             f"n_scored={ragas.get('n_scored')}{err_bit}  "
             f"judge={ragas.get('judge_model')}"
         )
@@ -373,7 +386,42 @@ def run_eval(
             result.artifact_path = _persist_run(result)
         return result
 
-    # Secondary RAGAS
+    # Generate grounded answers (needed for faithfulness / answer relevancy).
+    # Prepare contexts once so Faithfulness judges the same truncation as gen.
+    prepared_contexts: dict[str, list[str]] = {}
+    with traced_span(
+        "generate.answer",
+        trace_name="step4-eval-generate",
+        metadata=meta,
+        tags=tags,
+        input={"n": len(rows), "skip_ragas": skip_ragas},
+    ) as span:
+        if not skip_ragas:
+            gen_client = OpenAI(api_key=api_key)
+            for row in rows:
+                # Same prepare() input for gen + Faithfulness (idempotent on raw).
+                prepared_contexts[row.question_id] = prepare_generation_contexts(
+                    row.retrieved_contexts
+                )
+                try:
+                    row.generated_answer = generate_answer_from_contexts(
+                        row.question,
+                        row.retrieved_contexts,
+                        api_key=api_key,
+                        model=settings.openai_chat_model,
+                        client=gen_client,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    row.generate_error = str(exc)
+                    row.generated_answer = ""
+        span.update(
+            output={
+                "n_generated": sum(1 for r in rows if r.generated_answer),
+                "n_generate_errors": sum(1 for r in rows if r.generate_error),
+            }
+        )
+
+    # Secondary RAGAS (context + generation metrics)
     ragas_result: RagasRunResult
     with traced_span(
         "metrics.ragas",
@@ -394,18 +442,24 @@ def run_eval(
                 {
                     "question_id": r.question_id,
                     "user_input": r.question,
-                    "retrieved_contexts": r.retrieved_contexts,
+                    # Same truncation the chat model saw (not full retrieve list).
+                    "retrieved_contexts": prepared_contexts.get(
+                        r.question_id, r.retrieved_contexts
+                    ),
                     "reference": next(
                         (c.answer_reference for c in cases if c.question_id == r.question_id),
                         "",
                     ),
+                    "response": r.generated_answer or "",
                 }
                 for r in rows
             ]
-            ragas_result = run_ragas_context_metrics(
+            ragas_result = run_ragas_metrics(
                 samples,
                 judge_model=settings.openai_chat_model,
                 api_key=api_key,
+                embed_model=settings.openai_embedding_model,
+                include_generation_metrics=True,
             )
             # Attach per-question
             by_id = {q.question_id: q for q in ragas_result.per_question}
@@ -414,16 +468,19 @@ def run_eval(
                 if rq:
                     row.ragas_context_recall = rq.context_recall
                     row.ragas_context_precision = rq.context_precision
+                    row.ragas_faithfulness = rq.faithfulness
+                    row.ragas_answer_relevancy = rq.answer_relevancy
                     row.ragas_error = rq.error
 
         n_scored = sum(
             1
             for q in ragas_result.per_question
-            if q.context_recall is not None or q.context_precision is not None
+            if q.context_recall is not None
+            or q.context_precision is not None
+            or q.faithfulness is not None
+            or q.answer_relevancy is not None
         )
         n_errors = sum(1 for q in ragas_result.per_question if q.error)
-        # All judge attempts failed → treat secondary as blocked (exit still
-        # follows primary @k; summary must not look like a full RAGAS pass).
         blocked = ragas_result.blocked
         if (
             ragas_result.enabled
@@ -438,6 +495,8 @@ def run_eval(
             ragas_result.blocked = blocked
             ragas_result.mean_context_recall = None
             ragas_result.mean_context_precision = None
+            ragas_result.mean_faithfulness = None
+            ragas_result.mean_answer_relevancy = None
 
         result.ragas = {
             "enabled": ragas_result.enabled,
@@ -445,6 +504,8 @@ def run_eval(
             "judge_model": ragas_result.judge_model,
             "mean_context_recall": ragas_result.mean_context_recall,
             "mean_context_precision": ragas_result.mean_context_precision,
+            "mean_faithfulness": ragas_result.mean_faithfulness,
+            "mean_answer_relevancy": ragas_result.mean_answer_relevancy,
             "n_scored": n_scored,
             "n_errors": n_errors,
             "n_questions": len(ragas_result.per_question),
