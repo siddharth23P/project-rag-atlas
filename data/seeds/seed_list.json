@@ -83,7 +83,7 @@
       "primary_url": "https://docs.pydantic.dev/",
       "bucket": "libraries_validation",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "seed_pages": 8
     },
     {
