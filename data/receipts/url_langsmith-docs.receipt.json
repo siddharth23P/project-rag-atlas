@@ -1,0 +1,30 @@
+{
+  "doc_id": "url:langsmith-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://docs.smith.langchain.com/",
+  "pdf_path": "data/raw/url_langsmith-docs.txt",
+  "pdf_sha256": "7dd287fc0f4d10c10c52b174950ed81d8a1de219406ac9da6bf342f60ce63521",
+  "byte_size": 166750,
+  "fetched_at": "2026-11-28T17:43:27.572393Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=11",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://docs.langchain.com/langsmith/observability.md",
+    "https://docs.langchain.com/langsmith/observability-concepts.md",
+    "https://docs.langchain.com/langsmith/observability-quickstart.md",
+    "https://docs.langchain.com/langsmith/trace-with-langchain.md",
+    "https://docs.langchain.com/langsmith/log-llm-trace.md",
+    "https://docs.langchain.com/langsmith/evaluation.md",
+    "https://docs.langchain.com/langsmith/evaluation-concepts.md",
+    "https://docs.langchain.com/langsmith/evaluate-llm-application.md",
+    "https://docs.langchain.com/langsmith/manage-datasets.md",
+    "https://docs.langchain.com/langsmith/prompt-engineering-concepts.md",
+    "https://docs.langchain.com/langsmith/prompt-context-hub.md"
+  ]
+}

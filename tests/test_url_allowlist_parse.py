@@ -97,6 +97,13 @@ def test_httpx_tenacity_hosts_allowlisted() -> None:
     assert not url_host_allowed("https://evil.example/httpx/")
 
 
+def test_langsmith_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.smith.langchain.com/")
+    assert url_host_allowed("https://docs.langchain.com/langsmith/observability.md")
+    assert host_allowed("https://docs.langchain.com/langsmith/evaluation.md")
+    assert url_host_allowed("https://foo.langchain.com/langsmith/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -107,6 +114,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("hf-transformers") == "url:hf-transformers"
     assert doc_id_for_url_slug("vllm-docs") == "url:vllm-docs"
     assert doc_id_for_url_slug("httpx-tenacity") == "url:httpx-tenacity"
+    assert doc_id_for_url_slug("langsmith-docs") == "url:langsmith-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

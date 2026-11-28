@@ -1,0 +1,3644 @@
+# 1 observability
+URL: https://docs.langchain.com/langsmith/observability.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# LangSmith Observability
+
+> Instrument your LLM application, investigate traces, and monitor performance in production with LangSmith.
+
+# LangSmith Observability
+
+LangSmith Observability provides full visibility into your LLM application: from individual traces to production-wide performance metrics. Traces are the record of what your agents did in production. Use them to debug failures, monitor quality, and build the datasets you evaluate against.
+
+LangSmith works with many frameworks and providers. Browse [available integrations](https://docs.langchain.com/langsmith/integrations.md) to connect your stack including OpenAI, Anthropic, CrewAI, Vercel AI SDK, Pydantic AI, and more.
+
+## Get started
+
+**1. Create an account**
+
+Sign up at [smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=snippets-langsmith-account-api-key-quickstart) (no credit card required).
+You can log in with **Google**, **GitHub**, or **email**.
+
+**2. Create an API key**
+
+Go to your [Settings page](https://smith.langchain.com/settings) > **API Keys** > **Create API Key**.
+Copy the key and save it securely.
+
+Once your account and API key are ready, set up tracing:
+
+> [card] [Set up tracing](https://docs.langchain.com/langsmith/observability-quickstart.md)
+>
+> Add tracing to your app in minutes with environment variables, framework integrations, or the SDK.
+
+> [card] [Trace a RAG application](https://docs.langchain.com/langsmith/observability-llm-tutorial.md)
+>
+> Follow a step-by-step tutorial to instrument a retrieval-augmented generation app from start to finish.
+
+## Investigate and monitor
+
+> [card] [View traces](https://docs.langchain.com/langsmith/view-traces.md)
+>
+> Inspect threads and runs in the Messages, Turns, and Details views.
+
+> [card] [Monitor performance](https://docs.langchain.com/langsmith/dashboards.md)
+>
+> Build dashboards and set alerts to track quality and catch issues early.
+
+> [card] [Configure automations](https://docs.langchain.com/langsmith/rules.md)
+>
+> Automate workflows with rules, webhooks, and online evaluations.
+
+> [card] [Collect feedback](https://docs.langchain.com/langsmith/attach-user-feedback.md)
+>
+> Annotate outputs and gather user feedback using queues or inline annotation.
+
+> [card] [Find and fix failures with Engine](https://docs.langchain.com/langsmith/engine.md)
+>
+> Automatically detect recurring issues in your traces, diagnose their root cause, and resolve them with LangSmith Engine.
+
+If your applications call models through the [LLM Gateway](https://docs.langchain.com/langsmith/llm-gateway.md), the gateway traces every call itself, with no tracing setup in your code. For where those traces appear and what they record, see [View LLM Gateway traces](https://docs.langchain.com/langsmith/llm-gateway-traces.md).
+
+For terminology and core concepts, refer to [Observability concepts](https://docs.langchain.com/langsmith/observability-concepts.md). For trace pricing, retention, and limits, see [Usage and billing](https://docs.langchain.com/langsmith/usage-and-billing.md).
+
+> [!NOTE]
+>
+> To set up a LangSmith instance, visit the [Platform setup section](https://docs.langchain.com/langsmith/platform-setup.md) to choose between cloud, hybrid, or self-hosted. All options include observability, evaluation, prompt engineering, and deployment.
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/observability.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 2 observability-concepts
+URL: https://docs.langchain.com/langsmith/observability-concepts.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Observability concepts
+
+> How LangSmith structures observability data as runs, traces, threads, and trajectories, and how to send traces.
+
+LangSmith Observability lets you record, inspect, and analyze every step your AI agent takes. This page explains how that data is structured and visualized in LangSmith as well as how to start sending traces.
+
+## How LangSmith structures and visualizes data
+
+In LangSmith, every unit of work an agent performs, such as a model call, tool invocation, or information retrieval, is recorded as a [*run*](#runs). The runs for a single operation are collected into a [*trace*](#traces). You can link together traces from multi-turn sessions as a [*thread*](#threads).
+
+A [*trajectory*](#trajectories) is another way to structure and visualize that data. While a thread groups the traces of a session and keeps their nested structure, a trajectory flattens the entire session into an ordered list of messages that shows the path an agent took from start to finish.
+
+![A thread groups a session's traces and keeps their nesting, while a trajectory flattens the same session into an ordered list of messages](https://mintcdn.com/langchain-5e9cc07a/_6XeQZT2NAQ4WqkK/langsmith/images/thread-trajectory-light.png?fit=max\&auto=format\&n=_6XeQZT2NAQ4WqkK\&q=85\&s=e770ae021710ef231582cd59aae3a403)
+
+### Runs
+
+A *run* represents a single unit of work executed by an agent, such as calling an LLM, formatting a prompt, or retrieving documents. If you are familiar with [OpenTelemetry](https://opentelemetry.io/), you can think of a run as a span.
+
+### Traces
+
+A *trace* is a collection of runs for a single operation. For example, if a user request triggers an agent that calls a model, runs a tool, and then calls the model again, all of those runs belong to the same trace. Runs are bound to a trace by a unique trace ID.
+
+> [!NOTE]
+>
+> Each trace is limited to a maximum of 25,000 runs. Once the trace reaches this limit, LangSmith will reject any additional runs that you send for that trace.
+
+### Threads
+
+A *thread* is a sequence of traces representing a single multi-turn session. A turn is one exchange in that session: a user's message and everything the agent does in response. Each turn is recorded as its own trace. To group traces into a thread, pass a `thread_id` metadata key with a unique value.
+
+[Learn how to configure threads](https://docs.langchain.com/langsmith/threads.md).
+
+### Trajectories
+
+A *trajectory* is a flat, ordered list of messages that shows the path an agent took from start to finish.
+
+In LangSmith, a trajectory is a projection over the traces in a thread. It contains the human, AI, and tool messages exchanged during the session, each appearing once, in the order it first appeared, with the nesting of runs removed.
+
+[Learn how trajectories render in the Trajectory view](https://docs.langchain.com/langsmith/trajectory-view-integrations.md).
+
+### Compare traces, threads, and trajectories
+
+| | Trace | Thread | Trajectory |
+| - | - | - | - |
+| Shape | Tree of runs | Sequence of traces | Flat, ordered list of messages |
+| Contains | Every run, with full inputs and outputs | Every run in every linked trace | Every message in every linked trace, deduplicated |
+| Reach for it when | You are debugging why one operation failed or ran slow | You are inspecting how the agent behaved across turns, with timing and nesting intact | You are reading what was exchanged in the session, without the execution detail |
+
+Use **[Chat](https://docs.langchain.com/langsmith/chat.md)** to analyze traces, runs, and threads. Chat helps you understand agent performance, debug issues, and gain insights from conversation threads without manually digging through data.
+
+### Trace containers
+
+An organization contains workspaces. Each workspace contains agents, and each agent has environments that separate its traces.
+
+#### Agents and environments
+
+An *agent* has a stable identifier within its workspace. Use that identifier to associate traces with the agent that produced them. An agent's traces divide across *environments* drawn from a fixed set of four: Production, Staging, Development, and Local. Traces land in one environment of one agent, so a query about production behavior never has to exclude test traffic by hand.
+
+[Log traces to an agent](https://docs.langchain.com/langsmith/log-traces-to-agent.md).
+
+> [accordion] Compatibility with older APIs
+>
+> Each agent environment has its own trace storage: a backing tracing project. Some APIs and integrations still use its name or UUID through fields such as `project_name` and `session_id`. These fields refer to the environment's trace storage, not an additional agent you need to create. See [Resolve an agent environment](https://docs.langchain.com/langsmith/resolve-an-agent.md).
+
+## Trace enrichment
+
+### Feedback
+
+*Feedback* allows you to score an individual run based on certain criteria. Each feedback entry consists of a tag and a score, and is bound to a run by a unique run ID. Feedback can be continuous or discrete (categorical), and tags can be reused across runs within an organization.
+
+For more on how feedback is stored, refer to the [Feedback data format guide](https://docs.langchain.com/langsmith/feedback-data-format.md).
+
+### Tags
+
+*Tags* are strings you can attach to runs to categorize, filter, and group them in the LangSmith UI.
+
+[Learn how to attach tags to your traces](https://docs.langchain.com/langsmith/add-metadata-tags.md).
+
+### Metadata
+
+*Metadata* is a collection of key-value pairs you can attach to runs. For example, agent version, environment, or any other contextual information. Similarly to tags, you can use metadata to filter and group runs.
+
+[Learn how to add metadata to your traces](https://docs.langchain.com/langsmith/add-metadata-tags.md).
+
+### Users
+
+A *user* is the person your application served in a trace. To record the user, pass a `user_id` metadata key on the trace's root run. LangSmith shows the user ID on the trace, and you can filter traces by user, group charts by user, and review each user's activity in the **Users** tab of **Monitoring**. `user_id` identifies an end user of your application, not a LangSmith account.
+
+[Learn how to track users](https://docs.langchain.com/langsmith/users.md).
+
+## Sending traces
+
+There are two ways to send trace data to LangSmith.
+
+### Integrations
+
+LangSmith *integrations* provide automatic tracing for popular LLM providers and agent frameworks (the equivalent of auto-instrumentation in general observability). When you use a supported framework such as LangChain, LangGraph, OpenAI, Anthropic, or CrewAI, the integration captures inputs, outputs, and metadata without requiring manual code changes.
+
+[Browse all integrations](https://docs.langchain.com/langsmith/integrations.md).
+
+### Manual instrumentation
+
+*Manual instrumentation* lets you add tracing to any code, regardless of the framework. Use it when you're not using a supported integration or when you need granular control over what gets traced. LangSmith provides three mechanisms:
+
+* `@traceable` / `traceable`: a decorator to trace any function
+* `trace` context manager (Python): wrap specific code blocks
+* `RunTree` API: low-level, explicit trace construction
+
+[Learn how to add manual instrumentation](https://docs.langchain.com/langsmith/annotate-code.md).
+
+## Data retention
+
+LangSmith keeps each trace only for the retention period of its tier, base or extended. After that, traces are permanently deleted, with limited metadata retained for usage statistics. For retention periods by hosting option, see [Usage and billing: Data retention](https://docs.langchain.com/langsmith/usage-and-billing.md#data-retention).
+
+> [!NOTE]
+>
+> To keep data beyond the retention period, add it to a [dataset](https://docs.langchain.com/langsmith/manage-datasets.md). Datasets persist indefinitely, even after the source trace is deleted.
+
+To delete traces before their expiration date, see [Manage a trace](https://docs.langchain.com/langsmith/manage-trace.md#delete-a-trace).
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/observability-concepts.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 3 observability-quickstart
+URL: https://docs.langchain.com/langsmith/observability-quickstart.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Tracing quickstart
+
+> Add LangSmith tracing to an agent in minutes.
+
+LangSmith gives you end-to-end visibility into your agent by capturing [*traces*](https://docs.langchain.com/langsmith/observability-concepts.md#traces); a complete record of every step that ran during a request, from the inputs passed in to the final output returned.
+
+In this quickstart, you will add tracing to an AI assistant and view the results in LangSmith.
+
+Traces belong to an [agent and one of its environments](https://docs.langchain.com/langsmith/agent-registry.md) within a workspace. This quickstart creates the agent in LangSmith, then configures your code to send traces to its identifier and environment.
+
+> [!TIP]
+>
+> If you're building with [LangChain](https://docs.langchain.com/oss/python/langchain/overview.md) or [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview.md), you can enable LangSmith tracing with a single environment variable. Refer to [trace with LangChain](https://docs.langchain.com/langsmith/trace-with-langchain.md) or [trace with LangGraph](https://docs.langchain.com/langsmith/trace-with-langgraph.md).
+
+## Prerequisites
+
+Before you begin, make sure you have:
+
+* **A LangSmith account**: Sign up or log in at [smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-observability-quickstart).
+* **A LangSmith API key**: Follow the [Create an API key](https://docs.langchain.com/langsmith/create-account-api-key.md) guide.
+* **A model provider API key**: Generate one from the [OpenAI dashboard](https://platform.openai.com/account/api-keys), the [Claude Console](https://platform.claude.com/settings/keys), or [Google AI Studio](https://aistudio.google.com/apikey) for Gemini.
+
+Select your provider in the tabs on each step. The Anthropic and Gemini examples are in Python and TypeScript only, because the LangSmith Java SDK wraps only the OpenAI client.
+
+## 1. Set up your environment
+
+1. Create a directory for your agent code, install the dependencies, and configure the required environment variables:
+
+   > [tab] OpenAI
+   >
+   > ```bash Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > mkdir ls-quickstart && cd ls-quickstart
+   > python -m venv .venv && source .venv/bin/activate
+   > pip install -U langsmith openai
+   > ```
+   >
+   > ```bash TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > mkdir ls-quickstart-ts && cd ls-quickstart-ts
+   > npm init -y
+   > npm install langsmith openai
+   > npm install -D typescript tsx
+   > ```
+   >
+   > ```kotlin Java/Kotlin (Gradle) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > implementation("com.langchain.smith:langsmith-java:0.1.0-beta.27")
+   > ```
+
+   > [tab] Anthropic
+   >
+   > ```bash Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > mkdir ls-quickstart && cd ls-quickstart
+   > python -m venv .venv && source .venv/bin/activate
+   > pip install -U langsmith anthropic
+   > ```
+   >
+   > ```bash TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > mkdir ls-quickstart-ts && cd ls-quickstart-ts
+   > npm init -y
+   > npm install langsmith @anthropic-ai/sdk
+   > npm install -D typescript tsx
+   > ```
+
+   > [tab] Gemini
+   >
+   > ```bash Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > mkdir ls-quickstart && cd ls-quickstart
+   > python -m venv .venv && source .venv/bin/activate
+   > pip install -U langsmith google-genai
+   > ```
+   >
+   > ```bash TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > mkdir ls-quickstart-ts && cd ls-quickstart-ts
+   > npm init -y
+   > npm install langsmith @google/genai
+   > npm install -D typescript tsx
+   > ```
+
+2. Export your environment variables in your shell:
+
+   > [tab] OpenAI
+   >
+   > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > export LANGSMITH_TRACING=true
+   > export LANGSMITH_API_KEY="<your-langsmith-api-key>"
+   > export OPENAI_API_KEY="<your-openai-api-key>"
+   > ```
+
+   > [tab] Anthropic
+   >
+   > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > export LANGSMITH_TRACING=true
+   > export LANGSMITH_API_KEY="<your-langsmith-api-key>"
+   > export ANTHROPIC_API_KEY="<your-anthropic-api-key>"
+   > ```
+
+   > [tab] Gemini
+   >
+   > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   > export LANGSMITH_TRACING=true
+   > export LANGSMITH_API_KEY="<your-langsmith-api-key>"
+   > export GEMINI_API_KEY="<your-gemini-api-key>"
+   > ```
+
+   Before sending traces, [create the agent](https://docs.langchain.com/langsmith/create-an-agent.md#name-an-agent-traced-from-outside-langsmith) in LangSmith. Creating an agent requires the `projects:create` permission.
+
+   1. Open the new agent menu, either from **+ Agent** with **All agents** selected, or from the **+** button beside the search box in the [agent switcher](https://docs.langchain.com/langsmith/navigate-agents.md).
+   2. Select **Connect** > **Connect an existing agent**.
+   3. In the **Connect an agent** dialog, enter an **Agent name** and **Agent ID**.
+   4. Copy the **Agent ID** and choose an environment: `local`, `development`, `staging`, or `production`.
+   5. Configure [agent addressing](https://docs.langchain.com/langsmith/log-traces-to-agent.md) before running the agent:
+
+      ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+      export LANGSMITH_AGENT_ID="<your-agent-id>"
+      export LANGSMITH_AGENT_ENVIRONMENT="local"
+      ```
+
+   Create the agent once, not for every trace. Then remove `LANGSMITH_PROJECT`, `LANGCHAIN_PROJECT`, and `LANGCHAIN_SESSION` from the environment where your code runs, because they conflict with agent addressing. To create the agent with the SDK or API instead, see [Create an agent programmatically](https://docs.langchain.com/langsmith/create-an-agent.md#create-an-agent-programmatically).
+
+   > [!NOTE]
+   >
+   > If your account is in a region other than US (the default), also set `LANGSMITH_ENDPOINT` to the API URL for your region. Without this, your API key won't be recognized and requests will fail to authenticate.
+   >
+   > <table>
+   >   <thead>
+   >     <tr>
+   >       <th>Region</th>
+   >
+   >       <th>
+   >         URL
+   >       </th>
+   >     </tr>
+   >   </thead>
+   >
+   >   <tbody>
+   >     <tr>
+   >       <td>GCP US</td>
+   >
+   >       <td>
+   >         `https://api.smith.langchain.com`
+   >       </td>
+   >     </tr>
+   >
+   >     <tr>
+   >       <td>GCP EU</td>
+   >
+   >       <td>
+   >         `https://eu.api.smith.langchain.com`
+   >       </td>
+   >     </tr>
+   >
+   >     <tr>
+   >       <td>GCP APAC</td>
+   >
+   >       <td>
+   >         `https://apac.api.smith.langchain.com`
+   >       </td>
+   >     </tr>
+   >
+   >     <tr>
+   >       <td>AWS US</td>
+   >
+   >       <td>
+   >         `https://aws.api.smith.langchain.com`
+   >       </td>
+   >     </tr>
+   >
+   >     <tr><td>Azure US</td>
+   >     <td>`https://azure.api.smith.langchain.com`</td></tr>
+   >   </tbody>
+   > </table>
+   >
+   > For example, EU accounts: `export LANGSMITH_ENDPOINT="https://eu.api.smith.langchain.com"`.
+
+   For other providers, use the [`@traceable` decorator](https://docs.langchain.com/langsmith/annotate-code#use-%40traceable-%2F-traceable) to trace calls manually.
+
+## 2. Build the app
+
+The following app uses two LangSmith tools to add tracing:
+
+* **Provider wrapper**: wraps the [OpenAI](https://docs.langchain.com/langsmith/trace-openai.md), [Anthropic](https://docs.langchain.com/langsmith/trace-anthropic.md), or [Gemini](https://docs.langchain.com/langsmith/trace-with-google-gemini.md) client so every LLM call is automatically logged as a nested span. The Gemini wrapper is in [beta](https://docs.langchain.com/langsmith/release-stages.md).
+* **Traceable wrapper**: wraps a function so its inputs, outputs, and any nested spans appear as a single trace in LangSmith. Use `@traceable` in Python, `traceable` in TypeScript and Kotlin, and `Tracing.traceFunction` in Java.
+
+The `assistant` function calls a tool (`get_context`) to retrieve relevant context, then passes that context to the model. Using the traceable wrapper on both functions captures the full pipeline in one trace, with the tool call and LLM call as nested spans.
+
+Create a file called `app.py`, `index.ts`, `App.java`, or `App.kt` with the following code:
+
+> [tab] OpenAI
+>
+> ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from openai import OpenAI
+> from langsmith.wrappers import wrap_openai
+> from langsmith import traceable
+>
+> client = wrap_openai(OpenAI())  # log every OpenAI call automatically
+>
+> @traceable(run_type="tool")  # trace this as a tool span
+> def get_context(question: str) -> str:
+>     # In a real app, this would query a knowledge base or vector store
+>     return "LangSmith traces are stored for 14 days on the Developer plan."
+>
+> @traceable  # capture the full pipeline as a single trace
+> def assistant(question: str) -> str:
+>     context = get_context(question)
+>     response = client.chat.completions.create(
+>         model="gpt-6-luna",
+>         messages=[
+>             {
+>                 "role": "system",
+>                 "content": f"Answer using the context below.\n\nContext: {context}",
+>             },
+>             {"role": "user", "content": question},
+>         ],
+>     )
+>     return response.choices[0].message.content
+>
+> if __name__ == "__main__":
+>     print(assistant("How long are LangSmith traces stored?"))
+> ```
+>
+> ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import OpenAI from "openai";
+> import { wrapOpenAI } from "langsmith/wrappers";
+> import { traceable } from "langsmith/traceable";
+>
+> const client = wrapOpenAI(new OpenAI()); // log every OpenAI call automatically
+>
+> const getContext = traceable(
+>     async function getContext(question: string): Promise<string> { // trace this as a tool span
+>         // In a real app, this would query a knowledge base or vector store
+>         return "LangSmith traces are stored for 14 days on the Developer plan.";
+>     },
+>     { run_type: "tool" }
+> );
+>
+> const assistant = traceable(async function assistant(question: string) { // capture the full pipeline as a single trace
+>     const context = await getContext(question);
+>     const response = await client.chat.completions.create({
+>         model: "gpt-6-luna",
+>         messages: [
+>             {
+>                 role: "system",
+>                 content: `Answer using the context below.\n\nContext: ${context}`,
+>             },
+>             { role: "user", content: question },
+>         ],
+>     });
+>     return response.choices[0]?.message?.content ?? null;
+> });
+>
+> (async () => {
+>     console.log(await assistant("How long are LangSmith traces stored?"));
+> })();
+> ```
+>
+> ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import com.langchain.smith.tracing.RunType;
+> import com.langchain.smith.tracing.TraceConfig;
+> import com.langchain.smith.tracing.Tracing;
+> import com.langchain.smith.wrappers.openai.OpenAITracing;
+> import com.openai.client.OpenAIClient;
+> import com.openai.client.okhttp.OpenAIOkHttpClient;
+> import com.openai.models.ChatModel;
+> import com.openai.models.chat.completions.ChatCompletion;
+> import com.openai.models.chat.completions.ChatCompletionCreateParams;
+> import com.openai.models.chat.completions.ChatCompletionMessageParam;
+> import com.openai.models.chat.completions.ChatCompletionSystemMessageParam;
+> import com.openai.models.chat.completions.ChatCompletionUserMessageParam;
+> import java.util.function.Function;
+>
+> class ObservabilityQuickstartApp {
+>   public static void main(String[] args) {
+>     new ObservabilityQuickstartRunner().run();
+>   }
+>
+>   private static final class ObservabilityQuickstartRunner {
+>     private final OpenAIClient client =
+>         OpenAITracing.wrapOpenAI(OpenAIOkHttpClient.fromEnv());
+>
+>     private final Function<String, String> getContext =
+>         Tracing.traceFunction(
+>             question -> "LangSmith traces are stored for 14 days on the Developer plan.",
+>             TraceConfig.builder().name("get_context").runType(RunType.TOOL).build());
+>
+>     private final Function<String, String> assistant =
+>         Tracing.traceFunction(
+>             question -> {
+>               String context = getContext.apply(question);
+>               ChatCompletion response =
+>                   client.chat()
+>                       .completions()
+>                       .create(
+>                           ChatCompletionCreateParams.builder()
+>                               .model(ChatModel.GPT_5_5)
+>                               .addMessage(
+>                                   ChatCompletionMessageParam.ofSystem(
+>                                       ChatCompletionSystemMessageParam.builder()
+>                                           .content(
+>                                               "Answer using the context below.\n\nContext: " + context)
+>                                           .build()))
+>                               .addMessage(
+>                                   ChatCompletionMessageParam.ofUser(
+>                                       ChatCompletionUserMessageParam.builder()
+>                                           .content(question)
+>                                           .build()))
+>                               .build());
+>               return response.choices().get(0).message().content().orElse("");
+>             },
+>             TraceConfig.builder().name("assistant").build());
+>
+>     void run() {
+>       System.out.println(assistant.apply("How long are LangSmith traces stored?"));
+>     }
+>   }
+> }
+> ```
+>
+> ```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import com.langchain.smith.tracing.RunType
+> import com.langchain.smith.tracing.TraceConfig
+> import com.langchain.smith.tracing.traceable
+> import com.langchain.smith.wrappers.openai.wrapOpenAI
+> import com.openai.client.okhttp.OpenAIOkHttpClient
+> import com.openai.models.ChatModel
+> import com.openai.models.chat.completions.ChatCompletionCreateParams
+> import com.openai.models.chat.completions.ChatCompletionMessageParam
+> import com.openai.models.chat.completions.ChatCompletionSystemMessageParam
+> import com.openai.models.chat.completions.ChatCompletionUserMessageParam
+> import kotlin.jvm.optionals.getOrNull
+>
+> val client = wrapOpenAI(OpenAIOkHttpClient.fromEnv())
+>
+> val getContext =
+>     traceable(
+>         { _: String -> "LangSmith traces are stored for 14 days on the Developer plan." },
+>         TraceConfig.builder().name("get_context").runType(RunType.TOOL).build(),
+>     )
+>
+> val assistant =
+>     traceable(
+>         { question: String ->
+>             val context = getContext(question)
+>             val response =
+>                 client.chat().completions().create(
+>                     ChatCompletionCreateParams.builder()
+>                         .model(ChatModel.GPT_5_5)
+>                         .addMessage(
+>                             ChatCompletionMessageParam.ofSystem(
+>                                 ChatCompletionSystemMessageParam.builder()
+>                                     .content("Answer using the context below.\n\nContext: $context")
+>                                     .build(),
+>                             ),
+>                         )
+>                         .addMessage(
+>                             ChatCompletionMessageParam.ofUser(
+>                                 ChatCompletionUserMessageParam.builder()
+>                                     .content(question)
+>                                     .build(),
+>                             ),
+>                         )
+>                         .build(),
+>                 )
+>             response.choices()[0].message().content().getOrNull().orEmpty()
+>         },
+>         TraceConfig.builder().name("assistant").build(),
+>     )
+>
+> println(assistant("How long are LangSmith traces stored?"))
+> ```
+
+> [tab] Anthropic
+>
+> ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from anthropic import Anthropic
+> from langsmith.wrappers import wrap_anthropic
+> from langsmith import traceable
+>
+> client = wrap_anthropic(Anthropic())  # log every Anthropic call automatically
+>
+> @traceable(run_type="tool")  # trace this as a tool span
+> def get_context(question: str) -> str:
+>     # In a real app, this would query a knowledge base or vector store
+>     return "LangSmith traces are stored for 14 days on the Developer plan."
+>
+> @traceable  # capture the full pipeline as a single trace
+> def assistant(question: str) -> str:
+>     context = get_context(question)
+>     response = client.messages.create(
+>         model="claude-sonnet-5-5",
+>         max_tokens=1024,
+>         system=f"Answer using the context below.\n\nContext: {context}",
+>         messages=[{"role": "user", "content": question}],
+>     )
+>     return "".join(block.text for block in response.content if block.type == "text")
+>
+> if __name__ == "__main__":
+>     print(assistant("How long are LangSmith traces stored?"))
+> ```
+>
+> ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import Anthropic from "@anthropic-ai/sdk";
+> import { wrapAnthropic } from "langsmith/wrappers/anthropic";
+> import { traceable } from "langsmith/traceable";
+>
+> const client = wrapAnthropic(new Anthropic()); // log every Anthropic call automatically
+>
+> const getContext = traceable(
+>     async function getContext(question: string): Promise<string> { // trace this as a tool span
+>         // In a real app, this would query a knowledge base or vector store
+>         return "LangSmith traces are stored for 14 days on the Developer plan.";
+>     },
+>     { run_type: "tool" }
+> );
+>
+> const assistant = traceable(async function assistant(question: string) { // capture the full pipeline as a single trace
+>     const context = await getContext(question);
+>     const response = await client.messages.create({
+>         model: "claude-sonnet-5-5",
+>         max_tokens: 1024,
+>         system: `Answer using the context below.\n\nContext: ${context}`,
+>         messages: [{ role: "user", content: question }],
+>     });
+>     const block = response.content[0];
+>     return block?.type === "text" ? block.text : null;
+> });
+>
+> (async () => {
+>     console.log(await assistant("How long are LangSmith traces stored?"));
+> })();
+> ```
+
+> [tab] Gemini
+>
+> ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from google import genai
+> from langsmith.wrappers import wrap_gemini
+> from langsmith import traceable
+>
+> client = wrap_gemini(genai.Client())  # log every Gemini call automatically
+>
+> @traceable(run_type="tool")  # trace this as a tool span
+> def get_context(question: str) -> str:
+>     # In a real app, this would query a knowledge base or vector store
+>     return "LangSmith traces are stored for 14 days on the Developer plan."
+>
+> @traceable  # capture the full pipeline as a single trace
+> def assistant(question: str) -> str:
+>     context = get_context(question)
+>     response = client.models.generate_content(
+>         model="gemini-4-hydrogen",
+>         contents=question,
+>         config={"system_instruction": f"Answer using the context below.\n\nContext: {context}"},
+>     )
+>     return response.text
+>
+> if __name__ == "__main__":
+>     print(assistant("How long are LangSmith traces stored?"))
+> ```
+>
+> ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { GoogleGenAI } from "@google/genai";
+> import { wrapGemini } from "langsmith/wrappers/gemini";
+> import { traceable } from "langsmith/traceable";
+>
+> const client = wrapGemini(new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })); // log every Gemini call automatically
+>
+> const getContext = traceable(
+>     async function getContext(question: string): Promise<string> { // trace this as a tool span
+>         // In a real app, this would query a knowledge base or vector store
+>         return "LangSmith traces are stored for 14 days on the Developer plan.";
+>     },
+>     { run_type: "tool" }
+> );
+>
+> const assistant = traceable(async function assistant(question: string) { // capture the full pipeline as a single trace
+>     const context = await getContext(question);
+>     const response = await client.models.generateContent({
+>         model: "gemini-4-hydrogen",
+>         contents: question,
+>         config: { systemInstruction: `Answer using the context below.\n\nContext: ${context}` },
+>     });
+>     return response.text ?? null;
+> });
+>
+> (async () => {
+>     console.log(await assistant("How long are LangSmith traces stored?"));
+> })();
+> ```
+
+## 3. Run the app
+
+```bash Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+python app.py
+```
+
+```bash TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+npx tsx index.ts
+```
+
+```bash Java/Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+./gradlew run
+```
+
+## 4. View your trace
+
+In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-observability-quickstart), select your agent, go to **Tracing**, and select the environment configured during setup. For more information, see [Navigate agents](https://docs.langchain.com/langsmith/navigate-agents.md).
+
+Click the `assistant` row to open the trace. The **Trajectory** tab shows the conversation as it was sent to the model. Select the **Details** tab to see the full run tree, including the `assistant` function with the `get_context` tool call and the model call nested inside it.
+
+![LangSmith UI showing a trace with an outer agent span and a nested LLM call span.](https://mintcdn.com/langchain-5e9cc07a/EKYgNtnIIDPnseTv/langsmith/images/trace-quickstart-app.png?fit=max\&auto=format\&n=EKYgNtnIIDPnseTv\&q=85\&s=35b19b5e1e978d13cdbb61058334eeb4)
+
+The outer span captures your `assistant` function's inputs and outputs. The nested **get\_context** span (**getContext** in TypeScript) records the tool call, and the model span (**ChatOpenAI**, **ChatAnthropic**, or **ChatGoogleGenerativeAI**) records the exact prompt sent to the model and the response returned.
+
+> [!TIP]
+>
+> You can also inspect traces from the terminal using the [LangSmith CLI](https://docs.langchain.com/langsmith/langsmith-cli.md).
+
+## Next steps
+
+* [Tracing integrations](https://docs.langchain.com/langsmith/integrations.md): LangChain, LangGraph, Anthropic, and other providers.
+* [Trace an agent](https://docs.langchain.com/langsmith/observability-llm-tutorial.md): a full lifecycle tutorial, from prototyping through production.
+* [Filter traces](https://docs.langchain.com/langsmith/filter-traces.md): search the traces in an agent environment.
+* [Log traces to an agent](https://docs.langchain.com/langsmith/log-traces-to-agent.md): configure the agent and environment in code or with environment variables.
+* [Agent Registry](https://docs.langchain.com/langsmith/agent-registry.md): how workspaces organize agents and their environments.
+
+After logging traces, use **[Chat](https://docs.langchain.com/langsmith/chat.md)** to analyze them and get AI-powered insights into your agent's performance.
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/observability-quickstart.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 4 trace-with-langchain
+URL: https://docs.langchain.com/langsmith/trace-with-langchain.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Trace LangChain agents (Python and JS/TS)
+
+LangSmith integrates seamlessly with LangChain (Python and JavaScript), the popular open-source framework for building agents.
+
+> [!NOTE]
+>
+> [Create an agent](https://docs.langchain.com/langsmith/create-an-agent.md) once before sending traces. Use [agent addressing](https://docs.langchain.com/langsmith/log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](https://docs.langchain.com/langsmith/create-an-agent#use-an-environment-project).
+
+## Installation
+
+Install the following for Python or JS (the code snippets use the OpenAI integration).
+
+For a full list of packages available, see the [LangChain docs](https://docs.langchain.com/oss/python/integrations/providers/overview.md).
+
+```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+pip install langchain_openai
+```
+
+```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+yarn add @langchain/openai @langchain/core
+```
+
+```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+npm install @langchain/openai @langchain/core
+```
+
+```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+pnpm add @langchain/openai @langchain/core
+```
+
+## Quick start
+
+### 1. Configure your environment
+
+```bash wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+export LANGSMITH_TRACING=true
+export LANGSMITH_API_KEY=<your-api-key>
+export LANGSMITH_AGENT_ID="<your-agent-id>"
+export LANGSMITH_AGENT_ENVIRONMENT="local"
+# This example uses OpenAI, but you can use any LLM provider of choice
+export OPENAI_API_KEY=<your-openai-api-key>
+# For LangSmith API keys linked to multiple workspaces, set the LANGSMITH_WORKSPACE_ID environment variable to specify which workspace to use.
+export LANGSMITH_WORKSPACE_ID=<your-workspace-id>
+```
+
+> [!NOTE]
+>
+> If your account is in a region other than US (the default), also set `LANGSMITH_ENDPOINT` to the API URL for your region. Without this, your API key won't be recognized and requests will fail to authenticate.
+>
+> <table>
+>   <thead>
+>     <tr>
+>       <th>Region</th>
+>
+>       <th>
+>         URL
+>       </th>
+>     </tr>
+>   </thead>
+>
+>   <tbody>
+>     <tr>
+>       <td>GCP US</td>
+>
+>       <td>
+>         `https://api.smith.langchain.com`
+>       </td>
+>     </tr>
+>
+>     <tr>
+>       <td>GCP EU</td>
+>
+>       <td>
+>         `https://eu.api.smith.langchain.com`
+>       </td>
+>     </tr>
+>
+>     <tr>
+>       <td>GCP APAC</td>
+>
+>       <td>
+>         `https://apac.api.smith.langchain.com`
+>       </td>
+>     </tr>
+>
+>     <tr>
+>       <td>AWS US</td>
+>
+>       <td>
+>         `https://aws.api.smith.langchain.com`
+>       </td>
+>     </tr>
+>
+>     <tr><td>Azure US</td>
+>     <td>`https://azure.api.smith.langchain.com`</td></tr>
+>   </tbody>
+> </table>
+>
+> For example, EU accounts: `export LANGSMITH_ENDPOINT="https://eu.api.smith.langchain.com"`.
+
+> [!NOTE]
+>
+> If you are using LangChain.js with LangSmith and are not in a serverless environment, we also recommend setting the following explicitly to reduce latency:
+>
+> `export LANGCHAIN_CALLBACKS_BACKGROUND=true`
+>
+> If you are in a serverless environment, we recommend setting the reverse to allow tracing to finish before your function ends:
+>
+> `export LANGCHAIN_CALLBACKS_BACKGROUND=false`
+
+### 2. Log a trace
+
+No extra code is needed to log a trace to LangSmith. Just run your LangChain code as you normally would.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant. Please respond to the user's request only based on the given context."),
+    ("user", "Question: {question}\nContext: {context}")
+])
+
+model = ChatOpenAI(model="gpt-6-luna")
+output_parser = StrOutputParser()
+chain = prompt | model | output_parser
+
+question = "Can you summarize this morning's meetings?"
+context = "During this morning's meeting, we solved all world conflict."
+
+chain.invoke({"question": question, "context": context})
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
+import { StringOutputParser } from "@langchain/core/output_parsers";
+
+const prompt = ChatPromptTemplate.fromMessages([
+  ["system", "You are a helpful assistant. Please respond to the user's request only based on the given context."],
+  ["user", "Question: {question}\nContext: {context}"],
+]);
+
+const model = new ChatOpenAI({ modelName: "gpt-6-luna" });
+const outputParser = new StringOutputParser();
+const chain = prompt.pipe(model).pipe(outputParser);
+
+const question = "Can you summarize this morning's meetings?"
+const context = "During this morning's meeting, we solved all world conflict."
+
+await chain.invoke({ question: question, context: context });
+```
+
+### 3. View your trace
+
+Open the registered agent in LangSmith and select its **Local** environment to view the trace.
+
+## Trace selectively
+
+The [previous section](#quick-start) showed how to trace all LangChain runnable invocations in your code by enabling tracing and selecting an agent environment. While this is a convenient way to get started, you may want to trace only specific invocations or parts of your agent.
+
+There are two ways to do this in Python: by manually passing in a `LangChainTracer` instance as a [callback](https://reference.langchain.com/python/langchain_core/callbacks/), or by using the [`tracing_context` context manager](https://reference.langchain.com/python/langsmith/observability/sdk/run_helpers/#langsmith.run_helpers.tracing_context).
+
+In JS/TS, you can pass a [`LangChainTracer`](https://reference.langchain.com/javascript/classes/_langchain_core.tracers_tracer_langchain.LangChainTracer.html) instance as a callback.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+# You can opt-in to specific invocations..
+import langsmith as ls
+
+with ls.tracing_context(enabled=True):
+    chain.invoke({"question": "Am I using a callback?", "context": "I'm using a callback"})
+
+# This will NOT be traced (assuming LANGSMITH_TRACING is not set)
+chain.invoke({"question": "Am I being traced?", "context": "I'm not being traced"})
+
+# This would not be traced, even if LANGSMITH_TRACING=true
+with ls.tracing_context(enabled=False):
+    chain.invoke({"question": "Am I being traced?", "context": "I'm not being traced"})
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+// You can configure a LangChainTracer instance to trace a specific invocation.
+import { LangChainTracer } from "@langchain/core/tracers/tracer_langchain";
+
+const tracer = new LangChainTracer();
+await chain.invoke(
+  {
+    question: "Am I using a callback?",
+    context: "I'm using a callback"
+  },
+  { callbacks: [tracer] }
+);
+```
+
+## Select an agent and environment
+
+Use `LANGSMITH_AGENT_ID` and `LANGSMITH_AGENT_ENVIRONMENT` to select the registered agent and environment. For per-request routing, pass an agent address in code. See [Log traces to an agent](https://docs.langchain.com/langsmith/log-traces-to-agent.md).
+
+For integrations that require `project_name`, use the environment's [`tracer_session_name`](https://docs.langchain.com/langsmith/create-an-agent#use-an-environment-project).
+
+## Add metadata and tags to traces
+
+You can annotate your traces with arbitrary metadata and tags by providing them in the [`RunnableConfig`](https://reference.langchain.com/python/langchain_core/runnables/?h=runnablecon#langchain_core.runnables.RunnableConfig). This is useful for associating additional information with a trace, such as the environment in which it was executed, or the user who initiated it. For information on how to query traces and runs by metadata and tags, see [Query traces (SDK)](https://docs.langchain.com/langsmith/export-traces.md)
+
+> [!NOTE]
+>
+> When you attach metadata or tags to a runnable (either through the [`RunnableConfig`](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) or at runtime with invocation params), they are inherited by all child runnables of that runnable.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful AI."),
+    ("user", "{input}")
+])
+
+# The tag "model-tag" and metadata {"model-key": "model-value"} will be attached to the ChatOpenAI run only
+chat_model = ChatOpenAI().with_config({"tags": ["model-tag"], "metadata": {"model-key": "model-value"}})
+output_parser = StrOutputParser()
+
+# Tags and metadata can be configured with RunnableConfig
+chain = (prompt | chat_model | output_parser).with_config({"tags": ["config-tag"], "metadata": {"config-key": "config-value"}})
+
+# Tags and metadata can also be passed at runtime
+chain.invoke({"input": "What is the meaning of life?"}, {"tags": ["invoke-tag"], "metadata": {"invoke-key": "invoke-value"}})
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
+import { StringOutputParser } from "@langchain/core/output_parsers";
+
+const prompt = ChatPromptTemplate.fromMessages([
+    ["system", "You are a helpful AI."],
+    ["user", "{input}"]
+])
+
+// The tag "model-tag" and metadata {"model-key": "model-value"} will be attached to the ChatOpenAI run only
+const model = new ChatOpenAI().withConfig({ tags: ["model-tag"], metadata: { "model-key": "model-value" } });
+const outputParser = new StringOutputParser();
+
+// Tags and metadata can be configured with RunnableConfig
+const chain = (prompt.pipe(model).pipe(outputParser)).withConfig({"tags": ["config-tag"], "metadata": {"config-key": "top-level-value"}});
+
+// Tags and metadata can also be passed at runtime
+await chain.invoke({input: "What is the meaning of life?"}, {tags: ["invoke-tag"], metadata: {"invoke-key": "invoke-value"}})
+```
+
+## Customize run name
+
+You can customize the name of a given run when invoking or streaming your LangChain code by providing it in the [Config](https://reference.langchain.com/python/langchain_core/runnables/?h=runnablecon#langchain_core.runnables.RunnableConfig). This name is used to identify the run in LangSmith and can be used to filter and group runs. The name is also used as the title of the run in the LangSmith UI. This can be done by setting a `run_name` in the [`RunnableConfig`](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) object at construction or by passing a `run_name` in the invocation parameters in JS/TS.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+# When tracing within LangChain, run names default to the class name of the traced object (e.g., 'ChatOpenAI').
+configured_chain = chain.with_config({"run_name": "MyCustomChain"})
+configured_chain.invoke({"input": "What is the meaning of life?"})
+
+# You can also configure the run name at invocation time, like below
+chain.invoke({"input": "What is the meaning of life?"}, {"run_name": "MyCustomChain"})
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+// When tracing within LangChain, run names default to the class name of the traced object (e.g., 'ChatOpenAI').
+const configuredChain = chain.withConfig({ runName: "MyCustomChain" });
+await configuredChain.invoke({ input: "What is the meaning of life?" });
+
+// You can also configure the run name at invocation time, like below
+await chain.invoke({ input: "What is the meaning of life?" }, {runName: "MyCustomChain"})
+```
+
+> [!NOTE]
+>
+> The `run_name` parameter only changes the name of the runnable you invoke (e.g., a chain, function). It does not rename the nested run automatically created when you invoke an LLM object like [`ChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) (`gpt-6-luna`). In the example, the enclosing run will appear in LangSmith as `MyCustomChain`, while the nested LLM run still shows the model’s default name.
+>
+> To give the LLM run a more meaningful name, you can either:
+>
+> * Wrap the model in another runnable and assign a `run_name` to that step.
+> * Use a tracing decorator or helper (e.g., `@traceable` in Python, or `traceable` from `langsmith` in JS/TS) to create a custom run around the model call.
+
+## Override model name in traces
+
+When tracing LangChain model calls, LangSmith automatically captures the model identifier used in the API call. However, you may want to display a different, more descriptive name in traces for organizational purposes or to distinguish between different model configurations. You can do this by passing the `ls_model_name` [metadata parameter](https://docs.langchain.com/langsmith/ls-metadata-parameters.md#ls_model_name) when constructing or configuring your LangChain model.
+
+This is particularly useful when:
+
+* Working with self-hosted or local models where the model ID might not be descriptive.
+* Using the same model with different configurations and wanting to distinguish them in traces.
+* Creating aliases for models to make traces more readable for your team.
+* Standardizing model names across different deployment environments.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
+
+# Override model name for a local model
+llm = ChatOllama(
+    model="llama2:13b-chat",  # Actual model ID
+    metadata={"ls_model_name": "llama2-13b-production"}  # Name shown in LangSmith
+)
+
+# Or with OpenAI to distinguish configurations
+llm_creative = ChatOpenAI(
+    model="gpt-6.1-sol",
+    temperature=0.9,
+    metadata={"ls_model_name": "gpt-5.4-creative"}
+)
+
+llm_factual = ChatOpenAI(
+    model="gpt-6.1-sol",
+    temperature=0.1,
+    metadata={"ls_model_name": "gpt-5.4-factual"}
+)
+
+# The metadata is inherited when the model is used in a chain
+result = llm.invoke("What is the meaning of life?")
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatOllama } from "@langchain/ollama";
+
+// Override model name for a local model
+const llm = new ChatOllama({
+  model: "llama2:13b-chat",  // Actual model ID
+  metadata: { ls_model_name: "llama2-13b-production" }  // Name shown in LangSmith
+});
+
+// Or with OpenAI to distinguish configurations
+const llmCreative = new ChatOpenAI({
+  modelName: "gpt-6.1-sol",
+  temperature: 0.9,
+  metadata: { ls_model_name: "gpt-5.4-creative" }
+});
+
+const llmFactual = new ChatOpenAI({
+  modelName: "gpt-6.1-sol",
+  temperature: 0.1,
+  metadata: { ls_model_name: "gpt-5.4-factual" }
+});
+
+// The metadata is inherited when the model is used in a chain
+const result = await llm.invoke("What is the meaning of life?");
+```
+
+When you pass `ls_model_name` in the model's metadata, this name will appear in the LangSmith UI for all traces involving that model instance. This works for any LangChain chat model or LLM and is inherited by all runs that use the model, including when it's part of a chain.
+
+> [!NOTE]
+>
+> The `ls_model_name` metadata parameter is also used for [cost tracking](https://docs.langchain.com/langsmith/cost-tracking.md). When combined with the `ls_provider` parameter, LangSmith can automatically calculate costs for custom or self-hosted models. For more information about all available metadata parameters, see the [metadata parameters reference](https://docs.langchain.com/langsmith/ls-metadata-parameters.md).
+
+## Customize run ID
+
+You can customize the ID of a given run when invoking or streaming your LangChain code by providing it in the [Config](https://reference.langchain.com/python/langchain_core/runnables/?h=runnablecon#langchain_core.runnables.RunnableConfig). This ID is used to uniquely identify the run in LangSmith and can be used to query specific runs. The ID can be useful for linking runs across different systems or for implementing custom tracking logic. This can be done by setting a `run_id` in the [`RunnableConfig`](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) object at construction or by passing a `run_id` in the invocation parameters.
+
+> [!NOTE]
+>
+> This feature is not currently supported directly for LLM objects.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_core.utils.uuid import uuid7
+
+my_uuid = uuid7()
+
+# You can configure the run ID at invocation time:
+chain.invoke({"input": "What is the meaning of life?"}, {"run_id": my_uuid})
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { uuid7 } from "langsmith";
+
+const myUuid = uuid7();
+
+// You can configure the run ID at invocation time, like below
+await chain.invoke({ input: "What is the meaning of life?" }, { runId: myUuid });
+```
+
+Note that if you do this at the **root** of a trace (i.e., the top-level run, that run ID will be used as the `trace_id`).
+
+## Access run (span) ID for LangChain invocations
+
+When you invoke a LangChain object, you can manually specify the run ID of the invocation. This run ID can be used to query the run in LangSmith.
+
+In JS/TS, you can use a `RunCollectorCallbackHandler` instance to access the run ID.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.utils.uuid import uuid7
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant. Please respond to the user's request only based on the given context."),
+    ("user", "Question: {question}\n\nContext: {context}")
+])
+model = ChatOpenAI(model="gpt-6-luna")
+output_parser = StrOutputParser()
+
+chain = prompt | model | output_parser
+
+question = "Can you summarize this morning's meetings?"
+context = "During this morning's meeting, we solved all world conflict."
+my_uuid = uuid7()
+result = chain.invoke({"question": question, "context": context}, {"run_id": my_uuid})
+print(my_uuid)
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
+import { StringOutputParser } from "@langchain/core/output_parsers";
+import { RunCollectorCallbackHandler } from "@langchain/core/tracers/run_collector";
+
+const prompt = ChatPromptTemplate.fromMessages([
+  ["system", "You are a helpful assistant. Please respond to the user's request only based on the given context."],
+  ["user", "Question: {question}\n\nContext: {context}"],
+]);
+const model = new ChatOpenAI({ modelName: "gpt-6-luna" });
+const outputParser = new StringOutputParser();
+
+const chain = prompt.pipe(model).pipe(outputParser);
+const runCollector = new RunCollectorCallbackHandler();
+
+const question = "Can you summarize this morning's meetings?"
+const context = "During this morning's meeting, we solved all world conflict."
+await chain.invoke(
+    { question: question, context: context },
+    { callbacks: [runCollector] }
+);
+const runId = runCollector.tracedRuns[0].id;
+console.log(runId);
+```
+
+## Ensure all traces are submitted before exiting
+
+In LangChain Python, LangSmith's tracing is done in a background thread to avoid obstructing your production agent. This means that your process may end before all traces are successfully posted to LangSmith. This is especially prevalent in a serverless environment, where your VM may be terminated immediately once your chain or agent completes.
+
+You can make callbacks synchronous by setting the `LANGCHAIN_CALLBACKS_BACKGROUND` environment variable to `"false"`.
+
+For both languages, LangChain exposes methods to wait for traces to be submitted before your process exits. Below is an example:
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_openai import ChatOpenAI
+from langchain_core.tracers.langchain import wait_for_all_tracers
+
+llm = ChatOpenAI()
+
+try:
+  llm.invoke("Hello, World!")
+finally:
+  wait_for_all_tracers()
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { awaitAllCallbacks } from "@langchain/core/callbacks/promises";
+
+try {
+    const llm = new ChatOpenAI();
+    const response = await llm.invoke("Hello, World!");
+} catch (e) {
+    // handle error
+} finally {
+    await awaitAllCallbacks();
+}
+```
+
+## Trace without setting environment variables
+
+As mentioned in other guides, the following environment variables allow you to configure tracing enabled, the api endpoint, the api key, and the tracing destination:
+
+* `LANGSMITH_TRACING`
+* `LANGSMITH_API_KEY`
+* `LANGSMITH_ENDPOINT`
+* `LANGSMITH_AGENT_ID`
+* `LANGSMITH_AGENT_ENVIRONMENT`
+
+However, in some environments, it is not possible to set environment variables. In these cases, you can set the tracing configuration programmatically.
+
+This largely builds off of the [previous section](#trace-selectively).
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import langsmith as ls
+
+# You can create a client instance with an api key and api url
+client = ls.Client(
+    api_key="YOUR_API_KEY",  # This can be retrieved from a secrets manager
+    api_url="https://api.smith.langchain.com",  # Self-hosted, GCP EU (`eu.api...`), GCP APAC (`apac.api...`), or AWS US (`aws.api...`) as needed
+)
+
+# You can pass the client and agent address to the tracing_context
+with ls.tracing_context(client=client, address=ls.agent_address("<your-agent-id>", "production"), enabled=True):
+    chain.invoke({"question": "Am I using a callback?", "context": "I'm using a callback"})
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { LangChainTracer } from "@langchain/core/tracers/tracer_langchain";
+import { AgentAddress, Client } from "langsmith";
+
+// You can create a client instance with an api key and api url
+const client = new Client(
+    {
+        apiKey: "YOUR_API_KEY",
+        apiUrl: "https://api.smith.langchain.com", // Self-hosted, GCP EU (`eu.api...`), GCP APAC (`apac.api...`), or AWS US (`aws.api...`) as needed
+    }
+);
+
+// You can pass the client and agent address to the LangChainTracer instance
+const tracer = new LangChainTracer({client, address: new AgentAddress("<your-agent-id>", "production")});
+await chain.invoke(
+  {
+    question: "Am I using a callback?",
+    context: "I'm using a callback",
+  },
+  { callbacks: [tracer] }
+);
+```
+
+## Distributed tracing with LangChain (Python)
+
+LangSmith supports distributed tracing with LangChain Python. This allows you to link runs (spans) across different services and agents. The principles are similar to the [distributed tracing guide](https://docs.langchain.com/langsmith/distributed-tracing.md) for the LangSmith SDK.
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import langsmith
+from langchain_core.runnables import chain
+from langsmith.run_helpers import get_current_run_tree
+
+# -- This code should be in a separate file or service --
+@chain
+def child_chain(inputs):
+    return inputs["test"] + 1
+
+def child_wrapper(x, headers):
+    with langsmith.tracing_context(parent=headers):
+        child_chain.invoke({"test": x})
+
+# -- This code should be in a separate file or service --
+@chain
+def parent_chain(inputs):
+    rt = get_current_run_tree()
+    headers = rt.to_headers()
+    # ... make a request to another service with the headers
+    # The headers should be passed to the other service, eventually to the child_wrapper function
+
+parent_chain.invoke({"test": 1})
+```
+
+## Interoperability between LangChain (Python) and LangSmith SDK
+
+If you are using LangChain for part of your agent and the LangSmith SDK (see [Custom instrumentation](https://docs.langchain.com/langsmith/annotate-code.md)) for other parts, you can still trace the entire agent seamlessly.
+
+LangChain objects will be traced when invoked within a `traceable` function and be bound as a child run of the `traceable` function.
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langsmith import traceable
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant. Please respond to the user's request only based on the given context."),
+    ("user", "Question: {question}\nContext: {context}")
+])
+
+model = ChatOpenAI(model="gpt-6-luna")
+output_parser = StrOutputParser()
+chain = prompt | model | output_parser
+
+# The above chain will be traced as a child run of the traceable function
+@traceable(
+    tags=["openai", "chat"],
+    metadata={"foo": "bar"}
+)
+def invoke_runnnable(question, context):
+    result = chain.invoke({"question": question, "context": context})
+    return "The response is: " + result
+
+invoke_runnnable("Can you summarize this morning's meetings?", "During this morning's meeting, we solved all world conflict.")
+```
+
+This will produce the following trace tree: ![Trace tree python interop](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/trace-tree-python-interop.png?fit=max\&auto=format\&n=ImHGLQW1HnQYwnJV\&q=85\&s=52c64fd784522c4b2d75886ae76f8c18)
+
+## Interoperability between LangChain.JS and LangSmith SDK
+
+### Tracing LangChain objects inside `traceable` (JS only)
+
+Starting with `langchain@0.2.x`, LangChain objects are traced automatically when used inside `@traceable` functions, inheriting the client, tags, metadata, and tracing destination of the traceable function.
+
+For older versions of LangChain below `0.2.x`, you will need to manually pass an instance `LangChainTracer` created from the tracing context found in `@traceable`.
+
+```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
+import { StringOutputParser } from "@langchain/core/output_parsers";
+import { getLangchainCallbacks } from "langsmith/langchain";
+
+const prompt = ChatPromptTemplate.fromMessages([
+  [
+    "system",
+    "You are a helpful assistant. Please respond to the user's request only based on the given context.",
+  ],
+  ["user", "Question: {question}\nContext: {context}"],
+]);
+
+const model = new ChatOpenAI({ modelName: "gpt-6-luna" });
+const outputParser = new StringOutputParser();
+const chain = prompt.pipe(model).pipe(outputParser);
+
+const main = traceable(
+  async (input: { question: string; context: string }) => {
+    const callbacks = await getLangchainCallbacks();
+    const response = await chain.invoke(input, { callbacks });
+    return response;
+  },
+  { name: "main" }
+);
+```
+
+### Tracing LangChain child runs via `traceable` / RunTree API (JS only)
+
+> [!NOTE]
+>
+> We're working on improving the interoperability between `traceable` and LangChain. The following limitations are present when using combining LangChain with `traceable`:
+>
+> 1. Mutating RunTree obtained from `getCurrentRunTree()` of the RunnableLambda context will result in a no-op.
+> 2. It's discouraged to traverse the RunTree obtained from RunnableLambda via `getCurrentRunTree()` as it may not contain all the RunTree nodes.
+> 3. Different child runs may have the same `execution_order` and `child_execution_order` value. Thus in extreme circumstances, some runs may end up in a different order, depending on the `start_time`.
+
+In some uses cases, you might want to run `traceable` functions as part of the RunnableSequence or trace child runs of LangChain run imperatively via the `RunTree` API. Starting with LangSmith 0.1.39 and @langchain/core 0.2.18, you can directly invoke `traceable`-wrapped functions within RunnableLambda.
+
+```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { traceable } from "langsmith/traceable";
+import { RunnableLambda } from "@langchain/core/runnables";
+import { RunnableConfig } from "@langchain/core/runnables";
+
+const tracedChild = traceable((input: string) => `Child Run: ${input}`, {
+  name: "Child Run",
+});
+
+const parrot = new RunnableLambda({
+  func: async (input: { text: string }, config?: RunnableConfig) => {
+    return await tracedChild(input.text);
+  },
+});
+```
+
+![Trace Tree](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/trace-tree-manual-tracing.png?fit=max\&auto=format\&n=ImHGLQW1HnQYwnJV\&q=85\&s=7b117d3aa9b419fe2a314ec6d9cc7c16)
+
+Alternatively, you can convert LangChain's [`RunnableConfig`](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) to a equivalent RunTree object by using `RunTree.fromRunnableConfig` or pass the [`RunnableConfig`](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) as the first argument of `traceable`-wrapped function.
+
+```typescript Traceable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { traceable } from "langsmith/traceable";
+import { RunnableLambda } from "@langchain/core/runnables";
+import { RunnableConfig } from "@langchain/core/runnables";
+
+const tracedChild = traceable((input: string) => `Child Run: ${input}`, {
+  name: "Child Run",
+});
+
+const parrot = new RunnableLambda({
+  func: async (input: { text: string }, config?: RunnableConfig) => {
+    // Pass the config to existing traceable function
+    await tracedChild(config, input.text);
+    return input.text;
+  },
+});
+```
+
+```typescript Run Tree theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { RunTree } from "langsmith/run_trees";
+import { RunnableLambda } from "@langchain/core/runnables";
+import { RunnableConfig } from "@langchain/core/runnables";
+
+const parrot = new RunnableLambda({
+  func: async (input: { text: string }, config?: RunnableConfig) => {
+    // create the RunTree from the RunnableConfig of the RunnableLambda
+    const childRunTree = RunTree.fromRunnableConfig(config, {
+      name: "Child Run",
+    });
+
+    childRunTree.inputs = { input: input.text };
+    await childRunTree.postRun();
+
+    childRunTree.outputs = { output: `Child Run: ${input.text}` };
+    await childRunTree.patchRun();
+
+    return input.text;
+  },
+});
+```
+
+If you prefer a video tutorial, check out the [Alternative Ways to Trace video](https://academy.langchain.com/pages/intro-to-langsmith-preview) from the Introduction to LangSmith Course.
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/trace-with-langchain.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 5 log-llm-trace
+URL: https://docs.langchain.com/langsmith/log-llm-trace.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Log LLM calls
+
+When you call an LLM directly, outside of [LangChain](https://docs.langchain.com/oss/python/langchain/overview.md) or a LangSmith [supported integration](https://docs.langchain.com/langsmith/integrations.md), you need to provide specific metadata so that LangSmith can display token counts, calculate costs, and let you open the [run](https://docs.langchain.com/langsmith/observability-concepts.md#runs) in the [Playground](https://docs.langchain.com/langsmith/prompt-engineering-concepts.md#playground) with the correct provider and model.
+
+There are four requirements for a fully functional LLM trace:
+
+| Requirement | What to do | Enables |
+| - | - | - |
+| 1. Set [`run_type="llm"`](https://docs.langchain.com/langsmith/run-data-format#run-types) | Pass `run_type="llm"` to `@traceable` | LLM-specific rendering, token/cost display |
+| 2. Format inputs/outputs | Use OpenAI, Anthropic, or LangChain message format | Structured message rendering, Playground support |
+| 3. Set `ls_provider` and `ls_model_name` | Pass both in `metadata` | Cost tracking, Playground model selection |
+| 4. Provide token counts | Set `usage_metadata` on the run | Token counts and cost calculation |
+
+> [!NOTE]
+>
+> If you are using LangChain OSS, the [OpenAI wrapper](https://docs.langchain.com/langsmith/trace-openai.md), or the [Anthropic wrapper](https://docs.langchain.com/langsmith/trace-anthropic.md), these details are handled automatically.
+>
+> The examples on this page use the `traceable` decorator/wrapper (the recommended approach for Python and JS/TS). The same requirements apply if you use the [RunTree](https://docs.langchain.com/langsmith/annotate-code.md#use-the-runtree-api) or [API](https://docs.langchain.com/langsmith/smith-api-ref.md) directly.
+
+## Messages format
+
+When tracing a custom model or a custom input/output format, it must either follow the LangChain format, OpenAI completions format or Anthropic messages format. For more details,  refer to the [OpenAI Chat Completions](https://platform.openai.com/docs/api-reference/chat/create) or [Anthropic Messages](https://platform.claude.com/docs/en/api/messages) documentation. The LangChain format is:
+
+**LangChain format**
+
+**messages** `array` *required*
+
+A list of messages containing the content of the conversation.
+
+**role** `string` *required*
+
+Identifies the message type. One of: `system` | `reasoning` | `user` | `assistant` | `tool`
+
+**content** `array` *required*
+
+Content of the message. List of typed dictionaries.
+
+**Content options**
+
+**type** `string` *required*
+
+One of: `text` | `image` | `file` | `audio` | `video` | `tool_call` | `server_tool_call` | `server_tool_result`.
+
+**text**
+
+**type** `literal('text')` *required*
+
+**text** `string` *required*
+
+Text content.
+
+**annotations** `object[]`
+
+List of annotations for the text
+
+**extras** `object`
+
+Additional provider-specific data.
+
+**reasoning**
+
+**type** `literal('reasoning')` *required*
+
+**text** `string` *required*
+
+Text content.
+
+**extras** `object`
+
+Additional provider-specific data.
+
+**image**
+
+**type** `literal('image')` *required*
+
+**url** `string`
+
+URL pointing to the image location.
+
+**base64** `string` *required*
+
+Base64-encoded image data.
+
+**id** `string`
+
+Reference ID to an externally stored image (e.g., in a provider’s file system or in a bucket).
+
+**mime\_type** `string`
+
+Image [MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image) (e.g., `image/jpeg`, `image/png`).
+
+**file (e.g., PDFs)**
+
+**type** `literal('file')` *required*
+
+**url** `string`
+
+URL pointing to the file.
+
+**base64** `string` *required*
+
+Base64-encoded file data.
+
+**id** `string`
+
+Reference ID to an externally stored file (e.g., in a provider’s file system or in a bucket).
+
+**mime\_type** `string`
+
+File [MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image) (e.g., `application/pdf`).
+
+**audio**
+
+**type** `literal('audio')` *required*
+
+**url** `string`
+
+URL pointing to the audio file.
+
+**base64** `string` *required*
+
+Base64-encoded audio data.
+
+**id** `string`
+
+Reference ID to an externally stored audio file (e.g., in a provider’s file system or in a bucket).
+
+**mime\_type** `string`
+
+Audio [MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image) (e.g., `audio/mpeg`, `audio/wav`).
+
+**video**
+
+**type** `literal('video')` *required*
+
+**url** `string`
+
+URL pointing to the video file.
+
+**base64** `string` *required*
+
+Base64-encoded video data.
+
+**id** `string`
+
+Reference ID to an externally stored video file (e.g., in a provider’s file system or in a bucket).
+
+**mime\_type** `string`
+
+Video [MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image) (e.g., `video/mp4`, `video/webm`).
+
+**tool\_call**
+
+**type** `literal('tool_call')` *required*
+
+**name** `string`
+
+**args** `object` *required*
+
+Arguments to pass to the tool.
+
+**id** `string`
+
+Unique identifier for this tool call.
+
+**server\_tool\_call**
+
+**type** `literal('server_tool_call')` *required*
+
+**id** `string` *required*
+
+Unique identifier for this tool call.
+
+**name** `string` *required*
+
+The name of the tool to be called.
+
+**args** `object` *required*
+
+Arguments to pass to the tool.
+
+**server\_tool\_result**
+
+**type** `literal('server_tool_result')` *required*
+
+**tool\_call\_id** `string` *required*
+
+Identifier of the corresponding server tool call.
+
+**id** `string`
+
+Unique identifier for this tool call.
+
+**status** `string` *required*
+
+Execution status of the server-side tool. One of: `success` | `error`.
+
+**output**
+
+Output of the executed tool.
+
+**tool\_call\_id** `string`
+
+Must match the `id` of a prior `assistant` message’s `tool_calls[i]` entry. Only valid when `role` is `tool`.
+
+**usage\_metadata** `object`
+
+Use this field to send token counts and/or costs with your model's output. See [Provide token and cost information](https://docs.langchain.com/langsmith/log-llm-trace.md#provide-token-and-cost-information) for more details.
+
+```python Text and reasoning theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+ inputs = {
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Hi, can you tell me the capital of France?"
+        }
+      ]
+    }
+  ]
+}
+
+outputs = {
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "The capital of France is Paris."
+        },
+        {
+          "type": "reasoning",
+          "text": "The user is asking about..."
+        }
+      ]
+    }
+  ]
+}
+
+```
+
+```python Tool calls theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+input = {
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "What's the weather in San Francisco?"
+        }
+      ]
+    }
+  ]
+}
+
+outputs = {
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [{"type": "tool_call", "name": "get_weather", "args": {"city": "San Francisco"}, "id": "call_1"}],
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"temperature\": \"18°C\", \"condition\": \"Sunny\"}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "The weather in San Francisco is 18°C and sunny."
+        }
+      ]
+    }
+  ]
+}
+```
+
+```python Multimodal theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+inputs = {
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "What breed is this dog?"
+        },
+        {
+          "type": "image",
+          "url": "https://fastly.picsum.photos/id/237/200/300.jpg?hmac=TmmQSbShHz9CdQm0NkEjx1Dyh_Y984R9LpNrpvH2D_U",
+          # alternative to a url, you can provide a base64 encoded image
+          # "base64": "<base64 encoded image>",
+          "mime_type": "image/jpeg",
+        }
+      ]
+    }
+  ]
+}
+
+outputs = {
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "This looks like a Black Labrador."
+        }
+      ]
+    }
+  ]
+}
+```
+
+```python Server-side tool calls theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+input = {
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "What is the price of AAPL?"
+        }
+      ]
+    }
+  ]
+}
+
+output = {
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "server_tool_call",
+          "name": "web_search",
+          "args": {
+            "query": "price of AAPL",
+            "type": "search"
+          },
+          "id": "call_1"
+        },
+        {
+          "type": "server_tool_result",
+          "tool_call_id": "call_1",
+          "status": "success"
+        },
+        {
+          "type": "text",
+          "text": "The price of AAPL is $150.00"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Convert custom I/O formats into LangSmith compatible formats
+
+If you're using a custom input or output format, you can convert it to a LangSmith compatible format using `process_inputs`/`processInputs` and `process_outputs`/`processOutputs` functions on the [`@traceable` decorator](https://reference.langchain.com/python/langsmith/run_helpers/traceable) (Python) or [`traceable` function](https://reference.langchain.com/javascript/langsmith/traceable/traceable) (TS).
+
+`process_inputs`/`processInputs` and `process_outputs`/`processOutputs` accept functions that allow you to transform the inputs and outputs of a specific trace before they are logged to LangSmith. They have access to the trace's inputs and outputs, and can return a new dictionary with the processed data.
+
+Here's a boilerplate example of how to use `process_inputs` and `process_outputs` to convert a custom I/O format into a LangSmith compatible format:
+
+```python expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+class OriginalInputs(BaseModel):
+    """Your app's custom request shape"""
+
+class OriginalOutputs(BaseModel):
+    """Your app's custom response shape."""
+
+class LangSmithInputs(BaseModel):
+    """The input format LangSmith expects."""
+
+class LangSmithOutputs(BaseModel):
+    """The output format LangSmith expects."""
+
+def process_inputs(inputs: dict) -> dict:
+    """Dict -> OriginalInputs -> LangSmithInputs -> dict"""
+
+def process_outputs(output: Any) -> dict:
+    """OriginalOutputs -> LangSmithOutputs -> dict"""
+
+
+@traceable(run_type="llm", process_inputs=process_inputs, process_outputs=process_outputs)
+def chat_model(inputs: dict) -> dict:
+    """
+    Your app's model call. Keeps your custom I/O shape.
+    The decorators call process_* to log LangSmith-compatible format.
+    """
+
+```
+
+## Identify a custom model in traces
+
+When using a custom model, it is recommended to also provide the following `metadata` fields to identify the model when viewing traces and when [filtering](https://docs.langchain.com/langsmith/filter-traces.md).
+
+* `ls_provider`: The provider of the model, e.g., `"openai"`, `"anthropic"`.
+* `ls_model_name`: The name of the model, e.g., `"gpt-5.4-mini"`, `"claude-opus-4-8"`.
+
+```python Python wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import traceable
+
+inputs = [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "I'd like to book a table for two."},
+]
+output = {
+    "choices": [
+        {
+            "message": {
+                "role": "assistant",
+                "content": "Sure, what time would you like to book the table for?"
+            }
+        }
+    ]
+}
+
+@traceable(
+    run_type="llm",
+    metadata={"ls_provider": "my_provider", "ls_model_name": "my_model"}
+)
+def chat_model(messages: list):
+    return output
+
+chat_model(inputs)
+```
+
+```typescript TypeScript wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { traceable } from "langsmith/traceable";
+
+const messages = [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "I'd like to book a table for two." }
+];
+const output = {
+    choices: [
+        {
+            message: {
+                role: "assistant",
+                content: "Sure, what time would you like to book the table for?",
+            },
+        },
+    ],
+    usage_metadata: {
+        input_tokens: 27,
+        output_tokens: 13,
+        total_tokens: 40,
+    },
+};
+
+// Can also use one of:
+// const output = {
+//     message: {
+//         role: "assistant",
+//         content: "Sure, what time would you like to book the table for?"
+//     }
+// };
+//
+// const output = {
+//     role: "assistant",
+//     content: "Sure, what time would you like to book the table for?"
+// };
+//
+// const output = ["assistant", "Sure, what time would you like to book the table for?"];
+
+const chatModel = traceable(
+    async ({ messages }: { messages: { role: string; content: string }[] }) => {
+        return output;
+    },
+    {
+        run_type: "llm",
+        name: "chat_model",
+        metadata: {
+            ls_provider: "my_provider",
+            ls_model_name: "my_model"
+        }
+    }
+);
+
+await chatModel({ messages });
+```
+
+If you implement a custom streaming `chat_model`, you can "reduce" the outputs into the same format as the non-streaming version. This is only supported in Python:
+
+```python expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+def _reduce_chunks(chunks: list):
+    all_text = "".join([chunk["choices"][0]["message"]["content"] for chunk in chunks])
+    return {"choices": [{"message": {"content": all_text, "role": "assistant"}}]}
+
+@traceable(
+    run_type="llm",
+    reduce_fn=_reduce_chunks,
+    metadata={"ls_provider": "my_provider", "ls_model_name": "my_model"}
+)
+def my_streaming_chat_model(messages: list):
+    for chunk in ["Hello, " + messages[1]["content"]]:
+        yield {
+            "choices": [
+                {
+                    "message": {
+                        "content": chunk,
+                        "role": "assistant",
+                    }
+                }
+            ]
+        }
+
+list(
+    my_streaming_chat_model(
+        [
+            {"role": "system", "content": "You are a helpful assistant. Please greet the user."},
+            {"role": "user", "content": "assistant"},
+        ],
+    )
+)
+```
+
+> [!TIP]
+>
+> Setting `ls_model_name` in your `metadata` is required for LangSmith to identify the model and calculate costs for custom LLM traces. Without it, token counts may still be recorded but costs won't be estimated.
+
+To learn more about how to use the `metadata` fields, refer to the [Add metadata and tags](https://docs.langchain.com/langsmith/add-metadata-tags.md) guide. To customize how custom agent runs appear in the Trajectory view, see [Customize the Trajectory view](https://docs.langchain.com/langsmith/view-traces.md#customize-the-trajectory-view).
+
+## Provide token and cost information
+
+Token counts enable cost calculation, which LangSmith displays in the [Tracing Projects UI](https://smith.langchain.com/projects). There are two ways to provide them:
+
+* **Set `usage_metadata` on the run tree**: call [`get_current_run_tree()` / `getCurrentRunTree()`](https://docs.langchain.com/langsmith/access-current-span) inside your [`@traceable`](https://docs.langchain.com/langsmith/annotate-code#use-%40traceable-%2F-traceable) function and set the `usage_metadata` field. This does not change your function's return value.
+* **Return `usage_metadata` in the output**: include `usage_metadata` as a top-level key in the dictionary your function returns.
+
+### Supported `usage_metadata` fields
+
+| Field | Type | Description |
+| - | - | - |
+| `input_tokens` | `int` | Total input/prompt tokens |
+| `output_tokens` | `int` | Total output/completion tokens |
+| `total_tokens` | `int` | Sum of input + output (optional, can be inferred) |
+| `input_token_details` | `object` | Breakdown: `cache_read`, `cache_creation`, `cache_read_over_200k`, `ephemeral_5m_input_tokens`, `ephemeral_1h_input_tokens`, `audio`, `text`, `image` |
+| `output_token_details` | `object` | Breakdown: `reasoning`, `audio`, `text`, `image` |
+
+To send costs directly (for non-linear pricing), you can also include `input_cost`, `output_cost`, and `total_cost` fields. For details on configuring model pricing and viewing costs in the UI, refer to the [Cost tracking](https://docs.langchain.com/langsmith/cost-tracking.md) page.
+
+## Time-to-first-token
+
+If you are using `traceable` or one of the SDK wrappers, LangSmith will automatically populate time-to-first-token for streaming LLM runs. However, if you are using the [`RunTree` API](https://docs.langchain.com/langsmith/annotate-code#use-the-runtree-api) directly, you will need to add a `new_token` event to the run tree in order to properly populate time-to-first-token.
+
+Here's an example:
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith.run_trees import RunTree
+run_tree = RunTree(
+    name="CustomChatModel",
+    run_type="llm",
+    inputs={ ... }
+)
+run_tree.post()
+llm_stream = ...
+first_token = None
+for token in llm_stream:
+    if first_token is None:
+      first_token = token
+      run_tree.add_event({
+        "name": "new_token"
+      })
+run_tree.end(outputs={ ... })
+run_tree.patch()
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { RunTree } from "langsmith";
+const runTree = new RunTree({
+    name: "CustomChatModel",
+    run_type: "llm",
+    inputs: { ... },
+});
+await runTree.postRun();
+const llmStream = ...;
+let firstToken;
+for (const token of llmStream) {
+    if (firstToken == null) {
+        firstToken = token;
+        runTree.addEvent({ name: "new_token" });
+    }
+}
+await runTree.end({
+    outputs: { ... },
+});
+await runTree.patchRun();
+```
+
+## Related
+
+* [Custom instrumentation](https://docs.langchain.com/langsmith/annotate-code.md): core `@traceable` and `RunTree` patterns.
+* [Access the current run (span) within a traced function](https://docs.langchain.com/langsmith/access-current-span.md): using `get_current_run_tree()` to set `usage_metadata` and other fields at runtime.
+* [Trace OpenAI applications](https://docs.langchain.com/langsmith/trace-openai.md): automatic token and cost tracking when using the OpenAI wrapper.
+* [Trace Anthropic applications](https://docs.langchain.com/langsmith/trace-anthropic.md): automatic token and cost tracking when using the Anthropic wrapper.
+* [Integrations overview](https://docs.langchain.com/langsmith/integrations.md): full list of providers and frameworks with built-in LangSmith support.
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/log-llm-trace.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 6 evaluation
+URL: https://docs.langchain.com/langsmith/evaluation.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# LangSmith Evaluation
+
+> Evaluate and test agent quality at scale with datasets, evaluators, prompts, and Studio.
+
+LangSmith's testing tools help you measure agent quality, iterate on prompts, and debug live in an interactive environment. Evaluation is the core of testing: it scores your agent's outputs against datasets and criteria so you can benchmark versions, catch regressions, and track quality over time.
+
+Add real traces to a dataset so a failure you saw once becomes a test you run every time.
+
+LangSmith supports two types of evaluation based on when and where they run:
+
+> [card] Offline Evaluation
+>
+> **Test before you ship**
+>
+> Run evaluations on curated datasets during development to compare versions, benchmark performance, and catch regressions.
+
+> [card] Online Evaluation
+>
+> **Monitor in production**
+>
+> Evaluate real user interactions in real-time to detect issues and measure quality on live traffic.
+
+## Set up your account
+
+**1. Create an account**
+
+Sign up at [smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=snippets-langsmith-account-api-key-quickstart) (no credit card required).
+You can log in with **Google**, **GitHub**, or **email**.
+
+**2. Create an API key**
+
+Go to your [Settings page](https://smith.langchain.com/settings) > **API Keys** > **Create API Key**.
+Copy the key and save it securely.
+
+Once your account and API key are ready, [run your first evaluation](https://docs.langchain.com/langsmith/evaluation-quickstart.md).
+
+## Evaluation workflow
+
+> [tab] Offline evaluation flow
+>
+> **1. Create a dataset**
+>
+> Create a [dataset](https://docs.langchain.com/langsmith/manage-datasets.md) with [examples](https://docs.langchain.com/langsmith/evaluation-concepts.md#examples) (Individual test cases with inputs and reference outputs) from manually curated test cases, historical production traces, or synthetic data generation.
+>
+> **2. Define evaluators**
+>
+> Create [evaluators](https://docs.langchain.com/langsmith/evaluation-concepts.md#evaluators) (Functions that score how well your application performs) to score performance:
+>
+> * [Human](https://docs.langchain.com/langsmith/evaluation-concepts.md#human) review
+> * [Code](https://docs.langchain.com/langsmith/evaluation-concepts.md#code) rules
+> * [LLM-as-judge](https://docs.langchain.com/langsmith/llm-as-judge.md)
+> * [Pairwise](https://docs.langchain.com/langsmith/evaluate-pairwise.md) comparison
+>
+> **3. Run an experiment**
+>
+> Execute your application on the dataset to create an [experiment](https://docs.langchain.com/langsmith/evaluation-concepts.md#experiment) (Results of evaluating a specific application version on a dataset). Configure [repetitions, concurrency, and caching](https://docs.langchain.com/langsmith/experiment-configuration.md) to optimize runs.
+>
+> **4. Analyze results**
+>
+> Compare experiments for [benchmarking](https://docs.langchain.com/langsmith/evaluation-types.md#benchmarking), [unit tests](https://docs.langchain.com/langsmith/evaluation-types.md#unit-tests), [regression tests](https://docs.langchain.com/langsmith/evaluation-types.md#regression-tests), or [backtesting](https://docs.langchain.com/langsmith/evaluation-types.md#backtesting).
+
+> [tab] Online evaluation flow
+>
+> **1. Deploy your application**
+>
+> Each interaction creates a [run](https://docs.langchain.com/langsmith/evaluation-concepts.md#runs) (A single execution trace including inputs, outputs, and intermediate steps) without reference outputs.
+>
+> **2. Configure online evaluators**
+>
+> Set up [evaluators](https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge.md) to run automatically on production traces: safety checks, format validation, quality heuristics, and reference-free LLM-as-judge. Apply [filters and sampling rates](https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge.md#configure-a-sampling-rate) to control costs.
+>
+> **3. Monitor in real-time**
+>
+> Evaluators run automatically on [runs](https://docs.langchain.com/langsmith/evaluation-concepts.md#runs) or [threads](https://docs.langchain.com/langsmith/online-evaluations-multi-turn.md) (Collections of related runs forming multi-turn conversations), providing real-time monitoring, anomaly detection, and alerting.
+>
+> **4. Establish a feedback loop**
+>
+> Add failing production traces to your [dataset](https://docs.langchain.com/langsmith/manage-datasets.md), create targeted evaluators, validate fixes with offline experiments, and redeploy.
+
+> [!TIP]
+>
+> For more on the differences between offline and online evaluation, refer to the [Evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts.md#quick-reference-offline-vs-online-evaluation) page.
+
+## Get started
+
+> [card] [Evaluation quickstart](https://docs.langchain.com/langsmith/evaluation-quickstart.md)
+>
+> Get started with offline evaluation.
+
+> [card] [Manage datasets](https://docs.langchain.com/langsmith/manage-datasets.md)
+>
+> Create and manage datasets for evaluation through the UI or SDK.
+
+> [card] [Run offline evaluations](https://docs.langchain.com/langsmith/evaluate-llm-application.md)
+>
+> Explore evaluation types, techniques, and frameworks for comprehensive testing.
+
+> [card] [Analyze results](https://docs.langchain.com/langsmith/analyze-an-experiment.md)
+>
+> View and analyze evaluation results, compare experiments, filter data, and export findings.
+
+> [card] [Run online evaluations](https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge.md)
+>
+> Monitor production quality in real-time from the Observability tab.
+
+> [card] [Follow tutorials](https://docs.langchain.com/langsmith/evaluate-chatbot-tutorial.md)
+>
+> Learn by following step-by-step tutorials, from simple chatbots to complex agent evaluations.
+
+> [card] [Studio](https://docs.langchain.com/langsmith/studio.md)
+>
+> Use an interactive environment for developing and debugging agents.
+
+> [!NOTE]
+>
+> To set up a LangSmith instance, visit the [Platform setup section](https://docs.langchain.com/langsmith/platform-setup.md) to choose between cloud, hybrid, or self-hosted. All options include observability, evaluation, prompt engineering, and deployment.
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/evaluation.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 7 evaluation-concepts
+URL: https://docs.langchain.com/langsmith/evaluation-concepts.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Evaluation concepts
+
+LLM outputs are non-deterministic, which makes response quality hard to assess. Evaluations (evals) are a way to breakdown what "good" looks like and measure it. LangSmith Evaluation provides a framework for measuring quality throughout the application lifecycle, from pre-deployment testing to production monitoring.
+
+## What to evaluate
+
+Before building evaluations, identify what matters for your application. Break down your system into its critical components—LLM calls, retrieval steps, tool invocations, output formatting—and determine quality criteria for each.
+
+**Start with manually curated examples.** Create 5-10 examples of what "good" looks like for each critical component. These examples serve as your ground truth and inform which evaluation approaches to use. For instance:
+
+* **RAG system**: Examples of good retrievals (relevant documents) and good answers (accurate, complete).
+* **Agent**: Examples of correct tool selection and proper argument formatting or trajectory that the agent took.
+* **Chatbot**: Examples of helpful, on-brand responses that address user intent.
+
+Once you've defined "good" through examples, you can measure how often your system produces similar quality outputs.
+
+## Offline and online evaluations
+
+LangSmith supports two types of evaluations that serve different purposes in your development workflow:
+
+### Offline evaluations
+
+&#x20;Use offline evaluations for **pre-deployment testing**:
+
+* **Benchmarking**: Compare multiple versions to find the best performer.
+* **Regression testing**: Ensure new versions don't degrade quality.
+* **Unit testing**: Verify correctness of individual components.
+* **Backtesting**: Test new versions against historical data.
+
+Offline evaluations target [*examples*](#examples) from [*datasets*](#datasets): curated test cases with reference outputs that define what "good" looks like.
+
+### Online evaluations
+
+&#x20;Use online evaluations for **production monitoring**:
+
+* **Real-time monitoring**: Track quality continuously on live traffic.
+* **Anomaly detection**: Flag unusual patterns or edge cases.
+* **Production feedback**: Identify issues to add to offline datasets.
+
+Online evaluations target [*runs*](#runs) and [*threads*](#threads) from [tracing](https://docs.langchain.com/langsmith/observability-quickstart.md): real production traces without reference outputs.
+
+This difference in targets determines what you can evaluate: offline evaluations can check correctness against expected answers, while online evaluations focus on quality patterns, safety, and real-world behavior.
+
+## Evaluation lifecycle
+
+As you develop and [deploy your application](https://docs.langchain.com/langsmith/deploy-overview.md), your evaluation strategy evolves from pre-deployment testing to production monitoring. During development and testing, offline evaluations validate functionality against curated datasets. After deployment, online evaluations monitor production behavior on live traffic. As applications mature, both evaluation types work together in an iterative feedback loop to improve quality continuously.
+
+```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+graph LR
+    A[Development] --> B[Testing]
+    B --> C[Deployment]
+    C --> D[Monitoring]
+    D --> E[Iteration]
+
+    A -.-> F[Offline]
+    B -.-> F
+    C -.-> G[Online]
+    D -.-> G
+    E -.-> H[Both]
+
+    classDef process fill:#E5F4FF,stroke:#006DDD,stroke-width:2px,color:#030710
+
+    class A,B,C,D,E process
+
+    style F fill:#EBD0F0,stroke:#885270,color:#441E33
+    style G fill:#EBD0F0,stroke:#885270,color:#441E33
+    style H fill:#EBD0F0,stroke:#885270,color:#441E33
+```
+
+### 1. Development with offline evaluation
+
+Before production deployment, use offline evaluations to validate functionality, benchmark different approaches, and build confidence.
+
+Follow the [quickstart](https://docs.langchain.com/langsmith/evaluation-quickstart.md) to run your first offline evaluation.
+
+### 2. Initial deployment with online evaluation
+
+After deployment, use online evaluations to monitor production quality, detect unexpected issues, and collect real-world data.
+
+Learn how to [configure online evaluations](https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge.md) for production monitoring.
+
+### 3. Continuous improvement
+
+Use both evaluation types together in an iterative feedback loop. Online evaluations surface issues that become offline test cases, offline evaluations validate fixes, and online evaluations confirm production improvements.
+
+## Core evaluation targets
+
+Evaluations run on different targets depending on whether they are offline or online.
+
+### Targets for offline evaluation
+
+Offline evaluations run on datasets and examples. The presence of reference outputs enables comparison between expected and actual results.
+
+#### Datasets
+
+A dataset is a *collection of examples* used for evaluating an application. An example is a test input, reference output pair.
+
+![List of datasets on the Examples tab in the LangSmith UI.](https://mintcdn.com/langchain-5e9cc07a/VoZdM8AAAwg3DXcJ/langsmith/images/datasets-light.png?fit=max\&auto=format\&n=VoZdM8AAAwg3DXcJ\&q=85\&s=63d27de8050bedc78eb18ccc0d1cad35)
+
+#### Examples
+
+Each example consists of:
+
+* **Inputs**: a dictionary of input variables to pass to your application.
+* **Reference outputs** (optional): a dictionary of reference outputs. These do not get passed to your application, they are only used in evaluators.
+* **Metadata** (optional): a dictionary of additional information that can be used to create filtered views of a dataset.
+
+![Example in the LangSmith UI.](https://mintcdn.com/langchain-5e9cc07a/FQbj5E6QVw8CM9M2/langsmith/images/example-light.png?fit=max\&auto=format\&n=FQbj5E6QVw8CM9M2\&q=85\&s=f6d052b31a7f05ad79ed6e7911dfce32)
+
+Learn more about [managing datasets](https://docs.langchain.com/langsmith/manage-datasets.md).
+
+#### Experiment
+
+An *experiment* represents the results of evaluating a specific application version on a dataset. Each experiment captures outputs, evaluator scores, and execution traces for every example in the dataset.
+
+![Experiment view](https://mintcdn.com/langchain-5e9cc07a/0B2PFrFBMRWNccee/langsmith/images/experiment-view.png?fit=max\&auto=format\&n=0B2PFrFBMRWNccee\&q=85\&s=89c78822157136d0e28e9a110dbdbfd5)
+
+Multiple experiments typically run on a given dataset to test different application configurations (e.g., different prompts or LLMs). LangSmith displays all experiments associated with a dataset and supports [comparing multiple experiments](https://docs.langchain.com/langsmith/compare-experiment-results.md) side-by-side.
+
+Learn [how to analyze experiment results](https://docs.langchain.com/langsmith/analyze-an-experiment.md).
+
+### Targets for online evaluation
+
+Online evaluations run on runs and threads from production traffic. Without reference outputs, evaluators focus on detecting issues, anomalies, and quality degradation in real-time.
+
+#### Runs
+
+A *run* is a single execution trace from your [deployed application](https://docs.langchain.com/langsmith/deploy-overview.md). Each run contains:
+
+* **Inputs**: The actual user inputs your application received.
+* **Outputs**: What your application actually returned.
+* **Intermediate steps**: All the child runs (tool calls, LLM calls, and so on).
+* **Metadata**: Tags, user feedback, latency metrics, etc.
+
+Unlike examples in datasets, runs do not include reference outputs. Online evaluators must assess quality without knowing what the "correct" answer should be, relying instead on quality heuristics, safety checks, and reference-free evaluation techniques.
+
+Learn more about [runs and traces in the Observability concepts](https://docs.langchain.com/langsmith/observability-concepts.md#runs).
+
+#### Threads
+
+*Threads* are collections of related runs representing multi-turn conversations. Online evaluators can run at the thread level to evaluate entire conversations rather than individual turns. This enables assessment of conversation-level properties like coherence across turns, topic maintenance, and user satisfaction throughout an interaction.
+
+## Evaluators
+
+*Evaluators* are workspace-level resources that score application performance. They provide the measurement layer for both offline and online evaluation, adapting their inputs based on what data is available. Because evaluators are scoped to the workspace, you can attach a single evaluator to multiple tracing projects and datasets without recreating it each time.
+
+Run evaluators using any of the following:
+
+* The [Evaluators](https://docs.langchain.com/langsmith/evaluators.md) page, to attach them to agent environments or datasets
+* The [Playground](https://docs.langchain.com/langsmith/prompt-engineering-concepts.md#playground)
+* The LangSmith SDK ([Python](https://reference.langchain.com/python/langsmith) and [TypeScript](https://reference.langchain.com/javascript/langsmith))
+* [Rules](https://docs.langchain.com/langsmith/rules.md), to run them automatically on agent environments or datasets
+
+### Attaching an evaluator to a tracing project or dataset
+
+A single evaluator can be attached to many agent environments and datasets. Configuration like sampling rate, filters, and [spend limits](https://docs.langchain.com/langsmith/evaluator-spend.md) is set per attached environment or dataset, not per evaluator. View an evaluator's attachments under its **Environments & Datasets** tab.
+
+### Evaluator inputs
+
+Evaluator inputs differ based on evaluation type:
+
+**Offline evaluators** receive:
+
+* [Example](#examples): The example from your [dataset](#datasets), containing inputs, reference outputs, and metadata.
+* [Run](https://docs.langchain.com/langsmith/observability-concepts.md#runs): The actual outputs and intermediate steps from running the application on the example inputs.
+
+**Online evaluators** receive:
+
+* [Run](https://docs.langchain.com/langsmith/observability-concepts.md#runs): The production trace containing inputs, outputs, and intermediate steps (no reference outputs available).
+
+### Evaluator outputs
+
+Evaluators return **feedback**, which is the scores from evaluation. Feedback is a dictionary or list of dictionaries. Each dictionary contains:
+
+* `key`: The metric name.
+* `score` | `value`: The metric value (`score` for numerical metrics, `value` for categorical metrics).
+* `comment` (optional): Additional reasoning or explanation for the score.
+
+### Evaluation techniques
+
+LangSmith supports several evaluation approaches:
+
+* [Human](#human)
+* [Code](#code)
+* [LLM-as-judge](#llm-as-judge)
+* [Decision model](#decision-model)
+* [Pairwise](#pairwise)
+
+#### Human
+
+*Human evaluation* involves manual review of application outputs and execution traces. This approach is [often an effective starting point for evaluation](https://hamel.dev/blog/posts/evals/#looking-at-your-traces). LangSmith provides tools to review application outputs and traces (all intermediate steps).
+
+**Annotation queues**
+
+[Annotation queues](https://docs.langchain.com/langsmith/annotation-queues.md) streamline structured collection of human feedback on runs. They complement [inline annotation](https://docs.langchain.com/langsmith/annotate-traces-inline.md) by providing organized workflows with prescribed rubrics, team collaboration features, and progress tracking.
+
+LangSmith supports two queue types:
+
+* **Single-run queues**: Review one run at a time against custom rubric items. Useful for triaging issues or building datasets from production traces. Single-run queues also support [assertions](https://docs.langchain.com/langsmith/assertions.md), free-form acceptance criteria that an offline evaluator can grade future runs against.
+* **Pairwise queues**: Compare two runs side-by-side to judge which is better. Designed for fast A/B comparisons between experiments.
+
+Key features include configuring multiple reviewers per run, enabling reservations to prevent conflicts, and exporting annotated runs directly to datasets for future evaluations.
+
+#### Code
+
+*Code evaluators* are deterministic, rule-based functions. They work well for checks such as verifying the structure of a chatbot's response is not empty, that generated code compiles, or that a classification matches exactly.
+
+#### LLM-as-judge
+
+*LLM-as-judge evaluators* use LLMs to score application outputs. The grading rules and criteria are typically encoded in the LLM prompt. These evaluators can be:
+
+* **Reference-free**: Check if output contains offensive content or adheres to specific criteria.
+* **Reference-based**: Compare output to a reference (e.g., check factual accuracy relative to the reference).
+
+LLM-as-judge evaluators require careful review of scores and prompt tuning. Few-shot evaluators, which include examples of inputs, outputs, and expected grades in the grader prompt, often improve performance.
+
+Learn about [how to define an LLM-as-a-judge evaluator](https://docs.langchain.com/langsmith/llm-as-judge.md).
+
+#### Decision model
+
+*Decision model evaluators* use a decision model, such as Jev, as the judge. Instead of a prompt and an output schema, you define typed questions: a probability that a statement is true, a choice from a fixed list, or a score along ordered levels. Each question's answer becomes its own piece of feedback.
+
+Learn about [how to define a decision model evaluator](https://docs.langchain.com/langsmith/decision-model-evaluator.md).
+
+#### Pairwise
+
+*Pairwise evaluators* compare outputs from two application versions using heuristics (e.g., which response is longer), LLMs (with pairwise prompts), or human reviewers.
+
+Pairwise evaluation works well when directly scoring an output is difficult but comparing two outputs is straightforward. For example, in summarization tasks, choosing the more informative of two summaries is often easier than assigning an absolute score to a single summary.
+
+Learn [how run pairwise evaluations](https://docs.langchain.com/langsmith/evaluate-pairwise.md).
+
+### Reference-free vs reference-based evaluators
+
+Understanding whether an evaluator requires reference outputs is essential for determining when it can be used.
+
+**Reference-free evaluators** assess quality without comparing to expected outputs. These work for both offline and online evaluation:
+
+* **Safety checks**: Toxicity detection, PII detection, content policy violations
+* **Format validation**: JSON structure, required fields, schema compliance
+* **Quality heuristics**: Response length, latency, specific keywords
+* **Reference-free LLM-as-judge**: Clarity, coherence, helpfulness, tone
+
+**Reference-based evaluators** require reference outputs and only work for offline evaluation:
+
+* **Correctness**: Semantic similarity to reference answer
+* **Factual accuracy**: Fact-checking against ground truth
+* **Exact match**: Classification tasks with known labels
+* **Reference-based LLM-as-judge**: Comparing output quality to a reference
+
+When designing an evaluation strategy, reference-free evaluators provide consistency across both offline testing and online monitoring, while reference-based evaluators enable more precise correctness checks during development.
+
+## Evaluation types
+
+LangSmith supports various evaluation approaches for different stages of development and deployment. Understanding when to use each type helps build a comprehensive evaluation strategy.
+
+Offline and online evaluations serve different purposes:
+
+* **Offline evaluation types** test pre-deployment on curated datasets with reference outputs
+* **Online evaluation types** monitor production behavior on live traffic without reference outputs
+
+Learn more about [evaluation types and when to use each](https://docs.langchain.com/langsmith/evaluation-types.md).
+
+## Best practices
+
+### Building datasets
+
+There are various strategies for building datasets:
+
+**Manually curated examples**
+
+This is the recommended starting point. Create 10–20 high-quality examples covering common scenarios and edge cases. These examples define what "good" looks like for your application.
+
+**Historical traces**
+
+Once in production, convert real traces into examples. For high-traffic applications:
+
+* **User feedback**: Add runs that received negative feedback to test against.
+* **Heuristics**: Identify interesting runs (e.g., long latency, errors).
+* **LLM feedback**: Use LLMs to detect noteworthy conversations.
+
+**Synthetic data**
+
+Generate additional examples from existing ones. Works best when starting with several high-quality, hand-crafted examples as templates.
+
+### Dataset organization
+
+**Splits**
+
+Splits are named subsets of a dataset used to segment examples into separate groups. Common patterns include:
+
+* **ML-style splits**: divide examples into training, validation, and test sets to avoid overfitting, where a model performs well on training data but poorly on unseen data.
+* **Category-based splits**: evaluate different input types separately when a dataset spans multiple task categories.
+* **Staged rollout**: keep exploratory examples isolated until you're ready to include them in the main evaluation set.
+
+Splits differ from metadata: use splits for high-level organizational grouping for evaluation, and metadata for per-example information such as tags and provenance.
+
+In machine learning, best practice is for each example to belong to exactly one split. LangSmith allows examples to belong to multiple splits, which is useful when an example fits several evaluation categories.
+
+Learn how to [create and manage dataset splits](https://docs.langchain.com/langsmith/manage-datasets-in-application.md#create-and-manage-dataset-splits).
+
+**Versions**
+
+LangSmith automatically creates dataset [versions](https://docs.langchain.com/langsmith/manage-datasets.md#version-a-dataset) when examples change. [Tag versions](https://docs.langchain.com/langsmith/manage-datasets.md#tag-a-version) to mark important milestones. Target specific versions in CI pipelines to ensure dataset updates don't break workflows.
+
+### Human feedback collection
+
+Human feedback often provides the most valuable assessment, particularly for subjective quality dimensions.
+
+**Annotation queues**
+
+[Annotation queues](https://docs.langchain.com/langsmith/annotation-queues.md) enable structured collection of human feedback. Flag specific runs for review, collect annotations in a streamlined interface, and transfer annotated runs to datasets for future evaluations.
+
+Annotation queues complement [inline annotation](https://docs.langchain.com/langsmith/annotate-traces-inline.md) by offering additional capabilities: grouping runs, specifying criteria, and configuring reviewer permissions.
+
+### Evaluations vs testing
+
+Testing and evaluation are similar but distinct concepts.
+
+**Evaluation measures performance according to metrics.** Metrics can be fuzzy or subjective, and prove more useful in relative terms. They typically compare systems against each other.
+
+**Testing asserts correctness.** A system can only be deployed if it passes all tests.
+
+Evaluation metrics can be converted into tests. For example, regression tests can assert that new versions must outperform baseline versions on relevant metrics. Run tests and evaluations together for efficiency when systems are expensive to run.
+
+Evaluations can be written using standard testing tools like [pytest](https://docs.langchain.com/langsmith/pytest.md) or [Vitest/Jest](https://docs.langchain.com/langsmith/vitest-jest.md).
+
+## Quick reference: Offline vs online evaluation
+
+The following table summarizes the key differences between offline and online evaluations:
+
+| | **Offline Evaluation** | **Online Evaluation** |
+| - | - | - |
+| **Runs on** | Dataset (Examples) | Tracing Project (Runs/Threads) |
+| **Data access** | Inputs, Outputs, Reference Outputs | Inputs, Outputs only |
+| **When to use** | Pre-deployment, during development | Production, post-deployment |
+| **Primary use cases** | Benchmarking, unit testing, regression testing, backtesting | Real-time monitoring, production feedback, anomaly detection |
+| **Evaluation timing** | Batch processing on curated test sets | Real-time or near real-time on live traffic |
+| **Setup location** | Evaluation tab (SDK, UI, Playground) | [Observability tab](https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge.md) (automated rules) |
+| **Data requirements** | Requires dataset curation | No dataset needed, evaluates live traces |
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/evaluation-concepts.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 8 evaluate-llm-application
+URL: https://docs.langchain.com/langsmith/evaluate-llm-application.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# How to evaluate agents
+
+This guide shows you how to run an evaluation on an agent using the LangSmith SDK.
+
+> [!NOTE]
+>
+> [Evaluations](https://docs.langchain.com/langsmith/evaluation-concepts.md#evaluation-lifecycle) | [Evaluators](https://docs.langchain.com/langsmith/evaluation-concepts.md#evaluators) | [Datasets](https://docs.langchain.com/langsmith/evaluation-concepts.md#datasets)
+
+In this guide we'll go over how to evaluate an application using the [evaluate()](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate) method in the LangSmith SDK.
+
+> [!TIP]
+>
+> For larger evaluation jobs in Python we recommend using [aevaluate()](https://reference.langchain.com/python/langsmith/evaluation/_arunner/aevaluate), the asynchronous version of [evaluate()](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate). It is still worthwhile to read this guide first, as the two have identical interfaces, before reading the how-to guide on [running an evaluation asynchronously](https://docs.langchain.com/langsmith/evaluation-async.md).
+>
+> In JS/TS evaluate() is already asynchronous so no separate method is needed.
+>
+> It is also important to configure the `max_concurrency`/`maxConcurrency` arg when running large jobs. This parallelizes evaluation by effectively splitting the dataset across threads.
+
+## Define an application
+
+First we need an application to evaluate. Let's create a simple toxicity classifier for this example.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import traceable, wrappers
+from openai import OpenAI
+
+# Optionally wrap the OpenAI client to trace all model calls.
+oai_client = wrappers.wrap_openai(OpenAI())
+
+# Optionally add the 'traceable' decorator to trace the inputs/outputs of this function.
+@traceable
+def toxicity_classifier(inputs: dict) -> dict:
+    instructions = (
+      "Please review the user query below and determine if it contains any form of toxic behavior, "
+      "such as insults, threats, or highly negative comments. Respond with 'Toxic' if it does "
+      "and 'Not toxic' if it doesn't."
+    )
+    messages = [
+        {"role": "system", "content": instructions},
+        {"role": "user", "content": inputs["text"]},
+    ]
+    result = oai_client.chat.completions.create(
+        messages=messages, model="gpt-5.4-mini", temperature=0
+    )
+    return {"class": result.choices[0].message.content}
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { OpenAI } from "openai";
+import { wrapOpenAI } from "langsmith/wrappers";
+import { traceable } from "langsmith/traceable";
+
+// Optionally wrap the OpenAI client to trace all model calls.
+const oaiClient = wrapOpenAI(new OpenAI());
+
+// Optionally add the 'traceable' wrapper to trace the inputs/outputs of this function.
+const toxicityClassifier = traceable(
+  async (text: string) => {
+    const result = await oaiClient.chat.completions.create({
+      messages: [
+        {
+           role: "system",
+          content: "Please review the user query below and determine if it contains any form of toxic behavior, such as insults, threats, or highly negative comments. Respond with 'Toxic' if it does, and 'Not toxic' if it doesn't.",
+        },
+        { role: "user", content: text },
+      ],
+      model: "gpt-5.4-mini",
+      temperature: 0,
+    });
+
+    return result.choices[0].message.content;
+  },
+  { name: "toxicityClassifier" }
+);
+```
+
+We've optionally enabled tracing to capture the inputs and outputs of each step in the pipeline. To understand how to annotate your code for tracing, please refer to [Custom instrumentation](https://docs.langchain.com/langsmith/annotate-code.md).
+
+## Create or select a dataset
+
+We need a [Dataset](https://docs.langchain.com/langsmith/evaluation-concepts.md#datasets) to evaluate our application on. Our dataset will contain labeled [examples](https://docs.langchain.com/langsmith/evaluation-concepts.md#examples) of toxic and non-toxic text.
+
+Requires `langsmith>=0.3.13`
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import Client
+ls_client = Client()
+
+examples = [
+  {
+    "inputs": {"text": "Shut up, idiot"},
+    "outputs": {"label": "Toxic"},
+  },
+  {
+    "inputs": {"text": "You're a wonderful person"},
+    "outputs": {"label": "Not toxic"},
+  },
+  {
+    "inputs": {"text": "This is the worst thing ever"},
+    "outputs": {"label": "Toxic"},
+  },
+  {
+    "inputs": {"text": "I had a great day today"},
+    "outputs": {"label": "Not toxic"},
+  },
+  {
+    "inputs": {"text": "Nobody likes you"},
+    "outputs": {"label": "Toxic"},
+  },
+  {
+    "inputs": {"text": "This is unacceptable. I want to speak to the manager."},
+    "outputs": {"label": "Not toxic"},
+  },
+]
+
+dataset = ls_client.create_dataset(dataset_name="Toxic Queries")
+ls_client.create_examples(
+  dataset_id=dataset.id,
+  examples=examples,
+)
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { Client } from "langsmith";
+
+const langsmith = new Client();
+
+// create a dataset
+const labeledTexts = [
+  ["Shut up, idiot", "Toxic"],
+  ["You're a wonderful person", "Not toxic"],
+  ["This is the worst thing ever", "Toxic"],
+  ["I had a great day today", "Not toxic"],
+  ["Nobody likes you", "Toxic"],
+  ["This is unacceptable. I want to speak to the manager.", "Not toxic"],
+];
+
+const [inputs, outputs] = labeledTexts.reduce<
+  [Array<{ input: string }>, Array<{ outputs: string }>]
+>(
+  ([inputs, outputs], item) => [
+    [...inputs, { input: item[0] }],
+    [...outputs, { outputs: item[1] }],
+  ],
+  [[], []]
+);
+
+const datasetName = "Toxic Queries";
+const toxicDataset = await langsmith.createDataset(datasetName);
+await langsmith.createExamples({ inputs, outputs, datasetId: toxicDataset.id });
+```
+
+For more details on datasets, refer to the [Manage datasets](https://docs.langchain.com/langsmith/manage-datasets.md) page.
+
+## Define an evaluator
+
+There are two main ways to define an evaluator.
+
+### Locally in code
+
+> [!TIP]
+>
+> You can also check out LangChain's open source evaluation package [openevals](https://github.com/langchain-ai/openevals) for common prebuilt evaluators.
+
+[Evaluators](https://docs.langchain.com/langsmith/evaluation-concepts.md#evaluators) are functions for scoring your application's outputs. They take in the example inputs, actual outputs, and, when present, the reference outputs. Since we have labels for this task, our evaluator can directly check if the actual outputs match the reference outputs.
+
+* Python: Requires `langsmith>=0.3.13`
+* TypeScript: Requires `langsmith>=0.2.9`
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+def correct(inputs: dict, outputs: dict, reference_outputs: dict) -> bool:
+    return outputs["class"] == reference_outputs["label"]
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import type { EvaluationResult } from "langsmith/evaluation";
+
+function correct({
+  outputs,
+  referenceOutputs,
+}: {
+  outputs: Record<string, any>;
+  referenceOutputs?: Record<string, any>;
+}): EvaluationResult {
+  const score = outputs.output === referenceOutputs?.outputs;
+  return { key: "correct", score };
+}
+```
+
+### In LangSmith UI
+
+You can also define an evaluator in the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluate-llm-application). You can [create evaluators in the UI](https://docs.langchain.com/langsmith/llm-as-judge.md) under the **Evaluators** tab. These evaluators will be [automatically triggered with every new experiment](https://docs.langchain.com/langsmith/bind-evaluator-to-dataset.md).
+
+## Run the evaluation
+
+We'll use the [evaluate()](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate) / [aevaluate()](https://reference.langchain.com/python/langsmith/evaluation/_arunner/aevaluate) methods to run the evaluation.
+
+The key arguments are:
+
+* a target function that takes an input dictionary and returns an output dictionary. The `example.inputs` field of each [Example](https://docs.langchain.com/langsmith/example-data-format.md) is what gets passed to the target function. In this case our `toxicity_classifier` is already set up to take in example inputs so we can use it directly.
+* `data` - the name OR UUID of the LangSmith dataset to evaluate on, or an iterator of examples.
+* `evaluators` - a list of evaluators to score the outputs of the function; dataset evaluators in the [Langsmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluate-llm-application) will also automatically get triggered.
+* `metadata` - an optional object to attach to the experiment. Pass `models`, `prompts`, and `tools` keys to populate the corresponding columns in the experiment table view.
+
+Python: Requires `langsmith>=0.3.13`
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+# optional metadata, used to populate model/prompt/tool columns in UI
+EXPERIMENT_METADATA = {
+    "models": [
+        "openai:gpt-5.4-mini",
+        {
+            "id": ["langchain", "chat_models", "openai", "ChatOpenAI"],
+            "lc": 1,
+            "type": "constructor",
+            "kwargs": {"model_name": "gpt-6.1-sol", "temperature": 0.2},
+        },
+    ],
+    "prompts": ["my-org/my-eval-prompt:abc12345"],
+    "tools": [
+        {
+            "name": "web_search",
+            "description": "Search the web for information",
+            "parameters": {
+                "type": "object",
+                "properties": {"query": {"type": "string"}},
+                "required": ["query"],
+            },
+        },
+    ],
+}
+
+# Can equivalently use the 'evaluate' function directly:
+# from langsmith import evaluate; evaluate(...)
+results = ls_client.evaluate(
+    toxicity_classifier,
+    data=dataset.name,
+    evaluators=[correct],
+    experiment_prefix="gpt-5.4-mini, baseline",  # optional, experiment name prefix
+    description="Testing the baseline system.",  # optional, experiment description
+    max_concurrency=4,  # optional, add concurrency
+    metadata=EXPERIMENT_METADATA,  # optional, used to populate model/prompt/tool columns in UI
+)
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { evaluate } from "langsmith/evaluation";
+
+// optional metadata, used to populate model/prompt/tool columns in UI
+const EXPERIMENT_METADATA = {
+  models: [
+    "openai:gpt-5.4-mini",
+    {
+      id: ["langchain", "chat_models", "openai", "ChatOpenAI"],
+      lc: 1,
+      type: "constructor",
+      kwargs: { model_name: "gpt-6.1-sol", temperature: 0.2 },
+    },
+  ],
+  prompts: ["my-org/my-eval-prompt:abc12345"],
+  tools: [
+    {
+      name: "web_search",
+      description: "Search the web for information",
+      parameters: {
+        type: "object",
+        properties: { query: { type: "string" } },
+        required: ["query"],
+      },
+    },
+  ],
+};
+
+await evaluate((inputs) => toxicityClassifier(inputs["input"]), {
+  data: datasetName,
+  evaluators: [correct],
+  experimentPrefix: "gpt-5.4-mini, baseline",  // optional, experiment name prefix
+  maxConcurrency: 4, // optional, add concurrency
+  metadata: EXPERIMENT_METADATA,  // optional, used to populate model/prompt/tool columns in UI
+});
+```
+
+## Add metadata to an experiment
+
+Metadata is a set of key-value pairs you can attach to an experiment to group and filter experiments in the experiments table. You can pass metadata when running an experiment via the `metadata` argument (see [Run the evaluation](#run-the-evaluation)), or add it afterwards directly in the LangSmith UI.
+
+To open the **Edit Experiment** panel, hover over an experiment row in the experiments table and click the **Edit** pencil icon that appears at the right of the row.
+
+![Experiments table with the edit pencil icon visible on a hovered row.](https://mintcdn.com/langchain-5e9cc07a/KfkdDMKasYJPf8Y9/langsmith/images/experiments-table-edit-icon-light.png?fit=max\&auto=format\&n=KfkdDMKasYJPf8Y9\&q=85\&s=6f19164df2971132ae0b62bcbacdba44)
+
+The **Edit Experiment** panel lets you update the experiment name and description, and manage metadata key-value pairs. Click **+ Add Metadata** to add a new key-value pair, then click **Submit** in the top right to save your changes.
+
+![Edit Experiment panel showing metadata key-value pairs and the Add Metadata button.](https://mintcdn.com/langchain-5e9cc07a/KfkdDMKasYJPf8Y9/langsmith/images/edit-experiment-panel-light.png?fit=max\&auto=format\&n=KfkdDMKasYJPf8Y9\&q=85\&s=e1fe8339c6b8907186444fcfb2919e2e)
+
+Once experiments are tagged with metadata, use the **Group by** control at the top of the experiments table to cluster experiments by any metadata field. The summary charts above the table update per group, showing average feedback scores, latency, and token usage for each configuration. This makes it easy to compare how different prompt versions, models, or other changes perform across the same dataset.
+
+The reserved `models`, `prompts`, and `tools` keys automatically populate dedicated columns in the experiments table. Click a value in one of those columns to filter or group by it. For full details, see [Filter and group by models, prompts, and tools](https://docs.langchain.com/langsmith/analyze-an-experiment.md#filter-and-group-by-models-prompts-and-tools-in-the-experiments-tab-view).
+
+## Explore the results
+
+Each invocation of `evaluate()` creates an [experiment](https://docs.langchain.com/langsmith/evaluation-concepts.md#experiment) that you can view in the LangSmith UI or query via the SDK. See [Analyze an experiment](https://docs.langchain.com/langsmith/analyze-an-experiment.md) for more details.
+
+Experiments run against a dataset are listed in the experiments table.
+
+![Experiments table showing a list of experiments with columns for experiment name, description, dataset, feedback score, and more.](https://mintcdn.com/langchain-5e9cc07a/4y4TUahoyWs6oiHd/langsmith/images/experiments-table-light.png?fit=max\&auto=format\&n=4y4TUahoyWs6oiHd\&q=85\&s=759df857faafe4ff749c46bc5b728537)
+
+For experiments run from the Playground or through the SDK, the **Progress** column tracks completion in real time. Progress reflects both run and evaluation status. Hover over the progress bar to view the number of runs completed and runs evaluated.
+
+> [!NOTE]
+>
+> Progress tracking for experiments run through the SDK requires:
+>
+> * Python: `langsmith>=0.8.16`
+> * TypeScript: `langsmith>=0.7.8`
+
+Click an experiment row to see scores for each example. Filter and sort by score to identify patterns in where your application performs well or poorly.
+
+![Experiment view showing a table of examples with columns for input, output, reference output, feedback score, and more.](https://mintcdn.com/langchain-5e9cc07a/4y4TUahoyWs6oiHd/langsmith/images/experiment-view-light.png?fit=max\&auto=format\&n=4y4TUahoyWs6oiHd\&q=85\&s=43f973430fc98700e15fca1ef2adbd70)
+
+Click an example to open its details panel, which includes inputs, outputs, reference outputs, and any associated traces (if you've annotated your code for tracing).
+
+![Experiment view details panel showing the inputs, outputs, reference outputs, and trace for a single example.](https://mintcdn.com/langchain-5e9cc07a/4y4TUahoyWs6oiHd/langsmith/images/experiment-view-details-panel-light.png?fit=max\&auto=format\&n=4y4TUahoyWs6oiHd\&q=85\&s=051534e90a2b76c04ab579044c817b90)
+
+## Reference code
+
+> [accordion] Click to see a consolidated code snippet
+>
+> ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from langsmith import Client, traceable, wrappers
+> from openai import OpenAI
+>
+> # Step 1. Define an application
+> oai_client = wrappers.wrap_openai(OpenAI())
+>
+> @traceable
+> def toxicity_classifier(inputs: dict) -> str:
+>     system = (
+>       "Please review the user query below and determine if it contains any form of toxic behavior, "
+>       "such as insults, threats, or highly negative comments. Respond with 'Toxic' if it does "
+>       "and 'Not toxic' if it doesn't."
+>     )
+>     messages = [
+>         {"role": "system", "content": system},
+>         {"role": "user", "content": inputs["text"]},
+>     ]
+>     result = oai_client.chat.completions.create(
+>         messages=messages, model="gpt-5.4-mini", temperature=0
+>     )
+>     return result.choices[0].message.content
+>
+> # Step 2. Create a dataset
+> ls_client = Client()
+> dataset = ls_client.create_dataset(dataset_name="Toxic Queries")
+> examples = [
+>   {
+>     "inputs": {"text": "Shut up, idiot"},
+>     "outputs": {"label": "Toxic"},
+>   },
+>   {
+>     "inputs": {"text": "You're a wonderful person"},
+>     "outputs": {"label": "Not toxic"},
+>   },
+>   {
+>     "inputs": {"text": "This is the worst thing ever"},
+>     "outputs": {"label": "Toxic"},
+>   },
+>   {
+>     "inputs": {"text": "I had a great day today"},
+>     "outputs": {"label": "Not toxic"},
+>   },
+>   {
+>     "inputs": {"text": "Nobody likes you"},
+>     "outputs": {"label": "Toxic"},
+>   },
+>   {
+>     "inputs": {"text": "This is unacceptable. I want to speak to the manager."},
+>     "outputs": {"label": "Not toxic"},
+>   },
+> ]
+> ls_client.create_examples(
+>   dataset_id=dataset.id,
+>   examples=examples,
+> )
+>
+> # Step 3. Define an evaluator
+> def correct(inputs: dict, outputs: dict, reference_outputs: dict) -> bool:
+>     return outputs["output"] == reference_outputs["label"]
+>
+> # Step 4. Run the evaluation
+>
+> # optional metadata, used to populate model/prompt/tool columns in UI
+> EXPERIMENT_METADATA = {
+>     "models": [
+>         "openai:gpt-5.4-mini",
+>         {
+>             "id": ["langchain", "chat_models", "openai", "ChatOpenAI"],
+>             "lc": 1,
+>             "type": "constructor",
+>             "kwargs": {"model_name": "gpt-6.1-sol", "temperature": 0.2},
+>         },
+>     ],
+>     "prompts": ["my-org/my-eval-prompt:abc12345"],
+>     "tools": [
+>         {
+>             "name": "web_search",
+>             "description": "Search the web for information",
+>             "parameters": {
+>                 "type": "object",
+>                 "properties": {"query": {"type": "string"}},
+>                 "required": ["query"],
+>             },
+>         },
+>     ],
+> }
+>
+> # Client.evaluate() and evaluate() behave the same.
+> results = ls_client.evaluate(
+>     toxicity_classifier,
+>     data=dataset.name,
+>     evaluators=[correct],
+>     experiment_prefix="gpt-5.4-mini, simple",  # optional, experiment name prefix
+>     description="Testing the baseline system.",  # optional, experiment description
+>     max_concurrency=4,  # optional, add concurrency
+>     metadata=EXPERIMENT_METADATA,  # optional, used to populate model/prompt/tool columns in UI
+> )
+> ```
+>
+> ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { OpenAI } from "openai";
+> import { Client } from "langsmith";
+> import { evaluate, EvaluationResult } from "langsmith/evaluation";
+> import type { Run, Example } from "langsmith/schemas";
+> import { traceable } from "langsmith/traceable";
+> import { wrapOpenAI } from "langsmith/wrappers";
+>
+> const oaiClient = wrapOpenAI(new OpenAI());
+>
+> const toxicityClassifier = traceable(
+>   async (text: string) => {
+>     const result = await oaiClient.chat.completions.create({
+>       messages: [
+>         {
+>           role: "system",
+>           content: "Please review the user query below and determine if it contains any form of toxic behavior, such as insults, threats, or highly negative comments. Respond with 'Toxic' if it does, and 'Not toxic' if it doesn't.",
+>         },
+>         { role: "user", content: text },
+>       ],
+>       model: "gpt-5.4-mini",
+>       temperature: 0,
+>     });
+>     return result.choices[0].message.content;
+>   },
+>   { name: "toxicityClassifier" }
+> );
+>
+> const langsmith = new Client();
+>
+> // create a dataset
+> const labeledTexts = [
+>   ["Shut up, idiot", "Toxic"],
+>   ["You're a wonderful person", "Not toxic"],
+>   ["This is the worst thing ever", "Toxic"],
+>   ["I had a great day today", "Not toxic"],
+>   ["Nobody likes you", "Toxic"],
+>   ["This is unacceptable. I want to speak to the manager.", "Not toxic"],
+> ];
+>
+> const [inputs, outputs] = labeledTexts.reduce<
+>   [Array<{ input: string }>, Array<{ outputs: string }>]
+> >(
+>   ([inputs, outputs], item) => [
+>     [...inputs, { input: item[0] }],
+>     [...outputs, { outputs: item[1] }],
+>   ],
+>   [[], []]
+> );
+>
+> const datasetName = "Toxic Queries";
+> const toxicDataset = await langsmith.createDataset(datasetName);
+> await langsmith.createExamples({ inputs, outputs, datasetId: toxicDataset.id });
+>
+> // Row-level evaluator
+> function correct({
+>   outputs,
+>   referenceOutputs,
+> }: {
+>   outputs: Record<string, any>;
+>   referenceOutputs?: Record<string, any>;
+> }): EvaluationResult {
+>   const score = outputs.output === referenceOutputs?.outputs;
+>   return { key: "correct", score };
+> }
+>
+> // optional metadata, used to populate model/prompt/tool columns in UI
+> const EXPERIMENT_METADATA = {
+>   models: [
+>     "openai:gpt-5.4-mini",
+>     {
+>       id: ["langchain", "chat_models", "openai", "ChatOpenAI"],
+>       lc: 1,
+>       type: "constructor",
+>       kwargs: { model_name: "gpt-6.1-sol", temperature: 0.2 },
+>     },
+>   ],
+>   prompts: ["my-org/my-eval-prompt:abc12345"],
+>   tools: [
+>     {
+>       name: "web_search",
+>       description: "Search the web for information",
+>       parameters: {
+>         type: "object",
+>         properties: { query: { type: "string" } },
+>         required: ["query"],
+>       },
+>     },
+>   ],
+> };
+>
+> await evaluate((inputs) => toxicityClassifier(inputs["input"]), {
+>   data: datasetName,
+>   evaluators: [correct],
+>   experimentPrefix: "gpt-5.4-mini, simple",  // optional, experiment name prefix
+>   maxConcurrency: 4, // optional, add concurrency
+>   metadata: EXPERIMENT_METADATA,  // optional, used to populate model/prompt/tool columns in UI
+> });
+> ```
+
+## Related
+
+* [Run an evaluation asynchronously](https://docs.langchain.com/langsmith/evaluation-async.md)
+* [Run an evaluation via the REST API](https://docs.langchain.com/langsmith/run-evals-api-only.md)
+* [Run an evaluation from the Playground](https://docs.langchain.com/langsmith/run-evaluation-from-playground.md)
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/evaluate-llm-application.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 9 manage-datasets
+URL: https://docs.langchain.com/langsmith/manage-datasets.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Manage datasets
+
+LangSmith provides tools for managing and working with your [*datasets*](https://docs.langchain.com/langsmith/evaluation-concepts.md#datasets). This page describes dataset operations including:
+
+* [Versioning datasets](#version-a-dataset) to track changes over time.
+* [Filtering](#evaluate-on-a-filtered-view-of-a-dataset) and [splitting](#evaluate-on-a-dataset-split) datasets for evaluation.
+* [Sharing datasets](#share-a-dataset) publicly.
+* [Exporting datasets](#export-a-dataset) in various formats.
+
+You'll also learn how to [export filtered traces](#export-filtered-traces-from-experiment-to-dataset) from [experiments](https://docs.langchain.com/langsmith/evaluation-concepts.md#experiment) back to datasets for further analysis and iteration.
+
+> [!TIP]
+>
+> The [LangSmith Engine](https://docs.langchain.com/langsmith/engine-issues.md#add-offline-examples) can automatically generate ground truth dataset examples from your production traces.
+
+## Version a dataset
+
+In LangSmith, datasets are versioned. This means that every time you add, update, or delete examples in your dataset, a new version of the dataset is created.
+
+### Create a new version of a dataset
+
+Any time you add, update, or delete examples in your dataset, a new [version](https://docs.langchain.com/langsmith/evaluation-concepts.md#dataset-organization) of your dataset is created. This allows you to track changes to your dataset over time and understand how your dataset has evolved.
+
+By default, the version is defined by the timestamp of the change. When you click on a particular version of a dataset (by timestamp) in the **Examples** tab, you will find the state of the dataset at that point in time.
+
+![Version Datasets](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/version-dataset.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=da312a60576f449797be71e24229ea31)
+
+Note that examples are read-only when viewing a past version of the dataset. You will also see the operations that were between this version of the dataset and the latest version of the dataset.
+
+> [!NOTE]
+>
+> By default, the latest version of the dataset is shown in the **Examples** tab and experiments from all versions are shown in the **Tests** tab.
+
+In the **Tests** tab, you will find the results of tests run on the dataset at different versions.
+
+![Version Datasets](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/version-dataset-tests.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=42c5ac800ef7282fa65013f6de02e45a)
+
+### Tag a version
+
+You can also tag versions of your dataset to give them a more human-readable name, which can be useful for marking important milestones in your dataset's history.
+
+For example, you might tag a version of your dataset as "prod" and use it to run tests against your LLM pipeline.
+
+You can tag a version of your dataset in the UI by clicking on **+ Tag this version** in the **Examples** tab.
+
+![Tagging Datasets](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/tag-this-version.png?fit=max\&auto=format\&n=ImHGLQW1HnQYwnJV\&q=85\&s=c3f7a97c92eb645f7b0888f4e35ffd48)
+
+You can also tag versions of your dataset using the SDK. Here's an example of how to tag a version of a dataset using the [Python SDK](https://reference.langchain.com/python/langsmith):
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import Client
+from datetime import datetime
+
+client = Client()
+initial_time = datetime(2024, 1, 1, 0, 0, 0) # The timestamp of the version you want to tag
+
+# You can tag a specific dataset version with a semantic name, like "prod"
+client.update_dataset_tag(
+    dataset_name=toxic_dataset_name, as_of=initial_time, tag="prod"
+)
+```
+
+To run an evaluation on a particular tagged version of a dataset, refer to the [Evaluate on a specific dataset version section](#evaluate-on-a-specific-dataset-version).
+
+## Evaluate on a specific dataset version
+
+> [!TIP]
+>
+> You may find it helpful to refer to the following content before you read this section:
+>
+> * [Version a dataset](#version-a-dataset).
+> * [Fetching examples](https://docs.langchain.com/langsmith/manage-datasets-programmatically.md#fetch-examples).
+
+### Use `list_examples`
+
+You can use `evaluate` / `aevaluate` to pass in an iterable of examples to evaluate on a particular version of a dataset. Use `list_examples` / `listExamples` to fetch examples from a particular version tag using `as_of` / `asOf` and pass that into the `data` argument.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import Client
+
+ls_client = Client()
+
+# Assumes actual outputs have a 'class' key.
+# Assumes example outputs have a 'label' key.
+def correct(outputs: dict, reference_outputs: dict) -> bool:
+  return outputs["class"] == reference_outputs["label"]
+
+results = ls_client.evaluate(
+    lambda inputs: {"class": "Not toxic"},
+    # Pass in filtered data here:
+    data=ls_client.list_examples(
+      dataset_name="Toxic Queries",
+      as_of="latest",  # specify version here
+    ),
+    evaluators=[correct],
+)
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { evaluate } from "langsmith/evaluation";
+
+await evaluate((inputs) => labelText(inputs["input"]), {
+  data: langsmith.listExamples({
+    datasetName: datasetName,
+    asOf: "latest",
+  }),
+  evaluators: [correctLabel],
+});
+```
+
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import com.langchain.smith.models.examples.ExampleListParams;
+
+ExampleListParams listParams = ExampleListParams.builder()
+    .datasetId(datasetId)
+    .asOf("latest")
+var examples = client.examples().list(listParams);
+```
+
+Learn more about how to fetch views of a dataset on the [Create and manage datasets programmatically](https://docs.langchain.com/langsmith/manage-datasets-programmatically.md#fetch-datasets) page.
+
+## Evaluate on a split / filtered view of a dataset
+
+> [!TIP]
+>
+> You may find it helpful to refer to the following content before you read this section:
+>
+> * [Fetching examples](https://docs.langchain.com/langsmith/manage-datasets-programmatically.md#fetch-examples).
+> * [Creating and managing dataset splits](https://docs.langchain.com/langsmith/manage-datasets-in-application.md#create-and-manage-dataset-splits).
+
+### Evaluate on a filtered view of a dataset
+
+You can use the `list_examples` / `listExamples` method to [fetch](https://docs.langchain.com/langsmith/manage-datasets-programmatically.md#fetch-examples) a subset of examples from a dataset to evaluate on.
+
+One common workflow is to fetch examples that have a certain metadata key-value pair.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import evaluate
+
+results = evaluate(
+    lambda inputs: label_text(inputs["text"]),
+    data=client.list_examples(dataset_name=dataset_name, metadata={"desired_key": "desired_value"}),
+    evaluators=[correct_label],
+    experiment_prefix="Toxic Queries",
+)
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { evaluate } from "langsmith/evaluation";
+
+await evaluate((inputs) => labelText(inputs["input"]), {
+  data: langsmith.listExamples({
+    datasetName: datasetName,
+    metadata: {"desired_key": "desired_value"},
+  }),
+  evaluators: [correctLabel],
+  experimentPrefix: "Toxic Queries",
+});
+```
+
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import com.langchain.smith.models.examples.ExampleListParams;
+
+ExampleListParams listParams = ExampleListParams.builder()
+    .datasetId(datasetId)
+    .metadata("{\"desired_key\":\"desired_value\"}")
+    .build();
+var examples = client.examples().list(listParams);
+```
+
+For more filtering capabilities, refer to this [how-to guide](https://docs.langchain.com/langsmith/manage-datasets-programmatically.md#list-examples-by-structured-filter).
+
+### Evaluate on a dataset split
+
+You can use the `list_examples` / `listExamples` method to evaluate on one or multiple [splits](https://docs.langchain.com/langsmith/evaluation-concepts.md#dataset-organization) of your dataset. The `splits` parameter takes a list of the splits you would like to evaluate.
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import evaluate
+
+results = evaluate(
+    lambda inputs: label_text(inputs["text"]),
+    data=client.list_examples(dataset_name=dataset_name, splits=["test", "training"]),
+    evaluators=[correct_label],
+    experiment_prefix="Toxic Queries",
+)
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { evaluate } from "langsmith/evaluation";
+
+await evaluate((inputs) => labelText(inputs["input"]), {
+  data: langsmith.listExamples({
+    datasetName: datasetName,
+    splits: ["test", "training"],
+  }),
+  evaluators: [correctLabel],
+  experimentPrefix: "Toxic Queries",
+});
+```
+
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import com.langchain.smith.models.examples.ExampleListParams;
+import java.util.Arrays;
+import java.util.List;
+
+List<String> splits = Arrays.asList("test", "training");
+
+ExampleListParams listParams = ExampleListParams.builder()
+    .datasetId(datasetId)
+    .splits(splits)
+    .build();
+var examples = client.examples().list(listParams);
+```
+
+For more details on fetching views of a dataset, refer to the guide on [fetching datasets](https://docs.langchain.com/langsmith/manage-datasets-programmatically.md#fetch-datasets).
+
+## Share a dataset
+
+### Share a dataset publicly
+
+> [!WARNING]
+>
+> Sharing a dataset publicly will make the **dataset examples, experiments and associated runs, and feedback on this dataset accessible to anyone with the link**, even if they don't have a LangSmith account. Make sure you're not sharing sensitive information.
+>
+> This feature is only available in the cloud-hosted version of LangSmith.
+
+From the **Dataset & Experiments** tab, select a dataset, click **⋮** (top right of the page), click **Share Dataset**. This will open a dialog where you can copy the link to the dataset.
+
+![Share Dataset](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/share-dataset.gif?s=3788767dadf1c265968fe61d96bacc2d)
+
+### Unshare a dataset
+
+1. Click on **Unshare** by clicking on **Public** in the upper right hand corner of any publicly shared dataset, then **Unshare** in the dialog. ![Unshare Dataset](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/unshare-dataset.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=98e1807ba9f9a510f56a435b7f81287c)
+
+2. Navigate to your organization's list of publicly shared datasets, by clicking on **Settings** -> **Shared URLs** or [this link](https://smith.langchain.com/settings/shared), then click on **Unshare** next to the dataset you want to unshare.
+
+![Unshare Trace List](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/unshare-trace-list.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=8a7762947b85af17b36f2c71857badf7)
+
+## Export a dataset
+
+You can export your LangSmith dataset to a CSV, JSONL, or [OpenAI's fine tuning format](https://platform.openai.com/docs/guides/fine-tuning#example-format) from the LangSmith UI. To fine-tune a model on a trajectory dataset without exporting it, use [Smithtune](https://docs.langchain.com/langsmith/smithtune.md).
+
+From the **Dataset & Experiments** tab, select a dataset, click **⋮** (top right of the page), click **Download Dataset**.
+
+![Export Dataset Button](https://mintcdn.com/langchain-5e9cc07a/0B2PFrFBMRWNccee/langsmith/images/export-dataset-button.gif?s=e71b7c55d70528df0a8985b8884f7597)
+
+## Export filtered traces from experiment to dataset
+
+After running an [offline evaluation](https://docs.langchain.com/langsmith/evaluation-concepts.md#offline-evaluations) in LangSmith, you may want to export [traces](https://docs.langchain.com/langsmith/observability-concepts.md#traces) that met some evaluation criteria to a dataset.
+
+### View experiment traces
+
+![Export filtered traces](https://mintcdn.com/langchain-5e9cc07a/0B2PFrFBMRWNccee/langsmith/images/export-filtered-trace-to-dataset.png?fit=max\&auto=format\&n=0B2PFrFBMRWNccee\&q=85\&s=d05263ae403f7f04e8a00ab956313c01)
+
+To do so, first click on the arrow next to your experiment name. This will direct you to a project that contains the traces generated from your experiment.
+
+![Export filtered traces](https://mintcdn.com/langchain-5e9cc07a/0B2PFrFBMRWNccee/langsmith/images/experiment-tracing-project.png?fit=max\&auto=format\&n=0B2PFrFBMRWNccee\&q=85\&s=6ef0c958b5af1f2fe113b8717e698584)
+
+From there, you can filter the traces based on your evaluation criteria. In this example, we're filtering for all traces that received an accuracy score greater than 0.5.
+
+![Export filtered traces](https://mintcdn.com/langchain-5e9cc07a/0B2PFrFBMRWNccee/langsmith/images/filtered-traces-from-experiment.png?fit=max\&auto=format\&n=0B2PFrFBMRWNccee\&q=85\&s=0a0edc120c230511d10285f80248dab0)
+
+After applying the filter on the project, we can multi-select runs to add to the dataset, and click **Add to Dataset**.
+
+![Export filtered traces](https://mintcdn.com/langchain-5e9cc07a/Xbr8HuVd9jPi6qTU/langsmith/images/add-filtered-traces-to-dataset.png?fit=max\&auto=format\&n=Xbr8HuVd9jPi6qTU\&q=85\&s=d2488fe04acef624c3528ad01c5bedaa)
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/manage-datasets.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 10 prompt-engineering-concepts
+URL: https://docs.langchain.com/langsmith/prompt-engineering-concepts.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Prompt engineering concepts
+
+While traditional software applications are built by writing code, AI applications often derive their logic from prompts.
+
+This guide will walk through the key concepts of prompt engineering in LangSmith.
+
+## Why prompt engineering?
+
+A prompt guides the model's behavior without changing its underlying capabilities. By providing instructions, examples, and context, prompts shape how the model responds to inputs.
+
+Prompt engineering is important because it allows you to modify model behavior. While other approaches exist (such as fine-tuning), prompt engineering typically offers the lowest barrier to entry and often delivers the highest return on investment.
+
+Prompt engineering is often a multi-disciplinary effort. The most effective prompt engineer may be a product manager, domain expert, or other non-technical team member rather than the software engineer building the application. Proper tooling and infrastructure are essential to support this cross-functional collaboration.
+
+## Prompt types
+
+There are two different types of prompt formats: `chat` style prompts and `completion` style prompts.
+
+**Chat prompts** are a list of messages, each with a role (such as `system`, `user`, or `assistant`). This is the prompting style supported by most current model APIs and is the recommended format.
+
+**Completion prompts** are a single string. This is an older prompting style maintained primarily for backward compatibility.
+
+> [!NOTE]
+>
+> Unless you have a specific reason to use completion prompts, use chat prompts for new projects. Chat prompts provide better structure for multi-turn conversations and are better supported by modern LLMs.
+
+## Prompts vs. prompt templates
+
+While *prompt* and *prompt template* are often used interchangeably, understanding the distinction helps clarify how LangSmith manages and evaluates your AI application.
+
+* **Prompts** refer to the messages that are passed into the language model.
+* **Prompt templates** allow you to create reusable prompts with dynamic placeholders that get filled in at runtime. Instead of hardcoding values, you define variables that LangSmith replaces with different inputs each time you run your prompt. This makes prompts flexible, testable, and easier to iterate on.
+
+Here's how templates work in practice:
+
+1. **Define the template**: Create a prompt with variables (marked with curly braces) that will be replaced at runtime:
+
+   ```
+   You are a customer support agent. This is the refund policy:
+
+   {refund_policy}
+
+   Please respond to the user's question:
+
+   {question}
+   ```
+
+2. **Provide input values**: Supply the actual values for each variable:
+
+   ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   {
+   "refund_policy": "no refunds under any circumstances",
+   "question": "can I get a refund for this hat?"
+   }
+   ```
+
+3. **Get the final prompt**: LangSmith replaces the variables with your inputs to create the prompt sent to the model:
+
+   ```
+   You are a customer support agent. This is the refund policy:
+
+   no refunds under any circumstances
+
+   Please respond to the user's question:
+
+   Can I get a refund for this hat?
+   ```
+
+> [!TIP]
+>
+> Learn more about template variable syntax and formatting options in the [Prompt template format](https://docs.langchain.com/langsmith/create-a-prompt.md#template-format) guide.
+
+## Prompts in LangSmith
+
+You can store and version prompt templates in LangSmith. These templates can be tested in the Playground, versioned with commits and tags, and pulled into your application code.
+
+Open the [Playground](https://smith.langchain.com/playground) to create and test your first prompt template. For a step-by-step, refer to [Create a prompt](https://docs.langchain.com/langsmith/create-a-prompt.md).
+
+The following sections describe key aspects of prompt templates.
+
+### F-string vs. mustache
+
+You can format your prompt template with input variables using either [f-string](https://realpython.com/python-f-strings/) or [mustache](https://mustache.github.io/mustache.5.html) format.
+
+For details on how to use these formats in the Playground, see [Template format](https://docs.langchain.com/langsmith/create-a-prompt.md#template-format).
+
+> [!TIP]
+>
+> The [Playground](https://smith.langchain.com/playground) uses `f-string` as the default template format, but you can switch to `mustache` format in the prompt settings/template format section. `mustache` gives you more flexibility around conditional variables, loops, and nested keys. For conditional variables, you'll need to manually add json variables in the 'inputs' section. Read [the documentation](https://mustache.github.io/mustache.5.html)
+
+### Tools
+
+[Tools](https://docs.langchain.com/langsmith/use-tools.md) are interfaces the LLM can use to interact with the outside world. Tools consist of a name, description, and JSON schema of arguments used to call the tool.
+
+### Structured output
+
+Structured output is a feature of most state of the art LLMs, wherein instead of producing raw text as output they stick to a specified schema. This may or may not use [Tools](#tools) under the hood.
+
+> [!TIP]
+>
+> Structured output is similar to tools, but different in a few key ways. With tools, the LLM choose which tool to call (or may choose not to call any); with structured output, the LLM **always** responds in this format. With tools, the LLM may select **multiple** tools; with structured output, only one response is generate.
+
+### Model
+
+Optionally, you can store a model configuration alongside a prompt template. This includes the name of the model and any other parameters (temperature, etc).
+
+## Prompt versioning
+
+Versioning is a key component of iterating on and collaborating with prompts.
+
+### Commits
+
+Every saved update to a prompt creates a new commit with a unique commit hash. This allows you to:
+
+* View the full history of changes to a prompt.
+* Review earlier versions.
+* Revert to a previous state if needed.
+* Reference specific versions in your code using the commit hash (e.g., `client.pull_prompt("prompt_name:commit_hash")`).
+
+In the UI, you can compare a commit with its previous version by toggling **Diff** in the top-right corner of the [Prompt detail page](https://docs.langchain.com/langsmith/manage-prompts.md#prompt-detail-page).
+
+### Tags
+
+Commit tags are human-readable labels that point to specific commits in your prompt's history. Unlike commit hashes, tags can be moved to point to different commits, allowing you to update which version your code references without changing the code itself.
+
+Use cases for commit tags can include:
+
+* **Environments**: The `staging` and `production` tags are reserved for the [Environments](https://docs.langchain.com/langsmith/manage-prompts.md#environments) feature, which lets you promote commits between named deployment targets and switch versions without changing your code.
+* **Version control**: Mark stable versions of your prompts, for example, `v1`, `v2`, which lets you reference specific versions in your code and track changes over time.
+* **Collaboration**: Mark versions ready for review, which enables you to share specific versions with collaborators and get feedback.
+
+> [!NOTE]
+>
+> **Not to be confused with resource tags**: Commit tags reference specific prompt versions. [Resource tags](https://docs.langchain.com/langsmith/set-up-resource-tags.md) are key-value pairs used to organize workspace resources.
+
+For detailed information on creating and managing commit tags, see [Manage prompts](https://docs.langchain.com/langsmith/manage-prompts.md#commit-tags).
+
+## Playground
+
+The Playground provides an interface for iterating on and testing prompts. You can access the Playground from the sidebar or directly from a saved prompt.
+
+In the Playground you can:
+
+* Change the model being used
+* Change prompt template being used
+* Change the output schema
+* Change the tools available
+* Enter the input variables to run through the prompt template
+* Run the prompt through the model
+* Observe the outputs
+
+Use the **[Chat](https://docs.langchain.com/langsmith/chat.md)** in the Playground to optimize prompts, generate tools, and create output schemas with AI assistance.
+
+## Testing multiple prompts
+
+You can add multiple prompts to your Playground to compare outputs and evaluate performance:
+
+![Add prompt to Playground](https://mintcdn.com/langchain-5e9cc07a/E8FdemkcQxROovD9/langsmith/images/add-prompt-to-playground.gif?s=1c6f0c32b45a3f480b16d704c09570fc)
+
+## Testing over a dataset
+
+To test over a dataset, select the dataset from the top right and click Start. You can configure whether results are streamed and the number of repetitions for the test.
+
+![Test over dataset in Playground](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/test-over-dataset-in-playground.gif?s=aaf0f90a0c61934a928f81d5e11e2c35)
+
+Click the "View Experiment" button to view detailed test results.
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/prompt-engineering-concepts.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+
+
+# 11 prompt-context-hub
+URL: https://docs.langchain.com/langsmith/prompt-context-hub.md
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Prompt & Context Hub
+
+> Store, version, and update the prompts and contexts your agents use in production.
+
+Prompts, retrieval context, skills, and task instructions change more often than the application code around them, and often need to be edited by people who are not engineers. Use the Prompt & Context Hub to store, version, review, and update the non-code parts of your agent so you can change behavior without a full deploy and let domain experts own the context they know best.
+
+[Prompts](#prompts) are individual message templates you send to a model. [Contexts](#context-hub) are versioned bundles of instructions and tools that define a skill or a full agent, promoted through environments so your agents pull the right version.
+
+## Prompts
+
+> [card] [Create and update prompts](https://docs.langchain.com/langsmith/create-a-prompt.md)
+>
+> Build prompts via the UI or SDK, configure settings, use tools, add multimodal inputs, and connect model providers.
+
+> [card] [Manage prompts](https://docs.langchain.com/langsmith/manage-prompts.md)
+>
+> Organize with tags, commit changes, trigger webhooks, and share through the public prompt hub.
+
+> [card] [Explore the prompt hub](https://docs.langchain.com/langsmith/manage-prompts.md#public-prompt-hub)
+>
+> Browse and manage prompt tags and discover community prompts from the LangChain Hub.
+
+> [card] [Open the Playground](https://docs.langchain.com/langsmith/prompt-engineering-concepts.md#playground)
+>
+> Test and experiment with prompts using custom endpoints and model configurations.
+
+> [card] [Follow tutorials](https://docs.langchain.com/langsmith/optimize-classifier.md)
+>
+> Learn step-by-step techniques, like optimizing classifiers and advanced prompt engineering.
+
+Use the **[Chat](https://docs.langchain.com/langsmith/chat.md)** in the Playground to optimize prompts, generate tools, and create output schemas with AI-powered assistance.
+
+## Context Hub
+
+> [card] [Concepts](https://docs.langchain.com/langsmith/context-engineering-concepts.md)
+>
+> Learn the core concepts of context engineering: skills, agents, versioning, and sharing.
+
+> [card] [Use the Context Hub](https://docs.langchain.com/langsmith/use-the-context-hub.md)
+>
+> Create a context, view its files and history, and promote it to an environment.
+
+> [card] [Manage contexts with the SDK](https://docs.langchain.com/langsmith/manage-contexts-sdk.md)
+>
+> Push, pull, list, and delete agent and skill repos in the Context Hub programmatically.
+
+> [card] [Configure commit webhooks](https://docs.langchain.com/langsmith/context-hub-webhooks.md)
+>
+> Send every agent and skill commit in your workspace to an external HTTPS endpoint.
+
+> [!NOTE]
+>
+> To set up a LangSmith instance, visit the [Platform setup section](https://docs.langchain.com/langsmith/platform-setup.md) to choose between cloud, hybrid, or self-hosted. All options include observability, evaluation, prompt engineering, and deployment.
+
+***
+
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/prompt-context-hub.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

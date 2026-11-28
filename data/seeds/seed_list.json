@@ -175,6 +175,16 @@
       "priority": 10,
       "status": "done",
       "seed_pages": 10
+    },
+    {
+      "doc_id": "url:langsmith-docs",
+      "source": "url",
+      "title": "LangSmith Documentation (official)",
+      "primary_url": "https://docs.smith.langchain.com/",
+      "bucket": "libraries_docs",
+      "priority": 11,
+      "status": "done",
+      "seed_pages": 11
     }
   ]
 }
