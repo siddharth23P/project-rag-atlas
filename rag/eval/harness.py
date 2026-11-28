@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from rag.config import get_settings
-from rag.config.paths import RUNS_DIR, doc_id_to_slug, ensure_data_dirs
+from rag.config.paths import doc_id_to_slug, ensure_data_dirs, runs_dir_for
 from rag.eval.loader import filter_eval_cases, load_eval_set_for_doc
 from rag.eval.metrics_atk import AtKScores, mean_ignore_none, score_atk
 from rag.eval.ragas_secondary import RagasRunResult, run_ragas_context_metrics
@@ -100,7 +100,7 @@ def _relevant_ids_for_case(case: EvalCase) -> list[str]:
 
 def _persist_run(result: EvalRunResult) -> Path:
     ensure_data_dirs()
-    out_dir = RUNS_DIR / doc_id_to_slug(result.doc_id)
+    out_dir = runs_dir_for(result.doc_id)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{result.run_id}.json"
     payload = {
@@ -138,7 +138,7 @@ def format_metric_table(result: EvalRunResult) -> str:
         f"embed={result.embed_model}  n={result.n_questions_used}"
         + ("  [DRAFT]" if result.allow_draft else ""),
         "",
-        f"{'k':>4}  {'Recall@k':>10}  {'Precision@k':>12}  {'MRR':>8}",
+        f"{'k':>4}  {'Recall@k':>10}  {'Precision@k':>12}  {'MRR@k':>8}",
         "-" * 40,
     ]
     for k in result.ks:
@@ -151,9 +151,12 @@ def format_metric_table(result: EvalRunResult) -> str:
     ragas = result.ragas or {}
     if ragas.get("enabled") and not ragas.get("blocked"):
         lines.append("")
+        n_err = ragas.get("n_errors", 0)
+        err_bit = f"  n_errors={n_err}" if n_err else ""
         lines.append(
             f"RAGAS (secondary): context_recall={_fmt_opt(ragas.get('mean_context_recall'))}  "
             f"context_precision={_fmt_opt(ragas.get('mean_context_precision'))}  "
+            f"n_scored={ragas.get('n_scored')}{err_bit}  "
             f"judge={ragas.get('judge_model')}"
         )
     elif ragas.get("blocked"):
@@ -262,7 +265,13 @@ def run_eval(
 
     try:
         client = get_qdrant_client()
-        result.collection_points = collection_point_count(client)
+        # Scope readiness to this doc + strategy so a non-empty collection that
+        # lacks this paper cannot look like a successful eval.
+        result.collection_points = collection_point_count(
+            client,
+            doc_id=doc_id,
+            chunk_strategy_id=strategy_id,
+        )
     except Exception as exc:  # noqa: BLE001
         result.blocked = f"Qdrant unreachable: {exc}"
         if persist:
@@ -271,8 +280,8 @@ def run_eval(
 
     if result.collection_points == 0:
         result.blocked = (
-            "Qdrant collection is empty — index the doc first "
-            "(python -m scripts.index_doc --doc-id …)"
+            f"No indexed points for doc_id={doc_id!r} strategy={strategy_id!r} — "
+            "index the doc first (python -m scripts.index_doc --doc-id …)"
         )
         if persist:
             result.artifact_path = _persist_run(result)
@@ -407,13 +416,38 @@ def run_eval(
                     row.ragas_context_precision = rq.context_precision
                     row.ragas_error = rq.error
 
+        n_scored = sum(
+            1
+            for q in ragas_result.per_question
+            if q.context_recall is not None or q.context_precision is not None
+        )
+        n_errors = sum(1 for q in ragas_result.per_question if q.error)
+        # All judge attempts failed → treat secondary as blocked (exit still
+        # follows primary @k; summary must not look like a full RAGAS pass).
+        blocked = ragas_result.blocked
+        if (
+            ragas_result.enabled
+            and not blocked
+            and ragas_result.per_question
+            and n_scored == 0
+        ):
+            blocked = (
+                f"RAGAS secondary: all {len(ragas_result.per_question)} questions "
+                "failed judge scoring (no fake means)"
+            )
+            ragas_result.blocked = blocked
+            ragas_result.mean_context_recall = None
+            ragas_result.mean_context_precision = None
+
         result.ragas = {
             "enabled": ragas_result.enabled,
-            "blocked": ragas_result.blocked,
+            "blocked": blocked,
             "judge_model": ragas_result.judge_model,
             "mean_context_recall": ragas_result.mean_context_recall,
             "mean_context_precision": ragas_result.mean_context_precision,
-            "n_scored": len(ragas_result.per_question),
+            "n_scored": n_scored,
+            "n_errors": n_errors,
+            "n_questions": len(ragas_result.per_question),
         }
         span.update(output=result.ragas)
 

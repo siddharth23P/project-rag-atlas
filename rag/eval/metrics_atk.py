@@ -38,11 +38,21 @@ def precision_at_k(relevant_ids: set[str], retrieved_ids: list[str], k: int) -> 
     return sum(1 for cid in top if cid in relevant_ids) / len(top)
 
 
-def reciprocal_rank(relevant_ids: set[str], retrieved_ids: list[str]) -> float | None:
-    """1/rank of first hit; 0 if none; None if no gold ids."""
+def reciprocal_rank(
+    relevant_ids: set[str],
+    retrieved_ids: list[str],
+    *,
+    k: int | None = None,
+) -> float | None:
+    """1/rank of first hit within top-k (MRR@k); 0 if none; None if no gold ids.
+
+    When ``k`` is set, only the first ``k`` retrieved ids are considered — a hit
+    beyond rank ``k`` counts as a miss (0.0), matching Recall@k / Precision@k.
+    """
     if not relevant_ids:
         return None
-    for i, cid in enumerate(retrieved_ids, start=1):
+    ranked = retrieved_ids if k is None else retrieved_ids[:k]
+    for i, cid in enumerate(ranked, start=1):
         if cid in relevant_ids:
             return 1.0 / i
     return 0.0
@@ -60,7 +70,7 @@ def score_atk(
     return AtKScores(
         recall_at_k=recall_at_k(gold, retrieved_ids, k),
         precision_at_k=precision_at_k(gold, retrieved_ids, k),
-        mrr=reciprocal_rank(gold, retrieved_ids),
+        mrr=reciprocal_rank(gold, retrieved_ids, k=k),
         hits=hits,
         k=k,
         n_relevant=len(gold),

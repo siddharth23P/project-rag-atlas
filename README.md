@@ -89,21 +89,31 @@ See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) mus
 
 ## Step 4 (eval harness)
 
-Primary gate: classic **Recall@k / Precision@k / MRR** on gold chunk ids. Secondary: RAGAS context recall/precision. Artifacts land under `data/runs/<slug>/`.
+Primary gate: classic **Recall@k / Precision@k / MRR@k** on gold chunk ids (`k ∈ {3,5,10}`). Secondary: RAGAS context recall/precision. Artifacts land under `data/runs/<slug>/`. Attention gold is `human_approved` (14/14); use `--allow-draft` only for dry runs that include unapproved drafts.
 
 ```bash
 # Index first (needs OPENAI_API_KEY + Qdrant)
 python -m scripts.index_doc --doc-id arxiv:1706.03762
 
-# Draft dry-run (all Qs still human_approved=false)
 pip install -e ".[eval]"
-python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft
 
-# Approved-only metrics gate (after human sets human_approved=true)
+# Approved-only metrics gate (default)
 python -m scripts.run_eval --doc-id arxiv:1706.03762
+
+# Optional draft dry-run (includes human_approved=false)
+python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft
 ```
 
-Without `OPENAI_API_KEY`, or with an empty Qdrant collection, the harness exits `2` and writes a blocked run artifact — scores are never faked. Langfuse tags every eval span with `doc_id`, `chunk_strategy_id`, `embed_model`.
+Without `OPENAI_API_KEY`, or with no indexed points for that `doc_id`/`chunk_strategy_id`, the harness exits `2` and writes a blocked run artifact — scores are never faked. Langfuse tags every eval span with `doc_id`, `chunk_strategy_id`, `embed_model`.
+
+## Tests / CI
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+```
+
+Unit tests cover `metrics_atk` (including MRR@k), `filter_eval_cases`, gold-id fallback, harness blocked paths (no key / no approved / empty gold / empty doc-scoped index), and RAGAS secondary blocked/import failures — no live OpenAI or Qdrant required. Optional RAGAS install is only needed for live judge runs (`pip install -e ".[eval]"`). GitHub Actions runs the same `pytest -q` on push/PR.
 
 ## Layout
 
