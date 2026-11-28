@@ -153,6 +153,12 @@ def _pieces_for_strategy(text: str, config: ChunkConfig) -> list[tuple[str | Non
                     out.append((section_path, prefix + piece))
         return out
 
+    if config.strategy == ChunkStrategy.agentic:
+        # Lazy import avoids circular import at module load.
+        from rag.ingest.agentic_chunk import agentic_pieces
+
+        return agentic_pieces(text, config, sections=split_into_sections(text))
+
     raise NotImplementedError(f"Strategy {config.strategy.value!r} is not implemented")
 
 

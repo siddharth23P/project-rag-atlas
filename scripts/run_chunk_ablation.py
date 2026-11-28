@@ -56,6 +56,8 @@ DEFAULT_STRATEGIES: list[ChunkConfig] = [
     ChunkConfig(strategy=ChunkStrategy.paragraph, chunk_size=2800, overlap=0),
     # H — section-aware + smaller + no overlap (structure-first PDF advice)
     ChunkConfig(strategy=ChunkStrategy.section_aware, chunk_size=1600, overlap=0),
+    # I — agentic / LLM smart chunking (section-scoped; uses chat model)
+    ChunkConfig(strategy=ChunkStrategy.agentic, chunk_size=1000, overlap=0),
 ]
 
 
