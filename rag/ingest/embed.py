@@ -2,21 +2,81 @@
 
 from __future__ import annotations
 
+import os
+
 from rag.config import get_settings
+
+# Canonical name only — never alias OPEN_AI_KEY into the embed path.
+CANONICAL_OPENAI_KEY_ENV = "OPENAI_API_KEY"
+# Common misnomers we diagnose (presence only; values never read into Settings).
+_DIAGNOSE_KEY_ENVS = ("OPENAI_API_KEY", "OPEN_AI_KEY")
 
 
 class MissingOpenAIKeyError(RuntimeError):
     """Raised when OPENAI_API_KEY is required but absent."""
 
 
+def _env_presence(name: str) -> str:
+    """Return presence label for an env var; never includes the value."""
+    if name not in os.environ:
+        return "absent"
+    if not str(os.environ.get(name, "")).strip():
+        return "present_but_empty"
+    return "present_nonempty"
+
+
+def openai_key_env_report() -> dict[str, str]:
+    """Which candidate secret names are set (no values).
+
+    Also notes whether `.env` declares OPENAI_API_KEY (empty vs nonempty),
+    so an empty template line is not mistaken for a Cloud-injected secret.
+    """
+    report = {name: _env_presence(name) for name in _DIAGNOSE_KEY_ENVS}
+    env_path = os.path.join(os.getcwd(), ".env")
+    if os.path.isfile(env_path):
+        try:
+            for line in open(env_path, encoding="utf-8"):
+                s = line.strip()
+                if not s or s.startswith("#") or "=" not in s:
+                    continue
+                k, v = s.split("=", 1)
+                if k.strip() != CANONICAL_OPENAI_KEY_ENV:
+                    continue
+                report["dotenv_OPENAI_API_KEY"] = (
+                    "empty" if not v.strip() else "nonempty"
+                )
+                break
+            else:
+                report["dotenv_OPENAI_API_KEY"] = "not_declared"
+        except OSError:
+            report["dotenv_OPENAI_API_KEY"] = "unreadable"
+    else:
+        report["dotenv_OPENAI_API_KEY"] = "no_dotenv_file"
+    return report
+
+
 def require_openai_api_key() -> str:
+    """Read only OPENAI_API_KEY (via Settings). Never falls back to OPEN_AI_KEY."""
     settings = get_settings()
     key = (settings.openai_api_key or "").strip()
     if not key:
+        report = openai_key_env_report()
+        # Settings may also see an empty .env entry for OPENAI_API_KEY.
+        settings_state = "empty_or_unset"
+        detail = ", ".join(f"{k}={v}" for k, v in report.items())
+        hint = ""
+        if report.get("OPEN_AI_KEY") == "present_nonempty" and report.get(
+            "OPENAI_API_KEY"
+        ) != "present_nonempty":
+            hint = (
+                " Found nonempty OPEN_AI_KEY — rename the Cloud Agent secret to "
+                "OPENAI_API_KEY (code does not alias the misnamed key)."
+            )
         raise MissingOpenAIKeyError(
-            "OPENAI_API_KEY is missing. Chunk/index path is implemented but "
-            "embedding + Qdrant upsert cannot run without a real OpenAI key "
-            "(vectors are never faked)."
+            f"{CANONICAL_OPENAI_KEY_ENV} is missing (settings={settings_state}; "
+            f"env: {detail}). Chunk/index path is implemented but embedding + "
+            f"Qdrant upsert cannot run without a real OpenAI key "
+            f"(vectors are never faked).{hint}"
         )
     return key
 

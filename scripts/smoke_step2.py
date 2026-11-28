@@ -22,7 +22,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from rag.config import get_settings
-from rag.ingest.embed import MissingOpenAIKeyError
+from rag.ingest.embed import MissingOpenAIKeyError, openai_key_env_report
 from rag.ingest.index_pipeline import run_index
 from rag.models.chunk import ChunkConfig
 from rag.retrieve.qdrant_ops import ensure_collection, get_qdrant_client
@@ -37,6 +37,8 @@ def main() -> int:
     strategy_id = config.strategy_id()
     print(f"Step 2 smoke — doc={DOC_ID} strategy={strategy_id}")
     print(f"Qdrant → {settings.qdrant_url}  collection={settings.qdrant_collection}")
+    # Presence only — never print secret values. Code reads OPENAI_API_KEY only.
+    print("openai_key_env:", json.dumps(openai_key_env_report()))
 
     # Collection ensure (works without OpenAI)
     try:
