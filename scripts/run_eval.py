@@ -1,17 +1,18 @@
 """Step 4 eval harness: classic @k (+ optional RAGAS) for one gold doc.
 
 Usage:
-  # Draft dry-run (all questions still human_approved=false):
-  python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft
-
   # Metrics gate (approved-only; fails if none approved):
   python -m scripts.run_eval --doc-id arxiv:1706.03762
 
-  # Skip secondary RAGAS judge:
-  python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft --skip-ragas
+  # Optional draft dry-run (includes human_approved=false):
+  python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft
 
-Requires OPENAI_API_KEY + indexed Qdrant collection. Exit 2 when blocked
-(missing key / empty index / no approved Qs) — scores are never faked.
+  # Skip secondary RAGAS judge:
+  python -m scripts.run_eval --doc-id arxiv:1706.03762 --skip-ragas
+
+Requires OPENAI_API_KEY + indexed points for the doc/strategy. Exit 2 when
+blocked (missing key / empty doc-scoped index / no approved Qs) — scores
+are never faked.
 """
 
 from __future__ import annotations
@@ -36,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         type=int,
         nargs="+",
         default=list(DEFAULT_KS),
-        help="k values for Recall/Precision/MRR (default: 3 5 10)",
+        help="k values for Recall/Precision/MRR@k (default: 3 5 10)",
     )
     p.add_argument(
         "--allow-draft",

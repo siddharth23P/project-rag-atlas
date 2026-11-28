@@ -25,6 +25,7 @@ class RagasRunResult:
     per_question: list[RagasQuestionScores]
     mean_context_recall: float | None = None
     mean_context_precision: float | None = None
+    n_errors: int = 0
 
 
 def _mean(values: list[float | None]) -> float | None:
@@ -109,11 +110,27 @@ def run_ragas_context_metrics(
 
         per_q.append(row)
 
+    n_errors = sum(1 for r in per_q if r.error)
+    n_scored = sum(
+        1 for r in per_q if r.context_recall is not None or r.context_precision is not None
+    )
+    blocked: str | None = None
+    mean_recall = _mean([r.context_recall for r in per_q])
+    mean_precision = _mean([r.context_precision for r in per_q])
+    if per_q and n_scored == 0:
+        blocked = (
+            f"RAGAS secondary: all {len(per_q)} questions failed judge scoring "
+            "(no fake means)"
+        )
+        mean_recall = None
+        mean_precision = None
+
     return RagasRunResult(
         enabled=True,
-        blocked=None,
+        blocked=blocked,
         judge_model=judge_model,
         per_question=per_q,
-        mean_context_recall=_mean([r.context_recall for r in per_q]),
-        mean_context_precision=_mean([r.context_precision for r in per_q]),
+        mean_context_recall=mean_recall,
+        mean_context_precision=mean_precision,
+        n_errors=n_errors,
     )

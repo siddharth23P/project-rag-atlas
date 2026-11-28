@@ -192,9 +192,26 @@ def search_chunks(
 def collection_point_count(
     client: QdrantClient | None = None,
     collection: str | None = None,
+    *,
+    doc_id: str | None = None,
+    chunk_strategy_id: str | None = None,
+    embed_model: str | None = None,
 ) -> int:
+    """Count points, optionally scoped by payload filters (doc / strategy / embed).
+
+    Unfiltered: uses collection ``points_count``. With filters: ``count`` API so a
+    non-empty collection that lacks this doc/strategy cannot pass readiness.
+    """
     settings = get_settings()
     client = client or get_qdrant_client()
     collection = collection or settings.qdrant_collection
-    info = client.get_collection(collection)
-    return int(info.points_count or 0)
+    qfilter = build_filter(
+        doc_id=doc_id,
+        chunk_strategy_id=chunk_strategy_id,
+        embed_model=embed_model,
+    )
+    if qfilter is None:
+        info = client.get_collection(collection)
+        return int(info.points_count or 0)
+    result = client.count(collection_name=collection, count_filter=qfilter, exact=True)
+    return int(result.count or 0)
