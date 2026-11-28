@@ -99,8 +99,36 @@ LANGCHAIN_PYTHON_DOCS = UrlSeedSpec(
 )
 
 
+# Primary entry: https://docs.ragas.io/ → /en/stable/
+# Core intro + RAG eval metrics cluster only — never expand via link crawl.
+RAGAS_DOCS = UrlSeedSpec(
+    slug="ragas-docs",
+    title="Ragas Documentation (official)",
+    source_url="https://docs.ragas.io/",
+    seed_urls=(
+        "https://docs.ragas.io/en/stable/",
+        "https://docs.ragas.io/en/stable/getstarted/",
+        "https://docs.ragas.io/en/stable/getstarted/rag_eval/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/",
+    ),
+    topics=("eval", "rag", "llm"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Ragas documentation: evaluation framework for AI applications, "
+        "getting started with RAG evaluation, and core metrics (faithfulness, "
+        "context precision, context recall, answer relevancy)."
+    ),
+    authors=("Vibrant Labs", "Ragas contributors"),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
     LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
+    RAGAS_DOCS.slug: RAGAS_DOCS,
 }

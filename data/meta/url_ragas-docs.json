@@ -1,0 +1,27 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:ragas-docs",
+  "title": "Ragas Documentation (official)",
+  "authors": [
+    "Vibrant Labs",
+    "Ragas contributors"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://docs.ragas.io/",
+  "abstract": "Official Ragas documentation: evaluation framework for AI applications, getting started with RAG evaluation, and core metrics (faithfulness, context precision, context recall, answer relevancy).",
+  "topics": [
+    "eval",
+    "llm",
+    "rag"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 8,
+  "pdf_sha256": "10478241d66f32d6b5d624335abe162414929dae5210b6918a0f7dd78532a483",
+  "ingested_at": "2026-11-28T15:31:05.665665Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

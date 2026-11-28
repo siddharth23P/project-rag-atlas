@@ -19,6 +19,11 @@ _MD_CONTENT_RE = re.compile(
     r'(?:<footer|</article|<div class="pagination"|<script|</main)',
     re.I,
 )
+# MkDocs Material (Read the Docs): prefer the article body, not the nav shell.
+_MKDOCS_ARTICLE_RE = re.compile(
+    r'<article[^>]*class="[^"]*md-content__inner[^"]*"[^>]*>([\s\S]*?)</article>',
+    re.I,
+)
 _MAIN_RE = re.compile(r"<main[^>]*>([\s\S]*?)</main>", re.I)
 _ARTICLE_RE = re.compile(r"<article[^>]*>([\s\S]*?)</article>", re.I)
 
@@ -48,17 +53,21 @@ def extract_full_text(pdf_path: Path) -> str:
 
 
 def html_to_text(html: str) -> str:
-    """Extract readable text from a docs HTML page (Starlight / generic main)."""
+    """Extract readable text from a docs HTML page (Starlight / MkDocs / main)."""
     body_match = _MD_CONTENT_RE.search(html)
     if body_match:
         body = body_match.group(1)
     else:
-        main_match = _MAIN_RE.search(html)
-        if main_match:
-            body = main_match.group(1)
+        mk = _MKDOCS_ARTICLE_RE.search(html)
+        if mk:
+            body = mk.group(1)
         else:
-            art = _ARTICLE_RE.search(html)
-            body = art.group(1) if art else html
+            main_match = _MAIN_RE.search(html)
+            if main_match:
+                body = main_match.group(1)
+            else:
+                art = _ARTICLE_RE.search(html)
+                body = art.group(1) if art else html
 
     body = _SCRIPT_RE.sub("", body)
     body = _STYLE_RE.sub("", body)

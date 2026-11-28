@@ -19,6 +19,7 @@ data/eval/arxiv_2005.14165.json   # GPT-3 (Wave E)
 data/eval/url_pydantic-docs.json  # Pydantic v2 docs (Batch 3, source=url)
 data/eval/url_langgraph.json      # LangGraph docs (Batch 3, source=url)
 data/eval/url_langchain-python-docs.json  # LangChain Python docs (Batch 3, source=url)
+data/eval/url_ragas-docs.json     # Ragas docs (Batch 3, source=url)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -38,6 +39,7 @@ python -m scripts.validate_eval --doc-id arxiv:2005.14165
 python -m scripts.validate_eval --doc-id url:pydantic-docs
 python -m scripts.validate_eval --doc-id url:langgraph
 python -m scripts.validate_eval --doc-id url:langchain-python-docs
+python -m scripts.validate_eval --doc-id url:ragas-docs
 ```
 
 Schema-only:
@@ -58,7 +60,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 
 ### Chunk strategy lock / remap (Step 5)
 
-Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, ReAct, Mamba, QLoRA, GPT-3, and Batch 3 URL docs (Pydantic / LangGraph / LangChain) is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct/QLoRA) depresses R@k/MRR vs Attention; GPT-3 / LangChain needed no coverage carve — still compare within-doc, not 1:1 to the Attention ablation table.
+Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, ReAct, Mamba, QLoRA, GPT-3, and Batch 3 URL docs (Pydantic / LangGraph / LangChain / Ragas) is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct/QLoRA) depresses R@k/MRR vs Attention; GPT-3 / LangChain / Ragas needed no coverage carve — still compare within-doc, not 1:1 to the Attention ablation table.
 
 Per question:
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph (source=url).",
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -105,6 +105,16 @@
       "priority": 3,
       "status": "done",
       "seed_pages": 10
+    },
+    {
+      "doc_id": "url:ragas-docs",
+      "source": "url",
+      "title": "Ragas Documentation (official)",
+      "primary_url": "https://docs.ragas.io/",
+      "bucket": "libraries_eval",
+      "priority": 4,
+      "status": "done",
+      "seed_pages": 8
     }
   ]
 }

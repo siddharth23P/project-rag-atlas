@@ -1,0 +1,27 @@
+{
+  "doc_id": "url:ragas-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://docs.ragas.io/",
+  "pdf_path": "data/raw/url_ragas-docs.txt",
+  "pdf_sha256": "10478241d66f32d6b5d624335abe162414929dae5210b6918a0f7dd78532a483",
+  "byte_size": 35649,
+  "fetched_at": "2026-11-28T15:31:05.757448Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=8",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://docs.ragas.io/en/stable/",
+    "https://docs.ragas.io/en/stable/getstarted/",
+    "https://docs.ragas.io/en/stable/getstarted/rag_eval/",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/"
+  ]
+}

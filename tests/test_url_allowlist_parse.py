@@ -30,9 +30,19 @@ def test_langchain_hosts_allowlisted() -> None:
     assert url_host_allowed("https://foo.langchain.com/docs/")
 
 
+def test_ragas_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.ragas.io/")
+    assert url_host_allowed("https://docs.ragas.io/en/stable/")
+    assert url_host_allowed(
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/"
+    )
+    assert host_allowed("https://docs.ragas.io/en/stable/getstarted/rag_eval/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
+    assert doc_id_for_url_slug("ragas-docs") == "url:ragas-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:
@@ -52,6 +62,26 @@ def test_html_to_text_starlight_snippet() -> None:
     assert "BaseModel" in text
     assert "## Basic usage" in text
     assert "footer" not in text.lower() or "nav" not in text
+
+
+def test_html_to_text_mkdocs_material_snippet() -> None:
+    html = """
+    <html><body><main>
+    <nav class="md-nav">Sidebar Faithfulness nav junk</nav>
+    <article class="md-content__inner md-typeset">
+      <h1>Faithfulness</h1>
+      <p>The Faithfulness metric measures how factually consistent a response
+      is with the retrieved context.</p>
+      <h2>Example</h2>
+      <p>A response is considered faithful if all its claims can be supported.</p>
+    </article>
+    </main></body></html>
+    """
+    text = html_to_text(html)
+    assert "# Faithfulness" in text
+    assert "factually consistent" in text
+    assert "## Example" in text
+    assert "Sidebar" not in text
 
 
 def test_concatenate_seed_pages_numbers_headings() -> None:
