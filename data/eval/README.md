@@ -34,6 +34,12 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 | `human_approved` | File-level gate; true only when every question is approved |
 | `questions[]` | 8–15 cases |
 
+### Chunk strategy lock / remap (Step 5)
+
+Project preference now locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`) on the Step 5 / ablation stack. This Step 3 gold file keeps **`recursive_v1_c2800_o350_std`** so it stays consistent with PR #1/#2 chunking and the integrity rebuild path (`recursive` + `std` only).
+
+**Do not** stamp agentic ids onto this branch’s gold without rematching quotes → chunk ids and extending `parse_chunk_strategy_id` / rebuild beyond recursive. When the agentic lock lands on the eval stack: rematch approved quotes onto the agentic index, re-run integrity, then update `chunk_strategy_id`.
+
 Per question:
 
 | Field | Notes |
@@ -57,11 +63,13 @@ Coverage target (from Phase 1 research): ~40% factual, ~20% definition, ~30% met
 1. **Non-empty gold** — every question must have ≥1 `chunk_id`; empty gold → undefined @k (blocked).
 2. **Self-consistent ids** — `relevant_chunk_ids` must equal the union of anchor `chunk_ids` (no orphan / shadow ids).
 3. **Index membership** — rebuild chunks from the PDF with `chunk_strategy_id`; every gold id must exist in that rebuilt index (invented `::c9999` fails).
-4. **Quote ⊃ claimed chunks** — each anchor quote must appear (normalized) in at least one claimed chunk (stops AI-faked page/quote/id triples).
+4. **Quote ⊃ claimed chunks** — each anchor quote must appear **in full** (normalized) in at least one claimed chunk. Half-quote overlap is not enough (stops partially fabricated long quotes).
 5. **Approved anchors** — `human_approved` questions require `page` + non-empty `quote` + `chunk_ids`.
 6. **Multi-hop** — `multi_hop_within_doc` needs ≥2 distinct gold chunk ids (single-chunk “multi-hop” fails).
 
-Step 4 harness should also refuse empty gold and unapproved drafts (unless `--allow-draft`). Integrity here is the Step 3 gate so bad gold never becomes a metrics baseline.
+Unit coverage: `tests/eval/test_integrity.py` (invented id, empty gold, bad quote, single-chunk multi-hop, strategy_id parse).
+
+Step 4 harness should also refuse empty gold and unapproved drafts (unless `--allow-draft`). Integrity here is the Step 3 gate so bad gold never becomes a metrics baseline. Do not default to `--skip-integrity`.
 
 ## Approval workflow
 

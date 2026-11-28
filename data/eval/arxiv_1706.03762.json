@@ -4,7 +4,7 @@
   "title": "Attention Is All You Need",
   "chunk_strategy_id": "recursive_v1_c2800_o350_std",
   "human_approved": true,
-  "notes": "Manually verified against data/raw/arxiv_1706.03762.pdf (2026-11-28). Gold chunk_ids must exist in the recursive_v1 index rebuilt from that PDF; quotes must appear in claimed chunks. See internal/gold-eval-manual-review.md.",
+  "notes": "Manually verified against data/raw/arxiv_1706.03762.pdf (2026-11-28). Gold chunk_ids must exist in the recursive_v1_c2800_o350_std index rebuilt from that PDF; quotes must appear in full in claimed chunks. Workflow + agentic remap notes: data/eval/README.md. Provisional strategy — remap when locking agentic_v1_c1000_o0_std (Step 5).",
   "questions": [
     {
       "question_id": "attn_q01",
@@ -130,7 +130,7 @@
         {
           "page": 5,
           "section": "3.3 Position-wise Feed-Forward Networks",
-          "quote": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.",
+          "quote": "The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality df f = 2048.",
           "chunk_ids": ["arxiv:1706.03762::c0006", "arxiv:1706.03762::c0007"]
         }
       ],

@@ -7,9 +7,14 @@ document's chunks from the PDF with the gold ``chunk_strategy_id`` and require:
 1. Non-empty gold chunk id sets per question
 2. ``relevant_chunk_ids`` consistent with union of anchor ``chunk_ids``
 3. Every gold ``chunk_id`` exists in the rebuilt index
-4. Every anchor quote appears (normalized) in at least one of its claimed chunks
+4. Every anchor quote appears **in full** (normalized) in at least one claimed chunk
+   (no half-quote fallback — partial fabrication must fail)
 5. multi_hop_within_doc questions list ≥2 distinct gold chunk ids
 6. Approved questions must carry page + non-empty quote anchors
+
+Rebuild currently supports ``recursive`` + ``std`` only. Project preference may
+lock ``agentic_v1_c1000_o0_std`` on another branch; rematch gold there — do not
+treat recursive ids as the frozen ablation baseline without remapping.
 """
 
 from __future__ import annotations
@@ -43,7 +48,8 @@ def normalize_for_match(text: str) -> str:
 def parse_chunk_strategy_id(strategy_id: str) -> ChunkConfig:
     """Parse ``{strategy}_{version}_c{size}_o{overlap}_{sep_tag}`` into ChunkConfig.
 
-    Only ``std`` separators are supported for integrity rebuilds.
+    Only ``recursive`` + ``std`` separators are supported for integrity rebuilds
+    on this stack. Agentic / fixed / custom need Step 5 remap + splitter wiring.
     """
     m = re.fullmatch(
         r"(fixed|recursive|section_aware)_(v\d+)_c(\d+)_o(\d+)_(std|custom)",
@@ -143,20 +149,16 @@ def _anchor_chunk_union(case: EvalCase) -> list[str]:
 
 
 def _quote_in_chunk(quote: str, chunk_text: str) -> bool:
+    """Require the full normalized quote to appear in the claimed chunk.
+
+    Half-quote fallbacks were removed: a fabricated long tail (or head) must
+    not pass integrity when only one half happens to overlap the chunk text.
+    """
     needle = normalize_for_match(quote)
     hay = normalize_for_match(chunk_text)
     if not needle:
         return False
-    if needle in hay:
-        return True
-    words = needle.split()
-    if len(words) >= 8:
-        half = " ".join(words[: max(4, len(words) // 2)])
-        if half in hay:
-            return True
-        half2 = " ".join(words[-(max(4, len(words) // 2)) :])
-        return half2 in hay
-    return False
+    return needle in hay
 
 
 def check_case_against_chunks(
