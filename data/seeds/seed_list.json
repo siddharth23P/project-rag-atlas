@@ -1,6 +1,10 @@
 {
   "schema_version": "v1",
+<<<<<<< HEAD
   "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ done.",
+=======
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E: Attention + BERT + LoRA + GPTQ done.",
+>>>>>>> 2bda2cf (fix(wave-e): PR20 nits — GPTQ relative receipt + seed done)
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -39,7 +43,11 @@
       "arxiv_id": "2210.17323",
       "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
       "bucket": "quantization",
+<<<<<<< HEAD
       "priority": 5,
+=======
+      "priority": 4,
+>>>>>>> 2bda2cf (fix(wave-e): PR20 nits — GPTQ relative receipt + seed done)
       "status": "done"
     }
   ]
