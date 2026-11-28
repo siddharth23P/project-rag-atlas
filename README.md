@@ -87,6 +87,16 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762
 
 See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) must not treat unapproved drafts as the metrics gate.
 
+### Tests / CI
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+python -m scripts.validate_eval --doc-id arxiv:1706.03762
+```
+
+GitHub Actions runs install + pytest + `validate_eval` on push/PR (ruff lint is non-blocking).
+
 ## Layout
 
 ```

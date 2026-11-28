@@ -28,7 +28,12 @@ from rag.models.eval_case import EvalCase, EvalSet, QuestionType
 
 
 def normalize_for_match(text: str) -> str:
-    """Collapse whitespace / unicode so PDF extract noise does not break matches."""
+    """Collapse whitespace / unicode so PDF extract noise does not break matches.
+
+    Also glues PDF-split trailing single-letter tokens before ``=`` (e.g.
+    ``df f = 2048`` → ``dff = 2048``) so paper-accurate quotes still match
+    without half-quote fallbacks.
+    """
     if not text:
         return ""
     t = unicodedata.normalize("NFKC", text)
@@ -37,6 +42,8 @@ def normalize_for_match(text: str) -> str:
     t = re.sub(r"\s+", " ", t).strip()
     t = re.sub(r"[^\w\s√−–—/=.]", "", t)
     t = re.sub(r"\s+", " ", t).strip()
+    # pypdf often splits subscripts: "df f = 2048", "d k = 64"
+    t = re.sub(r"\b([a-z0-9]{1,8})\s+([a-z0-9])\s*=", r"\1\2 =", t)
     return t
 
 
@@ -143,20 +150,16 @@ def _anchor_chunk_union(case: EvalCase) -> list[str]:
 
 
 def _quote_in_chunk(quote: str, chunk_text: str) -> bool:
+    """True only when the full normalized quote is a substring of the chunk.
+
+    Half-quote fallbacks are intentionally rejected: a fabricated long quote
+    with a correct prefix/suffix must not pass anti-cheat.
+    """
     needle = normalize_for_match(quote)
     hay = normalize_for_match(chunk_text)
     if not needle:
         return False
-    if needle in hay:
-        return True
-    words = needle.split()
-    if len(words) >= 8:
-        half = " ".join(words[: max(4, len(words) // 2)])
-        if half in hay:
-            return True
-        half2 = " ".join(words[-(max(4, len(words) // 2)) :])
-        return half2 in hay
-    return False
+    return needle in hay
 
 
 def check_case_against_chunks(

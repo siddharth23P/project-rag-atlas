@@ -4,7 +4,7 @@
   "title": "Attention Is All You Need",
   "chunk_strategy_id": "recursive_v1_c2800_o350_std",
   "human_approved": true,
-  "notes": "Manually verified against data/raw/arxiv_1706.03762.pdf (2026-11-28). Gold chunk_ids must exist in the recursive_v1 index rebuilt from that PDF; quotes must appear in claimed chunks. See internal/gold-eval-manual-review.md.",
+  "notes": "Manually verified against data/raw/arxiv_1706.03762.pdf (2026-11-28). Gold chunk_ids must exist in the recursive_v1 index rebuilt from that PDF; quotes must appear in claimed chunks. See data/eval/README.md (review detail: Cursor store internal/gold-eval-manual-review.md).",
   "questions": [
     {
       "question_id": "attn_q01",
