@@ -4,7 +4,7 @@
   "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
   "chunk_strategy_id": "agentic_v1_c1000_o0_std",
   "human_approved": true,
-  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Natural-chunk rematch only (no coverage carve).",
   "questions": [
     {
       "question_id": "mamba_q01",
