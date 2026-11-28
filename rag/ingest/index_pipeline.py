@@ -59,13 +59,42 @@ def update_meta_chunk_strategy(meta: DocumentMeta, strategy_id: str) -> Path:
     return path
 
 
+def _chunks_from_lock(
+    doc_id: str,
+    strategy_id: str,
+    *,
+    embed_model: str,
+) -> list[Chunk]:
+    """Load the Step 5 locked snapshot (coverage chunks included) for formal @k."""
+    from rag.eval.integrity import load_locked_chunks, locked_chunks_path
+    from rag.ingest.chunk import rfc3339_date
+
+    locked = load_locked_chunks(doc_id, strategy_id)
+    if locked is None:
+        raise FileNotFoundError(
+            f"locked chunks missing for formal index: {locked_chunks_path(doc_id, strategy_id)}"
+        )
+    out: list[Chunk] = []
+    for ch in locked:
+        data = ch.model_dump()
+        data["published_date"] = rfc3339_date(data.get("published_date"))
+        data["embed_model"] = embed_model
+        out.append(Chunk.model_validate(data))
+    return out
+
+
 def run_index(
     doc_id: str,
     *,
     config: ChunkConfig | None = None,
     replace_doc_points: bool = True,
+    use_locked_chunks: bool = False,
 ) -> IndexResult:
-    """Full index path for one document. Does not fake embeddings if key missing."""
+    """Full index path for one document. Does not fake embeddings if key missing.
+
+    ``use_locked_chunks=True`` upserts the tracked agentic lock snapshot (incl.
+    coverage chunks) so approved-gold ids match Qdrant — required for formal @k.
+    """
     settings = get_settings()
     config = config or ChunkConfig()
     strategy_id = config.strategy_id()
@@ -79,10 +108,11 @@ def run_index(
         "doc_id": doc_id,
         "chunk_strategy_id": strategy_id,
         "embed_model": settings.openai_embedding_model,
+        "use_locked_chunks": use_locked_chunks,
     }
 
-    # Agentic chunking needs the chat API during split; refuse early (no fakes).
-    if config.strategy == ChunkStrategy.agentic:
+    # Agentic live split needs the chat API; lock path skips chat (embed still required).
+    if config.strategy == ChunkStrategy.agentic and not use_locked_chunks:
         try:
             require_openai_api_key()
         except MissingOpenAIKeyError as exc:
@@ -101,31 +131,45 @@ def run_index(
         trace_name="step2-index",
         metadata=root_meta,
         tags=["step2", "index", doc_id],
-        input={"pdf": str(pdf), "strategy": config.strategy.value},
+        input={
+            "pdf": str(pdf),
+            "strategy": config.strategy.value,
+            "use_locked_chunks": use_locked_chunks,
+        },
     ) as span:
-        text = extract_full_text(pdf)
-        try:
-            chunks = chunk_document(
-                text,
-                meta,
-                config,
+        if use_locked_chunks:
+            chunks = _chunks_from_lock(
+                doc_id,
+                strategy_id,
                 embed_model=settings.openai_embedding_model,
             )
-        except MissingOpenAIKeyError as exc:
-            return IndexResult(
-                doc_id=doc_id,
-                chunk_strategy_id=strategy_id,
-                chunk_count=0,
-                points_upserted=0,
-                collection_points=-1,
-                meta_path=meta_path_for(doc_id),
-                blocked=str(exc),
-            )
+            text_chars = sum(len(c.text) for c in chunks)
+        else:
+            text = extract_full_text(pdf)
+            text_chars = len(text)
+            try:
+                chunks = chunk_document(
+                    text,
+                    meta,
+                    config,
+                    embed_model=settings.openai_embedding_model,
+                )
+            except MissingOpenAIKeyError as exc:
+                return IndexResult(
+                    doc_id=doc_id,
+                    chunk_strategy_id=strategy_id,
+                    chunk_count=0,
+                    points_upserted=0,
+                    collection_points=-1,
+                    meta_path=meta_path_for(doc_id),
+                    blocked=str(exc),
+                )
         span.update(
             output={
                 "chunk_count": len(chunks),
-                "text_chars": len(text),
+                "text_chars": text_chars,
                 "strategy_id": strategy_id,
+                "from_lock": use_locked_chunks,
             }
         )
 

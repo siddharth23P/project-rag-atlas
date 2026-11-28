@@ -34,7 +34,7 @@ from rag.eval.remap_gold import (
     remap_diagnostics,
 )
 from rag.ingest.agentic_chunk import get_fallback_stats
-from rag.ingest.chunk import chunk_document, estimate_tokens
+from rag.ingest.chunk import chunk_document, estimate_tokens, rfc3339_date
 from rag.ingest.embed import MissingOpenAIKeyError, require_openai_api_key
 from rag.ingest.index_pipeline import load_meta, update_meta_chunk_strategy
 from rag.ingest.parse import extract_full_text
@@ -117,9 +117,7 @@ def ensure_gold_quote_coverage(
                     title=meta.title,
                     topics=list(meta.topics),
                     paper_type=meta.paper_type.value if meta.paper_type else None,
-                    published_date=(
-                        meta.published_date.isoformat() if meta.published_date else None
-                    ),
+                    published_date=rfc3339_date(meta.published_date),
                     chunk_strategy_id=strategy_id,
                     embed_model="integrity-lock",
                 )
