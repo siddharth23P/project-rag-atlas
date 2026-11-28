@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2309.06180",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=27, llm_fallback=1); 6 coverage carves; formal @k via --from-lock --batch. Distinct from url:vllm-docs.",
+  "questions": [
+    {
+      "question_id": "vllm_q01",
+      "doc_id": "arxiv:2309.06180",
+      "question": "According to the abstract, why do existing LLM serving systems struggle with high-throughput batching?",
+      "answer_reference": "KV cache memory per request is huge and grows/shrinks dynamically; inefficient management wastes memory via fragmentation and duplication, limiting batch size.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "High throughput serving of large language models (LLMs)\nrequires batching sufficiently many requests at a time. How-\never, existing systems struggle because the key-value cache\n(KV cache) memory for each request is huge and grows\nand shrinks dynamically.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0122"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0122"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q02",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What OS techniques inspire the PagedAttention algorithm?",
+      "answer_reference": "Classical virtual memory and paging techniques in operating systems.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we propose PagedAttention, an attention al-\ngorithm inspired by the classical virtual memory and pag-\ning techniques in operating systems.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0122"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0122"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q03",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What two memory goals does vLLM claim on top of PagedAttention?",
+      "answer_reference": "Near-zero waste in KV cache memory, and flexible sharing of KV cache within and across requests.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "vLLM, an LLM serving system that achieves (1) near-zero\nwaste in KV cache memory and (2) flexible sharing of KV\ncache within and across requests to further reduce mem-\nory usage.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0123"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0123"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q04",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What throughput improvement does vLLM report versus FasterTransformer and Orca at comparable latency?",
+      "answer_reference": "2–4× higher throughput of popular LLMs with the same level of latency.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "vLLM improves the\nthroughput of popular LLMs by 2-4× with the same level\nof latency compared to the state-of-the-art systems, such\nas FasterTransformer and Orca.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0124"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0124"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q05",
+      "doc_id": "arxiv:2309.06180",
+      "question": "According to Fig. 2 profiling cited in the introduction, what fraction of KV cache memory stores actual token states in existing systems?",
+      "answer_reference": "Only 20.4%–38.2% of KV cache memory stores actual token states.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "our\nprofiling results in Fig. 2 show that only 20.4% - 38.2% of the\nKV cache memory is used to store the actual token states in\nthe existing systems.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q06",
+      "doc_id": "arxiv:2309.06180",
+      "question": "How does PagedAttention organize a request’s KV cache?",
+      "answer_reference": "It divides the request’s KV cache into blocks that each hold keys and values for a fixed number of tokens.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "PagedAttention divides the\nrequest’s KV cache into blocks, each of which can contain\nthe attention keys and values of a fixed number of tokens.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0125"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0125"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q07",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What OS analogy does the paper draw for blocks, tokens, and requests under PagedAttention?",
+      "answer_reference": "Blocks as pages, tokens as bytes, and requests as processes.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "one can think of blocks as pages, tokens as bytes, and\nrequests as processes.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0011"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q08",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What storage layout does PagedAttention allow that traditional attention algorithms do not?",
+      "answer_reference": "Storing continuous keys and values in non-contiguous memory space.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1 PagedAttention",
+          "quote": "PagedAttention allows storing continu-\nous keys and values in non-contiguous memory space.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0036"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q09",
+      "doc_id": "arxiv:2309.06180",
+      "question": "How does PagedAttention partition each sequence’s KV cache?",
+      "answer_reference": "Into KV blocks; each block holds key and value vectors for a fixed number of tokens.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1 PagedAttention",
+          "quote": "Specif-\nically, PagedAttention partitions the KV cache of each se-\nquence into KV blocks. Each block contains the key and value\nvectors for a fixed number of tokens,1 which we denote as KV",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0036"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q10",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What mapping do vLLM block tables maintain?",
+      "answer_reference": "The mapping between logical and physical KV blocks of each request.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.2 KV Cache Manager",
+          "quote": "The KV block manager also\nmaintains block tables—the mapping between logical and\nphysical KV blocks of each request.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0040"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q11",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What default KV block size does vLLM choose, and why?",
+      "answer_reference": "Default block size 16 — large enough to utilize the GPU efficiently and small enough to avoid significant internal fragmentation in most workloads.",
+      "relevant_anchors": [
+        {
+          "page": 12,
+          "section": "7.2 Impact of Block Size",
+          "quote": "In\npractice, we find that the block size 16 is large enough to\nefficiently utilize the GPU and small enough to avoid signifi-\ncant internal fragmentation in most workloads. Accordingly,\nvLLM sets its default block size as 16.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0126"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0126"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q12",
+      "doc_id": "arxiv:2309.06180",
+      "question": "On the chatbot workload, how much higher request rate can vLLM sustain versus the three Orca baselines?",
+      "answer_reference": "2× higher request rates than the three Orca baselines.",
+      "relevant_anchors": [
+        {
+          "page": 12,
+          "section": "6.5 Chatbot",
+          "quote": "Fig. 17 shows that vLLM can sustain 2× higher request\nrates compared to the three Orca baselines.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0090"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0090"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q13",
+      "doc_id": "arxiv:2309.06180",
+      "question": "When a one-shot prefix is shared in the translation workload, what throughput gain does vLLM report over Orca (Oracle)?",
+      "answer_reference": "1.67× higher throughput than Orca (Oracle).",
+      "relevant_anchors": [
+        {
+          "page": 12,
+          "section": "6.4 Shared prefix",
+          "quote": "vLLM achieves 1.67× higher through-\nput than Orca (Oracle) when the one-shot prefix is shared.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0127"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0127"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q14",
+      "doc_id": "arxiv:2309.06180",
+      "question": "What memory savings from KV-cache sharing does the paper report for parallel sampling versus beam search?",
+      "answer_reference": "6.1%–9.8% memory saving on parallel sampling and 37.6%–55.2% on beam search.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "6.3 Parallel sampling and beam search",
+          "quote": "We show 6.1% - 9.8%\nmemory saving on parallel sampling and 37.6% - 55.2% on\nbeam search.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0088"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0088"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q15",
+      "doc_id": "arxiv:2309.06180",
+      "question": "How does PagedAttention’s non-contiguous KV layout address the memory waste where existing systems use only 20.4%–38.2% of KV cache for token states?",
+      "answer_reference": "Existing systems leave most KV memory unused due to fragmentation; PagedAttention stores continuous keys/values in non-contiguous blocks so memory can be managed like OS paging with far less waste.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "our\nprofiling results in Fig. 2 show that only 20.4% - 38.2% of the\nKV cache memory is used to store the actual token states in\nthe existing systems.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0009"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "4.1 PagedAttention",
+          "quote": "PagedAttention allows storing continu-\nous keys and values in non-contiguous memory space.",
+          "chunk_ids": [
+            "arxiv:2309.06180::c0036"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2309.06180::c0009",
+        "arxiv:2309.06180::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    }
+  ]
+}

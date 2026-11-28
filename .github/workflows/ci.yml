@@ -48,6 +48,8 @@ jobs:
           python -m scripts.validate_eval --doc-id arxiv:2205.14135
           python -m scripts.validate_eval --doc-id arxiv:2401.10774
           python -m scripts.validate_eval --doc-id arxiv:2307.02483
+
+          python -m scripts.validate_eval --doc-id arxiv:2309.06180
           python -m scripts.validate_eval --doc-id url:pydantic-docs
           python -m scripts.validate_eval --doc-id url:langgraph
           python -m scripts.validate_eval --doc-id url:langchain-python-docs
