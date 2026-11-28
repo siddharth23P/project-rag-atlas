@@ -23,3 +23,6 @@ class RateLimiter:
 
 # Shared limiter for all arXiv HTTP calls in this process.
 ARXIV_LIMITER = RateLimiter(min_interval_s=3.0)
+
+# Milder limiter for allowlisted HTML doc seeds (Batch 3).
+URL_LIMITER = RateLimiter(min_interval_s=0.5)

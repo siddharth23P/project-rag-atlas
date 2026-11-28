@@ -14,8 +14,9 @@ from rag.config.paths import receipt_path_for
 
 class FetchReceipt(BaseModel):
     doc_id: str
-    arxiv_id: str
-    pdf_url: str
+    # arXiv ingest fills this; URL ingest leaves it null.
+    arxiv_id: str | None = None
+    pdf_url: str | None = None
     pdf_path: str
     pdf_sha256: str
     byte_size: int
@@ -23,6 +24,7 @@ class FetchReceipt(BaseModel):
     source: str = "arxiv"
     ok: bool = True
     notes: list[str] = Field(default_factory=list)
+    seed_urls: list[str] = Field(default_factory=list)
 
     def to_json_dict(self) -> dict[str, Any]:
         return self.model_dump(mode="json")

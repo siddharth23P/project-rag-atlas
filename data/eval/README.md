@@ -16,11 +16,12 @@ data/eval/arxiv_2210.03629.json   # ReAct (Wave E)
 data/eval/arxiv_2312.00752.json   # Mamba (Wave E Batch 2)
 data/eval/arxiv_2305.14314.json   # QLoRA (Wave E)
 data/eval/arxiv_2005.14165.json   # GPT-3 (Wave E)
+data/eval/url_pydantic-docs.json  # Pydantic v2 docs (Batch 3, source=url)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
 
-Load + anti-cheat integrity (rebuilds PDF chunks, checks gold ids/quotes):
+Load + anti-cheat integrity (rebuilds PDF / URL-text chunks, checks gold ids/quotes):
 
 ```bash
 python -m scripts.validate_eval --doc-id arxiv:1706.03762
@@ -32,6 +33,7 @@ python -m scripts.validate_eval --doc-id arxiv:2210.03629
 python -m scripts.validate_eval --doc-id arxiv:2312.00752
 python -m scripts.validate_eval --doc-id arxiv:2305.14314
 python -m scripts.validate_eval --doc-id arxiv:2005.14165
+python -m scripts.validate_eval --doc-id url:pydantic-docs
 ```
 
 Schema-only:

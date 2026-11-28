@@ -1,0 +1,26 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:pydantic-docs",
+  "title": "Pydantic Validation Documentation (v2)",
+  "authors": [
+    "Samuel Colvin",
+    "Pydantic team"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://docs.pydantic.dev/",
+  "abstract": "Official Pydantic v2 validation documentation: models, validators, fields, serialization, configuration, and the v1→v2 migration guide.",
+  "topics": [
+    "llm",
+    "validation"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 8,
+  "pdf_sha256": "da7c8159e7acebb0ec7cd76493e05f6a971eba3334f75015693a346bfa88cc64",
+  "ingested_at": "2026-11-28T15:05:31.530369Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

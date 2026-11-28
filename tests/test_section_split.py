@@ -41,3 +41,23 @@ def test_skips_table_like_numbered_lines() -> None:
     # table-like line stays inside the introduction body
     intro = dict(sections)["1 Introduction"]
     assert "1 512 512" in intro
+
+
+def test_markdown_atx_headings_from_url_docs() -> None:
+    text = "\n".join(
+        [
+            "# 1 Models",
+            "URL: https://docs.pydantic.dev/latest/concepts/models/",
+            "Models inherit from BaseModel.",
+            "## Basic model usage",
+            "Define fields as annotated attributes.",
+            "# 2 Validators",
+            "Field validators run after type parsing.",
+        ]
+    )
+    sections = split_into_sections(text)
+    paths = [p for p, _ in sections]
+    assert "1 Models" in paths
+    assert "Basic model usage" in paths
+    assert "2 Validators" in paths
+    assert dict(sections)["1 Models"].startswith("URL:")

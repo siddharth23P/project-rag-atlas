@@ -1,0 +1,1712 @@
+[
+  {
+    "chunk_id": "url:pydantic-docs::c0000",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 0,
+    "text": "[Section: 1 Pydantic Validation]\nURL: https://docs.pydantic.dev/latest/\n\nDocumentation for version: v2.14.4.\n\nPydantic is the most widely used data validation library for Python.\n\nFast and extensible, Pydantic plays nicely with your linters/IDE/brain. Define how data should be in pure, canonical Python 3.10+; validate it with Pydantic.\n\nSign up for our newsletter, The Pydantic Stack, with updates & tutorials on Pydantic, Logfire, and Pydantic AI:\n\nSubscribe",
+    "section_path": "1 Pydantic Validation",
+    "token_estimate": 119,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0001",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 1,
+    "text": "[Section: Why use Pydantic?]\nPowered by type hints — with Pydantic, schema validation and serialization are controlled by type annotations; less to learn, less code to write, and integration with your IDE and static analysis tools. Learn more…\n\nSpeed — Pydantic’s core validation logic is written in Rust. As a result, Pydantic is among the fastest data validation libraries for Python. Learn more…\n\nJSON Schema — Pydantic models can emit JSON Schema, allowing for easy integration with other tools. Learn more…\n\nStrict and Lax mode — Pydantic can run in either strict mode (where data is not converted) or lax mode where Pydantic tries to coerce data to the correct type where appropriate. Learn more…\n\nDataclasses, TypedDicts and more — Pydantic supports validation of many standard library types including dataclass and TypedDict. Learn more…\n\nCustomisation — Pydantic allows custom validators and serializers to alter how data is processed in many powerful ways. Learn more…",
+    "section_path": "Why use Pydantic?",
+    "token_estimate": 206,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0002",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 2,
+    "text": "[Section: Why use Pydantic?]\nEcosystem — around 8,000 packages on PyPI use Pydantic, including massively popular libraries like\nFastAPI, huggingface, Django Ninja, SQLModel, & LangChain. Learn more…\n\nBattle tested — Pydantic is downloaded over 550M times/month and is used by all FAANG companies and 20 of the 25 largest companies on NASDAQ. If you’re trying to do something with Pydantic, someone else has probably already done it. Learn more…\n\nInstalling Pydantic is as simple as: pip install pydantic",
+    "section_path": "Why use Pydantic?",
+    "token_estimate": 125,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0003",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 3,
+    "text": "[Section: Pydantic examples]\nTo see Pydantic at work, let’s start with a simple example, creating a custom class that inherits from BaseModel:\n\n Validation Successful from datetime import datetime\n\nfrom pydantic import BaseModel, PositiveInt\n\nclass User(BaseModel):\n id: int # (1)\n name: str = 'John Doe' # (2)\n signup_ts: datetime | None # (3)\n tastes: dict[str, PositiveInt] # (4)\n\nexternal_data = {\n 'id': 123,\n 'signup_ts': '2019-06-01 12:22', # (5)\n 'tastes': {\n 'wine': 9,\n b'cheese': 7, # (6)\n 'cabbage': '1', # (7)\n },\n}\n\nuser = User(**external_data) # (8)\n\nprint(user.id) # (9)\n#> 123\nprint(user.model_dump()) # (10)\n\"\"\"\n{\n 'id': 123,\n 'name': 'John Doe',\n 'signup_ts': datetime.datetime(2019, 6, 1, 12, 22),\n 'tastes': {'wine': 9, 'cheese': 7, 'cabbage': 1},\n}\n\"\"\"\n id is of type int; the annotation-only declaration tells Pydantic that this field is required. Strings,\nbytes, or floats will be coerced to integers if possible; otherwise an exception will be raised.",
+    "section_path": "Pydantic examples",
+    "token_estimate": 300,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0004",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 4,
+    "text": "[Section: Pydantic examples]\nname is a string; because it has a default, it is not required.\n\n \n signup_ts is a datetime field that is required, but the value None may be provided;\nPydantic will process either a Unix timestamp integer (e.g. 1496498400)\nor a string representing the date and time.\n\n \n tastes is a dictionary with string keys and positive integer values. The PositiveInt type is\nshorthand for Annotated[int, annotated_types.Gt(0)].\n\n \n The input here is an ISO 8601 formatted datetime, but Pydantic will\nconvert it to a datetime object.\n\n \n The key here is bytes, but Pydantic will take care of coercing it to a string.\n\n \n Similarly, Pydantic will coerce the string '1' to the integer 1.\n\n \n We create instance of User by passing our external data to User as keyword arguments.\n\n \n We can access fields as attributes of the model.\n\n \n We can convert the model to a dictionary with model_dump().",
+    "section_path": "Pydantic examples",
+    "token_estimate": 214,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0005",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 5,
+    "text": "[Section: 2 Why use Pydantic Validation?]\nURL: https://docs.pydantic.dev/latest/why/\n\nToday, Pydantic is downloaded many times a month and used by some of the largest and most recognisable organisations in the world.\n\nIt’s hard to know why so many people have adopted Pydantic since its inception six years ago, but here are a few guesses.",
+    "section_path": "2 Why use Pydantic Validation?",
+    "token_estimate": 81,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0006",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 6,
+    "text": "[Section: Type hints powering schema validation]\nThe schema that Pydantic validates against is generally defined by Python type hints.\n\nType hints are great for this since, if you’re writing modern Python, you already know how to use them.\nUsing type hints also means that Pydantic integrates well with static typing tools\n(like mypy and Pyright)\nand IDEs (like PyCharm and VSCode).\n\n Example - just type hints from typing import Annotated, Literal\n\nfrom annotated_types import Gt\n\nfrom pydantic import BaseModel\n\nclass Fruit(BaseModel):\n name: str # (1)\n color: Literal['red', 'green'] # (2)\n weight: Annotated[float, Gt(0)] # (3)\n bazam: dict[str, list[tuple[int, bool, float]]] # (4)\n\nprint(\n Fruit(\n name='Apple',\n color='red',\n weight=4.2,\n bazam={'foobar': [(1, True, 0.1)]},\n )\n)\n#> name='Apple' color='red' weight=4.2 bazam={'foobar': [(1, True, 0.1)]}\n The name field is simply annotated with str — any string is allowed.\n\n \n The Literal type is used to enforce that color is either 'red' or 'green'.",
+    "section_path": "Type hints powering schema validation",
+    "token_estimate": 271,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0007",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 7,
+    "text": "[Section: Type hints powering schema validation]\nEven when we want to apply constraints not encapsulated in Python types, we can use Annotated\nand annotated-types to enforce constraints while still keeping typing support.\n\n \n I'm not claiming \"bazam\" is really an attribute of fruit, but rather to show that arbitrarily complex types can easily be validated.",
+    "section_path": "Type hints powering schema validation",
+    "token_estimate": 70,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0008",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 8,
+    "text": "[Section: 3 Models]\nURL: https://docs.pydantic.dev/latest/concepts/models/\n\nAPI Documentation pydantic.main.BaseModel\n\n \nOne of the primary ways of defining schema in Pydantic is via models. Models are simply classes which inherit from\nBaseModel and define fields as annotated attributes.\n\nYou can think of models as similar to structs in languages like C, or as the requirements of a single endpoint\nin an API.\n\nModels share many similarities with Python’s dataclasses, but have been designed with some subtle-yet-important\ndifferences that streamline certain workflows related to validation, serialization, and JSON schema generation.\nYou can find more discussion of this in the Dataclasses section of the docs.\n\nUntrusted data can be passed to a model and, after parsing and validation, Pydantic guarantees that the fields\nof the resultant model instance will conform to the field types defined on the model.\n\nValidation — a deliberate misnomer",
+    "section_path": "3 Models",
+    "token_estimate": 192,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0009",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 9,
+    "text": "[Section: TL;DR]\nWe use the term “validation” to refer to the process of instantiating a model (or other type) that adheres to specified types and\nconstraints. This task, which Pydantic is well known for, is most widely recognized as “validation” in colloquial terms,\neven though in other contexts the term “validation” may be more restrictive.",
+    "section_path": "TL;DR",
+    "token_estimate": 80,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0010",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 10,
+    "text": "[Section: The long version]\nThe potential confusion around the term “validation” arises from the fact that, strictly speaking, Pydantic’s\nprimary focus doesn’t align precisely with the dictionary definition of “validation”:",
+    "section_path": "The long version",
+    "token_estimate": 44,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0011",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 11,
+    "text": "[Section: validation]\nnoun\nthe action of checking or proving the validity or accuracy of something.",
+    "section_path": "validation",
+    "token_estimate": 20,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0012",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 12,
+    "text": "[Section: validation]\nIn Pydantic, the term “validation” refers to the process of instantiating a model (or other type) that adheres to specified\ntypes and constraints. Pydantic guarantees the types and constraints of the output, not the input data.\nThis distinction becomes apparent when considering that Pydantic’s ValidationError is raised\nwhen data cannot be successfully parsed into a model instance.\nWhile this distinction may initially seem subtle, it holds practical significance.\nIn some cases, “validation” goes beyond just model creation, and can include the copying and coercion of data.\nThis can involve copying arguments passed to the constructor in order to perform coercion to a new type\nwithout mutating the original input data. For a more in-depth understanding of the implications for your usage,\nrefer to the Data Conversion and Attribute Copies sections below.\nIn essence, Pydantic’s primary goal is to assure that the resulting structure post-processing (termed “validation”)",
+    "section_path": "validation",
+    "token_estimate": 192,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0013",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 13,
+    "text": "[Section: validation]\nprecisely conforms to the applied type hints. Given the widespread adoption of “validation” as the colloquial term\nfor this process, we will consistently use it in our documentation.\nWhile the terms “parse” and “validation” were previously used interchangeably, moving forward, we aim to exclusively employ “validate”,\nwith “parse” reserved specifically for discussions related to JSON parsing.",
+    "section_path": "validation",
+    "token_estimate": 84,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0014",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 14,
+    "text": "[Section: Basic model usage]\nNote\nPydantic relies heavily on the existing Python typing constructs to define models. If you are not familiar with those, the following resources\ncan be useful:\n\nThe Type System Guides\n\nThe mypy documentation\n\n from pydantic import BaseModel, ConfigDict\n\nclass User(BaseModel):\n id: int\n name: str = 'Jane Doe'\n\n model_config = ConfigDict(str_max_length=10) # (1)\n Pydantic models support a variety of configuration values\n(see here for the available configuration values).",
+    "section_path": "Basic model usage",
+    "token_estimate": 112,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0015",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 15,
+    "text": "[Section: 4 Validators]\nURL: https://docs.pydantic.dev/latest/concepts/validators/\n\nIn addition to Pydantic’s built-in validation capabilities,\nyou can leverage custom validators at the field and model levels to enforce more complex constraints\nand ensure the integrity of your data.\n\nTip\nWant to quickly jump to the relevant validator section?\n\nField validators\n\nfield after validators\n\nfield before validators\n\nfield plain validators\n\nfield wrap validators\n\nModel validators\n\nmodel before validators\n\nmodel after validators\n\nmodel wrap validators",
+    "section_path": "4 Validators",
+    "token_estimate": 104,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0016",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 16,
+    "text": "[Section: Field validators]\nAPI Documentation pydantic.functional_validators.WrapValidator\n\npydantic.functional_validators.PlainValidator\n\npydantic.functional_validators.BeforeValidator\n\npydantic.functional_validators.AfterValidator\n\npydantic.functional_validators.field_validator\n\n \nIn its simplest form, a field validator is a callable taking the value to be validated as an argument and\nreturning the validated value. The callable can perform checks for specific conditions (see\nraising validation errors) and make changes to the validated value (coercion or mutation).\n\nFour different types of validators can be used. They can all be defined using the\nannotated pattern or using the\n@field_validator decorator, applied on a class method:\n\nAfter validators: run after Pydantic’s internal validation. They are generally more type safe and thus easier to implement.",
+    "section_path": "Field validators",
+    "token_estimate": 171,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0017",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 17,
+    "text": "[Section: Field validators]\nAnnotated pattern \n Decorator \n \n Here is an example of a validator performing a validation check, and returning the value unchanged.\n from typing import Annotated\n\nfrom pydantic import AfterValidator, BaseModel, ValidationError\n\ndef is_even(value: int) -> int:\n if value % 2 == 1:\n raise ValueError(f'{value} is not an even number')\n return value # (1)\n\nclass Model(BaseModel):\n number: Annotated[int, AfterValidator(is_even)]\n\ntry:\n Model(number=1)\nexcept ValidationError as err:\n print(err)\n \"\"\"\n 1 validation error for Model\n number\n Value error, 1 is not an even number [type=value_error, input_value=1, input_type=int]\n \"\"\"\n Note that it is important to return the validated value.",
+    "section_path": "Field validators",
+    "token_estimate": 163,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0018",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 18,
+    "text": "[Section: 5 Fields]\nURL: https://docs.pydantic.dev/latest/concepts/fields/\n\nAPI Documentation pydantic.fields.Field\n\n \nIn this section, we will go through the available mechanisms to customize Pydantic model fields:\ndefault values, JSON Schema metadata,\nconstraints, etc.\n\nTo do so, the Field() function is used a lot, and behaves the same way as\nthe standard library field() function for dataclasses – by assigning to the\nannotated attribute:\n\nfrom pydantic import BaseModel, Field\n\nclass Model(BaseModel):\n name: str = Field(frozen=True)\n\nNote\nEven though name is assigned a value, it is still required and has no default value. If you want\nto emphasize on the fact that a value must be provided, you can use the ellipsis:\nclass Model(BaseModel):\n name: str = Field(..., frozen=True)\n\nHowever, its usage is discouraged as it doesn’t play well with static type checkers.",
+    "section_path": "5 Fields",
+    "token_estimate": 199,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0019",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 19,
+    "text": "[Section: The annotated pattern]\nTo apply constraints or attach Field() functions to a model field, Pydantic\nalso supports the Annotated typing construct to attach metadata to an annotation:\n\nfrom typing import Annotated\n\nfrom pydantic import BaseModel, Field, WithJsonSchema\n\nclass Model(BaseModel):\n name: Annotated[str, Field(strict=True), WithJsonSchema({'extra': 'data'})]\n\nAs far as static type checkers are concerned, name is still typed as str, but Pydantic leverages\nthe available metadata to add validation logic, type constraints, etc.\n\nUsing this pattern has some advantages:\n\nUsing the f: <type> = Field(...) form can be confusing and might trick users into thinking f\nhas a default value, while in reality it is still required.\n\nYou can provide an arbitrary amount of metadata elements for a field. As shown in the example above,\nthe Field() function only supports a limited set of constraints/metadata,\nand you may have to use different Pydantic utilities such as WithJsonSchema\nin some cases.",
+    "section_path": "The annotated pattern",
+    "token_estimate": 216,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0020",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 20,
+    "text": "[Section: The annotated pattern]\nTypes can be made reusable (see the documentation on custom types\nusing this pattern).\n\nHowever, note that certain arguments to the Field() function (namely, default,\ndefault_factory, and alias) are taken into account by static type checkers to synthesize a correct\n__init__() method. The annotated pattern is not understood by them, so you should use the normal\nassignment form instead.\n\nTip\nThe annotated pattern can also be used to add metadata to specific parts of the type. For instance,\nvalidation constraints can be added this way:\nfrom typing import Annotated\n\nfrom pydantic import BaseModel, Field\n\nclass Model(BaseModel):\n int_list: list[Annotated[int, Field(gt=0)]]",
+    "section_path": "The annotated pattern",
+    "token_estimate": 152,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0021",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 21,
+    "text": "[Section: Invalid: [-1, 2]]\nBe careful not mixing field and type metadata:\n class Model(BaseModel):\n field_bad: Annotated[int, Field(deprecated=True)] | None = None # (1)\n field_ok: Annotated[int | None, Field(deprecated=True)] = None # (2)\n The Field() function is applied to int type, hence the\ndeprecated flag won't have any effect. While this may be confusing given that the name of\nthe Field() function would imply it should apply to the field,\nthe API was designed when this function was the only way to provide metadata. You can\nalternatively make use of the annotated_types\nlibrary which is now supported by Pydantic.\n\n \n The Field() function is applied to the \"top-level\" union type,\nhence the deprecated flag will be applied to the field.",
+    "section_path": "Invalid: [-1, 2]",
+    "token_estimate": 175,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0022",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 22,
+    "text": "[Section: 6 Serialization]\nURL: https://docs.pydantic.dev/latest/concepts/serialization/\n\nBeyond accessing model attributes directly via their field names (e.g. model.foobar), models can be converted, dumped,\nserialized, and exported in a number of ways. Serialization can be customized for the whole model, or on a per-field\nor per-type basis.",
+    "section_path": "6 Serialization",
+    "token_estimate": 76,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0023",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 23,
+    "text": "[Section: 6 Serialization]\nSerialize versus dump Pydantic uses the terms “serialize” and “dump” interchangeably. Both refer to the process of converting a model to a\ndictionary or JSON-encoded string.\nOutside of Pydantic, the word “serialize” usually refers to converting in-memory data into a string or bytes.\nHowever, in the context of Pydantic, there is a very close relationship between converting an object from a more\nstructured form — such as a Pydantic model, a dataclass, etc. — into a less structured form comprised of\nPython built-ins such as dict.\nWhile we could (and on occasion, do) distinguish between these scenarios by using the word “dump” when converting to\nprimitives and “serialize” when converting to string, for practical purposes, we frequently use the word “serialize”\nto refer to both of these situations, even though it does not always imply conversion to a string or bytes.\n \nTip\nWant to quickly jump to the relevant serializer section?\n\nField serializer\n\nfield plain serializer",
+    "section_path": "6 Serialization",
+    "token_estimate": 214,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0024",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 24,
+    "text": "[Section: 6 Serialization]\nfield wrap serializer\n\nModel serializer\n\nmodel plain serializer\n\nmodel wrap serializer",
+    "section_path": "6 Serialization",
+    "token_estimate": 21,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0025",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 25,
+    "text": "[Section: Serializing data]\nPydantic allows models (and any other type using type adapters) to be serialized in two modes:\nPython and JSON. The Python output may contain non-JSON serializable data (although this\ncan be emulated).",
+    "section_path": "Serializing data",
+    "token_estimate": 52,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0026",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 26,
+    "text": "[Section: Python mode]\nWhen using the Python mode, Pydantic models (and model-like types such as dataclasses) will be (recursively) converted to dictionaries. This is achievable by using the model_dump() method:\n With the exception of root models, where the root value is dumped directly.",
+    "section_path": "Python mode",
+    "token_estimate": 62,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0027",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 27,
+    "text": "[Section: 7 Configuration]\nURL: https://docs.pydantic.dev/latest/concepts/config/\n\nThe behaviour of Pydantic can be controlled via a variety of configuration values, documented\non the ConfigDict class. This page describes how configuration can be\nspecified for Pydantic’s supported types.",
+    "section_path": "7 Configuration",
+    "token_estimate": 62,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0028",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 28,
+    "text": "[Section: Configuration on Pydantic models]\nOn Pydantic models, configuration can be specified in two ways:\n\nUsing the model_config class attribute:\n\n from pydantic import BaseModel, ConfigDict, ValidationError\n\nclass Model(BaseModel):\n model_config = ConfigDict(str_max_length=5) # (1)\n\n v: str\n\ntry:\n m = Model(v='abcdef')\nexcept ValidationError as e:\n print(e)\n \"\"\"\n 1 validation error for Model\n v\n String should have at most 5 characters [type=string_too_long, input_value='abcdef', input_type=str]\n \"\"\"\n A plain dictionary (i.e. {'str_max_length': 5}) can also be used.",
+    "section_path": "Configuration on Pydantic models",
+    "token_estimate": 140,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0029",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 29,
+    "text": "[Section: 8 Migration Guide]\nURL: https://docs.pydantic.dev/latest/migration/\n\nPydantic V2 introduces a number of changes to the API, including some breaking changes.\n\nThis page provides a guide highlighting the most\nimportant changes to help you migrate your code from Pydantic V1 to Pydantic V2.",
+    "section_path": "8 Migration Guide",
+    "token_estimate": 70,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0030",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 30,
+    "text": "[Section: Install Pydantic V2]\nPydantic V2 is now the current production release of Pydantic.\nYou can install Pydantic V2 from PyPI:\n\nTerminalpip install -U pydantic\n\nIf you encounter any issues, please create an issue in GitHub using\nthe bug V2 label. This will help us to actively monitor and track errors, and to continue to improve the library’s\nperformance.\n\nIf you need to use latest Pydantic V1 for any reason, see the Continue using Pydantic V1 features section below for details on installation and imports from pydantic.v1.",
+    "section_path": "Install Pydantic V2",
+    "token_estimate": 129,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0031",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 31,
+    "text": "[Section: Code transformation tool]\nWe have created a tool to help you migrate your code. This tool is still in beta, but we hope it will help you to\nmigrate your code more quickly.\n\nYou can install the tool from PyPI:\n\nTerminalpip install bump-pydantic\n\nThe usage is simple. If your project structure is:\n\nrepo_folder\n\nmy_package\n\n<python source files> …\n\nThen you’ll want to do:\n\ncd /path/to/repo_folder\nbump-pydantic my_package\n\nSee more about it on the Bump Pydantic repository.",
+    "section_path": "Code transformation tool",
+    "token_estimate": 118,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0032",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 32,
+    "text": "[Section: Continue using Pydantic V1 features]\nPydantic V1 is still available when you need it, though we recommend migrating to\nPydantic V2 for its improvements and new features.\n\nIf you need to use latest Pydantic V1, you can install it with:\n\nTerminalpip install \"pydantic==1.*\"\n\nThe Pydantic V2 package also continues to provide access to the Pydantic V1 API\nby importing through pydantic.v1.\n\nFor example, you can use the BaseModel class from Pydantic V1 instead of the\nPydantic V2 pydantic.BaseModel class:\n\nfrom pydantic.v1 import BaseModel\n\nYou can also import functions that have been removed from Pydantic V2, such as lenient_isinstance:\n\nfrom pydantic.v1.utils import lenient_isinstance\n\nSee the Pydantic V1 documentation.",
+    "section_path": "Continue using Pydantic V1 features",
+    "token_estimate": 187,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0033",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 33,
+    "text": "[Section: Using Pydantic v1 features in a v1/v2 environment]\nAs of pydantic>=1.10.17, the pydantic.v1 namespace can be used within V1.\nThis makes it easier to migrate to V2, which also supports the pydantic.v1\nnamespace. In order to unpin a pydantic<2 dependency and continue using V1\nfeatures, take the following steps:\n\nReplace pydantic<2 with pydantic>=1.10.17\n\nFind and replace all occurrences of:\n\nfrom pydantic.<module> import <object>\n\nwith:\n\nfrom pydantic.v1.<module> import <object>\n\nHere’s how you can import pydantic’s v1 features based on your version of pydantic:\n\n pydantic>=1.10.17,<3 \n pydantic<3 \n \n As of v1.10.17 the .v1 namespace is available in V1, allowing imports as below:\nfrom pydantic.v1.fields import ModelField\n\n \n All versions of Pydantic V1 and V2 support the following import pattern, in case you don’t\nknow which version of Pydantic you are using:\ntry:\n from pydantic.v1.fields import ModelField\nexcept ImportError:\n from pydantic.fields import ModelField",
+    "section_path": "Using Pydantic v1 features in a v1/v2 environment",
+    "token_estimate": 275,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0034",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 34,
+    "text": "[Section: Using Pydantic v1 features in a v1/v2 environment]\nNote\nWhen importing modules using pydantic>=1.10.17,<2 with the .v1 namespace\nthese modules will not be the same module as the same import without the .v1\nnamespace, but the symbols imported will be. For example pydantic.v1.fields is not pydantic.fields\nbut pydantic.v1.fields.ModelField is pydantic.fields.ModelField. Luckily, this is not likely to be relevant\nin the vast majority of cases. It’s just an unfortunate consequence of providing a smoother migration experience.",
+    "section_path": "Using Pydantic v1 features in a v1/v2 environment",
+    "token_estimate": 131,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0035",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 35,
+    "text": "[Section: Migration guide]\nThe following sections provide details on the most important changes in Pydantic V2.",
+    "section_path": "Migration guide",
+    "token_estimate": 23,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0036",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 36,
+    "text": "[Section: Changes to pydantic.BaseModel]\nVarious method names have been changed; all non-deprecated BaseModel methods now have names matching either the\nformat model_.* or __.*pydantic.*__. Where possible, we have retained the deprecated methods with their old names\nto help ease migration, but calling them will emit DeprecationWarnings.\n\nPydantic V1Pydantic V2\n__fields__model_fields\n__private_attributes____pydantic_private__\n__validators____pydantic_validator__\nconstruct()model_construct()\ncopy()model_copy()\ndict()model_dump()\njson_schema()model_json_schema()\njson()model_dump_json()\nparse_obj()model_validate()\nupdate_forward_refs()model_rebuild()\n\nSome of the built-in data-loading functionality has been slated for removal. In particular,\nparse_raw and parse_file are now deprecated. In Pydantic V2, model_validate_json works like parse_raw. Otherwise, you should load the data and then pass it to model_validate.",
+    "section_path": "Changes to pydantic.BaseModel",
+    "token_estimate": 204,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0037",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 37,
+    "text": "[Section: Changes to pydantic.BaseModel]\nThe from_orm method has been deprecated; you can now just use model_validate (equivalent to parse_obj from\nPydantic V1) to achieve something similar, as long as you’ve set from_attributes=True in the model config.\n\nThe __eq__ method has changed for models.\n\nModels can only be equal to other BaseModel instances.\n\nFor two model instances to be equal, they must have the same:\n\nType (or, in the case of generic models, non-parametrized generic origin type)\n\nField values\n\nExtra values (only relevant when model_config['extra'] == 'allow')\n\nPrivate attribute values; models with different values of private attributes are no longer equal.\n\nModels are no longer equal to the dicts containing their data.\n\nNon-generic models of different types are never equal.\n\nGeneric models with different origin types are never equal. We don’t require exact type equality so that,\nfor example, instances of MyGenericModel[Any] could be equal to instances of MyGenericModel[int].",
+    "section_path": "Changes to pydantic.BaseModel",
+    "token_estimate": 210,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0038",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 38,
+    "text": "[Section: Changes to pydantic.BaseModel]\nWe have replaced the use of the __root__ field to specify a “custom root model” with a new type called\nRootModel which is intended to replace the functionality of\nusing a field called __root__ in Pydantic V1. Note, RootModel types no longer support the arbitrary_types_allowed\nconfig setting. See this issue comment for an explanation.\n\nWe have significantly expanded Pydantic’s capabilities related to customizing serialization. In particular, we have\nadded the @field_serializer,\n@model_serializer, and\n@computed_field decorators, which each address various\nshortcomings from Pydantic V1.\n\nSee Custom serializers for the usage docs of these new decorators.\n\nDue to performance overhead and implementation complexity, we have now deprecated support for specifying\njson_encoders in the model config. This functionality was originally added for the purpose of achieving custom\nserialization logic, and we think the new serialization decorators are a better choice in most common scenarios.",
+    "section_path": "Changes to pydantic.BaseModel",
+    "token_estimate": 204,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0039",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 39,
+    "text": "[Section: Changes to pydantic.BaseModel]\nWe have changed the behavior related to serializing subclasses of models when they occur as nested fields in a parent\nmodel. In V1, we would always include all fields from the subclass instance. In V2, when we dump a model, we only\ninclude the fields that are defined on the annotated type of the field. This helps prevent some accidental security\nbugs. You can read more about this (including how to opt out of this behavior) in the\nrelevant section of the model exporting docs.\n\nGetterDict has been removed as it was just an implementation detail of orm_mode, which has been removed.\n\nIn many cases, arguments passed to the constructor will be copied in order to perform validation and, where necessary, coercion\n(see the documentation).\nThis is notable in the case of passing mutable objects as arguments to a constructor.",
+    "section_path": "Changes to pydantic.BaseModel",
+    "token_estimate": 179,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0040",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 40,
+    "text": "[Section: Changes to pydantic.BaseModel]\nThe .json() method is deprecated, and attempting to use this deprecated method with arguments such as\nindent or ensure_ascii may lead to confusing errors. For best results, switch to V2’s equivalent, model_dump_json().\nIf you’d still like to use said arguments, you can use this workaround.\n\nJSON serialization of non-string key values is generally done with str(key), leading to some changes in behavior such as the following:\n\nfrom pydantic import BaseModel as V2BaseModel\nfrom pydantic.v1 import BaseModel as V1BaseModel\n\nclass V1Model(V1BaseModel):\n a: dict[str | None, int]\n\nclass V2Model(V2BaseModel):\n a: dict[str | None, int]\n\nv1_model = V1Model(a={None: 123})\nv2_model = V2Model(a={None: 123})",
+    "section_path": "Changes to pydantic.BaseModel",
+    "token_estimate": 187,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0041",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 41,
+    "text": "[Section: V1]\nprint(v1_model.json())\n#> {\"a\": {\"null\": 123}}",
+    "section_path": "V1",
+    "token_estimate": 23,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0042",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 42,
+    "text": "[Section: V2]\nprint(v2_model.model_dump_json())\n#> {\"a\":{\"None\":123}}\n\nmodel_dump_json() results are compacted in order to save space, and don’t always exactly match that of json.dumps() output.\nThat being said, you can easily modify the separators used in json.dumps() results in order to align the two outputs:\n\nimport json\n\nfrom pydantic import BaseModel as V2BaseModel\nfrom pydantic.v1 import BaseModel as V1BaseModel\n\nclass V1Model(V1BaseModel):\n a: list[str]\n\nclass V2Model(V2BaseModel):\n a: list[str]\n\nv1_model = V1Model(a=['fancy', 'sushi'])\nv2_model = V2Model(a=['fancy', 'sushi'])",
+    "section_path": "V2",
+    "token_estimate": 163,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0043",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 43,
+    "text": "[Section: V1]\nprint(v1_model.json())\n#> {\"a\": [\"fancy\", \"sushi\"]}",
+    "section_path": "V1",
+    "token_estimate": 25,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0044",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 44,
+    "text": "[Section: V2]\nprint(v2_model.model_dump_json())\n#> {\"a\":[\"fancy\",\"sushi\"]}",
+    "section_path": "V2",
+    "token_estimate": 25,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0045",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 45,
+    "text": "[Section: Plain json.dumps]\nprint(json.dumps(v2_model.model_dump()))\n#> {\"a\": [\"fancy\", \"sushi\"]}",
+    "section_path": "Plain json.dumps",
+    "token_estimate": 29,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0046",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 46,
+    "text": "[Section: Modified json.dumps]\nprint(json.dumps(v2_model.model_dump(), separators=(',', ':')))\n#> {\"a\":[\"fancy\",\"sushi\"]}",
+    "section_path": "Modified json.dumps",
+    "token_estimate": 32,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0047",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 47,
+    "text": "[Section: Changes to pydantic.generics.GenericModel]\nThe pydantic.generics.GenericModel class is no longer necessary, and has been removed. Instead, you can now\ncreate generic BaseModel subclasses by just adding Generic as a parent class on a BaseModel subclass directly.\nThis looks like class MyGenericModel(BaseModel, Generic[T]): ....\n\nMixing of V1 and V2 models is not supported which means that type parameters of such generic BaseModel (V2)\ncannot be V1 models.\n\nWhile it may not raise an error, we strongly advise against using parametrized generics in isinstance checks.\n\nFor example, you should not do isinstance(my_model, MyGenericModel[int]).\nHowever, it is fine to do isinstance(my_model, MyGenericModel). (Note that for standard generics, it would raise\nan error to do a subclass check with a parameterized generic.)",
+    "section_path": "Changes to pydantic.generics.GenericModel",
+    "token_estimate": 177,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0048",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 48,
+    "text": "[Section: Changes to pydantic.generics.GenericModel]\nIf you need to perform isinstance checks against parametrized generics, you can do this by subclassing the\nparametrized generic class. This looks like class MyIntModel(MyGenericModel[int]): ... and\nisinstance(my_model, MyIntModel).\n\nFind more information in the Generic models documentation.",
+    "section_path": "Changes to pydantic.generics.GenericModel",
+    "token_estimate": 74,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0049",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 49,
+    "text": "[Section: Changes to pydantic.Field]\nField no longer supports arbitrary keyword arguments to be added to the JSON schema. Instead, any extra\ndata you want to add to the JSON schema should be passed as a dictionary to the json_schema_extra keyword argument.\n\nIn Pydantic V1, the alias property returns the field’s name when no alias is set.\nIn Pydantic V2, this behavior has changed to return None when no alias is set.\n\nThe following properties have been removed from or changed in Field:\n\nconst\n\nmin_items (use min_length instead)\n\nmax_items (use max_length instead)\n\nunique_items\n\nallow_mutation (use frozen instead)\n\nregex (use pattern instead)\n\nfinal (use the typing.Final type hint instead)",
+    "section_path": "Changes to pydantic.Field",
+    "token_estimate": 152,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0050",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 50,
+    "text": "[Section: Changes to pydantic.Field]\nField constraints are no longer automatically pushed down to the parameters of generics. For example, you can no longer validate every element of a list matches a regex by providing my_list: list[str] = Field(pattern=\".*\"). Instead, use typing.Annotated to provide an annotation on the str itself: my_list: list[Annotated[str, Field(pattern=\".*\")]]",
+    "section_path": "Changes to pydantic.Field",
+    "token_estimate": 84,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0051",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 51,
+    "text": "[Section: Changes to dataclasses]\nPydantic dataclasses continue to be useful for enabling the data validation on standard\ndataclasses without having to subclass BaseModel. Pydantic V2 introduces the following changes to this dataclass behavior:\n\nWhen used as fields, dataclasses (Pydantic or vanilla) no longer accept tuples as validation inputs; dicts should be\nused instead.\n\nThe __post_init__ in Pydantic dataclasses will now be called after validation, rather than before.\n\nAs a result, the __post_init_post_parse__ method would have become redundant, so has been removed.\n\nPydantic no longer supports extra='allow' for Pydantic dataclasses, where extra fields passed to the initializer would be\nstored as extra attributes on the dataclass. extra='ignore' is still supported for the purpose of ignoring\nunexpected fields while parsing data, they just won’t be stored on the instance.",
+    "section_path": "Changes to dataclasses",
+    "token_estimate": 186,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0052",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 52,
+    "text": "[Section: Changes to dataclasses]\nPydantic dataclasses no longer have an attribute __pydantic_model__, and no longer use an underlying BaseModel\nto perform validation or provide other functionality.\n\nTo perform validation, generate a JSON schema, or make use of\nany other functionality that may have required __pydantic_model__ in V1, you should now wrap the dataclass\nwith a TypeAdapter (discussed more below) and\nmake use of its methods.\n\nIn Pydantic V1, if you used a vanilla (i.e., non-Pydantic) dataclass as a field, the config of the parent type would\nbe used as though it was the config for the dataclass itself as well. In Pydantic V2, this is no longer the case.\n\nIn Pydantic V2, to override the config (like you would with model_config on a BaseModel),\nyou can use the config parameter on the @dataclass decorator.\nSee Dataclass Config for examples.",
+    "section_path": "Changes to dataclasses",
+    "token_estimate": 204,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0053",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 53,
+    "text": "[Section: Changes to config]\nIn Pydantic V2, to specify config on a model, you should set a class attribute called model_config to be a dict\nwith the key/value pairs you want to be used as the config. The Pydantic V1 behavior to create a class called Config\nin the namespace of the parent BaseModel subclass is now deprecated.\n\nWhen subclassing a model, the model_config attribute is inherited. This is helpful in the case where you’d like to use\na base class with a given configuration for many models. Note, if you inherit from multiple BaseModel subclasses,\nlike class MyModel(Model1, Model2), the non-default settings in the model_config attribute from the two models\nwill be merged, and for any settings defined in both, those from Model2 will override those from Model1.\n\nThe following config settings have been removed:\n\nallow_mutation — this has been removed. You should be able to use frozen equivalently (inverse of current use).\n\nerror_msg_templates",
+    "section_path": "Changes to config",
+    "token_estimate": 204,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0054",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 54,
+    "text": "[Section: Changes to config]\nfields — this was the source of various bugs, so has been removed.\nYou should be able to use Annotated on fields to modify them as desired.\n\ngetter_dict — orm_mode has been removed, and this implementation detail is no longer necessary.\n\nsmart_union - the default union_mode in Pydantic V2 is 'smart'.\n\nunderscore_attrs_are_private — the Pydantic V2 behavior is now the same as if this was always set\nto True in Pydantic V1.\n\njson_loads\n\njson_dumps\n\ncopy_on_model_validation\n\npost_init_call\n\nThe following config settings have been renamed:\n\nallow_population_by_field_name → populate_by_name (or validate_by_name starting in v2.11)\n\nanystr_lower → str_to_lower\n\nanystr_strip_whitespace → str_strip_whitespace\n\nanystr_upper → str_to_upper\n\nkeep_untouched → ignored_types\n\nmax_anystr_length → str_max_length\n\nmin_anystr_length → str_min_length\n\norm_mode → from_attributes\n\nschema_extra → json_schema_extra\n\nvalidate_all → validate_default\n\nSee the ConfigDict API reference for more details.",
+    "section_path": "Changes to config",
+    "token_estimate": 231,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0055",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 55,
+    "text": "[Section: Changes to validators]\n@validator and @root_validator are deprecated\n\n@validator has been deprecated, and should be replaced with @field_validator, which provides various new features\nand improvements.\n\nThe new @field_validator decorator does not have the each_item keyword argument; validators you want to\napply to items within a generic container should be added by annotating the type argument. See\nvalidators in Annotated metadata for details.\nThis looks like list[Annotated[int, Field(ge=0)]]\n\nEven if you keep using the deprecated @validator decorator, you can no longer add the field or\nconfig arguments to the signature of validator functions. If you need access to these, you’ll need\nto migrate to @field_validator — see the next section\nfor more details.",
+    "section_path": "Changes to validators",
+    "token_estimate": 159,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0056",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 56,
+    "text": "[Section: Changes to validators]\nIf you use the always=True keyword argument to a validator function, note that standard validators\nfor the annotated type will also be applied even to defaults, not just the custom validators. For\nexample, despite the fact that the validator below will never error, the following code raises a ValidationError:\n\nNote\nTo avoid this, you can use the validate_default argument in the Field function. When set to True, it mimics the behavior of always=True in Pydantic v1. However, the new way of using validate_default is encouraged as it provides more flexibility and control.\n\nfrom pydantic import BaseModel, validator\n\nclass Model(BaseModel):\n x: str = 1\n\n @validator('x', always=True)\n @classmethod\n def validate_x(cls, v):\n return v\n\nModel()\n\n@root_validator has been deprecated, and should be replaced with\n@model_validator, which also provides new features and improvements.\nBe aware that the allowed signatures have changed (see the relevant documentation).",
+    "section_path": "Changes to validators",
+    "token_estimate": 205,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0057",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 57,
+    "text": "[Section: Changes to validators]\nUnder some circumstances (such as assignment when model_config['validate_assignment'] is True),\nthe @model_validator decorator will receive an instance of the model, not a dict of values. You may\nneed to be careful to handle this case.\n\nEven if you keep using the deprecated @root_validator decorator, due to refactors in validation logic,\nyou can no longer run with skip_on_failure=False (which is the default value of this keyword argument,\nso must be set explicitly to True).\n\nChanges to @validator’s allowed signatures\n\nIn Pydantic V1, functions wrapped by @validator could receive keyword arguments with metadata about what was\nbeing validated. Some of these arguments have been removed from @field_validator in Pydantic V2:\n\nconfig: Pydantic V2’s config is now a dictionary instead of a class, which means this argument is no longer\nbackwards compatible. If you need to access the configuration you should migrate to @field_validator and use\ninfo.config.",
+    "section_path": "Changes to validators",
+    "token_estimate": 205,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0058",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 58,
+    "text": "[Section: Changes to validators]\nfield: this argument used to be a ModelField object, which was a quasi-internal class that no longer exists\nin Pydantic V2. Most of this information can still be accessed by using the field name from info.field_name\nto index into cls.model_fields\n\nfrom pydantic import BaseModel, ValidationInfo, field_validator\n\nclass Model(BaseModel):\n x: int\n\n @field_validator('x')\n def val_x(cls, v: int, info: ValidationInfo) -> int:\n assert info.config is not None\n print(info.config.get('title'))\n #> Model\n print(cls.model_fields[info.field_name].is_required())\n #> True\n return v\n\nModel(x=1)\n\nTypeError is no longer converted to ValidationError in validators",
+    "section_path": "Changes to validators",
+    "token_estimate": 159,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0059",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 59,
+    "text": "[Section: Changes to validators]\nPreviously, when raising a TypeError within a validator function, that error would be wrapped into a ValidationError\nand, in some cases (such as with FastAPI), these errors might be displayed to end users. This led to a variety of\nundesirable behavior — for example, calling a function with the wrong signature might produce a user-facing\nValidationError.\n\nHowever, in Pydantic V2, when a TypeError is raised in a validator, it is no longer converted into a\nValidationError:\n\nimport pytest\n\nfrom pydantic import BaseModel, field_validator\n\nclass Model(BaseModel):\n x: int\n\n @field_validator('x')\n def val_x(cls, v: int) -> int:\n return str.lower(v) # raises a TypeError\n\nwith pytest.raises(TypeError):\n Model(x=1)\n\nThis applies to all validation decorators.\n\nValidator behavior changes\n\nPydantic V2 includes some changes to type coercion. For example:\n\ncoercing int, float, and Decimal values to strings is now optional and disabled by default, see\nCoerce Numbers to Strings.",
+    "section_path": "Changes to validators",
+    "token_estimate": 220,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0060",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 60,
+    "text": "[Section: Changes to validators]\niterable of pairs is no longer coerced to a dict.\n\nSee the Conversion table for details on Pydantic V2 type coercion defaults.\n\nThe allow_reuse keyword argument is no longer necessary\n\nPreviously, Pydantic tracked “reused” functions in decorators as this was a common source of mistakes.\nWe did this by comparing the function’s fully qualified name (module name + function name), which could result in false\npositives. The allow_reuse keyword argument could be used to disable this when it was intentional.\n\nOur approach to detecting repeatedly defined functions has been overhauled to only error for redefinition within a\nsingle class, reducing false positives and bringing the behavior more in line with the errors that type checkers\nand linters would give for defining a method with the same name multiple times in a single class definition.",
+    "section_path": "Changes to validators",
+    "token_estimate": 176,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0061",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 61,
+    "text": "[Section: Changes to validators]\nIn nearly all cases, if you were using allow_reuse=True, you should be able to simply delete that keyword argument and\nhave things keep working as expected.\n\n@validate_arguments has been renamed to @validate_call\n\nIn Pydantic V2, the @validate_arguments decorator has been renamed to @validate_call.\n\nIn Pydantic V1, the decorated function had various attributes added, such as raw_function, and validate\n(which could be used to validate arguments without actually calling the decorated function). Due to limited use of\nthese attributes, and performance-oriented changes in implementation, we have not preserved this functionality in\n@validate_call.",
+    "section_path": "Changes to validators",
+    "token_estimate": 136,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0062",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 62,
+    "text": "[Section: Input types are not preserved]\nIn Pydantic V1 we made great efforts to preserve the types of all field inputs for generic collections when they were\nproper subtypes of the field annotations. For example, given the annotation Mapping[str, int] if you passed in a\ncollection.Counter() you’d get a collection.Counter() as the value.\n\nSupporting this behavior in V2 would have negative performance implications for the general case\n(we’d have to check types every time) and would add a lot of complexity to validation. Further, even in V1 this behavior\nwas inconsistent and partially broken: it did not work for many types (str, UUID, etc.), and for generic\ncollections it’s impossible to re-build the original input correctly without a lot of special casing\n(consider ChainMap; rebuilding the input is necessary because we need to replace values after validation, e.g.\nif coercing strings to ints).",
+    "section_path": "Input types are not preserved",
+    "token_estimate": 190,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0063",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 63,
+    "text": "[Section: Input types are not preserved]\nIn Pydantic V2 we no longer attempt to preserve the input type in all cases; instead, we only promise that the output\ntype will match the type annotations.\n\nGoing back to the Mapping example, we promise the output will be a valid Mapping, and in practice it will be a\nplain dict:\n\nfrom collections.abc import Mapping\n\nfrom pydantic import TypeAdapter\n\nclass MyDict(dict):\n pass\n\nta = TypeAdapter(Mapping[str, int])\nv = ta.validate_python(MyDict())\nprint(type(v))\n#> <class 'dict'>\n\nIf you want the output type to be a specific type, consider annotating it as such or implementing a custom validator:\n\nfrom collections.abc import Mapping\nfrom typing import Annotated, Any, TypeVar\n\nfrom pydantic import (\n TypeAdapter,\n ValidationInfo,\n ValidatorFunctionWrapHandler,\n WrapValidator,\n)\n\ndef restore_input_type(\n value: Any, handler: ValidatorFunctionWrapHandler, _info: ValidationInfo\n) -> Any:\n return type(value)(handler(value))",
+    "section_path": "Input types are not preserved",
+    "token_estimate": 219,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0064",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 64,
+    "text": "[Section: Input types are not preserved]\nT = TypeVar('T')\nPreserveType = Annotated[T, WrapValidator(restore_input_type)]\n\nta = TypeAdapter(PreserveType[Mapping[str, int]])\n\nclass MyDict(dict):\n pass\n\nv = ta.validate_python(MyDict())\nassert type(v) is MyDict\n\nWhile we don’t promise to preserve input types everywhere, we do preserve them for subclasses of BaseModel,\nand for dataclasses:\n\nimport pydantic.dataclasses\nfrom pydantic import BaseModel\n\nclass InnerModel(BaseModel):\n x: int\n\nclass OuterModel(BaseModel):\n inner: InnerModel\n\nclass SubInnerModel(InnerModel):\n y: int\n\nm = OuterModel(inner=SubInnerModel(x=1, y=2))\nprint(m)\n#> inner=SubInnerModel(x=1, y=2)\n\n@pydantic.dataclasses.dataclass\nclass InnerDataclass:\n x: int\n\n@pydantic.dataclasses.dataclass\nclass SubInnerDataclass(InnerDataclass):\n y: int\n\n@pydantic.dataclasses.dataclass\nclass OuterDataclass:\n inner: InnerDataclass\n\nd = OuterDataclass(inner=SubInnerDataclass(x=1, y=2))\nprint(d)\n#> OuterDataclass(inner=SubInnerDataclass(x=1, y=2))",
+    "section_path": "Input types are not preserved",
+    "token_estimate": 276,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0065",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 65,
+    "text": "[Section: Changes to Handling of Standard Types]\nDicts\n\nIterables of pairs (which include empty iterables) no longer pass validation for fields of type dict.\n\nUnions\n\nWhile union types will still attempt validation of each choice from left to right, they now preserve the type of the\ninput whenever possible, even if the correct type is not the first choice for which the input would pass validation.\nAs a demonstration, consider the following example:\n\nfrom pydantic import BaseModel\n\nclass Model(BaseModel):\n x: int | str\n\nprint(Model(x='1'))\n#> x='1'\n\nIn Pydantic V1, the printed result would have been x=1, since the value would pass validation as an int.\nIn Pydantic V2, we recognize that the value is an instance of one of the cases and short-circuit the standard union validation.\n\nTo revert to the non-short-circuiting left-to-right behavior of V1, annotate the union with Field(union_mode='left_to_right').\nSee Union Mode for more details.\n\nRequired, optional, and nullable fields",
+    "section_path": "Changes to Handling of Standard Types",
+    "token_estimate": 221,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0066",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 66,
+    "text": "[Section: Changes to Handling of Standard Types]\nPydantic V2 changes some of the logic for specifying whether a field annotated as Optional is required\n(i.e., has no default value) or not (i.e., has a default value of None or any other value of the corresponding type), and now more closely matches the\nbehavior of dataclasses. Similarly, fields annotated as Any no longer have a default value of None.\n\nThe following table describes the behavior of field annotations in V2:\n\nStateField Definition\nRequired, cannot be Nonef1: str\nNot required, cannot be None, is 'abc' by defaultf2: str = 'abc'\nRequired, can be Nonef3: Optional[str]\nNot required, can be None, is None by defaultf4: Optional[str] = None\nNot required, can be None, is 'abc' by defaultf5: Optional[str] = 'abc'\nRequired, can be any type (including None)f6: Any\nNot required, can be any type (including None)f7: Any = None",
+    "section_path": "Changes to Handling of Standard Types",
+    "token_estimate": 219,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0067",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 67,
+    "text": "[Section: Changes to Handling of Standard Types]\nNote\nA field annotated as typing.Optional[T] will be required, and will allow for a value of None.\nIt does not mean that the field has a default value of None. (This is a breaking change from V1.)\n\nNote\nAny default value if provided makes a field not required.\n\nHere is a code example demonstrating the above:\n\nfrom typing import Optional\n\nfrom pydantic import BaseModel, ValidationError\n\nclass Foo(BaseModel):\n f1: str # required, cannot be None\n f2: Optional[str] # required, can be None - same as str | None\n f3: Optional[str] = None # not required, can be None\n f4: str = 'Foobar' # not required, but cannot be None\n\ntry:\n Foo(f1=None, f2=None, f4='b')\nexcept ValidationError as e:\n print(e)\n \"\"\"\n 1 validation error for Foo\n f1\n Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n \"\"\"\n\nPatterns / regex on strings",
+    "section_path": "Changes to Handling of Standard Types",
+    "token_estimate": 224,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0068",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 68,
+    "text": "[Section: Changes to Handling of Standard Types]\nPydantic V1 used Python’s regex library. Pydantic V2 uses the Rust regex crate.\nThis crate is not just a “Rust version of regular expressions”, it’s a completely different approach to regular expressions.\nIn particular, it promises linear time searching of strings in exchange for dropping a couple of features (namely look arounds and backreferences).\nWe believe this is a tradeoff worth making, in particular because Pydantic is used to validate untrusted input where ensuring things don’t accidentally run in exponential time depending on the untrusted input is important.\nOn the flipside, for anyone not using these features complex regex validation should be orders of magnitude faster because it’s done in Rust and in linear time.\n\nIf you still want to use Python’s regex library, you can use the regex_engine config setting.",
+    "section_path": "Changes to Handling of Standard Types",
+    "token_estimate": 177,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0069",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 69,
+    "text": "[Section: Type conversion from floats to integers]\nIn V1, whenever a field was annotated as int, any float value would be accepted, which could lead to a potential data\nloss if the float value contains a non-zero decimal part. In V2, type conversion from floats to integers is only allowed\nif the decimal part is zero:\n\nfrom pydantic import BaseModel, ValidationError\n\nclass Model(BaseModel):\n x: int\n\nprint(Model(x=10.0))\n#> x=10\ntry:\n Model(x=10.2)\nexcept ValidationError as err:\n print(err)\n \"\"\"\n 1 validation error for Model\n x\n Input should be a valid integer, got a number with a fractional part [type=int_from_float, input_value=10.2, input_type=float]\n \"\"\"",
+    "section_path": "Type conversion from floats to integers",
+    "token_estimate": 161,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0070",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 70,
+    "text": "[Section: Introduction of TypeAdapter]\nPydantic V1 had weak support for validating or serializing non-BaseModel types.\n\nTo work with them, you had to either create a “root” model or use the utility functions in pydantic.tools\n(namely, parse_obj_as and schema_of).\n\nIn Pydantic V2 this is a lot easier: the TypeAdapter class lets you create an object\nwith methods for validating, serializing, and producing JSON schemas for arbitrary types.\nThis serves as a complete replacement for parse_obj_as and schema_of (which are now deprecated),\nand also covers some of the use cases of “root” models. (RootModel,\ndiscussed above, covers the others.)\n\nfrom pydantic import TypeAdapter\n\nadapter = TypeAdapter(list[int])\nassert adapter.validate_python(['1', '2', '3']) == [1, 2, 3]\nprint(adapter.json_schema())\n#> {'items': {'type': 'integer'}, 'type': 'array'}\n\nDue to limitations of inferring generic types with common type checkers, to get proper typing in some scenarios, you\nmay need to explicitly specify the generic parameter:",
+    "section_path": "Introduction of TypeAdapter",
+    "token_estimate": 240,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0071",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 71,
+    "text": "[Section: Introduction of TypeAdapter]\nfrom pydantic import TypeAdapter\n\nadapter = TypeAdapter[str | int](str | int)\n...\n\nSee Type Adapter for more information.",
+    "section_path": "Introduction of TypeAdapter",
+    "token_estimate": 36,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0072",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 72,
+    "text": "[Section: Defining custom types]\nWe have completely overhauled the way custom types are defined in pydantic.\n\nWe have exposed hooks for generating both pydantic-core and JSON schemas, allowing you to get all the performance\nbenefits of Pydantic V2 even when using your own custom types.\n\nWe have also introduced ways to use typing.Annotated to add custom validation to your own types.\n\nThe main changes are:\n\n__get_validators__ should be replaced with __get_pydantic_core_schema__.\nSee Custom Data Types for more information.\n\n__modify_schema__ becomes __get_pydantic_json_schema__.\nSee JSON Schema Customization for more information.",
+    "section_path": "Defining custom types",
+    "token_estimate": 137,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0073",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 73,
+    "text": "[Section: Defining custom types]\nAdditionally, you can use typing.Annotated to modify or provide the __get_pydantic_core_schema__ and\n__get_pydantic_json_schema__ functions of a type by annotating it, rather than modifying the type itself.\nThis provides a powerful and flexible mechanism for integrating third-party types with Pydantic, and in some cases\nmay help you remove hacks from Pydantic V1 introduced to work around the limitations for custom types.\n\nSee Custom Data Types for more information.",
+    "section_path": "Defining custom types",
+    "token_estimate": 106,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0074",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 74,
+    "text": "[Section: Changes to JSON schema generation]\nWe received many requests over the years to make changes to the JSON schemas that pydantic generates.\n\nIn Pydantic V2, we have tried to address many of the common requests:\n\nThe JSON schema for Optional fields now indicates that the value null is allowed.\n\nThe Decimal type is now exposed in JSON schema (and serialized) as a string.\n\nThe JSON schema no longer preserves namedtuples as namedtuples.\n\nThe JSON schema we generate by default now targets draft 2020-12 (with some OpenAPI extensions).\n\nWhen they differ, you can now specify if you want the JSON schema representing the inputs to validation,\nor the outputs from serialization.\n\nHowever, there have been many reasonable requests over the years for changes which we have not chosen to implement.",
+    "section_path": "Changes to JSON schema generation",
+    "token_estimate": 162,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0075",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 75,
+    "text": "[Section: Changes to JSON schema generation]\nIn Pydantic V1, even if you were willing to implement changes yourself, it was very difficult because the JSON schema\ngeneration process involved various recursive function calls; to override one, you’d have to copy and modify the whole\nimplementation.\n\nIn Pydantic V2, one of our design goals was to make it easier to customize JSON schema generation. To this end, we have\nintroduced the class GenerateJsonSchema,\nwhich implements the translation of a type’s pydantic-core schema into\na JSON schema. By design, this class breaks the JSON schema generation process into smaller methods that can be\neasily overridden in subclasses to modify the “global” approach to generating JSON schema.",
+    "section_path": "Changes to JSON schema generation",
+    "token_estimate": 151,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0076",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 76,
+    "text": "[Section: Changes to JSON schema generation]\nThe various methods that can be used to produce JSON schema (such as BaseModel.model_json_schema or\nTypeAdapter.json_schema) accept a keyword argument schema_generator: type[GenerateJsonSchema] = GenerateJsonSchema,\nand you can pass your custom subclass to these methods in order to use your own approach to generating JSON schema.\n\nHopefully this means that if you disagree with any of the choices we’ve made, or if you are reliant on behaviors in\nPydantic V1 that have changed in Pydantic V2, you can use a custom schema_generator, modifying the\nGenerateJsonSchema class as necessary for your application.",
+    "section_path": "Changes to JSON schema generation",
+    "token_estimate": 135,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0077",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 77,
+    "text": "[Section: BaseSettings has moved to pydantic-settings]\nBaseSettings, the base object for Pydantic\nsettings management, has been moved to a separate package,\npydantic-settings.\n\nAlso, the parse_env_var classmethod has been removed. So, you need to\ncustomise settings sources\nto have your own parsing function.",
+    "section_path": "BaseSettings has moved to pydantic-settings",
+    "token_estimate": 70,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0078",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 78,
+    "text": "[Section: Color and Payment Card Numbers moved to pydantic-extra-types]\nThe following special-use types have been moved to the\nPydantic Extra Types package,\nwhich may be installed separately if needed.\n\nColor Types\n\nPayment Card Numbers",
+    "section_path": "Color and Payment Card Numbers moved to pydantic-extra-types",
+    "token_estimate": 48,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0079",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 79,
+    "text": "[Section: Url and Dsn types in pydantic.networks no longer inherit from str]\nIn Pydantic V1 the AnyUrl type inherited from str, and all the other\nUrl and Dsn types inherited from these. In Pydantic V2 these types are built on two new Url and MultiHostUrl\nclasses using Annotated.\n\nInheriting from str had upsides and downsides, and for V2 we decided it would be better to remove this. To use these\ntypes in APIs which expect str you’ll now need to convert them (with str(url)).\n\nPydantic V2 uses Rust’s Url crate for URL validation.\nSome of the URL validation differs slightly from the previous behavior in V1.\nOne notable difference is that the new Url types append slashes to the validated version if no path is included,\neven if a slash is not specified in the argument to a Url type constructor. See the example below for this behavior:\n\nfrom pydantic import AnyUrl",
+    "section_path": "Url and Dsn types in pydantic.networks no longer inherit from str",
+    "token_estimate": 202,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0080",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 80,
+    "text": "[Section: Url and Dsn types in pydantic.networks no longer inherit from str]\nassert str(AnyUrl(url='https://google.com')) == 'https://google.com/'\nassert str(AnyUrl(url='https://google.com/')) == 'https://google.com/'\nassert str(AnyUrl(url='https://google.com/api')) == 'https://google.com/api'\nassert str(AnyUrl(url='https://google.com/api/')) == 'https://google.com/api/'\n\nIf you still want to use the old behavior without the appended slash, take a look at this solution.",
+    "section_path": "Url and Dsn types in pydantic.networks no longer inherit from str",
+    "token_estimate": 123,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0081",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 81,
+    "text": "[Section: Constrained types]\nThe Constrained* classes were removed, and you should replace them by Annotated[<type>, Field(...)], for example:\n\nfrom pydantic import BaseModel, ConstrainedInt\n\nclass MyInt(ConstrainedInt):\n ge = 0\n\nclass Model(BaseModel):\n x: MyInt\n\n…becomes:\n\nfrom typing import Annotated\n\nfrom pydantic import BaseModel, Field\n\nMyInt = Annotated[int, Field(ge=0)]\n\nclass Model(BaseModel):\n x: MyInt\n\nRead more about it in the Composing types via Annotated\ndocs.\n\nFor ConstrainedStr you can use StringConstraints instead.",
+    "section_path": "Constrained types",
+    "token_estimate": 135,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0082",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 82,
+    "text": "[Section: Mypy plugins]\nPydantic V2 contains a mypy plugin in\npydantic.mypy.\n\nWhen using V1 features the\npydantic.v1.mypy plugin might need to also be enabled.\n\nTo configure the mypy plugins:\n\n mypy.ini \n pyproject.toml \n \n [mypy]\nplugins = pydantic.mypy, pydantic.v1.mypy # include `.v1.mypy` if required.\n\n \n [tool.mypy]\nplugins = [\n \"pydantic.mypy\",\n \"pydantic.v1.mypy\", # include `.v1.mypy` if required.\n]",
+    "section_path": "Mypy plugins",
+    "token_estimate": 130,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0083",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 83,
+    "text": "[Section: Other changes]\nDropped support for email-validator<2.0.0. Make sure to update\nusing pip install -U email-validator.",
+    "section_path": "Other changes",
+    "token_estimate": 32,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0084",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 84,
+    "text": "[Section: Moved in Pydantic V2]\nPydantic V1Pydantic V2\npydantic.BaseSettingspydantic_settings.BaseSettings\npydantic.colorpydantic_extra_types.color\npydantic.types.PaymentCardBrandpydantic_extra_types.PaymentCardBrand\npydantic.types.PaymentCardNumberpydantic_extra_types.PaymentCardNumber\npydantic.utils.version_infopydantic.version.version_info\npydantic.error_wrappers.ValidationErrorpydantic.ValidationError\npydantic.utils.to_camelpydantic.alias_generators.to_pascal\npydantic.utils.to_lower_camelpydantic.alias_generators.to_camel\npydantic.PyObjectpydantic.ImportString",
+    "section_path": "Moved in Pydantic V2",
+    "token_estimate": 146,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0085",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 85,
+    "text": "[Section: Deprecated and moved in Pydantic V2]\nPydantic V1Pydantic V2\npydantic.tools.schema_ofpydantic.deprecated.tools.schema_of\npydantic.tools.parse_obj_aspydantic.deprecated.tools.parse_obj_as\npydantic.tools.schema_json_ofpydantic.deprecated.tools.schema_json_of\npydantic.json.pydantic_encoderpydantic.deprecated.json.pydantic_encoder\npydantic.validate_argumentspydantic.deprecated.decorator.validate_arguments\npydantic.json.custom_pydantic_encoderpydantic.deprecated.json.custom_pydantic_encoder\npydantic.json.ENCODERS_BY_TYPEpydantic.deprecated.json.ENCODERS_BY_TYPE\npydantic.json.timedelta_isoformatpydantic.deprecated.json.timedelta_isoformat\npydantic.decorator.validate_argumentspydantic.deprecated.decorator.validate_arguments\npydantic.class_validators.validatorpydantic.deprecated.class_validators.validator\npydantic.class_validators.root_validatorpydantic.deprecated.class_validators.root_validator\npydantic.utils.deep_updatepydantic.v1.utils.deep_update\npydantic.utils.GetterDictpydantic.v1.utils.GetterDict",
+    "section_path": "Deprecated and moved in Pydantic V2",
+    "token_estimate": 250,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0086",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 86,
+    "text": "[Section: Deprecated and moved in Pydantic V2]\npydantic.utils.lenient_issubclasspydantic.v1.utils.lenient_issubclass\npydantic.utils.lenient_isinstancepydantic.v1.utils.lenient_isinstance\npydantic.utils.is_valid_fieldpydantic.v1.utils.is_valid_field\npydantic.utils.update_not_nonepydantic.v1.utils.update_not_none\npydantic.utils.import_stringpydantic.v1.utils.import_string\npydantic.utils.Representationpydantic.v1.utils.Representation\npydantic.utils.ROOT_KEYpydantic.v1.utils.ROOT_KEY\npydantic.utils.smart_deepcopypydantic.v1.utils.smart_deepcopy\npydantic.utils.sequence_likepydantic.v1.utils.sequence_like",
+    "section_path": "Deprecated and moved in Pydantic V2",
+    "token_estimate": 167,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0087",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 87,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.ConstrainedBytes\n\npydantic.ConstrainedDate\n\npydantic.ConstrainedDecimal\n\npydantic.ConstrainedFloat\n\npydantic.ConstrainedFrozenSet\n\npydantic.ConstrainedInt\n\npydantic.ConstrainedList\n\npydantic.ConstrainedSet\n\npydantic.ConstrainedStr\n\npydantic.JsonWrapper\n\npydantic.NoneBytes\n\nThis was an alias to None | bytes.\n\npydantic.NoneStr\n\nThis was an alias to None | str.\n\npydantic.NoneStrBytes\n\nThis was an alias to None | str | bytes.\n\npydantic.Protocol\n\npydantic.Required\n\npydantic.StrBytes\n\nThis was an alias to str | bytes.\n\npydantic.compiled\n\npydantic.config.get_config\n\npydantic.config.inherit_config\n\npydantic.config.prepare_config\n\npydantic.create_model_from_namedtuple\n\npydantic.create_model_from_typeddict\n\npydantic.dataclasses.create_pydantic_model_from_dataclass\n\npydantic.dataclasses.make_dataclass_validator\n\npydantic.dataclasses.set_validation\n\npydantic.datetime_parse.parse_date\n\npydantic.datetime_parse.parse_time\n\npydantic.datetime_parse.parse_datetime",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 256,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0088",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 88,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.datetime_parse.parse_duration\n\npydantic.error_wrappers.ErrorWrapper\n\npydantic.errors.AnyStrMaxLengthError\n\npydantic.errors.AnyStrMinLengthError\n\npydantic.errors.ArbitraryTypeError\n\npydantic.errors.BoolError\n\npydantic.errors.BytesError\n\npydantic.errors.CallableError\n\npydantic.errors.ClassError\n\npydantic.errors.ColorError\n\npydantic.errors.ConfigError\n\npydantic.errors.DataclassTypeError\n\npydantic.errors.DateError\n\npydantic.errors.DateNotInTheFutureError\n\npydantic.errors.DateNotInThePastError\n\npydantic.errors.DateTimeError\n\npydantic.errors.DecimalError\n\npydantic.errors.DecimalIsNotFiniteError\n\npydantic.errors.DecimalMaxDigitsError\n\npydantic.errors.DecimalMaxPlacesError\n\npydantic.errors.DecimalWholeDigitsError\n\npydantic.errors.DictError\n\npydantic.errors.DurationError\n\npydantic.errors.EmailError\n\npydantic.errors.EnumError\n\npydantic.errors.EnumMemberError\n\npydantic.errors.ExtraError\n\npydantic.errors.FloatError\n\npydantic.errors.FrozenSetError\n\npydantic.errors.FrozenSetMaxLengthError",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 253,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0089",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 89,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.errors.FrozenSetMinLengthError\n\npydantic.errors.HashableError\n\npydantic.errors.IPv4AddressError\n\npydantic.errors.IPv4InterfaceError\n\npydantic.errors.IPv4NetworkError\n\npydantic.errors.IPv6AddressError\n\npydantic.errors.IPv6InterfaceError\n\npydantic.errors.IPv6NetworkError\n\npydantic.errors.IPvAnyAddressError\n\npydantic.errors.IPvAnyInterfaceError\n\npydantic.errors.IPvAnyNetworkError\n\npydantic.errors.IntEnumError\n\npydantic.errors.IntegerError\n\npydantic.errors.InvalidByteSize\n\npydantic.errors.InvalidByteSizeUnit\n\npydantic.errors.InvalidDiscriminator\n\npydantic.errors.InvalidLengthForBrand\n\npydantic.errors.JsonError\n\npydantic.errors.JsonTypeError\n\npydantic.errors.ListError\n\npydantic.errors.ListMaxLengthError\n\npydantic.errors.ListMinLengthError\n\npydantic.errors.ListUniqueItemsError\n\npydantic.errors.LuhnValidationError\n\npydantic.errors.MissingDiscriminator\n\npydantic.errors.MissingError\n\npydantic.errors.NoneIsAllowedError\n\npydantic.errors.NoneIsNotAllowedError",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 258,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0090",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 90,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.errors.NotDigitError\n\npydantic.errors.NotNoneError\n\npydantic.errors.NumberNotGeError\n\npydantic.errors.NumberNotGtError\n\npydantic.errors.NumberNotLeError\n\npydantic.errors.NumberNotLtError\n\npydantic.errors.NumberNotMultipleError\n\npydantic.errors.PathError\n\npydantic.errors.PathNotADirectoryError\n\npydantic.errors.PathNotAFileError\n\npydantic.errors.PathNotExistsError\n\npydantic.errors.PatternError\n\npydantic.errors.PyObjectError\n\npydantic.errors.PydanticTypeError\n\npydantic.errors.PydanticValueError\n\npydantic.errors.SequenceError\n\npydantic.errors.SetError\n\npydantic.errors.SetMaxLengthError\n\npydantic.errors.SetMinLengthError\n\npydantic.errors.StrError\n\npydantic.errors.StrRegexError\n\npydantic.errors.StrictBoolError\n\npydantic.errors.SubclassError\n\npydantic.errors.TimeError\n\npydantic.errors.TupleError\n\npydantic.errors.TupleLengthError\n\npydantic.errors.UUIDError\n\npydantic.errors.UUIDVersionError\n\npydantic.errors.UrlError\n\npydantic.errors.UrlExtraError\n\npydantic.errors.UrlHostError",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 267,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0091",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 91,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.errors.UrlHostTldError\n\npydantic.errors.UrlPortError\n\npydantic.errors.UrlSchemeError\n\npydantic.errors.UrlSchemePermittedError\n\npydantic.errors.UrlUserInfoError\n\npydantic.errors.WrongConstantError\n\npydantic.main.validate_model\n\npydantic.networks.stricturl\n\npydantic.parse_file_as\n\npydantic.parse_raw_as\n\npydantic.stricturl\n\npydantic.tools.parse_file_as\n\npydantic.tools.parse_raw_as\n\npydantic.types.JsonWrapper\n\npydantic.types.NoneBytes\n\npydantic.types.NoneStr\n\npydantic.types.NoneStrBytes\n\npydantic.types.PyObject\n\npydantic.types.StrBytes\n\npydantic.typing.evaluate_forwardref\n\npydantic.typing.AbstractSetIntStr\n\npydantic.typing.AnyCallable\n\npydantic.typing.AnyClassMethod\n\npydantic.typing.CallableGenerator\n\npydantic.typing.DictAny\n\npydantic.typing.DictIntStrAny\n\npydantic.typing.DictStrAny\n\npydantic.typing.IntStr\n\npydantic.typing.ListStr\n\npydantic.typing.MappingIntStrAny\n\npydantic.typing.NoArgAnyCallable\n\npydantic.typing.NoneType\n\npydantic.typing.ReprArgs\n\npydantic.typing.SetStr",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 291,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0092",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 92,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.typing.StrPath\n\npydantic.typing.TupleGenerator\n\npydantic.typing.WithArgsTypes\n\npydantic.typing.all_literal_values\n\npydantic.typing.display_as_type\n\npydantic.typing.get_all_type_hints\n\npydantic.typing.get_args\n\npydantic.typing.get_origin\n\npydantic.typing.get_sub_types\n\npydantic.typing.is_callable_type\n\npydantic.typing.is_classvar\n\npydantic.typing.is_finalvar\n\npydantic.typing.is_literal_type\n\npydantic.typing.is_namedtuple\n\npydantic.typing.is_new_type\n\npydantic.typing.is_none_type\n\npydantic.typing.is_typeddict\n\npydantic.typing.is_typeddict_special\n\npydantic.typing.is_union\n\npydantic.typing.new_type_supertype\n\npydantic.typing.resolve_annotations\n\npydantic.typing.typing_base\n\npydantic.typing.update_field_forward_refs\n\npydantic.typing.update_model_forward_refs\n\npydantic.utils.ClassAttribute\n\npydantic.utils.DUNDER_ATTRIBUTES\n\npydantic.utils.PyObjectStr\n\npydantic.utils.ValueItems\n\npydantic.utils.almost_equal_floats\n\npydantic.utils.get_discriminator_alias_and_values",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 281,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0093",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 93,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.utils.get_model\n\npydantic.utils.get_unique_discriminator_alias",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 27,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pydantic-docs::c0094",
+    "doc_id": "url:pydantic-docs",
+    "ordinal": 94,
+    "text": "[Section: Removed in Pydantic V2]\npydantic.utils.in_ipython\n\npydantic.utils.is_valid_identifier\n\npydantic.utils.path_type\n\npydantic.utils.validate_field_name\n\npydantic.validate_model\n\nWas this page helpful? \n Thanks for your feedback!",
+    "section_path": "Removed in Pydantic V2",
+    "token_estimate": 59,
+    "title": "Pydantic Validation Documentation (v2)",
+    "topics": [
+      "llm",
+      "validation"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

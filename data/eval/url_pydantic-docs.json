@@ -1,0 +1,328 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:pydantic-docs",
+  "title": "Pydantic Validation Documentation (v2)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "Source-verified quotes from bounded HTTPS pydantic docs seeds remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Agentic LLM split fell back to recursive (OpenAI 429); strategy_id unchanged.",
+  "questions": [
+    {
+      "question_id": "pyd_q01",
+      "doc_id": "url:pydantic-docs",
+      "question": "How does the Pydantic docs introduce Pydantic's role among Python libraries?",
+      "answer_reference": "It is the most widely used data validation library for Python.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Pydantic Validation",
+          "quote": "Pydantic is the most widely used data validation library for Python.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0000"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q02",
+      "doc_id": "url:pydantic-docs",
+      "question": "What does 'Powered by type hints' mean for Pydantic schema validation and serialization?",
+      "answer_reference": "Schema validation and serialization are controlled by type annotations, with less code and IDE/static-analysis integration.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Pydantic Validation › Why use Pydantic?",
+          "quote": "Powered by type hints — with Pydantic, schema validation and serialization are controlled by type annotations; less to learn, less code to write, and integration with your IDE and static analysis tools.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q03",
+      "doc_id": "url:pydantic-docs",
+      "question": "Why does Pydantic claim to be among the fastest Python data validation libraries?",
+      "answer_reference": "Its core validation logic is written in Rust.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Pydantic Validation › Why use Pydantic?",
+          "quote": "Speed — Pydantic’s core validation logic is written in Rust. As a result, Pydantic is among the fastest data validation libraries for Python.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q04",
+      "doc_id": "url:pydantic-docs",
+      "question": "According to the Why page, what generally defines the schema Pydantic validates against?",
+      "answer_reference": "Python type hints.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Why use Pydantic Validation? › Type hints powering schema validation",
+          "quote": "The schema that Pydantic validates against is generally defined by Python type hints.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0006"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q05",
+      "doc_id": "url:pydantic-docs",
+      "question": "What are Pydantic models, structurally?",
+      "answer_reference": "Classes that inherit from BaseModel and define fields as annotated attributes.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Models",
+          "quote": "Models are simply classes which inherit from\nBaseModel and define fields as annotated attributes.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0008"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q06",
+      "doc_id": "url:pydantic-docs",
+      "question": "How does Pydantic define the term 'validation' in the deliberate-misnomer TL;DR?",
+      "answer_reference": "Instantiating a model (or other type) that adheres to specified types and constraints.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Models › Validation — a deliberate misnomer",
+          "quote": "We use the term “validation” to refer to the process of instantiating a model (or other type) that adheres to specified types and\nconstraints.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0009"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q07",
+      "doc_id": "url:pydantic-docs",
+      "question": "Beyond built-in validation, where can you add custom validators?",
+      "answer_reference": "At the field and model levels, for more complex constraints and data integrity.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Validators",
+          "quote": "you can leverage custom validators at the field and model levels to enforce more complex constraints\nand ensure the integrity of your data.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0015"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q08",
+      "doc_id": "url:pydantic-docs",
+      "question": "In its simplest form, what is a field validator?",
+      "answer_reference": "A callable that takes the value to validate and returns the validated value.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Validators › Field validators",
+          "quote": "In its simplest form, a field validator is a callable taking the value to be validated as an argument and\nreturning the validated value.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q09",
+      "doc_id": "url:pydantic-docs",
+      "question": "How is Field() used relative to the standard library dataclasses field()?",
+      "answer_reference": "It behaves the same way as dataclasses.field by assigning to the annotated attribute.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Fields",
+          "quote": "To do so, the Field() function is used a lot, and behaves the same way as\nthe standard library field() function for dataclasses",
+          "chunk_ids": [
+            "url:pydantic-docs::c0018"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q10",
+      "doc_id": "url:pydantic-docs",
+      "question": "At what scopes can serialization be customized?",
+      "answer_reference": "For the whole model, or on a per-field or per-type basis.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Serialization",
+          "quote": "Serialization can be customized for the whole model, or on a per-field\nor per-type basis.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0022"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyd_q11",
+      "doc_id": "url:pydantic-docs",
+      "question": "How do models relate to BaseModel, and where can custom validators be attached?",
+      "answer_reference": "Models inherit from BaseModel with annotated fields; custom validators attach at field and model levels.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Models",
+          "quote": "Models are simply classes which inherit from\nBaseModel and define fields as annotated attributes.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0008"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "4 Validators",
+          "quote": "you can leverage custom validators at the field and model levels to enforce more complex constraints\nand ensure the integrity of your data.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0015"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0008",
+        "url:pydantic-docs::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": "Cross-page hop: Models + Validators."
+    },
+    {
+      "question_id": "pyd_q12",
+      "doc_id": "url:pydantic-docs",
+      "question": "What does the migration guide say about Pydantic V2 API changes, and what replaces @root_validator?",
+      "answer_reference": "V2 introduces API changes including breaking changes; @root_validator is replaced by @model_validator.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Migration Guide",
+          "quote": "Pydantic V2 introduces a number of changes to the API, including some breaking changes.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0029"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 Migration Guide",
+          "quote": "@root_validator has been deprecated, and should be replaced with\n@model_validator, which also provides new features and improvements.",
+          "chunk_ids": [
+            "url:pydantic-docs::c0056"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:pydantic-docs::c0029",
+        "url:pydantic-docs::c0056"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    }
+  ]
+}

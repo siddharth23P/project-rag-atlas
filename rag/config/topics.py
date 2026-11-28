@@ -22,6 +22,8 @@ TOPICS: frozenset[str] = frozenset(
         "rag",
         "long-context",
         "eval",
+        # Wave E Batch 3 library docs (Pydantic / FastAPI / similar)
+        "validation",
     }
 )
 

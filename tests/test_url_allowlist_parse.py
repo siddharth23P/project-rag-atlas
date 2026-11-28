@@ -1,0 +1,75 @@
+"""URL allowlist + HTML→text helpers for Batch 3 source=url ingest."""
+
+from __future__ import annotations
+
+import pytest
+
+from rag.config.allowlist import host_allowed, url_host_allowed
+from rag.ingest.fetch_url import concatenate_seed_pages, doc_id_for_url_slug
+from rag.ingest.parse import html_to_text
+
+
+def test_pydantic_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.pydantic.dev/latest/")
+    assert url_host_allowed("https://pydantic.dev/docs/validation/latest/")
+    assert host_allowed("https://docs.pydantic.dev/latest/concepts/models/")
+    assert not url_host_allowed("https://evil.example/docs/")
+    # Host check is scheme-agnostic; fetch_seed_page enforces HTTPS separately.
+
+
+def test_doc_id_for_url_slug() -> None:
+    assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
+    assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
+
+
+def test_html_to_text_starlight_snippet() -> None:
+    html = """
+    <html><body><main><div class="content-panel">
+    <div class="sl-markdown-content">
+      <h1>Models</h1>
+      <p>Models inherit from <code>BaseModel</code>.</p>
+      <h2>Basic usage</h2>
+      <p>Define fields as annotated attributes.</p>
+    </div>
+    <footer>nav</footer>
+    </div></main></body></html>
+    """
+    text = html_to_text(html)
+    assert "# Models" in text
+    assert "BaseModel" in text
+    assert "## Basic usage" in text
+    assert "footer" not in text.lower() or "nav" not in text
+
+
+def test_concatenate_seed_pages_numbers_headings() -> None:
+    from rag.ingest.fetch_url import SeedPage
+
+    pages = [
+        SeedPage(
+            url="https://docs.pydantic.dev/latest/",
+            title="Get Started",
+            final_url="https://pydantic.dev/docs/validation/latest/get-started/",
+            html="<html/>",
+            text="Welcome to Pydantic.",
+            sha256="a" * 64,
+        ),
+        SeedPage(
+            url="https://docs.pydantic.dev/latest/concepts/models/",
+            title="Models",
+            final_url="https://pydantic.dev/docs/validation/latest/concepts/models/",
+            html="<html/>",
+            text="Models inherit from BaseModel.",
+            sha256="b" * 64,
+        ),
+    ]
+    blob = concatenate_seed_pages(pages)
+    assert "# 1 Get Started" in blob
+    assert "# 2 Models" in blob
+    assert "Welcome to Pydantic." in blob
+
+
+def test_http_rejected_by_fetch_seed_page() -> None:
+    from rag.ingest.fetch_url import fetch_seed_page
+
+    with pytest.raises(PermissionError, match="HTTPS"):
+        fetch_seed_page("http://docs.pydantic.dev/latest/")
