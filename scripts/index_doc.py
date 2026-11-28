@@ -5,6 +5,8 @@ Usage:
   python -m scripts.index_doc --doc-id arxiv:1706.03762 --strategy agentic --chunk-size 1000
   # Formal approved-gold @k (matches integrity lock + coverage chunks):
   python -m scripts.index_doc --doc-id arxiv:1706.03762 --from-lock
+  # Re-embed even if shared Qdrant already has this doc_id:
+  python -m scripts.index_doc --doc-id arxiv:1706.03762 --from-lock --force
 """
 
 from __future__ import annotations
@@ -50,6 +52,15 @@ def main(argv: list[str] | None = None) -> int:
             "OPENAI_USE_BATCH=1. Prefer for multi-doc --from-lock; omit for smoke."
         ),
     )
+    p.add_argument(
+        "--force",
+        action="store_true",
+        default=False,
+        help=(
+            "Re-embed/replace even when shared Qdrant already has points for "
+            "this doc_id + chunk_strategy_id + embed_model (default: skip)."
+        ),
+    )
     args = p.parse_args(argv)
 
     config = ChunkConfig(
@@ -60,13 +71,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     lock_note = " [from-lock]" if args.from_lock else ""
     batch_note = " [batch]" if args.batch else ""
-    print(f"Indexing {args.doc_id} with {config.strategy_id()}{lock_note}{batch_note} …")
+    force_note = " [force]" if args.force else ""
+    print(
+        f"Indexing {args.doc_id} with {config.strategy_id()}"
+        f"{lock_note}{batch_note}{force_note} …"
+    )
     try:
         result = run_index(
             args.doc_id,
             config=config,
             use_locked_chunks=args.from_lock,
             use_batch=True if args.batch else None,
+            force=args.force,
         )
     except FileNotFoundError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -79,6 +95,8 @@ def main(argv: list[str] | None = None) -> int:
         "collection_points": result.collection_points,
         "meta_path": str(result.meta_path),
         "blocked": result.blocked,
+        "skipped": result.skipped,
+        "skip_reason": result.skip_reason,
     }
     print(json.dumps(summary, indent=2))
     if result.blocked:
@@ -88,6 +106,9 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 2
+    if result.skipped:
+        print(f"Index skipped — {result.skip_reason}")
+        return 0
     print("Index OK")
     return 0
 

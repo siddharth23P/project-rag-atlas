@@ -32,6 +32,8 @@ class IndexResult:
     collection_points: int
     meta_path: Path
     blocked: str | None = None
+    skipped: bool = False
+    skip_reason: str | None = None
     chunks: list[Chunk] = field(default_factory=list, repr=False)
 
 
@@ -90,6 +92,7 @@ def run_index(
     replace_doc_points: bool = True,
     use_locked_chunks: bool = False,
     use_batch: bool | None = None,
+    force: bool = False,
 ) -> IndexResult:
     """Full index path for one document. Does not fake embeddings if key missing.
 
@@ -99,10 +102,18 @@ def run_index(
     ``use_batch=True`` (or ``OPENAI_USE_BATCH=1``) embeds via OpenAI Batch API when
     chunk count meets ``OPENAI_BATCH_MIN_ITEMS`` — prefer for multi-doc
     ``--from-lock`` Wave E indexing; keep sync for interactive smoke.
+
+    ``force=False`` (default): if the shared collection already has points for
+    this ``doc_id`` + ``chunk_strategy_id`` + ``embed_model``, skip
+    chunk/embed/upsert so parallel agents do not re-embed. Scoped like
+    ``replace_doc_points`` (hard rule 6) so another strategy's leftovers cannot
+    block a correct ``--from-lock`` agentic index. Pass ``force=True`` / ``--force``
+    to replace.
     """
     settings = get_settings()
     config = config or ChunkConfig()
     strategy_id = config.strategy_id()
+    embed_model = settings.openai_embedding_model
     meta = load_meta(doc_id)
     source = source_path_for(doc_id)
     if not source.exists():
@@ -112,9 +123,38 @@ def run_index(
         "run_type": "ingest",
         "doc_id": doc_id,
         "chunk_strategy_id": strategy_id,
-        "embed_model": settings.openai_embedding_model,
+        "embed_model": embed_model,
         "use_locked_chunks": use_locked_chunks,
+        "force": force,
     }
+
+    # Shared Qdrant: skip re-embed when this doc+strategy+embed already present.
+    if not force:
+        client = get_qdrant_client()
+        ensure_collection(client)
+        existing = collection_point_count(
+            client,
+            doc_id=doc_id,
+            chunk_strategy_id=strategy_id,
+            embed_model=embed_model,
+        )
+        if existing > 0:
+            total = collection_point_count(client)
+            reason = (
+                f"skip: collection already has {existing} point(s) for "
+                f"doc_id={doc_id} strategy={strategy_id} embed_model={embed_model}; "
+                "pass --force to re-embed/replace"
+            )
+            return IndexResult(
+                doc_id=doc_id,
+                chunk_strategy_id=strategy_id,
+                chunk_count=0,
+                points_upserted=0,
+                collection_points=total,
+                meta_path=meta_path_for(doc_id),
+                skipped=True,
+                skip_reason=reason,
+            )
 
     # Agentic live split needs the chat API; lock path skips chat (embed still required).
     if config.strategy == ChunkStrategy.agentic and not use_locked_chunks:
