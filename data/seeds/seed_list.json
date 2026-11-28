@@ -286,6 +286,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "OSDI 2022 OA PDF (not on arXiv; was mislisted as arxiv:2302.10980)"
+    },
+    {
+      "doc_id": "url:docker-docs",
+      "source": "url",
+      "title": "Docker Engine + Compose Documentation (official)",
+      "primary_url": "https://docs.docker.com/engine/",
+      "bucket": "backend_containers",
+      "priority": 14,
+      "status": "in_progress",
+      "seed_pages": 10,
+      "notes": "Wave E Batch 6A; Engine + Compose bounded seeds; formal @k pending shared Qdrant"
     }
   ]
 }

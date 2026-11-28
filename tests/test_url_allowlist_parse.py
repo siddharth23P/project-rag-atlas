@@ -110,6 +110,14 @@ def test_langsmith_hosts_allowlisted() -> None:
     assert url_host_allowed("https://foo.langchain.com/langsmith/")
 
 
+def test_docker_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.docker.com/engine/")
+    assert url_host_allowed("https://docs.docker.com/compose/")
+    assert host_allowed("https://docs.docker.com/reference/compose-file/")
+    assert url_host_allowed("https://cdn.docs.docker.com/anything")
+    assert not url_host_allowed("https://evil.example/docker/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -122,6 +130,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("httpx-tenacity") == "url:httpx-tenacity"
     assert doc_id_for_url_slug("langsmith-docs") == "url:langsmith-docs"
     assert doc_id_for_url_slug("pydantic-ai-docs") == "url:pydantic-ai-docs"
+    assert doc_id_for_url_slug("docker-docs") == "url:docker-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

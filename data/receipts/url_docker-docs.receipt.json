@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:docker-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://docs.docker.com/engine/",
+  "pdf_path": "data/raw/url_docker-docs.txt",
+  "pdf_sha256": "bc54175b85bc1f6d3c9e454c18b7f71d4cd8de23ea7ab2a2ce9054bccb16fca7",
+  "byte_size": 150529,
+  "fetched_at": "2026-11-28T20:07:59.908505Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://docs.docker.com/engine/",
+    "https://docs.docker.com/engine/install/",
+    "https://docs.docker.com/engine/containers/run/",
+    "https://docs.docker.com/engine/storage/",
+    "https://docs.docker.com/engine/storage/volumes/",
+    "https://docs.docker.com/engine/network/",
+    "https://docs.docker.com/compose/",
+    "https://docs.docker.com/compose/intro/compose-application-model/",
+    "https://docs.docker.com/compose/gettingstarted/",
+    "https://docs.docker.com/reference/compose-file/"
+  ]
+}

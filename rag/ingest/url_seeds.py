@@ -353,6 +353,35 @@ PYDANTIC_AI_DOCS = UrlSeedSpec(
     authors=("Samuel Colvin", "Pydantic team"),
 )
 
+# Primary: https://docs.docker.com/engine/ + https://docs.docker.com/compose/
+# Wave E Batch 6A — Engine + Compose cluster only; never expand via link crawl.
+DOCKER_DOCS = UrlSeedSpec(
+    slug="docker-docs",
+    title="Docker Engine + Compose Documentation (official)",
+    source_url="https://docs.docker.com/engine/",
+    seed_urls=(
+        "https://docs.docker.com/engine/",
+        "https://docs.docker.com/engine/install/",
+        "https://docs.docker.com/engine/containers/run/",
+        "https://docs.docker.com/engine/storage/",
+        "https://docs.docker.com/engine/storage/volumes/",
+        "https://docs.docker.com/engine/network/",
+        "https://docs.docker.com/compose/",
+        "https://docs.docker.com/compose/intro/compose-application-model/",
+        "https://docs.docker.com/compose/gettingstarted/",
+        "https://docs.docker.com/reference/compose-file/",
+    ),
+    topics=("containers",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Docker documentation seed for Engine and Compose: Engine "
+        "overview and install, running containers, storage and volumes, "
+        "networking overview, Compose overview and application model, "
+        "Compose quickstart, and Compose file reference."
+    ),
+    authors=("Docker Inc.",),
+)
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -366,4 +395,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
     LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
     PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
+    DOCKER_DOCS.slug: DOCKER_DOCS,
 }

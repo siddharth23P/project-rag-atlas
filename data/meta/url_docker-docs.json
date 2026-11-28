@@ -1,0 +1,24 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:docker-docs",
+  "title": "Docker Engine + Compose Documentation (official)",
+  "authors": [
+    "Docker Inc."
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://docs.docker.com/engine/",
+  "abstract": "Official Docker documentation seed for Engine and Compose: Engine overview and install, running containers, storage and volumes, networking overview, Compose overview and application model, Compose quickstart, and Compose file reference.",
+  "topics": [
+    "containers"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "bc54175b85bc1f6d3c9e454c18b7f71d4cd8de23ea7ab2a2ce9054bccb16fca7",
+  "ingested_at": "2026-11-28T20:07:58.509229Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

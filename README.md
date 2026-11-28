@@ -131,6 +131,12 @@ python -m scripts.ingest_oa_pdf --slug orca-osdi22
 python -m scripts.validate_eval --doc-id url:orca-osdi22
 python -m scripts.index_doc --doc-id url:orca-osdi22 --from-lock --batch
 python -m scripts.run_eval --doc-id url:orca-osdi22 --batch
+
+# Docker Engine + Compose (Batch 6A):
+python -m scripts.ingest_url --slug docker-docs
+python -m scripts.validate_eval --doc-id url:docker-docs
+python -m scripts.index_doc --doc-id url:docker-docs --from-lock --batch
+python -m scripts.run_eval --doc-id url:docker-docs --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.

@@ -1,0 +1,4485 @@
+# 1 Docker Engine
+URL: https://docs.docker.com/engine/
+
+Docs/Application development/Docker Engine
+# Docker Engine
+Find a comprehensive overview of Docker Engine, including how to install, storage details, networking, and more
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker EngineOverviewInstallUbuntu
+Debian
+RHEL
+AlmaLinux
+Oracle Linux
+Rocky Linux
+Fedora
+Raspberry Pi OS (32-bit / armhf)
+CentOS
+Binaries
+Post-installation steps
+
+StorageVolumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Storage driversSelect a storage driver
+BTRFS storage driver
+Device Mapper storage driver (deprecated)
+OverlayFS storage driver
+VFS storage driver
+windowsfilter storage driver
+ZFS storage driver
+
+containerd image store
+
+NetworkingDocker with iptables
+Docker with nftables
+Packet filtering and firewalls
+Port publishing and mapping
+Network driversBridge network driver
+Host network driver
+IPvlan network driver
+Macvlan network driver
+None network driver
+Overlay network driver
+
+CA certificates
+Legacy container links
+
+Containers
+Start containers automatically
+Run multiple processes in a container
+Resource constraints
+GPU access
+Runtime metrics
+Running containers
+
+CLI
+Completion
+Proxy configuration
+Filter commands
+Format command and log output
+OpenTelemetry for the Docker CLI
+
+DaemonStart the daemon
+Use IPv6 networking
+Daemon proxy configuration
+Embedded containerdExperimental
+Live restore
+JobsExperimental
+Alternative container runtimes
+Collect Docker metrics with Prometheus
+Configure remote access for Docker daemon
+Read the daemon logs
+Troubleshooting the Docker daemon
+
+Manage resources
+Docker contexts
+Docker object labels
+Prune unused Docker objects
+
+Logs and metricsConfigure logging drivers
+Customize log driver output
+Logging drivers
+Amazon CloudWatch Logs logging driver
+ETW logging driver
+Fluentd logging driver
+Google Cloud Logging driver
+Graylog Extended Format logging driver
+Journald logging driver
+JSON File logging driver
+Local file logging driver
+Splunk logging driver
+Syslog logging driver
+
+Use a logging driver plugin
+Use docker logs with remote logging drivers
+
+SecurityRootless modeUID/GID mapping
+Tips
+Troubleshooting
+
+Antivirus software and Docker
+AppArmor security profiles for Docker
+Content trust in DockerAutomation with content trust
+Delegations for content trust
+Deploy Notary Server with Compose
+Manage keys for content trust
+Play in a content trust sandbox
+
+Docker security non-events
+Isolate containers with a user namespace
+Protect the Docker daemon socket
+Seccomp security profiles for Docker
+Verify repository client with certificates
+
+Swarm modeAdminister and maintain a swarm of Docker Engines
+Deploy a stack to a swarm
+Deploy services to a swarm
+Getting started with Swarm modeCreate a swarm
+Add nodes to the swarm
+Deploy a service to the swarm
+Inspect a service on the swarm
+Scale the service in the swarm
+Delete the service running on the swarm
+Apply rolling updates to a service
+Drain a node on the swarm
+
+How swarm works
+How nodes work
+How services work
+Manage swarm security with public key infrastructure (PKI)
+Swarm task states
+
+Join nodes to a swarm
+Lock your swarm to protect its encryption key
+Manage nodes in a swarm
+Manage sensitive data with Docker secrets
+Manage swarm service networks
+Raft consensus in swarm mode
+Run Docker Engine in swarm mode
+Store configuration data using Docker Configs
+Swarm mode key concepts
+Use Swarm mode routing mesh
+
+Deprecated features
+Docker Engine pluginsAccess authorization plugin
+Docker log driver plugins
+Docker network driver plugins
+Docker Plugin API
+Docker volume plugins
+Plugin Config Version 1 of Plugin V2
+Use Docker Engine plugins
+
+Release notes
+Engine v29
+Engine v28
+Engine v27
+Engine v26.1
+Engine v26.0
+Engine v25.0
+Engine v24.0
+Engine v23.0
+Engine v20.10
+Engine v19.03
+Engine v18.09
+Engine v18.06
+Engine v18.05
+Engine v18.04
+Engine v18.03
+Engine v18.02
+Engine v18.01
+Engine v17.12
+Engine v17.11
+Engine v17.10
+Engine v17.09
+Engine v17.07
+Engine v17.06
+Engine v17.05
+Engine v17.04
+Engine v17.03
+Prior releases
+
+Related reference
+docker
+dockerd
+Docker Engine API
+Registry API
+
+Explore the Docker Engine API 1.57 →
+Docker Engine is an open source containerization technology for building and
+containerizing your applications. Docker Engine acts as a client-server
+application with:
+A server with a long-running daemon process
+dockerd
+.
+APIs which specify interfaces that programs can use to talk to and instruct
+the Docker daemon.
+A command line interface (CLI) client
+docker
+.
+The CLI uses Docker APIs
+to control or interact with the Docker
+daemon through scripting or direct CLI commands. Many other Docker applications
+use the underlying API and CLI. The daemon creates and manages Docker objects,
+such as images, containers, networks, and volumes.
+
+## Install Docker Engine
+
+Learn how to install the open source Docker Engine for your distribution.
+
+## Storage
+
+Use persistent data with Docker containers.
+
+## Networking
+
+Manage network connections between containers.
+
+## Container logs
+
+Learn how to view and read container logs.
+
+## Prune
+
+Tidy up unused resources.
+
+## Configure the daemon
+
+Delve into the configuration options of the Docker daemon.
+
+## Rootless mode
+
+Run Docker without root privileges.
+
+## Deprecated features
+
+Find out what features of Docker Engine you should stop using.
+
+## Release notes
+
+Read the release notes for the latest version.
+
+## Licensing
+Commercial use of Docker Engine obtained via Docker Desktop
+within larger enterprises (exceeding 250 employees OR with annual revenue surpassing
+$10 million USD), requires a paid subscription
+.
+Apache License, Version 2.0. See LICENSE
+for the full license.
+
+Edit this page
+
+Request changes
+Table of contents
+Licensing
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 2 Install Docker Engine
+URL: https://docs.docker.com/engine/install/
+
+Docs/Application development/Docker Engine/Install
+# Install Docker Engine
+Learn how to choose the best method for you to install Docker Engine. This client-server application is available on Linux, Mac, Windows, and as a static binary.
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker EngineOverviewInstallUbuntu
+Debian
+RHEL
+AlmaLinux
+Oracle Linux
+Rocky Linux
+Fedora
+Raspberry Pi OS (32-bit / armhf)
+CentOS
+Binaries
+Post-installation steps
+
+StorageVolumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Storage driversSelect a storage driver
+BTRFS storage driver
+Device Mapper storage driver (deprecated)
+OverlayFS storage driver
+VFS storage driver
+windowsfilter storage driver
+ZFS storage driver
+
+containerd image store
+
+NetworkingDocker with iptables
+Docker with nftables
+Packet filtering and firewalls
+Port publishing and mapping
+Network driversBridge network driver
+Host network driver
+IPvlan network driver
+Macvlan network driver
+None network driver
+Overlay network driver
+
+CA certificates
+Legacy container links
+
+Containers
+Start containers automatically
+Run multiple processes in a container
+Resource constraints
+GPU access
+Runtime metrics
+Running containers
+
+CLI
+Completion
+Proxy configuration
+Filter commands
+Format command and log output
+OpenTelemetry for the Docker CLI
+
+DaemonStart the daemon
+Use IPv6 networking
+Daemon proxy configuration
+Embedded containerdExperimental
+Live restore
+JobsExperimental
+Alternative container runtimes
+Collect Docker metrics with Prometheus
+Configure remote access for Docker daemon
+Read the daemon logs
+Troubleshooting the Docker daemon
+
+Manage resources
+Docker contexts
+Docker object labels
+Prune unused Docker objects
+
+Logs and metricsConfigure logging drivers
+Customize log driver output
+Logging drivers
+Amazon CloudWatch Logs logging driver
+ETW logging driver
+Fluentd logging driver
+Google Cloud Logging driver
+Graylog Extended Format logging driver
+Journald logging driver
+JSON File logging driver
+Local file logging driver
+Splunk logging driver
+Syslog logging driver
+
+Use a logging driver plugin
+Use docker logs with remote logging drivers
+
+SecurityRootless modeUID/GID mapping
+Tips
+Troubleshooting
+
+Antivirus software and Docker
+AppArmor security profiles for Docker
+Content trust in DockerAutomation with content trust
+Delegations for content trust
+Deploy Notary Server with Compose
+Manage keys for content trust
+Play in a content trust sandbox
+
+Docker security non-events
+Isolate containers with a user namespace
+Protect the Docker daemon socket
+Seccomp security profiles for Docker
+Verify repository client with certificates
+
+Swarm modeAdminister and maintain a swarm of Docker Engines
+Deploy a stack to a swarm
+Deploy services to a swarm
+Getting started with Swarm modeCreate a swarm
+Add nodes to the swarm
+Deploy a service to the swarm
+Inspect a service on the swarm
+Scale the service in the swarm
+Delete the service running on the swarm
+Apply rolling updates to a service
+Drain a node on the swarm
+
+How swarm works
+How nodes work
+How services work
+Manage swarm security with public key infrastructure (PKI)
+Swarm task states
+
+Join nodes to a swarm
+Lock your swarm to protect its encryption key
+Manage nodes in a swarm
+Manage sensitive data with Docker secrets
+Manage swarm service networks
+Raft consensus in swarm mode
+Run Docker Engine in swarm mode
+Store configuration data using Docker Configs
+Swarm mode key concepts
+Use Swarm mode routing mesh
+
+Deprecated features
+Docker Engine pluginsAccess authorization plugin
+Docker log driver plugins
+Docker network driver plugins
+Docker Plugin API
+Docker volume plugins
+Plugin Config Version 1 of Plugin V2
+Use Docker Engine plugins
+
+Release notes
+Engine v29
+Engine v28
+Engine v27
+Engine v26.1
+Engine v26.0
+Engine v25.0
+Engine v24.0
+Engine v23.0
+Engine v20.10
+Engine v19.03
+Engine v18.09
+Engine v18.06
+Engine v18.05
+Engine v18.04
+Engine v18.03
+Engine v18.02
+Engine v18.01
+Engine v17.12
+Engine v17.11
+Engine v17.10
+Engine v17.09
+Engine v17.07
+Engine v17.06
+Engine v17.05
+Engine v17.04
+Engine v17.03
+Prior releases
+
+Related reference
+docker
+dockerd
+Docker Engine API
+Registry API
+
+This section describes how to install Docker Engine on Linux. Docker Engine is
+also available for Windows, macOS, and Linux,
+through Docker Desktop. For instructions on how to install Docker Desktop,
+see: Overview of Docker Desktop
+.
+
+## Installation procedures for supported platforms
+Click on a platform's link to view the relevant installation procedure.
+Platformx86_64 / amd64arm64 / aarch64arm (32-bit)ppc64les390x
+AlmaLinux✅✅
+CentOS✅✅✅
+Debian✅✅✅✅
+Fedora✅✅✅
+Oracle Linux✅✅
+Raspberry Pi OS (32-bit)⚠️
+RHEL✅✅✅
+Rocky Linux✅✅
+Ubuntu✅✅✅✅✅
+Binaries✅✅✅
+
+### Other Linux distributions
+
+Note
+While the following instructions may work, Docker doesn't test or verify
+installation on distribution derivatives.
+
+If you use Debian derivatives such as "BunsenLabs Linux", "Kali Linux" or
+"LMDE" (Debian-based Mint) should follow the installation instructions for
+Debian
+, substitute the version of your distribution for the
+corresponding Debian release. Refer to the documentation of your distribution to find
+which Debian release corresponds with your derivative version.
+Likewise, if you use Ubuntu derivatives such as "Kubuntu", "Lubuntu" or "Xubuntu"
+you should follow the installation instructions for Ubuntu
+,
+substituting the version of your distribution for the corresponding Ubuntu release.
+Refer to the documentation of your distribution to find which Ubuntu release
+corresponds with your derivative version.
+Some Linux distributions provide a package of Docker Engine through their
+package repositories. These packages are built and maintained by the Linux
+distribution's package maintainers and may have differences in configuration
+or are built from modified source code. Docker isn't involved in releasing these
+packages and you should report any bugs or issues involving these packages to
+your Linux distribution's issue tracker.
+Docker provides binaries
+for manual installation of Docker Engine.
+These binaries are statically linked and you can use them on any Linux distribution.
+
+## Release channels
+Docker Engine has two types of update channels, stable and test:
+The stable channel gives you the latest versions released for general availability.
+The test channel gives you pre-release versions that are ready for testing before
+general availability.
+Use the test channel with caution. Pre-release versions include experimental and
+early-access features that are subject to breaking changes.
+
+## Support
+Docker Engine is an open source project, supported by the Moby project maintainers
+and community members. Docker doesn't provide support for Docker Engine.
+Docker provides support for Docker products, including Docker Desktop, which uses
+Docker Engine as one of its components.
+For information about the open source project, refer to the
+Moby project website
+.
+
+### Upgrade path
+Patch releases are always backward compatible with its major and minor version.
+
+### Licensing
+Commercial use of Docker Engine obtained via Docker Desktop
+within larger enterprises (exceeding 250 employees OR with annual revenue surpassing
+$10 million USD), requires a paid subscription
+.
+Apache License, Version 2.0. See LICENSE
+for the full license.
+
+## Reporting security issues
+If you discover a security issue, we request that you bring it to our attention immediately.
+DO NOT file a public issue. Instead, submit your report privately to security@docker.com
+.
+Security reports are greatly appreciated, and Docker will publicly thank you for it.
+
+## Get started
+After setting up Docker, you can learn the basics with
+Build and share a containerized application
+.
+
+Edit this page
+
+Request changes
+Table of contents
+Installation procedures for supported platformsOther Linux distributions
+
+Release channels
+SupportUpgrade path
+Licensing
+
+Reporting security issues
+Get started
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 3 Running containers
+URL: https://docs.docker.com/engine/containers/run/
+
+Docs/Application development/Docker Engine/Running containers
+# Running containers
+Running and configuring containers with the Docker CLI
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker EngineOverviewInstallUbuntu
+Debian
+RHEL
+AlmaLinux
+Oracle Linux
+Rocky Linux
+Fedora
+Raspberry Pi OS (32-bit / armhf)
+CentOS
+Binaries
+Post-installation steps
+
+StorageVolumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Storage driversSelect a storage driver
+BTRFS storage driver
+Device Mapper storage driver (deprecated)
+OverlayFS storage driver
+VFS storage driver
+windowsfilter storage driver
+ZFS storage driver
+
+containerd image store
+
+NetworkingDocker with iptables
+Docker with nftables
+Packet filtering and firewalls
+Port publishing and mapping
+Network driversBridge network driver
+Host network driver
+IPvlan network driver
+Macvlan network driver
+None network driver
+Overlay network driver
+
+CA certificates
+Legacy container links
+
+Containers
+Start containers automatically
+Run multiple processes in a container
+Resource constraints
+GPU access
+Runtime metrics
+Running containers
+
+CLI
+Completion
+Proxy configuration
+Filter commands
+Format command and log output
+OpenTelemetry for the Docker CLI
+
+DaemonStart the daemon
+Use IPv6 networking
+Daemon proxy configuration
+Embedded containerdExperimental
+Live restore
+JobsExperimental
+Alternative container runtimes
+Collect Docker metrics with Prometheus
+Configure remote access for Docker daemon
+Read the daemon logs
+Troubleshooting the Docker daemon
+
+Manage resources
+Docker contexts
+Docker object labels
+Prune unused Docker objects
+
+Logs and metricsConfigure logging drivers
+Customize log driver output
+Logging drivers
+Amazon CloudWatch Logs logging driver
+ETW logging driver
+Fluentd logging driver
+Google Cloud Logging driver
+Graylog Extended Format logging driver
+Journald logging driver
+JSON File logging driver
+Local file logging driver
+Splunk logging driver
+Syslog logging driver
+
+Use a logging driver plugin
+Use docker logs with remote logging drivers
+
+SecurityRootless modeUID/GID mapping
+Tips
+Troubleshooting
+
+Antivirus software and Docker
+AppArmor security profiles for Docker
+Content trust in DockerAutomation with content trust
+Delegations for content trust
+Deploy Notary Server with Compose
+Manage keys for content trust
+Play in a content trust sandbox
+
+Docker security non-events
+Isolate containers with a user namespace
+Protect the Docker daemon socket
+Seccomp security profiles for Docker
+Verify repository client with certificates
+
+Swarm modeAdminister and maintain a swarm of Docker Engines
+Deploy a stack to a swarm
+Deploy services to a swarm
+Getting started with Swarm modeCreate a swarm
+Add nodes to the swarm
+Deploy a service to the swarm
+Inspect a service on the swarm
+Scale the service in the swarm
+Delete the service running on the swarm
+Apply rolling updates to a service
+Drain a node on the swarm
+
+How swarm works
+How nodes work
+How services work
+Manage swarm security with public key infrastructure (PKI)
+Swarm task states
+
+Join nodes to a swarm
+Lock your swarm to protect its encryption key
+Manage nodes in a swarm
+Manage sensitive data with Docker secrets
+Manage swarm service networks
+Raft consensus in swarm mode
+Run Docker Engine in swarm mode
+Store configuration data using Docker Configs
+Swarm mode key concepts
+Use Swarm mode routing mesh
+
+Deprecated features
+Docker Engine pluginsAccess authorization plugin
+Docker log driver plugins
+Docker network driver plugins
+Docker Plugin API
+Docker volume plugins
+Plugin Config Version 1 of Plugin V2
+Use Docker Engine plugins
+
+Release notes
+Engine v29
+Engine v28
+Engine v27
+Engine v26.1
+Engine v26.0
+Engine v25.0
+Engine v24.0
+Engine v23.0
+Engine v20.10
+Engine v19.03
+Engine v18.09
+Engine v18.06
+Engine v18.05
+Engine v18.04
+Engine v18.03
+Engine v18.02
+Engine v18.01
+Engine v17.12
+Engine v17.11
+Engine v17.10
+Engine v17.09
+Engine v17.07
+Engine v17.06
+Engine v17.05
+Engine v17.04
+Engine v17.03
+Prior releases
+
+Related reference
+docker
+dockerd
+Docker Engine API
+Registry API
+
+Docker runs processes in isolated containers. A container is a process
+which runs on a host. The host may be local or remote. When you
+execute docker run, the container process that runs is isolated in
+that it has its own file system, its own networking, and its own
+isolated process tree separate from the host.
+This page details how to use the docker run command to run containers.
+
+## General form
+A docker run command takes the following form:
+
+$ docker run [OPTIONS] IMAGE[:TAG|@DIGEST] [COMMAND] [ARG...]
+
+The docker run command must specify an image reference
+to create the container from.
+
+### Image references
+The image reference is the name and version of the image. You can use the image
+reference to create or run a container based on an image.
+docker run IMAGE[:TAG][@DIGEST]
+docker create IMAGE[:TAG][@DIGEST]
+An image tag is the image version, which defaults to latest when omitted. Use
+the tag to run a container from specific version of an image. For example, to
+run version 26.04 of the ubuntu image: docker run ubuntu:26.04.
+Image digests
+Images using the v2 or later image format have a content-addressable identifier
+called a digest. As long as the input used to generate the image is unchanged,
+the digest value is predictable.
+The following example runs a container from the alpine image with the
+sha256:9cacb71397b640eca97488cf08582ae4e4068513101088e9f96c9814bfda95e0 digest:
+
+$ docker run alpine@sha256:9cacb71397b640eca97488cf08582ae4e4068513101088e9f96c9814bfda95e0 date
+
+### Options
+[OPTIONS] let you configure options for the container. For example, you can
+give the container a name (--name), or run it as a background process (-d).
+You can also set options to control things like resource constraints and
+networking.
+
+### Commands and arguments
+You can use the [COMMAND] and [ARG...] positional arguments to specify
+commands and arguments for the container to run when it starts up. For example,
+you can specify sh as the [COMMAND], combined with the -i and -t flags,
+to start an interactive shell in the container (if the image you select has an
+sh executable on PATH).
+
+$ docker run -it IMAGE sh
+
+Note
+Depending on your Docker system configuration, you may be
+required to preface the docker run command with sudo. To avoid
+having to use sudo with the docker command, your system
+administrator can create a Unix group called docker and add users to
+it. For more information about this configuration, refer to the Docker
+installation documentation for your operating system.
+
+## Foreground and background
+When you start a container, the container runs in the foreground by default.
+If you want to run the container in the background instead, you can use the
+--detach (or -d) flag. This starts the container without occupying your
+terminal window.
+" aria-label="Copy code" title="Copy code">
+
+$ docker run -d <IMAGE>
+
+While the container runs in the background, you can interact with the container
+using other CLI commands. For example, docker logs lets you view the logs for
+the container, and docker attach brings it to the foreground.
+
+$ docker run -d nginx
+0246aa4d1448a401cabd2ce8f242192b6e7af721527e48a810463366c7ff54f1
+$ docker ps
+CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES
+0246aa4d1448 nginx "/docker-entrypoint.…" 2 seconds ago Up 1 second 80/tcp pedantic_liskov
+$ docker logs -n 5 0246aa4d1448
+2023/11/06 15:58:23 [notice] 1#1: start worker process 33
+2023/11/06 15:58:23 [notice] 1#1: start worker process 34
+2023/11/06 15:58:23 [notice] 1#1: start worker process 35
+2023/11/06 15:58:23 [notice] 1#1: start worker process 36
+2023/11/06 15:58:23 [notice] 1#1: start worker process 37
+$ docker attach 0246aa4d1448
+^C
+2023/11/06 15:58:40 [notice] 1#1: signal 2 (SIGINT) received, exiting
+...
+
+For more information about docker run flags related to foreground and
+background modes, see:
+docker run --detach
+: run container in background
+docker run --attach
+: attach to stdin, stdout, and stderr
+docker run --tty
+: allocate a pseudo-tty
+docker run --interactive
+: keep stdin open even if not attached
+For more information about re-attaching to a background container, see
+docker attach
+.
+
+## Container identification
+You can identify a container in three ways:
+Identifier typeExample value
+UUID long identifierf78375b1c487e03c9438c729345e54db9d20cfa2ac1fc3494b6eb60872e74778
+UUID short identifierf78375b1c487
+Nameevil_ptolemy
+
+The UUID identifier is a random ID assigned to the container by the daemon.
+The daemon generates a random string name for containers automatically. You can
+also define a custom name using the --name flag
+.
+Defining a name can be a handy way to add meaning to a container. If you
+specify a name, you can use it when referring to the container in a
+user-defined network. This works for both background and foreground Docker
+containers.
+A container identifier is not the same thing as an image reference. The image
+reference specifies which image to use when you run a container. You can't run
+docker exec nginx:alpine sh to open a shell in a container based on the
+nginx:alpine image, because docker exec expects a container identifier
+(name or ID), not an image.
+While the image used by a container is not an identifier for the container, you
+find out the IDs of containers using an image by using the --filter flag. For
+example, the following docker ps command gets the IDs of all running
+containers based on the nginx:alpine image:
+
+$ docker ps -q --filter ancestor=nginx:alpine
+
+For more information about using filters, see
+Filtering
+.
+
+## Container networking
+Containers have networking enabled by default, and they can make outgoing
+connections. If you're running multiple containers that need to communicate
+with each other, you can create a custom network and attach the containers to
+the network.
+When multiple containers are attached to the same custom network, they can
+communicate with each other using the container names as a DNS hostname. The
+following example creates a custom network named my-net, and runs two
+containers that attach to the network.
+
+$ docker network create my-net
+$ docker run -d --name web --network my-net nginx:alpine
+$ docker run --rm -it --network my-net busybox
+/ # ping web
+PING web (172.18.0.2): 56 data bytes
+64 bytes from 172.18.0.2: seq=0 ttl=64 time=0.326 ms
+64 bytes from 172.18.0.2: seq=1 ttl=64 time=0.257 ms
+64 bytes from 172.18.0.2: seq=2 ttl=64 time=0.281 ms
+^C
+--- web ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.257/0.288/0.326 ms
+
+For more information about container networking, see Networking
+overview
+
+## Filesystem mounts
+By default, the data in a container is stored in an ephemeral, writable
+container layer. Removing the container also removes its data. If you want to
+use persistent data with containers, you can use filesystem mounts to store the
+data persistently on the host system. Filesystem mounts can also let you share
+data between containers and the host.
+Docker supports two main categories of mounts:
+Volume mounts
+Bind mounts
+Volume mounts are great for persistently storing data for containers, and for
+sharing data between containers. Bind mounts, on the other hand, are for
+sharing data between a container and the host.
+You can add a filesystem mount to a container using the --mount flag for the
+docker run command.
+The following sections show basic examples of how to create volumes and bind
+mounts. For more in-depth examples and descriptions, refer to the section of
+the storage section
+in the documentation.
+
+### Volume mounts
+To create a volume mount:
+,target=[PATH] [IMAGE] [COMMAND...]" aria-label="Copy code" title="Copy code">
+
+$ docker run --mount source=<VOLUME_NAME>,target=[PATH] [IMAGE] [COMMAND...]
+
+The --mount flag takes two parameters in this case: source and target.
+The value for the source parameter is the name of the volume. The value of
+target is the mount location of the volume inside the container. Once you've
+created the volume, any data you write to the volume is persisted, even if you
+stop or remove the container:
+ /foo/hello.txt
+docker run --mount source=my_volume,target=/bar busybox
+ cat /bar/hello.txt
+hello, volume!' aria-label="Copy code" title="Copy code">
+
+$ docker run --rm --mount source=my_volume,target=/foo busybox \
+ echo "hello, volume!" > /foo/hello.txt
+$ docker run --mount source=my_volume,target=/bar busybox
+ cat /bar/hello.txt
+hello, volume!
+
+The target must always be an absolute path, such as /src/docs. An absolute
+path starts with a / (forward slash). Volume names must start with an
+alphanumeric character, followed by a-z0-9, _ (underscore), . (period) or
+- (hyphen).
+
+### Bind mounts
+To create a bind mount:
+
+$ docker run -it --mount type=bind,source=[PATH],target=[PATH] busybox
+
+In this case, the --mount flag takes three parameters. A type (bind), and
+two paths. The source path is the location on the host that you want to
+bind mount into the container. The target path is the mount destination
+inside the container.
+By default, bind mounts require the source path to exist on the daemon host. If the
+source path doesn't exist, an error is returned. To create the source path on
+the daemon host if it doesn't exist, use the bind-create-src option:
+
+$ docker run -it --mount type=bind,source=[PATH],target=[PATH],bind-create-src busybox
+
+Bind mounts are read-write by default, meaning that you can both read and write
+files to and from the mounted location from the container. Changes that you
+make, such as adding or editing files, are reflected on the host filesystem:
+ /foo/hello.txt
+/ # exit
+cat hello.txt
+hello from container' aria-label="Copy code" title="Copy code">
+
+$ docker run -it --mount type=bind,source=.,target=/foo busybox
+/ # echo "hello from container" > /foo/hello.txt
+/ # exit
+$ cat hello.txt
+hello from container
+
+## Exit status
+The exit code from docker run gives information about why the container
+failed to run or why it exited. The following sections describe the meanings of
+different container exit codes values.
+
+### 125
+Exit code 125 indicates that the error is with Docker daemon itself.
+
+$ docker run --foo busybox; echo $?
+
+flag provided but not defined: --foo
+See 'docker run --help'.
+125
+
+### 126
+Exit code 126 indicates that the specified contained command can't be invoked.
+The container command in the following example is: /etc.
+
+$ docker run busybox /etc; echo $?
+
+docker: Error response from daemon: Container command '/etc' could not be invoked.
+126
+
+### 127
+Exit code 127 indicates that the contained command can't be found.
+
+$ docker run busybox foo; echo $?
+
+docker: Error response from daemon: Container command 'foo' not found or does not exist.
+127
+
+### Other exit codes
+Any exit code other than 125, 126, and 127 represent the exit code of the
+provided container command.
+
+$ docker run busybox /bin/sh -c 'exit 3'
+$ echo $?
+3
+
+## Runtime constraints on resources
+The operator can also adjust the performance parameters of the
+container:
+OptionDescription
+-m, --memory=""Memory limit (format: <number>[<unit>]). Number is a positive integer. Unit can be one of b, k, m, or g. Minimum is 6M.
+--memory-swap=""Total memory limit (memory + swap, format: <number>[<unit>]). Number is a positive integer. Unit can be one of b, k, m, or g.
+--memory-reservation=""Memory soft limit (format: <number>[<unit>]). Number is a positive integer. Unit can be one of b, k, m, or g.
+-c, --cpu-shares=0CPU shares (relative weight)
+--cpus=0.000Number of CPUs. Number is a fractional number. 0.000 means no limit.
+--cpu-period=0Limit the CPU CFS (Completely Fair Scheduler) period
+--cpuset-cpus=""CPUs in which to allow execution (0-3, 0,1)
+--cpuset-mems=""Memory nodes (MEMs) in which to allow execution (0-3, 0,1). Only effective on NUMA systems.
+--cpu-quota=0Limit the CPU CFS (Completely Fair Scheduler) quota
+--cpu-rt-period=0Limit the CPU real-time period. In microseconds. Requires parent cgroups be set and cannot be higher than parent. Also check rtprio ulimits.
+--cpu-rt-runtime=0Limit the CPU real-time runtime. In microseconds. Requires parent cgroups be set and cannot be higher than parent. Also check rtprio ulimits.
+--blkio-weight=0Block IO weight (relative weight) accepts a weight value between 10 and 1000.
+--blkio-weight-device=""Block IO weight (relative device weight, format: DEVICE_NAME:WEIGHT)
+--device-read-bps=""Limit read rate from a device (format: <device-path>:<number>[<unit>]). Number is a positive integer. Unit can be one of kb, mb, or gb.
+--device-write-bps=""Limit write rate to a device (format: <device-path>:<number>[<unit>]). Number is a positive integer. Unit can be one of kb, mb, or gb.
+--device-read-iops=""Limit read rate (IO per second) from a device (format: <device-path>:<number>). Number is a positive integer.
+--device-write-iops=""Limit write rate (IO per second) to a device (format: <device-path>:<number>). Number is a positive integer.
+--oom-kill-disable=falseWhether to disable OOM Killer for the container or not.
+--oom-score-adj=0Tune container's OOM preferences (-1000 to 1000)
+--memory-swappiness=""Tune a container's memory swappiness behavior. Accepts an integer between 0 and 100.
+--shm-size=""Size of /dev/shm. The format is <number><unit>. number must be greater than 0. Unit is optional and can be b (bytes), k (kilobytes), m (megabytes), or g (gigabytes). If you omit the unit, the system uses bytes. If you omit the size entirely, the system uses 64m.
+
+### User memory constraints
+We have four ways to set user memory usage:
+OptionResult
+memory=inf, memory-swap=inf (default)There is no memory limit for the container. The container can use
+as much memory as needed.
+memory=L<inf, memory-swap=inf(specify memory and set memory-swap as -1) The container is
+not allowed to use more than L bytes of memory, but can use as much swap
+as is needed (if the host supports swap memory).
+memory=L<inf, memory-swap=2*L(specify memory without memory-swap) The container is not allowed to
+use more than L bytes of memory, swap plus memory usage is double
+of that.
+memory=L<inf, memory-swap=S<inf, L<=S(specify both memory and memory-swap) The container is not allowed to
+use more than L bytes of memory, swap plus memory usage is limited
+by S.
+Examples:
+
+$ docker run -it ubuntu:26.04 /bin/bash
+
+We set nothing about memory, this means the processes in the container can use
+as much memory and swap memory as they need.
+
+$ docker run -it -m 300M --memory-swap -1 ubuntu:26.04 /bin/bash
+
+We set memory limit and disabled swap memory limit, this means the processes in
+the container can use 300M memory and as much swap memory as they need (if the
+host supports swap memory).
+
+$ docker run -it -m 300M ubuntu:26.04 /bin/bash
+
+We set memory limit only, this means the processes in the container can use
+300M memory and 300M swap memory, by default, the total virtual memory size
+(--memory-swap) will be set as double of memory, in this case, memory + swap
+would be 2*300M, so processes can use 300M swap memory as well.
+
+$ docker run -it -m 300M --memory-swap 1G ubuntu:26.04 /bin/bash
+
+We set both memory and swap memory, so the processes in the container can use
+300M memory and 700M swap memory.
+Memory reservation is a kind of memory soft limit that allows for greater
+sharing of memory. Under normal circumstances, containers can use as much of
+the memory as needed and are constrained only by the hard limits set with the
+-m/--memory option. When memory reservation is set, Docker detects memory
+contention or low memory and forces containers to restrict their consumption to
+a reservation limit.
+Always set the memory reservation value below the hard limit, otherwise the hard
+limit takes precedence. A reservation of 0 is the same as setting no
+reservation. By default (without reservation set), memory reservation is the
+same as the hard memory limit.
+Memory reservation is a soft-limit feature and does not guarantee the limit
+won't be exceeded. Instead, the feature attempts to ensure that, when memory is
+heavily contended for, memory is allocated based on the reservation hints/setup.
+The following example limits the memory (-m) to 500M and sets the memory
+reservation to 200M.
+
+$ docker run -it -m 500M --memory-reservation 200M ubuntu:26.04 /bin/bash
+
+Under this configuration, when the container consumes memory more than 200M and
+less than 500M, the next system memory reclaim attempts to shrink container
+memory below 200M.
+The following example set memory reservation to 1G without a hard memory limit.
+
+$ docker run -it --memory-reservation 1G ubuntu:26.04 /bin/bash
+
+The container can use as much memory as it needs. The memory reservation setting
+ensures the container doesn't consume too much memory for long time, because
+every memory reclaim shrinks the container's consumption to the reservation.
+By default, kernel kills processes in a container if an out-of-memory (OOM)
+error occurs. To change this behaviour, use the --oom-kill-disable option.
+Only disable the OOM killer on containers where you have also set the
+-m/--memory option. If the -m flag is not set, this can result in the host
+running out of memory and require killing the host's system processes to free
+memory.
+The following example limits the memory to 100M and disables the OOM killer for
+this container:
+
+$ docker run -it -m 100M --oom-kill-disable ubuntu:26.04 /bin/bash
+
+The following example, illustrates a dangerous way to use the flag:
+
+$ docker run -it --oom-kill-disable ubuntu:26.04 /bin/bash
+
+The container has unlimited memory which can cause the host to run out memory
+and require killing system processes to free memory. The --oom-score-adj
+parameter can be changed to select the priority of which containers will
+be killed when the system is out of memory, with negative scores making them
+less likely to be killed, and positive scores more likely.
+
+### Swappiness constraint
+By default, a container's kernel can swap out a percentage of anonymous pages.
+To set this percentage for a container, specify a --memory-swappiness value
+between 0 and 100. A value of 0 turns off anonymous page swapping. A value of
+100 sets all anonymous pages as swappable. By default, if you are not using
+--memory-swappiness, memory swappiness value will be inherited from the parent.
+For example, you can set:
+
+$ docker run -it --memory-swappiness=0 ubuntu:26.04 /bin/bash
+
+Setting the --memory-swappiness option is helpful when you want to retain the
+container's working set and to avoid swapping performance penalties.
+
+### CPU share constraint
+By default, all containers get the same proportion of CPU cycles. This proportion
+can be modified by changing the container's CPU share weighting relative
+to the weighting of all other running containers.
+To modify the proportion from the default of 1024, use the -c or --cpu-shares
+flag to set the weighting to 2 or higher. If 0 is set, the system will ignore the
+value and use the default of 1024.
+The proportion will only apply when CPU-intensive processes are running.
+When tasks in one container are idle, other containers can use the
+left-over CPU time. The actual amount of CPU time will vary depending on
+the number of containers running on the system.
+For example, consider three containers, one has a cpu-share of 1024 and
+two others have a cpu-share setting of 512. When processes in all three
+containers attempt to use 100% of CPU, the first container would receive
+50% of the total CPU time. If you add a fourth container with a cpu-share
+of 1024, the first container only gets 33% of the CPU. The remaining containers
+receive 16.5%, 16.5% and 33% of the CPU.
+On a multi-core system, the shares of CPU time are distributed over all CPU
+cores. Even if a container is limited to less than 100% of CPU time, it can
+use 100% of each individual CPU core.
+For example, consider a system with more than three cores. If you start one
+container {C0} with -c=512 running one process, and another container
+{C1} with -c=1024 running two processes, this can result in the following
+division of CPU shares:
+PID container CPU CPU share
+100 {C0} 0 100% of CPU0
+101 {C1} 1 100% of CPU1
+102 {C1} 2 100% of CPU2
+
+### CPU period constraint
+The default CPU CFS (Completely Fair Scheduler) period is 100ms. We can use
+--cpu-period to set the period of CPUs to limit the container's CPU usage.
+And usually --cpu-period should work with --cpu-quota.
+Examples:
+
+$ docker run -it --cpu-period=50000 --cpu-quota=25000 ubuntu:26.04 /bin/bash
+
+If there is 1 CPU, this means the container can get 50% CPU worth of run-time every 50ms.
+In addition to use --cpu-period and --cpu-quota for setting CPU period constraints,
+it is possible to specify --cpus with a float number to achieve the same purpose.
+For example, if there is 1 CPU, then --cpus=0.5 will achieve the same result as
+setting --cpu-period=50000 and --cpu-quota=25000 (50% CPU).
+The default value for --cpus is 0.000, which means there is no limit.
+For more information, see the CFS documentation on bandwidth limiting
+.
+
+### Cpuset constraint
+We can set cpus in which to allow execution for containers.
+Examples:
+
+$ docker run -it --cpuset-cpus="1,3" ubuntu:26.04 /bin/bash
+
+This means processes in container can be executed on cpu 1 and cpu 3.
+
+$ docker run -it --cpuset-cpus="0-2" ubuntu:26.04 /bin/bash
+
+This means processes in container can be executed on cpu 0, cpu 1 and cpu 2.
+We can set mems in which to allow execution for containers. Only effective
+on NUMA systems.
+Examples:
+
+$ docker run -it --cpuset-mems="1,3" ubuntu:26.04 /bin/bash
+
+This example restricts the processes in the container to only use memory from
+memory nodes 1 and 3.
+
+$ docker run -it --cpuset-mems="0-2" ubuntu:26.04 /bin/bash
+
+This example restricts the processes in the container to only use memory from
+memory nodes 0, 1 and 2.
+
+### CPU quota constraint
+The --cpu-quota flag limits the container's CPU usage. The default 0 value
+allows the container to take 100% of a CPU resource (1 CPU). The CFS (Completely Fair
+Scheduler) handles resource allocation for executing processes and is default
+Linux Scheduler used by the kernel. Set this value to 50000 to limit the container
+to 50% of a CPU resource. For multiple CPUs, adjust the --cpu-quota as necessary.
+For more information, see the CFS documentation on bandwidth limiting
+.
+
+### Block IO bandwidth (Blkio) constraint
+By default, all containers get the same proportion of block IO bandwidth
+(blkio). This proportion is 500. To modify this proportion, change the
+container's blkio weight relative to the weighting of all other running
+containers using the --blkio-weight flag.
+
+Note
+The blkio weight setting is only available for direct IO. Buffered IO is not
+currently supported.
+
+The --blkio-weight flag can set the weighting to a value between 10 to 1000.
+For example, the commands below create two containers with different blkio
+weight:
+
+$ docker run -it --name c1 --blkio-weight 300 ubuntu:26.04 /bin/bash
+$ docker run -it --name c2 --blkio-weight 600 ubuntu:26.04 /bin/bash
+
+If you do block IO in the two containers at the same time, by, for example:
+
+$ time dd if=/mnt/zerofile of=test.out bs=1M count=1024 oflag=direct
+
+You'll find that the proportion of time is the same as the proportion of blkio
+weights of the two containers.
+The --blkio-weight-device="DEVICE_NAME:WEIGHT" flag sets a specific device weight.
+The DEVICE_NAME:WEIGHT is a string containing a colon-separated device name and weight.
+For example, to set /dev/sda device weight to 200:
+
+$ docker run -it \
+ --blkio-weight-device "/dev/sda:200" \
+ ubuntu
+
+If you specify both the --blkio-weight and --blkio-weight-device, Docker
+uses the --blkio-weight as the default weight and uses --blkio-weight-device
+to override this default with a new value on a specific device.
+The following example uses a default weight of 300 and overrides this default
+on /dev/sda setting that weight to 200:
+
+$ docker run -it \
+ --blkio-weight 300 \
+ --blkio-weight-device "/dev/sda:200" \
+ ubuntu
+
+The --device-read-bps flag limits the read rate (bytes per second) from a device.
+For example, this command creates a container and limits the read rate to 1mb
+per second from /dev/sda:
+
+$ docker run -it --device-read-bps /dev/sda:1mb ubuntu
+
+The --device-write-bps flag limits the write rate (bytes per second) to a device.
+For example, this command creates a container and limits the write rate to 1mb
+per second for /dev/sda:
+
+$ docker run -it --device-write-bps /dev/sda:1mb ubuntu
+
+Both flags take limits in the <device-path>:<limit>[unit] format. Both read
+and write rates must be a positive integer. You can specify the rate in kb
+(kilobytes), mb (megabytes), or gb (gigabytes).
+The --device-read-iops flag limits read rate (IO per second) from a device.
+For example, this command creates a container and limits the read rate to
+1000 IO per second from /dev/sda:
+
+$ docker run -it --device-read-iops /dev/sda:1000 ubuntu
+
+The --device-write-iops flag limits write rate (IO per second) to a device.
+For example, this command creates a container and limits the write rate to
+1000 IO per second to /dev/sda:
+
+$ docker run -it --device-write-iops /dev/sda:1000 ubuntu
+
+Both flags take limits in the <device-path>:<limit> format. Both read and
+write rates must be a positive integer.
+
+## Additional groups
+
+--group-add: Add additional groups to run as
+
+By default, the docker container process runs with the supplementary groups looked
+up for the specified user. If one wants to add more to that list of groups, then
+one can use this flag:
+
+$ docker run --rm --group-add audio --group-add nogroup --group-add 777 busybox id
+
+uid=0(root) gid=0(root) groups=10(wheel),29(audio),99(nogroup),777
+
+## Runtime privilege and Linux capabilities
+OptionDescription
+--cap-addAdd Linux capabilities
+--cap-dropDrop Linux capabilities
+--privilegedGive extended privileges to this container
+--device=[]Allows you to run devices inside the container without the --privileged flag.
+
+By default, Docker containers are "unprivileged" and cannot, for
+example, run a Docker daemon inside a Docker container. This is because
+by default a container is not allowed to access any devices, but a
+"privileged" container is given access to all devices (see
+the documentation on cgroups devices
+).
+The --privileged flag gives all capabilities to the container. When the operator
+executes docker run --privileged, Docker enables access to all devices on
+the host, and reconfigures AppArmor or SELinux to allow the container
+nearly all the same access to the host as processes running outside
+containers on the host. Use this flag with caution.
+For more information about the --privileged flag, see the
+docker run reference
+.
+If you want to limit access to a specific device or devices you can use
+the --device flag. It allows you to specify one or more devices that
+will be accessible within the container.
+
+$ docker run --device=/dev/snd:/dev/snd ...
+
+By default, the container will be able to read, write, and mknod these devices.
+This can be overridden using a third :rwm set of options to each --device flag:
+
+$ docker run --device=/dev/sda:/dev/xvdc --rm -it ubuntu fdisk /dev/xvdc
+
+Command (m for help): q
+$ docker run --device=/dev/sda:/dev/xvdc:r --rm -it ubuntu fdisk /dev/xvdc
+You will not be able to write the partition table.
+
+Command (m for help): q
+
+$ docker run --device=/dev/sda:/dev/xvdc:w --rm -it ubuntu fdisk /dev/xvdc
+ crash....
+
+$ docker run --device=/dev/sda:/dev/xvdc:m --rm -it ubuntu fdisk /dev/xvdc
+fdisk: unable to open /dev/xvdc: Operation not permitted
+
+In addition to --privileged, the operator can have fine grain control over the
+capabilities using --cap-add and --cap-drop. By default, Docker has a default
+list of capabilities that are kept. The following table lists the Linux capability
+options which are allowed by default and can be dropped.
+Capability KeyCapability Description
+AUDIT_WRITEWrite records to kernel auditing log.
+CHOWNMake arbitrary changes to file UIDs and GIDs (see chown(2)).
+DAC_OVERRIDEBypass file read, write, and execute permission checks.
+FOWNERBypass permission checks on operations that normally require the file system UID of the process to match the UID of the file.
+FSETIDDon't clear set-user-ID and set-group-ID permission bits when a file is modified.
+KILLBypass permission checks for sending signals.
+MKNODCreate special files using mknod(2).
+NET_BIND_SERVICEBind a socket to internet domain privileged ports (port numbers less than 1024).
+NET_RAWUse RAW and PACKET sockets.
+SETFCAPSet file capabilities.
+SETGIDMake arbitrary manipulations of process GIDs and supplementary GID list.
+SETPCAPModify process capabilities.
+SETUIDMake arbitrary manipulations of process UIDs.
+SYS_CHROOTUse chroot(2), change root directory.
+
+The next table shows the capabilities which are not granted by default and may be added.
+Capability KeyCapability Description
+AUDIT_CONTROLEnable and disable kernel auditing; change auditing filter rules; retrieve auditing status and filtering rules.
+AUDIT_READAllow reading the audit log via multicast netlink socket.
+BLOCK_SUSPENDAllow preventing system suspends.
+BPFAllow creating BPF maps, loading BPF Type Format (BTF) data, retrieve JITed code of BPF programs, and more.
+CHECKPOINT_RESTOREAllow checkpoint/restore related operations. Introduced in kernel 5.9.
+DAC_READ_SEARCHBypass file read permission checks and directory read and execute permission checks.
+IPC_LOCKLock memory (mlock(2), mlockall(2), mmap(2), shmctl(2)).
+IPC_OWNERBypass permission checks for operations on System V IPC objects.
+LEASEEstablish leases on arbitrary files (see fcntl(2)).
+LINUX_IMMUTABLESet the FS_APPEND_FL and FS_IMMUTABLE_FL i-node flags.
+MAC_ADMINAllow MAC configuration or state changes. Implemented for the Smack LSM.
+MAC_OVERRIDEOverride Mandatory Access Control (MAC). Implemented for the Smack Linux Security Module (LSM).
+NET_ADMINPerform various network-related operations.
+NET_BROADCASTMake socket broadcasts, and listen to multicasts.
+PERFMONAllow system performance and observability privileged operations using perf_events, i915_perf and other kernel subsystems
+SYS_ADMINPerform a range of system administration operations.
+SYS_BOOTUse reboot(2) and kexec_load(2), reboot and load a new kernel for later execution.
+SYS_MODULELoad and unload kernel modules.
+SYS_NICERaise process nice value (nice(2), setpriority(2)) and change the nice value for arbitrary processes.
+SYS_PACCTUse acct(2), switch process accounting on or off.
+SYS_PTRACETrace arbitrary processes using ptrace(2).
+SYS_RAWIOPerform I/O port operations (iopl(2) and ioperm(2)).
+SYS_RESOURCEOverride resource Limits.
+SYS_TIMESet system clock (settimeofday(2), stime(2), adjtimex(2)); set real-time (hardware) clock.
+SYS_TTY_CONFIGUse vhangup(2); employ various privileged ioctl(2) operations on virtual terminals.
+SYSLOGPerform privileged syslog(2) operations.
+WAKE_ALARMTrigger something that will wake up the system.
+
+Further reference information is available on the capabilities(7) - Linux man page
+,
+and in the Linux kernel source code
+.
+Both flags support the value ALL, so to allow a container to use all capabilities
+except for MKNOD:
+
+$ docker run --cap-add=ALL --cap-drop=MKNOD ...
+
+The --cap-add and --cap-drop flags accept capabilities to be specified with
+a CAP_ prefix. The following examples are therefore equivalent:
+
+$ docker run --cap-add=SYS_ADMIN ...
+$ docker run --cap-add=CAP_SYS_ADMIN ...
+
+For interacting with the network stack, instead of using --privileged they
+should use --cap-add=NET_ADMIN to modify the network interfaces.
+
+$ docker run -it --rm ubuntu:26.04 ip link add dummy0 type dummy
+
+RTNETLINK answers: Operation not permitted
+
+$ docker run -it --rm --cap-add=NET_ADMIN ubuntu:26.04 ip link add dummy0 type dummy
+
+To mount a FUSE based filesystem, you need to combine both --cap-add and
+--device:
+
+$ docker run --rm -it --cap-add SYS_ADMIN sshfs sshfs sven@10.10.10.20:/home/sven /mnt
+
+fuse: failed to open /dev/fuse: Operation not permitted
+
+$ docker run --rm -it --device /dev/fuse sshfs sshfs sven@10.10.10.20:/home/sven /mnt
+
+fusermount: mount failed: Operation not permitted
+
+$ docker run --rm -it --cap-add SYS_ADMIN --device /dev/fuse sshfs
+
+# sshfs sven@10.10.10.20:/home/sven /mnt
+The authenticity of host '10.10.10.20 (10.10.10.20)' can't be established.
+ECDSA key fingerprint is 25:34:85:75:25:b0:17:46:05:19:04:93:b5:dd:5f:c6.
+Are you sure you want to continue connecting (yes/no)? yes
+sven@10.10.10.20's password:
+
+root@30aa0cfaf1b5:/# ls -la /mnt/src/docker
+
+total 1516
+drwxrwxr-x 1 1000 1000 4096 Dec 4 06:08 .
+drwxrwxr-x 1 1000 1000 4096 Dec 4 11:46 ..
+-rw-rw-r-- 1 1000 1000 16 Oct 8 00:09 .dockerignore
+-rwxrwxr-x 1 1000 1000 464 Oct 8 00:09 .drone.yml
+drwxrwxr-x 1 1000 1000 4096 Dec 4 06:11 .git
+-rw-rw-r-- 1 1000 1000 461 Dec 4 06:08 .gitignore
+....
+
+The default seccomp profile will adjust to the selected capabilities, in order to allow
+use of facilities allowed by the capabilities, so you should not have to adjust this.
+
+## Overriding image defaults
+When you build an image from a Dockerfile
+,
+or when committing it, you can set a number of default parameters that take
+effect when the image starts up as a container. When you run an image, you can
+override those defaults using flags for the docker run command.
+Default entrypoint
+Default command and options
+Expose ports
+Environment variables
+Healthcheck
+User
+Working directory
+
+### Default command and options
+The command syntax for docker run supports optionally specifying commands and
+arguments to the container's entrypoint, represented as [COMMAND] and
+[ARG...] in the following synopsis example:
+
+$ docker run [OPTIONS] IMAGE[:TAG|@DIGEST] [COMMAND] [ARG...]
+
+This command is optional because whoever created the IMAGE may have already
+provided a default COMMAND, using the Dockerfile CMD instruction. When you
+run a container, you can override that CMD instruction just by specifying a
+new COMMAND.
+If the image also specifies an ENTRYPOINT then the CMD or COMMAND
+get appended as arguments to the ENTRYPOINT.
+
+### Default entrypoint
+
+--entrypoint="": Overwrite the default entrypoint set by the image
+
+The entrypoint refers to the default executable that's invoked when you run a
+container. A container's entrypoint is defined using the Dockerfile
+ENTRYPOINT instruction. It's similar to specifying a default command because
+it specifies, but the difference is that you need to pass an explicit flag to
+override the entrypoint, whereas you can override default commands with
+positional arguments. The defines a container's default behavior, with the idea
+that when you set an entrypoint you can run the container as if it were that
+binary, complete with default options, and you can pass in more options as
+commands. But there are cases where you may want to run something else inside
+the container. This is when overriding the default entrypoint at runtime comes
+in handy, using the --entrypoint flag for the docker run command.
+The --entrypoint flag expects a string value, representing the name or path
+of the binary that you want to invoke when the container starts. The following
+example shows you how to run a Bash shell in a container that has been set up
+to automatically run some other binary (like /usr/bin/redis-server):
+
+$ docker run -it --entrypoint /bin/bash example/redis
+
+The following examples show how to pass additional parameters to the custom
+entrypoint, using the positional command arguments:
+
+$ docker run -it --entrypoint /bin/bash example/redis -c ls -l
+$ docker run -it --entrypoint /usr/bin/redis-cli example/redis --help
+
+You can reset a containers entrypoint by passing an empty string, for example:
+
+$ docker run -it --entrypoint="" mysql bash
+
+Note
+Passing --entrypoint clears out any default command set on the image. That
+is, any CMD instruction in the Dockerfile used to build it.
+
+### Exposed ports
+By default, when you run a container, none of the container's ports are exposed
+to the host. This means you won't be able to access any ports that the
+container might be listening on. To make a container's ports accessible from
+the host, you need to publish the ports.
+You can start the container with the -P or -p flags to expose its ports:
+The -P (or --publish-all) flag publishes all the exposed ports to the
+host. Docker binds each exposed port to a random port on the host.
+The -P flag only publishes port numbers that are explicitly flagged as
+exposed, either using the Dockerfile EXPOSE instruction or the --expose
+flag for the docker run command.
+
+The -p (or --publish) flag lets you explicitly map a single port or range
+of ports in the container to the host.
+
+The port number inside the container (where the service listens) doesn't need
+to match the port number published on the outside of the container (where
+clients connect). For example, inside the container an HTTP service might be
+listening on port 80. At runtime, the port might be bound to 42800 on the host.
+To find the mapping between the host ports and the exposed ports, use the
+docker port command.
+
+### Environment variables
+Docker automatically sets some environment variables when creating a Linux
+container. Docker doesn't set any environment variables when creating a Windows
+container.
+The following environment variables are set for Linux containers:
+VariableValue
+HOMESet based on the value of USER
+HOSTNAMEThe hostname associated with the container
+PATHIncludes popular directories, such as /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TERMxterm if the container is allocated a pseudo-TTY
+
+Additionally, you can set any environment variable in the container by using
+one or more -e flags. You can even override the variables mentioned above, or
+variables defined using a Dockerfile ENV instruction when building the image.
+If you name an environment variable without specifying a value, the current
+value of the named variable on the host is propagated into the container's
+environment:
+
+$ export today=Wednesday
+$ docker run -e "deep=purple" -e today --rm alpine env
+
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+HOSTNAME=d2219b854598
+deep=purple
+today=Wednesday
+HOME=/root
+
+ docker run --rm -e "foo=bar" microsoft/nanoserver cmd /s /c set
+ALLUSERSPROFILE=C:\ProgramData
+APPDATA=C:\Users\ContainerAdministrator\AppData\Roaming
+CommonProgramFiles=C:\Program Files\Common Files
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+CommonProgramW6432=C:\Program Files\Common Files
+COMPUTERNAME=C2FAEFCC8253
+ComSpec=C:\Windows\system32\cmd.exe
+foo=bar
+LOCALAPPDATA=C:\Users\ContainerAdministrator\AppData\Local
+NUMBER_OF_PROCESSORS=8
+OS=Windows_NT
+Path=C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Users\ContainerAdministrator\AppData\Local\Microsoft\WindowsApps
+PATHEXT=.COM;.EXE;.BAT;.CMD
+PROCESSOR_ARCHITECTURE=AMD64
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 62 Stepping 4, GenuineIntel
+PROCESSOR_LEVEL=6
+PROCESSOR_REVISION=3e04
+ProgramData=C:\ProgramData
+ProgramFiles=C:\Program Files
+ProgramFiles(x86)=C:\Program Files (x86)
+ProgramW6432=C:\Program Files
+PROMPT=$P$G
+PUBLIC=C:\Users\Public
+SystemDrive=C:
+SystemRoot=C:\Windows
+TEMP=C:\Users\ContainerAdministrator\AppData\Local\Temp
+TMP=C:\Users\ContainerAdministrator\AppData\Local\Temp
+USERDOMAIN=User Manager
+USERNAME=ContainerAdministrator
+USERPROFILE=C:\Users\ContainerAdministrator
+windir=C:\Windows' aria-label="Copy code" title="Copy code">
+
+PS C:\> docker run --rm -e "foo=bar" microsoft/nanoserver cmd /s /c set
+ALLUSERSPROFILE=C:\ProgramData
+APPDATA=C:\Users\ContainerAdministrator\AppData\Roaming
+CommonProgramFiles=C:\Program Files\Common Files
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+CommonProgramW6432=C:\Program Files\Common Files
+COMPUTERNAME=C2FAEFCC8253
+ComSpec=C:\Windows\system32\cmd.exe
+foo=bar
+LOCALAPPDATA=C:\Users\ContainerAdministrator\AppData\Local
+NUMBER_OF_PROCESSORS=8
+OS=Windows_NT
+Path=C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Users\ContainerAdministrator\AppData\Local\Microsoft\WindowsApps
+PATHEXT=.COM;.EXE;.BAT;.CMD
+PROCESSOR_ARCHITECTURE=AMD64
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 62 Stepping 4, GenuineIntel
+PROCESSOR_LEVEL=6
+PROCESSOR_REVISION=3e04
+ProgramData=C:\ProgramData
+ProgramFiles=C:\Program Files
+ProgramFiles(x86)=C:\Program Files (x86)
+ProgramW6432=C:\Program Files
+PROMPT=$P$G
+PUBLIC=C:\Users\Public
+SystemDrive=C:
+SystemRoot=C:\Windows
+TEMP=C:\Users\ContainerAdministrator\AppData\Local\Temp
+TMP=C:\Users\ContainerAdministrator\AppData\Local\Temp
+USERDOMAIN=User Manager
+USERNAME=ContainerAdministrator
+USERPROFILE=C:\Users\ContainerAdministrator
+windir=C:\Windows
+
+### Healthchecks
+The following flags for the docker run command let you control the parameters
+for container healthchecks:
+OptionDescription
+--health-cmdCommand to run to check health
+--health-intervalTime between running the check
+--health-retriesConsecutive failures needed to report unhealthy
+--health-timeoutMaximum time to allow one check to run
+--health-start-periodStart period for the container to initialize before starting health-retries countdown
+--health-start-intervalTime between running the check during the start period
+--no-healthcheckDisable any container-specified HEALTHCHECK
+
+Example:
+
+$ docker run --name=test -d \
+ --health-cmd='stat /etc/passwd || exit 1' \
+ --health-interval=2s \
+ busybox sleep 1d
+$ sleep 2; docker inspect --format='{{.State.Health.Status}}' test
+healthy
+$ docker exec test rm /etc/passwd
+$ sleep 2; docker inspect --format='{{json .State.Health}}' test
+{
+ "Status": "unhealthy",
+ "FailingStreak": 3,
+ "Log": [
+ {
+ "Start": "2016-05-25T17:22:04.635478668Z",
+ "End": "2016-05-25T17:22:04.7272552Z",
+ "ExitCode": 0,
+ "Output": " File: /etc/passwd\n Size: 334 \tBlocks: 8 IO Block: 4096 regular file\nDevice: 32h/50d\tInode: 12 Links: 1\nAccess: (0664/-rw-rw-r--) Uid: ( 0/ root) Gid: ( 0/ root)\nAccess: 2015-12-05 22:05:32.000000000\nModify: 2015..."
+ },
+ {
+ "Start": "2016-05-25T17:22:06.732900633Z",
+ "End": "2016-05-25T17:22:06.822168935Z",
+ "ExitCode": 0,
+ "Output": " File: /etc/passwd\n Size: 334 \tBlocks: 8 IO Block: 4096 regular file\nDevice: 32h/50d\tInode: 12 Links: 1\nAccess: (0664/-rw-rw-r--) Uid: ( 0/ root) Gid: ( 0/ root)\nAccess: 2015-12-05 22:05:32.000000000\nModify: 2015..."
+ },
+ {
+ "Start": "2016-05-25T17:22:08.823956535Z",
+ "End": "2016-05-25T17:22:08.897359124Z",
+ "ExitCode": 1,
+ "Output": "stat: can't stat '/etc/passwd': No such file or directory\n"
+ },
+ {
+ "Start": "2016-05-25T17:22:10.898802931Z",
+ "End": "2016-05-25T17:22:10.969631866Z",
+ "ExitCode": 1,
+ "Output": "stat: can't stat '/etc/passwd': No such file or directory\n"
+ },
+ {
+ "Start": "2016-05-25T17:22:12.971033523Z",
+ "End": "2016-05-25T17:22:13.082015516Z",
+ "ExitCode": 1,
+ "Output": "stat: can't stat '/etc/passwd': No such file or directory\n"
+ }
+ ]
+}
+
+The health status is also displayed in the docker ps output.
+
+### User
+The default user within a container is root (uid = 0). You can set a default
+user to run the first process with the Dockerfile USER instruction. When
+starting a container, you can override the USER instruction by passing the
+-u option.
+
+-u="", --user="": Sets the username or UID used and optionally the groupname or GID for the specified command.
+
+The following examples are all valid:
+
+--user=[ user | user:group | uid | uid:gid | user:gid | uid:group ]
+
+Note
+If you pass a numeric user ID, it must be in the range of 0-2147483647. If
+you pass a username, the user must exist in the container.
+
+### Working directory
+The default working directory for running binaries within a container is the
+root directory (/). The default working directory of an image is set using
+the Dockerfile WORKDIR command. You can override the default working
+directory for an image using the -w (or --workdir) flag for the docker run command:
+
+$ docker run --rm -w /my/workdir alpine pwd
+/my/workdir
+
+If the directory doesn't already exist in the container, it's created.
+
+Request changes
+Table of contents
+General formImage references
+Options
+Commands and arguments
+
+Foreground and background
+Container identification
+Container networking
+Filesystem mountsVolume mounts
+Bind mounts
+
+Exit status125
+126
+127
+Other exit codes
+
+Runtime constraints on resourcesUser memory constraints
+Swappiness constraint
+CPU share constraint
+CPU period constraint
+Cpuset constraint
+CPU quota constraint
+Block IO bandwidth (Blkio) constraint
+
+Additional groups
+Runtime privilege and Linux capabilities
+Overriding image defaultsDefault command and options
+Default entrypoint
+Exposed ports
+Environment variables
+Healthchecks
+User
+Working directory
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 4 Storage
+URL: https://docs.docker.com/engine/storage/
+
+Docs/Application development/Docker Engine/Storage
+# Storage
+Overview of persisting data in containers
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker EngineOverviewInstallUbuntu
+Debian
+RHEL
+AlmaLinux
+Oracle Linux
+Rocky Linux
+Fedora
+Raspberry Pi OS (32-bit / armhf)
+CentOS
+Binaries
+Post-installation steps
+
+StorageVolumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Storage driversSelect a storage driver
+BTRFS storage driver
+Device Mapper storage driver (deprecated)
+OverlayFS storage driver
+VFS storage driver
+windowsfilter storage driver
+ZFS storage driver
+
+containerd image store
+
+NetworkingDocker with iptables
+Docker with nftables
+Packet filtering and firewalls
+Port publishing and mapping
+Network driversBridge network driver
+Host network driver
+IPvlan network driver
+Macvlan network driver
+None network driver
+Overlay network driver
+
+CA certificates
+Legacy container links
+
+Containers
+Start containers automatically
+Run multiple processes in a container
+Resource constraints
+GPU access
+Runtime metrics
+Running containers
+
+CLI
+Completion
+Proxy configuration
+Filter commands
+Format command and log output
+OpenTelemetry for the Docker CLI
+
+DaemonStart the daemon
+Use IPv6 networking
+Daemon proxy configuration
+Embedded containerdExperimental
+Live restore
+JobsExperimental
+Alternative container runtimes
+Collect Docker metrics with Prometheus
+Configure remote access for Docker daemon
+Read the daemon logs
+Troubleshooting the Docker daemon
+
+Manage resources
+Docker contexts
+Docker object labels
+Prune unused Docker objects
+
+Logs and metricsConfigure logging drivers
+Customize log driver output
+Logging drivers
+Amazon CloudWatch Logs logging driver
+ETW logging driver
+Fluentd logging driver
+Google Cloud Logging driver
+Graylog Extended Format logging driver
+Journald logging driver
+JSON File logging driver
+Local file logging driver
+Splunk logging driver
+Syslog logging driver
+
+Use a logging driver plugin
+Use docker logs with remote logging drivers
+
+SecurityRootless modeUID/GID mapping
+Tips
+Troubleshooting
+
+Antivirus software and Docker
+AppArmor security profiles for Docker
+Content trust in DockerAutomation with content trust
+Delegations for content trust
+Deploy Notary Server with Compose
+Manage keys for content trust
+Play in a content trust sandbox
+
+Docker security non-events
+Isolate containers with a user namespace
+Protect the Docker daemon socket
+Seccomp security profiles for Docker
+Verify repository client with certificates
+
+Swarm modeAdminister and maintain a swarm of Docker Engines
+Deploy a stack to a swarm
+Deploy services to a swarm
+Getting started with Swarm modeCreate a swarm
+Add nodes to the swarm
+Deploy a service to the swarm
+Inspect a service on the swarm
+Scale the service in the swarm
+Delete the service running on the swarm
+Apply rolling updates to a service
+Drain a node on the swarm
+
+How swarm works
+How nodes work
+How services work
+Manage swarm security with public key infrastructure (PKI)
+Swarm task states
+
+Join nodes to a swarm
+Lock your swarm to protect its encryption key
+Manage nodes in a swarm
+Manage sensitive data with Docker secrets
+Manage swarm service networks
+Raft consensus in swarm mode
+Run Docker Engine in swarm mode
+Store configuration data using Docker Configs
+Swarm mode key concepts
+Use Swarm mode routing mesh
+
+Deprecated features
+Docker Engine pluginsAccess authorization plugin
+Docker log driver plugins
+Docker network driver plugins
+Docker Plugin API
+Docker volume plugins
+Plugin Config Version 1 of Plugin V2
+Use Docker Engine plugins
+
+Release notes
+Engine v29
+Engine v28
+Engine v27
+Engine v26.1
+Engine v26.0
+Engine v25.0
+Engine v24.0
+Engine v23.0
+Engine v20.10
+Engine v19.03
+Engine v18.09
+Engine v18.06
+Engine v18.05
+Engine v18.04
+Engine v18.03
+Engine v18.02
+Engine v18.01
+Engine v17.12
+Engine v17.11
+Engine v17.10
+Engine v17.09
+Engine v17.07
+Engine v17.06
+Engine v17.05
+Engine v17.04
+Engine v17.03
+Prior releases
+
+Related reference
+docker
+dockerd
+Docker Engine API
+Registry API
+
+Docker storage covers two different concepts:
+Container data persistence (this page): How to store application data
+outside containers using volumes, bind mounts, and tmpfs mounts. This data
+persists independently of container lifecycle.
+Daemon storage backends (containerd image store
+and
+storage drivers
+): How the daemon stores image layers and container
+writable layers on disk.
+This page focuses on container data persistence. For information about how
+Docker stores images and container layers, see
+containerd image store
+or Storage drivers
+.
+
+## Container layer basics
+By default all files created inside a container are stored on a writable
+container layer that sits on top of the read-only, immutable image layers.
+Data written to the container layer doesn't persist when the container is
+destroyed. This means that it can be difficult to get the data out of the
+container if another process needs it.
+The writable layer is unique per container. You can't easily extract the data
+from the writeable layer to the host, or to another container.
+
+## Storage mount options
+Docker supports the following types of storage mounts for storing data outside
+of the writable layer of the container:
+Volume mounts
+Bind mounts
+tmpfs mounts
+Image mounts
+Named pipes
+No matter which type of mount you choose to use, the data looks the same from
+within the container. It is exposed as either a directory or an individual file
+in the container's filesystem.
+
+### Volume mounts
+Volumes are persistent storage mechanisms managed by the Docker daemon. They
+retain data even after the containers using them are removed. Volume data is
+stored on the filesystem on the host, but in order to interact with the data in
+the volume, you must mount the volume to a container. Directly accessing or
+interacting with the volume data is unsupported, undefined behavior, and may
+result in the volume or its data breaking in unexpected ways.
+Volumes are ideal for performance-critical data processing and long-term
+storage needs. Since the storage location is managed on the daemon host,
+volumes provide the same raw file performance as accessing the host filesystem
+directly.
+
+### Bind mounts
+Bind mounts create a direct link between a host system path and a container,
+allowing access to files or directories stored anywhere on the host. Since they
+aren't isolated by Docker, both non-Docker processes on the host and container
+processes can modify the mounted files simultaneously.
+Use bind mounts when you need to be able to access files from both the
+container and the host.
+
+### tmpfs mounts
+A tmpfs mount stores files directly in the host machine's memory, ensuring the
+data is not written to disk. This storage is ephemeral: the data is lost when
+the container is stopped or restarted, or when the host is rebooted. tmpfs
+mounts do not persist data either on the Docker host or within the container's
+filesystem.
+These mounts are suitable for scenarios requiring temporary, in-memory storage,
+such as caching intermediate data, handling sensitive information like
+credentials, or reducing disk I/O. Use tmpfs mounts only when the data does not
+need to persist beyond the current container session.
+
+### Image mounts
+An image mount makes the contents of another image available inside a container
+at a path you choose. The mounted image is read-only and isn't part of the
+container's own image, so you can bring in tools or assets from one image
+without rebuilding another.
+Use image mounts when you need to consume files packaged as an image, such as
+mounting a tool-rich image to debug a minimal container, or sharing read-only
+assets across containers running different images. Image mounts require the
+containerd image store
+.
+
+### Named pipes
+Named pipes
+can be used for communication between the Docker host and a container. Common
+use case is to run a third-party tool inside of a container and connect to the
+Docker Engine API using a named pipe.
+
+## Next steps
+Learn more about container data persistence:
+Volumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Learn more about daemon storage backends:
+containerd image store
+Storage drivers
+
+Edit this page
+
+Request changes
+Table of contents
+Container layer basics
+Storage mount optionsVolume mounts
+Bind mounts
+tmpfs mounts
+Image mounts
+Named pipes
+
+Next steps
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 5 Volumes
+URL: https://docs.docker.com/engine/storage/volumes/
+
+Docs/Application development/Docker Engine/Storage/Volumes
+# Volumes
+Learn how to create, manage, and use volumes instead of bind mounts for persisting data generated and used by Docker.
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker EngineOverviewInstallUbuntu
+Debian
+RHEL
+AlmaLinux
+Oracle Linux
+Rocky Linux
+Fedora
+Raspberry Pi OS (32-bit / armhf)
+CentOS
+Binaries
+Post-installation steps
+
+StorageVolumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Storage driversSelect a storage driver
+BTRFS storage driver
+Device Mapper storage driver (deprecated)
+OverlayFS storage driver
+VFS storage driver
+windowsfilter storage driver
+ZFS storage driver
+
+containerd image store
+
+NetworkingDocker with iptables
+Docker with nftables
+Packet filtering and firewalls
+Port publishing and mapping
+Network driversBridge network driver
+Host network driver
+IPvlan network driver
+Macvlan network driver
+None network driver
+Overlay network driver
+
+CA certificates
+Legacy container links
+
+Containers
+Start containers automatically
+Run multiple processes in a container
+Resource constraints
+GPU access
+Runtime metrics
+Running containers
+
+CLI
+Completion
+Proxy configuration
+Filter commands
+Format command and log output
+OpenTelemetry for the Docker CLI
+
+DaemonStart the daemon
+Use IPv6 networking
+Daemon proxy configuration
+Embedded containerdExperimental
+Live restore
+JobsExperimental
+Alternative container runtimes
+Collect Docker metrics with Prometheus
+Configure remote access for Docker daemon
+Read the daemon logs
+Troubleshooting the Docker daemon
+
+Manage resources
+Docker contexts
+Docker object labels
+Prune unused Docker objects
+
+Logs and metricsConfigure logging drivers
+Customize log driver output
+Logging drivers
+Amazon CloudWatch Logs logging driver
+ETW logging driver
+Fluentd logging driver
+Google Cloud Logging driver
+Graylog Extended Format logging driver
+Journald logging driver
+JSON File logging driver
+Local file logging driver
+Splunk logging driver
+Syslog logging driver
+
+Use a logging driver plugin
+Use docker logs with remote logging drivers
+
+SecurityRootless modeUID/GID mapping
+Tips
+Troubleshooting
+
+Antivirus software and Docker
+AppArmor security profiles for Docker
+Content trust in DockerAutomation with content trust
+Delegations for content trust
+Deploy Notary Server with Compose
+Manage keys for content trust
+Play in a content trust sandbox
+
+Docker security non-events
+Isolate containers with a user namespace
+Protect the Docker daemon socket
+Seccomp security profiles for Docker
+Verify repository client with certificates
+
+Swarm modeAdminister and maintain a swarm of Docker Engines
+Deploy a stack to a swarm
+Deploy services to a swarm
+Getting started with Swarm modeCreate a swarm
+Add nodes to the swarm
+Deploy a service to the swarm
+Inspect a service on the swarm
+Scale the service in the swarm
+Delete the service running on the swarm
+Apply rolling updates to a service
+Drain a node on the swarm
+
+How swarm works
+How nodes work
+How services work
+Manage swarm security with public key infrastructure (PKI)
+Swarm task states
+
+Join nodes to a swarm
+Lock your swarm to protect its encryption key
+Manage nodes in a swarm
+Manage sensitive data with Docker secrets
+Manage swarm service networks
+Raft consensus in swarm mode
+Run Docker Engine in swarm mode
+Store configuration data using Docker Configs
+Swarm mode key concepts
+Use Swarm mode routing mesh
+
+Deprecated features
+Docker Engine pluginsAccess authorization plugin
+Docker log driver plugins
+Docker network driver plugins
+Docker Plugin API
+Docker volume plugins
+Plugin Config Version 1 of Plugin V2
+Use Docker Engine plugins
+
+Release notes
+Engine v29
+Engine v28
+Engine v27
+Engine v26.1
+Engine v26.0
+Engine v25.0
+Engine v24.0
+Engine v23.0
+Engine v20.10
+Engine v19.03
+Engine v18.09
+Engine v18.06
+Engine v18.05
+Engine v18.04
+Engine v18.03
+Engine v18.02
+Engine v18.01
+Engine v17.12
+Engine v17.11
+Engine v17.10
+Engine v17.09
+Engine v17.07
+Engine v17.06
+Engine v17.05
+Engine v17.04
+Engine v17.03
+Prior releases
+
+Related reference
+docker
+dockerd
+Docker Engine API
+Registry API
+
+Volumes are persistent data stores for containers, created and managed by
+Docker. You can create a volume explicitly using the docker volume create
+command, or Docker can create a volume during container or service creation.
+When you create a volume, it's stored within a directory on the Docker
+host. When you mount the volume into a container, this directory is what's
+mounted into the container. This is similar to the way that bind mounts work,
+except that volumes are managed by Docker and are isolated from the core
+functionality of the host machine.
+
+## When to use volumes
+Volumes are the preferred mechanism for persisting data generated by and used
+by Docker containers. While bind mounts
+are dependent on the
+directory structure and OS of the host machine, volumes are completely managed by
+Docker. Volumes are a good choice for the following use cases:
+Volumes are easier to back up or migrate than bind mounts.
+You can manage volumes using Docker CLI commands or the Docker API.
+Volumes work on both Linux and Windows containers.
+Volumes can be more safely shared among multiple containers.
+New volumes can have their content pre-populated by a container or build.
+When your application requires high-performance I/O.
+Volumes are not a good choice if you need to access the files from the host, as
+the volume is completely managed by Docker. Use bind mounts
+if you need to access files or directories from both containers and the host.
+Volumes are often a better choice than writing data directly to a container,
+because a volume doesn't increase the size of the containers using it. Using a
+volume is also faster; writing into a container's writable layer requires a
+storage driver
+to manage the
+filesystem. The storage driver provides a union filesystem, using the Linux
+kernel. This extra abstraction reduces performance as compared to using
+volumes, which write directly to the host filesystem.
+If your container generates non-persistent state data, consider using a
+tmpfs mount
+to avoid storing the data anywhere permanently, and to
+increase the container's performance by avoiding writing into the container's
+writable layer.
+Volumes use rprivate (recursive private) bind propagation, and bind propagation isn't
+configurable for volumes.
+
+## A volume's lifecycle
+A volume's contents exist outside the lifecycle of a given container. When a
+container is destroyed, the writable layer is destroyed with it. Using a volume
+ensures that the data is persisted even if the container using it is removed.
+A given volume can be mounted into multiple containers simultaneously. When no
+running container is using a volume, the volume is still available to Docker
+and isn't removed automatically. You can remove unused volumes using docker volume prune.
+
+## Mounting a volume over existing data
+If you mount a non-empty volume into a directory in the container in which
+files or directories exist, the pre-existing files are obscured by the mount.
+This is similar to if you were to save files into /mnt on a Linux host, and
+then mounted a USB drive into /mnt. The contents of /mnt would be obscured
+by the contents of the USB drive until the USB drive was unmounted.
+With containers, there's no straightforward way of removing a mount to reveal
+the obscured files again. Your best option is to recreate the container without
+the mount.
+If you mount an empty volume into a directory in the container in which files
+or directories exist, these files or directories are propagated (copied) into
+the volume by default. Similarly, if you start a container and specify a volume
+which does not already exist, an empty volume is created for you. This is a
+good way to pre-populate data that another container needs.
+To prevent Docker from copying a container's pre-existing files into an empty
+volume, use the volume-nocopy option, see Options for --mount
+.
+
+## Named and anonymous volumes
+A volume may be named or anonymous. Anonymous volumes are given a random name
+that's guaranteed to be unique within a given Docker host. Just like named
+volumes, anonymous volumes persist even if you remove the container that uses
+them, except if you use the --rm flag when creating the container, in which
+case the anonymous volume associated with the container is destroyed. See
+Remove anonymous volumes
+.
+If you create multiple containers consecutively that each use anonymous
+volumes, each container creates its own volume. Anonymous volumes aren't reused
+or shared between containers automatically. To share an anonymous volume
+between two or more containers, you must mount the anonymous volume using the
+random volume ID.
+
+## Syntax
+To mount a volume with the docker run command, you can use either the
+--mount or --volume flag.
+,dst=
+docker run --volume :" aria-label="Copy code" title="Copy code">
+
+$ docker run --mount type=volume,src=<volume-name>,dst=<mount-path>
+$ docker run --volume <volume-name>:<mount-path>
+
+In general, --mount is preferred. The main difference is that the --mount
+flag is more explicit and supports all the available options.
+You must use --mount if you want to:
+Specify volume driver options
+Mount a volume subdirectory
+Mount a volume into a Swarm service
+
+### Options for --mount
+The --mount flag consists of multiple key-value pairs, separated by commas
+and each consisting of a <key>=<value> tuple. The order of the keys isn't
+significant.
+],dst=[,=...]" aria-label="Copy code" title="Copy code">
+
+$ docker run --mount type=volume[,src=<volume-name>],dst=<mount-path>[,<key>=<value>...]
+
+Valid options for --mount type=volume include:
+OptionDescription
+source, srcThe source of the mount. For named volumes, this is the name of the volume. For anonymous volumes, this field is omitted.
+destination, dst, targetThe path where the file or directory is mounted in the container.
+volume-subpathA path to a subdirectory within the volume to mount into the container. The subdirectory must exist in the volume before the volume is mounted to a container. See Mount a volume subdirectory
+.
+readonly, roIf present, causes the volume to be mounted into the container as read-only
+.
+volume-nocopyIf present, data at the destination isn't copied into the volume if the volume is empty. By default, content at the target destination gets copied into a mounted volume if empty.
+volume-optCan be specified more than once, takes a key-value pair consisting of the option name and its value.
+
+Example
+
+$ docker run --mount type=volume,src=myvolume,dst=/data,ro,volume-subpath=/foo
+
+### Options for --volume
+The --volume or -v flag consists of three fields, separated by colon
+characters (:). The fields must be in the correct order.
+:][:opts]" aria-label="Copy code" title="Copy code">
+
+$ docker run -v [<volume-name>:]<mount-path>[:opts]
+
+In the case of named volumes, the first field is the name of the volume, and is
+unique on a given host machine. For anonymous volumes, the first field is
+omitted. The second field is the path where the file or directory is mounted in
+the container.
+The third field is optional, and is a comma-separated list of options. Valid
+options for --volume with a data volume include:
+OptionDescription
+readonly, roIf present, causes the volume to be mounted into the container as read-only
+.
+volume-nocopyIf present, data at the destination isn't copied into the volume if the volume is empty. By default, content at the target destination gets copied into a mounted volume if empty.
+
+Example
+
+$ docker run -v myvolume:/data:ro
+
+## Create and manage volumes
+Unlike a bind mount, you can create and manage volumes outside the scope of any
+container.
+Create a volume:
+
+$ docker volume create my-vol
+
+List volumes:
+
+$ docker volume ls
+
+local my-vol
+
+Inspect a volume:
+
+$ docker volume inspect my-vol
+[
+ {
+ "Driver": "local",
+ "Labels": {},
+ "Mountpoint": "/var/lib/docker/volumes/my-vol/_data",
+ "Name": "my-vol",
+ "Options": {},
+ "Scope": "local"
+ }
+]
+
+Remove a volume:
+
+$ docker volume rm my-vol
+
+## Start a container with a volume
+If you start a container with a volume that doesn't yet exist, Docker creates
+the volume for you. The following example mounts the volume myvol2 into
+/app/ in the container.
+The following -v and --mount examples produce the same result. You can't
+run them both unless you remove the devtest container and the myvol2 volume
+after running the first one.
+
+--mount
+
+-v
+
+$ docker run -d \
+ --name devtest \
+ --mount source=myvol2,target=/app \
+ nginx:latest
+
+$ docker run -d \
+ --name devtest \
+ -v myvol2:/app \
+ nginx:latest
+
+Use docker inspect devtest to verify that Docker created the volume and it mounted
+correctly. Look for the Mounts section:
+
+"Mounts": [
+ {
+ "Type": "volume",
+ "Name": "myvol2",
+ "Source": "/var/lib/docker/volumes/myvol2/_data",
+ "Destination": "/app",
+ "Driver": "local",
+ "Mode": "",
+ "RW": true,
+ "Propagation": ""
+ }
+],
+
+This shows that the mount is a volume, it shows the correct source and
+destination, and that the mount is read-write.
+Stop the container and remove the volume. Note volume removal is a separate
+step.
+
+$ docker container stop devtest
+
+$ docker container rm devtest
+
+$ docker volume rm myvol2
+
+## Use a volume with Docker Compose
+The following example shows a single Docker Compose service with a volume:
+
+services:
+ frontend:
+ image: node:lts
+ volumes:
+ - myapp:/home/node/app
+volumes:
+ myapp:
+
+Running docker compose up for the first time creates a volume. Docker reuses the same volume when you run the command subsequently.
+You can create a volume directly outside of Compose using docker volume create and
+then reference it inside compose.yaml as follows:
+
+services:
+ frontend:
+ image: node:lts
+ volumes:
+ - myapp:/home/node/app
+volumes:
+ myapp:
+ external: true
+
+For more information about using volumes with Compose, refer to the
+Volumes
+section in the Compose specification.
+
+### Start a service with volumes
+When you start a service and define a volume, each service container uses its own
+local volume. None of the containers can share this data if you use the local
+volume driver. However, some volume drivers do support shared storage.
+The following example starts an nginx service with four replicas, each of which
+uses a local volume called myvol2.
+
+$ docker service create -d \
+ --replicas=4 \
+ --name devtest-service \
+ --mount source=myvol2,target=/app \
+ nginx:latest
+
+Use docker service ps devtest-service to verify that the service is running:
+
+$ docker service ps devtest-service
+
+ID NAME IMAGE NODE DESIRED STATE CURRENT STATE ERROR PORTS
+4d7oz1j85wwn devtest-service.1 nginx:latest moby Running Running 14 seconds ago
+
+You can remove the service to stop the running tasks:
+
+$ docker service rm devtest-service
+
+Removing the service doesn't remove any volumes created by the service.
+Volume removal is a separate step.
+
+### Populate a volume using a container
+If you start a container which creates a new volume, and the container
+has files or directories in the directory to be mounted such as /app/,
+Docker copies the directory's contents into the volume. The container then
+mounts and uses the volume, and other containers which use the volume also
+have access to the pre-populated content.
+To show this, the following example starts an nginx container and
+populates the new volume nginx-vol with the contents of the container's
+/usr/share/nginx/html directory. This is where Nginx stores its default HTML
+content.
+The --mount and -v examples have the same end result.
+
+--mount
+
+-v
+
+$ docker run -d \
+ --name=nginxtest \
+ --mount source=nginx-vol,destination=/usr/share/nginx/html \
+ nginx:latest
+
+$ docker run -d \
+ --name=nginxtest \
+ -v nginx-vol:/usr/share/nginx/html \
+ nginx:latest
+
+After running either of these examples, run the following commands to clean up
+the containers and volumes. Note volume removal is a separate step.
+
+$ docker container stop nginxtest
+
+$ docker container rm nginxtest
+
+$ docker volume rm nginx-vol
+
+## Use a read-only volume
+For some applications, the container needs to write to the volume. At other
+times, the container only needs read access to the data. Multiple
+containers can mount the same volume. You can simultaneously mount a
+single volume as read-write for some containers and as read-only for others.
+The following example changes the previous one. It mounts the directory as a read-only
+volume, by adding ro to the (empty by default) list of options, after the
+mount point within the container. Where multiple options are present, you can separate
+them using commas.
+The --mount and -v examples have the same result.
+
+--mount
+
+-v
+
+$ docker run -d \
+ --name=nginxtest \
+ --mount source=nginx-vol,destination=/usr/share/nginx/html,readonly \
+ nginx:latest
+
+$ docker run -d \
+ --name=nginxtest \
+ -v nginx-vol:/usr/share/nginx/html:ro \
+ nginx:latest
+
+Use docker inspect nginxtest to verify that Docker created the read-only mount
+correctly. Look for the Mounts section:
+
+"Mounts": [
+ {
+ "Type": "volume",
+ "Name": "nginx-vol",
+ "Source": "/var/lib/docker/volumes/nginx-vol/_data",
+ "Destination": "/usr/share/nginx/html",
+ "Driver": "local",
+ "Mode": "",
+ "RW": false,
+ "Propagation": ""
+ }
+],
+
+Stop and remove the container, and remove the volume. Volume removal is a
+separate step.
+
+$ docker container stop nginxtest
+
+$ docker container rm nginxtest
+
+$ docker volume rm nginx-vol
+
+## Mount a volume subdirectory
+When you mount a volume to a container, you can specify a subdirectory of the
+volume to use, with the volume-subpath parameter for the --mount flag. The
+subdirectory that you specify must exist in the volume before you attempt to
+mount it into a container; if it doesn't exist, the mount fails.
+Specifying volume-subpath is useful if you only want to share a specific
+portion of a volume with a container. Say for example that you have multiple
+containers running and you want to store logs from each container in a shared
+volume. You can create a subdirectory for each container in the shared volume,
+and mount the subdirectory to the container.
+The following example creates a logs volume and initiates the subdirectories
+app1 and app2 in the volume. It then starts two containers and mounts one
+of the subdirectories of the logs volume to each container. This example
+assumes that the processes in the containers write their logs to
+/var/log/app1 and /var/log/app2.
+
+$ docker volume create logs
+$ docker run --rm \
+ --mount src=logs,dst=/logs \
+ alpine mkdir -p /logs/app1 /logs/app2
+$ docker run -d \
+ --name=app1 \
+ --mount src=logs,dst=/var/log/app1,volume-subpath=app1 \
+ app1:latest
+$ docker run -d \
+ --name=app2 \
+ --mount src=logs,dst=/var/log/app2,volume-subpath=app2 \
+ app2:latest
+
+With this setup, the containers write their logs to separate subdirectories of
+the logs volume. The containers can't access the other container's logs.
+
+## Share data between machines
+When building fault-tolerant applications, you may need to configure multiple
+replicas of the same service to have access to the same files.
+
+There are several ways to achieve this when developing your applications.
+One is to add logic to your application to store files on a cloud object
+storage system like Amazon S3. Another is to create volumes with a driver that
+supports writing files to an external storage system like NFS or Amazon S3.
+Volume drivers let you abstract the underlying storage system from the
+application logic. For example, if your services use a volume with an NFS
+driver, you can update the services to use a different driver. For example, to
+store data in the cloud, without changing the application logic.
+
+## Use a volume driver
+When you create a volume using docker volume create, or when you start a
+container which uses a not-yet-created volume, you can specify a volume driver.
+The following examples use the rclone/docker-volume-rclone volume driver, first when creating
+a standalone volume, and then when starting a container which creates a new
+volume.
+
+Note
+If your volume driver accepts a comma-separated list as an option,
+you must escape the value from the outer CSV parser. To escape a volume-opt,
+surround it with double quotes (") and surround the entire mount parameter
+with single quotes (').
+For example, the local driver accepts mount options as a comma-separated
+list in the o parameter. This example shows the correct way to escape the list.
+,dst=,volume-driver=local,volume-opt=type=nfs,volume-opt=device=:,"volume-opt=o=addr=,vers=4,soft,timeo=180,bg,tcp,rw"'
+ --name myservice \
+ " aria-label="Copy code" title="Copy code">
+
+$ docker service create \
+ --mount 'type=volume,src=<VOLUME-NAME>,dst=<CONTAINER-PATH>,volume-driver=local,volume-opt=type=nfs,volume-opt=device=<nfs-server>:<nfs-path>,"volume-opt=o=addr=<nfs-address>,vers=4,soft,timeo=180,bg,tcp,rw"'
+ --name myservice \
+ <IMAGE>
+
+### Initial setup
+The following example assumes that you have two nodes, the first of which is a Docker
+host and can connect to the second node using SSH.
+On the Docker host, install the rclone/docker-volume-rclone plugin:
+
+$ docker plugin install --grant-all-permissions rclone/docker-volume-rclone --alias rclone
+
+### Create a volume using a volume driver
+This example mounts the /remote directory on host 1.2.3.4 into a
+volume named rclonevolume. Each volume driver may have zero or more
+configurable options, you specify each of them using an -o flag.
+
+$ docker volume create \
+ -d rclone \
+ --name rclonevolume \
+ -o type=sftp \
+ -o path=remote \
+ -o sftp-host=1.2.3.4 \
+ -o sftp-user=user \
+ -o "sftp-password=$(cat file_containing_password_for_remote_host)"
+
+This volume can now be mounted into containers.
+
+### Start a container which creates a volume using a volume driver
+
+Note
+If the volume driver requires you to pass any options,
+you must use the --mount flag to mount the volume, and not -v.
+
+$ docker run -d \
+ --name rclone-container \
+ --mount type=volume,volume-driver=rclone,src=rclonevolume,target=/app,volume-opt=type=sftp,volume-opt=path=remote, volume-opt=sftp-host=1.2.3.4,volume-opt=sftp-user=user,volume-opt=-o "sftp-password=$(cat file_containing_password_for_remote_host)" \
+ nginx:latest
+
+### Create a service which creates an NFS volume
+The following example shows how you can create an NFS volume when creating a service.
+It uses 10.0.0.10 as the NFS server and /var/docker-nfs as the exported directory on the NFS server.
+Note that the volume driver specified is local.
+NFSv3
+
+$ docker service create -d \
+ --name nfs-service \
+ --mount 'type=volume,source=nfsvolume,target=/app,volume-driver=local,volume-opt=type=nfs,volume-opt=device=:/var/docker-nfs,volume-opt=o=addr=10.0.0.10' \
+ nginx:latest
+
+NFSv4
+
+$ docker service create -d \
+ --name nfs-service \
+ --mount 'type=volume,source=nfsvolume,target=/app,volume-driver=local,volume-opt=type=nfs,volume-opt=device=:/var/docker-nfs,"volume-opt=o=addr=10.0.0.10,rw,nfsvers=4,async"' \
+ nginx:latest
+
+### Create CIFS/Samba volumes
+You can mount a Samba share directly in Docker without configuring a mount point on your host.
+
+$ docker volume create \
+ --driver local \
+ --opt type=cifs \
+ --opt device=//uxxxxx.your-server.de/backup \
+ --opt o=addr=uxxxxx.your-server.de,username=uxxxxxxx,password=*****,file_mode=0777,dir_mode=0777 \
+ --name cifs-volume
+
+The addr option is required if you specify a hostname instead of an IP.
+This lets Docker perform the hostname lookup.
+
+### Block storage devices
+You can mount a block storage device, such as an external drive or a drive partition, to a container.
+The following example shows how to create and use a file as a block storage device,
+and how to mount the block device as a container volume.
+
+Important
+The following procedure is only an example.
+The solution illustrated here isn't recommended as a general practice.
+Don't attempt this approach unless you're confident about what you're doing.
+
+How mounting block devices works
+Under the hood, the --mount flag using the local storage driver invokes the
+Linux mount syscall and forwards the options you pass to it unaltered.
+Docker doesn't implement any additional functionality on top of the native mount features supported by the Linux kernel.
+If you're familiar with the
+Linux mount command
+,
+you can think of the --mount options as forwarded to the mount command in the following manner:
+ -o " aria-label="Copy code" title="Copy code">
+
+$ mount -t <mount.volume-opt.type> <mount.volume-opt.device> <mount.dst> -o <mount.volume-opts.o>
+
+To explain this further, consider the following mount command example.
+This command mounts the /dev/loop5 device to the path /external-drive on the system.
+
+$ mount -t ext4 /dev/loop5 /external-drive
+
+The following docker run command achieves a similar result, from the point of view of the container being run.
+Running a container with this --mount option sets up the mount in the same way as if you had executed the
+mount command from the previous example.
+
+$ docker run \
+ --mount='type=volume,dst=/external-drive,volume-driver=local,volume-opt=device=/dev/loop5,volume-opt=type=ext4'
+
+You can't run the mount command inside the container directly,
+because the container is unable to access the /dev/loop5 device.
+That's why the docker run command uses the --mount option.
+Example: Mounting a block device in a container
+The following steps create an ext4 filesystem and mounts it into a container.
+The filesystem support of your system depends on the version of the Linux kernel you are using.
+Create a file and allocate some space to it:
+
+$ fallocate -l 1G disk.raw
+
+Build a filesystem onto the disk.raw file:
+
+$ mkfs.ext4 disk.raw
+
+Create a loop device:
+
+$ losetup -f --show disk.raw
+/dev/loop5
+
+Note
+losetup creates an ephemeral loop device that's removed after
+system reboot, or manually removed with losetup -d.
+
+Run a container that mounts the loop device as a volume:
+
+$ docker run -it --rm \
+ --mount='type=volume,dst=/external-drive,volume-driver=local,volume-opt=device=/dev/loop5,volume-opt=type=ext4' \
+ ubuntu bash
+
+When the container starts, the path /external-drive mounts the
+disk.raw file from the host filesystem as a block device.
+
+When you're done, and the device is unmounted from the container,
+detach the loop device to remove the device from the host system:
+
+$ losetup -d /dev/loop5
+
+## Back up, restore, or migrate data volumes
+Volumes are useful for backups, restores, and migrations.
+Use the --volumes-from flag to create a new container that mounts that volume.
+
+### Back up a volume
+For example, create a new container named dbstore:
+
+$ docker run -v /dbdata --name dbstore ubuntu /bin/bash
+
+In the next command:
+Launch a new container and mount the volume from the dbstore container
+Mount a local host directory as /backup
+Pass a command that tars the contents of the dbdata volume to a backup.tar file inside the /backup directory.
+
+$ docker run --rm --volumes-from dbstore -v $(pwd):/backup ubuntu tar cvf /backup/backup.tar /dbdata
+
+When the command completes and the container stops, it creates a backup of
+the dbdata volume.
+
+### Restore volume from a backup
+With the backup just created, you can restore it to the same container,
+or to another container that you created elsewhere.
+For example, create a new container named dbstore2:
+
+$ docker run -v /dbdata --name dbstore2 ubuntu /bin/bash
+
+Then, un-tar the backup file in the new container’s data volume:
+
+$ docker run --rm --volumes-from dbstore2 -v $(pwd):/backup ubuntu bash -c "cd /dbdata && tar xvf /backup/backup.tar --strip 1"
+
+You can use these techniques to automate backup, migration, and restore
+testing using your preferred tools.
+
+## Remove volumes
+A Docker data volume persists after you delete a container. There are two types
+of volumes to consider:
+Named volumes have a specific name, for example, awesome:/bar, where awesome is the name.
+Anonymous volumes have no specific name. Therefore, when the container is deleted, you can instruct the Docker Engine daemon to remove them.
+
+### Remove anonymous volumes
+To automatically remove anonymous volumes, use the --rm option. For example,
+this command creates an anonymous /foo volume. When you remove the container,
+the Docker Engine removes the /foo volume but not the awesome volume.
+The --rm option works with both foreground and detached (-d) containers.
+The anonymous volumes are cleaned up when the container exits.
+
+$ docker run --rm -v /foo -v awesome:/bar busybox top
+
+Note
+If another container binds the volumes with
+--volumes-from, the volume definitions are copied and the
+anonymous volume also stays after the first container is removed.
+
+### Remove all volumes
+To remove all unused volumes and free up space:
+
+$ docker volume prune
+
+## Next steps
+Learn about bind mounts
+.
+Learn about tmpfs mounts
+.
+Learn about image mounts
+.
+Learn about storage drivers
+.
+Learn about third-party volume driver plugins
+.
+
+Edit this page
+
+Request changes
+Table of contents
+When to use volumes
+A volume's lifecycle
+Mounting a volume over existing data
+Named and anonymous volumes
+SyntaxOptions for --mount
+Options for --volume
+
+Create and manage volumes
+Start a container with a volume
+Use a volume with Docker ComposeStart a service with volumes
+Populate a volume using a container
+
+Use a read-only volume
+Mount a volume subdirectory
+Share data between machines
+Use a volume driverInitial setup
+Create a volume using a volume driver
+Start a container which creates a volume using a volume driver
+Create a service which creates an NFS volume
+Create CIFS/Samba volumes
+Block storage devices
+
+Back up, restore, or migrate data volumesBack up a volume
+Restore volume from a backup
+
+Remove volumesRemove anonymous volumes
+Remove all volumes
+
+Next steps
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 6 Networking overview
+URL: https://docs.docker.com/engine/network/
+
+Docs/Application development/Docker Engine/Networking
+# Networking overview
+Learn how networking works from the container's point of view
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker EngineOverviewInstallUbuntu
+Debian
+RHEL
+AlmaLinux
+Oracle Linux
+Rocky Linux
+Fedora
+Raspberry Pi OS (32-bit / armhf)
+CentOS
+Binaries
+Post-installation steps
+
+StorageVolumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Storage driversSelect a storage driver
+BTRFS storage driver
+Device Mapper storage driver (deprecated)
+OverlayFS storage driver
+VFS storage driver
+windowsfilter storage driver
+ZFS storage driver
+
+containerd image store
+
+NetworkingDocker with iptables
+Docker with nftables
+Packet filtering and firewalls
+Port publishing and mapping
+Network driversBridge network driver
+Host network driver
+IPvlan network driver
+Macvlan network driver
+None network driver
+Overlay network driver
+
+CA certificates
+Legacy container links
+
+Containers
+Start containers automatically
+Run multiple processes in a container
+Resource constraints
+GPU access
+Runtime metrics
+Running containers
+
+CLI
+Completion
+Proxy configuration
+Filter commands
+Format command and log output
+OpenTelemetry for the Docker CLI
+
+DaemonStart the daemon
+Use IPv6 networking
+Daemon proxy configuration
+Embedded containerdExperimental
+Live restore
+JobsExperimental
+Alternative container runtimes
+Collect Docker metrics with Prometheus
+Configure remote access for Docker daemon
+Read the daemon logs
+Troubleshooting the Docker daemon
+
+Manage resources
+Docker contexts
+Docker object labels
+Prune unused Docker objects
+
+Logs and metricsConfigure logging drivers
+Customize log driver output
+Logging drivers
+Amazon CloudWatch Logs logging driver
+ETW logging driver
+Fluentd logging driver
+Google Cloud Logging driver
+Graylog Extended Format logging driver
+Journald logging driver
+JSON File logging driver
+Local file logging driver
+Splunk logging driver
+Syslog logging driver
+
+Use a logging driver plugin
+Use docker logs with remote logging drivers
+
+SecurityRootless modeUID/GID mapping
+Tips
+Troubleshooting
+
+Antivirus software and Docker
+AppArmor security profiles for Docker
+Content trust in DockerAutomation with content trust
+Delegations for content trust
+Deploy Notary Server with Compose
+Manage keys for content trust
+Play in a content trust sandbox
+
+Docker security non-events
+Isolate containers with a user namespace
+Protect the Docker daemon socket
+Seccomp security profiles for Docker
+Verify repository client with certificates
+
+Swarm modeAdminister and maintain a swarm of Docker Engines
+Deploy a stack to a swarm
+Deploy services to a swarm
+Getting started with Swarm modeCreate a swarm
+Add nodes to the swarm
+Deploy a service to the swarm
+Inspect a service on the swarm
+Scale the service in the swarm
+Delete the service running on the swarm
+Apply rolling updates to a service
+Drain a node on the swarm
+
+How swarm works
+How nodes work
+How services work
+Manage swarm security with public key infrastructure (PKI)
+Swarm task states
+
+Join nodes to a swarm
+Lock your swarm to protect its encryption key
+Manage nodes in a swarm
+Manage sensitive data with Docker secrets
+Manage swarm service networks
+Raft consensus in swarm mode
+Run Docker Engine in swarm mode
+Store configuration data using Docker Configs
+Swarm mode key concepts
+Use Swarm mode routing mesh
+
+Deprecated features
+Docker Engine pluginsAccess authorization plugin
+Docker log driver plugins
+Docker network driver plugins
+Docker Plugin API
+Docker volume plugins
+Plugin Config Version 1 of Plugin V2
+Use Docker Engine plugins
+
+Release notes
+Engine v29
+Engine v28
+Engine v27
+Engine v26.1
+Engine v26.0
+Engine v25.0
+Engine v24.0
+Engine v23.0
+Engine v20.10
+Engine v19.03
+Engine v18.09
+Engine v18.06
+Engine v18.05
+Engine v18.04
+Engine v18.03
+Engine v18.02
+Engine v18.01
+Engine v17.12
+Engine v17.11
+Engine v17.10
+Engine v17.09
+Engine v17.07
+Engine v17.06
+Engine v17.05
+Engine v17.04
+Engine v17.03
+Prior releases
+
+Related reference
+docker
+dockerd
+Docker Engine API
+Registry API
+
+Container networking refers to the ability for containers to connect to and
+communicate with each other, and with non-Docker network services.
+Containers have networking enabled by default, and they can make outgoing
+connections. A container has no information about what kind of network it's
+attached to, or whether its network peers are also Docker containers. A
+container only sees a network interface with an IP address, a gateway, a
+routing table, DNS services, and other networking details.
+This page describes networking from the point of view of the container,
+and the concepts around container networking.
+When Docker Engine on Linux starts for the first time, it has a single
+built-in network called the "default bridge" network. When you run a
+container without the --network option, it is connected to the default
+bridge.
+Containers attached to the default bridge have access to network services
+outside the Docker host. They use "masquerading" which means, if the
+Docker host has Internet access, no additional configuration is needed
+for the container to have Internet access.
+For example, to run a container on the default bridge network, and have
+it ping an Internet host:
+
+$ docker run --rm -ti busybox ping -c1 docker.com
+PING docker.com (23.185.0.4): 56 data bytes
+64 bytes from 23.185.0.4: seq=0 ttl=62 time=6.564 ms
+
+--- docker.com ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 6.564/6.564/6.564 ms
+
+## User-defined networks
+With the default configuration, containers attached to the default
+bridge network have unrestricted network access to each other using
+container IP addresses. They cannot refer to each other by name.
+It can be useful to separate groups of containers that should have full
+access to each other, but restricted access to containers in other groups.
+You can create custom, user-defined networks, and connect groups of containers
+to the same network. Once connected to a user-defined network, containers
+can communicate with each other using container IP addresses or container names.
+The following example creates a network using the bridge network driver and
+runs a container in that network:
+
+$ docker network create -d bridge my-net
+$ docker run --network=my-net -it busybox
+
+### Drivers
+Docker Engine has a number of network drivers, as well as the default "bridge".
+On Linux, the following built-in network drivers are available:
+DriverDescription
+bridgeThe default network driver.
+hostRemove network isolation between the container and the Docker host.
+noneCompletely isolate a container from the host and other containers.
+overlaySwarm Overlay networks connect multiple Docker daemons together.
+ipvlanConnect containers to external VLANs.
+macvlanContainers appear as devices on the host's network.
+
+More information can be found in the network driver specific pages, including
+their configuration options and details about their functionality.
+Native Windows containers have a different set of drivers, see
+Windows container network drivers
+.
+
+### Connecting to multiple networks
+Connecting a container to a network can be compared to connecting an Ethernet
+cable to a physical host. Just as a host can be connected to multiple Ethernet
+networks, a container can be connected to multiple Docker networks.
+For example, a frontend container may be connected to a bridge network
+with external access, and a
+--internal
+network
+to communicate with containers running backend services that do not need
+external network access.
+A container may also be connected to different types of network. For example,
+an ipvlan network to provide internet access, and a bridge network for
+access to local services.
+Containers can also share networking stacks, see Container networks
+.
+When sending packets, if the destination is an address in a directly connected
+network, packets are sent to that network. Otherwise, packets are sent to
+a default gateway for routing to their destination. In the example above,
+the ipvlan network's gateway must be the default gateway.
+The default gateway is selected by Docker, and may change whenever a
+container's network connections change.
+To make Docker choose a specific default gateway when creating the container
+or connecting a new network, set a gateway priority. See option gw-priority
+for the docker run
+and
+docker network connect
+commands.
+The default gw-priority is 0 and the gateway in the network with the
+highest priority is the default gateway. So, when a network should always
+be the default gateway, it is enough to set its gw-priority to 1.
+
+$ docker run --network name=gwnet,gw-priority=1 --network anet1 --name myctr myimage
+$ docker network connect anet2 myctr
+
+## Published ports
+When you create or run a container using docker create or docker run, all
+ports of containers on bridge networks are accessible from the Docker host and
+other containers connected to the same network. Ports are not accessible from
+outside the host or, with the default configuration, from containers in other
+networks.
+Use the --publish or -p flag to make a port available outside the host,
+and to containers in other bridge networks.
+For more information about port mapping, including how to disable it and use
+direct routing to containers, see
+port publishing
+.
+
+## IP address and hostname
+When creating a network, IPv4 address allocation is enabled by default, it
+can be disabled using --ipv4=false. IPv6 address allocation can be enabled
+using --ipv6.
+
+$ docker network create --ipv6 --ipv4=false v6net
+
+By default, the container gets an IP address for every Docker network it attaches to.
+A container receives an IP address out of the IP subnet of the network.
+The Docker daemon performs dynamic subnetting and IP address allocation for containers.
+Each network also has a default subnet mask and gateway.
+You can connect a running container to multiple networks,
+either by passing the --network flag multiple times when creating the container,
+or using the docker network connect command for already running containers.
+In both cases, you can use the --ip or --ip6 flags to specify the container's IP address on that particular network.
+In the same way, a container's hostname defaults to be the container's ID in Docker.
+You can override the hostname using --hostname.
+When connecting to an existing network using docker network connect,
+you can use the --alias flag to specify an additional network alias for the container on that network.
+
+### Subnet allocation
+Docker networks can use either explicitly configured subnets or automatically allocated ones from default pools.
+Explicit subnet configuration
+You can specify exact subnets when creating a network:
+
+$ docker network create --ipv6 --subnet 192.0.2.0/24 --subnet 2001:db8::/64 mynet
+
+Automatic subnet allocation
+When no --subnet option is provided, Docker automatically selects a subnet from predefined "default address pools".
+These pools can be configured in /etc/docker/daemon.json. Docker's built-in default is equivalent to:
+
+{
+ "default-address-pools": [
+ { "base": "172.17.0.0/16", "size": 16 },
+ { "base": "172.18.0.0/16", "size": 16 },
+ { "base": "172.19.0.0/16", "size": 16 },
+ { "base": "172.20.0.0/14", "size": 16 },
+ { "base": "172.24.0.0/14", "size": 16 },
+ { "base": "172.28.0.0/14", "size": 16 },
+ { "base": "192.168.0.0/16", "size": 20 }
+ ]
+}
+
+base: The subnet that can be allocated from.
+size: The prefix length used for each allocated subnet.
+When an IPv6 subnet is required and there are no IPv6 addresses in default-address-pools, Docker allocates
+subnets from a Unique Local Address (ULA) prefix. To use specific IPv6 subnets instead, add them to your
+default-address-pools. See Dynamic IPv6 subnet allocation
+for more information.
+Docker attempts to avoid address prefixes already in use on the host. However, you may need to customize
+default-address-pools to prevent routing conflicts in some network environments.
+The default pools use large subnets, which limits the number of networks you can create. You can divide base
+subnets into smaller pools to support more networks.
+For example, this configuration allows Docker to create 256 networks from 172.17.0.0/16.
+Docker will allocate subnets 172.17.0.0/24, 172.17.1.0/24, and so on, up to 172.17.255.0/24:
+
+{
+ "default-address-pools": [{ "base": "172.17.0.0/16", "size": 24 }]
+}
+
+You can also request a subnet with a specific prefix length from the default pools by using unspecified
+addresses in the --subnet option:
+
+$ docker network create --ipv6 --subnet ::/56 --subnet 0.0.0.0/24 mynet
+6686a6746b17228f5052528113ddad0e6d68e2e3905d648e336b33409f2d3b64
+$ docker network inspect mynet -f '{{json .IPAM.Config}}' | jq .
+[
+ {
+ "Subnet": "172.19.0.0/24",
+ "Gateway": "172.19.0.1"
+ },
+ {
+ "Subnet": "fdd3:6f80:972c::/56",
+ "Gateway": "fdd3:6f80:972c::1"
+ }
+]
+
+Note
+Support for unspecified addresses in --subnet was introduced in Docker 29.0.0.
+If Docker is downgraded to an older version, networks created in this way will become unusable.
+They can be removed and re-created, or will function again if the daemon is restored to 29.0.0 or later.
+
+## DNS services
+Containers use the same DNS servers as the host by default, but you can
+override this with --dns.
+By default, containers inherit the DNS settings as defined in the
+/etc/resolv.conf configuration file.
+Containers that attach to the default bridge network receive a copy of this file.
+Containers that attach to a
+custom network
+use Docker's embedded DNS server.
+The embedded DNS server forwards external DNS lookups to the DNS servers configured on the host.
+The embedded DNS server address is 127.0.0.11.
+There is no IPv6 equivalent; the IPv4 address works even in IPv6-only containers.
+If an application requires an explicit DNS server address, use 127.0.0.11.
+
+Note
+When you configure multiple DNS servers for a container on the default
+bridge network, the container's resolver library determines how it queries
+them. Some resolvers query the servers in order. Others query them in parallel
+and use the first response received, even if that response is NXDOMAIN.
+On a custom network, Docker's embedded DNS server queries upstream servers in
+order and stops after a successful response or an NXDOMAIN response.
+
+You can configure DNS resolution on a per-container basis, using flags for the
+docker run or docker create command used to start the container.
+The following table describes the available docker run flags related to DNS
+configuration.
+FlagDescription
+--dnsThe IP address of a DNS server. To specify multiple DNS servers, use multiple --dns flags. DNS requests will be forwarded from the container's network namespace so, for example, --dns=127.0.0.1 refers to the container's own loopback address.
+--dns-searchA DNS search domain to search non-fully qualified hostnames. To specify multiple DNS search prefixes, use multiple --dns-search flags.
+--dns-optA key-value pair representing a DNS option and its value. See your operating system's documentation for resolv.conf for valid options.
+--hostnameThe hostname a container uses for itself. Defaults to the container's ID if not specified.
+
+### Custom hosts
+Your container will have lines in /etc/hosts which define the hostname of the
+container itself, as well as localhost and a few other common things. Custom
+hosts, defined in /etc/hosts on the host machine, aren't inherited by
+containers. To pass additional hosts into a container, refer to add entries to
+container hosts file
+in the
+docker run reference documentation.
+
+## Container networks
+In addition to user-defined networks, you can attach a container to another
+container's networking stack directly, using the --network container:<name|id> flag format.
+The following flags aren't supported for containers using the container:
+networking mode:
+--add-host
+--hostname
+--dns
+--dns-search
+--dns-option
+--mac-address
+--publish
+--publish-all
+--expose
+The following example runs a Redis container, with Redis binding to
+127.0.0.1, then running the redis-cli command and connecting to the Redis
+server over 127.0.0.1.
+
+$ docker run -d --name redis redis --bind 127.0.0.1
+$ docker run --rm -it --network container:redis redis redis-cli -h 127.0.0.1
+
+Edit this page
+
+Request changes
+Table of contents
+User-defined networksDrivers
+Connecting to multiple networks
+
+Published ports
+IP address and hostnameSubnet allocation
+
+DNS servicesCustom hosts
+
+Container networks
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 7 Docker Compose
+URL: https://docs.docker.com/compose/
+
+Docs/Application development/Docker Compose
+# Docker Compose
+Learn how to use Docker Compose to define and run multi-container applications with this detailed introduction to the tool.
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker ComposeOverviewIntroduction to Compose
+How Compose works
+Why use Compose?
+History and development
+
+InstallPlugin
+Standalone (Legacy)
+Uninstall
+
+Quickstart
+How-tos
+Specify a project name
+Use service profiles
+Use AI models in Compose
+Control startup order
+Use environment variablesSet environment variables
+Environment variables precedence
+Pre-defined environment variables
+Interpolation
+Best practices
+
+Build dependent images
+Use Compose Watch
+Secrets in Compose
+Networking
+Use multiple Compose filesMerge
+Extend
+Include
+
+Enable GPU support
+Use Compose in production
+OCI artifact applications
+Use lifecycle hooks
+Use init containersNew
+Use provider services
+Run jobsExperimental
+
+Compose BridgeUsage
+Customize
+Use Model Runner
+
+Compose SDK
+Trust model for Compose files
+Support and feedback
+FAQs
+Give feedback
+
+Release notes
+Related reference
+docker compose
+Compose file reference
+
+Docker Compose is a tool for defining and running multi-container applications.
+It is the key to unlocking a streamlined and efficient development and deployment experience.
+Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single YAML configuration file. Then, with a single command, you create and start all the services
+from your configuration file.
+Compose works in all environments - production, staging, development, testing, as
+well as CI workflows. It also has commands for managing the whole lifecycle of your application:
+Start, stop, and rebuild services
+View the status of running services
+Stream the log output of running services
+Run a one-off command on a service
+
+## Why use Compose?
+
+Understand Docker Compose's key benefits
+
+## How Compose works
+
+Understand how Compose works
+
+## Install Compose
+
+Follow the instructions on how to install Docker Compose.
+
+## Quickstart
+
+Learn the key concepts of Docker Compose whilst building a simple Python web application.
+
+## View the release notes
+
+Find out about the latest enhancements and bug fixes.
+
+## Explore the Compose file reference
+
+Find information on defining services, networks, and volumes for a Docker application.
+
+## Use Compose Bridge
+
+Transform your Compose configuration file into configuration files for different platforms, such as Kubernetes.
+
+## Browse common FAQs
+
+Explore general FAQs and find out how to give feedback.
+
+Edit this page
+
+Request changes
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 8 How Compose works
+URL: https://docs.docker.com/compose/intro/compose-application-model/
+
+Docs/Application development/Docker Compose/How Compose works
+# How Compose works
+Learn how Docker Compose works, from the application model to Compose files and CLI, whilst following a detailed example.
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker ComposeOverviewIntroduction to Compose
+How Compose works
+Why use Compose?
+History and development
+
+InstallPlugin
+Standalone (Legacy)
+Uninstall
+
+Quickstart
+How-tos
+Specify a project name
+Use service profiles
+Use AI models in Compose
+Control startup order
+Use environment variablesSet environment variables
+Environment variables precedence
+Pre-defined environment variables
+Interpolation
+Best practices
+
+Build dependent images
+Use Compose Watch
+Secrets in Compose
+Networking
+Use multiple Compose filesMerge
+Extend
+Include
+
+Enable GPU support
+Use Compose in production
+OCI artifact applications
+Use lifecycle hooks
+Use init containersNew
+Use provider services
+Run jobsExperimental
+
+Compose BridgeUsage
+Customize
+Use Model Runner
+
+Compose SDK
+Trust model for Compose files
+Support and feedback
+FAQs
+Give feedback
+
+Release notes
+Related reference
+docker compose
+Compose file reference
+
+With Docker Compose you use a YAML configuration file, known as the Compose file
+, to configure your application’s services, and then you create and start all the services from your configuration with the Compose CLI
+.
+The Compose file, or compose.yaml file, follows the rules provided by the Compose Specification
+in how to define multi-container applications. This is the Docker Compose implementation of the formal Compose Specification
+.
+The Compose application model
+Computing components of an application are defined as services
+. A service is an abstract concept implemented on platforms by running the same container image, and configuration, one or more times.
+Services communicate with each other through networks
+. In the Compose Specification, a network is a platform capability abstraction to establish an IP route between containers within services connected together.
+Services store and share persistent data into volumes
+. The Specification describes such a persistent data as a high-level filesystem mount with global options.
+Some services require configuration data that is dependent on the runtime or platform. For this, the Specification defines a dedicated configs
+concept. From inside the container, configs behave like volumes—they’re mounted as files. However, configs are defined differently at the platform level.
+A secret
+is a specific flavor of configuration data for sensitive data that should not be exposed without security considerations. Secrets are made available to services as files mounted into their containers, but the platform-specific resources to provide sensitive data are specific enough to deserve a distinct concept and definition within the Compose Specification.
+
+Note
+With volumes, configs and secrets you can have a simple declaration at the top-level and then add more platform-specific information at the service level.
+
+One-shot work that runs to completion, rather than staying up like a service, is defined as a job
+. The Specification defines a dedicated jobs concept for workloads such as database migrations and backups, which run on demand or on a cron schedule. Docker Engine records the state and exit code of each run, so the result survives the removal of the container. Jobs are experimental. Scheduled jobs require the jobs extension
+to be turned on in Docker Engine.
+A project is an individual deployment of an application specification on a platform. A project's name, set with the top-level name
+attribute, is used to group
+resources together and isolate them from other applications or other installation of the same Compose-specified application with distinct parameters. If you are creating resources on a platform, you must prefix resource names by project and
+set the label com.docker.compose.project.
+Compose offers a way for you to set a custom project name and override this name, so that the same compose.yaml file can be deployed twice on the same infrastructure, without changes, by just passing a distinct name.
+
+## The Compose file
+The default path for a Compose file is compose.yaml (preferred) or compose.yml that is placed in the working directory.
+Compose also supports docker-compose.yaml and docker-compose.yml for backwards compatibility of earlier versions.
+If both files exist, Compose prefers the canonical compose.yaml.
+You can use fragments
+and extensions
+to keep your Compose file efficient and easy to maintain.
+Multiple Compose files can be merged
+together to define the application model. The combination of YAML files is implemented by appending or overriding YAML elements based on the Compose file order you set.
+Simple attributes and maps get overridden by the highest order Compose file, lists get merged by appending. Relative
+paths are resolved based on the first Compose file's parent folder, whenever complementary files being
+merged are hosted in other folders. As some Compose file elements can both be expressed as single strings or complex objects, merges apply to
+the expanded form. For more information, see Working with multiple Compose files
+.
+If you want to reuse other Compose files, or factor out parts of your application model into separate Compose files, you can also use include
+. This is useful if your Compose application is dependent on another application which is managed by a different team, or needs to be shared with others.
+
+## CLI
+The Docker CLI lets you interact with your Docker Compose applications through the docker compose command and its subcommands. If you're using Docker Desktop, the Docker Compose CLI is included by default.
+Using the CLI, you can manage the lifecycle of your multi-container applications defined in the compose.yaml file. The CLI commands enable you to start, stop, and configure your applications effortlessly.
+
+### Key commands
+To start all the services defined in your compose.yaml file:
+
+$ docker compose up
+
+To stop and remove the running services:
+
+$ docker compose down 
+
+If you want to monitor the output of your running containers and debug issues, you can view the logs with:
+
+$ docker compose logs
+
+To list all the services along with their current status:
+
+$ docker compose ps
+
+For a full list of all the Compose CLI commands, see the reference documentation
+.
+
+## Illustrative example
+The following example illustrates the Compose concepts outlined above. The example is non-normative.
+Consider an application split into a frontend web application and a backend service.
+The frontend is configured at runtime with an HTTP configuration file managed by infrastructure, providing an external domain name, and an HTTPS server certificate injected by the platform's secured secret store.
+The backend stores data in a persistent volume.
+Both services communicate with each other on an isolated back-tier network, while the frontend is also connected to a front-tier network and exposes port 443 for external usage.
+
+The example application is composed of the following parts:
+Two services, backed by Docker images: webapp and database
+One secret (HTTPS certificate), injected into the frontend
+One configuration (HTTP), injected into the frontend
+One persistent volume, attached to the backend
+Two networks
+
+services:
+ frontend:
+ image: example/webapp
+ ports:
+ - "443:8043"
+ networks:
+ - front-tier
+ - back-tier
+ configs:
+ - httpd-config
+ secrets:
+ - server-certificate
+
+ backend:
+ image: example/database
+ volumes:
+ - db-data:/etc/data
+ networks:
+ - back-tier
+
+volumes:
+ db-data:
+
+configs:
+ httpd-config:
+ external: true
+
+secrets:
+ server-certificate:
+ external: true
+
+networks:
+ # The presence of these objects is sufficient to define them
+ front-tier: {}
+ back-tier: {}
+
+The docker compose up command starts the frontend and backend services, creates the necessary networks and volumes, and injects the configuration and secret into the frontend service.
+docker compose ps provides a snapshot of the current state of your services, making it easy to see which containers are running, their status, and the ports they are using:
+8043/tcp
+example-backend-1 example/database "docker-entrypoint.s…" backend 2 minutes ago Up 2 minutes' aria-label="Copy code" title="Copy code">
+
+$ docker compose ps
+
+NAME IMAGE COMMAND SERVICE CREATED STATUS PORTS
+example-frontend-1 example/webapp "nginx -g 'daemon of…" frontend 2 minutes ago Up 2 minutes 0.0.0.0:443->8043/tcp
+example-backend-1 example/database "docker-entrypoint.s…" backend 2 minutes ago Up 2 minutes
+
+## What's next
+Try the Quickstart guide
+Explore some sample applications
+Familiarize yourself with the Compose Specification
+
+Edit this page
+
+Request changes
+Table of contents
+The Compose file
+CLIKey commands
+
+Illustrative example
+What's next
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 9 Docker Compose Quickstart
+URL: https://docs.docker.com/compose/gettingstarted/
+
+Docs/Application development/Docker Compose/Quickstart
+# Docker Compose Quickstart
+Follow this hands-on tutorial to learn how to use Docker Compose from defining application dependencies to experimenting with commands.
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Docker ComposeOverviewIntroduction to Compose
+How Compose works
+Why use Compose?
+History and development
+
+InstallPlugin
+Standalone (Legacy)
+Uninstall
+
+Quickstart
+How-tos
+Specify a project name
+Use service profiles
+Use AI models in Compose
+Control startup order
+Use environment variablesSet environment variables
+Environment variables precedence
+Pre-defined environment variables
+Interpolation
+Best practices
+
+Build dependent images
+Use Compose Watch
+Secrets in Compose
+Networking
+Use multiple Compose filesMerge
+Extend
+Include
+
+Enable GPU support
+Use Compose in production
+OCI artifact applications
+Use lifecycle hooks
+Use init containersNew
+Use provider services
+Run jobsExperimental
+
+Compose BridgeUsage
+Customize
+Use Model Runner
+
+Compose SDK
+Trust model for Compose files
+Support and feedback
+FAQs
+Give feedback
+
+Release notes
+Related reference
+docker compose
+Compose file reference
+
+This tutorial aims to introduce fundamental concepts of Docker Compose by guiding you through the development of a basic Python web application.
+Using the Flask framework, the application features a hit counter in Redis, providing a practical example of how Docker Compose can be applied in web development scenarios. The concepts demonstrated here should be understandable even if you're not familiar with Python.
+
+## Prerequisites
+Make sure you have:
+Installed the latest version of Docker Compose
+A basic understanding of Docker concepts and how Docker works
+
+## Step 1: Set up the project
+Create a directory for the project:
+
+$ mkdir compose-demo
+$ cd compose-demo
+
+Create app.py in your project directory and add the following:
+
+import os
+import redis
+from flask import Flask
+
+app = Flask(__name__)
+cache = redis.Redis(
+ host=os.getenv("REDIS_HOST", "redis"),
+ port=int(os.getenv("REDIS_PORT", "6379")),
+)
+
+@app.route("/")
+def hello():
+ count = cache.incr("hits")
+ return f"Hello from Docker! I have been seen {count} time(s).\n"
+
+The app reads its Redis connection details from environment variables, with sensible defaults so it works out of the box.
+
+Create requirements.txt in your project directory and add the following:
+
+flask
+redis
+
+Create a Dockerfile:
+
+# syntax=docker/dockerfile:1
+
+# Build an image with the Python 3.12 image
+FROM python:3.12-alpine
+
+# Set the working directory to `/code`
+WORKDIR /code
+
+# Set environment variables used by the `flask` command
+ENV FLASK_APP=app.py
+ENV FLASK_RUN_HOST=0.0.0.0
+
+# Install `gcc` and other dependencies
+RUN apk add --no-cache gcc musl-dev linux-headers
+
+# Copy `requirements.txt`
+COPY requirements.txt .
+
+# Install the Python dependencies
+RUN pip install -r requirements.txt
+
+# Copy the current directory `.` in the project to the workdir `.` in the image
+COPY . .
+
+EXPOSE 5000
+
+# Set the default command for the container to `flask run --debug`
+CMD ["flask", "run", "--debug"]
+
+Important
+Make sure the file is named Dockerfile with no extension. Some editors add .txt
+automatically, which causes the build to fail.
+
+For more information on how to write Dockerfiles, see the Dockerfile reference
+.
+
+Create a .env file to hold configuration values:
+
+APP_PORT=8000
+REDIS_HOST=redis
+REDIS_PORT=6379
+
+Compose automatically reads .env and makes these values available for interpolation
+in your compose.yaml. For this example the gains are modest, but in practice,
+keeping configuration out of the Compose file makes it easier to:
+Change values across environments without editing YAML
+Avoid committing secrets to version control
+Reuse values across multiple services
+
+Create a .dockerignore file to keep unnecessary files out of your build context:
+
+.env
+*.pyc
+__pycache__
+redis-data
+
+Docker sends everything in your project directory to the daemon when it builds an image.
+Without .dockerignore, that includes your .env file (which may contain secrets) and
+any cached Python bytecode. Excluding them keeps builds fast and avoids accidentally
+baking sensitive values into an image layer.
+
+## Step 2: Define and start your services
+Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single YAML configuration file.
+Create compose.yaml in your project directory and paste the following:
+
+services:
+ web:
+ build: .
+ ports:
+ - "${APP_PORT}:5000"
+ environment:
+ - REDIS_HOST=${REDIS_HOST}
+ - REDIS_PORT=${REDIS_PORT}
+
+ redis:
+ image: redis:alpine
+
+This Compose file defines two services:
+The web service uses an image that's built from the Dockerfile in the current directory. It maps port 8000 on the host to port 5000 on the container where Flask listens by default.
+
+The redis service uses a public Redis
+image pulled from the Docker Hub registry.
+
+For more information on the compose.yaml file, see How Compose works
+.
+
+Start up your application:
+
+$ docker compose up
+
+With a single command, you create and start all the services from your configuration file. Compose builds your web image, pulls the Redis image, and starts both containers.
+
+Open http://localhost:8000. You should see:
+
+Hello from Docker! I have been seen 1 time(s).
+
+Refresh the page — the counter increments on each visit.
+This minimal setup works, but it has two problems you'll fix in the next steps:
+Startup race: web starts at the same time as redis. If Redis isn't ready yet,
+the Flask app fails to connect and crashes.
+No persistence: If you run docker compose down followed by docker compose up, the
+counter resets to zero. docker compose down removes the containers, and with them
+any data written to the container's writable layer. docker compose stop preserves
+the containers so data survives, but you can't rely on that in production where
+containers are regularly replaced.
+
+Stop the stack before moving on:
+
+$ docker compose down
+
+## Step 3: Fix the startup race with health checks
+To fix the startup race, Compose needs to wait until redis is confirmed healthy before
+starting web.
+Update compose.yaml:
+
+services:
+ web:
+ build: .
+ ports:
+ - "${APP_PORT}:5000"
+ environment:
+ - REDIS_HOST=${REDIS_HOST}
+ - REDIS_PORT=${REDIS_PORT}
+ depends_on:
+ redis:
+ condition: service_healthy
+
+ redis:
+ image: redis:alpine
+ healthcheck:
+ test: ["CMD", "redis-cli", "ping"]
+ interval: 5s
+ timeout: 3s
+ retries: 5
+ start_period: 10s
+
+The healthcheck block tells Compose how to test whether Redis is ready:
+test is the command Compose runs inside the container to check its health.
+redis-cli ping connects to Redis and expects a PONG response — if it gets one,
+the container is healthy.
+start_period gives Redis 10 seconds to initialize before health checks begin.
+Any failures during this window don't count toward the retry limit.
+interval runs the check every 5 seconds after the start period has elapsed.
+timeout gives each check 3 seconds to respond before treating it as a failure.
+retries sets how many consecutive failures are allowed before Compose marks the
+container as unhealthy. With interval: 5s and retries: 5, Compose will wait up
+to 25 seconds before giving up.
+
+Start the stack to confirm the ordering is fixed:
+
+$ docker compose up
+
+You should see something similar to:
+
+[+] Running 2/2
+✔ Container compose-demo-redis-1 Healthy 0.0s
+
+Open http://localhost:8000 to confirm the app is still working, then stop the stack before moving on:
+
+$ docker compose down
+
+## Step 4: Enable Compose Watch for live updates
+Without Compose Watch, every code change requires you to stop the stack, rebuild the image, and restart the containers. Compose Watch eliminates that cycle by automatically syncing changes into your running container as you save files.
+Update compose.yaml to add the develop.watch block to the web service:
+
+services:
+ web:
+ build: .
+ ports:
+ - "${APP_PORT}:5000"
+ environment:
+ - REDIS_HOST=${REDIS_HOST}
+ - REDIS_PORT=${REDIS_PORT}
+ depends_on:
+ redis:
+ condition: service_healthy
+ develop:
+ watch:
+ - action: sync+restart
+ path: .
+ target: /code
+ - action: rebuild
+ path: requirements.txt
+
+ redis:
+ image: redis:alpine
+ healthcheck:
+ test: ["CMD", "redis-cli", "ping"]
+ interval: 5s
+ timeout: 3s
+ retries: 5
+ start_period: 10s
+
+The watch block defines two rules:
+The sync+restart action watches your project directory (.) on the host. When a file changes, Compose copies any changed files into /code inside the running container, then restarts the container. Because the container restarts with the updated files already in place, Flask starts up reading the new code directly — no manual rebuild or restart needed.
+The rebuild action on requirements.txt triggers a full image rebuild whenever you add a new dependency, since installing packages requires rebuilding the image, not just syncing files.
+
+Start the stack with Watch enabled:
+
+$ docker compose up --watch
+
+Make a live change. Open app.py and update the greeting:
+
+return f"Hello from Compose Watch! I have been seen {count} time(s).\n"
+
+Save the file. Compose Watch detects the change and syncs it immediately:
+
+Syncing service "web" after changes were detected
+
+Refresh http://localhost:8000. The updated greeting appears without any restart
+and the counter should still be incrementing.
+
+Stop the stack before moving on:
+
+$ docker compose down
+
+For more information on how Compose Watch works, see Use Compose Watch
+.
+
+## Step 5: Persist data with named volumes
+Each time you stop and restart the stack the visit counter resets to zero. Redis data
+lives inside the container, so it disappears when the container is removed. A named
+volume fixes this by storing the data on the host, outside the container lifecycle.
+Update compose.yaml:
+
+services:
+ web:
+ build: .
+ ports:
+ - "${APP_PORT}:5000"
+ environment:
+ - REDIS_HOST=${REDIS_HOST}
+ - REDIS_PORT=${REDIS_PORT}
+ depends_on:
+ redis:
+ condition: service_healthy
+ develop:
+ watch:
+ - action: sync+restart
+ path: .
+ target: /code
+ - action: rebuild
+ path: requirements.txt
+
+ redis:
+ image: redis:alpine
+ volumes:
+ - redis-data:/data
+ healthcheck:
+ test: ["CMD", "redis-cli", "ping"]
+ interval: 5s
+ timeout: 3s
+ retries: 5
+ start_period: 10s
+
+volumes:
+ redis-data:
+
+The redis-data:/data entry under redis.volumes mounts the named volume at /data, the path where Redis
+writes its data files. The top-level volumes key registers it with Docker so it
+persists between compose down and compose up cycles.
+
+Start the stack with docker compose up --watch and refresh http://localhost:8000 a few times to build up a count.
+
+Tear down the stack with docker compose down and then bring it back up again with docker compose up --watch.
+
+Open http://localhost:8000 — the counter continues from where it left off.
+
+Now reset the counter with docker compose down -v.
+The -v flag removes named volumes along with the containers. Use this intentionally — it permanently deletes the stored data.
+
+## Step 6: Structure your project with multiple Compose files
+As applications grow, a single compose.yaml becomes harder to maintain. The include
+top-level element lets you split services across multiple files while keeping them part of the
+same application.
+This is especially useful when different teams own different parts of the stack, or when
+you want to reuse infrastructure definitions across projects.
+Create a new file in your project directory called infra.yaml and move the Redis service and volume into it:
+
+services:
+ redis:
+ image: redis:alpine
+ volumes:
+ - redis-data:/data
+ healthcheck:
+ test: ["CMD", "redis-cli", "ping"]
+ interval: 5s
+ timeout: 3s
+ retries: 5
+ start_period: 10s
+
+volumes:
+ redis-data:
+
+Update compose.yaml to include infra.yaml:
+
+include:
+ - path: ./infra.yaml
+services:
+ web:
+ build: .
+ ports:
+ - "${APP_PORT}:5000"
+ environment:
+ - REDIS_HOST=${REDIS_HOST}
+ - REDIS_PORT=${REDIS_PORT}
+ depends_on:
+ redis:
+ condition: service_healthy
+ develop:
+ watch:
+ - action: sync+restart
+ path: .
+ target: /code
+ - action: rebuild
+ path: requirements.txt
+
+Run the application to confirm everything still works:
+
+$ docker compose up --watch
+
+Compose merges both files at startup. The web service can still reference redis
+by name because all included services share the same default network.
+This is a simplified example, but it demonstrates the basic principle of include and how it can make it easier to modularize complex applications into sub-Compose files. For more information on include and working with multiple Compose files, see Working with multiple Compose files
+.
+
+Stop the stack before moving on:
+
+$ docker compose down
+
+## Step 7: Inspect and debug your running stack
+With a fully configured stack, you can observe what's happening inside your containers
+without stopping anything. This step covers the core commands for inspecting the resolved configuration, streaming logs, and running commands
+inside a running container.
+Before starting the stack, verify that Compose has resolved your .env variables and
+merged all files correctly:
+
+$ docker compose config
+
+docker compose config doesn't require the stack to be running — it works purely from
+your files. A few things worth noting in the output:
+${APP_PORT}, ${REDIS_HOST}, and ${REDIS_PORT} have all been replaced with the
+values from your .env file.
+Short-form port notation ("8000:5000") is expanded into its canonical fields
+(target, published, protocol).
+The default network and volume names are made explicit, prefixed with the project name
+compose-demo.
+The output is the fully resolved configuration, with any files
+brought in via include merged into a single view.
+Use docker compose config any time you want to confirm what Compose will actually
+apply, especially when debugging variable substitution or working with multiple Compose files.
+Now start the stack in detached mode so the terminal stays free for the commands that
+follow:
+
+$ docker compose up -d
+
+### Stream logs from all services
+
+$ docker compose logs -f
+
+The -f flag follows the log stream in real time, interleaving output from both
+containers with color-coded service name prefixes. Refresh http://localhost:8000 a
+few times and watch the Flask request logs appear. To follow logs for a single service,
+pass its name:
+
+$ docker compose logs -f web
+
+Press Ctrl+C to stop following logs. The containers keep running.
+
+### Run commands inside a running container
+docker compose exec runs a command inside an already-running container without
+starting a new one. This is the primary tool for live debugging.
+Verify environment variables are set correctly
+
+$ docker compose exec web env | grep REDIS
+
+REDIS_HOST=redis
+REDIS_PORT=6379
+
+Test that the web container can reach Redis using the service name as the hostname
+
+$ docker compose exec web python -c "import redis; r = redis.Redis(host='redis'); print(r.ping())"
+
+True
+
+This uses the same redis library your app uses, so a True response confirms that
+service discovery, networking, and the Redis connection are all working end to end.
+Inspect the live value of the hit counter in Redis
+
+$ docker compose exec redis redis-cli GET hits
+
+## Where to go next
+Explore the full list of Compose commands
+Explore the Compose file reference
+Check out the Learning Docker Compose video on LinkedIn Learning
+Learn how to set environment variables in Compose
+Learn how to package and distribute your Compose app
+
+Edit this page
+
+Request changes
+Table of contents
+Prerequisites
+Step 1: Set up the project
+Step 2: Define and start your services
+Step 3: Fix the startup race with health checks
+Step 4: Enable Compose Watch for live updates
+Step 5: Persist data with named volumes
+Step 6: Structure your project with multiple Compose files
+Step 7: Inspect and debug your running stackStream logs from all services
+Run commands inside a running container
+
+Where to go next
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker
+
+
+# 10 Compose file reference
+URL: https://docs.docker.com/reference/compose-file/
+
+Docs/Application development/Reference/Compose file reference
+# Compose file reference
+Find the latest recommended version of the Docker Compose file format for defining multi-container applications.
+
+Ask Docker
+
+Copy Markdown
+
+View
+Markdown
+
+On this page:
+Compose file referenceOverviewVersion and name top-level elements
+Services
+Container specification
+Workload specification
+Networks
+Volumes
+Configs
+Secrets
+Fragments
+Extensions
+Interpolation
+Merge
+Include
+Models
+Profiles
+JobsExperimental
+Compose Build Specification
+Compose Deploy Specification
+Compose Develop Specification
+Legacy versions
+
+New to Docker Compose?
+Find more information about the key features and use cases of Docker Compose
+or try the quickstart guide
+.
+The Compose Specification is the latest and recommended version of the Compose file format. It helps you define a Compose file
+which is used to configure your Docker application’s services, networks, volumes, and more.
+Legacy versions 2.x and 3.x of the Compose file format were merged into the Compose Specification. It is implemented in versions 1.27.0 and above (also known as Compose v2) of the Docker Compose CLI.
+The Compose Specification on Docker Docs is the Docker Compose implementation. If you wish to implement your own version of the Compose Specification, see the Compose Specification repository
+.
+Use the following links to navigate key sections of the Compose Specification.
+
+## Services top-level element
+
+Explore all services attributes for Compose.
+
+## Container specification
+
+Find the attributes shared by services, jobs, and init containers.
+
+## Workload specification
+
+Find the attributes shared by services and jobs.
+
+## Networks top-level element
+
+Find all networks attributes for Compose.
+
+## Volumes top-level element
+
+Explore all volumes attributes for Compose.
+
+## Include top-level element
+
+Reuse and modularize Compose configurations by including other Compose files.
+
+## Configs top-level element
+
+Find out about configs in Compose.
+
+## Secrets top-level element
+
+Learn about secrets in Compose.
+
+## Jobs top-level element
+
+Run containers to completion, on demand or on a schedule.
+
+Edit this page
+
+Request changes
+
+ {
+ if (!open && this.returnFocus) {
+ const target = this.returnFocus;
+ this.returnFocus = null;
+ this.$nextTick(() => {
+ if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+ });
+ }
+ });
+ }
+ }" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+
+Ask Docker

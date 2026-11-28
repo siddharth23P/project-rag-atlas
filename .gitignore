@@ -56,6 +56,7 @@ data/raw/**
 !data/raw/url_langsmith-docs.txt
 !data/raw/url_pydantic-ai-docs.txt
 !data/raw/url_orca-osdi22.pdf
+!data/raw/url_docker-docs.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -91,6 +92,7 @@ data/meta/**
 !data/meta/url_langsmith-docs.json
 !data/meta/url_pydantic-ai-docs.json
 !data/meta/url_orca-osdi22.json
+!data/meta/url_docker-docs.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -127,6 +129,7 @@ data/eval/**
 !data/eval/url_langsmith-docs.json
 !data/eval/url_pydantic-ai-docs.json
 !data/eval/url_orca-osdi22.json
+!data/eval/url_docker-docs.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -225,6 +228,9 @@ data/runs/**
 # Wave E vLLM/PagedAttention paper formal @k (distinct from url:vllm-docs)
 !data/runs/pagedattention_agentic_formal/
 !data/runs/pagedattention_agentic_formal/**
+# Wave E Docker Engine+Compose docs formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/docker_agentic_formal/
+!data/runs/docker_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**
