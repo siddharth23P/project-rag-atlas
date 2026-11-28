@@ -35,35 +35,54 @@ def get_qdrant_client() -> QdrantClient:
     )
 
 
+def _ensure_payload_indexes(client: QdrantClient, name: str) -> list[str]:
+    """Create any missing PAYLOAD_INDEXES entries. Returns newly created field names."""
+    info = client.get_collection(name)
+    existing = set((info.payload_schema or {}).keys())
+    created: list[str] = []
+    for field_name, schema in PAYLOAD_INDEXES:
+        if field_name in existing:
+            continue
+        client.create_payload_index(
+            collection_name=name,
+            field_name=field_name,
+            field_schema=schema,
+        )
+        created.append(field_name)
+    return created
+
+
 def ensure_collection(
     client: QdrantClient | None = None,
     *,
     name: str | None = None,
     dim: int | None = None,
 ) -> str:
-    """Create dense collection + payload indexes if missing. Returns status string."""
+    """Create dense collection if missing; always re-ensure payload indexes.
+
+    Returns ``created:<name>``, ``exists:<name>``, or
+    ``exists:<name>+indexes:<fields>`` when indexes were backfilled.
+    """
     settings = get_settings()
     client = client or get_qdrant_client()
     name = name or settings.qdrant_collection
     dim = dim or settings.embedding_dim
 
     existing = {c.name for c in client.get_collections().collections}
-    if name in existing:
-        return f"exists:{name}"
-
-    client.create_collection(
-        collection_name=name,
-        vectors_config={
-            VECTOR_NAME: qm.VectorParams(size=dim, distance=qm.Distance.COSINE),
-        },
-    )
-    for field_name, schema in PAYLOAD_INDEXES:
-        client.create_payload_index(
+    if name not in existing:
+        client.create_collection(
             collection_name=name,
-            field_name=field_name,
-            field_schema=schema,
+            vectors_config={
+                VECTOR_NAME: qm.VectorParams(size=dim, distance=qm.Distance.COSINE),
+            },
         )
-    return f"created:{name}"
+        _ensure_payload_indexes(client, name)
+        return f"created:{name}"
+
+    created = _ensure_payload_indexes(client, name)
+    if created:
+        return f"exists:{name}+indexes:{','.join(created)}"
+    return f"exists:{name}"
 
 
 def point_id_for(chunk_id: str, *, chunk_strategy_id: str = "") -> str:

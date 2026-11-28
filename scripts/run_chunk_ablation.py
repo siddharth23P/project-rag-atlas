@@ -61,6 +61,18 @@ DEFAULT_STRATEGIES: list[ChunkConfig] = [
 ]
 
 
+def _repo_relative(path: Path | None) -> str | None:
+    """Persist paths relative to repo root (never absolute host paths)."""
+    if path is None:
+        return None
+    try:
+        from rag.config.paths import REPO_ROOT
+
+        return str(path.resolve().relative_to(REPO_ROOT.resolve()))
+    except ValueError:
+        return path.name
+
+
 @dataclass
 class StrategyAblationRow:
     chunk_strategy_id: str
@@ -75,6 +87,8 @@ class StrategyAblationRow:
     eval_run_id: str | None = None
     artifact_path: str | None = None
     blocked: str | None = None
+    llm_ok: int | None = None
+    llm_fallback: int | None = None
 
 
 @dataclass
@@ -155,7 +169,8 @@ def _recommendation_text(winner: StrategyAblationRow, rows: list[StrategyAblatio
         f"Precision@5={_fmt(a5.get('precision_at_k'))}, "
         f"MRR={_fmt(a5.get('mrr'))}"
         f"; compared against {', '.join(others) or 'no peers'}). "
-        "Decision uses draft gold + quote remapping; re-confirm after human approval."
+        "Gate uses remapped gold quotes (full-quote match); formal metrics require "
+        "human_approved gold + integrity."
     )
 
 
@@ -236,6 +251,17 @@ def run_ablation(
                 f"{strategy_id}: {empty_gold} questions with empty remapped gold"
             )
 
+        llm_ok = llm_fallback = None
+        if config.strategy == ChunkStrategy.agentic:
+            from rag.ingest.agentic_chunk import get_fallback_stats
+
+            stats = get_fallback_stats()
+            llm_ok = int(stats.get("llm_ok", 0))
+            llm_fallback = int(stats.get("llm_fallback", 0))
+            summary.notes.append(
+                f"{strategy_id}: llm_ok={llm_ok} llm_fallback={llm_fallback}"
+            )
+
         print(
             f"Indexed {index_result.chunk_count} chunks; "
             f"remap unmatched quotes={unmatched}",
@@ -262,8 +288,10 @@ def run_ablation(
                 remap_unmatched=unmatched,
                 aggregate_atk=eval_result.aggregate_atk,
                 eval_run_id=eval_result.run_id or None,
-                artifact_path=str(eval_result.artifact_path) if eval_result.artifact_path else None,
+                artifact_path=_repo_relative(eval_result.artifact_path),
                 blocked=eval_result.blocked,
+                llm_ok=llm_ok,
+                llm_fallback=llm_fallback,
             )
         )
 

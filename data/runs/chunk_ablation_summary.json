@@ -9,10 +9,11 @@
   ],
   "created_at": "2026-11-28T10:35:46.244394+00:00",
   "locked_chunk_strategy_id": "agentic_v1_c1000_o0_std",
-  "recommendation": "Lock `agentic_v1_c1000_o0_std` as default (Recall@5=0.929, Precision@5=0.229, MRR=0.964). Cheap alternative: recursive_v1_c1000_o150_std. Draft gold + quote remapping; re-confirm after human approval.",
+  "recommendation": "Lock `agentic_v1_c1000_o0_std` as default (draft-gold ablation: Recall@5=0.929, Precision@5=0.229, MRR=0.964). Cheap alternative: recursive_v1_c1000_o150_std. Approved gold remapped + integrity-locked; live @k re-gate needs Qdrant.",
   "notes": [
-    "Merged expanded structural grid + agentic focused compare",
-    "Agentic = LLM section-scoped smart chunking (not full proposition loop)"
+    "Draft-gold 9-strategy ablation (pre-integrity).",
+    "PR4 nits: approved quotes remapped onto agentic lock snapshot; full-quote integrity.",
+    "Agentic = LLM section-scoped smart chunking (verbatim spans + coverage)."
   ],
   "rows": [
     {
@@ -42,7 +43,7 @@
         }
       },
       "eval_run_id": "20261128T102138Z_arxiv_1706.03762_recursive_v1_c2800_o350_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T102138Z_arxiv_1706.03762_recursive_v1_c2800_o350_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -72,7 +73,7 @@
         }
       },
       "eval_run_id": "20261128T103109Z_arxiv_1706.03762_section_aware_v1_c2800_o350_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T103109Z_arxiv_1706.03762_section_aware_v1_c2800_o350_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -102,7 +103,7 @@
         }
       },
       "eval_run_id": "20261128T102148Z_arxiv_1706.03762_recursive_v1_c1600_o200_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T102148Z_arxiv_1706.03762_recursive_v1_c1600_o200_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -132,7 +133,7 @@
         }
       },
       "eval_run_id": "20261128T102152Z_arxiv_1706.03762_fixed_v1_c2800_o350_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T102152Z_arxiv_1706.03762_fixed_v1_c2800_o350_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -162,7 +163,7 @@
         }
       },
       "eval_run_id": "20261128T102929Z_arxiv_1706.03762_recursive_v1_c1000_o150_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T102929Z_arxiv_1706.03762_recursive_v1_c1000_o150_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -192,7 +193,7 @@
         }
       },
       "eval_run_id": "20261128T102201Z_arxiv_1706.03762_recursive_v1_c2800_o0_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T102201Z_arxiv_1706.03762_recursive_v1_c2800_o0_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -222,7 +223,7 @@
         }
       },
       "eval_run_id": "20261128T102206Z_arxiv_1706.03762_paragraph_v1_c2800_o0_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T102206Z_arxiv_1706.03762_paragraph_v1_c2800_o0_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -252,7 +253,7 @@
         }
       },
       "eval_run_id": "20261128T102211Z_arxiv_1706.03762_section_aware_v1_c1600_o0_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T102211Z_arxiv_1706.03762_section_aware_v1_c1600_o0_std.json",
+      "artifact_path": null,
       "blocked": null
     },
     {
@@ -282,7 +283,7 @@
         }
       },
       "eval_run_id": "20261128T103104Z_arxiv_1706.03762_agentic_v1_c1000_o0_std",
-      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T103104Z_arxiv_1706.03762_agentic_v1_c1000_o0_std.json",
+      "artifact_path": null,
       "blocked": null
     }
   ],

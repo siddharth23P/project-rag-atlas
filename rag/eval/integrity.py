@@ -12,19 +12,20 @@ document's chunks from the PDF with the gold ``chunk_strategy_id`` and require:
 5. multi_hop_within_doc questions list ≥2 distinct gold chunk ids
 6. Approved questions must carry page + non-empty quote anchors
 
-Rebuild currently supports ``recursive`` + ``std`` only. Project preference may
-lock ``agentic_v1_c1000_o0_std`` on another branch; rematch gold there — do not
-treat recursive ids as the frozen ablation baseline without remapping.
+Recursive rebuilds are deterministic from the PDF. Agentic rebuilds prefer a
+locked chunk snapshot under ``data/eval/locks/`` (Step 5) so integrity stays
+stable without re-calling the chat model; live LLM rebuild is last resort.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from rag.config.paths import meta_path_for, pdf_path_for
+from rag.config.paths import EVAL_DIR, meta_path_for, pdf_path_for
 from rag.ingest.chunk import chunk_document
 from rag.ingest.parse import extract_full_text
 from rag.models.chunk import Chunk, ChunkConfig, ChunkStrategy
@@ -48,11 +49,10 @@ def normalize_for_match(text: str) -> str:
 def parse_chunk_strategy_id(strategy_id: str) -> ChunkConfig:
     """Parse ``{strategy}_{version}_c{size}_o{overlap}_{sep_tag}`` into ChunkConfig.
 
-    Only ``recursive`` + ``std`` separators are supported for integrity rebuilds
-    on this stack. Agentic / fixed / custom need Step 5 remap + splitter wiring.
+    Supports recursive / fixed / section_aware / paragraph / agentic with ``std``.
     """
     m = re.fullmatch(
-        r"(fixed|recursive|section_aware)_(v\d+)_c(\d+)_o(\d+)_(std|custom)",
+        r"(fixed|recursive|section_aware|paragraph|agentic)_(v\d+)_c(\d+)_o(\d+)_(std|custom)",
         strategy_id.strip(),
     )
     if not m:
@@ -62,18 +62,38 @@ def parse_chunk_strategy_id(strategy_id: str) -> ChunkConfig:
         raise ValueError(
             f"integrity rebuild only supports sep_tag=std, got {strategy_id!r}"
         )
-    if strategy_s != "recursive":
-        # Step 2/3 integrity path rebuilds recursive only; other strategies
-        # need their splitter available (Step 5). Still parse for clear errors.
-        raise ValueError(
-            f"integrity rebuild on this branch supports recursive only, got {strategy_id!r}"
-        )
     return ChunkConfig(
         strategy=ChunkStrategy(strategy_s),
         chunk_size=int(size_s),
         overlap=int(overlap_s),
         strategy_version=version,
     )
+
+
+def locked_chunks_path(doc_id: str, strategy_id: str) -> Path:
+    """Path for a Step 5 locked chunk snapshot used by agentic integrity."""
+    from rag.config.paths import doc_id_to_slug
+
+    safe_sid = strategy_id.replace("/", "_")
+    return EVAL_DIR / "locks" / f"{safe_sid}_{doc_id_to_slug(doc_id)}.chunks.json"
+
+
+def load_locked_chunks(doc_id: str, strategy_id: str) -> list[Chunk] | None:
+    path = locked_chunks_path(doc_id, strategy_id)
+    if not path.is_file():
+        return None
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, list):
+        raise ValueError(f"locked chunks file must be a list: {path}")
+    return [Chunk.model_validate(item) for item in raw]
+
+
+def save_locked_chunks(doc_id: str, strategy_id: str, chunks: list[Chunk]) -> Path:
+    path = locked_chunks_path(doc_id, strategy_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = [c.model_dump(mode="json") for c in chunks]
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
 
 
 def rebuild_chunks_for_doc(
@@ -83,8 +103,18 @@ def rebuild_chunks_for_doc(
     pdf_path: Path | None = None,
     meta_path: Path | None = None,
     embed_model: str = "integrity-check",
+    prefer_lock: bool = True,
 ) -> list[Chunk]:
-    """Extract PDF text and chunk with the gold strategy (no embedding / Qdrant)."""
+    """Extract PDF text and chunk with the gold strategy (no embedding / Qdrant).
+
+    For agentic strategies, prefer the locked snapshot when present so quote
+    checks stay deterministic across CI / re-validate without chat drift.
+    """
+    if prefer_lock:
+        locked = load_locked_chunks(doc_id, strategy_id)
+        if locked is not None:
+            return locked
+
     pdf = pdf_path or pdf_path_for(doc_id)
     meta_p = meta_path or meta_path_for(doc_id)
     if not pdf.is_file():

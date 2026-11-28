@@ -30,7 +30,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 |-------|--------|
 | `schema_version` | Always `eval_v1` |
 | `doc_id` / `title` | Must match `DocumentMeta` |
-| `chunk_strategy_id` | Strategy used when mapping `chunk_ids` (provisional until Step 5 freeze) |
+| `chunk_strategy_id` | Locked strategy for mapped `chunk_ids` (`agentic_v1_c1000_o0_std`) |
 | `human_approved` | File-level gate; true only when every question is approved |
 | `questions[]` | 8–15 cases |
 
@@ -66,6 +66,8 @@ Coverage target (from Phase 1 research): ~40% factual, ~20% definition, ~30% met
 4. **Quote ⊃ claimed chunks** — each anchor quote must appear **in full** (normalized) in at least one claimed chunk. Half-quote overlap is not enough (stops partially fabricated long quotes).
 5. **Approved anchors** — `human_approved` questions require `page` + non-empty `quote` + `chunk_ids`.
 6. **Multi-hop** — `multi_hop_within_doc` needs ≥2 distinct gold chunk ids (single-chunk “multi-hop” fails).
+
+For the agentic lock, integrity prefers the tracked snapshot under `data/eval/locks/` so quote checks stay deterministic without re-calling the chat model. Remap with `python -m scripts.remap_agentic_gold` after re-chunking.
 
 Unit coverage: `tests/eval/test_integrity.py` (invented id, empty gold, bad quote, single-chunk multi-hop, strategy_id parse).
 

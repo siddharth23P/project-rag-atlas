@@ -18,9 +18,12 @@ Practical Phase 1 variant of [agentic / LLM smart chunking](https://www.ibm.com/
 1. Detect paper section headings.
 2. For each section (or char-window inside large sections), ask the chat model to return coherent, self-contained chunks under `chunk_size`.
 3. Prefix chunks with `[Section: …]` for embedding context.
-4. Fall back to recursive split if a call fails.
+4. Fall back to recursive split if a call fails (counted as `llm_fallback` in ablation notes).
+5. Chunk text must be **verbatim** PDF spans (no lightly cleaned paraphrases) so remap + integrity quote checks stay honest.
 
 **Not** the full per-proposition assignment loop (one LLM call per sentence) — that is too expensive for multi-doc ingest. Full proposition→agent packing remains deferred.
+
+Approved gold for Attention is remapped onto this lock (`data/eval/locks/agentic_v1_c1000_o0_std_arxiv_1706.03762.chunks.json`). Re-stamp with `python -m scripts.remap_agentic_gold` after re-chunking. Live @k re-gate on approved gold needs Qdrant + embeddings.
 
 ## Ablation (Attention Is All You Need, draft gold, `--allow-draft`)
 

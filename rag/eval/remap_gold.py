@@ -41,35 +41,18 @@ class RemapResult:
 
 
 def find_chunks_for_quote(quote: str, chunks: list[Chunk]) -> list[str]:
-    """Return chunk_ids whose text contains the normalized quote (substring).
+    """Return chunk_ids whose text contains the full normalized quote.
 
-    Exact normalized substring first; if that misses every chunk, retry with the
-    longest contiguous half of the quote (PDF line-wrap often breaks mid-span).
+    No half-quote fallback — partial fabrication must miss (agents.md §2).
     """
     needle = normalize_for_match(quote)
     if not needle:
         return []
-
-    def _scan(n: str) -> list[str]:
-        found: list[str] = []
-        for ch in chunks:
-            if n in normalize_for_match(ch.text):
-                found.append(ch.chunk_id)
-        return found
-
-    hits = _scan(needle)
-    if hits:
-        return hits
-    # Fallback: longest half (keeps rare phrases without flooding on stopwords)
-    words = needle.split()
-    if len(words) >= 8:
-        half = " ".join(words[: max(4, len(words) // 2)])
-        hits = _scan(half)
-        if hits:
-            return hits
-        half2 = " ".join(words[-(max(4, len(words) // 2)) :])
-        return _scan(half2)
-    return []
+    found: list[str] = []
+    for ch in chunks:
+        if needle in normalize_for_match(ch.text):
+            found.append(ch.chunk_id)
+    return found
 
 
 def find_chunks_for_section(section: str, chunks: list[Chunk]) -> list[str]:
