@@ -95,7 +95,19 @@ def main() -> int:
             )
         return 2
 
-    # Filtered search samples
+    if result.points_upserted != result.chunk_count:
+        print(
+            f"ASSERT FAIL: points_upserted ({result.points_upserted}) "
+            f"!= chunk_count ({result.chunk_count})",
+            file=sys.stderr,
+        )
+        return 1
+    if result.chunk_count <= 0:
+        print("ASSERT FAIL: expected chunk_count > 0", file=sys.stderr)
+        return 1
+
+    # Filtered search samples — assert hits, scores, filter exclusivity.
+    # chunk_id stays {doc_id}::cNNNN; strategy lives in payload + point_id_for kwarg.
     queries = [
         ("What is multi-head attention?", {"doc_id": DOC_ID}),
         ("scaled dot-product attention", {"doc_id": DOC_ID, "topics": ["transformers"]}),
@@ -108,6 +120,49 @@ def main() -> int:
         except MissingOpenAIKeyError as exc:
             print(f"BLOCKED mid-search: {exc}", file=sys.stderr)
             return 2
+        if not hits:
+            print(f"ASSERT FAIL: no hits for query={q!r} filter={filt}", file=sys.stderr)
+            return 1
+        top = hits[0]
+        if top.get("score") is None or float(top["score"]) <= 0:
+            print(f"ASSERT FAIL: non-positive top score for {q!r}: {top}", file=sys.stderr)
+            return 1
+        if "doc_id" in filt and top.get("doc_id") != filt["doc_id"]:
+            print(
+                f"ASSERT FAIL: doc_id filter leak for {q!r}: got {top.get('doc_id')}",
+                file=sys.stderr,
+            )
+            return 1
+        if "topics" in filt:
+            hit_topics = set(top.get("topics") or [])
+            wanted = set(filt["topics"])
+            if hit_topics.isdisjoint(wanted):
+                print(
+                    f"ASSERT FAIL: topics filter exclusivity for {q!r}: "
+                    f"wanted any of {wanted}, got {hit_topics}",
+                    file=sys.stderr,
+                )
+                return 1
+        cid = str(top.get("chunk_id") or "")
+        # Gold/lock shape: {doc_id}::cNNNN (strategy NOT embedded in chunk_id).
+        if "doc_id" in filt or cid.startswith(f"{DOC_ID}::"):
+            if not cid.startswith(f"{DOC_ID}::c"):
+                print(
+                    f"ASSERT FAIL: unexpected chunk_id shape {cid!r} "
+                    f"(expected prefix {DOC_ID}::c)",
+                    file=sys.stderr,
+                )
+                return 1
+            hit_strategy = top.get("chunk_strategy_id")
+            if hit_strategy is None and isinstance(top.get("payload"), dict):
+                hit_strategy = top["payload"].get("chunk_strategy_id")
+            if hit_strategy != strategy_id:
+                print(
+                    f"ASSERT FAIL: chunk_strategy_id mismatch for {q!r}: "
+                    f"got {hit_strategy!r}, expected {strategy_id!r}",
+                    file=sys.stderr,
+                )
+                return 1
         samples.append(
             {
                 "query": q,
@@ -118,6 +173,7 @@ def main() -> int:
                         "chunk_id": h["chunk_id"],
                         "doc_id": h["doc_id"],
                         "topics": h["topics"],
+                        "chunk_strategy_id": h.get("chunk_strategy_id"),
                         "text_preview": h["text_preview"],
                     }
                     for h in hits
