@@ -54,12 +54,19 @@ def normalize_qdrant_url(url: str) -> str:
 
 
 def get_qdrant_client() -> QdrantClient:
+    """Build a Qdrant client for ``QDRANT_URL``.
+
+    qdrant-client defaults ``port=6333`` even when ``url`` is ``https://host``
+    with no explicit port. Shared Cloudflare HTTPS tunnels only terminate on
+    443, so we pin ``port=443`` / ``https=True`` in that case.
+    """
     settings = get_settings()
     return QdrantClient(
         url=normalize_qdrant_url(settings.qdrant_url),
         api_key=settings.qdrant_api_key or None,
         timeout=60,
         check_compatibility=False,
+        prefer_grpc=False,
     )
 
 
