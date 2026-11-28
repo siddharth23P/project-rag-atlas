@@ -19,6 +19,18 @@ class Settings(BaseSettings):
     openai_chat_model: str = "gpt-4.1-mini"
     embedding_dim: int = Field(default=1536, ge=1)
 
+    # Batch API (latency-tolerant bulk embed/chat — formal @k, multi-doc index)
+    # Env: OPENAI_USE_BATCH=1. Interactive smoke stays sync (flag off by default).
+    openai_use_batch: bool = False
+    openai_batch_completion_window: str = "24h"
+    openai_batch_poll_seconds: float = Field(default=5.0, ge=0.5)
+    openai_batch_timeout_seconds: float = Field(default=86_400.0, ge=60.0)
+    openai_batch_min_items: int = Field(default=8, ge=1)
+
+    # Prompt prefix caching: structure chat messages with a stable system/protocol
+    # prefix first (automatic OpenAI cache on supported models). Env: OPENAI_PROMPT_CACHE.
+    openai_prompt_cache: bool = True
+
     # Qdrant
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: str | None = None

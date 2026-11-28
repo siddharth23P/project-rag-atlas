@@ -89,11 +89,16 @@ def run_index(
     config: ChunkConfig | None = None,
     replace_doc_points: bool = True,
     use_locked_chunks: bool = False,
+    use_batch: bool | None = None,
 ) -> IndexResult:
     """Full index path for one document. Does not fake embeddings if key missing.
 
     ``use_locked_chunks=True`` upserts the tracked agentic lock snapshot (incl.
     coverage chunks) so approved-gold ids match Qdrant — required for formal @k.
+
+    ``use_batch=True`` (or ``OPENAI_USE_BATCH=1``) embeds via OpenAI Batch API when
+    chunk count meets ``OPENAI_BATCH_MIN_ITEMS`` — prefer for multi-doc
+    ``--from-lock`` Wave E indexing; keep sync for interactive smoke.
     """
     settings = get_settings()
     config = config or ChunkConfig()
@@ -193,9 +198,9 @@ def run_index(
         trace_name="step2-index-embed",
         metadata=root_meta,
         tags=["step2", "embed", doc_id],
-        input={"n": len(chunks)},
+        input={"n": len(chunks), "use_batch": use_batch},
     ) as span:
-        vectors = embed_texts([c.text for c in chunks])
+        vectors = embed_texts([c.text for c in chunks], use_batch=use_batch)
         span.update(output={"embedded": len(vectors), "dim": len(vectors[0]) if vectors else 0})
 
     client = get_qdrant_client()

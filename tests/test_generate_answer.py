@@ -61,8 +61,10 @@ def test_generate_payload_includes_truncate_marker(monkeypatch: pytest.MonkeyPat
         max_context_chars=50,
     )
     assert out == "grounded"
-    user = captured["messages"][1]["content"]
+    user = captured["messages"][-1]["content"]
     assert "[context truncated]" in user
+    # Stable system prefix first (prompt-cache friendly)
+    assert captured["messages"][0]["role"] == "system"
 
 
 def test_reuse_passed_client(monkeypatch: pytest.MonkeyPatch) -> None:

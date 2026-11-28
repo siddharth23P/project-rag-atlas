@@ -2,11 +2,17 @@
 
 Faithfulness / answer relevancy need a model ``response``. Keep generation
 simple and context-bound so scores reflect retrieval + grounded answering.
+
+Message layout puts a stable system (+ optional protocol) prefix first so
+OpenAI prompt-prefix caching can hit across formal @k / Wave E eval runs.
+Bulk generation uses the Batch API when ``OPENAI_USE_BATCH=1``.
 """
 
 from __future__ import annotations
 
 from openai import OpenAI
+
+from rag.openai_cache import cacheable_chat_messages
 
 SYSTEM = (
     "You answer questions about a research paper using ONLY the provided "
@@ -39,6 +45,31 @@ def prepare_generation_contexts(
     return [joined[:max_context_chars] + "\n\n[context truncated]"]
 
 
+def _user_content(question: str, prepared: list[str]) -> str:
+    joined = _CONTEXT_SEP.join(prepared)
+    return f"Context excerpts:\n{joined}\n\nQuestion: {question}\n\nAnswer:"
+
+
+def build_generate_messages(
+    question: str,
+    contexts: list[str],
+    *,
+    max_context_chars: int = DEFAULT_MAX_CONTEXT_CHARS,
+    enable_cache: bool | None = None,
+) -> list[dict] | None:
+    """Return chat messages for one grounded answer, or None if unanswerable."""
+    if not question.strip():
+        return None
+    prepared = prepare_generation_contexts(contexts, max_context_chars=max_context_chars)
+    if not prepared:
+        return None
+    return cacheable_chat_messages(
+        system=SYSTEM,
+        user=_user_content(question, prepared),
+        enable_cache=enable_cache,
+    )
+
+
 def generate_answer_from_contexts(
     question: str,
     contexts: list[str],
@@ -47,34 +78,91 @@ def generate_answer_from_contexts(
     model: str,
     client: OpenAI | None = None,
     max_context_chars: int = DEFAULT_MAX_CONTEXT_CHARS,
+    enable_cache: bool | None = None,
 ) -> str:
     """Return a short answer grounded in ``contexts`` (empty string on failure).
 
     Truncation matches ``prepare_generation_contexts`` so callers can reuse
     the prepared list for RAGAS Faithfulness. Pass ``client`` to reuse one
-    OpenAI instance across questions.
+    OpenAI instance across questions. Sync path only — use
+    ``generate_answers_batch`` for bulk Batch API runs.
     """
-    if not question.strip():
+    messages = build_generate_messages(
+        question,
+        contexts,
+        max_context_chars=max_context_chars,
+        enable_cache=enable_cache,
+    )
+    if messages is None:
         return ""
-    prepared = prepare_generation_contexts(contexts, max_context_chars=max_context_chars)
-    if not prepared:
-        return ""
-    joined = _CONTEXT_SEP.join(prepared)
 
     openai_client = client or OpenAI(api_key=api_key)
     resp = openai_client.chat.completions.create(
         model=model,
         temperature=0,
-        messages=[
-            {"role": "system", "content": SYSTEM},
-            {
-                "role": "user",
-                "content": (
-                    f"Context excerpts:\n{joined}\n\n"
-                    f"Question: {question}\n\nAnswer:"
-                ),
-            },
-        ],
+        messages=messages,
     )
     content = (resp.choices[0].message.content or "").strip()
     return content
+
+
+def generate_answers_batch(
+    items: list[dict],
+    *,
+    api_key: str,
+    model: str,
+    max_context_chars: int = DEFAULT_MAX_CONTEXT_CHARS,
+    enable_cache: bool | None = None,
+    use_batch: bool | None = None,
+    client: OpenAI | None = None,
+) -> dict[str, str]:
+    """Generate grounded answers for many questions.
+
+    Each item: ``custom_id``, ``question``, ``contexts`` (list[str]).
+    Uses Batch API when enabled and enough items; otherwise sync with a
+    shared client (still cache-friendly message layout).
+    """
+    from rag.openai_batch import chat_completions_batch, should_use_batch
+
+    prepared: list[tuple[str, list[dict]]] = []
+    for item in items:
+        cid = str(item["custom_id"])
+        messages = build_generate_messages(
+            str(item.get("question") or ""),
+            list(item.get("contexts") or []),
+            max_context_chars=max_context_chars,
+            enable_cache=enable_cache,
+        )
+        if messages is None:
+            continue
+        prepared.append((cid, messages))
+
+    if not prepared:
+        return {str(i["custom_id"]): "" for i in items}
+
+    if should_use_batch(len(prepared), override=use_batch):
+        requests = [
+            {
+                "custom_id": cid,
+                "body": {
+                    "model": model,
+                    "temperature": 0,
+                    "messages": messages,
+                },
+            }
+            for cid, messages in prepared
+        ]
+        out = chat_completions_batch(requests, api_key=api_key)
+        # Fill empties for skipped / failed-to-prepare ids.
+        return {str(i["custom_id"]): out.get(str(i["custom_id"]), "") for i in items}
+
+    openai_client = client or OpenAI(api_key=api_key)
+    out: dict[str, str] = {}
+    for cid, messages in prepared:
+        resp = openai_client.chat.completions.create(
+            model=model,
+            temperature=0,
+            messages=messages,
+        )
+        out[cid] = (resp.choices[0].message.content or "").strip()
+    return {str(i["custom_id"]): out.get(str(i["custom_id"]), "") for i in items}

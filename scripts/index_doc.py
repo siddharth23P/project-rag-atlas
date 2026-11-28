@@ -41,6 +41,15 @@ def main(argv: list[str] | None = None) -> int:
             "(formal @k; no live agentic chat split)."
         ),
     )
+    p.add_argument(
+        "--batch",
+        action="store_true",
+        default=False,
+        help=(
+            "Embed via OpenAI Batch API (~50%% cheaper, ≤24h). Also set "
+            "OPENAI_USE_BATCH=1. Prefer for multi-doc --from-lock; omit for smoke."
+        ),
+    )
     args = p.parse_args(argv)
 
     config = ChunkConfig(
@@ -50,9 +59,15 @@ def main(argv: list[str] | None = None) -> int:
         min_chunk_chars=args.min_chunk_chars,
     )
     lock_note = " [from-lock]" if args.from_lock else ""
-    print(f"Indexing {args.doc_id} with {config.strategy_id()}{lock_note} …")
+    batch_note = " [batch]" if args.batch else ""
+    print(f"Indexing {args.doc_id} with {config.strategy_id()}{lock_note}{batch_note} …")
     try:
-        result = run_index(args.doc_id, config=config, use_locked_chunks=args.from_lock)
+        result = run_index(
+            args.doc_id,
+            config=config,
+            use_locked_chunks=args.from_lock,
+            use_batch=True if args.batch else None,
+        )
     except FileNotFoundError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
