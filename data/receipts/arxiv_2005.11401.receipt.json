@@ -1,0 +1,16 @@
+{
+  "doc_id": "arxiv:2005.11401",
+  "arxiv_id": "2005.11401",
+  "pdf_url": "https://arxiv.org/pdf/2005.11401v4",
+  "pdf_path": "data/raw/arxiv_2005.11401.pdf",
+  "pdf_sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+  "byte_size": 885323,
+  "fetched_at": "2026-11-28T14:19:19.314655Z",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [
+    "validated_magic",
+    "size_ok",
+    "pages=19"
+  ]
+}

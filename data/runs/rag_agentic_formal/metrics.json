@@ -1,0 +1,36 @@
+{
+  "doc_id": "arxiv:2005.11401",
+  "run_id": "20261128T142443Z_arxiv_2005.11401_agentic_v1_c1000_o0_std",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "n_questions_used": 14,
+  "collection_points": 95,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.8928571428571429,
+      "precision_at_k": 0.3095238095238095,
+      "mrr": 0.8095238095238095
+    },
+    "k5": {
+      "recall_at_k": 0.8928571428571429,
+      "precision_at_k": 0.18571428571428572,
+      "mrr": 0.8095238095238095
+    },
+    "k10": {
+      "recall_at_k": 0.8928571428571429,
+      "precision_at_k": 0.09285714285714286,
+      "mrr": 0.8095238095238095
+    }
+  },
+  "ragas": {
+    "enabled": true,
+    "judge_model": "gpt-4.1-mini",
+    "mean_context_recall": 1.0,
+    "mean_context_precision": 0.7881070483439786,
+    "mean_faithfulness": 1.0,
+    "mean_answer_relevancy": 0.9127503328559374,
+    "n_scored": 14,
+    "n_errors": 7,
+    "n_questions": 14
+  },
+  "source_artifact": "data/runs/arxiv_2005.11401/20261128T142443Z_arxiv_2005.11401_agentic_v1_c1000_o0_std.json"
+}
