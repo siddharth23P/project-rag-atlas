@@ -52,7 +52,9 @@ def _carve_quote_span(
     """Return a ≤chunk_size verbatim window from ``text`` containing ``quote``.
 
     Centers on the quote when a paragraph window + ``[Section: …]`` prefix would
-    truncate the matched span (common near page/section boundaries).
+    truncate the matched span. When the quote alone exceeds the remaining
+    budget, emits prefix + exact match (may exceed ``chunk_size``; integrity
+    only requires the quote ⊂ chunk text).
     """
     words = re.findall(r"\S+", quote)
     if not words:
@@ -64,8 +66,15 @@ def _carve_quote_span(
     if not m:
         return None
     start, end = m.start(), m.end()
+    match_len = end - start
     prefix = f"[Section: {section}]\n" if section else ""
     budget = max(1, chunk_size - len(prefix))
+    if budget < match_len:
+        # Quote alone exceeds budget — emit prefix + exact match.
+        body = prefix + text[start:end].strip()
+        if normalize_for_match(quote) not in normalize_for_match(body):
+            return None
+        return body
 
     def _body_from(left: int, right: int) -> str | None:
         span = text[left:right].strip()
@@ -91,7 +100,7 @@ def _carve_quote_span(
     if body:
         return body
     # Center a raw window on the quote (ignores paragraph boundaries).
-    pad = max(0, (budget - (end - start)) // 2)
+    pad = max(0, (budget - match_len) // 2)
     left = max(0, start - pad)
     right = min(len(text), left + budget)
     return _body_from(left, right)

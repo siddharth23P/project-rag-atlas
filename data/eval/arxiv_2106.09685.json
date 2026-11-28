@@ -1,0 +1,371 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2106.09685",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "lora_q01",
+      "doc_id": "arxiv:2106.09685",
+      "question": "What is LoRA (Low-Rank Adaptation) as proposed in this paper?",
+      "answer_reference": "A method that freezes pre-trained model weights and injects trainable rank decomposition matrices into each Transformer layer, greatly reducing trainable parameters for downstream tasks.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pre- trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable pa- rameters for downstream tasks.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0108",
+            "arxiv:2106.09685::c0109"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0108",
+        "arxiv:2106.09685::c0109"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q02",
+      "doc_id": "arxiv:2106.09685",
+      "question": "By how much can LoRA reduce trainable parameters and GPU memory versus GPT-3 175B fine-tuned with Adam?",
+      "answer_reference": "About 10,000× fewer trainable parameters and 3× less GPU memory.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Compared to GPT-3 175B ﬁne-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0109"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0109"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q03",
+      "doc_id": "arxiv:2106.09685",
+      "question": "What hypothesis about weight updates motivates LoRA?",
+      "answer_reference": "The change in weights during model adaptation has a low intrinsic rank.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We hypothesize that the change in weights during model adaptation also has a low “intrinsic rank”, leading to our proposed Low-Rank Adaptation (LoRA) approach.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0004"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q04",
+      "doc_id": "arxiv:2106.09685",
+      "question": "How small can the LoRA rank r be relative to GPT-3 175B’s full dimension d?",
+      "answer_reference": "r can be one or two even when d is as high as 12,288.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "we show that a very low rank (i.e., r in Figure 1 can be one or two) sufﬁces even when the full rank (i.e., d) is as high as 12,288, making LoRA both storage- and compute-efﬁcient.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0004"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q05",
+      "doc_id": "arxiv:2106.09685",
+      "question": "How does LoRA avoid adding inference latency versus a fully fine-tuned model?",
+      "answer_reference": "The trainable matrices can be merged with the frozen weights at deploy time, introducing no inference latency by construction.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Our simple linear design allows us to merge the trainable matrices with the frozen weights when deployed, introducing no inference latency compared to a fully ﬁne-tuned model, by construction.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0005"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q06",
+      "doc_id": "arxiv:2106.09685",
+      "question": "For GPT-3 175B, how small can the trainable parameter set |Θ| be relative to |Φ0|?",
+      "answer_reference": "As small as 0.01% of |Φ0|.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Problem Statement",
+          "quote": "When the pre-trained model is GPT-3 175B, the number of train- able parameters |Θ| can be as small as 0.01% of |Φ0|.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0110"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0110"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q07",
+      "doc_id": "arxiv:2106.09685",
+      "question": "How does LoRA parametrize the weight update ∆W for a pre-trained matrix W0?",
+      "answer_reference": "∆W = BA with B ∈ R^{d×r}, A ∈ R^{r×k}, and rank r ≪ min(d,k); W0 stays frozen.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4.1 Low-Rank-Parametrized Update Matrices",
+          "quote": "For a pre-trained weight matrix W0 ∈ Rd×k, we constrain its update by representing the latter with a low-rank de- composition W0 + ∆W = W0 + BA, where B ∈ Rd×r,A∈ Rr×k, and the rank r ≪ min(d,k).",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0111"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0111"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q08",
+      "doc_id": "arxiv:2106.09685",
+      "question": "What is the modified forward pass when LoRA is applied to h = W0x?",
+      "answer_reference": "h = W0x + ∆Wx = W0x + BAx.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4.1 Low-Rank-Parametrized Update Matrices",
+          "quote": "For h = W0x, our modiﬁed forward pass yields: h = W0x + ∆Wx = W0x + BAx (3)",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0018"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q09",
+      "doc_id": "arxiv:2106.09685",
+      "question": "How are the LoRA matrices A and B initialized?",
+      "answer_reference": "A is random Gaussian and B is zero, so ∆W = BA starts at zero.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4.1 Low-Rank-Parametrized Update Matrices",
+          "quote": "We use a random Gaussian initialization for A and zero for B, so ∆W = BA is zero at the beginning of training.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0018"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q10",
+      "doc_id": "arxiv:2106.09685",
+      "question": "How does LoRA reduce trainable parameters for GPT-3 175B while avoiding extra inference latency versus full fine-tuning?",
+      "answer_reference": "It can cut trainable parameters by ~10,000× (and GPU memory by ~3×) versus Adam fine-tuning, and merges A/B into frozen weights at deploy time so there is no added inference latency by construction.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Compared to GPT-3 175B ﬁne-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0109"
+          ]
+        },
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Our simple linear design allows us to merge the trainable matrices with the frozen weights when deployed, introducing no inference latency compared to a fully ﬁne-tuned model, by construction.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0005"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0109",
+        "arxiv:2106.09685::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": "Multi-hop: Abstract efficiency claim + Intro merge/no-latency advantage."
+    },
+    {
+      "question_id": "lora_q11",
+      "doc_id": "arxiv:2106.09685",
+      "question": "What BLEU does GPT-2 Medium LoRA report on the E2E NLG Challenge?",
+      "answer_reference": "70.4 BLEU (0.35M trainable parameters).",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Table 3",
+          "quote": "GPT-2 M (LoRA) 0.35M 70.4±.1 8.85±.02 46.8±.2 71.8±.1 2.53±.02",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0034"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q12",
+      "doc_id": "arxiv:2106.09685",
+      "question": "On GPT-3 175B with 4.7M LoRA parameters, what WikiSQL and MultiNLI-matched accuracies are reported?",
+      "answer_reference": "WikiSQL 73.4% and MNLI-m 91.7% (plus SAMSum R1/R2/RL 53.8/29.8/45.9).",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Table 4",
+          "quote": "GPT-3 (LoRA) 4.7M 73.4 91.7 53.8/29.8/45.9",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0112"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0112"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q13",
+      "doc_id": "arxiv:2106.09685",
+      "question": "Given a fixed parameter budget on GPT-3, which attention weight types work best for LoRA?",
+      "answer_reference": "Adapting both Wq and Wv gives the best overall performance.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "7.1 Which Weight Matrices in Transformer Should We Apply LoRA to?",
+          "quote": "Adapting both Wq and Wv gives the best performance overall.",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0052"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0052"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lora_q14",
+      "doc_id": "arxiv:2106.09685",
+      "question": "What do the authors conclude about how small the LoRA rank can be when adapting both Wq and Wv?",
+      "answer_reference": "A rank as small as one suffices for adapting both Wq and Wv on the reported datasets.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "7.2 What is the Optimal Rank r for LoRA?",
+          "quote": "To our surprise, a rank as small as one sufﬁces for adapting both Wq and Wv on these datasets while training Wq alone",
+          "chunk_ids": [
+            "arxiv:2106.09685::c0053"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2106.09685::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:20:00Z",
+      "notes": null
+    }
+  ]
+}
