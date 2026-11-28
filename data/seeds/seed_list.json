@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI + Qdrant + FastAPI (source=url).",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API + Qdrant + FastAPI + HF Transformers done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -145,6 +145,16 @@
       "priority": 7,
       "status": "done",
       "seed_pages": 10
+    },
+    {
+      "doc_id": "url:hf-transformers",
+      "source": "url",
+      "title": "Hugging Face Transformers Documentation (official)",
+      "primary_url": "https://huggingface.co/docs/transformers/",
+      "bucket": "libraries_inference",
+      "priority": 8,
+      "status": "done",
+      "seed_pages": 8
     }
   ]
 }

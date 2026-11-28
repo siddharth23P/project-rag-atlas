@@ -211,6 +211,34 @@ FASTAPI_DOCS = UrlSeedSpec(
 )
 
 
+
+# Primary entry: https://huggingface.co/docs/transformers/
+# Markdown endpoints (core inference/training cluster; never expand via link crawl).
+HF_TRANSFORMERS_DOCS = UrlSeedSpec(
+    slug="hf-transformers",
+    title="Hugging Face Transformers Documentation (official)",
+    source_url="https://huggingface.co/docs/transformers/",
+    seed_urls=(
+        "https://huggingface.co/docs/transformers/index.md",
+        "https://huggingface.co/docs/transformers/installation.md",
+        "https://huggingface.co/docs/transformers/quicktour.md",
+        "https://huggingface.co/docs/transformers/philosophy.md",
+        "https://huggingface.co/docs/transformers/pipeline_tutorial.md",
+        "https://huggingface.co/docs/transformers/llm_tutorial.md",
+        "https://huggingface.co/docs/transformers/training.md",
+        "https://huggingface.co/docs/transformers/peft.md",
+    ),
+    topics=("transformers", "llm"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Hugging Face Transformers docs: library overview, installation, "
+        "quickstart, philosophy, Pipeline inference, text generation, fine-tuning "
+        "with Trainer, and PEFT integration."
+    ),
+    authors=("Hugging Face",),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -219,4 +247,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
     QDRANT_DOCS.slug: QDRANT_DOCS,
     FASTAPI_DOCS.slug: FASTAPI_DOCS,
+    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
 }

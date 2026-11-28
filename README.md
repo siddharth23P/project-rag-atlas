@@ -94,6 +94,12 @@ python -m scripts.ingest_url --slug qdrant-docs
 python -m scripts.validate_eval --doc-id url:qdrant-docs
 python -m scripts.index_doc --doc-id url:qdrant-docs --from-lock
 python -m scripts.run_eval --doc-id url:qdrant-docs
+
+# Hugging Face Transformers example:
+python -m scripts.ingest_url --slug hf-transformers
+python -m scripts.validate_eval --doc-id url:hf-transformers
+python -m scripts.index_doc --doc-id url:hf-transformers --from-lock --batch
+python -m scripts.run_eval --doc-id url:hf-transformers --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.
