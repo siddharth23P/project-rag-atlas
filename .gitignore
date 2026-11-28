@@ -29,6 +29,8 @@ data/meta/**
 !data/meta/arxiv_1706.03762.json
 data/eval/**
 !data/eval/.gitkeep
+!data/eval/README.md
+!data/eval/arxiv_1706.03762.json
 data/runs/**
 !data/runs/.gitkeep
 # Step 1 receipts + curated seed list are tracked
