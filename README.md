@@ -77,22 +77,33 @@ Default `chunk_strategy_id`: `recursive_v1_c2800_o350_std` (RecursiveCharacter, 
 
 Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear blocked note.
 
+## Step 3 (gold eval set)
+
+Done when `data/eval/` has 8–15 schema-valid questions for *Attention Is All You Need*. Drafts stay `human_approved: false` until you review.
+
+```bash
+python -m scripts.validate_eval --doc-id arxiv:1706.03762
+```
+
+See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) must not treat unapproved drafts as the metrics gate.
+
 ## Layout
 
 ```
 rag/
   config/       # settings (Step 0)
-  models/       # DocumentMeta, ChunkConfig, Chunk
+  models/       # DocumentMeta, ChunkConfig, Chunk, EvalCase
   ingest/       # fetch/parse/chunk/embed/index
   retrieve/     # Qdrant upsert + filtered search
   observability/# Langfuse span helpers
-  eval/         # RAGAS + @k (Step 4)
+  eval/         # gold loaders (Step 3); RAGAS + @k (Step 4)
   graphs/       # LangGraph (later)
 scripts/
   smoke_step0.py
   smoke_step2.py
   index_doc.py
   retrieve.py
+  validate_eval.py
 data/
   raw/ meta/ eval/ runs/
 ```
