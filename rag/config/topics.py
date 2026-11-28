@@ -27,6 +27,7 @@ TOPICS: frozenset[str] = frozenset(
         # Wave E Batch 6A — containers / runtime
         "containers",
         "kubernetes",
+        "databases",
     }
 )
 
