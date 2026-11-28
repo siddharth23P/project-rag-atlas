@@ -154,10 +154,39 @@ OPENAI_API_DOCS = UrlSeedSpec(
 )
 
 
+
+# Primary entry: https://qdrant.tech/documentation/
+# Markdown endpoints (bounded core + search cluster; never expand via link crawl).
+QDRANT_DOCS = UrlSeedSpec(
+    slug="qdrant-docs",
+    title="Qdrant Documentation (official)",
+    source_url="https://qdrant.tech/documentation/",
+    seed_urls=(
+        "https://qdrant.tech/documentation/overview/what-is-qdrant.md",
+        "https://qdrant.tech/documentation/overview/vector-search.md",
+        "https://qdrant.tech/documentation/quickstart.md",
+        "https://qdrant.tech/documentation/manage-data/collections.md",
+        "https://qdrant.tech/documentation/manage-data/points.md",
+        "https://qdrant.tech/documentation/manage-data/vectors.md",
+        "https://qdrant.tech/documentation/search/search.md",
+        "https://qdrant.tech/documentation/search/filtering.md",
+    ),
+    topics=("rag", "llm"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Qdrant vector database documentation: what Qdrant is, vector "
+        "search concepts, local quickstart, collections/points/vectors, and "
+        "similarity search with payload filtering."
+    ),
+    authors=("Qdrant",),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
     LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
     RAGAS_DOCS.slug: RAGAS_DOCS,
     OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
+    QDRANT_DOCS.slug: QDRANT_DOCS,
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API done (source=url).",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API + Qdrant done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -125,6 +125,16 @@
       "priority": 5,
       "status": "done",
       "seed_pages": 10
+    },
+    {
+      "doc_id": "url:qdrant-docs",
+      "source": "url",
+      "title": "Qdrant Documentation (official)",
+      "primary_url": "https://qdrant.tech/documentation/",
+      "bucket": "libraries_vector_db",
+      "priority": 6,
+      "status": "done",
+      "seed_pages": 8
     }
   ]
 }

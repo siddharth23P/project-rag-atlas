@@ -1,0 +1,27 @@
+{
+  "doc_id": "url:qdrant-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://qdrant.tech/documentation/",
+  "pdf_path": "data/raw/url_qdrant-docs.txt",
+  "pdf_sha256": "346851ccf0fdc3b72da6b9059cd04eae016d13e5ffcf0b2b8adf1f3b685527f4",
+  "byte_size": 194598,
+  "fetched_at": "2026-11-28T15:31:04.043768Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=8",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://qdrant.tech/documentation/overview/what-is-qdrant.md",
+    "https://qdrant.tech/documentation/overview/vector-search.md",
+    "https://qdrant.tech/documentation/quickstart.md",
+    "https://qdrant.tech/documentation/manage-data/collections.md",
+    "https://qdrant.tech/documentation/manage-data/points.md",
+    "https://qdrant.tech/documentation/manage-data/vectors.md",
+    "https://qdrant.tech/documentation/search/search.md",
+    "https://qdrant.tech/documentation/search/filtering.md"
+  ]
+}

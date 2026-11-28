@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:qdrant-docs",
+  "title": "Qdrant Documentation (official)",
+  "authors": [
+    "Qdrant"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://qdrant.tech/documentation/",
+  "abstract": "Official Qdrant vector database documentation: what Qdrant is, vector search concepts, local quickstart, collections/points/vectors, and similarity search with payload filtering.",
+  "topics": [
+    "llm",
+    "rag"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 8,
+  "pdf_sha256": "346851ccf0fdc3b72da6b9059cd04eae016d13e5ffcf0b2b8adf1f3b685527f4",
+  "ingested_at": "2026-11-28T15:31:03.947237Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

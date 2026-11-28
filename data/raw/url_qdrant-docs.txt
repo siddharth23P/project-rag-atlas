@@ -1,0 +1,4993 @@
+# 1 what-is-qdrant
+URL: https://qdrant.tech/documentation/overview/what-is-qdrant.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+
+# Introduction
+
+Vector databases are a relatively new way for interacting with abstract data representations 
+derived from opaque machine learning models such as deep learning architectures. These 
+representations are often called vectors or embeddings and they are a compressed version of 
+the data used to train a machine learning model to accomplish a task like sentiment analysis, 
+speech recognition, object detection, and many others.
+
+These new databases shine in many applications like [semantic search](https://en.wikipedia.org/wiki/Semantic_search) 
+and [recommendation systems](https://en.wikipedia.org/wiki/Recommender_system), and here, we'll 
+learn about one of the most popular and fastest growing vector databases in the market, [Qdrant](https://github.com/qdrant/qdrant).
+
+## What is Qdrant?
+
+[Qdrant](https://github.com/qdrant/qdrant) is a vector similarity search engine that provides a production-ready service with a convenient API to store, search, and manage points (i.e. vectors) with an additional payload. You can think of the payloads as additional pieces of information that can help you hone in on your search and also receive useful information that you can give to your users.
+
+The quickest way to get started is with [Qdrant Cloud](https://cloud.qdrant.io/): create a free cluster, connect with a [client](https://qdrant.tech/documentation/interfaces/index.md), and scale up when you are ready (refer to the [Cloud Quickstart](https://qdrant.tech/documentation/cloud-quickstart/index.md)). If you prefer to run Qdrant yourself, you can also pull the latest Docker image of `qdrant` and connect to it locally (see the [Local Quickstart](https://qdrant.tech/documentation/quickstart/index.md)). If you start locally and later move to Qdrant Cloud, use the [Migration Tool](https://qdrant.tech/documentation/migrate-to-qdrant/from-qdrant/index.md) to copy your collections to a cloud cluster.
+
+With that out of the way, let's talk about what are vector databases.
+
+## What Are Vector Databases?
+
+![dbs](https://raw.githubusercontent.com/ramonpzg/mlops-sydney-2023/main/images/databases.png)
+
+Vector databases are a type of database designed to store and query high-dimensional vectors 
+efficiently. In traditional [OLTP](https://www.ibm.com/topics/oltp) and [OLAP](https://www.ibm.com/topics/olap) 
+databases (as seen in the image above), data is organized in rows and columns (and these are 
+called **Tables**), and queries are performed based on the values in those columns. However, 
+in certain applications including image recognition, natural language processing, and recommendation 
+systems, data is often represented as vectors in a high-dimensional space, and these vectors, plus 
+an id and a payload we call a point. These points are the elements we store in something called a **Collection** within a vector 
+database like Qdrant.
+
+A vector in this context is a mathematical representation of an object or data point, where elements of 
+the vector implicitly or explicitly correspond to specific features or attributes of the object. For example, 
+in an image recognition system, a vector could represent an image, with each element of the vector 
+representing a pixel value or a descriptor/characteristic of that pixel. In a music recommendation 
+system, each vector could represent a song, and elements of the vector would capture song characteristics
+such as tempo, genre, lyrics, and so on.
+
+Vector databases are optimized for **storing** and **querying** these high-dimensional vectors 
+efficiently, and they often use specialized data structures and indexing techniques such as 
+Hierarchical Navigable Small World (HNSW) -- which is used to implement Approximate Nearest 
+Neighbors -- and Product Quantization, among others. These databases enable fast similarity 
+and semantic search while allowing users to find vectors that are the closest to a given query 
+vector based on some distance metric. The most commonly used distance metrics are Euclidean 
+Distance, Cosine Similarity, and Dot Product, and these three are fully supported Qdrant.
+
+Here's a quick overview of the three:
+- [**Cosine Similarity**](https://en.wikipedia.org/wiki/Cosine_similarity) - Cosine similarity 
+is a way to measure how similar two vectors are. To simplify, it reflects whether the vectors 
+have the same direction (similar) or are poles apart. Cosine similarity is often used with text representations 
+to compare how similar two documents or sentences are to each other. The output of cosine similarity ranges 
+from -1 to 1, where -1 means the two vectors are completely dissimilar, and 1 indicates maximum similarity.
+- [**Dot Product**](https://en.wikipedia.org/wiki/Dot_product) - The dot product similarity metric is another way 
+of measuring how similar two vectors are. Unlike cosine similarity, it also considers the length of the vectors. 
+This might be important when, for example, vector representations of your documents are built 
+based on the term (word) frequencies. The dot product similarity is calculated by multiplying the respective values 
+in the two vectors and then summing those products. The higher the sum, the more similar the two vectors are. 
+If you normalize the vectors (so the numbers in them sum up to 1), the dot product similarity will become 
+the cosine similarity.
+- [**Euclidean Distance**](https://en.wikipedia.org/wiki/Euclidean_distance) - Euclidean 
+distance is a way to measure the distance between two points in space, similar to how we 
+measure the distance between two places on a map. It's calculated by finding the square root 
+of the sum of the squared differences between the two points' coordinates. This distance metric 
+is also commonly used in machine learning to measure how similar or dissimilar two vectors are.
+
+Now that we know what vector databases are and how they are structurally different than other 
+databases, let's go over why they are important.
+
+## Why do we need Vector Databases?
+
+Vector databases play a crucial role in various applications that require similarity search, such 
+as recommendation systems, content-based image retrieval, and personalized search. By taking 
+advantage of their efficient indexing and searching techniques, vector databases enable faster 
+and more accurate retrieval of unstructured data already represented as vectors, which can 
+help put in front of users the most relevant results to their queries.
+
+In addition, other benefits of using vector databases include:
+1. Efficient storage and indexing of high-dimensional data.
+3. Ability to handle large-scale datasets with billions of data points.
+4. Support for real-time analytics and queries.
+5. Ability to handle vectors derived from complex data types such as images, videos, and natural language text.
+6. Improved performance and reduced latency in machine learning and AI applications.
+7. Reduced development and deployment time and cost compared to building a custom solution.
+
+Keep in mind that the specific benefits of using a vector database may vary depending on the 
+use case of your organization and the features of the database you ultimately choose.
+
+Let's now evaluate, at a high-level, the way Qdrant is architected.
+
+## High-Level Overview of Qdrant's Architecture
+
+![qdrant](https://raw.githubusercontent.com/ramonpzg/mlops-sydney-2023/main/images/qdrant_overview_high_level.png)
+
+The diagram above represents a high-level overview of some of the main components of Qdrant. Here 
+are the terminologies you should get familiar with.
+
+- [Collections](https://qdrant.tech/documentation/manage-data/collections/index.md): A collection is a named set of points (vectors with a payload) among which you can search. The vector of each point within the same collection must have the same dimensionality and be compared by a single metric. [Named vectors](https://qdrant.tech/documentation/manage-data/collections/index.md#collection-with-multiple-vectors) can be used to have multiple vectors in a single point, each of which can have their own dimensionality and metric requirements.
+- [Distance Metrics](https://en.wikipedia.org/wiki/Metric_space): These are used to measure 
+similarities among vectors and they must be selected at the same time you are creating a 
+collection. The choice of metric depends on the way the vectors were obtained and, in particular, 
+on the neural network that will be used to encode new queries.
+- [Points](https://qdrant.tech/documentation/manage-data/points/index.md): The points are the central entity that 
+Qdrant operates with and they consist of a vector and an optional id and payload.
+    - id: a unique identifier for your vectors.
+    - Vector: a high-dimensional representation of data, for example, an image, a sound, a document, a video, etc.
+    - [Payload](https://qdrant.tech/documentation/manage-data/payload/index.md): A payload is a JSON object with additional data you can add to a vector.
+- [Storage](https://qdrant.tech/documentation/manage-data/storage/index.md): Qdrant persists data on disk, and [lets you choose](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md) how much of it also lives in memory: `pinned` to keep hot data fully in RAM, `cached` for a warm disk cache, or `cold` to save RAM on large datasets.
+- [Clients](https://qdrant.tech/documentation/interfaces/index.md): the programming languages you can use to connect to Qdrant.
+
+## Next Steps
+
+Now that you know more about vector databases and Qdrant, you are ready to get started with one 
+of our tutorials. If you've never used a vector database, go ahead and jump straight into 
+the **Getting Started** section. Conversely, if you are a seasoned developer in these 
+technology, jump to the section most relevant to your use case.
+
+As you go through the tutorials, please let us know if any questions come up in our 
+[Discord channel here](https://qdrant.to/discord). 😎
+
+
+# 2 vector-search
+URL: https://qdrant.tech/documentation/overview/vector-search.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+
+# How Does Vector Search Work in Qdrant?
+
+<p align="center"><iframe width="560" height="315" src="https://www.youtube.com/embed/mXNrhyw4q84?si=wruP9wWSa8JW4t78" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+
+
+
+If you are still trying to figure out how vector search works, please read ahead. This document describes how vector search is used, covers Qdrant's place in the larger ecosystem, and outlines how you can use Qdrant to augment your existing projects.
+
+For those who want to start writing code right away, visit our [Complete Beginners tutorial](https://qdrant.tech/documentation/tutorials-basics/search-beginners/index.md) to build a search engine in 5-15 minutes.
+
+## A Brief History of Search
+
+Human memory is unreliable. Thus, as long as we have been trying to collect ‘knowledge’ in written form, we had to figure out how to search for relevant content without rereading the same books repeatedly. That’s why some brilliant minds introduced the inverted index. In the simplest form, it’s an appendix to a book, typically put at its end, with a list of the essential terms-and links to pages they occur at. Terms are put in alphabetical order. Back in the day, that was a manually crafted list requiring lots of effort to prepare. Once digitalization started, it became a lot easier, but still, we kept the same general principles. That worked, and still, it does.
+
+If you are looking for a specific topic in a particular book, you can try to find a related phrase and quickly get to the correct page. Of course, assuming you know the proper term. If you don’t, you must try and fail several times or find somebody else to help you form the correct query.
+
+<figure><img src="/docs/gettingstarted/inverted-index.png"
+    alt="A simplified version of the inverted index."><figcaption>
+      <p>A simplified version of the inverted index.</p>
+    </figcaption>
+</figure>
+
+
+Time passed, and we haven’t had much change in that area for quite a long time. But our textual data collection started to grow at a greater pace. So we also started building up many processes around those inverted indexes. For example, we allowed our users to provide many words and started splitting them into pieces. That allowed finding some documents which do not necessarily contain all the query words, but possibly part of them. We also started converting words into their root forms to cover more cases, removing stopwords, etc. Effectively we were becoming more and more user-friendly. Still, the idea behind the whole process is derived from the most straightforward keyword-based search known since the Middle Ages, with some tweaks.
+
+Technically speaking, we encode the documents and queries into so-called sparse vectors where each position has a corresponding word from the whole dictionary. If the input text contains a specific word, it gets a non-zero value at that position. But in reality, none of the texts will contain more than hundreds of different words. So the majority of vectors will have thousands of zeros and a few non-zero values. That’s why we call them sparse. And they might be already used to calculate some word-based similarity by finding the documents which have the biggest overlap.
+
+![An example of a query vectorized to sparse format.](/docs/gettingstarted/query.png)
+
+*A query is split into words, stopwords are dropped, and the words are reduced to their root form. The resulting tokens become a sparse vector: 1.0 at the position of each word in the dictionary, 0.0 everywhere else.*
+
+
+Sparse vectors have relatively **high dimensionality**; equal to the size of the dictionary. And the dictionary is obtained automatically from the input data. So if we have a vector, we are able to partially reconstruct the words used in the text that created that vector.
+
+## The Tower of Babel
+
+Every once in a while, when we discover new problems with inverted indexes, we come up with a new heuristic to tackle it, at least to some extent. Once we realized that people might describe the same concept with different words, we started building lists of synonyms to convert the query to a normalized form. But that won’t work for the cases we didn’t foresee. Still, we need to craft and maintain our dictionaries manually, so they can support the language that changes over time. Another difficult issue comes to light with multilingual scenarios. Old methods require setting up separate pipelines and keeping humans in the loop to maintain the quality.
+
+<figure><img src="/docs/gettingstarted/babel.jpg"
+    alt="The Tower of Babel, Pieter Bruegel."><figcaption>
+      <p>The Tower of Babel, Pieter Bruegel.</p>
+    </figcaption>
+</figure>
+
+
+## The Representation Revolution
+
+The latest research in Machine Learning for NLP is heavily focused on training Deep Language Models. In this process, the neural network takes a large corpus of text as input and creates a mathematical representation of the words in the form of vectors. These vectors are created in such a way that words with similar meanings and occurring in similar contexts are grouped together and represented by similar vectors. And we can also take, for example, an average of all the word vectors to create the vector for a whole text (such as query, sentence, or paragraph).
+
+We can take those **dense vectors** produced by the network and use them as a **different data representation**. They are dense because neural networks will rarely produce zeros at any position. In contrary to sparse ones, they have a relatively low dimensionality — hundreds or a few thousand only. Unfortunately, if we want to have a look and understand the content of the document by looking at the vector it’s no longer possible. Dimensions are no longer representing the presence of specific words.
+
+Dense vectors can capture the meaning, not the words used in a text. That being said, **Large Language Models can automatically handle synonyms**. More so, since those neural networks might have been trained with multilingual corpora, they translate the same sentence, written in different languages, to similar vector representations, also called **embeddings**. And we can compare them to find similar pieces of text by calculating the distance to other vectors in our database.
+
+![Input queries contain different words, but they are still converted into similar vector representations, because the neural encoder can capture the meaning of the sentences.](/docs/gettingstarted/input.png)
+
+*A neural encoder turns each query into a dense vector. Pick a second query to compare its shared words with the first, as a sparse vector sees them, and the similarity of the two dense vectors.*
+
+
+**Vector search** is a process of finding similar objects based on their embeddings similarity. The good thing is, you don’t have to design and train your neural network on your own. Many pre-trained models are available, either on **HuggingFace** or by using libraries like [SentenceTransformers](https://www.sbert.net/?ref=hackernoon.com). If you, however, prefer not to get your hands dirty with neural models, you can also create the embeddings with SaaS tools, like [co.embed API](https://docs.cohere.com/reference/embed?ref=hackernoon.com).
+
+## Why Qdrant?
+
+The challenge with vector search arises when we need to find similar documents in a big set of objects. If we want to find the closest examples, the naive approach would require calculating the distance to every document. That might work with dozens or even hundreds of examples but may become a bottleneck if we have more than that. When we work with relational data, we set up database indexes to speed things up and avoid full table scans. And the same is true for vector search. Qdrant is a fully-fledged vector database that speeds up the search process by using a graph-like structure to find the closest objects in sublinear time. So you don’t calculate the distance to every object from the database, but some candidates only.
+
+![Vector search with Qdrant. Thanks to HNSW graph we are able to compare the distance to some of the objects from the database, not to all of them.](/docs/gettingstarted/vector-search.png)
+
+*Vector search in an HNSW graph. The search starts at the entry point and moves toward the query, so it computes the distance to only some of the vectors.*
+
+
+While doing a semantic search at scale, because this is what we sometimes call the vector search done on texts, we need a specialized tool to do it effectively — a tool like Qdrant.
+
+## Next Steps
+
+Vector search is an exciting alternative to sparse methods. It solves the issues we had with the keyword-based search without needing to maintain lots of heuristics manually. It requires an additional component, a neural encoder, to convert text into vectors. 
+
+[**Tutorial 1 - Qdrant for Complete Beginners**](https://qdrant.tech/documentation/tutorials-basics/search-beginners/index.md)
+Despite its complicated background, vectors search is extraordinarily simple to set up. With Qdrant, you can have a search engine up-and-running in five minutes. Our [Complete Beginners tutorial](https://qdrant.tech/documentation/tutorials-basics/search-beginners/index.md) will show you how.
+
+[**Tutorial 2 - Retrieval-Augmented Generation**](https://qdrant.tech/documentation/tutorials-build-essentials/rag-deepseek/index.md)
+To build a question-answering application, follow the [RAG with DeepSeek and Qdrant tutorial](https://qdrant.tech/documentation/tutorials-build-essentials/rag-deepseek/index.md). It combines embeddings, vector search, and a language model to answer questions using retrieved documents.
+
+There is another exciting thing about vector search. You can search for any kind of data as long as there is a neural network that would vectorize your data type. Do you think about a reverse image search? That’s also possible with vector embeddings.
+
+
+# 3 quickstart
+URL: https://qdrant.tech/documentation/quickstart.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+# How to Get Started with Qdrant Locally
+
+<aside role="status">The fastest way to get started is a free <a href="/documentation/cloud-quickstart/">Qdrant Cloud</a> cluster, with no Docker setup required. Use this guide to run Qdrant locally, for example for development or testing.</aside>
+
+In this short example, you will use the Python Client to create a Collection, load data into it and run a basic search query.
+
+Before you start, please make sure Docker is installed and running on your system.
+
+## Download and run
+
+First, download the latest Qdrant image from Dockerhub:
+
+```bash
+docker pull qdrant/qdrant
+```
+
+Then, run the service:
+
+```bash
+docker run -p 6333:6333 -p 6334:6334 \
+    -v "$(pwd)/qdrant_storage:/qdrant/storage:z" \
+    qdrant/qdrant
+```
+<aside role="status">On Windows, you may need to create a named Docker volume instead of mounting a local folder.</aside>
+
+Under the default configuration all data will be stored in the `./qdrant_storage` directory. This will also be the only directory that both the Container and the host machine can both see.
+
+Qdrant is now accessible:
+
+- REST API: [localhost:6333](http://localhost:6333)
+- Web UI: [localhost:6333/dashboard](http://localhost:6333/dashboard)
+- GRPC API: [localhost:6334](http://localhost:6334)
+
+## Initialize the client
+
+```python
+from qdrant_client import QdrantClient
+
+client = QdrantClient(url="http://localhost:6333")
+```
+
+```typescript
+import { QdrantClient } from "@qdrant/js-client-rest";
+
+const client = new QdrantClient({ host: "localhost", port: 6333 });
+```
+
+```rust
+use qdrant_client::Qdrant;
+
+// The Rust client uses Qdrant's gRPC interface
+let client = Qdrant::from_url("http://localhost:6334").build()?;
+```
+
+```java
+import io.qdrant.client.QdrantClient;
+import io.qdrant.client.QdrantGrpcClient;
+
+// The Java client uses Qdrant's gRPC interface
+QdrantClient client = new QdrantClient(
+    QdrantGrpcClient.newBuilder("localhost", 6334, false).build());
+```
+
+```csharp
+using Qdrant.Client;
+
+// The C# client uses Qdrant's gRPC interface
+var client = new QdrantClient("localhost", 6334);
+```
+
+```go
+import "github.com/qdrant/go-client/qdrant"
+
+// The Go client uses Qdrant's gRPC interface
+client, err := qdrant.NewClient(&qdrant.Config{
+	Host: "localhost",
+	Port: 6334,
+})
+```
+
+<aside role="status">By default, Qdrant starts with no encryption or authentication . This means anyone with network access to your machine can access your Qdrant container instance. Please read <a href="/documentation/security/">Security</a> carefully for details on how to secure your instance.</aside>
+
+## Create a collection
+
+You will be storing all of your vector data in a Qdrant collection. Let's call it `test_collection`. This collection will be using a dot product distance metric to compare vectors.
+
+```python
+from qdrant_client.models import Distance, VectorParams
+
+client.create_collection(
+    collection_name="test_collection",
+    vectors_config=VectorParams(size=4, distance=Distance.DOT),
+)
+```
+
+```typescript
+await client.createCollection("test_collection", {
+  vectors: { size: 4, distance: "Dot" },
+});
+```
+
+```rust
+use qdrant_client::qdrant::{CreateCollectionBuilder, Distance, VectorParamsBuilder};
+
+client
+    .create_collection(
+        CreateCollectionBuilder::new("test_collection")
+            .vectors_config(VectorParamsBuilder::new(4, Distance::Dot)),
+    )
+    .await?;
+```
+
+```java
+import io.qdrant.client.grpc.Collections.Distance;
+import io.qdrant.client.grpc.Collections.VectorParams;
+
+client.createCollectionAsync("test_collection",
+        VectorParams.newBuilder().setDistance(Distance.Dot).setSize(4).build()).get();
+```
+
+```csharp
+using Qdrant.Client.Grpc;
+
+await client.CreateCollectionAsync(collectionName: "test_collection", vectorsConfig: new VectorParams
+{
+    Size = 4, Distance = Distance.Dot
+});
+```
+
+```go
+import (
+	"context"
+
+	"github.com/qdrant/go-client/qdrant"
+)
+
+client.CreateCollection(context.Background(), &qdrant.CreateCollection{
+	CollectionName: "test_collection",
+	VectorsConfig: qdrant.NewVectorsConfig(&qdrant.VectorParams{
+		Size:     4,
+		Distance: qdrant.Distance_Dot,
+	}),
+})
+```
+
+## Add vectors
+
+Let's now add a few vectors with a payload. Payloads are other data you want to associate with the vector:
+
+```python
+from qdrant_client.models import PointStruct
+
+operation_info = client.upsert(
+    collection_name="test_collection",
+    wait=True,
+    points=[
+        PointStruct(id=1, vector=[0.05, 0.61, 0.76, 0.74], payload={"city": "Berlin"}),
+        PointStruct(id=2, vector=[0.19, 0.81, 0.75, 0.11], payload={"city": "London"}),
+        PointStruct(id=3, vector=[0.36, 0.55, 0.47, 0.94], payload={"city": "Moscow"}),
+        PointStruct(id=4, vector=[0.18, 0.01, 0.85, 0.80], payload={"city": "New York"}),
+        PointStruct(id=5, vector=[0.24, 0.18, 0.22, 0.44], payload={"city": "Beijing"}),
+        PointStruct(id=6, vector=[0.35, 0.08, 0.11, 0.44], payload={"city": "Mumbai"}),
+    ],
+)
+
+print(operation_info)
+```
+
+```typescript
+const operationInfo = await client.upsert("test_collection", {
+  wait: true,
+  points: [
+    { id: 1, vector: [0.05, 0.61, 0.76, 0.74], payload: { city: "Berlin" } },
+    { id: 2, vector: [0.19, 0.81, 0.75, 0.11], payload: { city: "London" } },
+    { id: 3, vector: [0.36, 0.55, 0.47, 0.94], payload: { city: "Moscow" } },
+    { id: 4, vector: [0.18, 0.01, 0.85, 0.80], payload: { city: "New York" } },
+    { id: 5, vector: [0.24, 0.18, 0.22, 0.44], payload: { city: "Beijing" } },
+    { id: 6, vector: [0.35, 0.08, 0.11, 0.44], payload: { city: "Mumbai" } },
+  ],
+});
+
+console.debug(operationInfo);
+```
+
+```rust
+use qdrant_client::qdrant::{PointStruct, UpsertPointsBuilder};
+
+let points = vec![
+    PointStruct::new(1, vec![0.05, 0.61, 0.76, 0.74], [("city", "Berlin".into())]),
+    PointStruct::new(2, vec![0.19, 0.81, 0.75, 0.11], [("city", "London".into())]),
+    PointStruct::new(3, vec![0.36, 0.55, 0.47, 0.94], [("city", "Moscow".into())]),
+    // ..truncated
+];
+
+let response = client
+    .upsert_points(UpsertPointsBuilder::new("test_collection", points).wait(true))
+    .await?;
+
+dbg!(response);
+```
+
+```java
+import java.util.List;
+import java.util.Map;
+
+import static io.qdrant.client.PointIdFactory.id;
+import static io.qdrant.client.ValueFactory.value;
+import static io.qdrant.client.VectorsFactory.vectors;
+
+import io.qdrant.client.grpc.Points.PointStruct;
+import io.qdrant.client.grpc.Points.UpdateResult;
+
+UpdateResult operationInfo =
+    client
+        .upsertAsync(
+            "test_collection",
+            List.of(
+                PointStruct.newBuilder()
+                    .setId(id(1))
+                    .setVectors(vectors(0.05f, 0.61f, 0.76f, 0.74f))
+                    .putAllPayload(Map.of("city", value("Berlin")))
+                    .build(),
+                PointStruct.newBuilder()
+                    .setId(id(2))
+                    .setVectors(vectors(0.19f, 0.81f, 0.75f, 0.11f))
+                    .putAllPayload(Map.of("city", value("London")))
+                    .build(),
+                PointStruct.newBuilder()
+                    .setId(id(3))
+                    .setVectors(vectors(0.36f, 0.55f, 0.47f, 0.94f))
+                    .putAllPayload(Map.of("city", value("Moscow")))
+                    .build()))
+                // Truncated
+            .get();
+
+System.out.println(operationInfo);
+```
+
+```csharp
+using Qdrant.Client.Grpc;
+
+var operationInfo = await client.UpsertAsync(collectionName: "test_collection", points: new List<PointStruct>
+{
+    new()
+    {
+        Id = 1,
+            Vectors = new float[]
+            {
+                0.05f, 0.61f, 0.76f, 0.74f
+            },
+            Payload = {
+                ["city"] = "Berlin"
+            }
+    },
+    new()
+    {
+        Id = 2,
+            Vectors = new float[]
+            {
+                0.19f, 0.81f, 0.75f, 0.11f
+            },
+            Payload = {
+                ["city"] = "London"
+            }
+    },
+    new()
+    {
+        Id = 3,
+            Vectors = new float[]
+            {
+                0.36f, 0.55f, 0.47f, 0.94f
+            },
+            Payload = {
+                ["city"] = "Moscow"
+            }
+    },
+    // Truncated
+});
+
+Console.WriteLine(operationInfo);
+```
+
+```go
+import (
+	"context"
+	"fmt"
+
+	"github.com/qdrant/go-client/qdrant"
+)
+
+operationInfo, err := client.Upsert(context.Background(), &qdrant.UpsertPoints{
+	CollectionName: "test_collection",
+	Points: []*qdrant.PointStruct{
+		{
+			Id:      qdrant.NewIDNum(1),
+			Vectors: qdrant.NewVectors(0.05, 0.61, 0.76, 0.74),
+			Payload: qdrant.NewValueMap(map[string]any{"city": "Berlin"}),
+		},
+		{
+			Id:      qdrant.NewIDNum(2),
+			Vectors: qdrant.NewVectors(0.19, 0.81, 0.75, 0.11),
+			Payload: qdrant.NewValueMap(map[string]any{"city": "London"}),
+		},
+		{
+			Id:      qdrant.NewIDNum(3),
+			Vectors: qdrant.NewVectors(0.36, 0.55, 0.47, 0.94),
+			Payload: qdrant.NewValueMap(map[string]any{"city": "Moscow"}),
+		},
+        // Truncated
+	},
+})
+if err != nil {
+	panic(err)
+}
+fmt.Println(operationInfo)
+```
+
+**Response:**
+
+```python
+operation_id=0 status=<UpdateStatus.COMPLETED: 'completed'>
+```
+
+```typescript
+{ operation_id: 0, status: 'completed' }
+```
+
+```rust
+PointsOperationResponse {
+    result: Some(
+        UpdateResult {
+            operation_id: Some(
+                0,
+            ),
+            status: Completed,
+        },
+    ),
+    time: 0.00094027,
+}
+```
+
+```java
+operation_id: 0
+status: Completed
+```
+
+```csharp
+{ "operationId": "0", "status": "Completed" }
+```
+
+```go
+operation_id:0  status:Acknowledged
+```
+
+## Run a query
+
+Let's ask a basic question - Which of our stored vectors are most similar to the query vector `[0.2, 0.1, 0.9, 0.7]`?
+
+```python
+search_result = client.query_points(
+    collection_name="test_collection",
+    query=[0.2, 0.1, 0.9, 0.7],
+    with_payload=False,
+    limit=3
+).points
+
+print(search_result)
+```
+
+```typescript
+let searchResult = await client.query(
+    "test_collection", {
+    query: [0.2, 0.1, 0.9, 0.7],
+    limit: 3
+});
+
+console.debug(searchResult.points);
+```
+
+```rust
+use qdrant_client::qdrant::QueryPointsBuilder;
+
+let search_result = client
+    .query(
+        QueryPointsBuilder::new("test_collection")
+            .query(vec![0.2, 0.1, 0.9, 0.7])
+            .limit(3)
+    )
+    .await?;
+
+dbg!(search_result);
+```
+
+```java
+import java.util.List;
+
+import io.qdrant.client.grpc.Points.ScoredPoint;
+import io.qdrant.client.grpc.Points.QueryPoints;
+
+import static io.qdrant.client.QueryFactory.nearest;
+
+List<ScoredPoint> searchResult =
+    client.queryAsync(QueryPoints.newBuilder()
+                .setCollectionName("test_collection")
+                .setLimit(3)
+                .setQuery(nearest(0.2f, 0.1f, 0.9f, 0.7f))
+                .build()).get();
+      
+System.out.println(searchResult);
+```
+
+```csharp
+var searchResult = await client.QueryAsync(
+    collectionName: "test_collection",
+    query: new float[] { 0.2f, 0.1f, 0.9f, 0.7f },
+    limit: 3
+);
+
+Console.WriteLine(searchResult);
+```
+
+```go
+import (
+	"context"
+	"fmt"
+
+	"github.com/qdrant/go-client/qdrant"
+)
+
+searchResult, err := client.Query(context.Background(), &qdrant.QueryPoints{
+	CollectionName: "test_collection",
+	Query:          qdrant.NewQuery(0.2, 0.1, 0.9, 0.7),
+	Limit:          qdrant.PtrOf(uint64(3)),
+})
+if err != nil {
+	panic(err)
+}
+
+fmt.Println(searchResult)
+```
+
+**Response:**
+
+```json
+[
+  {
+    "id": 4,
+    "version": 0,
+    "score": 1.362,
+    "payload": null,
+    "vector": null
+  },
+  {
+    "id": 1,
+    "version": 0,
+    "score": 1.273,
+    "payload": null,
+    "vector": null
+  },
+  {
+    "id": 3,
+    "version": 0,
+    "score": 1.208,
+    "payload": null,
+    "vector": null
+  }
+]
+```
+
+The results are returned in decreasing similarity order. Note that payload and vector data is missing in these results by default.
+See [payload and vector in the result](https://qdrant.tech/documentation/search/search/index.md#payload-and-vector-in-the-result) on how to enable it.
+
+## Add a filter
+
+We can narrow down the results further by filtering by payload. Let's find the closest results that include "London".
+
+```python
+from qdrant_client.models import Filter, FieldCondition, MatchValue
+
+search_result = client.query_points(
+    collection_name="test_collection",
+    query=[0.2, 0.1, 0.9, 0.7],
+    query_filter=Filter(
+        must=[FieldCondition(key="city", match=MatchValue(value="London"))]
+    ),
+    with_payload=True,
+    limit=3,
+).points
+
+print(search_result)
+```
+
+```typescript
+searchResult = await client.query("test_collection", {
+    query: [0.2, 0.1, 0.9, 0.7],
+    filter: {
+        must: [{ key: "city", match: { value: "London" } }],
+    },
+    with_payload: true,
+    limit: 3,
+});
+
+console.debug(searchResult);
+```
+
+```rust
+use qdrant_client::qdrant::{Condition, Filter, QueryPointsBuilder};
+
+let search_result = client
+    .query(
+        QueryPointsBuilder::new("test_collection")
+            .query(vec![0.2, 0.1, 0.9, 0.7])
+            .filter(Filter::must([Condition::matches(
+                "city",
+                "London".to_string(),
+            )]))
+            .with_payload(true),
+    )
+    .await?;
+
+dbg!(search_result);
+```
+
+```java
+import io.qdrant.client.grpc.Common.Filter;
+
+import static io.qdrant.client.ConditionFactory.matchKeyword;
+import static io.qdrant.client.WithPayloadSelectorFactory.enable;
+
+List<ScoredPoint> searchResult =
+    client.queryAsync(QueryPoints.newBuilder()
+                .setCollectionName("test_collection")
+                .setLimit(3)
+                .setFilter(Filter.newBuilder().addMust(matchKeyword("city", "London")))
+                .setQuery(nearest(0.2f, 0.1f, 0.9f, 0.7f))
+                .setWithPayload(enable(true))
+                .build()).get();
+
+System.out.println(searchResult);
+```
+
+```csharp
+using static Qdrant.Client.Grpc.Conditions;
+
+var searchResult = await client.QueryAsync(
+    collectionName: "test_collection",
+    query: new float[] { 0.2f, 0.1f, 0.9f, 0.7f },
+    filter: MatchKeyword("city", "London"),
+    limit: 3,
+    payloadSelector: true
+);
+
+Console.WriteLine(searchResult);
+```
+
+```go
+import (
+	"context"
+	"fmt"
+
+	"github.com/qdrant/go-client/qdrant"
+)
+
+searchResult, err := client.Query(context.Background(), &qdrant.QueryPoints{
+	CollectionName: "test_collection",
+	Query:          qdrant.NewQuery(0.2, 0.1, 0.9, 0.7),
+	Filter: &qdrant.Filter{
+		Must: []*qdrant.Condition{
+			qdrant.NewMatch("city", "London"),
+		},
+	},
+	WithPayload: qdrant.NewWithPayload(true),
+})
+if err != nil {
+	panic(err)
+}
+
+fmt.Println(searchResult)
+```
+
+**Response:**
+
+```json
+[
+    {
+        "id": 2,
+        "version": 0,
+        "score": 0.871,
+        "payload": {
+            "city": "London"
+        },
+        "vector": null
+    }
+]
+```
+
+<aside role="status">To make filtered search fast on real datasets, we highly recommend to create <a href="/documentation/manage-data/indexing/#payload-index">payload indexes</a>!</aside>
+
+You have just conducted vector search. You loaded vectors into a database and queried the database with a vector of your own. Qdrant found the closest results and presented you with a similarity score.
+
+## Next steps
+
+Now you know how Qdrant works. Getting started with [Qdrant Cloud](https://qdrant.tech/documentation/cloud-quickstart/index.md) is just as easy. [Create an account](https://qdrant.to/cloud) and use our SaaS completely free. We will take care of infrastructure maintenance and software updates.
+
+To move onto some more complex examples of vector search, read our [Tutorials](https://qdrant.tech/documentation/tutorials-lp-overview/index.md) and create your own app with the help of our [Examples](https://qdrant.tech/documentation/examples/index.md).
+
+When you're ready to deploy, run through the [Production Checklist](https://qdrant.tech/documentation/production-checklist/index.md) to make sure your instance is secure and optimized.
+
+**Note**: Qdrant can also run embedded, right inside your application, with no separate server required. [Qdrant Edge](https://qdrant.tech/documentation/edge/edge-quickstart/index.md) is a lightweight vector search engine that supports Python and Rust and runs directly in-process.
+
+
+# 4 collections
+URL: https://qdrant.tech/documentation/manage-data/collections.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+
+# Collections
+
+A collection is a named set of points (vectors with a payload) among which you can search. The vector of each point within the same collection must have the same dimensionality and be compared by a single metric. [Named vectors](#collection-with-multiple-vectors) can be used to have multiple vectors in a single point, each of which can have their own dimensionality and metric requirements.
+
+Distance metrics are used to measure similarities among vectors.
+The choice of metric depends on the way vectors obtaining and, in particular, on the method of neural network encoder training.
+
+Qdrant supports these most popular types of metrics:
+
+* Dot product: `Dot` - [[wiki]](https://en.wikipedia.org/wiki/Dot_product)
+* Cosine similarity: `Cosine`  - [[wiki]](https://en.wikipedia.org/wiki/Cosine_similarity)
+* Euclidean distance: `Euclid` - [[wiki]](https://en.wikipedia.org/wiki/Euclidean_distance)
+* Manhattan distance: `Manhattan` - [[wiki]](https://en.wikipedia.org/wiki/Taxicab_geometry)
+
+<aside role="status">For search efficiency, Cosine similarity is implemented as dot-product over normalized vectors. Vectors are automatically normalized during upload</aside>
+
+In addition to metrics and vector size, each collection uses its own set of parameters that controls collection optimization, index construction, and vacuum.
+These settings can be changed at any time by a corresponding request.
+
+To hand this to an agent instead, the Design a collection prompt makes it ask about your data and query shape first, then commit to a vector configuration and the payload indexes to create.
+
+
+> Prompt: Design a collection
+> Related agent skill: https://skills.qdrant.tech/qdrant-multitenancy/SKILL.md
+> Related agent skill: https://skills.qdrant.tech/qdrant-sizing/SKILL.md
+
+
+## Setting Up Multitenancy
+
+**How many collections should you create?** In most cases, you should only use a single collection with payload-based partitioning. This approach is called [multitenancy](https://en.wikipedia.org/wiki/Multitenancy). It is efficient for most of users, but it requires additional configuration. [Learn how to set it up](https://qdrant.tech/documentation/manage-data/multitenancy/index.md).
+
+**When should you create multiple collections?** When you have a limited number of users and you need isolation. This approach is flexible, but it may be more costly, since creating numerous collections may result in resource overhead. Also, you need to ensure that they do not affect each other in any way, including performance-wise.
+
+## Create a Collection
+
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+      "size": 300,
+      "distance": "Cosine"
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/simple/index.md).
+
+
+In addition to the required options, you can also specify custom values for the following collection options:
+
+* `hnsw_config` - see [indexing](https://qdrant.tech/documentation/manage-data/indexing/index.md#vector-index) for details.
+* `wal_config` - Write-Ahead-Log related configuration. See more details about [WAL](https://qdrant.tech/documentation/manage-data/storage/index.md#versioning).
+* `optimizers_config` - see [optimizer](https://qdrant.tech/documentation/ops-optimization/optimizer/index.md) for details.
+* `shard_number` - which defines how many shards the collection should have. See [distributed deployment](https://qdrant.tech/documentation/scaling/distributed_deployment/index.md#sharding) section for details.
+* `payload.memory` - configures the [memory tier](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md) for payload storage.
+* `quantization_config` - see [quantization](https://qdrant.tech/documentation/manage-data/quantization/index.md#setting-up-quantization-in-qdrant) for details.
+* `strict_mode_config` - see [strict mode](https://qdrant.tech/documentation/ops-configuration/administration/index.md#strict-mode) for details.
+
+Default parameters for the optional collection parameters are defined in [configuration file](https://github.com/qdrant/qdrant/blob/master/config/config.yaml).
+
+See [schema definitions](https://api.qdrant.tech/api-reference/collections/create-collection) and a [configuration file](https://github.com/qdrant/qdrant/blob/master/config/config.yaml) for more information about collection and vector parameters.
+
+*Available as of v1.2.0*
+
+Qdrant always [stores vectors on disk](https://qdrant.tech/documentation/manage-data/storage/index.md#vector-storage). You can configure a [memory tier](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md) for each vector to control how much of that data also lives in memory.
+
+
+<only-applies-to products="Available as of v0.10.0.">
+
+### Collection with Multiple Vectors
+
+It is possible to have multiple vectors per record.
+This feature allows for multiple vector storages per collection. 
+To distinguish vectors in one record, they should have a unique [name](https://qdrant.tech/documentation/manage-data/vectors/index.md#named-vectors).
+Each named vector in this mode has its distance and size:
+
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+        "image": {
+            "size": 4,
+            "distance": "Dot"
+        },
+        "text": {
+            "size": 8,
+            "distance": "Cosine"
+        }
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/multiple-vectors/index.md).
+
+
+For rare use cases, it is possible to create a collection without any vector storage.
+
+*Available as of v1.1.1*
+
+For each named vector you can optionally specify
+[`hnsw_config`](https://qdrant.tech/documentation/manage-data/indexing/index.md#vector-index) or
+[`quantization_config`](https://qdrant.tech/documentation/manage-data/quantization/index.md#setting-up-quantization-in-qdrant) to
+deviate from the collection configuration. This can be useful to fine-tune
+search performance on a vector level.
+
+*Available as of v1.2.0*
+
+Qdrant always [stores vectors on disk](https://qdrant.tech/documentation/manage-data/storage/index.md#vector-storage). On a per-vector basis, you can configure a [memory tier](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md) to control how much of that data also lives in memory.
+
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.9.0.">
+
+### Vector Datatypes
+
+By default, Qdrant stores each vector dimension as a 32-bit float. Memory and storage grow linearly with dimensionality, so for large vectors this adds up quickly. To reduce that cost, or to store vectors that are already lower precision, you can configure a different datatype: `float16` (half-precision), `uint8` (unsigned 8-bit integers), or one of the TurboQuant datatypes: `turbo4` (4 bits), `turbo8` (8 bits), or `turbo16` (16 bits).
+
+For example, to create a collection with `uint8` embeddings:
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine",
+      "datatype": "uint8"
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/datatype-uint8/index.md).
+
+
+See [Datatypes](https://qdrant.tech/documentation/manage-data/vectors/index.md#datatypes) for the full set of options and their tradeoffs.
+
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.7.0.">
+
+### Collection with Sparse Vectors
+
+Qdrant supports sparse vectors as a first-class citizen.
+
+Sparse vectors are useful for text search, where each word is represented as a separate dimension.
+
+Collections can contain sparse vectors as additional [named vectors](#collection-with-multiple-vectors) along side regular dense vectors in a single point.
+
+Unlike dense vectors, sparse vectors must be named.
+And additionally, sparse vectors and dense vectors must have different names within a collection.
+
+```http
+PUT /collections/{collection_name}
+{
+    "sparse_vectors": {
+        "text": { }
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/sparse-vector/index.md).
+
+
+Outside of a unique name, there are no required configuration parameters for sparse vectors.
+
+The distance function for sparse vectors is always `Dot` and does not need to be specified.
+
+However, there are optional parameters to tune the underlying [sparse vector index](https://qdrant.tech/documentation/manage-data/indexing/index.md#sparse-vector-index).
+
+</only-applies-to>
+
+### Create Collection from Another Collection
+
+To create a collection from another collection, use the [Migration Tool](https://github.com/qdrant/migration/). You can use it to either copy a collection within the same Qdrant instance or to copy a collection to another instance.
+
+For example, to copy a collection from a local instance to a Qdrant Cloud instance, run the following command:
+
+```bash
+docker run --net=host --rm -it registry.cloud.qdrant.io/library/qdrant-migration qdrant \
+    --source.url 'http://localhost:6334' \
+    --source.collection 'source-collection' \
+    --target.url 'https://example.cloud-region.cloud-provider.cloud.qdrant.io:6334' \
+    --target.api-key 'qdrant-key' \
+    --target.collection 'target-collection' \
+    --migration.batch-size 64
+```
+
+<only-applies-to products="Available as of v1.8.0.">
+
+## Check Collection Existence
+
+```http
+GET /collections/{collection_name}/exists
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/check-collection-exists/simple/index.md).
+
+
+</only-applies-to>
+
+## Delete Collection
+
+```http
+DELETE /collections/{collection_name}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/delete-collection/simple/index.md).
+
+
+## Update Collection
+
+After creating a collection, you can change its configuration, its vectors, and the configuration of its vectors.
+
+### Update Collection Parameters
+
+Dynamic parameter updates may be helpful, for example, for more efficient initial loading of vectors.
+For example, you can disable indexing during the upload process, and enable it immediately after the upload is finished.
+As a result, you will not waste extra computation resources on rebuilding the index.
+
+The following command enables indexing for segments that have more than 10000 kB of vectors stored:
+
+```http
+PATCH /collections/{collection_name}
+{
+    "optimizers_config": {
+        "indexing_threshold": 10000
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/update-collection/simple/index.md).
+
+
+The following parameters can be updated:
+
+* `optimizers_config` - see [optimizer](https://qdrant.tech/documentation/ops-optimization/optimizer/index.md) for details.
+* `hnsw_config` - see [indexing](https://qdrant.tech/documentation/manage-data/indexing/index.md#vector-index) for details.
+* `quantization_config` - see [quantization](https://qdrant.tech/documentation/manage-data/quantization/index.md#setting-up-quantization-in-qdrant) for details.
+* `vectors_config` - vector-specific configuration, including individual `hnsw_config`, `quantization_config`, and [`memory`](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md) tier settings.
+* `params` - other collection parameters, including `read_fan_out_delay_ms`, `write_consistency_factor`, and the [`memory`](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md) tiers of the payload and the ID tracker.
+* `strict_mode_config` - see [strict mode](https://qdrant.tech/documentation/ops-configuration/administration/index.md#strict-mode) for details.
+
+Full API specification is available in [schema definitions](https://api.qdrant.tech/api-reference/collections/update-collection).
+
+Calls to this endpoint may be blocking as it waits for existing optimizers to
+finish. We recommended against using this in a production database as it may
+introduce huge overhead due to the rebuilding of the index.
+
+<only-applies-to products="Available as of v1.18.0.">
+
+### Update Vector Schema
+
+Named vectors can be added to or removed from an existing collection without having to recreate the collection. This is useful for [embedding model migration](https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/index.md): you can add a new vector for the new model, re-embed points in the background, and then remove the old vector when you're ready. 
+
+<aside role="status">
+These are schema-level operations that add or remove vector definitions from a collection's schema. To add/remove vector values from specific points, use the <a href="/documentation/manage-data/points/#update-vectors">update</a> and <a href="/documentation/manage-data/points/#delete-vectors">delete</a> vectors operations.
+</aside>
+
+To add a new dense named vector to an existing collection:
+
+```http
+PUT /collections/{collection_name}/vectors/{vector_name}
+{
+    "dense": {
+        "size": 256,
+        "distance": "Cosine"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-named-vector/dense/index.md).
+
+
+To add a new sparse named vector to an existing collection:
+
+```http
+PUT /collections/{collection_name}/vectors/{vector_name}
+{
+    "sparse": {
+        "modifier": "Idf"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-named-vector/sparse/index.md).
+
+
+The request body only accepts properties that can't be changed after the named vector is created. For dense vectors, these are size, distance, datatype, and multivector configuration. For sparse vectors, these are modifier and datatype.
+
+The new named vector defaults to using the collection's quantization and HNSW index configuration. To configure quantization, storage type, or the index for this named vector only, use the [update vector parameters](https://qdrant.tech/documentation/manage-data/collections/index.md#update-vector-parameters) API afterward. To change the collection-wide defaults, use the [update collection parameters](https://qdrant.tech/documentation/manage-data/collections/index.md#update-collection-parameters) API.
+
+Existing points will not have values for the newly added named vector until they are upserted again. The new named vector can be queried immediately, but will return no results until it is populated.
+
+To delete a named vector from an existing collection:
+
+```http
+DELETE /collections/{collection_name}/vectors/{vector_name}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/delete-named-vector/index.md).
+
+
+Deleting a named vector removes its schema and all associated data. Existing points are otherwise unaffected.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.4.0.">
+
+### Update Vector Parameters
+
+<aside role="status">To update vector parameters using the collection update API, you must always specify a vector name. If your collection does not have named vectors, use an empty (<code>""</code>) name.</aside>
+
+Qdrant 1.4 adds support for updating more collection parameters at runtime. HNSW
+index, quantization and disk configurations can now be changed without
+recreating a collection. Segments (with index and quantized data) will
+automatically be rebuilt in the background to match updated parameters.
+
+To move vector data to the `cold` [memory tier](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md) for a collection that **does not have** named vectors,
+use `""` as name:
+
+
+```http
+PATCH /collections/{collection_name}
+{
+    "vectors": {
+        "": {
+            "memory": "cold"
+        }
+    }
+}
+```
+
+> This snippet is also available in Bash. See the [full snippet](https://qdrant.tech/documentation/snippets/update-collection/vectors-to-disk-default/index.md).
+
+
+
+To move vector data to the `cold` memory tier for a collection that **does have** named vectors:
+
+
+```http
+PATCH /collections/{collection_name}
+{
+    "vectors": {
+        "my_vector": {
+            "memory": "cold"
+        }
+    }
+}
+```
+
+> This snippet is also available in Bash. See the [full snippet](https://qdrant.tech/documentation/snippets/update-collection/vectors-to-disk-named/index.md).
+
+
+In the following example the HNSW index and quantization parameters are updated,
+both for the whole collection, and for `my_vector` specifically:
+
+
+```http
+PATCH /collections/{collection_name}
+{
+    "vectors": {
+        "my_vector": {
+            "hnsw_config": {
+                "m": 32,
+                "ef_construct": 123
+            },
+            "quantization_config": {
+                "product": {
+                    "compression": "x32",
+                    "memory": "pinned"
+                }
+            },
+            "memory": "cold"
+        }
+    },
+    "hnsw_config": {
+        "ef_construct": 123
+    },
+    "quantization_config": {
+        "scalar": {
+            "type": "int8",
+            "quantile": 0.8,
+            "memory": "cached"
+        }
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/update-collection/hnsw-and-quantization/index.md).
+
+
+</only-applies-to>
+
+## Collection Info
+
+Qdrant allows determining the configuration parameters of an existing collection to better understand how the points are
+distributed and indexed.
+
+```http
+GET /collections/{collection_name}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/collection-info/simple/index.md).
+
+
+<details>
+<summary>Expected result</summary>
+
+```json
+{
+    "result": {
+        "status": "green",
+        "optimizer_status": "ok",
+        "indexed_vectors_count": 1024232,
+        "points_count": 1068786,
+        "segments_count": 31,
+        "config": {
+            "params": {
+                "vectors": {
+                    "size": 384,
+                    "distance": "Cosine"
+                },
+                "shard_number": 1,
+                "replication_factor": 1,
+                "write_consistency_factor": 1,
+                "on_disk_payload": false
+            },
+            "hnsw_config": {
+                "m": 16,
+                "ef_construct": 100,
+                "full_scan_threshold": 10000,
+                "max_indexing_threads": 0
+            },
+            "optimizer_config": {
+                "deleted_threshold": 0.2,
+                "vacuum_min_vector_number": 1000,
+                "default_segment_number": 0,
+                "max_segment_size": null,
+                "memmap_threshold": null,
+                "indexing_threshold": 20000,
+                "flush_interval_sec": 5,
+                "max_optimization_threads": 1
+            },
+            "wal_config": {
+                "wal_capacity_mb": 32,
+                "wal_segments_ahead": 0
+            }
+        },
+        "payload_schema": {}
+    },
+    "status": "ok",
+    "time": 0.00010143
+}
+```
+
+</details>
+
+If you insert the vectors into the collection, the `status` field may become
+`yellow` whilst it is optimizing. It will become `green` once all the points are
+successfully processed.
+
+The following color statuses are possible:
+
+- 🟢 `green`: collection is ready
+- 🟡 `yellow`: collection is optimizing
+- ⚫ `grey`: collection is pending optimization ([help](#grey-collection-status))
+- 🔴 `red`: an error occurred which the engine could not recover from
+
+*Available as of v1.20.0*
+
+Collection info also includes a `created_at` field with the time Qdrant created the collection. Collections created before v1.20.0 have no creation time, so the field is absent for them. Recovering a collection from a snapshot keeps the original value.
+
+<only-applies-to products="Available as of v1.9.0.">
+
+### Grey Collection Status
+
+A collection may have the grey ⚫ status or show "optimizations pending,
+awaiting update operation" as optimization status. This state is normally caused
+by restarting a Qdrant instance while optimizations were ongoing.
+
+It means the collection has optimizations pending, but they are paused. You must
+send any update operation to trigger and start the optimizations again.
+
+For example:
+
+```http
+PATCH /collections/{collection_name}
+{
+    "optimizers_config": {}
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/update-collection/trigger-indexing/index.md).
+
+
+Alternatively you may use the `Trigger Optimizers` button in the [Qdrant Web UI](https://qdrant.tech/documentation/web-ui/index.md).
+It is shown next to the grey collection status on the collection info page.
+
+</only-applies-to>
+
+### Approximate Point and Vector Counts
+
+You may be interested in the count attributes:
+
+- `points_count` - total number of objects (vectors and their payloads) stored in the collection
+- `indexed_vectors_count` - total number of vectors stored in the HNSW or sparse index. Qdrant does not store all the vectors in the index, but only if an index segment might be created for a given configuration.
+
+The above counts are not exact, but should be considered approximate. Depending
+on how you use Qdrant these may give very different numbers than what you may
+expect. It's therefore important **not** to rely on them.
+
+More specifically, these numbers represent the count of points and vectors in
+Qdrant's internal storage. Internally, Qdrant may temporarily duplicate points
+as part of automatic optimizations. It may keep changed or deleted points for a
+bit. And it may delay indexing of new points. All of that is for optimization
+reasons.
+
+Updates you do are therefore not directly reflected in these numbers. If you see
+a wildly different count of points, it will likely resolve itself once a new
+round of automatic optimizations is completed.
+
+To clarify: these numbers don't represent the exact amount of points or vectors
+you have inserted, nor does it represent the exact number of distinguishable
+points or vectors you can query. If you want to know exact counts, refer to the
+[count API](https://qdrant.tech/documentation/manage-data/points/index.md#counting-points).
+
+_Note: these numbers may be removed in a future version of Qdrant._
+
+### Indexing Vectors in HNSW
+
+In some cases, you might be surprised the value of `indexed_vectors_count` is lower than you expected. This is an intended behaviour and
+depends on the [optimizer configuration](https://qdrant.tech/documentation/ops-optimization/optimizer/index.md). A new index segment is built if the size of non-indexed vectors is higher than the
+value of `indexing_threshold`(in kB).  If your collection is very small or the dimensionality of the vectors is low, there might be no HNSW segment
+created and `indexed_vectors_count` might be equal to `0`.
+
+It is possible to reduce the `indexing_threshold` for an existing collection by [updating collection parameters](#update-collection-parameters).
+
+<only-applies-to products="Available as of v1.16.0.">
+
+### Collection Metadata
+
+For convenience and better data organization, Qdrant allows attaching custom metadata to collections in the form of key-value pairs.
+Adding metadata is treated as a part of collection configuration and synchronized across all nodes in a cluster with consensus protocol.
+
+Collection metadata can be specified during collection creation:
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+      "size": 300,
+      "distance": "Cosine"
+    },
+    "metadata": {
+      "my-metadata-field": "value-1",
+      "another-field": 123
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/with-metadata/index.md).
+
+
+as well as updated later:
+
+```http
+PATCH /collections/{collection_name}
+{
+    "metadata": {
+        "my-metadata-field": {
+            "key-a": "value-a",
+            "key-b": 42
+        }
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/update-collection/with-metadata/index.md).
+
+
+Note, that update operation only modifies the specified metadata fields, leaving other fields unchanged.
+
+When specified, metadata is returned as part of collection info:
+
+``` json
+{
+    "result": {
+        "config": {
+            "metadata": {
+                "my-metadata-field": {
+                    "key-a": "value-a",
+                    "key-b": 42
+                },
+                "another-field": 123
+            }
+        }
+    }
+}
+```
+
+
+</only-applies-to>
+
+## Collection Aliases
+
+In a production environment, it is sometimes necessary to switch different versions of vectors seamlessly.
+For example, when upgrading to a new version of the neural network.
+
+There is no way to stop the service and rebuild the collection with new vectors in these situations.
+Aliases are additional names for existing collections.
+All queries to the collection can also be done identically, using an alias instead of the collection name.
+
+Thus, it is possible to build a second collection in the background and then switch alias from the old to the new collection.
+Since all changes of aliases happen atomically, no concurrent requests will be affected during the switch.
+
+### Create Alias
+
+```http
+POST /collections/aliases
+{
+    "actions": [
+        {
+            "create_alias": {
+                "collection_name": "example_collection",
+                "alias_name": "production_collection"
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/collection-aliases/create/index.md).
+
+
+### Remove Alias
+
+```http
+POST /collections/aliases
+{
+    "actions": [
+        {
+            "delete_alias": {
+                "alias_name": "production_collection"
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/collection-aliases/delete/index.md).
+
+
+### Switch Collection
+
+Multiple alias actions are performed atomically.
+For example, you can switch underlying collection with the following command:
+
+```http
+POST /collections/aliases
+{
+    "actions": [
+        {
+            "delete_alias": {
+                "alias_name": "production_collection"
+            }
+        },
+        {
+            "create_alias": {
+                "collection_name": "example_collection",
+                "alias_name": "production_collection"
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/collection-aliases/switch/index.md).
+
+
+### List Collection Aliases
+
+```http
+GET /collections/{collection_name}/aliases
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/collection-aliases/list/index.md).
+
+
+### List All Aliases
+
+```http
+GET /aliases
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/collection-aliases/list-all/index.md).
+
+
+### List All Collections
+
+```http
+GET /collections
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/list-all-collections/simple/index.md).
+
+
+# 5 points
+URL: https://qdrant.tech/documentation/manage-data/points.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+
+# Points
+
+The points are the central entity that Qdrant operates with.
+A point is a record consisting of a [vector](https://qdrant.tech/documentation/manage-data/vectors/index.md) and an optional [payload](https://qdrant.tech/documentation/manage-data/payload/index.md).
+
+It looks like this:
+
+```json
+// This is a simple point
+{
+    "id": 129,
+    "vector": [0.1, 0.2, 0.3, 0.4],
+    "payload": {"color": "red"},
+}
+```
+
+You can search among the points grouped in one [collection](https://qdrant.tech/documentation/manage-data/collections/index.md) based on vector similarity.
+This procedure is described in more detail in the [search](https://qdrant.tech/documentation/search/search/index.md) and [filtering](https://qdrant.tech/documentation/search/filtering/index.md) sections.
+
+This section explains how to create and manage points.
+
+Any point modification operation is asynchronous and takes place in 2 steps.
+At the first stage, the operation is written to the Write-ahead-log.
+
+After this moment, the service will not lose the data, even if the machine loses power supply.
+
+
+## Point IDs
+
+Qdrant supports using both `64-bit unsigned integers` and `UUID` as identifiers for points.
+
+Examples of UUID string representations:
+
+- simple: `936DA01F9ABD4d9d80C702AF85C822A8`
+- hyphenated: `550e8400-e29b-41d4-a716-446655440000`
+- urn: `urn:uuid:F9168C5E-CEB2-4faa-B6BF-329BF39FA1E4`
+
+That means that in every request a UUID string can be used instead of a numeric ID.
+Example:
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": "5c56c793-69f3-4fbf-87e6-c4bf54c28c26",
+            "payload": {"color": "red"},
+            "vector": [0.9, 0.1, 0.1]
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/uuid-one-point-simple/index.md).
+
+
+and
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": 1,
+            "payload": {"color": "red"},
+            "vector": [0.9, 0.1, 0.1]
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/int-one-point-simple/index.md).
+
+
+are both possible.
+
+## Vectors
+
+Each point in Qdrant may have one or more vectors.
+Vectors are the central component of the Qdrant architecture.
+Qdrant relies on different types of vectors to provide different types of data exploration and search.
+
+Here is a list of supported vector types:
+
+|||
+|-|-|
+| Dense Vectors | Regular vectors, generated by the majority of the embedding models. |
+| Sparse Vectors | Vectors with no fixed length, but only a few non-zero elements. <br> Useful for exact token match and collaborative filtering recommendations. |
+| MultiVectors | Matrices of numbers with fixed length but variable height. <br> Usually obtained from late interaction models like ColBERT. |
+
+It is possible to attach more than one type of vector to a single point.
+In Qdrant we call these Named Vectors.
+
+Read more about vector types, how they are stored and optimized in the [vectors](https://qdrant.tech/documentation/manage-data/vectors/index.md) section.
+
+
+## Upload Points
+
+To optimize performance, Qdrant supports batch loading of points. This means you can load several points into the service in one API call.
+Batching allows you to minimize the overhead of creating a network connection.
+
+The Qdrant API supports two ways of creating batches: record-oriented and column-oriented.
+Internally, these options are equivalent and only provided for convenience.
+
+Create points with batch:
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "batch": {
+        "ids": [1, 2, 3],
+        "payloads": [
+            {"color": "red"},
+            {"color": "green"},
+            {"color": "blue"}
+        ],
+        "vectors": [
+            [0.9, 0.1, 0.1],
+            [0.1, 0.9, 0.1],
+            [0.1, 0.1, 0.9]
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python and Typescript. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/batch-simple/index.md).
+
+
+or record-oriented equivalent:
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": 1,
+            "payload": {"color": "red"},
+            "vector": [0.9, 0.1, 0.1]
+        },
+        {
+            "id": 2,
+            "payload": {"color": "green"},
+            "vector": [0.1, 0.9, 0.1]
+        },
+        {
+            "id": 3,
+            "payload": {"color": "blue"},
+            "vector": [0.1, 0.1, 0.9]
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/list-of-points-simple/index.md).
+
+
+### Python Client Optimizations
+
+The Python client has additional features for loading points, which include:
+
+- Parallelization
+- A retry mechanism
+- Lazy batching support
+
+For example, you can read your data directly from hard drives, to avoid storing all data in RAM. You can use these
+features with the `upload_collection` and `upload_points` methods.
+Similar to the basic upsert API, these methods support both record-oriented and column-oriented formats.
+
+<aside role="status">
+<code>upload_points</code> is available as of v1.7.1. It has replaced <code>upload_records</code> which is now deprecated.
+</aside>
+
+Column-oriented format:
+
+```python
+client.upload_collection(
+    collection_name="{collection_name}",
+    ids=[1, 2],
+    payload=[
+        {"color": "red"},
+        {"color": "green"},
+    ],
+    vectors=[
+        [0.9, 0.1, 0.1],
+        [0.1, 0.9, 0.1],
+    ],
+    parallel=4,
+    max_retries=3,
+)
+```
+
+<aside role="status">
+If <code>ids</code> are not provided, Qdrant Client will generate them automatically as random UUIDs.
+</aside>
+
+Record-oriented format:
+
+```python
+client.upload_points(
+    collection_name="{collection_name}",
+    points=[
+        models.PointStruct(
+            id=1,
+            payload={
+                "color": "red",
+            },
+            vector=[0.9, 0.1, 0.1],
+        ),
+        models.PointStruct(
+            id=2,
+            payload={
+                "color": "green",
+            },
+            vector=[0.1, 0.9, 0.1],
+        ),
+    ],
+    parallel=4,
+    max_retries=3,
+)
+```
+
+### Idempotence
+
+All APIs in Qdrant, including point loading, are idempotent.
+It means that executing the same method several times in a row is equivalent to a single execution.
+
+In this case, it means that points with the same id will be overwritten when re-uploaded.
+
+Idempotence property is useful if you use, for example, a message queue that doesn't provide an exactly-once guarantee.
+Even with such a system, Qdrant ensures data consistency.
+
+<only-applies-to products="Available as of v1.17.0.">
+
+### Update Mode
+
+By default, an upsert operation inserts a point if it does not exist, or updates it if it does. To change this behavior, use the `update_mode` parameter:
+
+- `upsert` (default): Insert a point if it does not exist, or update it if it does.
+- `insert_only`: Insert a point only if it does not already exist. If a point with the same ID exists, the operation is ignored.
+- `update_only`: Update a point only if it already exists. Points that do not exist are not inserted.
+
+For example, to use `insert_only` mode:
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": 1,
+            "payload": {"color": "red"},
+            "vector": [0.9, 0.1, 0.1]
+        },
+        {
+            "id": 2,
+            "payload": {"color": "green"},
+            "vector": [0.1, 0.9, 0.1]
+        },
+        {
+            "id": 3,
+            "payload": {"color": "blue"},
+            "vector": [0.1, 0.1, 0.9]
+        }
+    ],
+    "update_mode": "insert_only"
+}
+```
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/update-mode/index.md).
+
+
+`insert_only` mode is especially useful when [migrating from one embedding model to another](https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/index.md), where conflicts between regular updates and background re-embedding tasks need to be resolved.
+
+<figure><img src="/docs/embedding-model-migration.png"
+    alt="Embedding model migration in blue-green deployment" width="80%"><figcaption>
+      <p>Embedding model migration in blue-green deployment</p>
+    </figcaption>
+</figure>
+
+
+`update_only` mode is useful with [conditional updates](#conditional-updates). Because upserts default to inserts for non-existing points, a conditional update without an explicit `update_mode` will insert a new point even if the condition is not met, which is not the intended behavior in most cases.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v0.10.0.">
+
+### Named Vectors
+
+If the collection was created with multiple vectors, each vector data can be provided using the vector's name:
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": 1,
+            "vector": {
+                "image": [0.9, 0.1, 0.1, 0.2],
+                "text": [0.4, 0.7, 0.1, 0.8, 0.1, 0.1, 0.9, 0.2]
+            }
+        },
+        {
+            "id": 2,
+            "vector": {
+                "image": [0.2, 0.1, 0.3, 0.9],
+                "text": [0.5, 0.2, 0.7, 0.4, 0.7, 0.2, 0.3, 0.9]
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/with-multiple-vectors/index.md).
+
+
+_Available as of v1.2.0_
+
+Named vectors are optional. When uploading points, some vectors may be omitted.
+For example, you can upload one point with only the `image` vector and a second
+one with only the `text` vector.
+
+When uploading a point with an existing ID, the existing point is deleted first,
+then it is inserted with just the specified vectors. In other words, the entire
+point is replaced, and any unspecified vectors are set to null. To keep existing
+vectors unchanged and only update specified vectors, see [update vectors](#update-vectors).
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.7.0.">
+
+### Sparse Vectors
+
+Points can contain dense and sparse vectors.
+
+A sparse vector is an array in which most of the elements have a value of zero.
+
+It is possible to take advantage of this property to have an optimized representation, for this reason they have a different shape than dense vectors.
+
+They are represented as a list of `(index, value)` pairs, where `index` is an integer and `value` is a floating point number. The `index` is the position of the non-zero value in the vector. The `values` are the values of the non-zero elements.
+
+For example, the following vector:
+
+```
+[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0]
+```
+
+can be represented as a sparse vector:
+
+```
+[(6, 1.0), (7, 2.0)]
+```
+
+Qdrant uses the following JSON representation throughout its APIs.
+
+```json
+{
+  "indices": [6, 7],
+  "values": [1.0, 2.0]
+}
+```
+
+The `indices` and `values` arrays must have the same length.
+And the `indices` must be unique.
+
+If the `indices` are not sorted, Qdrant will sort them internally so you may not rely on the order of the elements.
+
+Sparse vectors must be named and can be uploaded in the same way as dense vectors.
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": 1,
+            "vector": {
+                "text": {
+                    "indices": [6, 7],
+                    "values": [1.0, 2.0]
+                }
+            }
+        },
+        {
+            "id": 2,
+            "vector": {
+                "text": {
+                    "indices": [1, 2, 4, 15, 33, 34],
+                    "values": [0.1, 0.2, 0.3, 0.4, 0.5]
+                }
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/sparse-vectors/index.md).
+
+
+</only-applies-to>
+
+### Inference
+
+Instead of providing vectors explicitly, Qdrant can also generate vectors using a process called [inference](https://qdrant.tech/documentation/inference/index.md). Inference is the process of creating vector embeddings from text, images, or other data types using a machine learning model.
+
+You can use inference in the API wherever you can use regular vectors. For example, while upserting points, you can provide the text or image and the embedding model:
+
+```http
+PUT /collections/{collection_name}/points
+{
+  "points": [
+    {
+      "id": 1,
+      "vector": {
+        "my-bm25-vector": {
+          "text": "Recipe for baking chocolate chip cookies",
+          "model": "qdrant/bm25"
+        }
+      }
+    }
+  ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/inference/ingest/index.md).
+
+
+Qdrant uses the model to generate the embeddings and store the point with the resulting vector.
+
+## Modify Points
+
+To change a point, you can modify its vectors or its payload. There are several
+ways to do this.
+
+<only-applies-to products="Available as of v1.2.0.">
+
+### Update Vectors
+
+This method updates the specified vectors on the given points. Unspecified
+vectors are kept unchanged. All given points must exist.
+
+REST API ([Schema](https://api.qdrant.tech/api-reference/points/update-vectors)):
+
+```http
+PUT /collections/{collection_name}/points/vectors
+{
+    "points": [
+        {
+            "id": 1,
+            "vector": {
+                "image": [0.1, 0.2, 0.3, 0.4]
+            }
+        },
+        {
+            "id": 2,
+            "vector": {
+                "text": [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2]
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/update-vectors/simple/index.md).
+
+
+To update points and replace all of their vectors, see [uploading
+points](#upload-points).
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.2.0.">
+
+### Delete Vectors
+
+This method deletes just the specified vectors from the given points. Other
+vectors are kept unchanged. Points are never deleted.
+
+REST API ([Schema](https://api.qdrant.tech/api-reference/points/delete-vectors)):
+
+```http
+POST /collections/{collection_name}/points/vectors/delete
+{
+    "points": [0, 3, 100],
+    "vectors": ["text", "image"]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/delete-vectors/simple/index.md).
+
+
+To delete entire points, see [deleting points](#delete-points).
+
+</only-applies-to>
+
+### Update Payload
+
+Learn how to modify the payload of a point in the [Payload](https://qdrant.tech/documentation/manage-data/payload/index.md#update-payload) section.
+
+## Delete Points
+
+REST API ([Schema](https://api.qdrant.tech/api-reference/points/delete-points)):
+
+```http
+POST /collections/{collection_name}/points/delete
+{
+    "points": [0, 3, 100]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/delete-points/simple/index.md).
+
+
+An alternative way to specify which points to remove is to use a filter.
+
+```http
+POST /collections/{collection_name}/points/delete
+{
+    "filter": {
+        "must": [
+            {
+                "key": "color",
+                "match": {
+                    "value": "red"
+                }
+            }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/delete-points/by-filter/index.md).
+
+
+This example removes all points with `{ "color": "red" }` from the collection.
+
+<only-applies-to products="Available as of v1.16.0.">
+
+## Conditional Updates
+
+All update operations (including point insertion, vector updates, payload updates, and deletions) support configurable pre-conditions based on filters.
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": 1,
+            "vector": [0.05, 0.61, 0.76, 0.74],
+            "payload": {
+                "city": "Berlin",
+                "price": 1.99,
+                "version": 3
+            }
+        }
+    ],
+    "update_filter": {
+        "must": [
+            {
+                "key": "version",
+                "match": {
+                    "value": 2
+                }
+            }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/with-condition/index.md).
+
+
+<aside role="alert">By default, a conditional update on a non-existent point behaves as a regular upsert, inserting the point regardless of the filter. This is undesirable in most cases. To ensure that only existing points that meet the condition are updated, <a href="#update-mode">set <code>update_mode</code></a> to <code>update_only</code>.</aside>
+
+While conditional payload modification and deletion covers the use-case of mass data modification, conditional point insertion and vector updates are particularly useful for implementing optimistic concurrency control in distributed systems.
+
+A common scenario for such mechanism is when multiple clients try to update the same point independently.
+Consider the following sequence of events:
+
+- Client A reads point P.
+- Client B reads point P.
+- Client A modifies point P and writes it back to Qdrant.
+- Client B modifies point P (based on the stale data) and writes it back to Qdrant, unintentionally overwriting changes made by Client A.
+
+To prevent such situations, Client B can use conditional updates.
+For this, we would need to introduce an additional field in the payload, e.g. `version`, which would be incremented on each update.
+
+When Client A writes back the modified point P, it would set the condition that the `version` field must be equal to the value it read initially.
+If Client B tries to write back its changes later, the condition would fail (as the `version` has been incremented by Client A), and Qdrant would reject the update, preventing accidental overwrites.
+
+Instead of `version`, applications can use timestamps (assuming synchronized clocks) or any other monotonically increasing value that fits their data model.
+
+</only-applies-to>
+
+## Retrieve Points
+
+There is a method for retrieving points by their ids.
+
+REST API ([Schema](https://api.qdrant.tech/api-reference/points/get-points)):
+
+```http
+POST /collections/{collection_name}/points
+{
+    "ids": [0, 3, 100]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/retrieve-points/simple/index.md).
+
+
+This method has additional parameters `with_vectors` and `with_payload`.
+Using these parameters, you can select parts of the point you want as a result.
+Excluding unnecessary fields reduces the amount of data transmitted.
+
+The single point can also be retrieved via the API:
+
+REST API ([Schema](https://api.qdrant.tech/api-reference/points/get-point)):
+
+```http
+GET /collections/{collection_name}/points/{point_id}
+```
+
+
+## Scroll Points
+
+Sometimes it might be necessary to get all stored points without knowing IDs, or iterate over points that correspond to a filter.
+
+REST API ([Schema](https://api.qdrant.tech/master/api-reference/points/scroll-points)):
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [
+            {
+                "key": "color",
+                "match": {
+                    "value": "red"
+                }
+            }
+        ]
+    },
+    "limit": 1,
+    "with_payload": true,
+    "with_vector": false
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-and-params/index.md).
+
+
+Returns all points with `color` = `red`.
+
+```json
+{
+  "result": {
+    "next_page_offset": 1,
+    "points": [
+      {
+        "id": 0,
+        "payload": {
+          "color": "red"
+        }
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 0.0001
+}
+```
+
+The Scroll API will return all points that match the filter in a page-by-page manner.
+
+All resulting points are sorted by ID. To query the next page it is necessary to specify the largest seen ID in the `offset` field.
+For convenience, this ID is also returned in the field `next_page_offset`.
+If the value of the `next_page_offset` field is `null` - the last page is reached.
+
+<aside role="status">To scroll a collection in parallel, add a <a href="/documentation/search/filtering/#slice">slice filter condition</a> to each worker's request, one <code>index</code> per worker. Each worker then scrolls a disjoint, exhaustive share of the collection instead of paging through it sequentially.</aside>
+
+<only-applies-to products="Available as of v1.8.0.">
+
+### Order Points by Payload Key
+
+When using the [`scroll`](#scroll-points) API, you can sort the results by payload key. For example, you can retrieve points in chronological order if your payloads have a `"timestamp"` field, as shown in the following example:
+
+<aside role="status">Without an appropriate index, payload-based ordering would create too much load on the system for each request. Qdrant therefore requires a payload index which supports <a href=/documentation/manage-data/indexing/#payload-index target="_blank">Range filtering conditions</a> on the field used for <code>order_by</code></aside>
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "limit": 15,
+    "order_by": "timestamp", // <-- this!
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-order-by-simple/index.md).
+
+
+You need to use the `order_by` `key` parameter to specify the payload key. Then you can add other fields to control the ordering, such as `direction` and `start_from`:
+
+```http
+"order_by": {
+    "key": "timestamp",
+    "direction": "desc" // default is "asc"
+    "start_from": 123, // start from this value
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-order-by-advanced/index.md).
+
+
+<aside role="alert">When you use the <code>order_by</code> parameter, pagination is disabled.</aside>
+
+When sorting is based on a non-unique value, it is not possible to rely on an ID offset. Thus, next_page_offset is not returned within the response. However, you can still do pagination by combining `"order_by": { "start_from": ... }` with a `{ "must_not": [{ "has_id": [...] }] }` filter.
+
+`order_by` also works as a [Query API](https://qdrant.tech/documentation/search/hybrid-queries/index.md#sort-results-by-a-payload-field) query. It then sorts the results of a prefetch, such as a filtered vector search, instead of scrolling the collection. The same payload index requirement applies.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v0.8.4.">
+
+## Counting Points
+
+Sometimes it can be useful to know how many points fit the filter conditions without doing a real search.
+
+Among others, for example, we can highlight the following scenarios:
+
+- Evaluation of results size for faceted search
+- Determining the number of pages for pagination
+- Debugging the query execution speed
+
+REST API ([Schema](https://api.qdrant.tech/master/api-reference/points/count-points)):
+
+```http
+POST /collections/{collection_name}/points/count
+{
+    "filter": {
+        "must": [
+            {
+                "key": "color",
+                "match": {
+                    "value": "red"
+                }
+            }
+        ]
+    },
+    "exact": true
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/count-points/with-filter-exact/index.md).
+
+
+Returns the number of points matching the given filtering conditions:
+
+```json
+{
+  "count": 3811
+}
+```
+
+By default, the count is approximate for performance reasons. To get an exact count, set `"exact": true` in the request.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.5.0.">
+
+## Batch Update
+
+You can batch multiple point update operations. This includes inserting,
+updating and deleting points, vectors and payload.
+
+A batch update request consists of a list of operations. These are executed in
+order. These operations can be batched:
+
+- [Upsert points](#upload-points): `upsert` or `UpsertOperation`
+- [Delete points](#delete-points): `delete_points` or `DeleteOperation`
+- [Update vectors](#update-vectors): `update_vectors` or `UpdateVectorsOperation`
+- [Delete vectors](#delete-vectors): `delete_vectors` or `DeleteVectorsOperation`
+- [Set payload](https://qdrant.tech/documentation/manage-data/payload/index.md#set-payload): `set_payload` or `SetPayloadOperation`
+- [Overwrite payload](https://qdrant.tech/documentation/manage-data/payload/index.md#overwrite-payload): `overwrite_payload` or `OverwritePayload`
+- [Delete payload](https://qdrant.tech/documentation/manage-data/payload/index.md#delete-payload-keys): `delete_payload` or `DeletePayloadOperation`
+- [Clear payload](https://qdrant.tech/documentation/manage-data/payload/index.md#clear-payload): `clear_payload` or `ClearPayloadOperation`
+
+The following example snippet makes use of all operations.
+
+REST API ([Schema](https://api.qdrant.tech/master/api-reference/points/batch-update)):
+
+```http
+POST /collections/{collection_name}/points/batch
+{
+    "operations": [
+        {
+            "upsert": {
+                "points": [
+                    {
+                        "id": 1,
+                        "vector": [1.0, 2.0, 3.0, 4.0],
+                        "payload": {}
+                    }
+                ]
+            }
+        },
+        {
+            "update_vectors": {
+                "points": [
+                    {
+                        "id": 1,
+                        "vector": [1.0, 2.0, 3.0, 4.0]
+                    }
+                ]
+            }
+        },
+        {
+            "delete_vectors": {
+                "points": [1],
+                "vector": [""]
+            }
+        },
+        {
+            "overwrite_payload": {
+                "payload": {
+                    "test_payload": "1"
+                },
+                "points": [1]
+            }
+        },
+        {
+            "set_payload": {
+                "payload": {
+                    "test_payload_2": "2",
+                    "test_payload_3": "3"
+                },
+                "points": [1]
+            }
+        },
+        {
+            "delete_payload": {
+                "keys": ["test_payload_2"],
+                "points": [1]
+            }
+        },
+        {
+            "clear_payload": {
+                "points": [1]
+            }
+        },
+        {"delete": {"points": [1]}}
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, and Java. See the [full snippet](https://qdrant.tech/documentation/snippets/batch-update-points/basic/index.md).
+
+
+To batch many points with a single operation type, please use batching
+functionality in that operation directly.
+
+
+</only-applies-to>
+
+## Awaiting Result
+
+If the API is called with the `&wait=false` parameter, or if it is not explicitly specified, the client will receive an acknowledgment of receiving data:
+
+```json
+{
+  "result": {
+    "operation_id": 123,
+    "status": "acknowledged"
+  },
+  "status": "ok",
+  "time": 0.000206061
+}
+```
+
+This response does not mean that the data is available for retrieval yet. This
+uses a form of eventual consistency. It may take a short amount of time before it
+is actually processed as updating the collection happens in the background. In
+fact, it is possible that such request eventually fails.
+If inserting a lot of vectors, we also recommend using asynchronous requests to take advantage of pipelining.
+
+If the logic of your application requires a guarantee that the vector will be available for searching immediately after the API responds, then use the flag `?wait=true`.
+In this case, the API will return the result only after the operation is finished:
+
+```json
+{
+  "result": {
+    "operation_id": 0,
+    "status": "completed"
+  },
+  "status": "ok",
+  "time": 0.000206061
+}
+```
+
+
+# 6 vectors
+URL: https://qdrant.tech/documentation/manage-data/vectors.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+
+# Vectors
+
+Vectors (or embeddings) are the core concept of the Qdrant Vector Search engine. 
+Vectors define the similarity between objects in the vector space.
+
+If a pair of vectors are similar in vector space, it means that the objects they represent are similar in some way.
+
+For example, if you have a collection of images, you can represent each image as a vector.
+If two images are similar, their vectors will be close to each other in the vector space.
+
+In order to obtain a vector representation of an object, you need to apply a vectorization algorithm to the object.
+Usually, this algorithm is a neural network that converts the object into a fixed-size vector.
+
+The neural network is usually [trained](https://qdrant.tech/articles/metric-learning-tips/index.md) on a pairs or [triplets](https://qdrant.tech/articles/triplet-loss/index.md) of similar and dissimilar objects, so it learns to recognize a specific type of similarity.
+
+By using this property of vectors, you can explore your data in a number of ways; for example, by searching for similar objects, clustering objects, and more.
+
+## Vector Types
+
+Modern neural networks can output vectors in different shapes and sizes, and Qdrant supports most of them.
+Let's take a look at the most common types of vectors supported by Qdrant.
+
+### Dense Vectors
+
+This is the most common type of vector. It is a simple list of numbers, it has a fixed length and each element of the list is a floating-point number.
+
+It looks like this:
+
+```json
+
+// A piece of a real-world dense vector
+[
+    -0.013052909,
+    0.020387933,
+    -0.007869,
+    -0.11111383,
+    -0.030188112,
+    -0.0053388323,
+    0.0010654867,
+    0.072027855,
+    -0.04167721,
+    0.014839341,
+    -0.032948174,
+    -0.062975034,
+    -0.024837125,
+    ....
+]
+```
+
+A dense vector can have between 1 and 65,536 dimensions.
+
+The majority of neural networks create dense vectors, so you can use them with Qdrant without any additional processing.
+Although compatible with most embedding models out there, Qdrant has been tested with the following [verified embedding providers](https://qdrant.tech/documentation/embeddings/index.md).
+
+### Sparse Vectors
+
+Sparse vectors are a special type of vectors. 
+Mathematically, they are the same as dense vectors, but they contain many zeros so they are stored in a special format.
+
+Sparse vectors in Qdrant don't have a fixed length, as it is dynamically allocated during vector insertion.
+The amount of non-zero values in sparse vectors is currently limited to u32 datatype range (4294967295). 
+
+In order to define a sparse vector, you need to provide a list of non-zero elements and their indexes.
+
+```json
+// A sparse vector with 4 non-zero elements
+{
+    "indexes": [1, 3, 5, 7],
+    "values": [0.1, 0.2, 0.3, 0.4]
+}
+```
+
+Sparse vectors in Qdrant are kept in special storage and indexed in a separate index, so their configuration is different from dense vectors.
+
+To create a collection with sparse vectors:
+
+```http
+PUT /collections/{collection_name}
+{
+    "sparse_vectors": {
+        "text": { }
+    }
+}
+```
+
+> This snippet is also available in Bash, Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/sparse-vector/index.md).
+
+
+Insert a point with a sparse vector into the created collection:
+
+```http
+PUT /collections/{collection_name}/points
+{
+    "points": [
+        {
+            "id": 1,
+            "vector": {
+                "text": {
+                    "indices": [1, 3, 5, 7],
+                    "values": [0.1, 0.2, 0.3, 0.4]
+                }
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/sparse-vectors-single/index.md).
+
+
+Now you can run a search with sparse vectors:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": {
+        "indices": [1, 3, 5, 7],
+        "values": [0.1, 0.2, 0.3, 0.4]
+    },
+    "using": "text"
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/sparse-vectors/index.md).
+
+
+<only-applies-to products="Available as of v1.10.0.">
+
+### Multivectors
+
+Qdrant supports the storing of a variable amount of same-shaped dense vectors in a single point. 
+This means that instead of a single dense vector, you can upload a matrix of dense vectors.
+
+The length of the matrix is fixed, but the number of vectors in the matrix can be different for each point.
+
+Multivectors look like this:
+
+```json
+// A multivector of size 4
+"vector": [
+    [-0.013,  0.020, -0.007, -0.111],
+    [-0.030, -0.055,  0.001,  0.072],
+    [-0.041,  0.014, -0.032, -0.062],
+    ....
+]
+
+```
+
+There are two scenarios where multivectors are useful:
+
+* **Multiple representation of the same object** - For example, you can store multiple embeddings for pictures of the same object, taken from different angles. This approach assumes that the payload is same for all vectors.
+* **Late interaction embeddings** - Some text embedding models can output multiple vectors for a single text. 
+For example, a family of models such as ColBERT output a relatively small vector for each token in the text. 
+
+MaxSim returns a single combined score per point, not per subvector. For per-representation control across title, summary, and chunk embeddings, see [Named Vectors](#named-vectors) and the [Multi-Representation Search tutorial](https://qdrant.tech/documentation/tutorials-search-engineering/multi-representation-search/index.md). The [multivectors course](https://qdrant.tech/course/multi-vector-search/index.md) covers limitations at scale.
+
+In order to use multivectors, we need to specify a function that will be used to compare between matrices of vectors
+
+Currently, Qdrant supports `max_sim` function, which is defined as a sum of maximum similarities between each pair of vectors in the matrices.
+
+$$
+score = \sum_{i=1}^{N} \max_{j=1}^{M} \text{Sim}(\text{vectorA}_i, \text{vectorB}_j)
+$$
+
+Where $N$ is the number of vectors in the first matrix, $M$ is the number of vectors in the second matrix, and $\text{Sim}$ is a similarity function, for example, cosine similarity.
+
+To use multivectors, create a dense vector with a multivector comparator:
+
+```http
+PUT /collections/{collection_name}
+{
+  "vectors": {
+    "size": 128,
+    "distance": "Cosine",
+    "multivector_config": {
+      "comparator": "max_sim"
+    }
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/with-multivector/index.md).
+
+
+To insert a point with multivector:
+
+```http
+PUT /collections/{collection_name}/points
+{
+  "points": [
+    {
+      "id": 1,
+      "vector": [
+        [-0.013,  0.020, -0.007, -0.111, ...],
+        [-0.030, -0.055,  0.001,  0.072, ...],
+        [-0.041,  0.014, -0.032, -0.062, ...]
+      ]
+    }
+  ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/with-multivector/index.md).
+
+
+To search with multivector (available in `query` API): 
+
+```http
+POST /collections/{collection_name}/points/query
+{
+  "query": [
+    [-0.013,  0.020, -0.007, -0.111, ...],
+    [-0.030, -0.055,  0.001,  0.072, ...],
+    [-0.041,  0.014, -0.032, -0.062, ...]
+  ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/multivector/index.md).
+
+
+The maximum number of sub-vectors has a hard limit and is determined by the formula `number_of_sub_vectors * vector_size < 1,048,576`. For a 4096-dimensional model this allows up to 255 sub-vectors per point. The limit is not configurable. If a late-interaction model produces more sub-vectors than the limit allows, pool the token vectors before storing, or split the document into multiple points and aggregate scores at query time.
+
+</only-applies-to>
+
+## Named Vectors
+
+In Qdrant, you can store multiple vectors of different sizes and [types](#vector-types) in the same data [point](https://qdrant.tech/documentation/manage-data/points/index.md). This is useful when you need to define your data with multiple embeddings to represent different features or modalities (for example, image, text, or video).
+
+To store different vectors for each point, you need to create separate named vector spaces in the [collection](https://qdrant.tech/documentation/manage-data/collections/index.md). You can define these vector spaces during collection creation or [add them later](#adding-and-removing-named-vectors) and manage them independently.
+
+<aside role="status">
+Each vector should have a unique name. Vectors can represent different modalities and you can use different embedding models to generate them.
+</aside>
+
+To create a collection with named vectors, you need to specify a configuration for each vector:
+
+```http
+PUT /collections/{collection_name}
+{
+  "vectors": {
+    "image": {
+      "size": 4,
+      "distance": "Dot"
+    },
+    "text": {
+      "size": 5,
+      "distance": "Cosine"
+    }
+  },
+  "sparse_vectors": {
+    "text-sparse": {}
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/named-vectors/index.md).
+
+
+To insert a point with named vectors:
+
+```http
+PUT /collections/{collection_name}/points?wait=true
+{
+    "points": [
+        {
+            "id": 1,
+            "vector": {
+                "image": [0.9, 0.1, 0.1, 0.2],
+                "text": [0.4, 0.7, 0.1, 0.8, 0.1],
+                "text-sparse": {
+                  "indices": [1, 3, 5, 7],
+                  "values": [0.1, 0.2, 0.3, 0.4]
+                }
+            }
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/insert-points/named-vectors/index.md).
+
+
+To search with named vectors (available in `query` API):
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "using": "image",
+    "limit": 3
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/named-vector/index.md).
+
+
+<only-applies-to products="Available as of v1.18.0.">
+
+### Adding and Removing Named Vectors
+
+Named vectors can be added to or removed from an existing collection without having to recreate the collection.
+
+For example:
+
+```http
+PUT /collections/{collection_name}/vectors/{vector_name}
+{
+    "dense": {
+        "size": 256,
+        "distance": "Cosine"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-named-vector/dense/index.md).
+
+
+Refer to [Update Vector Schema](https://qdrant.tech/documentation/manage-data/collections/index.md#update-vector-schema) for more details.
+
+
+</only-applies-to>
+
+## Inference
+
+Instead of providing vectors explicitly when ingesting or querying data, Qdrant can also generate vectors using a process called [inference](https://qdrant.tech/documentation/inference/index.md). Inference is the process of creating vector embeddings from text, images, or other data types using a machine learning model.
+
+You can use inference in the API wherever you can use regular vectors. For example, while upserting points, you can provide the text or image and the embedding model:
+
+```http
+PUT /collections/{collection_name}/points
+{
+  "points": [
+    {
+      "id": 1,
+      "vector": {
+        "my-bm25-vector": {
+          "text": "Recipe for baking chocolate chip cookies",
+          "model": "qdrant/bm25"
+        }
+      }
+    }
+  ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/inference/ingest/index.md).
+
+
+Qdrant uses the model to generate the embeddings and store the point with the resulting vector.
+
+Similarly, you can use inference at query time by providing the text or image to query with and the embedding model:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+  "query": {
+    "text": "How to bake cookies?",
+    "model": "qdrant/bm25"
+  },
+  "using": "my-bm25-vector"
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/inference/query/index.md).
+
+
+<only-applies-to products="Available as of v1.9.0.">
+
+## Datatypes
+
+By default, Qdrant stores each vector dimension as a 32-bit floating-point number. This isn't always necessary: you may not need that level of precision for your use case, or the embedding model you're using may already produce lower-precision vectors, for example 8-bit integers.
+
+Storing vectors as 32-bit floats has a cost: memory and storage grow linearly with dimensionality. For example, with OpenAI's `text-embedding-3-large` model, vectors can reach 3072 dimensions, which adds up fast.
+
+To reduce vector size or efficiently store vectors that are already lower precision, you can configure a per-vector datatype: [Float32](#float32) (default), one of the [TurboQuant datatypes](#turboquant-datatypes) ([Turbo16](#turbo16), [Turbo8](#turbo8), or [Turbo4](#turbo4)), [Float16](#float16), or [Uint8](#uint8).
+
+Note that datatypes are distinct from the [quantization feature](https://qdrant.tech/documentation/manage-data/quantization/index.md). Quantization creates a separate quantized representation of vectors alongside the original ones, while datatypes determine the representation of the original vectors themselves.
+
+### Float32
+
+This is the default datatype for vectors in Qdrant. It is a 32-bit (4 bytes) floating-point number. 
+The standard OpenAI embedding of 1536 dimensionality will require 6KB of memory to store in `float32`.
+
+You don't need to explicitly specify this datatype for vectors in Qdrant, as it is set to `float32` by default.
+
+### TurboQuant Datatypes
+
+TurboQuant datatypes store each vector in a compressed form, using fewer bits per dimension than a 32-bit float. They're built on [TurboQuant](https://qdrant.tech/articles/turboquant-quantization/index.md). Each vector is first rotated mathematically, spreading each dimension's information evenly across the whole vector so no single dimension loses a disproportionate share of detail during compression. Each rotated value is then stored with fewer bits.
+
+TurboQuant datatypes accept regular floating-point vectors and compress them when they're stored. They're supported for dense vectors and [multivectors](#multivectors), but can't be used to configure sparse vectors.
+
+<aside role="status">
+Don't confuse TurboQuant datatypes with <a href="/documentation/manage-data/quantization/#turboquant-quantization">TurboQuant quantization</a>. Quantization keeps the original vectors and adds a compressed copy alongside them. A TurboQuant datatype replaces the original vectors with their compressed form, so no full-precision copy is kept.
+</aside>
+
+<only-applies-to products="Available as of v1.20.0.">
+
+#### Turbo16
+
+The `turbo16` datatype stores each vector as a 16-bit representation per dimension instead of a 32-bit floating-point number. This shrinks vector storage to about half of its original size.
+
+To use `turbo16`, specify the `turbo16` datatype for the vector when creating a collection or when adding a new vector to an existing collection's schema:
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine",
+      "datatype": "turbo16"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/datatype-turbo16/index.md).
+
+
+Compared to [`float16`](#float16), `turbo16` is nearly the same size but stays about 7.5x closer to your original `float32` vectors. `float16` keeps the same relative error for every value, so in embeddings where a few very large values dominate the score, their rounding errors don't cancel out. This happens with models like OpenAI's `text-embedding-ada-002`, CLIP, and Cohere. Because each vector is rotated first, its values have a similar spread, so a 16-bit grid with one scale per vector covers them well.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.20.0.">
+
+#### Turbo8
+
+The `turbo8` datatype stores each vector as an 8-bit representation per dimension instead of a 32-bit floating-point number. This shrinks vector storage to about one-quarter of its original size.
+
+To use `turbo8`, specify the `turbo8` datatype for the vector when creating a collection or when adding a new vector to an existing collection's schema:
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine",
+      "datatype": "turbo8"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/datatype-turbo8/index.md).
+
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.19.0.">
+
+#### Turbo4
+
+The `turbo4` datatype stores each vector as a compact 4-bit representation per dimension instead of a 32-bit floating-point number. This shrinks vector storage to about one-eighth of its original size. Each rotated value is stored as one of 16 levels (the maximum 4 bits can represent).
+
+To use `turbo4`, specify the `turbo4` datatype for the vector when creating a collection or when adding a new vector to an existing collection's schema:
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine",
+      "datatype": "turbo4"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/datatype-turbo4/index.md).
+
+
+</only-applies-to>
+
+#### Choosing a TurboQuant Datatype
+
+The TurboQuant datatypes trade vector size for recall:
+
+| Datatype | Bytes per dimension | Use it when |
+|---|---|---|
+| `turbo16` | 2 | You want the recall of `float32` at half the size. |
+| `turbo8` | 1 | You want recall close to `float32` at one-quarter of the size. |
+| `turbo4` | 0.5 | Storage is the main constraint, and you can accept lower recall at one-eighth of the size. |
+
+You can combine any TurboQuant datatype with the [quantization feature](https://qdrant.tech/documentation/manage-data/quantization/index.md#turboquant-quantization) for memory-efficient rescoring. For example, adding 1-bit TurboQuant on top of `turbo4` uses a compact index for the initial search, then rescores against the 4-bit `turbo4` vectors. This is more storage-efficient than pairing 1-bit quantization with full-precision vectors, at the cost of rescoring precision.
+
+### Float16
+
+The `float16` datatype stores each dimension as a 16-bit (2-byte) floating-point number, also known as a half-precision float. This shrinks vector storage to half of its original size, with a small loss of precision per value:
+
+```text
+float32 -> float16 delta (float32 - float16).abs
+
+0.79701585 -> 0.796875   delta 0.00014084578
+0.7850789  -> 0.78515625 delta 0.00007736683
+0.7775044  -> 0.77734375 delta 0.00016063452
+0.85776305 -> 0.85791016 delta 0.00014710426
+0.6616839  -> 0.6616211  delta 0.000062823296
+```
+
+The main advantage of `float16` is that it requires half the memory of `float32`, while having virtually no impact on the quality of vector search.
+
+To use `float16`, you need to specify the datatype for vectors in the collection configuration when creating a collection or when adding a new vector to an existing collection's schema:
+
+```http
+PUT /collections/{collection_name}
+{
+  "vectors": {
+    "size": 128,
+    "distance": "Cosine",
+    "datatype": "float16" // <-- For dense vectors
+  },
+  "sparse_vectors": {
+    "text": {
+      "index": {
+        "datatype": "float16" // <-- And for sparse vectors 
+      }
+    }
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/datatype-float16-sparse-and-dense/index.md).
+
+
+### Uint8
+
+The `uint8` datatype stores each dimension as an unsigned 8-bit integer (1 byte), with values from 0 to 255. This shrinks vector storage to one-quarter of its original size. The impact of this range depends on whether you use dense or sparse vectors:
+
+- Dense vectors are required to be in the range from 0 to 255. Not all embeddings models generate vectors in the range from 0 to 255, so you need to be careful when using the `uint8` datatype. 
+- Sparse vectors can be quantized in-flight.
+
+For dense vectors, `uint8` is only useful if they have already been quantized to this range. Some embedding providers offer embeddings in this format, such as [Cohere's 8-bit integer embeddings](https://cohere.com/blog/int8-binary-embeddings). To reduce the size of regular floating-point vectors, use a [TurboQuant datatype](#turboquant-datatypes) instead.
+
+```http
+PUT /collections/{collection_name}
+{
+  "vectors": {
+    "size": 128,
+    "distance": "Cosine",
+    "datatype": "uint8" // <-- For dense vectors
+  },
+  "sparse_vectors": {
+    "text": {
+      "index": {
+        "datatype": "uint8" // <-- For sparse vectors 
+      }
+    }
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/create-collection/datatype-uint8-sparse-and-dense/index.md).
+
+
+</only-applies-to>
+
+## Quantization
+
+Apart from changing the datatype of the original vectors, Qdrant can create quantized representations of vectors alongside the original ones.
+This quantized representation can be used to quickly select candidates for rescoring with the original vectors or even used directly for search.
+
+Quantization is applied in the background, during the optimization process.
+
+More information about the quantization process can be found in the [Quantization](https://qdrant.tech/documentation/manage-data/quantization/index.md) section.
+
+## Vector Storage
+
+Qdrant always [stores vectors on disk](https://qdrant.tech/documentation/manage-data/storage/index.md#vector-storage). To improve query latency, you can also load a copy of the vectors into memory for faster access by configuring [a memory tier](https://qdrant.tech/documentation/ops-configuration/memory-tiers/index.md).
+
+
+# 7 search
+URL: https://qdrant.tech/documentation/search/search.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+
+# Similarity Search
+
+Searching for the nearest vectors is at the core of many representational learning applications.
+Modern neural networks are trained to transform objects into vectors so that objects close in the real world appear close in vector space.
+It could be, for example, texts with similar meanings, visually similar pictures, or songs of the same genre.
+
+<figure><img src="/docs/encoders.png"
+    alt="This is how vector similarity works" width="70%"><figcaption>
+      <p>This is how vector similarity works</p>
+    </figcaption>
+</figure>
+
+
+<only-applies-to products="Available as of v1.10.0.">
+
+## Query API
+
+Qdrant provides a single interface for all kinds of search and exploration requests - the `Query API`.
+Here is a reference list of what kind of queries you can perform with the `Query API` in Qdrant:
+
+Depending on the `query` parameter, Qdrant might prefer different strategies for the search.
+
+|  | |
+| --- | --- |
+| Nearest Neighbors Search | Vector Similarity Search, also known as k-NN |
+| Search By Id | Search by an already stored vector - skip embedding model inference |
+| [Full-Text Search](https://qdrant.tech/documentation/search/text-search/full-text-search/index.md) | Rank points by BM25 relevance of a text field to a query |
+| [Recommendations](https://qdrant.tech/documentation/search/explore/index.md#recommendation-api) | Provide positive and negative examples |
+| [Discovery Search](https://qdrant.tech/documentation/search/explore/index.md#discovery-api) | Guide the search using context as a one-shot training set |
+| [Scroll](https://qdrant.tech/documentation/manage-data/points/index.md#scroll-points) | Get all points with optional filtering |
+| [Grouping](https://qdrant.tech/documentation/search/search/index.md#grouping-api) | Group results by a certain field |
+| [Order By](https://qdrant.tech/documentation/manage-data/points/index.md#order-points-by-payload-key) | Order points by payload key |
+| [Hybrid Search](https://qdrant.tech/documentation/search/hybrid-queries/index.md#hybrid-search) | Combine multiple queries to get better results |
+| [Multi-Stage Search](https://qdrant.tech/documentation/search/hybrid-queries/index.md#multi-stage-queries) | Optimize performance for large embeddings |
+| [Score Boosting](https://qdrant.tech/documentation/search/search-relevance/index.md#score-boosting) | Rescore results with a custom formula based on scores and payload values |
+| [Maximal Marginal Relevance](https://qdrant.tech/documentation/search/search-relevance/index.md#maximal-marginal-relevance-mmr) | Improve the diversity of results |
+| [Relevance Feedback](https://qdrant.tech/documentation/search/search-relevance/index.md#relevance-feedback) | Rescore results using feedback from a model on their relevance to the query |
+| [Random Sampling](#random-sampling) | Get random points from the collection |
+
+**Nearest Neighbors Search**
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7] // <--- Dense vector
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/simple-dense/index.md).
+
+
+**Search By Id**
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": "43cf51e2-8777-4f52-bc74-c2cbde0c8b04" // <--- point id
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/by-existing-id/index.md).
+
+
+**Full-Text Search**
+
+
+**Qdrant Server:**
+
+```http
+POST /collections/books/points/query
+{
+  "query": {
+    "text": "time travel"
+  },
+  "using": "title",
+  "limit": 10,
+  "with_payload": true
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go for Qdrant Server; and in Python and Rust for Qdrant Edge. See the [full snippet](https://qdrant.tech/documentation/snippets/text-search/query-title-bm25/index.md).
+
+
+</only-applies-to>
+
+## Metrics
+
+There are many ways to estimate the similarity of vectors with each other.
+In Qdrant terms, these ways are called metrics.
+The choice of metric depends on the vectors obtained and, in particular, on the neural network encoder training method.
+
+Qdrant supports these most popular types of metrics:
+
+* Dot product: `Dot` - <https://en.wikipedia.org/wiki/Dot_product>
+* Cosine similarity: `Cosine`  - <https://en.wikipedia.org/wiki/Cosine_similarity>
+* Euclidean distance: `Euclid` - <https://en.wikipedia.org/wiki/Euclidean_distance>
+* Manhattan distance: `Manhattan`*- <https://en.wikipedia.org/wiki/Taxicab_geometry> <i><sup>*Available as of v1.7</sup></i>
+
+The most typical metric used in similarity learning models is the cosine metric.
+
+![Embeddings](/docs/cos.png)
+
+Qdrant counts this metric in 2 steps, due to which a higher search speed is achieved.
+The first step is to normalize the vector when adding it to the collection.
+It happens only once for each vector.
+
+The second step is the comparison of vectors.
+In this case, it becomes equivalent to dot production - a very fast operation due to SIMD.
+
+Depending on the query configuration, Qdrant might prefer different strategies for the search.
+Read more about it in the [query planning](#query-planning) section.
+
+## Search API
+
+Let's look at an example of a search query.
+
+REST API - API Schema definition is available [here](https://api.qdrant.tech/api-reference/search/query-points)
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.79],
+    "filter": {
+        "must": [
+            {
+                "key": "city",
+                "match": {
+                    "value": "London"
+                }
+            }
+        ]
+    },
+    "params": {
+        "hnsw_ef": 128,
+        "exact": false
+    },
+    "limit": 3
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/basic-with-filter-and-params/index.md).
+
+
+In this example, we are looking for vectors similar to vector `[0.2, 0.1, 0.9, 0.7]`.
+Parameter `limit` (or its alias - `top`) specifies the amount of most similar results we would like to retrieve.
+
+Values under the key `params` specify custom parameters for the search.
+Currently, it could be:
+
+* `hnsw_ef` - value that specifies `ef` parameter of the HNSW algorithm.
+* `exact` - option to not use the approximate search (ANN). If set to true, the search may run for a long as it performs a full scan to retrieve exact results.
+* `indexed_only` - With this option you can disable the search in those segments where vector index is not built yet. This may be useful if you want to minimize the impact to the search performance whilst the collection is also being updated. Using this option may lead to a partial result if the collection is not fully indexed yet, consider using it only if eventual consistency is acceptable for your use case.
+* `quantization` - parameters related to quantization. See [Searching with Quantization](https://qdrant.tech/documentation/manage-data/quantization/index.md#searching-with-quantization) guide.
+* `acorn` - parameters related to the [ACORN search algorithm](#acorn-search-algorithm).
+* `idf` - which population the statistics for BM25 text queries and sparse vector IDF are computed over. See [Per-Tenant Scoring Statistics](https://qdrant.tech/documentation/manage-data/multitenancy/index.md#per-tenant-scoring-statistics).
+
+Since the `filter` parameter is specified, the search is performed only among those points that satisfy the filter condition.
+See details of possible filters and their work in the [filtering](https://qdrant.tech/documentation/search/filtering/index.md) section.
+
+<aside role="status">
+For performant filtering, create <a href="/documentation/manage-data/indexing/#payload-index">payload indexes</a> for the fields you plan to filter on. For best results, create payload indexes before ingesting data. Refer to <a href="/documentation/manage-data/indexing/#create-a-payload-index">Create a Payload Index</a> for more information.
+</aside>
+
+Example result of this API would be
+
+```json
+{
+  "result": [
+    { "id": 10, "score": 0.81 },
+    { "id": 14, "score": 0.75 },
+    { "id": 11, "score": 0.73 }
+  ],
+  "status": "ok",
+  "time": 0.001
+}
+```
+
+The `result` contains ordered by `score` list of found point ids.
+
+Note that payload and vector data is missing in these results by default.
+See [payload and vector in the result](#payload-and-vector-in-the-result) on how
+to include it.
+
+If the collection was created with multiple vectors, the name of the vector to use for searching should be provided:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "using": "image",
+    "limit": 3
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/named-vector/index.md).
+
+
+Search is processing only among vectors with the same name.
+
+If the collection was created with sparse vectors, the name of the sparse vector to use for searching should be provided:
+
+You can still use payload filtering and other features of the search API with sparse vectors.
+
+There are however important differences between dense and sparse vector search:
+
+| Index| Sparse Query | Dense Query |
+| --- | --- | --- |
+| Scoring Metric | Default is `Dot product`, no need to specify it | `Distance` has supported metrics e.g. Dot, Cosine |
+| Search Type | Always exact in Qdrant | HNSW is an approximate NN |
+| Return Behaviour | Returns only vectors with non-zero values in the same indices as the query vector | Returns `limit` vectors |
+
+In general, the speed of the search is proportional to the number of non-zero values in the query vector.
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": {
+        "indices": [1, 3, 5, 7],
+        "values": [0.1, 0.2, 0.3, 0.4]
+    },
+    "using": "text"
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/sparse-vectors/index.md).
+
+
+### Filtering Results by Score
+
+In addition to payload filtering, it might be useful to filter out results with a low similarity score.
+For example, if you know the minimal acceptance score for your model and do not want any results which are less similar than the threshold.
+In this case, you can use `score_threshold` parameter of the search query.
+It will exclude all results with a score worse than the given.
+
+<aside role="status">This parameter may exclude lower or higher scores depending on the used metric. For example, higher scores of Euclidean metric are considered more distant and, therefore, will be excluded.</aside>
+
+### Payload and Vector in the Result
+
+By default, retrieval methods do not return any stored information such as
+payload and vectors. Additional parameters `with_vectors` and `with_payload`
+alter this behavior.
+
+Example:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "with_vectors": true,
+    "with_payload": true
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/with-payload-and-vectors/index.md).
+
+
+You can use `with_payload` to scope to or filter a specific payload subset.
+You can even specify an array of items to include, such as `city`,
+`village`, and `town`:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "with_payload": ["city", "village", "town"]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/with-payload-fields/index.md).
+
+
+Or use `include` or `exclude` explicitly. For example, to exclude `city`:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "with_payload": {
+      "exclude": ["city"]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/exclude-fields/index.md).
+
+
+It is possible to target nested fields using a dot notation:
+* `payload.nested_field` - for a nested field
+* `payload.nested_array[].sub_field` - for projecting nested fields within an array
+
+Accessing array elements by index is currently not supported.
+
+<only-applies-to products="Available as of v1.16.0.">
+
+### ACORN Search Algorithm
+
+For filtered vector search, you are recommended to create a [payload index](https://qdrant.tech/documentation/manage-data/indexing/index.md#payload-index) for the fields you want to filter by.
+During the search, Qdrant will use a combined [filterable index](https://qdrant.tech/documentation/manage-data/indexing/index.md#filterable-hnsw-index).
+However, when combining multiple strict payload filters, this mechanism might not provide sufficient accuracy.
+In such cases, you can use the ACORN search algorithm.
+
+It is an extension to the regular HNSW search algorithm, based on the ACORN-1 algorithm described in the paper [ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data](https://arxiv.org/abs/2403.04871).
+During graph traversal, it explores not just direct neighbors (first hop), but also neighbors of neighbors (second hop) when direct neighbors are filtered out.
+This improves search accuracy at the cost of performance.
+
+![Filtering and the HNSW graph without ACORN (left) and with ACORN (right)](/blog/qdrant-1.16.x/hnsw-acorn.png)
+
+*Filtered search in an HNSW graph, without and with ACORN.*
+
+
+Enable it as follows:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "params": {
+        "acorn": {
+            "enable": true,
+            "max_selectivity": 0.4
+        }
+    },
+    "limit": 10
+}
+```
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/with-acorn/index.md).
+
+
+ACORN is disabled by default.
+Once enabled via the `enable` flag, it activates conditionally when estimated filter selectivity is below the threshold.
+The optional `max_selectivity` value controls this threshold;
+`0.0` means ACORN will never be used, `1.0` means it will always be used. The default value is `0.4`.
+Selectivity is estimated as:
+$$ \text{Estimated filter selectivity} =
+   \frac{\text{Estimated number of points satisfying the filters}}
+        {\text{Total number of points}}
+$$
+Since ACORN is significantly slower (approximately 2-10x in typical scenarios) but improves recall for restrictive filters, tuning this parameter is about deciding when the accuracy improvement justifies the performance cost.
+
+</only-applies-to>
+
+## Batch Search API
+
+The batch search API enables to perform multiple search requests via a single request.
+
+Its semantic is straightforward, `n` batched search requests are equivalent to `n` singular search requests.
+
+This approach has several advantages. Logically, fewer network connections are required which can be very beneficial on its own.
+
+More importantly, batched requests will be efficiently processed via the query planner which can detect and optimize requests if they have the same `filter`.
+
+This can have a great effect on latency for non trivial filters as the intermediary results can be shared among the request.
+
+In order to use it, simply pack together your search requests. All the regular attributes of a search request are of course available.
+
+```http
+POST /collections/{collection_name}/points/query/batch
+{
+    "searches": [
+        {
+            "query": [0.2, 0.1, 0.9, 0.7],
+            "filter": {
+                "must": [
+                    {
+                        "key": "city",
+                        "match": {
+                            "value": "London"
+                        }
+                    }
+                ]
+            },
+            "limit": 3
+        },
+        {
+            "query": [0.5, 0.3, 0.2, 0.3],
+            "filter": {
+                "must": [
+                    {
+                        "key": "city",
+                        "match": {
+                            "value": "London"
+                        }
+                    }
+                ]
+            },
+            "limit": 3
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/batch-search/index.md).
+
+
+The result of this API contains one array per search requests.
+
+```json
+{
+  "result": [
+    [
+        { "id": 10, "score": 0.81 },
+        { "id": 14, "score": 0.75 },
+        { "id": 11, "score": 0.73 }
+    ],
+    [
+        { "id": 1, "score": 0.92 },
+        { "id": 3, "score": 0.89 },
+        { "id": 9, "score": 0.75 }
+    ]
+  ],
+  "status": "ok",
+  "time": 0.001
+}
+```
+
+## Query by ID
+
+Whenever you need to use a vector as an input, you can always use a [point ID](https://qdrant.tech/documentation/manage-data/points/index.md#point-ids) instead.
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": "43cf51e2-8777-4f52-bc74-c2cbde0c8b04" // <--- point id
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/by-existing-id/index.md).
+
+
+The above example will fetch the default vector from the point with this id, and use it as the query vector.
+
+If the `using` parameter is also specified, Qdrant will use the vector with that name.
+
+It is also possible to reference an ID from a different collection, by setting the `lookup_from` parameter.
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": "43cf51e2-8777-4f52-bc74-c2cbde0c8b04", // <--- point id
+    "using": "512d-vector",
+    "lookup_from": {
+        "collection": "another_collection", // <--- other collection name
+        "vector": "image-512" // <--- vector name in the other collection
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/by-existing-id-with-lookup/index.md).
+
+
+In the case above, Qdrant will fetch the `"image-512"` vector from the specified point id in the 
+collection `another_collection`.
+
+<aside role="status">
+ The fetched vector(s) must match the characteristics of the <code>using</code> vector, otherwise, an error will be returned.
+</aside>
+
+
+## Pagination
+
+The Search and [recommendation](https://qdrant.tech/documentation/search/explore/index.md#recommendation-api) APIs allow you to skip the first results and return only the results starting from a specified offset:
+
+Example:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "with_vectors": true,
+    "with_payload": true,
+    "limit": 10,
+    "offset": 100
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/with-offset/index.md).
+
+
+This is equivalent to retrieving the 11th page with 10 records per page.
+
+<aside role="alert">Large offset values may cause performance issues</aside>
+
+Vector-based retrieval in general, and the HNSW index in particular, are not designed to be paginated. It is impossible to retrieve the Nth closest vector without internally retrieving the first N vectors first. However, using the `offset` parameter saves resources by reducing network traffic and the number of times the storage is accessed. Using the `offset` parameter internally retrieves `offset + limit` points, but only accesses the payload and vector of those points that are actually returned.
+
+### Stable Ordering
+
+Because HNSW search is approximate, the ranking of results can shift slightly between requests. As a result, paginating with `offset` can return the same point on multiple pages or skip points entirely.
+
+There are several ways to work around this:
+
+#### Client-Side Pagination
+
+Retrieve a large batch in a single request and paginate through it on the client. For example, fetch the top 100 results at once and let the user browse them 10 at a time. This avoids multiple round-trips and guarantees no duplicates.
+
+The trade-off is increased latency, and returning more data than the user actually needs.
+
+#### Exact Search
+
+Use exact searches to bypass HNSW and scan all vectors, returning results in a stable, deterministic order. This ensures that offset-based pagination works correctly.
+
+The trade-off is higher latency, which makes this practical only for small collections.
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "params": {
+        "exact": true
+    },
+    "limit": 10
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/with-exact-search/index.md).
+
+
+#### Exclude Seen IDs
+
+To avoid duplicates, on subsequent pages, add a `must_not: has_id` filter containing all point IDs collected from previous pages. This excludes all previously seen points from the results:
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": [0.2, 0.1, 0.9, 0.7],
+    "filter": {
+        "must_not": [
+            { "has_id": [83461, 19284, 57392, 44017, 91825] }
+        ]
+    },
+    "limit": 5
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/with-id-exclusion-pagination/index.md).
+
+
+Repeat this pattern on every page, expanding the exclusion list with each set of results.
+
+<aside role="status">The exclusion list grows by <code>limit</code> entries per page. This approach works well for sequential, forward-only pagination. It isn't practical for jumping directly to an arbitrary page.</aside>
+
+## Grouping API
+
+It is possible to group results by a certain field. This is useful when you have multiple points for the same item, and you want to avoid redundancy of the same item in the results.
+
+For example, if you have a large document split into multiple chunks, and you want to search or [recommend](https://qdrant.tech/documentation/search/explore/index.md#recommendation-api) on a per-document basis, you can group the results by the document ID.
+
+Consider having points with the following payloads:
+
+```json
+[
+    {
+        "id": 0,
+        "payload": {
+            "chunk_part": 0, 
+            "document_id": "a"
+        },
+        "vector": [0.91]
+    },
+    {
+        "id": 1,
+        "payload": {
+            "chunk_part": 1, 
+            "document_id": ["a", "b"]
+        },
+        "vector": [0.8]
+    },
+    {
+        "id": 2,
+        "payload": {
+            "chunk_part": 2, 
+            "document_id": "a"
+        },
+        "vector": [0.2]
+    },
+    {
+        "id": 3,
+        "payload": {
+            "chunk_part": 0, 
+            "document_id": 123
+        },
+        "vector": [0.79]
+    },
+    {
+        "id": 4,
+        "payload": {
+            "chunk_part": 1, 
+            "document_id": 123
+        },
+        "vector": [0.75]
+    },
+    {
+        "id": 5,
+        "payload": {
+            "chunk_part": 0, 
+            "document_id": -10
+        },
+        "vector": [0.6]
+    }
+]
+```
+
+With the ***groups*** API, you will be able to get the best *N* points for each document, assuming that the payload of the points contains the document ID. Of course there will be times where the best *N* points cannot be fulfilled due to lack of points or a big distance with respect to the query. In every case, the `group_size` is a best-effort parameter, akin to the `limit` parameter.
+
+### Search Groups
+
+REST API ([Schema](https://api.qdrant.tech/api-reference/search/query-points-groups)):
+
+
+**Qdrant Server:**
+
+```http
+POST /collections/{collection_name}/points/query/groups
+{
+    // Same as in the regular query API
+    "query": [1.1],
+    // Grouping parameters
+    "group_by": "document_id",  // Path of the field to group by
+    "limit": 4,                 // Max amount of groups
+    "group_size": 2            // Max amount of points per group
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go for Qdrant Server; and in Rust for Qdrant Edge. See the [full snippet](https://qdrant.tech/documentation/snippets/query-groups/basic/index.md).
+
+
+The output of a ***groups*** call looks like this:
+
+```json
+{
+    "result": {
+        "groups": [
+            {
+                "id": "a",
+                "hits": [
+                    { "id": 0, "score": 0.91 },
+                    { "id": 1, "score": 0.85 }
+                ]
+            },
+            {
+                "id": "b",
+                "hits": [
+                    { "id": 1, "score": 0.85 }
+                ]
+            },
+            {
+                "id": 123,
+                "hits": [
+                    { "id": 3, "score": 0.79 },
+                    { "id": 4, "score": 0.75 }
+                ]
+            },
+            {
+                "id": -10,
+                "hits": [
+                    { "id": 5, "score": 0.6 }
+                ]
+            }
+        ]
+    },
+    "status": "ok",
+    "time": 0.001
+}
+```
+
+The groups are ordered by the score of the top point in the group. Inside each group the points are sorted too.
+
+If the `group_by` field of a point is an array (e.g. `"document_id": ["a", "b"]`), the point can be included in multiple groups (e.g. `"document_id": "a"` and `document_id: "b"`).
+
+![Points grouped by document ID. Group a holds points 0 and 1, group b holds point 1, group 123 holds points 3 and 4, and group -10 holds point 5.](/docs/search-groups.svg)
+
+*Grouping the example points by `document_id`, with a `group_size` of 2.*
+
+
+<aside role="status">This feature relies heavily on the `group_by` key provided. To improve performance, make sure to create a dedicated index for it.</aside>
+
+**Limitations**:
+
+* Only [keyword](https://qdrant.tech/documentation/manage-data/payload/index.md#keyword) and [integer](https://qdrant.tech/documentation/manage-data/payload/index.md#integer) payload values are supported for the `group_by` parameter. Payload values with other types will be ignored.
+* At the moment, pagination is not enabled when using **groups**, so the `offset` parameter is not allowed.
+
+### Lookup in Groups
+
+When the points in a group share large fields like titles, abstracts, or full document vectors, copying that data onto every point inflates storage and forces you to rewrite every chunk whenever a shared field changes.
+
+`with_lookup` solves this. Store the shared data once in a separate collection, then attach it to each group at query time using the [groups API](#grouping-api).
+
+![Groups 200 and 201 each get the point with the same ID from the documents collection as their lookup. Document 202 matches no group.](/docs/search-groups-lookup.svg)
+
+*With `with_lookup`, each group gets the point from the lookup collection whose ID equals the group ID.*
+
+
+<aside role="status">Store only document-level metadata (e.g., titles, abstracts) in the lookup collection, not chunks or duplicated data.</aside>
+
+Set up the two collections. `chunks` holds one point per chunk with its own vector. `documents` holds one point per document with payload only. The payload index on `document_id` lets `group_by` work on that field.
+
+```http
+PUT /collections/chunks
+{
+    "vectors": {
+        "size": 4,
+        "distance": "Cosine"
+    }
+}
+
+PUT /collections/chunks/index
+{
+    "field_name": "document_id",
+    "field_schema": "integer"
+}
+
+PUT /collections/documents
+{
+    "vectors": {}
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-groups/with-lookup-setup/index.md).
+
+
+Ingest both collections, with `documents` populated before any query that uses `with_lookup`.
+
+```http
+PUT /collections/documents/points
+{
+    "points": [
+        {
+            "id": 200,
+            "vector": {},
+            "payload": {"title": "Document A", "text": "This is document A"}
+        },
+        {
+            "id": 201,
+            "vector": {},
+            "payload": {"title": "Document B", "text": "This is document B"}
+        }
+    ]
+}
+
+PUT /collections/chunks/points
+{
+    "points": [
+        {
+            "id": 0,
+            "vector": [0.1, 0.2, 0.3, 0.4],
+            "payload": {"document_id": 200}
+        },
+        {
+            "id": 1,
+            "vector": [0.5, 0.6, 0.7, 0.8],
+            "payload": {"document_id": [200, 201]}
+        }
+    ]
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-groups/with-lookup-ingest/index.md).
+
+
+The lookup is a plain join by point id, not a vector search:
+
+- The `documents` collection must already contain a point whose id matches the `group_by` value from each chunk.
+- The id types must match. A string `group_by` value against integer point ids returns an empty `lookup` field with no error.
+- Group ids without a matching point in `documents` get an empty `lookup` field.
+
+Query the `chunks` collection with `group_by="document_id"` and `with_lookup` pointing at the `documents` collection:
+
+```http
+POST /collections/chunks/points/query/groups
+{
+    // Same as in the regular query API
+    "query": [0.2, 0.1, 0.9, 0.7],
+
+    // Grouping parameters
+    "group_by": "document_id",
+    "limit": 2,
+    "group_size": 2,
+
+    // Lookup parameters
+    "with_lookup": {
+        // Name of the collection to look up points in
+        "collection": "documents",
+
+        // Options for specifying what to bring from the payload 
+        // of the looked up point, true by default
+        "with_payload": ["title", "text"],
+
+        // Options for specifying what to bring from the vector(s) 
+        // of the looked up point, false by default
+        "with_vectors": false
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-groups/with-lookup/index.md).
+
+
+You can also pass `with_lookup="documents"` as a shorthand. It uses the server defaults (`with_payload=True`, `with_vectors=False`), so the documents' vectors are not returned. Use the explicit `WithLookup(...)` form when you need those vectors back.
+
+The looked-up result appears under `lookup` in each group. Below, chunk id 1 shows up in both groups because its `document_id` payload is an array (`[200, 201]`), placing the chunk into every matching group.
+
+```json
+{
+    "result": {
+        "groups": [
+            {
+                "id": 200,
+                "hits": [
+                    { "id": 0, "score": 0.91 },
+                    { "id": 1, "score": 0.85 }
+                ],
+                "lookup": {
+                    "id": 200,
+                    "payload": {
+                        "title": "Document A",
+                        "text": "This is document A"
+                    }
+                }
+            },
+            {
+                "id": 201,
+                "hits": [
+                    { "id": 1, "score": 0.85 }
+                ],
+                "lookup": {
+                    "id": 201,
+                    "payload": {
+                        "title": "Document B",
+                        "text": "This is document B"
+                    }
+                }
+            }
+        ]
+    },
+    "status": "ok",
+    "time": 0.001
+}
+```
+
+For a collection of 20 000 documents with around 24 chunks each, duplicating ~3 KB of document-level data on every chunk adds up to ~1.4 GB. Storing those fields once per document in the `documents` collection brings that down to ~60 MB. The split pays off when the shared fields are large or change often, since updating one point in `documents` shows up under every chunk's group at query time.
+
+<only-applies-to products="Available as of v1.11.0.">
+
+## Random Sampling
+
+In some cases it might be useful to retrieve a random sample of points from the collection. This can be useful for debugging, testing, or for providing entry points for exploration.
+
+Random sampling API is a part of [Universal Query API](#query-api) and can be used in the same way as regular search API.
+
+```http
+POST /collections/{collection_name}/points/query
+{
+    "query": {
+        "sample": "random"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/query-points/random-sample/index.md).
+
+
+<aside role="status">If you need a sample that's reproducible across queries, for example for recall evaluation or a train/test split, use the <a href="/documentation/search/filtering/#slice">slice filter condition</a> instead. It returns the same subset of points every time.</aside>
+
+</only-applies-to>
+
+## Query Planning
+
+Depending on the filter used in the search - there are several possible scenarios for query execution.
+Qdrant chooses one of the query execution options depending on the available indexes, the complexity of the conditions and the cardinality of the filtering result.
+This process is called query planning.
+
+The strategy selection process relies heavily on heuristics and can vary from release to release.
+However, the general principles are:
+
+* planning is performed for each segment independently (see [storage](https://qdrant.tech/documentation/manage-data/storage/index.md) for more information about segments)
+* prefer a full scan if the amount of points is below a threshold
+* estimate the cardinality of a filtered result before selecting a strategy
+* retrieve points using payload index (see [indexing](https://qdrant.tech/documentation/manage-data/indexing/index.md)) if cardinality is below threshold
+* use filterable vector index if the cardinality is above a threshold
+* use ACORN when the selectivity (ratio) is low, but the cardinality (an amount) is still high
+
+You can adjust the threshold using a [configuration file](https://github.com/qdrant/qdrant/blob/master/config/config.yaml), as well as independently for each collection.
+
+
+# 8 filtering
+URL: https://qdrant.tech/documentation/search/filtering.md
+
+> Explore Qdrant's agent skills catalog at https://skills.qdrant.tech/
+> Search the documentation at https://search.qdrant.tech/md/documentation?q=your+query+here
+> Use this file for an index of the main pages: https://qdrant.tech/llms.txt
+> Content inside `<only-applies-to>` tags applies only to the named products, or only as of the named version, and never to products it says it does not apply to. All other content applies to every Qdrant product. If you know which product the user is on, ignore tagged content for other products.
+
+
+# Filtering
+
+With Qdrant, you can set conditions when searching or retrieving points.
+For example, you can impose conditions on both the [payload](https://qdrant.tech/documentation/manage-data/payload/index.md) and the `id` of the point.
+
+Setting additional conditions is important when it is impossible to express all the features of the object in the embedding.
+Examples include a variety of business requirements: stock availability, user location, or desired price range.
+
+<aside role="status">
+For performant filtering, create <a href="/documentation/manage-data/indexing/#payload-index">payload indexes</a> for the fields you plan to filter on. For best results, create payload indexes before ingesting data. Refer to <a href="/documentation/manage-data/indexing/#create-a-payload-index">Create a Payload Index</a> for more information.
+</aside>
+
+## Filtering Clauses
+
+Qdrant allows you to combine conditions in clauses.
+Clauses are different logical operations, such as `OR`, `AND`, and `NOT`.
+Clauses can be recursively nested into each other so that you can reproduce an arbitrary boolean expression.
+
+Let's take a look at the clauses implemented in Qdrant.
+
+Suppose we have a set of points with the following payload:
+
+```json
+[
+  { "id": 1, "city": "London", "color": "green" },
+  { "id": 2, "city": "London", "color": "red" },
+  { "id": 3, "city": "London", "color": "blue" },
+  { "id": 4, "city": "Berlin", "color": "red" },
+  { "id": 5, "city": "Moscow", "color": "green" },
+  { "id": 6, "city": "Moscow", "color": "blue" }
+]
+```
+
+### Must
+
+When using `must`, the clause becomes `true` only if every condition listed inside `must` is satisfied.
+In this sense, `must` is equivalent to the operator `AND`.
+
+Example:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [
+            { "key": "city", "match": { "value": "London" } },
+            { "key": "color", "match": { "value": "red" } }
+        ]
+    }
+    ...
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-must-filter/index.md).
+
+
+Filtered points would be:
+
+```json
+[{ "id": 2, "city": "London", "color": "red" }]
+```
+
+### Should
+
+When using `should`, the clause becomes `true` if at least one condition listed inside `should` is satisfied.
+In this sense, `should` is equivalent to the operator `OR`.
+
+Example:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "should": [
+            { "key": "city", "match": { "value": "London" } },
+            { "key": "color", "match": { "value": "red" } }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-should-filter/index.md).
+
+
+Filtered points would be:
+
+```json
+[
+  { "id": 1, "city": "London", "color": "green" },
+  { "id": 2, "city": "London", "color": "red" },
+  { "id": 3, "city": "London", "color": "blue" },
+  { "id": 4, "city": "Berlin", "color": "red" }
+]
+```
+
+<aside role="status">If all conditions inside <code>should</code> target the same field, use <a href="#match-any"><code>match any</code></a> instead. It's faster, especially when filtering on a large number of values.</aside>
+
+### Must Not
+
+When using `must_not`, the clause becomes `true` if none of the conditions listed inside `must_not` is satisfied.
+In this sense, `must_not` is equivalent to the expression `(NOT A) AND (NOT B) AND (NOT C)`.
+
+Example:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must_not": [
+            { "key": "city", "match": { "value": "London" } },
+            { "key": "color", "match": { "value": "red" } }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-must-not-filter/index.md).
+
+
+Filtered points would be:
+
+```json
+[
+  { "id": 5, "city": "Moscow", "color": "green" },
+  { "id": 6, "city": "Moscow", "color": "blue" }
+]
+```
+
+### Clauses Combination
+
+It is also possible to use several clauses simultaneously:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [
+            { "key": "city", "match": { "value": "London" } }
+        ],
+        "must_not": [
+            { "key": "color", "match": { "value": "red" } }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-multiple-clauses-combination/index.md).
+
+
+Filtered points would be:
+
+```json
+[
+  { "id": 1, "city": "London", "color": "green" },
+  { "id": 3, "city": "London", "color": "blue" }
+]
+```
+
+In this case, the conditions are combined by `AND`.
+
+Also, the conditions could be recursively nested. Example:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must_not": [
+            {
+                "must": [
+                    { "key": "city", "match": { "value": "London" } },
+                    { "key": "color", "match": { "value": "red" } }
+                ]
+            }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-nested-clauses-filter/index.md).
+
+
+Filtered points would be:
+
+```json
+[
+  { "id": 1, "city": "London", "color": "green" },
+  { "id": 3, "city": "London", "color": "blue" },
+  { "id": 4, "city": "Berlin", "color": "red" },
+  { "id": 5, "city": "Moscow", "color": "green" },
+  { "id": 6, "city": "Moscow", "color": "blue" }
+]
+```
+
+## Filtering Conditions
+
+Different types of values in payload correspond to different kinds of queries that we can apply to them.
+Let's look at the existing condition variants and what types of data they apply to.
+
+### Exact `Match` Conditions
+
+#### Match
+
+```json
+{
+  "key": "color",
+  "match": {
+    "value": "red"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/match-keyword/index.md).
+
+
+For the other types, the match condition will look exactly the same, except for the type used:
+
+```json
+{
+  "key": "count",
+  "match": {
+    "value": 0
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/match-integer/index.md).
+
+
+The simplest kind of condition is one that checks if the stored value equals the given one.
+If several values are stored, at least one of them should match the condition.
+You can apply it to [keyword](https://qdrant.tech/documentation/manage-data/payload/index.md#keyword), [integer](https://qdrant.tech/documentation/manage-data/payload/index.md#integer), [bool](https://qdrant.tech/documentation/manage-data/payload/index.md#bool) and [UUID](https://qdrant.tech/documentation/manage-data/payload/index.md#uuid) payloads.
+
+<only-applies-to products="Available as of v1.11.0.">
+
+##### UUID Match
+
+Matching of UUID values works similarly to the regular `match` condition for strings.
+Functionally, it will work with `keyword` and `uuid` indexes exactly the same, but `uuid` index is more memory efficient.
+
+```json
+{
+  "key": "uuid",
+  "match": {
+    "value": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/match-uuid/index.md).
+
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.1.0.">
+
+#### Match Any
+
+In case you want to check if the stored value is one of multiple values, you can use the Match Any condition.
+Match Any works as a logical OR for the given values. It can also be described as a `IN` operator.
+
+You can apply it to [keyword](https://qdrant.tech/documentation/manage-data/payload/index.md#keyword) and [integer](https://qdrant.tech/documentation/manage-data/payload/index.md#integer) payloads.
+
+Example:
+
+```json
+{
+  "key": "color",
+  "match": {
+    "any": ["black", "yellow"]
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/match-any/index.md).
+
+
+In this example, the condition will be satisfied if the stored value is either `black` or `yellow`.
+
+If the stored value is an array, it should have at least one value matching any of the given values. For example, if the stored value is `["black", "green"]`, the condition will be satisfied, because `"black"` is in `["black", "yellow"]`.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.2.0.">
+
+#### Match Except
+
+In case you want to check if the stored value is not one of multiple values, you can use the Match Except condition.
+Match Except works as a logical NOR for the given values.
+It can also be described as a `NOT IN` operator.
+
+You can apply it to [keyword](https://qdrant.tech/documentation/manage-data/payload/index.md#keyword) and [integer](https://qdrant.tech/documentation/manage-data/payload/index.md#integer) payloads.
+
+Example:
+
+```json
+{
+  "key": "color",
+  "match": {
+    "except": ["black", "yellow"]
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/match-except/index.md).
+
+
+In this example, the condition will be satisfied if the stored value is neither `black` nor `yellow`.
+
+If the stored value is an array, it should have at least one value not matching any of the given values. E.g. if the stored value is `["black", "green"]`, the condition will be satisfied, because `"green"` does not match `"black"` nor `"yellow"`.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.19.0.">
+
+#### Prefix Match
+
+A match `prefix` condition matches [keyword](https://qdrant.tech/documentation/manage-data/payload/index.md#keyword) values that start with the specified string.
+
+For example, the prefix `"https://qdrant."` matches the value `"https://qdrant.tech/documentation"`, but the prefix `"qdrant"` does not.
+
+Matching is byte-wise and, for valid UTF-8 strings, therefore character-wise. It is also case-sensitive, consistent with exact keyword matching. Unlike [Full Text Match](#full-text-match), prefix matching does not tokenize the value, so it is well suited to identifiers such as URLs, paths, or SKUs.
+
+```json
+{
+  "key": "url",
+  "match": {
+    "prefix": "https://qdrant."
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/match-prefix/index.md).
+
+
+<aside role="status">
+    For efficient prefix matching, create a <a href="/documentation/manage-data/indexing/#prefix-matching-in-keyword-indices">keyword index with the <code>prefix</code> option</a> on the field. Without it, the condition still returns correct results but is not accelerated (it is checked per point rather than served by the index). When <a href="/documentation/ops-configuration/administration/#strict-mode">strict mode</a> is enabled with <code>unindexed_filtering_retrieve</code> or <code>unindexed_filtering_update</code> set to <code>false</code>, a prefix condition is rejected unless the field has a prefix-enabled keyword index — a plain keyword index (<code>prefix: false</code>) does not qualify.
+</aside>
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.20.0.">
+
+#### Substring Match
+
+<aside role="status">
+    Substring matching is computationally expensive. Qdrant rejects substring match conditions on any field whenever <a href="/documentation/ops-configuration/administration/#strict-mode">strict mode</a> is enabled, which it is by default on Qdrant Cloud. Use a <a href="#prefix-match">prefix match</a> or a <a href="#full-text-match">full-text match</a> instead where possible.
+</aside>
+
+A match `substring` condition matches [keyword](https://qdrant.tech/documentation/manage-data/payload/index.md#keyword) values that contain the specified string anywhere in the value.
+
+For example, the substring `"qdrant.tech/"` matches the value `"https://qdrant.tech/documentation"`.
+
+Matching is byte-wise and, for valid UTF-8 strings, therefore character-wise. It is also case-sensitive, consistent with exact keyword and prefix matching. Values that aren't strings never match. Unlike [Full Text Match](#full-text-match) and [Full Text Any](#full-text-any), substring matching doesn't tokenize the value or the query, so the query can span word boundaries and punctuation. This makes it well suited to identifiers such as URLs, paths, or SKUs.
+
+```json
+{
+  "key": "url",
+  "match": {
+    "substring": "qdrant.tech/"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/match-substring/index.md).
+
+
+A [keyword index](https://qdrant.tech/documentation/manage-data/indexing/index.md#payload-index) on the field speeds up substring matching, especially with the [`prefix` option](https://qdrant.tech/documentation/manage-data/indexing/index.md#prefix-matching-in-keyword-indices) enabled. Either way, Qdrant checks every distinct value of the field, so the cost grows with the number of distinct values. Without a keyword index, the condition still works but reads the payload of each point. A full-text index can't serve the condition, because it stores tokens rather than whole values.
+
+</only-applies-to>
+
+### Text Match
+
+<only-applies-to products="Available as of v0.10.0.">
+
+#### Full-Text Match
+
+The `text` match condition supports [full-text filtering](https://qdrant.tech/documentation/search/text-search/text-filtering/index.md#full-text-filtering).
+It matches text fields that contain *all* of the provided query terms.
+
+```json
+{
+  "key": "description",
+  "match": {
+    "text": "good cheap"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/full-text-match/index.md).
+
+
+For efficient matching, create a [full-text index](https://qdrant.tech/documentation/manage-data/indexing/index.md#full-text-index) for the field. The index configuration determines how the text is [processed](https://qdrant.tech/documentation/search/text-search/text-filtering/index.md#text-processing) before matching. For example, a full-text index can be configured to support [case insensitive matching](https://qdrant.tech/documentation/manage-data/indexing/index.md#lowercasing), apply [stemming](https://qdrant.tech/documentation/manage-data/indexing/index.md#stemmer), or ignore [stop words](https://qdrant.tech/documentation/manage-data/indexing/index.md#stopwords).
+
+Without a full-text index, Qdrant applies the `word` tokenizer and lowercases the text for case-insensitive matching.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.16.0.">
+
+#### Full-Text Any
+
+The `text_any` full-text match condition is similar to the `text` condition, but with a key difference: while `text` only matches text fields that contain *all* the query terms, `text_any` matches fields that contain *any* of the query terms. In other words, even if a text field contains just one of the query terms, it is considered a match.
+
+For example, a query for `good cheap` matches `cheap hardware` as well as `good performance`.
+
+```json
+{
+  "key": "description",
+  "match": {
+    "text_any": "good cheap"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/full-text-match-any/index.md).
+
+
+For efficient matching, create a [full-text index](https://qdrant.tech/documentation/manage-data/indexing/index.md#full-text-index) for the field. The index configuration determines how the text is [processed](https://qdrant.tech/documentation/search/text-search/text-filtering/index.md#text-processing) before matching. For example, a full-text index can be configured to support [case insensitive matching](https://qdrant.tech/documentation/manage-data/indexing/index.md#lowercasing), apply [stemming](https://qdrant.tech/documentation/manage-data/indexing/index.md#stemmer), or ignore [stop words](https://qdrant.tech/documentation/manage-data/indexing/index.md#stopwords).
+
+Without a full-text index, Qdrant applies the `word` tokenizer and lowercases the text for case-insensitive matching.
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.15.0.">
+
+#### Phrase Match
+
+A match `phrase` condition matches phrases. For example, the text `"quick brown fox"` matches the query `"brown fox"`, but not `"fox brown"`.
+
+```json
+{
+  "key": "description",
+  "match": {
+    "phrase": "brown fox"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/phrase-match/index.md).
+
+
+For efficient matching, create a [full-text index](https://qdrant.tech/documentation/manage-data/indexing/index.md#full-text-index) for the field with [`phrase_matching` enabled](https://qdrant.tech/documentation/manage-data/indexing/index.md#phrase-matching). The index configuration determines how the text is [processed](https://qdrant.tech/documentation/search/text-search/text-filtering/index.md#text-processing) before matching. For example, a full-text index can be configured to support [case insensitive matching](https://qdrant.tech/documentation/manage-data/indexing/index.md#lowercasing), apply [stemming](https://qdrant.tech/documentation/manage-data/indexing/index.md#stemmer), or ignore [stop words](https://qdrant.tech/documentation/manage-data/indexing/index.md#stopwords).
+
+Without a full-text index, Qdrant applies the `word` tokenizer and lowercases the text for case-insensitive matching. 
+
+<aside role="status">
+    The index must be configured with the <code>phrase_matching</code> parameter set to <code>true</code>. If the index has phrase matching disabled, phrase conditions won't match anything.
+</aside>
+
+</only-applies-to>
+
+### Range
+
+```json
+{
+  "key": "price",
+  "range": {
+    "gt": null,
+    "gte": 100.0,
+    "lt": null,
+    "lte": 450.0
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/range/index.md).
+
+
+The `range` condition sets the range of possible values for stored payload values.
+If several values are stored, at least one of them should match the condition.
+
+Comparisons that can be used:
+
+- `gt` - greater than
+- `gte` - greater than or equal
+- `lt` - less than
+- `lte` - less than or equal
+
+Can be applied to [float](https://qdrant.tech/documentation/manage-data/payload/index.md#float) and [integer](https://qdrant.tech/documentation/manage-data/payload/index.md#integer) payloads.
+
+#### Datetime Range
+
+The datetime range is a unique range condition, used for [datetime](https://qdrant.tech/documentation/manage-data/payload/index.md#datetime) payloads, which supports RFC 3339 formats.
+You do not need to convert dates to UNIX timestamps. During comparison, timestamps are parsed and converted to UTC.
+
+_Available as of v1.8.0_
+
+```json
+{
+  "key": "date",
+  "range": {
+    "gt": "2023-02-08T10:49:00Z",
+    "gte": null,
+    "lt": null,
+    "lte": "2024-01-31 10:14:31Z"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/datetime-range/index.md).
+
+
+### Geo
+
+#### Geo Bounding Box
+
+```json
+{
+  "key": "location",
+  "geo_bounding_box": {
+    "bottom_right": {
+      "lon": 13.455868,
+      "lat": 52.495862
+    },
+    "top_left": {
+      "lon": 13.403683,
+      "lat": 52.520711
+    }
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/geo-bounding-box/index.md).
+
+
+It matches with `location`s inside a rectangle with the coordinates of the upper left corner in `top_left` and the coordinates of the lower right corner in `bottom_right`.
+
+#### Geo Radius
+
+```json
+{
+  "key": "location",
+  "geo_radius": {
+    "center": {
+      "lon": 13.403683,
+      "lat": 52.520711
+    },
+    "radius": 1000.0
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/geo-radius/index.md).
+
+
+It matches with `location`s inside a circle with the `center` at the center and a radius of `radius` meters.
+
+If several values are stored, at least one of them should match the condition.
+These conditions can only be applied to payloads that match the [geo-data format](https://qdrant.tech/documentation/manage-data/payload/index.md#geo).
+
+#### Geo Polygon
+Geo Polygons search is useful for when you want to find points inside an irregularly shaped area, for example a country boundary or a forest boundary. A polygon always has an exterior ring and may optionally include interior rings. A lake with an island would be an example of an interior ring. If you wanted to find points in the water but not on the island, you would make an interior ring for the island.
+
+When defining a ring, you must pick either a clockwise or counterclockwise ordering for your points.  The first and last point of the polygon must be the same.
+
+Currently, we only support unprojected global coordinates (decimal degrees longitude and latitude) and we are datum agnostic.
+
+```json
+
+{
+  "key": "location",
+  "geo_polygon": {
+    "exterior": {
+      "points": [
+        { "lon": -70.0, "lat": -70.0 },
+        { "lon": 60.0, "lat": -70.0 },
+        { "lon": 60.0, "lat": 60.0 },
+        { "lon": -70.0, "lat": 60.0 },
+        { "lon": -70.0, "lat": -70.0 }
+      ]
+    },
+    "interiors": [
+      {
+        "points": [
+          { "lon": -65.0, "lat": -65.0 },
+          { "lon": 0.0, "lat": -65.0 },
+          { "lon": 0.0, "lat": 0.0 },
+          { "lon": -65.0, "lat": 0.0 },
+          { "lon": -65.0, "lat": -65.0 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/geo-poligon/index.md).
+
+
+A match is considered any point location inside or on the boundaries of the given polygon's exterior but not inside any interiors.
+
+If several location values are stored for a point, then any of them matching will include that point as a candidate in the resultset.
+These conditions can only be applied to payloads that match the [geo-data format](https://qdrant.tech/documentation/manage-data/payload/index.md#geo).
+
+<only-applies-to products="Available as of v1.1.0.">
+
+### Nested Key
+
+Payloads are JSON objects. A field you want to filter on can be nested inside another object or an array. To filter on a nested field, set the condition's `key` to the path of the field. The path syntax is similar to [jq](https://jqlang.github.io/jq/manual/#basic-filters): use a dot (`.`) to step into an object, and `[]` to step into the elements of an array.
+
+For example, take a set of points with the following payload:
+
+```json
+[
+  {
+    "id": 1,
+    "country": {
+      "name": "Germany",
+      "cities": [
+        {
+          "name": "Berlin",
+          "population": 3.7,
+          "sightseeing": ["Brandenburg Gate", "Reichstag"]
+        },
+        {
+          "name": "Munich",
+          "population": 1.5,
+          "sightseeing": ["Marienplatz", "Olympiapark"]
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "country": {
+      "name": "Japan",
+      "cities": [
+        {
+          "name": "Tokyo",
+          "population": 9.3,
+          "sightseeing": ["Tokyo Tower", "Tokyo Skytree"]
+        },
+        {
+          "name": "Osaka",
+          "population": 2.7,
+          "sightseeing": ["Osaka Castle", "Universal Studios Japan"]
+        }
+      ]
+    }
+  }
+]
+```
+
+You can search on a nested field using a dot notation.
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "should": [
+            {
+                "key": "country.name",
+                "match": {
+                    "value": "Germany"
+                }
+            }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-on-nested-fields/index.md).
+
+
+You can also search through arrays by projecting inner values using the `[]` syntax.
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "should": [
+            {
+                "key": "country.cities[].population",
+                "range": {
+                    "gte": 9.0,
+                }
+            }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-on-nested-array/index.md).
+
+
+This query would only output the point with id 2 as only Japan has a city with population greater than 9.0.
+
+And the leaf nested field can also be an array.
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "should": [
+            {
+                "key": "country.cities[].sightseeing",
+                "match": {
+                    "value": "Osaka Castle"
+                }
+            }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-on-nested-array-match/index.md).
+
+
+This query would only output the point with id 2 as only Japan has a city with the "Osaka Castle" as part of the sightseeing.
+
+<only-applies-to products="Available as of v1.2.0.">
+
+#### Nested Object Filter
+
+By default, each condition in a filter is checked against the whole payload of a point. If a filter has several conditions on fields inside the same array, each condition can match a different element of the array.
+
+For instance, given two points with the following payload:
+
+```json
+[
+  {
+    "id": 1,
+    "dinosaur": "t-rex",
+    "diet": [
+      { "food": "leaves", "likes": false},
+      { "food": "meat", "likes": true}
+    ]
+  },
+  {
+    "id": 2,
+    "dinosaur": "diplodocus",
+    "diet": [
+      { "food": "leaves", "likes": true},
+      { "food": "meat", "likes": false}
+    ]
+  }
+]
+```
+
+The following query would match both points:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [
+            {
+                "key": "diet[].food",
+                  "match": {
+                    "value": "meat"
+                }
+            },
+            {
+                "key": "diet[].likes",
+                  "match": {
+                    "value": true
+                }
+            }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-with-multiple-nested/index.md).
+
+
+This happens because both points are matching the two conditions:
+
+- the "t-rex" matches food=meat on `diet[1].food` and likes=true on `diet[1].likes`
+- the "diplodocus" matches food=meat on `diet[1].food` and likes=true on `diet[0].likes`
+
+To match only points where a single element of the array meets all conditions, use a nested object filter. In this example, that's the point with ID 1.
+
+A `nested` condition has two parts: a `key` that points to an array of objects, and a `filter` with the conditions that a single element must meet. You can write the key with or without brackets, for example `diet` or `diet[]`.
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [{
+            "nested": {
+                "key": "diet",
+                "filter":{
+                    "must": [
+                        {
+                            "key": "food",
+                            "match": {
+                                "value": "meat"
+                            }
+                        },
+                        {
+                            "key": "likes",
+                            "match": {
+                                "value": true
+                            }
+                        }
+                    ]
+                }
+            }
+        }]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-with-nested-clause/index.md).
+
+
+A nested filter is applied to each element of the array separately, as if each element were its own document. A point matches if at least one element matches the whole nested filter.
+
+**Performance**
+
+Because a nested filter checks each element separately, Qdrant needs to know which element a value belongs to. Regular payload indexes don't record that: an index on `diet[].food` maps each food to the points that have it in any element. So regular indexes can only narrow down the candidates, and Qdrant then reads the payload of each remaining candidate to check the nested filter. This is slow when many candidates remain.
+
+To speed up nested filters, create [per-element indexes](https://qdrant.tech/documentation/manage-data/indexing/index.md#per-element-index-for-arrays-of-objects) on the fields of the array. Qdrant then answers a nested filter from the indexes alone if every condition in it is a match, range, geo, full-text, `is_empty`, or `is_null` condition on a field with a per-element index of the same array. The filter can still combine these conditions with `must`, `should`, `min_should`, and `must_not` clauses. If any condition isn't covered, Qdrant reads payloads to check the whole nested filter, including the conditions that have per-element indexes.
+
+**Limitations**
+
+The `has_id` and `slice` conditions are not supported within the nested object filter. If you need them, place them in an adjacent `must` clause.
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+   "filter":{
+      "must":[
+         {
+            "nested":{
+               "key":"diet",
+               "filter":{
+                  "must":[
+                     {
+                        "key":"food",
+                        "match":{
+                           "value":"meat"
+                        }
+                     },
+                     {
+                        "key":"likes",
+                        "match":{
+                           "value":true
+                        }
+                     }
+                  ]
+               }
+            }
+         },
+         {
+            "has_id":[
+               1
+            ]
+         }
+      ]
+   }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-with-nested-clause-and-has-id/index.md).
+
+
+</only-applies-to>
+
+</only-applies-to>
+
+### Values Count
+
+In addition to the direct value comparison, it is also possible to filter by the amount of values.
+
+For example, given the data:
+
+```json
+[
+  { "id": 1, "name": "product A", "comments": ["Very good!", "Excellent"] },
+  { "id": 2, "name": "product B", "comments": ["meh", "expected more", "ok"] }
+]
+```
+
+We can perform the search only among the items with more than two comments:
+
+```json
+{
+  "key": "comments",
+  "values_count": {
+    "gt": 2
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/values-count/index.md).
+
+
+The result would be:
+
+```json
+[{ "id": 2, "name": "product B", "comments": ["meh", "expected more", "ok"] }]
+```
+
+If stored value is not an array - it is assumed that the amount of values is equals to 1.
+
+### Is Empty
+
+Sometimes it is also useful to filter out records that are missing some value.
+The `IsEmpty` condition may help you with that:
+
+```json
+{
+  "is_empty": {
+    "key": "reports"
+  }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/is-empty/index.md).
+
+
+This condition will match all records where the field `reports` either does not exist, or has `null` or `[]` value.
+
+If the field is inside an array of objects, such as `offers[].price`, and has a [per-element index](https://qdrant.tech/documentation/manage-data/indexing/index.md#per-element-index-for-arrays-of-objects), the condition is checked for each element. It matches a point if any of its elements lacks the field, and never matches a point without elements.
+
+<aside role="status">The <b>IsEmpty</b> is often useful together with the logical negation <b>must_not</b>. In this case all non-empty values will be selected.</aside>
+
+### Is Null
+
+It is not possible to test for `NULL` values with the <b>match</b> condition.
+We have to use `IsNull` condition instead:
+
+```json
+{
+    "is_null": {
+        "key": "reports"
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/is-null/index.md).
+
+
+This condition will match all records where the field `reports` exists and has `NULL` value.
+
+
+### Has ID
+
+This type of query is not related to payload, but can be very useful in some situations.
+For example, the user could mark some specific search results as irrelevant, or we want to search only among the specified points.
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [
+            { "has_id": [1,3,5,7,9,11] }
+        ]
+    }
+    ...
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-has-id-filter/index.md).
+
+
+Filtered points would be:
+
+```json
+[
+  { "id": 1, "city": "London", "color": "green" },
+  { "id": 3, "city": "London", "color": "blue" },
+  { "id": 5, "city": "Moscow", "color": "green" }
+]
+```
+
+
+<only-applies-to products="Available as of v1.13.0.">
+
+### Has Vector
+
+This condition enables filtering by the presence of a given named vector on a point.
+
+For example, if we have two named vector in our collection.
+
+```http
+PUT /collections/{collection_name}
+{
+    "vectors": {
+        "image": {
+            "size": 4,
+            "distance": "Dot"
+        },
+        "text": {
+            "size": 8,
+            "distance": "Cosine"
+        }
+    },
+    "sparse_vectors": {
+        "sparse-image": {},
+        "sparse-text": {},
+    },
+}
+```
+
+Some points in the collection might have all vectors, some might have only a subset of them.
+
+<aside role="status">If your collection does not have named vectors, use an empty (<code>""</code>) name.</aside>
+
+This is how you can search for points which have the dense `image` vector defined:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [
+            { "has_vector": "image" }
+        ]
+    }
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/scroll-points/with-filter-has-vector/index.md).
+
+
+</only-applies-to>
+
+<only-applies-to products="Available as of v1.19.0.">
+
+### Slice
+
+The `slice` condition divides a collection into a specific number of deterministic, disjoint subsets and matches all points in one of those subsets.
+
+Slicing is useful to [scroll](https://qdrant.tech/documentation/manage-data/points/index.md#scroll-points) through several subsets of a collection in parallel, for example to export, migrate, or re-embed points. Give each worker its own `index` to let every worker scan a separate subset of the collection.
+
+You can also use it to reproducibly sample a subset of the data for recall evaluation, train/test splits, or canary rollouts. Unlike [random sampling](https://qdrant.tech/documentation/search/search/index.md#random-sampling), a given slice always returns the same subset of points. It can be combined with any other filter condition for stratified sampling.
+
+For example, to scroll through slice 3 out of a total of 8 slices:
+
+```http
+POST /collections/{collection_name}/points/scroll
+{
+    "filter": {
+        "must": [
+            { "slice": { "index": 3, "total": 8 } }
+        ]
+    }
+    ...
+}
+```
+
+> This snippet is also available in Python, Typescript, Rust, Java, Csharp, and Go. See the [full snippet](https://qdrant.tech/documentation/snippets/filter-condition/slice/index.md).
+
+
+Slicing is based on a hash of the point IDs. A point matches slice `index` of `total` if `hash(id) % total == index`. For a fixed `total`, slices `0` through `total - 1` are disjoint and together cover every point in the collection. The hash is [SipHash-2-4](https://en.wikipedia.org/wiki/SipHash) with a zero key over the ID bytes, and it won't change across Qdrant versions. Slices with different `total` values are correlated, so slice `0` of `total: 4` is always a subset of slice `0` of `total: 2`.
+
+</only-applies-to>
+
+## Read More
+
+Refer to [A Complete Guide to Filtering in Vector Search](https://qdrant.tech/documentation/search-design/vector-search-filtering/index.md) for developer advice on proper usage and advanced practices.

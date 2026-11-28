@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:qdrant-docs",
+  "title": "Qdrant Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL/markdown-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=121, llm_fallback=0); 2 coverage carves (qdr_q01, qdr_q09) then minimal rematch.",
+  "questions": [
+    {
+      "question_id": "qdr_q01",
+      "doc_id": "url:qdrant-docs",
+      "question": "What is Qdrant according to the official introduction?",
+      "answer_reference": "A vector similarity search engine with a production-ready API to store, search, and manage points (vectors) plus payload.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 what-is-qdrant › What is Qdrant?",
+          "quote": "[Qdrant](https://github.com/qdrant/qdrant) is a vector similarity search engine that provides a production-ready service with a convenient API to store, search, and manage points (i.e. vectors) with an additional payload.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0378"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0378"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q02",
+      "doc_id": "url:qdrant-docs",
+      "question": "Which indexing techniques do the Qdrant docs mention for efficient high-dimensional vector search?",
+      "answer_reference": "HNSW (Approximate Nearest Neighbors) and Product Quantization, among others.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 what-is-qdrant › What Are Vector Databases?",
+          "quote": "Hierarchical Navigable Small World (HNSW) -- which is used to implement Approximate Nearest Neighbors -- and Product Quantization, among others.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q03",
+      "doc_id": "url:qdrant-docs",
+      "question": "How do the docs introduce the motivation for reading about vector search in Qdrant?",
+      "answer_reference": "They ask readers still figuring out vector search to continue; the page covers usage, ecosystem place, and project augmentation.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 vector-search",
+          "quote": "If you are still trying to figure out how vector search works, please read ahead.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0024"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q04",
+      "doc_id": "url:qdrant-docs",
+      "question": "What Docker command do the local quickstart docs give to pull Qdrant?",
+      "answer_reference": "docker pull qdrant/qdrant",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 quickstart › Download and run",
+          "quote": "docker pull qdrant/qdrant",
+          "chunk_ids": [
+            "url:qdrant-docs::c0045"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0045"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q05",
+      "doc_id": "url:qdrant-docs",
+      "question": "How do the Python quickstart docs initialize a local QdrantClient?",
+      "answer_reference": "QdrantClient(url=\"http://localhost:6333\")",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 quickstart › Initialize the client",
+          "quote": "client = QdrantClient(url=\"http://localhost:6333\")",
+          "chunk_ids": [
+            "url:qdrant-docs::c0048"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0048"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q06",
+      "doc_id": "url:qdrant-docs",
+      "question": "What is a Qdrant collection?",
+      "answer_reference": "A named set of points (vectors with a payload) among which you can search.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 collections",
+          "quote": "A collection is a named set of points (vectors with a payload) among which you can search.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q07",
+      "doc_id": "url:qdrant-docs",
+      "question": "Which distance metrics does Qdrant support for collections?",
+      "answer_reference": "Dot, Cosine, Euclid, and Manhattan.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 collections",
+          "quote": "Qdrant supports these most popular types of metrics:",
+          "chunk_ids": [
+            "url:qdrant-docs::c0078"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0078"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q08",
+      "doc_id": "url:qdrant-docs",
+      "question": "How is Cosine similarity implemented for search efficiency in Qdrant?",
+      "answer_reference": "As dot-product over normalized vectors; vectors are automatically normalized during upload.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 collections",
+          "quote": "For search efficiency, Cosine similarity is implemented as dot-product over normalized vectors. Vectors are automatically normalized during upload",
+          "chunk_ids": [
+            "url:qdrant-docs::c0078"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0078"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q09",
+      "doc_id": "url:qdrant-docs",
+      "question": "What is a point in Qdrant?",
+      "answer_reference": "A record consisting of a vector and an optional payload.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 points",
+          "quote": "A point is a record consisting of a [vector](https://qdrant.tech/documentation/manage-data/vectors/index.md) and an optional [payload](https://qdrant.tech/documentation/manage-data/payload/index.md).",
+          "chunk_ids": [
+            "url:qdrant-docs::c0379"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0379"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q10",
+      "doc_id": "url:qdrant-docs",
+      "question": "Which identifier types can Qdrant use for points?",
+      "answer_reference": "64-bit unsigned integers and UUID.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 points › Point IDs",
+          "quote": "Qdrant supports using both `64-bit unsigned integers` and `UUID` as identifiers for points.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0147"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0147"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q11",
+      "doc_id": "url:qdrant-docs",
+      "question": "What dimension range do dense vectors support in Qdrant?",
+      "answer_reference": "Between 1 and 65,536 dimensions.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 vectors › Dense Vectors",
+          "quote": "A dense vector can have between 1 and 65,536 dimensions.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0213"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0213"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "qdr_q12",
+      "doc_id": "url:qdrant-docs",
+      "question": "How does the Query API relate to filtered retrieval with must clauses?",
+      "answer_reference": "Query API is the unified search interface; filtering uses must (AND) so every listed condition must hold.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 search › Query API",
+          "quote": "Qdrant provides a single interface for all kinds of search and exploration requests - the `Query API`.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0254"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 filtering › Must",
+          "quote": "When using `must`, the clause becomes `true` only if every condition listed inside `must` is satisfied.",
+          "chunk_ids": [
+            "url:qdrant-docs::c0323"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:qdrant-docs::c0254",
+        "url:qdrant-docs::c0323"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    }
+  ]
+}
