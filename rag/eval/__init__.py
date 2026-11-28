@@ -1,4 +1,4 @@
-"""Eval package: gold loaders (Step 3); RAGAS + @k harness (Step 4).
+"""Eval package: gold loaders (Step 3); RAGAS + @k harness (Step 4); remap (Step 5).
 
 Heavy harness / Qdrant imports are lazy so ``from rag.eval import load_eval_set``
 does not pull retrieve/OpenAI deps.
