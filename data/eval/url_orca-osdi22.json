@@ -1,0 +1,403 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:orca-osdi22",
+  "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "orca_q01",
+      "doc_id": "url:orca-osdi22",
+      "question": "What scheduling mechanism does Orca propose instead of request-level scheduling?",
+      "answer_reference": "Iteration-level scheduling: the scheduler runs only a single model iteration on the batch at a time.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we propose iteration-level scheduling, a new\nscheduling mechanism that schedules execution at the gran-\nularity of iteration (instead of request) where the scheduler\ninvokes the execution engine to run only a single iteration of\nthe model on the batch.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0123"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0123"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q02",
+      "doc_id": "url:orca-osdi22",
+      "question": "What is selective batching in Orca?",
+      "answer_reference": "It applies batching only to a selected set of operations so batching can work with iteration-level scheduling on Transformers.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we suggest selective batching, which applies batching\nonly to a selected set of operations.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q03",
+      "doc_id": "url:orca-osdi22",
+      "question": "How does Orca compare to NVIDIA FasterTransformer on GPT-3 175B in the abstract?",
+      "answer_reference": "36.9× higher throughput at the same latency level.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "ORCA can signiﬁcantly out-\nperform NVIDIA FasterTransformer in terms of both latency\nand throughput: 36.9× throughput improvement at the same\nlevel of latency.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0124"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0124"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q04",
+      "doc_id": "url:orca-osdi22",
+      "question": "What system did the authors implement based on iteration-level scheduling and selective batching?",
+      "answer_reference": "ORCA, a distributed serving system scalable to models with hundreds of billions of parameters.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we have implemented a distributed serving system\ncalled ORCA, with additional designs for scalability to models\nwith hundreds of billions of parameters.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q05",
+      "doc_id": "url:orca-osdi22",
+      "question": "Which applications does the introduction cite as motivating language generation serving?",
+      "answer_reference": "Chatbot, summarization, code generation, and caption generation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "Language generation tasks are becoming increasingly\nparamount to many types of applications, such as chatbot [9,\n52], summarization [41,45,54], code generation [13], and cap-\ntion generation [65,66].",
+          "chunk_ids": [
+            "url:orca-osdi22::c0125"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0125"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q06",
+      "doc_id": "url:orca-osdi22",
+      "question": "What parallelization strategies does Orca adopt for large Transformer models?",
+      "answer_reference": "Intra-layer and inter-layer model parallelism from training systems.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "ORCA adopts parallelization strategies including intra-layer\nand inter-layer model parallelism, which were originally de-\nveloped by training systems [55, 58] for Transformer models.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0126"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0126"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q07",
+      "doc_id": "url:orca-osdi22",
+      "question": "How does iteration-level scheduling differ from canonical request-level scheduling when forming a batch?",
+      "answer_reference": "It can issue a batch where each request has processed a different number of tokens so far.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Challenges and Proposed Solutions",
+          "quote": "Unlike the canonical request-level scheduling, the proposed\nscheduling can issue a batch of requests where each request\nhas so far processed a different number of tokens.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0010"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q08",
+      "doc_id": "url:orca-osdi22",
+      "question": "What does selective batching need to be aware of?",
+      "answer_reference": "The different characteristics of Transformer operations when choosing what to batch.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Challenges and Proposed Solutions",
+          "quote": "Selective batching is aware of the different characteristics",
+          "chunk_ids": [
+            "url:orca-osdi22::c0041"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0041"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q09",
+      "doc_id": "url:orca-osdi22",
+      "question": "Where does the Orca endpoint place newly arrived inference requests?",
+      "answer_reference": "In the request pool.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4 ORCA Design",
+          "quote": "The endpoint puts newly arrived requests in the request pool",
+          "chunk_ids": [
+            "url:orca-osdi22::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q10",
+      "doc_id": "url:orca-osdi22",
+      "question": "What primarily determines Orca’s GPU memory usage?",
+      "answer_reference": "n_slots (number of K/V slots).",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4 ORCA Design",
+          "quote": "ORCA’s GPU memory usage mostly depends on n_slots.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0056"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0056"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q11",
+      "doc_id": "url:orca-osdi22",
+      "question": "By how much can the Orca engine outperform FasterTransformer in the evaluation discussion?",
+      "answer_reference": "By up to 47%.",
+      "relevant_anchors": [
+        {
+          "page": 12,
+          "section": "6 Evaluation",
+          "quote": "ORCA engine outperforms FasterTransformer by up to 47%.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0073"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0073"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q12",
+      "doc_id": "url:orca-osdi22",
+      "question": "What hardware environment is used for Orca’s evaluation?",
+      "answer_reference": "Azure ND96asr A100 v4 VMs with 8× 40-GB A100 GPUs over NVLink.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "6 Evaluation",
+          "quote": "We run our evaluation on Azure ND96asr\nA100 v4 VMs, each equipped with 8 NVIDIA 40-GB A100\nGPUs connected over NVLink.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0064"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0064"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q13",
+      "doc_id": "url:orca-osdi22",
+      "question": "What two techniques does the conclusion say achieve low latency and high throughput for Transformer generative serving?",
+      "answer_reference": "Iteration-level scheduling with selective batching.",
+      "relevant_anchors": [
+        {
+          "page": 15,
+          "section": "8 Conclusion",
+          "quote": "We present iteration-level scheduling with selective batch-\ning, a novel approach that achieves low latency and high\nthroughput for serving Transformer-based generative mod-\nels.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0089"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0089"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "orca_q14",
+      "doc_id": "url:orca-osdi22",
+      "question": "What is iteration-level scheduling, and what headline GPT-3 175B throughput gain vs FasterTransformer does the abstract report?",
+      "answer_reference": "Schedule one model iteration at a time; 36.9× throughput at the same latency.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we propose iteration-level scheduling, a new\nscheduling mechanism that schedules execution at the gran-\nularity of iteration (instead of request) where the scheduler\ninvokes the execution engine to run only a single iteration of\nthe model on the batch.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0123"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "ORCA can signiﬁcantly out-\nperform NVIDIA FasterTransformer in terms of both latency\nand throughput: 36.9× throughput improvement at the same\nlevel of latency.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0124"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0123",
+        "url:orca-osdi22::c0124"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": "May collapse to one chunk after remap — prefer cross-section if needed."
+    },
+    {
+      "question_id": "orca_q15",
+      "doc_id": "url:orca-osdi22",
+      "question": "Where are new requests placed, and what primarily drives Orca GPU memory usage?",
+      "answer_reference": "New requests go in the request pool; memory usage mostly depends on n_slots.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4 ORCA Design",
+          "quote": "The endpoint puts newly arrived requests in the request pool",
+          "chunk_ids": [
+            "url:orca-osdi22::c0030"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "4 ORCA Design",
+          "quote": "ORCA’s GPU memory usage mostly depends on n_slots.",
+          "chunk_ids": [
+            "url:orca-osdi22::c0056"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:orca-osdi22::c0030",
+        "url:orca-osdi22::c0056"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T18:30:00Z",
+      "notes": null
+    }
+  ]
+}
