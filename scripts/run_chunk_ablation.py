@@ -1,4 +1,4 @@
-"""Step 5 chunk ablation: index 2–3 strategies, remap gold quotes, compare @k.
+"""Step 5 chunk ablation: index several strategies, remap gold quotes, compare @k.
 
 Same embed model + gold set; only ChunkConfig changes. Classic Recall/Precision@k
 + MRR are the primary gate; RAGAS is skipped by default (secondary).
@@ -34,14 +34,28 @@ from rag.ingest.embed import MissingOpenAIKeyError, require_openai_api_key
 from rag.ingest.index_pipeline import run_index
 from rag.models.chunk import ChunkConfig, ChunkStrategy
 
-# Default ablation grid (one lever per variant vs baseline):
-# A baseline recursive size/overlap
-# B section-aware (strategy lever), same size/overlap
-# C recursive smaller chunks (size lever)
+# Expanded ablation grid (Phase 1 — no semantic/late-chunk embedding splits).
+# Sources informing the grid: LangChain recursive default; ACL'25 Findings
+# (semantic chunking not consistently worth the cost); structure/section
+# packing for scientific PDFs; ~10–20% overlap vs 0; smaller ~1k-char packs
+# approximating ~256-token literature sweeps.
 DEFAULT_STRATEGIES: list[ChunkConfig] = [
+    # A — locked candidate / Step 4 baseline
     ChunkConfig(strategy=ChunkStrategy.recursive, chunk_size=2800, overlap=350),
+    # B — section-aware (heading lever), same size/overlap
     ChunkConfig(strategy=ChunkStrategy.section_aware, chunk_size=2800, overlap=350),
+    # C — recursive mid size
     ChunkConfig(strategy=ChunkStrategy.recursive, chunk_size=1600, overlap=200),
+    # D — fixed window sanity check (same size/overlap as A)
+    ChunkConfig(strategy=ChunkStrategy.fixed, chunk_size=2800, overlap=350),
+    # E — smaller recursive (~literature 256-token region in chars)
+    ChunkConfig(strategy=ChunkStrategy.recursive, chunk_size=1000, overlap=150),
+    # F — overlap lever: same size as A, zero overlap
+    ChunkConfig(strategy=ChunkStrategy.recursive, chunk_size=2800, overlap=0),
+    # G — paragraph packing (blank-line merge; no sliding overlap)
+    ChunkConfig(strategy=ChunkStrategy.paragraph, chunk_size=2800, overlap=0),
+    # H — section-aware + smaller + no overlap (structure-first PDF advice)
+    ChunkConfig(strategy=ChunkStrategy.section_aware, chunk_size=1600, overlap=0),
 ]
 
 
@@ -329,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
         "--strategies-json",
         type=Path,
         default=None,
-        help="Optional JSON list of ChunkConfig dicts (else built-in 3-strategy grid)",
+        help="Optional JSON list of ChunkConfig dicts (else built-in expanded grid)",
     )
     p.add_argument("--no-persist", action="store_true")
     args = p.parse_args(argv)

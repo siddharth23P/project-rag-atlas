@@ -12,14 +12,16 @@ class ChunkStrategy(str, Enum):
     fixed = "fixed"
     recursive = "recursive"
     section_aware = "section_aware"
+    # Merge on blank lines (paragraph pack); no embedding-time semantic split.
+    paragraph = "paragraph"
 
 
 class ChunkConfig(BaseModel):
-    """Tunable chunking knobs. Step 5 locked default: recursive_v1_c2800_o350_std."""
+    """Tunable chunking knobs. Step 5 locked default: recursive_v1_c1000_o150_std."""
 
     strategy: ChunkStrategy = ChunkStrategy.recursive
-    chunk_size: int = Field(default=2800, ge=64, description="Splitter unit size (chars).")
-    overlap: int = Field(default=350, ge=0, description="Overlap in same units as chunk_size.")
+    chunk_size: int = Field(default=1000, ge=64, description="Splitter unit size (chars).")
+    overlap: int = Field(default=150, ge=0, description="Overlap in same units as chunk_size.")
     separators: list[str] = Field(
         default_factory=lambda: ["\n\n", "\n", ". ", " "],
     )
