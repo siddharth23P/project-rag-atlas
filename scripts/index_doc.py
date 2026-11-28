@@ -1,0 +1,65 @@
+"""Index one DocumentMeta PDF into Qdrant (chunk → embed → upsert).
+
+Usage:
+  python -m scripts.index_doc --doc-id arxiv:1706.03762
+  python -m scripts.index_doc --doc-id arxiv:1706.03762 --chunk-size 2800 --overlap 350
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from rag.ingest.index_pipeline import run_index
+from rag.models.chunk import ChunkConfig, ChunkStrategy
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Chunk + embed + upsert one doc into Qdrant")
+    p.add_argument("--doc-id", default="arxiv:1706.03762")
+    p.add_argument(
+        "--strategy",
+        default="recursive",
+        choices=[s.value for s in ChunkStrategy],
+    )
+    p.add_argument("--chunk-size", type=int, default=2800)
+    p.add_argument("--overlap", type=int, default=350)
+    p.add_argument("--min-chunk-chars", type=int, default=40)
+    args = p.parse_args(argv)
+
+    config = ChunkConfig(
+        strategy=ChunkStrategy(args.strategy),
+        chunk_size=args.chunk_size,
+        overlap=args.overlap,
+        min_chunk_chars=args.min_chunk_chars,
+    )
+    print(f"Indexing {args.doc_id} with {config.strategy_id()} …")
+    result = run_index(args.doc_id, config=config)
+    summary = {
+        "doc_id": result.doc_id,
+        "chunk_strategy_id": result.chunk_strategy_id,
+        "chunk_count": result.chunk_count,
+        "points_upserted": result.points_upserted,
+        "collection_points": result.collection_points,
+        "meta_path": str(result.meta_path),
+        "blocked": result.blocked,
+    }
+    print(json.dumps(summary, indent=2))
+    if result.blocked:
+        print(
+            "\nBLOCKED: OPENAI_API_KEY missing — full path implemented; "
+            "no vectors were faked. Set the key and re-run to upsert/search.",
+            file=sys.stderr,
+        )
+        return 2
+    print("Index OK")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

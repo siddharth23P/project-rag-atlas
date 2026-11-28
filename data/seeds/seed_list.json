@@ -1,0 +1,14 @@
+{
+  "schema_version": "v1",
+  "description": "Curated Phase 1 seed list — no open crawl. Step 1 locks on Attention.",
+  "papers": [
+    {
+      "doc_id": "arxiv:1706.03762",
+      "arxiv_id": "1706.03762",
+      "title": "Attention Is All You Need",
+      "bucket": "foundations_transformers",
+      "priority": 1,
+      "status": "step1_target"
+    }
+  ]
+}

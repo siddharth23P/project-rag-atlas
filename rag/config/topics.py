@@ -1,0 +1,33 @@
+"""Controlled topics vocabulary for DocumentMeta.v1 filters.
+
+Extend only by editing this module — never free-text LLM topics into filters
+without normalizing against TOPICS.
+"""
+
+from __future__ import annotations
+
+TOPICS: frozenset[str] = frozenset(
+    {
+        "transformers",
+        "attention",
+        "llm",
+        "lora",
+        "qlora",
+        "ssm",
+        "mamba",
+        "agents",
+        "tool-use",
+        "memory",
+        "rag",
+        "long-context",
+        "eval",
+    }
+)
+
+
+def normalize_topics(raw: list[str] | None) -> list[str]:
+    """Keep only vocab members; preserve stable sorted order."""
+    if not raw:
+        return []
+    kept = {t.strip().lower() for t in raw if t and t.strip().lower() in TOPICS}
+    return sorted(kept)

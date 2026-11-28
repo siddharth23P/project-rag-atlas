@@ -1,0 +1,200 @@
+"""Qdrant collection ensure, upsert, and filtered search."""
+
+from __future__ import annotations
+
+import hashlib
+import uuid
+from typing import Any
+
+from qdrant_client import QdrantClient
+from qdrant_client.http import models as qm
+
+from rag.config import get_settings
+from rag.models.chunk import Chunk
+
+# Same indexes as scripts/smoke_step0.py — keep in sync.
+PAYLOAD_INDEXES: list[tuple[str, qm.PayloadSchemaType]] = [
+    ("doc_id", qm.PayloadSchemaType.KEYWORD),
+    ("topics", qm.PayloadSchemaType.KEYWORD),
+    ("paper_type", qm.PayloadSchemaType.KEYWORD),
+    ("chunk_strategy_id", qm.PayloadSchemaType.KEYWORD),
+    ("published_date", qm.PayloadSchemaType.DATETIME),
+    ("embed_model", qm.PayloadSchemaType.KEYWORD),
+]
+
+VECTOR_NAME = "dense"
+
+
+def get_qdrant_client() -> QdrantClient:
+    settings = get_settings()
+    return QdrantClient(
+        url=settings.qdrant_url,
+        api_key=settings.qdrant_api_key or None,
+        timeout=60,
+        check_compatibility=False,
+    )
+
+
+def ensure_collection(
+    client: QdrantClient | None = None,
+    *,
+    name: str | None = None,
+    dim: int | None = None,
+) -> str:
+    """Create dense collection + payload indexes if missing. Returns status string."""
+    settings = get_settings()
+    client = client or get_qdrant_client()
+    name = name or settings.qdrant_collection
+    dim = dim or settings.embedding_dim
+
+    existing = {c.name for c in client.get_collections().collections}
+    if name in existing:
+        return f"exists:{name}"
+
+    client.create_collection(
+        collection_name=name,
+        vectors_config={
+            VECTOR_NAME: qm.VectorParams(size=dim, distance=qm.Distance.COSINE),
+        },
+    )
+    for field_name, schema in PAYLOAD_INDEXES:
+        client.create_payload_index(
+            collection_name=name,
+            field_name=field_name,
+            field_schema=schema,
+        )
+    return f"created:{name}"
+
+
+def point_id_for(chunk_id: str) -> str:
+    """Stable UUID string from chunk_id (Qdrant accepts UUID or unsigned int)."""
+    digest = hashlib.sha1(chunk_id.encode("utf-8")).hexdigest()
+    return str(uuid.UUID(digest[:32]))
+
+
+def upsert_chunks(
+    chunks: list[Chunk],
+    vectors: list[list[float]],
+    *,
+    client: QdrantClient | None = None,
+    collection: str | None = None,
+) -> int:
+    """Upsert chunk points. Returns number of points written."""
+    if len(chunks) != len(vectors):
+        raise ValueError("chunks/vectors length mismatch")
+    settings = get_settings()
+    client = client or get_qdrant_client()
+    collection = collection or settings.qdrant_collection
+    ensure_collection(client, name=collection, dim=len(vectors[0]) if vectors else None)
+
+    points = [
+        qm.PointStruct(
+            id=point_id_for(ch.chunk_id),
+            vector={VECTOR_NAME: vec},
+            payload=ch.payload(),
+        )
+        for ch, vec in zip(chunks, vectors, strict=True)
+    ]
+    # Batch upsert
+    batch = 64
+    for i in range(0, len(points), batch):
+        client.upsert(collection_name=collection, points=points[i : i + batch])
+    return len(points)
+
+
+def build_filter(
+    *,
+    doc_id: str | None = None,
+    topics: list[str] | None = None,
+    paper_type: str | None = None,
+    chunk_strategy_id: str | None = None,
+    embed_model: str | None = None,
+) -> qm.Filter | None:
+    must: list[qm.FieldCondition] = []
+    if doc_id:
+        must.append(qm.FieldCondition(key="doc_id", match=qm.MatchValue(value=doc_id)))
+    if topics:
+        # MatchAny: payload keyword list contains any of these
+        must.append(qm.FieldCondition(key="topics", match=qm.MatchAny(any=topics)))
+    if paper_type:
+        must.append(
+            qm.FieldCondition(key="paper_type", match=qm.MatchValue(value=paper_type))
+        )
+    if chunk_strategy_id:
+        must.append(
+            qm.FieldCondition(
+                key="chunk_strategy_id", match=qm.MatchValue(value=chunk_strategy_id)
+            )
+        )
+    if embed_model:
+        must.append(
+            qm.FieldCondition(key="embed_model", match=qm.MatchValue(value=embed_model))
+        )
+    if not must:
+        return None
+    return qm.Filter(must=must)
+
+
+def search_chunks(
+    query_vector: list[float],
+    *,
+    k: int = 5,
+    doc_id: str | None = None,
+    topics: list[str] | None = None,
+    paper_type: str | None = None,
+    chunk_strategy_id: str | None = None,
+    embed_model: str | None = None,
+    client: QdrantClient | None = None,
+    collection: str | None = None,
+    exact: bool = True,
+) -> list[dict[str, Any]]:
+    """Dense search with optional payload filters. Returns score + payload dicts."""
+    settings = get_settings()
+    client = client or get_qdrant_client()
+    collection = collection or settings.qdrant_collection
+    qfilter = build_filter(
+        doc_id=doc_id,
+        topics=topics,
+        paper_type=paper_type,
+        chunk_strategy_id=chunk_strategy_id,
+        embed_model=embed_model,
+    )
+    # qdrant-client 1.13: query_points preferred; search still works.
+    results = client.query_points(
+        collection_name=collection,
+        query=query_vector,
+        using=VECTOR_NAME,
+        query_filter=qfilter,
+        limit=k,
+        with_payload=True,
+        search_params=qm.SearchParams(exact=exact) if exact else None,
+    )
+    out: list[dict[str, Any]] = []
+    for hit in results.points:
+        payload = dict(hit.payload or {})
+        out.append(
+            {
+                "id": str(hit.id),
+                "score": hit.score,
+                "chunk_id": payload.get("chunk_id"),
+                "doc_id": payload.get("doc_id"),
+                "ordinal": payload.get("ordinal"),
+                "title": payload.get("title"),
+                "topics": payload.get("topics"),
+                "chunk_strategy_id": payload.get("chunk_strategy_id"),
+                "text_preview": (payload.get("text") or "")[:240],
+                "payload": payload,
+            }
+        )
+    return out
+
+
+def collection_point_count(
+    client: QdrantClient | None = None,
+    collection: str | None = None,
+) -> int:
+    settings = get_settings()
+    client = client or get_qdrant_client()
+    collection = collection or settings.qdrant_collection
+    info = client.get_collection(collection)
+    return int(info.points_count or 0)
