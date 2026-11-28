@@ -23,6 +23,13 @@ def test_langgraph_hosts_allowlisted() -> None:
     assert host_allowed("https://docs.langchain.com/oss/python/langgraph/overview.md")
 
 
+def test_langchain_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.langchain.com/oss/python/langchain/overview.md")
+    assert url_host_allowed("https://python.langchain.com/docs/")
+    assert host_allowed("https://docs.langchain.com/oss/python/langchain/agents.md")
+    assert url_host_allowed("https://foo.langchain.com/docs/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"

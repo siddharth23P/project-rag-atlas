@@ -95,6 +95,16 @@
       "priority": 2,
       "status": "in_progress",
       "seed_pages": 7
+    },
+    {
+      "doc_id": "url:langchain-python-docs",
+      "source": "url",
+      "title": "LangChain Python documentation (core + RAG seed)",
+      "primary_url": "https://python.langchain.com/docs/",
+      "bucket": "libraries_docs",
+      "priority": 3,
+      "status": "in_progress",
+      "seed_pages": 10
     }
   ]
 }

@@ -71,7 +71,36 @@ LANGGRAPH_DOCS = UrlSeedSpec(
 )
 
 
+# Primary entry: https://python.langchain.com/docs/ (redirects to docs.langchain.com).
+# Coherent core + RAG cluster only — never expand via link crawl.
+LANGCHAIN_PYTHON_DOCS = UrlSeedSpec(
+    slug="langchain-python-docs",
+    title="LangChain Python documentation (core + RAG seed)",
+    source_url="https://python.langchain.com/docs/",
+    seed_urls=(
+        "https://docs.langchain.com/oss/python/langchain/overview.md",
+        "https://docs.langchain.com/oss/python/langchain/install.md",
+        "https://docs.langchain.com/oss/python/langchain/philosophy.md",
+        "https://docs.langchain.com/oss/python/langchain/agents.md",
+        "https://docs.langchain.com/oss/python/langchain/tools.md",
+        "https://docs.langchain.com/oss/python/langchain/short-term-memory.md",
+        "https://docs.langchain.com/oss/python/langchain/long-term-memory.md",
+        "https://docs.langchain.com/oss/python/langchain/knowledge-base.md",
+        "https://docs.langchain.com/oss/python/langchain/chunking.md",
+        "https://docs.langchain.com/oss/python/langchain/retrieval-optimization.md",
+    ),
+    topics=("agents", "llm", "rag", "tool-use"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official LangChain Python docs seed: create_agent harness, tools, memory, "
+        "and RAG tutorials (semantic search, chunking, retrieval optimization)."
+    ),
+    authors=("LangChain",),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
+    LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
 }
