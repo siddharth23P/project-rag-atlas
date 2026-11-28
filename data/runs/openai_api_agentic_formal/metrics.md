@@ -1,18 +1,21 @@
-# OpenAI API docs formal @k — BLOCKED
+# OpenAI API docs formal @k (agentic_v1_c1000_o0_std)
 
-**doc_id:** `url:openai-api-docs`  
-**strategy:** `agentic_v1_c1000_o0_std` (714 locked chunks; integrity OK)  
-**gate:** approved gold 15/15
+- doc_id: `url:openai-api-docs`
+- run_id: `20261128T153732Z_url_openai-api-docs_agentic_v1_c1000_o0_std`
+- n_questions: 15 (approved-only)
+- collection_points: 714
+- note: natural-chunk rematch only (no coverage carve); from-lock index after credits restored
 
-## Status
+| k | Recall@k | Precision@k | MRR@k |
+|---|----------|-------------|-------|
+| 3 | 0.667 | 0.222 | 0.489 |
+| 5 | 0.933 | 0.187 | 0.556 |
+| 10 | 0.967 | 0.100 | 0.565 |
 
-Formal Recall@k / Precision@k / MRR@k and RAGAS **not run**: OpenAI API returned **429 no credits** for both chat (agentic split fell back to recursive) and embeddings. Vectors are never faked.
+## RAGAS (secondary)
 
-Re-run when credits are available:
-
-```bash
-python -m scripts.index_doc --doc-id url:openai-api-docs --from-lock
-python -m scripts.run_eval --doc-id url:openai-api-docs
-```
-
-Artifacts: lock under `data/eval/locks/agentic_v1_c1000_o0_std_url_openai-api-docs.chunks.json`.
+- context_recall: 1.000
+- context_precision: 0.690
+- faithfulness: 0.989
+- answer_relevancy: 0.938
+- judge: gpt-4.1-mini (n_scored=15, n_errors=7)
