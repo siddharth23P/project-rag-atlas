@@ -24,7 +24,7 @@ load_dotenv()
 from rag.config import get_settings
 from rag.ingest.embed import MissingOpenAIKeyError, openai_key_env_report
 from rag.ingest.index_pipeline import run_index
-from rag.models.chunk import ChunkConfig
+from rag.models.chunk import ChunkConfig, ChunkStrategy
 from rag.retrieve.qdrant_ops import ensure_collection, get_qdrant_client
 from rag.retrieve.search import retrieve
 
@@ -33,7 +33,10 @@ DOC_ID = "arxiv:1706.03762"
 
 def main() -> int:
     settings = get_settings()
-    config = ChunkConfig()  # recursive baseline
+    # Cheap path for smoke (locked prod default is agentic — needs chat at split).
+    config = ChunkConfig(
+        strategy=ChunkStrategy.recursive, chunk_size=1000, overlap=150
+    )
     strategy_id = config.strategy_id()
     print(f"Step 2 smoke — doc={DOC_ID} strategy={strategy_id}")
     print(f"Qdrant → {settings.qdrant_url}  collection={settings.qdrant_collection}")

@@ -14,14 +14,16 @@ class ChunkStrategy(str, Enum):
     section_aware = "section_aware"
     # Merge on blank lines (paragraph pack); no embedding-time semantic split.
     paragraph = "paragraph"
+    # LLM decides coherent splits (section-scoped smart/agentic chunking).
+    agentic = "agentic"
 
 
 class ChunkConfig(BaseModel):
-    """Tunable chunking knobs. Step 5 locked default: recursive_v1_c1000_o150_std."""
+    """Tunable chunking knobs. Step 5 locked default: agentic_v1_c1000_o0_std."""
 
-    strategy: ChunkStrategy = ChunkStrategy.recursive
+    strategy: ChunkStrategy = ChunkStrategy.agentic
     chunk_size: int = Field(default=1000, ge=64, description="Splitter unit size (chars).")
-    overlap: int = Field(default=150, ge=0, description="Overlap in same units as chunk_size.")
+    overlap: int = Field(default=0, ge=0, description="Overlap in same units as chunk_size.")
     separators: list[str] = Field(
         default_factory=lambda: ["\n\n", "\n", ". ", " "],
     )
