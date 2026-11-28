@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         default=False,
         help=(
             "Re-embed/replace even when shared Qdrant already has points for "
-            "this doc_id (default: skip to avoid duplicate embeds)."
+            "this doc_id + chunk_strategy_id + embed_model (default: skip)."
         ),
     )
     args = p.parse_args(argv)

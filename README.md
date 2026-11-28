@@ -25,7 +25,7 @@ cp .env.example .env
 
 `.env.example` ships local-only Langfuse init keys (`pk-lf-local-smoke` / `sk-lf-local-smoke`) that match `docker-compose` bootstrap. Rotate before any shared host.
 
-**Qdrant (important for Cloud Agents):** production / parallel agents **must** set `QDRANT_URL` (and optional `QDRANT_API_KEY`) to the **shared** remote Qdrant via Cursor secrets — do not invent a host, and do not rely on a fresh local compose DB. Shared collection is `research_chunks_v1`. Local `http://localhost:6333` is for solo laptop Step 0 only. See [`docs/shared-qdrant.md`](docs/shared-qdrant.md). `index_doc` skips re-embed when that `doc_id` already has points unless you pass `--force`.
+**Qdrant (important for Cloud Agents):** production / parallel agents **must** set `QDRANT_URL` (and optional `QDRANT_API_KEY`) to the **shared** remote Qdrant via Cursor secrets — do not invent a host, and do not rely on a fresh local compose DB. Shared collection is `research_chunks_v1`. Local `http://localhost:6333` is for solo laptop Step 0 only. See [`docs/shared-qdrant.md`](docs/shared-qdrant.md). `index_doc` skips re-embed when that `doc_id` + `chunk_strategy_id` + `embed_model` already has points unless you pass `--force`.
 
 ### 2. Docker (Qdrant + Langfuse) — solo laptop
 

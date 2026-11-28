@@ -103,13 +103,17 @@ def run_index(
     chunk count meets ``OPENAI_BATCH_MIN_ITEMS`` — prefer for multi-doc
     ``--from-lock`` Wave E indexing; keep sync for interactive smoke.
 
-    ``force=False`` (default): if the shared collection already has any points for
-    ``doc_id``, skip chunk/embed/upsert so parallel agents do not re-embed.
-    Pass ``force=True`` / ``--force`` to replace.
+    ``force=False`` (default): if the shared collection already has points for
+    this ``doc_id`` + ``chunk_strategy_id`` + ``embed_model``, skip
+    chunk/embed/upsert so parallel agents do not re-embed. Scoped like
+    ``replace_doc_points`` (hard rule 6) so another strategy's leftovers cannot
+    block a correct ``--from-lock`` agentic index. Pass ``force=True`` / ``--force``
+    to replace.
     """
     settings = get_settings()
     config = config or ChunkConfig()
     strategy_id = config.strategy_id()
+    embed_model = settings.openai_embedding_model
     meta = load_meta(doc_id)
     source = source_path_for(doc_id)
     if not source.exists():
@@ -119,20 +123,26 @@ def run_index(
         "run_type": "ingest",
         "doc_id": doc_id,
         "chunk_strategy_id": strategy_id,
-        "embed_model": settings.openai_embedding_model,
+        "embed_model": embed_model,
         "use_locked_chunks": use_locked_chunks,
         "force": force,
     }
 
-    # Shared Qdrant: skip re-embed when this doc_id is already present.
+    # Shared Qdrant: skip re-embed when this doc+strategy+embed already present.
     if not force:
         client = get_qdrant_client()
         ensure_collection(client)
-        existing = collection_point_count(client, doc_id=doc_id)
+        existing = collection_point_count(
+            client,
+            doc_id=doc_id,
+            chunk_strategy_id=strategy_id,
+            embed_model=embed_model,
+        )
         if existing > 0:
             total = collection_point_count(client)
             reason = (
-                f"skip: collection already has {existing} point(s) for doc_id={doc_id}; "
+                f"skip: collection already has {existing} point(s) for "
+                f"doc_id={doc_id} strategy={strategy_id} embed_model={embed_model}; "
                 "pass --force to re-embed/replace"
             )
             return IndexResult(

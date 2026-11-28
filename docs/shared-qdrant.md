@@ -24,7 +24,7 @@ Local `docker compose` Qdrant (`http://localhost:6333`) is for **solo laptop** S
 
 ## Skip re-embed
 
-`python -m scripts.index_doc …` checks whether `research_chunks_v1` already has points for that `doc_id`. If yes, it **skips** chunk/embed/upsert (exit 0, `skipped: true`) so a second agent does not re-pay for vectors.
+`python -m scripts.index_doc …` checks whether `research_chunks_v1` already has points for that **`doc_id` + `chunk_strategy_id` + `embed_model`** (same scope as strategy-scoped replace). If yes, it **skips** chunk/embed/upsert (exit 0, `skipped: true`) so a second agent does not re-pay for vectors. Points for another strategy on the same doc do **not** trigger skip — ablation / `--from-lock` agentic can still upsert.
 
 Re-index / replace intentionally:
 
