@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API + Qdrant done (source=url).",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI + Qdrant + FastAPI (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -135,6 +135,16 @@
       "priority": 6,
       "status": "done",
       "seed_pages": 8
+    },
+    {
+      "doc_id": "url:fastapi-docs",
+      "source": "url",
+      "title": "FastAPI Documentation (official)",
+      "primary_url": "https://fastapi.tiangolo.com/",
+      "bucket": "libraries_docs",
+      "priority": 7,
+      "status": "done",
+      "seed_pages": 10
     }
   ]
 }

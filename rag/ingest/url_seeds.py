@@ -182,6 +182,35 @@ QDRANT_DOCS = UrlSeedSpec(
 )
 
 
+# Primary: https://fastapi.tiangolo.com/
+# Tutorial + features cluster only — never expand via link crawl.
+FASTAPI_DOCS = UrlSeedSpec(
+    slug="fastapi-docs",
+    title="FastAPI Documentation (official)",
+    source_url="https://fastapi.tiangolo.com/",
+    seed_urls=(
+        "https://fastapi.tiangolo.com/",
+        "https://fastapi.tiangolo.com/features/",
+        "https://fastapi.tiangolo.com/tutorial/",
+        "https://fastapi.tiangolo.com/tutorial/first-steps/",
+        "https://fastapi.tiangolo.com/tutorial/path-params/",
+        "https://fastapi.tiangolo.com/tutorial/query-params/",
+        "https://fastapi.tiangolo.com/tutorial/body/",
+        "https://fastapi.tiangolo.com/tutorial/dependencies/",
+        "https://fastapi.tiangolo.com/async/",
+        "https://fastapi.tiangolo.com/tutorial/security/",
+    ),
+    topics=("validation", "llm"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official FastAPI documentation: high-performance Python web APIs, "
+        "features overview, tutorial (first steps, path/query/body, dependencies), "
+        "async concurrency, and security overview."
+    ),
+    authors=("Sebastián Ramírez", "FastAPI contributors"),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -189,4 +218,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     RAGAS_DOCS.slug: RAGAS_DOCS,
     OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
     QDRANT_DOCS.slug: QDRANT_DOCS,
+    FASTAPI_DOCS.slug: FASTAPI_DOCS,
 }

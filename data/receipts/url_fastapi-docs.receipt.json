@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:fastapi-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://fastapi.tiangolo.com/",
+  "pdf_path": "data/raw/url_fastapi-docs.txt",
+  "pdf_sha256": "762816a6a6ce3ad8aebb7369037a635130e58cf273cb1644226f6d0aae2dea51",
+  "byte_size": 102293,
+  "fetched_at": "2026-11-28T16:04:40.554651Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://fastapi.tiangolo.com/",
+    "https://fastapi.tiangolo.com/features/",
+    "https://fastapi.tiangolo.com/tutorial/",
+    "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "https://fastapi.tiangolo.com/tutorial/path-params/",
+    "https://fastapi.tiangolo.com/tutorial/query-params/",
+    "https://fastapi.tiangolo.com/tutorial/body/",
+    "https://fastapi.tiangolo.com/tutorial/dependencies/",
+    "https://fastapi.tiangolo.com/async/",
+    "https://fastapi.tiangolo.com/tutorial/security/"
+  ]
+}
