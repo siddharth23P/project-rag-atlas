@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import pytest
 
 from rag.eval.integrity import (
@@ -20,7 +22,6 @@ from rag.models.eval_case import (
     QuestionType,
     RelevantAnchor,
 )
-
 
 DOC = "arxiv:1706.03762"
 SID = "recursive_v1_c2800_o350_std"
@@ -260,3 +261,93 @@ def test_schema_also_rejects_empty_and_single_chunk_multi_hop() -> None:
             ],
             question_type=QuestionType.multi_hop_within_doc,
         )
+
+
+def test_schema_rejects_relevant_chunk_id_mismatch() -> None:
+    with pytest.raises(ValueError, match="relevant_chunk_ids must equal"):
+        EvalCase(
+            question_id="x",
+            doc_id=DOC,
+            question="?",
+            answer_reference="a",
+            relevant_anchors=[
+                RelevantAnchor(page=1, quote="q", chunk_ids=[f"{DOC}::c0000"])
+            ],
+            question_type=QuestionType.factual,
+            relevant_chunk_ids=[f"{DOC}::c0000", f"{DOC}::c0001"],
+        )
+
+
+def test_schema_rejects_approved_missing_page_or_quote() -> None:
+    approved_at = datetime(2026, 11, 28, tzinfo=UTC)
+    with pytest.raises(ValueError, match="approved anchors require page \\+ quote"):
+        EvalCase(
+            question_id="x",
+            doc_id=DOC,
+            question="?",
+            answer_reference="a",
+            relevant_anchors=[
+                RelevantAnchor(quote="has quote no page", chunk_ids=[f"{DOC}::c0000"])
+            ],
+            question_type=QuestionType.factual,
+            human_approved=True,
+            approved_by="tester",
+            approved_at=approved_at,
+        )
+    with pytest.raises(ValueError, match="approved anchors require page \\+ quote"):
+        EvalCase(
+            question_id="x",
+            doc_id=DOC,
+            question="?",
+            answer_reference="a",
+            relevant_anchors=[
+                RelevantAnchor(page=1, quote="  ", chunk_ids=[f"{DOC}::c0000"])
+            ],
+            question_type=QuestionType.factual,
+            human_approved=True,
+            approved_by="tester",
+            approved_at=approved_at,
+        )
+
+
+def test_integrity_rejects_chunk_id_inconsistency() -> None:
+    real = _chunk(f"{DOC}::c0000", "the transformer based solely on attention")
+    case = _case(
+        chunk_ids=[real.chunk_id],
+        relevant_chunk_ids=[real.chunk_id, f"{DOC}::c0001"],
+        quote="transformer based solely",
+    )
+    report = _report()
+    check_case_against_chunks(case, {real.chunk_id: real}, report)
+    codes = {i.code for i in report.issues if i.level == "error"}
+    assert "chunk_id_inconsistency" in codes
+
+
+def test_integrity_rejects_approved_missing_page_and_quote() -> None:
+    real = _chunk(f"{DOC}::c0000", "attention mechanisms only")
+    case = EvalCase.model_construct(
+        question_id="t_appr",
+        doc_id=DOC,
+        question="probe?",
+        answer_reference="probe",
+        relevant_anchors=[
+            RelevantAnchor.model_construct(
+                page=None,
+                section="Abstract",
+                quote="",
+                chunk_ids=[real.chunk_id],
+            )
+        ],
+        question_type=QuestionType.factual,
+        difficulty=Difficulty.easy,
+        relevant_chunk_ids=[real.chunk_id],
+        human_approved=True,
+        approved_by="tester",
+        approved_at=None,
+        notes=None,
+    )
+    report = _report()
+    check_case_against_chunks(case, {real.chunk_id: real}, report)
+    codes = {i.code for i in report.issues if i.level == "error"}
+    assert "approved_missing_page" in codes
+    assert "approved_missing_quote" in codes

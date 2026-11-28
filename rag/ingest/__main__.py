@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 
 from rag.ingest.pipeline import run_ingest, run_ingest_langgraph
 from rag.models.document_meta import PaperType

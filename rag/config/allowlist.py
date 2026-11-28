@@ -11,8 +11,6 @@ ALLOWED_PDF_HOSTS: frozenset[str] = frozenset(
         "export.arxiv.org",
         "www.arxiv.org",
         # CDN / mirrors commonly used by arXiv redirects
-        "arxiv.org",
-        "export.arxiv.org",
         "cfcdn.arxiv.org",
         "ar5iv.labs.arxiv.org",
     }
