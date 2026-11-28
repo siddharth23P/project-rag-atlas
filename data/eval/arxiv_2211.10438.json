@@ -1,0 +1,378 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2211.10438",
+  "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=17, llm_fallback=0); coverage carves where windows omitted gold spans; formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "sq_q01",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What is SmoothQuant as proposed in this paper?",
+      "answer_reference": "A training-free, accuracy-preserving, general-purpose post-training quantization (PTQ) solution enabling 8-bit weight and 8-bit activation (W8A8) quantization for LLMs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose SmoothQuant, a training-free, accuracy-preserving, and general- purpose post-training quantization (PTQ) solution to enable 8-bit weight, 8-bit activation (W8A8) quantization for LLMs.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0087"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0087"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q02",
+      "doc_id": "arxiv:2211.10438",
+      "question": "How does SmoothQuant smooth activation outliers according to the abstract?",
+      "answer_reference": "By offline migrating quantization difficulty from activations to weights with a mathematically equivalent transformation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "SmoothQuant smooths the activation outliers by offline migrating the quantization difficulty from activations to weights with a mathemati- cally equivalent transformation.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0087"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0087"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q03",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What speedup and memory reduction does SmoothQuant demonstrate for LLMs?",
+      "answer_reference": "Up to 1.56× speedup and 2× memory reduction with negligible accuracy loss.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We demonstrate up to 1.56× speedup and 2× memory reduction for LLMs with negligible loss in accuracy.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0088"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0088"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q04",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What serving milestone for a 530B LLM does SmoothQuant enable?",
+      "answer_reference": "Serving a 530B LLM within a single node.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "SmoothQuant enables serving 530B LLM within a single node.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q05",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What memory and throughput benefits does INT8 weight-and-activation quantization provide versus FP16?",
+      "answer_reference": "Halves GPU memory usage and nearly doubles matrix-multiplication throughput versus FP16.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "INT8 quantization of weights and activations can halve the GPU memory usage and nearly double the throughput of matrix multiplications compared to FP16.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0004"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q06",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What activation phenomenon emerges when scaling LLMs beyond 6.7B parameters?",
+      "answer_reference": "Systematic large-magnitude outliers in activations, causing large quantization errors and accuracy degradation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "When we scale up LLMs beyond 6.7B parameters, systematic outliers with large magnitude will emerge in activations (Dettmers et al., 2022), leading to large quantization errors and accuracy degradation.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0005"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q07",
+      "doc_id": "arxiv:2211.10438",
+      "question": "How does LLM.int8() address activation outliers, and what practical drawback does the paper note?",
+      "answer_reference": "It uses mixed-precision decomposition (outliers in FP16, other activations in INT8), but that decomposition is hard to implement efficiently on hardware accelerators.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "LLM.int8() (Dettmers et al., 2022) addresses that accuracy issue by further introducing a mixed-precision decomposition (i.e., it keeps outliers in FP16 and uses INT8 for the other activations).",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0005"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q08",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What mathematically equivalent transformation does SmoothQuant propose to make models quantization-friendly?",
+      "answer_reference": "A per-channel scaling transformation that smooths magnitude across channels.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "SmoothQuant proposes a mathematically equivalent per-channel scaling transformation that significantly smooths the magnitude across the channels, making the model quantization-friendly.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0007"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q09",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What FasterTransformer speedup and memory result does SmoothQuant report versus FP16?",
+      "answer_reference": "Up to 1.56× speedup and halved memory usage versus FP16 when integrated into FasterTransformer.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We inte- grate SmoothQuant into FasterTransformer, the state-of-the- art transformer serving framework, achieving up to 1.56× speedup and halving the memory usage compared with FP16.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0089"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0089"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q10",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What is the goal when choosing the per-channel smoothing factor s?",
+      "answer_reference": "Choose s so that ˆX = Xdiag(s)−1 is easy to quantize.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 SmoothQuant",
+          "quote": "We aim to choose a per-channel smoothing factor s such that ˆX = Xdiag(s)−1 is easy to quantize.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0020"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0020"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q11",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What hyper-parameter controls how much quantization difficulty SmoothQuant migrates from activations to weights?",
+      "answer_reference": "Migration strength α.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 SmoothQuant",
+          "quote": "Here we introduce a hyper-parameter, migration strength α, to control how much difficulty we want to migrate from activation to weights, using the following equation:",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0022"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q12",
+      "doc_id": "arxiv:2211.10438",
+      "question": "What α value does the paper find well-balanced for most OPT and BLOOM models?",
+      "answer_reference": "α = 0.5 evenly splits quantization difficulty, especially with the same quantizer for weights and activations.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 SmoothQuant",
+          "quote": "α = 0.5 is a well-balanced point to evenly split the quan- tization difficulty, especially when we are using the same quantizer for weights and activations (e.g., per-tensor, static quantization).",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0090"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0090"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q13",
+      "doc_id": "arxiv:2211.10438",
+      "question": "Why is W8A8 needed for inference speedup, and how does SmoothQuant avoid runtime overhead when applying the smoothing factor?",
+      "answer_reference": "Both weights and activations must be INT8 to use INT8 GEMM kernels; the smoothing factor can be fused into previous layers’ parameters offline without an extra scaling kernel.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Preliminaries",
+          "quote": "to speed up the inference, we need to quantize both weights and activations into INT8 (i.e., W8A8) to utilize the integer kernels (e.g., INT8 GEMM)",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0013"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "3 SmoothQuant",
+          "quote": "we can easily fuse the smoothing factor into previous layers’ parameters offline, which doe not incur kernel call overhead from an extra scaling.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0091"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0013",
+        "arxiv:2211.10438::c0091"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sq_q14",
+      "doc_id": "arxiv:2211.10438",
+      "question": "Does SmoothQuant preserve OPT-175B accuracy under INT8 quantization, and what serving GPU reduction does it claim versus FP16?",
+      "answer_reference": "Yes — it matches FP16 accuracy on all evaluation datasets across schemes; it can serve OPT-175B with half the GPUs versus FP16 while faster, and a 530B model on one 8-GPU node.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "5.2 Accurate Quantization",
+          "quote": "SmoothQuant can match the FP16 accuracy on all evaluation datasets with all quantization schemes.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0033"
+          ]
+        },
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "SmoothQuant allows serving large mod- els like OPT-175B using only half number of GPUs com- pared to FP16 while being faster, and enabling the serving of a 530B model within one 8-GPU node.",
+          "chunk_ids": [
+            "arxiv:2211.10438::c0092"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2211.10438::c0033",
+        "arxiv:2211.10438::c0092"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    }
+  ]
+}
