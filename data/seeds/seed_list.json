@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -112,6 +112,14 @@
       "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
       "bucket": "quantization",
       "priority": 14,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2310.10383",
+      "arxiv_id": "2310.10383",
+      "title": "Privacy in Large Language Models: Attacks, Defenses and Future Directions",
+      "bucket": "security_privacy",
+      "priority": 15,
       "status": "done"
     }
   ],
