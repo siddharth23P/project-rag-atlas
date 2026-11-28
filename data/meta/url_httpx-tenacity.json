@@ -1,0 +1,28 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:httpx-tenacity",
+  "title": "httpx + tenacity (PyPI / GitHub README docs)",
+  "authors": [
+    "Encode OSS",
+    "Julien Danjou",
+    "tenacity contributors"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://pypi.org/project/httpx/",
+  "abstract": "Bounded PyPI + GitHub README seed for httpx (HTTP client) and tenacity (retry library): package metadata, READMEs, httpx quickstart/async/API/exceptions docs, and tenacity index + API reference.",
+  "topics": [
+    "agents",
+    "llm",
+    "tool-use"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "d7715174152230bb465e6c0cb863cae7c6e284f1dfcc04358d7c7bc4d460b055",
+  "ingested_at": "2026-11-28T17:44:32.881815Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

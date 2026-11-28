@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:httpx-tenacity",
+  "title": "httpx + tenacity (PyPI / GitHub README docs)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL-verified quotes from allowlisted PyPI JSON + GitHub README/docs seeds (source=url). Remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Natural-chunk rematch only (no coverage carve).",
+  "questions": [
+    {
+      "question_id": "ht_q01",
+      "doc_id": "url:httpx-tenacity",
+      "question": "How does the PyPI summary describe httpx in one line?",
+      "answer_reference": "The next generation HTTP client.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 httpx",
+          "quote": "The next generation HTTP client.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q02",
+      "doc_id": "url:httpx-tenacity",
+      "question": "What protocols and API styles does the httpx README say HTTPX supports?",
+      "answer_reference": "HTTP/1.1 and HTTP/2, with both sync and async APIs, plus an integrated command line client.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 readme",
+          "quote": "HTTPX is a fully featured HTTP client library for Python 3. It includes **an integrated command line client**, has support for both **HTTP/1.1 and HTTP/2**, and provides both **sync and async APIs**.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q03",
+      "doc_id": "url:httpx-tenacity",
+      "question": "In the QuickStart, what does a simple httpx.get against httpbin return?",
+      "answer_reference": "A Response with status 200 OK.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 quickstart",
+          "quote": ">>> r = httpx.get('https://httpbin.org/get')\n>>> r\n<Response [200 OK]>",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0050"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q04",
+      "doc_id": "url:httpx-tenacity",
+      "question": "How do you make an HTTP POST with form data using httpx?",
+      "answer_reference": "Call httpx.post with a data dict, e.g. data={'key': 'value'}.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 quickstart",
+          "quote": ">>> r = httpx.post('https://httpbin.org/post', data={'key': 'value'})",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0051"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0051"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q05",
+      "doc_id": "url:httpx-tenacity",
+      "question": "Which keyword do you use to include URL query parameters in an httpx request?",
+      "answer_reference": "The params keyword.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 quickstart › Passing Parameters in URLs",
+          "quote": "To include URL query parameters in the request, use the `params` keyword:",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0052"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0052"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q06",
+      "doc_id": "url:httpx-tenacity",
+      "question": "How does the QuickStart introduce JSON response content?",
+      "answer_reference": "Often Web API responses will be encoded as JSON.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 quickstart › JSON Response Content",
+          "quote": "Often Web API responses will be encoded as JSON.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0055"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0055"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q07",
+      "doc_id": "url:httpx-tenacity",
+      "question": "How can non-text response bodies be accessed in httpx?",
+      "answer_reference": "As bytes via the binary response content (r.content).",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 quickstart › Binary Response Content",
+          "quote": "The response content can also be accessed as bytes, for non-text responses:",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0054"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0054"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q08",
+      "doc_id": "url:httpx-tenacity",
+      "question": "What concurrency model does HTTPX offer beyond its default synchronous API?",
+      "answer_reference": "An async client option for more efficient concurrency than multi-threading.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 async",
+          "quote": "HTTPX offers a standard synchronous API by default, but also gives you\nthe option of an async client if you need it.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0085"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0085"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q09",
+      "doc_id": "url:httpx-tenacity",
+      "question": "Which client class is required to make asynchronous HTTPX requests?",
+      "answer_reference": "AsyncClient.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 async › Making Async requests",
+          "quote": "To make asynchronous requests, you'll need an `AsyncClient`.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0086"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q10",
+      "doc_id": "url:httpx-tenacity",
+      "question": "Why does the Developer Interface recommend using a Client instead of helper functions for more than a few requests?",
+      "answer_reference": "A Client enables HTTP/2 and connection pooling for more efficient long-lived connections.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 api › Helper Functions",
+          "quote": "Using a `Client` will\n    enable HTTP/2 and connection pooling for more efficient and\n    long-lived connections.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0105"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0105"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q11",
+      "doc_id": "url:httpx-tenacity",
+      "question": "What does the HTTPX exceptions page document?",
+      "answer_reference": "Exceptions that may be raised when using HTTPX.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 exceptions",
+          "quote": "This page lists exceptions that may be raised when using HTTPX.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0126"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0126"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q12",
+      "doc_id": "url:httpx-tenacity",
+      "question": "How does the PyPI summary describe tenacity?",
+      "answer_reference": "Retry code until it succeeds.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 tenacity",
+          "quote": "Retry code until it succeeds",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0131"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0131"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q13",
+      "doc_id": "url:httpx-tenacity",
+      "question": "What license and purpose does the tenacity index document claim?",
+      "answer_reference": "Apache 2.0 licensed general-purpose retrying library to add retry behavior to almost anything.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 index",
+          "quote": "Tenacity is an Apache 2.0 licensed general-purpose retrying library, written in\nPython, to simplify the task of adding retry behavior to just about anything.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0133"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0133"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q14",
+      "doc_id": "url:httpx-tenacity",
+      "question": "How do you stop tenacity after a fixed number of attempts?",
+      "answer_reference": "Use @retry(stop=stop_after_attempt(7)) (or another attempt count).",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 index › Basic Retry",
+          "quote": "@retry(stop=stop_after_attempt(7))",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0140"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0140"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ht_q15",
+      "doc_id": "url:httpx-tenacity",
+      "question": "How do HTTPX async requests and tenacity attempt limits relate when building a resilient async HTTP caller?",
+      "answer_reference": "Use AsyncClient for async HTTPX calls and stop_after_attempt to bound tenacity retries.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 async › Making Async requests",
+          "quote": "To make asynchronous requests, you'll need an `AsyncClient`.",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0086"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "9 index › Basic Retry",
+          "quote": "@retry(stop=stop_after_attempt(7))",
+          "chunk_ids": [
+            "url:httpx-tenacity::c0140"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:httpx-tenacity::c0086",
+        "url:httpx-tenacity::c0140"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T17:30:00Z",
+      "notes": null
+    }
+  ]
+}

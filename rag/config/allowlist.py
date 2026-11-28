@@ -37,6 +37,12 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "www.huggingface.co",
         "docs.vllm.ai",
         "fastapi.tiangolo.com",
+        # Batch 3D — PyPI + GitHub README sources (httpx / tenacity)
+        "pypi.org",
+        "www.pypi.org",
+        "raw.githubusercontent.com",
+        "github.com",
+        "www.github.com",
     }
 )
 
@@ -72,6 +78,12 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".vllm.ai"):
         return True
+    if host.endswith(".pypi.org"):
+        return True
+    if host.endswith(".githubusercontent.com"):
+        return True
+    if host.endswith(".github.com"):
+        return True
     return False
 
 
@@ -95,5 +107,11 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".huggingface.co"):
         return True
     if host.endswith(".vllm.ai"):
+        return True
+    if host.endswith(".pypi.org"):
+        return True
+    if host.endswith(".githubusercontent.com"):
+        return True
+    if host.endswith(".github.com"):
         return True
     return False

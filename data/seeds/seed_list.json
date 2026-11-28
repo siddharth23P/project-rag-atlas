@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API + Qdrant + FastAPI + HF Transformers + vLLM done (source=url).",
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API + Qdrant + FastAPI + HF Transformers + vLLM done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -163,6 +163,16 @@
       "primary_url": "https://docs.vllm.ai/",
       "bucket": "libraries_inference",
       "priority": 9,
+      "status": "done",
+      "seed_pages": 10
+    },
+    {
+      "doc_id": "url:httpx-tenacity",
+      "source": "url",
+      "title": "httpx + tenacity (PyPI / GitHub README docs)",
+      "primary_url": "https://pypi.org/project/httpx/",
+      "bucket": "libraries_docs",
+      "priority": 10,
       "status": "done",
       "seed_pages": 10
     }

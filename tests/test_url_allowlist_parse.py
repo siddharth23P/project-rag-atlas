@@ -82,6 +82,21 @@ def test_vllm_hosts_allowlisted() -> None:
     assert url_host_allowed("https://cdn.vllm.ai/anything")
 
 
+def test_httpx_tenacity_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://pypi.org/project/httpx/")
+    assert url_host_allowed("https://pypi.org/pypi/httpx/json")
+    assert url_host_allowed("https://pypi.org/pypi/tenacity/json")
+    assert url_host_allowed(
+        "https://raw.githubusercontent.com/encode/httpx/master/README.md"
+    )
+    assert url_host_allowed(
+        "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/index.rst"
+    )
+    assert host_allowed("https://github.com/encode/httpx")
+    assert url_host_allowed("https://github.com/jd/tenacity")
+    assert not url_host_allowed("https://evil.example/httpx/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -91,6 +106,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("fastapi-docs") == "url:fastapi-docs"
     assert doc_id_for_url_slug("hf-transformers") == "url:hf-transformers"
     assert doc_id_for_url_slug("vllm-docs") == "url:vllm-docs"
+    assert doc_id_for_url_slug("httpx-tenacity") == "url:httpx-tenacity"
 
 
 def test_html_to_text_starlight_snippet() -> None:

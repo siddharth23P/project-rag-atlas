@@ -269,6 +269,36 @@ VLLM_DOCS = UrlSeedSpec(
 )
 
 
+# Primary: PyPI + GitHub README/docs (Batch 3D extras).
+# PyPI project HTML is JS-walled — use /pypi/<pkg>/json description + raw GitHub.
+# Never expand via link crawl.
+HTTPX_TENACITY_DOCS = UrlSeedSpec(
+    slug="httpx-tenacity",
+    title="httpx + tenacity (PyPI / GitHub README docs)",
+    source_url="https://pypi.org/project/httpx/",
+    seed_urls=(
+        "https://pypi.org/pypi/httpx/json",
+        "https://raw.githubusercontent.com/encode/httpx/master/README.md",
+        "https://raw.githubusercontent.com/encode/httpx/master/docs/index.md",
+        "https://raw.githubusercontent.com/encode/httpx/master/docs/quickstart.md",
+        "https://raw.githubusercontent.com/encode/httpx/master/docs/async.md",
+        "https://raw.githubusercontent.com/encode/httpx/master/docs/api.md",
+        "https://raw.githubusercontent.com/encode/httpx/master/docs/exceptions.md",
+        "https://pypi.org/pypi/tenacity/json",
+        "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/index.rst",
+        "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/api.rst",
+    ),
+    topics=("llm", "agents", "tool-use"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Bounded PyPI + GitHub README seed for httpx (HTTP client) and tenacity "
+        "(retry library): package metadata, READMEs, httpx quickstart/async/API/"
+        "exceptions docs, and tenacity index + API reference."
+    ),
+    authors=("Encode OSS", "Julien Danjou", "tenacity contributors"),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -279,4 +309,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     FASTAPI_DOCS.slug: FASTAPI_DOCS,
     HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
     VLLM_DOCS.slug: VLLM_DOCS,
+    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
 }
