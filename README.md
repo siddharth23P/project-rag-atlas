@@ -76,6 +76,12 @@ python -m scripts.ingest_url --slug ragas-docs
 python -m scripts.validate_eval --doc-id url:ragas-docs
 python -m scripts.index_doc --doc-id url:ragas-docs --from-lock
 python -m scripts.run_eval --doc-id url:ragas-docs
+
+# OpenAI API example:
+python -m scripts.ingest_url --slug openai-api-docs
+python -m scripts.validate_eval --doc-id url:openai-api-docs
+python -m scripts.index_doc --doc-id url:openai-api-docs --from-lock
+python -m scripts.run_eval --doc-id url:openai-api-docs
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.

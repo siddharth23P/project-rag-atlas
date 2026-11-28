@@ -39,10 +39,19 @@ def test_ragas_hosts_allowlisted() -> None:
     assert host_allowed("https://docs.ragas.io/en/stable/getstarted/rag_eval/")
 
 
+def test_openai_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://platform.openai.com/docs/")
+    assert url_host_allowed("https://developers.openai.com/api/docs/quickstart")
+    assert host_allowed("https://developers.openai.com/api/docs/guides/embeddings")
+    assert url_host_allowed("https://foo.openai.com/docs/")
+    assert not url_host_allowed("https://evil.example/openai/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("ragas-docs") == "url:ragas-docs"
+    assert doc_id_for_url_slug("openai-api-docs") == "url:openai-api-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

@@ -126,9 +126,38 @@ RAGAS_DOCS = UrlSeedSpec(
 )
 
 
+# Primary: https://platform.openai.com/docs/ (redirects to developers.openai.com).
+# Chat / embeddings / Decisions-adjacent guides only — never expand via link crawl.
+OPENAI_API_DOCS = UrlSeedSpec(
+    slug="openai-api-docs",
+    title="OpenAI API Platform Documentation",
+    source_url="https://platform.openai.com/docs/",
+    seed_urls=(
+        "https://platform.openai.com/docs/",
+        "https://developers.openai.com/api/docs/quickstart",
+        "https://developers.openai.com/api/docs/guides/text",
+        "https://developers.openai.com/api/docs/guides/embeddings",
+        "https://developers.openai.com/api/docs/guides/reasoning",
+        "https://developers.openai.com/api/docs/guides/tools",
+        "https://developers.openai.com/api/docs/guides/prompt-engineering",
+        "https://developers.openai.com/api/docs/models",
+        "https://developers.openai.com/api/reference/resources/chat",
+        "https://developers.openai.com/api/reference/resources/embeddings",
+    ),
+    topics=("llm", "rag", "agents", "tool-use"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official OpenAI API platform docs: quickstart, text generation, embeddings, "
+        "reasoning, tools, prompt engineering, models, and Chat/Embeddings API reference."
+    ),
+    authors=("OpenAI",),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
     LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
     RAGAS_DOCS.slug: RAGAS_DOCS,
+    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
 }

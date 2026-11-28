@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:openai-api-docs",
+  "title": "OpenAI API Platform Documentation",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL-verified quotes from allowlisted OpenAI API docs seeds (source=url). Remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Agentic windows used recursive fallback (OpenAI 429 no credits); strategy id remains agentic_v1_c1000_o0_std. Natural-chunk rematch only (no coverage carve).",
+  "questions": [
+    {
+      "question_id": "oai_q01",
+      "doc_id": "url:openai-api-docs",
+      "question": "How does the OpenAI API platform docs introduce the developer quickstart?",
+      "answer_reference": "Make your first API request in minutes and learn the basics of the OpenAI platform.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 api › API Platform › Developer quickstart",
+          "quote": "Make your first API request in minutes. Learn the basics of the OpenAI platform.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q02",
+      "doc_id": "url:openai-api-docs",
+      "question": "What interface does the OpenAI API provide according to the quickstart?",
+      "answer_reference": "A consistent interface to state-of-the-art AI models.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 docs › Developer quickstart",
+          "quote": "The OpenAI API provides a consistent interface to state-of-the-art AI models",
+          "chunk_ids": [
+            "url:openai-api-docs::c0010"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q03",
+      "doc_id": "url:openai-api-docs",
+      "question": "What should you create before securely accessing the OpenAI API?",
+      "answer_reference": "An API key in the dashboard.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 docs › Create and export an API key",
+          "quote": "Before you begin, create an API key in the dashboard, which you’ll use to securely access the API.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0011"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q04",
+      "doc_id": "url:openai-api-docs",
+      "question": "How do OpenAI SDKs obtain the API key by default?",
+      "answer_reference": "They automatically read it from the system environment.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 docs › Install the OpenAI SDK and Run an API Call",
+          "quote": "Each OpenAI SDK automatically reads your API key from the system environment.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q05",
+      "doc_id": "url:openai-api-docs",
+      "question": "What kinds of text responses can OpenAI models generate from a prompt?",
+      "answer_reference": "Almost any kind—like code, mathematical equations, structured JSON data, or human-like prose.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 guides › Text generation",
+          "quote": "With the OpenAI API, you can use a large language model to generate text from a prompt, as you might using ChatGPT. Models can generate almost any kind of text response—like code, mathematical equations, structured JSON data, or human-like prose.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0074"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0074"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q06",
+      "doc_id": "url:openai-api-docs",
+      "question": "Which API does the text-generation guide recommend for direct model requests?",
+      "answer_reference": "The Responses API.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 guides › Text generation",
+          "quote": "Use the Responses API for direct model requests like this text-generation call.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0074"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0074"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q07",
+      "doc_id": "url:openai-api-docs",
+      "question": "What do OpenAI’s text embeddings measure?",
+      "answer_reference": "The relatedness of text strings.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 guides › Vector embeddings",
+          "quote": "OpenAI’s text embeddings measure the relatedness of text strings.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0099"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0099"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q08",
+      "doc_id": "url:openai-api-docs",
+      "question": "How are embeddings commonly used for search?",
+      "answer_reference": "Results are ranked by relevance to a query string.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 guides › Vector embeddings",
+          "quote": "Search (where results are ranked by relevance to a query string)",
+          "chunk_ids": [
+            "url:openai-api-docs::c0099"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0099"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q09",
+      "doc_id": "url:openai-api-docs",
+      "question": "Which new embedding models does the embeddings guide highlight as most performant?",
+      "answer_reference": "text-embedding-3-small and text-embedding-3-large.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 guides › Vector embeddings",
+          "quote": "text-embedding-3-small and text-embedding-3-large, our newest and most performant embedding models, are now available.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0098"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0098"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q10",
+      "doc_id": "url:openai-api-docs",
+      "question": "Which model does the reasoning guide recommend starting with for most workloads?",
+      "answer_reference": "gpt-6.2-astra.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 guides › Reasoning models",
+          "quote": "Start with gpt-6.2-astra for most reasoning workloads.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0319"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0319"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q11",
+      "doc_id": "url:openai-api-docs",
+      "question": "Why do reasoning models work better with the Responses API than Chat Completions?",
+      "answer_reference": "Responses gives improved model intelligence and performance while Chat Completions remains supported.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 guides › Reasoning models",
+          "quote": "Reasoning models work better with the Responses API. While the Chat Completions API is still supported, you’ll get improved model intelligence and performance by using Responses.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0319"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0319"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q12",
+      "doc_id": "url:openai-api-docs",
+      "question": "How can tools extend the model’s capabilities in the Responses API?",
+      "answer_reference": "Use tools like remote MCP servers or web search.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 guides › Using tools",
+          "quote": "Use tools like remote MCP servers or web search to extend the model's capabilities.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0426"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0426"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q13",
+      "doc_id": "url:openai-api-docs",
+      "question": "What does the Chat Completions API return given a list of conversation messages?",
+      "answer_reference": "A response from the model.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 Chat › Chat",
+          "quote": "Given a list of messages comprising a conversation, the model will return a response.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0535"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0535"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q14",
+      "doc_id": "url:openai-api-docs",
+      "question": "What does the Embeddings API return for a given input?",
+      "answer_reference": "A vector representation easily consumed by machine learning models and algorithms.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "10 Embeddings › Embeddings",
+          "quote": "Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0712"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0712"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "oai_q15",
+      "doc_id": "url:openai-api-docs",
+      "question": "Across the text-generation and reasoning guides, when should you prefer the Responses API over Chat Completions?",
+      "answer_reference": "Use Responses for direct text-generation requests; reasoning models also get better intelligence/performance via Responses while Chat Completions remains supported.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 guides › Text generation",
+          "quote": "Use the Responses API for direct model requests like this text-generation call.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0074"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "5 guides › Reasoning models",
+          "quote": "Reasoning models work better with the Responses API. While the Chat Completions API is still supported, you’ll get improved model intelligence and performance by using Responses.",
+          "chunk_ids": [
+            "url:openai-api-docs::c0319"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:openai-api-docs::c0074",
+        "url:openai-api-docs::c0319"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    }
+  ]
+}

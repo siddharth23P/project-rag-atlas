@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:openai-api-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://platform.openai.com/docs/",
+  "pdf_path": "data/raw/url_openai-api-docs.txt",
+  "pdf_sha256": "90d1be4d9b5f9b5186e4a58f9eeec4c153086e32325bb2d656bb72c06cb063c3",
+  "byte_size": 529492,
+  "fetched_at": "2026-11-28T15:30:24.972261Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://platform.openai.com/docs/",
+    "https://developers.openai.com/api/docs/quickstart",
+    "https://developers.openai.com/api/docs/guides/text",
+    "https://developers.openai.com/api/docs/guides/embeddings",
+    "https://developers.openai.com/api/docs/guides/reasoning",
+    "https://developers.openai.com/api/docs/guides/tools",
+    "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "https://developers.openai.com/api/docs/models",
+    "https://developers.openai.com/api/reference/resources/chat",
+    "https://developers.openai.com/api/reference/resources/embeddings"
+  ]
+}
