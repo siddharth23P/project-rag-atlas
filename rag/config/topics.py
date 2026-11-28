@@ -13,6 +13,7 @@ TOPICS: frozenset[str] = frozenset(
         "llm",
         "lora",
         "qlora",
+        "quantization",
         "ssm",
         "mamba",
         "agents",

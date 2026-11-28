@@ -1,0 +1,1598 @@
+[
+  {
+    "chunk_id": "arxiv:2210.17323::c0000",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 0,
+    "text": "[Section: Preamble › Abstract]\nPublished as a conference paper at ICLR 2023\nGPTQ: ACCURATE POST-TRAINING QUANTIZATION\nFOR GENERATIVE PRE-TRAINED TRANSFORMERS\nElias Frantar∗\nIST Austria\nSaleh Ashkboos\nETH Zurich\nTorsten Hoeﬂer\nETH Zurich\nDan Alistarh\nIST Austria & NeuralMagic",
+    "section_path": "Preamble › Abstract",
+    "token_estimate": 88,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0001",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 1,
+    "text": "[Section: Preamble › Abstract]\nGenerative Pre-trained Transformer models, known as GPT or OPT, set themselves apart through breakthrough performance across complex language modelling tasks, but also by their extremely high computational and storage costs. Specifically, due to their massive size, even inference for large, highly-accurate GPT models may require multiple performant GPUs, which limits the usability of such models. While there is emerging work on relieving this pressure via model compression, the applicability and performance of existing compression techniques is limited by the scale and complexity of GPT models. In this paper, we address this challenge, and propose GPTQ, a new one-shot weight quantization method based on approximate second-order information, that is both highly-accurate and highly-efficient",
+    "section_path": "Preamble › Abstract",
+    "token_estimate": 155,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0002",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 2,
+    "text": "[Section: Preamble › Abstract]\n. Specifically, GPTQ can quantize GPT models with 175 billion parameters in approximately four GPU hours, reducing the bitwidth down to 3 or 4 bits per weight, with negligible accuracy degradation relative to the uncompressed baseline. Our method more than doubles the compression gains relative to previously-proposed one-shot quantization methods, preserving accuracy, allowing us for the first time to execute an 175 billion-parameter model inside a single GPU for generative inference. Moreover, we also show that our method can still provide reasonable accuracy in the extreme quantization regime, in which weights are quantized to 2-bit or even ternary quantization levels. We show experimentally that these improvements can be leveraged for end-to-end inference speedups over FP16, of around 3.25x when using high-end GPUs (NVIDIA A100) and 4.5x when using more cost-effective ones (NVIDIA A6000). The implementation is available at https://github.com/IST-DASLab/gptq.",
+    "section_path": "Preamble › Abstract",
+    "token_estimate": 216,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0003",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 3,
+    "text": "[Section: 1 INTRODUCTION › Introduction and Challenges of Large Transformer Models]\nPre-trained generative models from the Transformer (Vaswani et al., 2017) family, commonly known as GPT or OPT (Radford et al., 2019; Brown et al., 2020; Zhang et al., 2022), have shown breakthrough performance for complex language modelling tasks, leading to massive academic and practical interest. One major obstacle to their usability is computational and storage cost, which ranks among the highest for known models. For instance, the best-performing model variants, e.g. GPT3-175B, have in the order of 175 billion parameters and require tens-to-hundreds of GPU years to train (Zhang et al., 2022). Even the simpler task of inferencing over a pre-trained model, which is our focus in this paper, is highly challenging: for instance, the parameters of GPT3-175B occupy 326GB (counting in multiples of 1024) of memory when stored in a compact float16 format",
+    "section_path": "1 INTRODUCTION › Introduction and Challenges of Large Transformer Models",
+    "token_estimate": 221,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0004",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 4,
+    "text": "[Section: 1 INTRODUCTION › Introduction and Challenges of Large Transformer Models]\n. This exceeds the capacity of even the highest-end single GPUs, and thus inference must be performed using more complex and expensive setups, such as multi-GPU deployments.",
+    "section_path": "1 INTRODUCTION › Introduction and Challenges of Large Transformer Models",
+    "token_estimate": 49,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0005",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 5,
+    "text": "[Section: 1 INTRODUCTION › Introduction and Challenges of Large Transformer Models]\nAlthough a standard approach to eliminating these overheads is model compression, e.g. (Hoefler et al., 2021; Gholami et al., 2021), surprisingly little is known about compressing such models for inference. One reason is that more complex methods for low-bitwidth quantization or model pruning usually require model retraining, which is extremely expensive for billion-parameter models. Alternatively, post-training methods (Nagel et al., 2020; Wang et al., 2020; Hubara et al., 2020; Nahshan et al., 2021), which compress the model in one shot, without retraining, would be very appealing. Unfortunately, the more accurate variants of such methods (Li et al., 2021; Hubara et al., 2021; Frantar et al., 2022) are complex and challenging to scale to billions of parameters (Yao et al., 2022)",
+    "section_path": "1 INTRODUCTION › Introduction and Challenges of Large Transformer Models",
+    "token_estimate": 211,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0006",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 6,
+    "text": "[Section: 1 INTRODUCTION › Introduction and Challenges of Large Transformer Models]\n. To date, only basic variants of round-to-nearest quantization (Yao et al., 2022; Dettmers et al., 2022) have been applied at the scale of GPT-175B; while this works well for low compression targets, e.g., 8-bit weights, they fail to preserve accuracy at higher rates. It therefore remains open whether one-shot post-training quantization to higher compression rates is generally-feasible.",
+    "section_path": "1 INTRODUCTION › Introduction and Challenges of Large Transformer Models",
+    "token_estimate": 110,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0007",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 7,
+    "text": "[Section: 1 INTRODUCTION › Contribution and Overview of GPTQ Method]\nContribution. In this paper, we present a new post-training quantization method, called GPTQ, which is efficient enough to execute on models with hundreds of billions of parameters in at most a few hours, and precise enough to compress such models to 3 or 4 bits per parameter without significant loss of accuracy. For illustration, GPTQ can quantize the largest publicly-available models, OPT-175B and BLOOM-176B, in approximately four GPU hours, with minimal increase in perplexity, known to be a very stringent accuracy metric.",
+    "section_path": "1 INTRODUCTION › Contribution and Overview of GPTQ Method",
+    "token_estimate": 131,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0008",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 8,
+    "text": "[Section: 1 INTRODUCTION › Contribution and Overview of GPTQ Method]\nFurther, we show that our model can also provide robust results in the extreme quantization regime, in which models are quantized to 2 bits per component, or even ternary values. On the practical side, we develop an execution harness which allows us to execute the resulting compressed models efficiently for generative tasks. Specifically, we are able to run the compressed OPT-175B model for the first time on a single NVIDIA A100 GPU, or using only two more cost-effective NVIDIA A6000 GPUs. We also implement bespoke GPU kernels which are able to leverage compression for faster memory loading, resulting in speedups of ≈ 3.25× when using A100 GPUs, and 4.5× when using A6000 GPUs.",
+    "section_path": "1 INTRODUCTION › Contribution and Overview of GPTQ Method",
+    "token_estimate": 167,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0009",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 9,
+    "text": "[Section: 1 INTRODUCTION › Contribution and Overview of GPTQ Method]\nTo our knowledge, we are the first to show that extremely accurate language models with hundreds of billions of parameters can be quantized to 3-4 bits/component: prior post-training methods only remain accurate at 8 bits (Yao et al., 2022; Dettmers et al., 2022), while prior training-based techniques have only tackled models that are smaller by one to two orders of magnitude (Wu et al., 2022). This high degree of compression may appear natural, as these networks are overparametrized; yet, as we discuss in our detailed analysis of results, compression induces non-trivial tradeoffs between the accuracy of the language modeling (perplexity), bit-width, and the size of the original model.",
+    "section_path": "1 INTRODUCTION › Contribution and Overview of GPTQ Method",
+    "token_estimate": 170,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0010",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 10,
+    "text": "[Section: 1 INTRODUCTION › Contribution and Overview of GPTQ Method]\nWe hope that our work will stimulate further research in this area, and can be a further step towards making these models available to a wider audience. In terms of limitations, our method currently does not provide speedups for the actual multiplications, due to the lack of hardware support for mixed-precision operands (e.g. FP16 x INT4) on mainstream architectures. Moreover, our current results do not include activation quantization, as they are not a significant bottleneck in our target scenarios; however, this can be supported using orthogonal techniques (Yao et al., 2022).",
+    "section_path": "1 INTRODUCTION › Contribution and Overview of GPTQ Method",
+    "token_estimate": 134,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0011",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 11,
+    "text": "[Section: 2 RELATED WORK › Quantization Methods Overview]\nQuantization methods fall broadly into two categories: quantization during training, and post-training methods. The former quantize models during typically extensive retraining and/or fine-tuning, using some approximate differentiation mechanism for the rounding operation (Gholami et al., 2021; Nagel et al., 2021). By contrast, post-training (“one-shot”) methods quantize a pre-trained model using modest resources, typically a few thousand data samples and a few hours of computation. Post-training approaches are particularly interesting for massive models, for which full model training or even finetuning can be expensive. We focus on this scenario here.",
+    "section_path": "2 RELATED WORK › Quantization Methods Overview",
+    "token_estimate": 141,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0012",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 12,
+    "text": "[Section: 2 RELATED WORK › Post-training Quantization Methods]\nPost-training Quantization. Most post-training methods have focused on vision models. Usually, accurate methods operate by quantizing either individual layers, or small blocks of consecutive layers. (See Section 3 for more details.) The AdaRound method (Nagel et al., 2020) computes a data-dependent rounding by annealing a penalty term, which encourages weights to move towards grid points corresponding to quantization levels. BitSplit (Wang et al., 2020) constructs quantized values bit-by-bit using a squared error objective on the residual error, while AdaQuant (Hubara et al., 2021) performs direct optimization based on straight-through estimates. BRECQ (Li et al., 2021) introduces Fisher information into the objective, and optimizes layers within a single residual block jointly",
+    "section_path": "2 RELATED WORK › Post-training Quantization Methods",
+    "token_estimate": 178,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0013",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 13,
+    "text": "[Section: 2 RELATED WORK › Post-training Quantization Methods]\n. Finally, Optimal Brain Quantization (OBQ) (Frantar et al., 2022) generalizes the classic Optimal Brain Surgeon (OBS) second-order weight pruning framework (Hassibi et al., 1993; Singh & Alistarh, 2020; Frantar et al., 2021) to apply to quantization. OBQ quantizes weights one-by-one, in order of quantization error, always adjusting the remaining weights. While these approaches can produce good results for models up to ≈ 100 million parameters in a few GPU hours, scaling them to networks orders of magnitude larger is challenging.",
+    "section_path": "2 RELATED WORK › Post-training Quantization Methods",
+    "token_estimate": 147,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0014",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 14,
+    "text": "[Section: 2 RELATED WORK › Large-model Quantization]\nLarge-model Quantization. With the recent open-source releases of language models like BLOOM (Laurenc¸on et al., 2022) or OPT-175B (Zhang et al., 2022), researchers have started to develop affordable methods for compressing such giant networks for inference. While all existing works—ZeroQuant (Yao et al., 2022), LLM.int8() (Dettmers et al., 2022), and nuQmm (Park et al., 2022)—carefully select quantization granularity, e.g., vector-wise, they ultimately just round weights to the nearest (RTN) quantization level, in order to maintain acceptable runtimes for very large models. ZeroQuant further proposes layer-wise knowledge distillation, similar to AdaQuant, but the largest model it can apply this approach to has only 1.3 billion parameters. At this scale, ZeroQuant already takes ≈ 3 hours of compute; GPTQ quantizes models 100× larger in ≈ 4 hours",
+    "section_path": "2 RELATED WORK › Large-model Quantization",
+    "token_estimate": 229,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0015",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 15,
+    "text": "[Section: 2 RELATED WORK › Large-model Quantization]\n. LLM.int8() observes that activation outliers in a few feature dimensions break the quantization of larger models, and proposes to fix this problem by keeping those dimensions in higher precision. Lastly, nuQmm develops efficient GPU kernels for a specific binary-coding based quantization scheme. Relative to this line of work, we show that a significantly more complex and accurate quantizer can be implemented efficiently at large model scale. Specifically, GPTQ more than doubles the amount of compression relative to these prior techniques, at similar accuracy.",
+    "section_path": "2 RELATED WORK › Large-model Quantization",
+    "token_estimate": 119,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0016",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 16,
+    "text": "[Section: 3 BACKGROUND › Layer-Wise Quantization]\nAt a high level, our method follows the structure of state-of-the-art post-training quantization methods (Nagel et al., 2020; Wang et al., 2020; Hubara et al., 2021; Frantar et al., 2022), by performing quantization layer-by-layer, solving a corresponding reconstruction problem for each layer. Concretely, let W𝓁 be the weights corresponding to a linear layer 𝓁 and let X𝓁 denote the layer input corresponding to a small set of m data points running through the network. Then, the objective is to ﬁnd a matrix of quantized weights ˆW which minimizes the squared error, relative to the full precision layer output. Formally, this can be restated as argmin ˆW ||WX −ˆWX||2 2. (1) Further, similar to (Nagel et al., 2020; Li et al., 2021; Frantar et al., 2022), we assume that the quantization grid for ˆW is ﬁxed before the process, and that individual weights can move freely as in (Hubara et al., 2021; Frantar et al., 2022).",
+    "section_path": "3 BACKGROUND › Layer-Wise Quantization",
+    "token_estimate": 274,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0017",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 17,
+    "text": "[Section: 3 BACKGROUND › Optimal Brain Quantization (OBQ) Method Overview]\nOur approach builds on the recently-proposed Optimal Brain Quanization (OBQ) method (Frantar et al., 2022) for solving the layer-wise quantization problem defined above, to which we perform a series of major modiﬁcations, which allow it to scale to large language models, providing more than three orders of magnitude computational speedup. To aid understanding, we ﬁrst brieﬂy summarize the original OBQ method. The OBQ method starts from the observation that Equation (1) can be written as the sum of the squared errors, over each row of W. Then, OBQ handles each row w independently, quantizing one weight at a time while always updating all not-yet-quantized weights, in order to compensate for the error incurred by quantizing a single weight",
+    "section_path": "3 BACKGROUND › Optimal Brain Quantization (OBQ) Method Overview",
+    "token_estimate": 189,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0018",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 18,
+    "text": "[Section: 3 BACKGROUND › Optimal Brain Quantization (OBQ) Method Overview]\n. Since the corresponding objective is a quadratic, whose Hessian is HF = 2XF X⊤ F , where F denotes the set of remaining full-precision weights, the greedy-optimal weight to quantize next, which we denote by wq , and the corresponding optimal update of all weights in F , denoted by δF , are given by the following formulas, where quant(w) rounds w to the nearest value on the quantization grid: wq = argminwq (quant(wq ) −wq )2 [H−1 F ]qq , δF = −wq − quant(wq ) [H−1 F ]qq · (H−1 F ):,q . (2) OBQ quantizes weights iteratively using these two equations, until all the weights of w are quantized.",
+    "section_path": "3 BACKGROUND › Optimal Brain Quantization (OBQ) Method Overview",
+    "token_estimate": 190,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0019",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 19,
+    "text": "[Section: 3 BACKGROUND › OBQ Computational Details and Limitations]\nThis is done efﬁciently, avoiding expensive full recomputations of H−1, by removing the qth row and column of H, which is necessary after quantizing wq , directly in the inverse via one step of Gaussian elimination. Namely, the updated inverse is given by the formula H−1 −q = ( H−1 − 1 [H−1]qq H−1 :,q H−1 q,: ) −p . (3) This method comes with a vectorized implementation, handling multiple rows of W in parallel. Eventually, the algorithm can achieve reasonable runtimes on medium-sized models: for instance, it can fully quantize the ResNet-50 model (25M parameters) in ≈ 1 hour on a single GPU, which is roughly in line with other post-training methods achieving state-of-the-art accuracy (Frantar et al., 2022). However, the fact that OBQ’s runtime for a drow ×dcol matrix W has cubic input dependency O(drow ·d3 col) means that applying it to models with billions of parameters is extremely expensive.",
+    "section_path": "3 BACKGROUND › OBQ Computational Details and Limitations",
+    "token_estimate": 244,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0020",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 20,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Step 1: Arbitrary Order Insight]\nStep 1: Arbitrary Order Insight. As explained in the previous section, OBQ quantizes weights in greedy order, i.e. it always picks the weight which currently incurs the least additional quantization error. Interestingly, we ﬁnd that, while this quite natural strategy does indeed seem to perform very well, its improvement over quantizing the weights in arbitrary order is generally small, in particular on large, heavily-parametrized layers. Most likely, this is because the slightly lower number of quantized weights with large individual error is balanced out by those weights being quantized towards the end of the process, when only few other unquantized weights that can be adjusted for compensation remain. As we will now discuss, this insight that any ﬁxed order may perform well, especially on large models, has interesting ramiﬁcations.\nInverse Layer Hessian\n(Cholesky Form)\ncomputed initially block i quantized recursively column-by-column\nWeight Matrix / Block\nunquantized weights",
+    "section_path": "4 THE GPTQ ALGORITHM › Step 1: Arbitrary Order Insight",
+    "token_estimate": 222,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0021",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 21,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Step 1: Arbitrary Order Insight]\nthat are updatedquantized weights\nFigure 2: GPTQ quantization procedure. Blocks\nof consecutive columns (bolded) are quantized at\na given step, using the inverse Hessian informa-\ntion stored in the Cholesky decomposition, and\nthe remaining weights (blue) are updated at the\nend of the step. The quantization procedure is\napplied recursively inside each block: the white\nmiddle column is currently being quantized.\nThe original OBQ method quantizes rows of W\nindependently, in a speciﬁc order deﬁned by the\ncorresponding errors. By contrast, we will aim\nto quantize the weights of all rows in the same\norder, and will show that this typically yields\nresults with a ﬁnal squared error that is simi-\nlar to the original solutions. As a consequence,\nthe set of unquantized weights F and similarly\nH−1 F is always the same for all rows (see Fig-\nure 2 for an illustration). In more detail, the lat-\nter is due to the fact that HF depends only on\nthe layer inputs XF , which are the same for all",
+    "section_path": "4 THE GPTQ ALGORITHM › Step 1: Arbitrary Order Insight",
+    "token_estimate": 265,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0022",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 22,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Step 1: Arbitrary Order Insight]\nrows, and not on any weights. Therefore, we\nhave to perform the update of H−1 F given by Equation (3) only dcol times, once per column,\nrather than drow·dcol times, once per weight. This\nreduces the overall runtime from O(drow ·d3 col)\nto O(max {drow ·d2 col,d3 col}), i.e., by a factor of\nmin {drow,dcol}. For larger models, this differ-\nence consists of several orders of magnitude.\nHowever, before this algorithm can actually be\napplied to very large models in practice, two ad-\nditional major problems need to be addressed.",
+    "section_path": "4 THE GPTQ ALGORITHM › Step 1: Arbitrary Order Insight",
+    "token_estimate": 161,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0023",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 23,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Step 2: Lazy Batch-Updates]\nStep 2: Lazy Batch-Updates. First, a direct implementation of the scheme described previously will not be fast in practice, because the algorithm has a relatively low compute-to-memory-access ratio. For example, Equation (3) needs to update all elements of a potentially huge matrix using just a",
+    "section_path": "4 THE GPTQ ALGORITHM › Step 2: Lazy Batch-Updates",
+    "token_estimate": 80,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0024",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 24,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › GPU Utilization and Lazy Batching]\nfew FLOPs for each entry. Such operations cannot properly utilize the massive compute capabilities of modern GPUs, and will be bottlenecked by the signiﬁcantly lower memory bandwidth. Fortunately, this problem can be resolved by the following observation: The ﬁnal rounding decisions for column i are only affected by updates performed on this very column, and so updates to later columns are irrelevant at this point in the process. This makes it possible to “lazily batch” updates together, thus achieving much better GPU utilization. Concretely, we apply the algorithm to B = 128 columns at a time, keeping updates contained to those columns and the corresponding B×B block of H−1 (see also Figure 2). Only once a block has been fully processed, we perform global updates of the entire H−1 and W matrices using the multi-weight versions of Equations (2) and (3) given below, with Q denoting a set of indices, and H−1 −Q denoting the inverse matrix with the corresponding rows and columns removed:",
+    "section_path": "4 THE GPTQ ALGORITHM › GPU Utilization and Lazy Batching",
+    "token_estimate": 236,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0025",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 25,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › GPU Utilization and Lazy Batching]\nδF = −(wQ − quant(wQ))([H−1 F ]QQ)−1(H−1 F ):,Q, (4)\nH−1 −Q = ( H−1 − H−1 :,Q([H−1]QQ)−1H−1 Q,: ) −Q . (5)\nAlthough this strategy does not reduce the theoretical amount of compute, it effectively addresses the memory-throughput bottleneck. This provides an order of magnitude speedup for very large models in practice, making it a critical component of our algorithm.",
+    "section_path": "4 THE GPTQ ALGORITHM › GPU Utilization and Lazy Batching",
+    "token_estimate": 135,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0026",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 26,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Cholesky Reformulation for Numerical Stability]\nStep 3: Cholesky Reformulation. The ﬁnal technical issue we have to address is given by numerical inaccuracies, which can become a major problem at the scale of existing models, especially when combined with the block updates discussed in the previous step. Speciﬁcally, it can occur that the matrix H−1 F becomes indeﬁnite, which we notice can cause the algorithm to aggressively update the remaining weights in incorrect directions, resulting in an arbitrarily-bad quantization of the corresponding layer. In practice, we observed that the probability of this happening increases with model size: concretely, it almost certainly occurs for at least a few layers on models that are larger than a few billion parameters. The main issue appears to be the repeated applications of Equation (5), which accumulate various numerical errors, especially through the additional matrix inversion.",
+    "section_path": "4 THE GPTQ ALGORITHM › Cholesky Reformulation for Numerical Stability",
+    "token_estimate": 196,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0027",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 27,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Cholesky Reformulation for Numerical Stability]\nFor smaller models, applying dampening, that is adding a small constant λ (we always choose 1% of the average diagonal value) to the diagonal elements of H appears to be sufﬁcient to avoid numerical issues. However, larger models require a more robust and general approach.",
+    "section_path": "4 THE GPTQ ALGORITHM › Cholesky Reformulation for Numerical Stability",
+    "token_estimate": 80,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0028",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 28,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Cholesky Reformulation for Numerical Stability]\nTo address this, we begin by noting that the only information required from H−1 Fq , where Fq denotes the set of unquantized weights when quantizing weight q, is row q, or more precisely, the elements in this row starting with the diagonal. The consequence is that we could precompute all of these rows using a more numerically-stable method without any signiﬁcant increase in memory consumption. Indeed, the row removal via (3) for our symmetric H−1 essentially corresponds to taking a Cholesky decomposition, except for the minor difference that the latter divides row q by ([H−1 Fq ]qq )1/2. Hence, we can leverage state-of-the-art Cholesky kernels to compute all information we will need from H−1 upfront. In combination with mild dampening, the resulting method is robust enough to execute on huge models without issues. As a bonus, using a well-optimized Cholesky kernel also yields further speedup. We detail all small changes necessary for the Cholesky version of the algorithm next.",
+    "section_path": "4 THE GPTQ ALGORITHM › Cholesky Reformulation for Numerical Stability",
+    "token_estimate": 242,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0029",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 29,
+    "text": "[Section: 4 THE GPTQ ALGORITHM › Full GPTQ Algorithm Pseudocode]\nThe Full Algorithm. Finally, we present the full pseudocode for GPTQ in Algorithm 1, including the optimizations discussed above.\nAlgorithm 1 Quantize W given inverse Hessian H−1 = (2XX⊤ + λI)−1 and blocksize B.\nQ ← 0drow×dcol // quantized output\nE ← 0drow×B // block quantization errors\nH−1 ← Cholesky(H−1)⊤ // Hessian inverse information\nfor i = 0, B, 2B, . . . do\nfor j = i, . . . , i + B − 1 do\nQ:,j ← quant(W:,j ) // quantize column\nE:,j−i ← (W:,j − Q:,j ) / [H−1]jj // quantization error\nW:,j:(i+B) ← W:,j:(i+B) − E:,j−i · H−1 j,j:(i+B) // update weights in block\nend for\nW:,(i+B): ← W:,(i+B): − E · H−1 i:(i+B),(i+B): // update all remaining weights\nend for",
+    "section_path": "4 THE GPTQ ALGORITHM › Full GPTQ Algorithm Pseudocode",
+    "token_estimate": 277,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0030",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 30,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Overview and Setup]\nOverview. We begin our experiments by validating the accuracy of GPTQ relative to other accurate-but-expensive quantizers, on smaller models, for which these methods provide reasonable runtimes. Next, we examine GPTQ’s runtime scaling for very large models. Then, we present 3- and 4-bit quantization results for the entire BLOOM and OPT model families, evaluated via perplexity on challenging language generation tasks. In addition, we show that our method is also stable for 2-bit quantization when the granularity is reduced to small blocks of consecutive weights. To complement this perplexity analysis, we also evaluate the resulting quantized models on a series of standard zero-shot tasks. Finally, we focus on the two largest (and interesting) openly-available models, Bloom-176B and OPT-175B, where we perform a detailed evaluation on several tasks",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Overview and Setup",
+    "token_estimate": 190,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0031",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 31,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Overview and Setup]\n. For these models, we also present practical improvements, namely reducing the number of GPUs required for inference as well as end-to-end speedups for generative tasks.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Overview and Setup",
+    "token_estimate": 48,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0032",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 32,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Overview and Setup]\nSetup. We implemented GPTQ in PyTorch (Paszke et al., 2019) and worked with the HuggingFace integrations of the BLOOM (Laurenc¸on et al., 2022) and OPT (Zhang et al., 2022) model families. We quantized all models (including the 175 billion parameter variants) using a single NVIDIA A100 GPU with 80GB of memory. Our entire GPTQ calibration data consists of 128 random 2048 token segments from the C4 dataset (Raffel et al., 2020), i.e., excerpts from randomly crawled websites, which represents generic text data. We emphasize that this means that GPTQ does not see any task-speciﬁc data, and our results thus remain actually “zero-shot”. We perform standard uniform per-row asymmetric quantization on the min-max grid, similar to Dettmers et al. (2022). Additional evaluation details can be found in Appendix A.2.1.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Overview and Setup",
+    "token_estimate": 228,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0033",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 33,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Overview and Setup]\nTo ensure that the entire compression procedure can be performed with signiﬁcantly less GPU memory than what would be required to run the full precision model, some care must be taken. Specif-ically, we always load one Transformer block, consisting of 6 layers, at a time into GPU memory and then accumulate the layer-Hessians and perform quantization. Finally, the current block inputs are sent through the fully quantized block again to produce the new inputs for the quantization of the next block. Hence, the quantization process operates not on the layer inputs in the full precision model but on the actual layer inputs in the already partially quantized one. We ﬁnd that this brings noticeable improvements at negligible extra cost.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Overview and Setup",
+    "token_estimate": 164,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0034",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 34,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Baselines and Quantizing Small Models]\nBaselines. Our primary baseline, denoted by RTN, consists of rounding all weights to the nearest quantized value on exactly the same asymmetric per-row grid that is also used for GPTQ, meaning that it corresponds precisely to the state-of-the-art weight quantization of LLM.int8(). This is cur-rently the method of choice in all works on quantization of very large language models (Dettmers et al., 2022; Yao et al., 2022; Park et al., 2022): its runtime scales well to networks with many bil-lions of parameters, as it simply performs direct rounding. As we will also discuss further, more accurate methods, such as AdaRound (Nagel et al., 2020) or BRECQ (Li et al., 2021), are currently too slow for models with many billions of parameters, the main focus of this work. Nevertheless, we also show that GPTQ is competitive with such methods for small models, while scaling to huge ones like OPT-175B as well.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Baselines and Quantizing Small Models",
+    "token_estimate": 238,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0035",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 35,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Baselines and Quantizing Small Models]\nQuantizing Small Models. As a ﬁrst ablation study, we compare GPTQ’s performance relative to state-of-the-art post-training quantization (PTQ) methods, on ResNet18 and ResNet50, which are standard PTQ benchmarks, in the same setup as (Frantar et al., 2022). As can be seen in Table 1, GPTQ performs on par at 4-bit, and slightly worse than the most accurate methods at 3-bit. At the same time, it signiﬁcantly outperforms AdaQuant, the fastest amongst prior PTQ methods. Further, we compare against the full greedy OBQ method on two smaller language models: BERT-base (Devlin et al., 2019) and OPT-125M. The results are shown in Appendix Table 8. At 4 bits, both methods perform similarly, and for 3 bits, GPTQ surprisingly performs slightly better. We suspect that this is because some of the additional heuristics used by OBQ, such as early outlier rounding, might require careful adjustments for optimal performance on non-vision models",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Baselines and Quantizing Small Models",
+    "token_estimate": 252,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0036",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 36,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Baselines and Quantizing Small Models]\n. Overall, GPTQ appears to be competitive with state-of-the-art post-training methods for smaller models, while taking only < 1 minute rather than ≈ 1 hour. This enables scaling to much larger models.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Baselines and Quantizing Small Models",
+    "token_estimate": 64,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0037",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 37,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Runtime]\nRuntime. Next we measure the full model quantization time (on a single NVIDIA A100 GPU) via GPTQ; the results are shown in Table 2. As can be seen, GPTQ quantizes 1-3 billion parameter models in a matter of minutes and 175B ones in a few hours. For reference, the straight-through based method ZeroQuant-LKD (Yao et al., 2022) reports a 3 hour runtime (on the same hardware) for a 1.3B model, which would linearly extrapolate to several hundred hours (a few weeks) for 175B.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Runtime",
+    "token_estimate": 142,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0038",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 38,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Comparison with state-of-the-art post-training methods for vision models]\nMethod RN18 – 69.76 % RN50 – 76.13% 4bit 3bit 4bit 3bit\nAdaRound 69.34 68.37 75.84 75.14\nAdaQuant 68.12 59.21 74.68 64.98\nBRECQ 69.37 68.47 75.88 75.32\nOBQ 69.56 68.69 75.72 75.24\nGPTQ 69.37 67.88 75.71 74.87\nTable 1: Comparison with state-of-the-art post-training methods for vision models.\nOPT 13B 30B 66B 175B\nRuntime 20.9m 44.9m 1.6h 4.2h\nBLOOM 1.7B 3B 7.1B 176B\nRuntime 2.9m 5.2m 10.0m 3.8h\nTable 2: GPTQ runtime for full quantization of the 4 largest OPT and BLOOM models.\nmodels. Adaptive rounding-based methods typically employ a lot more SGD steps and would thus be even more expensive (Nagel et al., 2020; Li et al., 2021).",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Comparison with state-of-the-art post-training methods for vision models",
+    "token_estimate": 309,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0039",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 39,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Language Generation Evaluation on OPT and BLOOM Models]\nLanguage Generation. We begin our large-scale study by compressing the entire OPT and BLOOM model families to 3- and 4-bit. We then evaluate those models on several language tasks including WikiText2 (Merity et al., 2016) (see Figure 1 as well as Tables 3 and 4), Penn Treebank (PTB) (Marcus et al., 1994) and C4 (Raffel et al., 2020) (both in Appendix A.3). We focus on these perplexity-based tasks, as they are known to be particularly sensitive to model quantization (Yao et al., 2022).",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Language Generation Evaluation on OPT and BLOOM Models",
+    "token_estimate": 159,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0040",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 40,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Language Generation Evaluation on OPT and BLOOM Models]\nOn OPT models, GPTQ clearly outperforms RTN, by significant margins. For example, GPTQ loses only 0.03 perplexity at 4-bit on the 175B model, while RTN drops 2.2 points, performing worse than the 10× smaller full-precision 13B model. At 3-bit, RTN collapses completely, while GPTQ can still maintain reasonable perplexity, in particular for larger models. BLOOM shows a similar pattern: the gaps between methods are however usually a bit smaller, indicating that this model family might be easier to quantize. One interesting trend (see also Figure 1) is that larger models generally (with the exception of OPT-66B2) appear easier to quantize. This is good news for practical applications, as these are the cases where compression is also the most necessary.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Language Generation Evaluation on OPT and BLOOM Models",
+    "token_estimate": 202,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0041",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 41,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › OPT Perplexity Results on WikiText2]\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 27.65 22.00 14.63 12.47 10.86 10.13 9.56 9.34 8.34\nRTN 4 37.28 25.94 48.17 16.92 12.10 11.32 10.98 110 10.54\nGPTQ 4 31.12 24.24 15.47 12.87 11.39 10.31 9.63 9.55 8.37\nRTN 3 1.3e3 64.57 1.3e4 1.6e4 5.8e3 3.4e3 1.6e3 6.1e3 7.3e3\nGPTQ 3 53.85 33.79 20.97 16.88 14.86 11.61 10.27 14.16 8.68\nTable 3: OPT perplexity results on WikiText2.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › OPT Perplexity Results on WikiText2",
+    "token_estimate": 290,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0042",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 42,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › BLOOM Perplexity Results on WikiText2]\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 22.42 17.69 15.39 13.48 11.37 8.11\nRTN 4 25.90 22.00 16.97 14.76 12.10 8.37\nGPTQ 4 24.03 19.05 16.48 14.20 11.73 8.21\nRTN 3 57.08 50.19 63.59 39.36 17.38 571\nGPTQ 3 32.31 25.08 21.11 17.40 13.47 8.64\nTable 4: BLOOM perplexity results for WikiText2.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › BLOOM Perplexity Results on WikiText2",
+    "token_estimate": 211,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0043",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 43,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › 175 Billion Parameter Models Evaluation]\n175 Billion Parameter Models. We now examine BLOOM-176B and OPT-175B, the largest dense openly-available models. Table 5 summarizes results across Wikitext-2, PTB, C4. We observe that, at 4 bits, GPTQ models reach only ≤ 0.25 lower perplexity than the full-precision versions, with a large gap to RTN results on OPT-175B. At 3-bit, RTN collapses, while GPTQ is still able to maintain good performance on most tasks, losing only 0.3 − 0.6 points for more than 5× compression. We note that GPTQ’s accuracy can be further improved via finer-granularity grouping (Park et al., 2022): group-size 1024 (≈ 0.02 extra bits) improves perplexities by about 0.2 on average and group-size 128 (≈ 0.15 extra bits) by another 0.1, which is only 0.1 − 0.3 off from the uncompressed accuracy.\n2Upon closer inspection of the OPT-66B model, it appears that this is correlated with the fact that this trained model has a significant fraction of dead units in the early layers, which may make it harder to compress.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › 175 Billion Parameter Models Evaluation",
+    "token_estimate": 289,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0044",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 44,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Grouping and Quantization Interaction]\nWe note that grouping interacts very well with GPTQ, as the group parameters can be determined during the quantization process of each layer, always using the most current updated weights.\nMethod Bits OPT-175B BLOOM-176B Wiki2 PTB C4 LAMB. \u00021 Wiki2 PTB C4 LAMB. \u00021\nBaseline 16 8.34 12.01 10.13 75.59 8.11 14.59 11.71 67.40\nRTN 4 10.54 14.22 11.61 71.34 8.37 15.00 12.04 66.70\nGPTQ 4 8.37 12.26 10.28 76.80 8.21 14.75 11.81 67.71\nRTN 3 7.3e3 8.0e3 4.6e3 0 571. 107. 598. 0.17\nGPTQ 3 8.68 12.68 10.67 76.19 8.64 15.57 12.27 65.10\nGPTQ 3/g1024 8.45 12.48 10.47 77.39 8.35 15.01 11.98 67.47\nGPTQ 3/g128 8.45 12.37 10.36 76.42 8.26 14.89 11.85 67.86\nTable 5: Results summary for OPT-175B and BLOOM-176B. \u00022g1024\u00022 and \u00022g128\u00022 denote results with groupings of size 1024 and 128, respectively.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Grouping and Quantization Interaction",
+    "token_estimate": 410,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0045",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 45,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Practical Speedups and Memory Usage]\nPractical Speedups. Finally, we study practical applications. As an interesting use-case, we focus on the OPT-175B model: quantized to 3 bits, this model takes approximately 63GB of memory, including the embeddings and the output layer, which are kept in full FP16 precision. Additionally, storing the complete history of keys and values for all layers, a common optimization for generation tasks, consumes another \b9GB for the maximum of 2048 tokens. Hence, we can actually fit the entire quantized model into a single 80GB A100 GPU, which can be executed by dynamically dequantizing layers as they are required during inference (the model would not fully fit using 4 bits). For reference, standard FP16 execution requires 5x80GB GPUs, and the state-of-the-art 8bit LLM.int8() quantizer (Dettmers et al., 2022) requires 3 such GPUs.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Practical Speedups and Memory Usage",
+    "token_estimate": 213,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0046",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 46,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Latency Reduction in Language Generation]\nNext, we consider language generation, one of the most appealing applications of these models, with the goal of latency reduction. Unlike LLM.int8(), which reduces memory costs but has the same runtime as the FP16 baseline, we show that our quantized models can achieve significant speedups for this application. For language generation, the model processes and outputs one token at-a-time, which for OPT-175B can easily take a few 100s of milliseconds per token. Increasing the speed at which the user receives generated results is challenging, as compute is dominated by matrix-vector products. Unlike matrix-matrix products, these are primarily limited by memory bandwidth. We address this problem by developing a quantized-matrix full-precision-vector product kernel which performs a matrix vector product by dynamically dequantizing weights when needed. Most notably, this does not require any activation quantization",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Latency Reduction in Language Generation",
+    "token_estimate": 192,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0047",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 47,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Latency Reduction in Language Generation]\n. While dequantization consumes extra compute, the kernel has to access a lot less memory, leading to significant speedups, as shown in Table 6. We note that almost all of the speedup is due to our kernels, as communication costs are negligible in our standard HuggingFace-accelerate-like setting (see Appendix A.2.2 for details).",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Latency Reduction in Language Generation",
+    "token_estimate": 92,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0048",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 48,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Latency Results and GPU Comparison]\nGPU FP16 3bit Speedup GPU reduction\nA6000 \t6GB 589ms 130ms 4.53\u001d 8 \u00021 2\nA100 \t80GB 230ms 71ms 3.24\u001d 5 \u00021 1\nTable 6: Average per-token latency (batch size 1) when generating sequences of length 128.\nFor example, using our kernels, the 3-bit OPT-175B model obtained via GPTQ running on a single A100 is about 3.25\u001d faster than the FP16 version (running on 5 GPUs) in terms of average time per token. More accessible GPUs, such as the NVIDIA A6000, have much lower memory bandwidth, so this strategy is even more effective: executing the 3-bit OPT-175B model on 2x A6000 GPUs reduces latency from 589 milliseconds for FP16 inference (on 8 GPUs) to 130 milliseconds, a 4.5\u001d latency reduction.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Latency Results and GPU Comparison",
+    "token_estimate": 231,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0049",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 49,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Zero-Shot Task Evaluation]\nZero-Shot Tasks. While our focus is on language generation, we also evaluate the performance of quantized models on some popular zero-shot tasks, namely LAMBADA (Paperno et al., 2016), ARC (Easy and Challenge) (Boratko et al., 2018) and PIQA (Tata & Patel, 2003). Figure 3 visualizes model performance on LAMBADA (and see also \u00022Lamb.\u00022 results in Table 5). We observe similar behavior as before: the outliers are that 1) quantization appears \u00022easier\u00022 across the whole spectrum of models at 4-bit, where even RTN performs relatively well, and 2) at 3-bit, RTN breaks down, while GPTQ still provides good accuracy. We provide additional results in Appendix A.4.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Zero-Shot Task Evaluation",
+    "token_estimate": 197,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0050",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 50,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Accuracy of OPT and BLOOM models post-GPTQ]\nPublished as a conference paper at ICLR 2023\n10 1\n 100 101 102\n#params in billions\n0.0\n0.2\n0.4\n0.6\n0.8Accuracy on LAMBADA\nOPT Family\n100 101 102\n#params in billions\nBLOOM Family\nFP16 4bit GPTQ 4bit RTN 3bit GPTQ 3bit RTN\nFigure 3: The accuracy of OPT and BLOOM models post-GPTQ, measured on LAMBADA.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Accuracy of OPT and BLOOM models post-GPTQ",
+    "token_estimate": 145,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0051",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 51,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Additional Tricks and Grouping for Quantization]\nAdditional Tricks. While our experiments so far have focused exclusively on vanilla row-wise\nquantization, we want to emphasize that GPTQ is compatible with essentially any choice of quanti-\nzation grid. For example, it is easily combined with standard grouping (Alistarh et al., 2017; Park\net al., 2022), i.e. applying independent quantization to groups of g consecutive weights. As shown in\nthe last rows of Table 5, this can bring noticeable extra accuracy for the largest models at 3-bit. Fur-\nther, as visualized in Figure 4, it signiﬁcantly reduces the accuracy losses for medium sized models\nat 4-bit precision.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Additional Tricks and Grouping for Quantization",
+    "token_estimate": 167,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0052",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 52,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › 2-bit GPTQ Quantization Results with Varying Group Sizes]\nModel FP16 g128 g64 g32 3-bit\nOPT-175B 8.34 9.58 9.18 8.94 8.68\nBLOOM 8.11 9.55 9.17 8.83 8.64\nTable 7: 2-bit GPTQ quantization results with\nvarying group-sizes; perplexity on WikiText2.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › 2-bit GPTQ Quantization Results with Varying Group Sizes",
+    "token_estimate": 117,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0053",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 53,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › GPTQ at 4-bit with Different Group Sizes on Medium Sized OPT Models]\n100 101\n#params in billions\n9\n10\n11\n12\n13\n14\n15\n16Perplexity on WikiText2\nOPT Models 1.3B to 30B\n4bit\n4bit/g1024\n4bit/g128\nFP16\nFigure 4: GPTQ at 4-bit with different\ngroup-sizes on medium sized OPT models.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › GPTQ at 4-bit with Different Group Sizes on Medium Sized OPT Models",
+    "token_estimate": 112,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0054",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 54,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Extreme Quantization with Grouping]\nExtreme Quantization. Lastly, grouping also makes it possible to achieve reasonable performance\nfor extreme quantization, to around 2-bits per component on average. Table 7 shows results on\nWikiText2 when quantizing the biggest models to 2-bit with varying group-sizes. At  2.2 bit\n(group-size 128; using FP16 scale and 2-bit zero point per group) the perplexity increase is already\nless than 1.5 points, while dropping to 0.6 - 0.7 at  2.6 bit (group-size 32), which is only slightly\nworse than vanilla 3-bit and might be interesting for practical kernel implementations. Further,\nif we reduce group size to 8, we can apply ternary (-1, 0, +1) quantization, which achieves 9.20\nWikiText2 PPL on OPT-175B, a less than 1 point drop. While this leads to worse compression on\naverage relative to the 2-bit numbers above, this pattern could be efﬁciently implemented on custom\nhardware such as FPGAs. In summary, these results are an encouraging ﬁrst step towards pushing",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Extreme Quantization with Grouping",
+    "token_estimate": 271,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0055",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 55,
+    "text": "[Section: 5 EXPERIMENTAL VALIDATION › Extreme Quantization with Grouping]\nhighly-accurate one-shot compression of very large language models, even lower than 3 bits per\nvalue on average.",
+    "section_path": "5 EXPERIMENTAL VALIDATION › Extreme Quantization with Grouping",
+    "token_estimate": 44,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0056",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 56,
+    "text": "[Section: 6 SUMMARY AND LIMITATIONS › Summary of GPTQ Method]\nWe have presented GPTQ, an approximate second-order method for quantizing truly large language models. GPTQ can accurately compress some of the largest publicly-available models down to 3 and 4 bits, which leads to significant usability improvements, and to end-to-end speedups, at low accuracy loss. We hope that our method will make these models accessible to more researchers and practitioners.",
+    "section_path": "6 SUMMARY AND LIMITATIONS › Summary of GPTQ Method",
+    "token_estimate": 95,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0057",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 57,
+    "text": "[Section: 6 SUMMARY AND LIMITATIONS › Limitations and Future Work]\nAt the same time, we emphasize some significant limitations: On the technical side, our method obtains speedups from reduced memory movement, and does not lead to computational reductions. In addition, our study focuses on generative tasks, and does not consider activation quantization. These are natural directions for future work, and we believe this can be achieved with carefully-designed GPU kernels and existing techniques (Yao et al., 2022; Wu et al., 2022).",
+    "section_path": "6 SUMMARY AND LIMITATIONS › Limitations and Future Work",
+    "token_estimate": 110,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0058",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 58,
+    "text": "[Section: 7 ETHICS STATEMENT › Ethics Statement]\nOur work introduces a general method for compressing large language models (LLMs) via quantization, with little-to-no accuracy loss in terms of standard accuracy metrics such as perplexity. Our method is task-agnostic, as it only uses a tiny amount of randomly-chosen data for calibration. We therefore do not foresee any significant ethical implications arising directly from the technical details of our method. However, one possible consideration is that our study focused on “leading accuracy” metrics that are standard in the literature, such as perplexity, which is essentially standard in the literature (Dettmers et al., 2022; Yao et al., 2022). We believe a thorough study of the impact of compression upon secondary measures, and in particular bias effects (Bender et al., 2021) is warranted, and may be rendered easier through our work. At the same time, our work makes inference on extremely large language models more accessible, for better or for worse",
+    "section_path": "7 ETHICS STATEMENT › Ethics Statement",
+    "token_estimate": 208,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0059",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 59,
+    "text": "[Section: 7 ETHICS STATEMENT › Ethics Statement]\n. We believe that, in time, such tools will become much easier to use and deploy, making the need to understand their power and limitations even more stringent.",
+    "section_path": "7 ETHICS STATEMENT › Ethics Statement",
+    "token_estimate": 45,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0060",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 60,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Reproducibility Statement]\nIn the Supplementary Materials, we provide code to reproduce all experiments in this paper. More specifically, this includes:\n Compressing all models from the OPT and BLOOM model families to 2/3/4 bits.\n Evaluating perplexity of the quantized models.\n Our 3-bit CUDA kernel together with compressed inference benchmarking features.\n Code for the ZeroShot experiments.\n A README file providing sample commands and information on how to run all scripts.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Reproducibility Statement",
+    "token_estimate": 115,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0061",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 61,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › References]\nPublished as a conference paper at ICLR 2023\nGunho Park, Baeseong Park, Se Jung Kwon, Byeongwook Kim, Youngjoo Lee, and Dongsoo Lee.\nnuQmm: Quantized matmul for efﬁcient inference of large-scale generative language models.\narXiv preprint arXiv:2206.09557, 2022.\nAdam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor\nKilleen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et al. Pytorch: An imperative style, high-\nperformance deep learning library. In Conference on Neural Information Processing Systems\n(NeurIPS), 2019.\nAlec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. Language\nmodels are unsupervised multitask learners. OpenAI blog, 1(8):9, 2019.\nColin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi\nZhou, Wei Li, and Peter Liu. Exploring the limits of transfer learning with a uniﬁed text-to-text\ntransformer. Journal of Machine Learning Research, 21(140):1–67, 2020.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › References",
+    "token_estimate": 312,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0062",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 62,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › References]\nPranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. SQuAD: 100,000+ questions\nfor machine comprehension of text. In Conference on Empirical Methods in Natural Language\nProcessing (EMNLP), 2016.\nSidak Pal Singh and Dan Alistarh. WoodFisher: Efﬁcient second-order approximation for neural\nnetwork compression. In Conference on Neural Information Processing Systems (NeurIPS), 2020.\nSandeep Tata and Jignesh M Patel. PiQA: An algebra for querying protein data sets. In International\nConference on Scientiﬁc and Statistical Database Management, 2003.\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez,\nŁukasz Kaiser, and Illia Polosukhin. Attention is all you need. In Conference on Neural In-\nformation Processing Systems (NeurIPS), 2017.\nPeisong Wang, Qiang Chen, Xiangyu He, and Jian Cheng. Towards accurate post-training network\nquantization via bit-split and stitching. In International Conference on Machine Learning (ICML),\n2020.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › References",
+    "token_estimate": 275,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0063",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 63,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › References]\nXiaoxia Wu, Zhewei Yao, Minjia Zhang, Conglong Li, and Yuxiong He. Extreme compression for\npre-trained transformers made simple and efﬁcient. arXiv preprint arXiv:2206.01859, 2022.\nZhewei Yao, Reza Yazdani Aminabadi, Minjia Zhang, Xiaoxia Wu, Conglong Li, and Yuxiong He.\nZeroQuant: Efﬁcient and affordable post-training quantization for large-scale transformers. arXiv\npreprint arXiv:2206.01861, 2022.\nSusan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christo-\npher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, et al. OPT: Open pre-trained transformer\nlanguage models. arXiv preprint arXiv:2205.01068, 2022.\nLianmin Zheng, Zhuohan Li, Hao Zhang, Yonghao Zhuang, Zhifeng Chen, Yanping Huang, Yida\nWang, Yuanzhong Xu, Danyang Zhuo, Joseph E Gonzalez, et al. Alpa: Automating inter-and\nintra-operator parallelism for distributed deep learning. arXiv preprint arXiv:2201.12023, 2022.\n12",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › References",
+    "token_estimate": 317,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0064",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 64,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › A.1 Additional Comparison with OBQ]\nWe now provide an additional comparison between GPTQ and OBQ on BERT-base/SQuAD Rajpurkar et al. (2016) and OPT-125M/WikiText2, which is one of the largest models to which OBQ can be reasonably applied.\nMethod BERT-base OPT-125M 88.53 F1 \u001e 27.66 PPL \u001f\n4bit 3bit 4bit 3bit\nOBQ 88.23 85.29 32.52 69.32\nGPTQ 88.18 86.02 31.12 53.85\nTable 8: Comparison of GPTQ relative to OBQ on BERT-base/SQuAD and OPT-125M/WikiText2.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › A.1 Additional Comparison with OBQ",
+    "token_estimate": 184,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0065",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 65,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Evaluation]\nThis section provides additional details about our experiment setup, in particular regarding the model evaluation and the setup of our timing experiments.\nA.2.1 EVALUATION\nFor language generation experiments, we calculate the perplexity, in standard fashion like Radford et al. (2019), as follows: First, the entire validation set is concatenated using two linebreaks as separators and encoded using the default HuggingFace tokenizer of each model. Next, the sequence is split into non-overlapping segments of width 2048, the full context size of our models. These are sent through the model to collect the log-probabilities corresponding to the next token each. Their exponentiated average is the final perplexity we report.\nFor zero-shot tasks we follow the EleutherAI evaluation harness3 in terms of data preprocessing and final score calculation. We note that we evaluate all individual samples separately and thus do not apply any padding.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Evaluation",
+    "token_estimate": 206,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0066",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 66,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Timing Experiment Setup]\nA.2.2 TIMING EXPERIMENT SETUP\nOur timing experiments are performed following the standard HuggingFace/accelerate4 setup also used by the recent work LLM.int8() (Dettmers et al., 2022). In this setting, the model is split by distributing chunks of consecutive layers across GPUs. Importantly, in this setup the communication costs are minimal, < 5% of the total runtime even when working with 8 GPUs. This means almost all of the reported speedups are due to our quantized-matrix full-precision vector product kernels.\nWe emphasize that the only difference between the FP16 baseline and our quantized models are the kernels used to perform the underlying matrix-vector products.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Timing Experiment Setup",
+    "token_estimate": 169,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0067",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 67,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Timing Experiment Setup]\nThis means all overheads due to HuggingFace, attention or non-quantized operations like residuals or LayerNorms are exactly the same. Consequently, our quantized models should benefit from more advanced distribution strategies (Zheng et al., 2022) or more efficient attention kernels (Dao et al., 2022) just as much as our baseline.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Timing Experiment Setup",
+    "token_estimate": 96,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0068",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 68,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Timing Experiment Setup]\nIn general, our kernels target generative inference in the low batch-size setting (for simplicity, we consider only batchsize 1) where the underlying (close to) matrix-vector products are memory-bound. For non-generative and large-batch applications, operations may be compute- rather than memory-bound and our kernels thus not directly applicable. Instead, one could simply decompress the matrix before performing the corresponding matrix-matrix calculations: this takes < 1.5ms on an A100 and < 3ms on an A6000 compared to 76ms/365ms for the subsequent OPT-175B FC2 layer computation with batchsize 161024 tokens. Hence, for such applications our methods significantly reduce the required number of GPUs at very little computational overhead. This is similar to recent work (Dettmers et al., 2022), but we achieve a 2.5 higher compression rate.\n3https://github.com/EleutherAI/lm-evaluation-harness\n4https://huggingface.co/docs/accelerate/index",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › A.2 Experiment Details - Timing Experiment Setup",
+    "token_estimate": 238,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0069",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 69,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › A.3 Additional Language Generation Results]\nTables 9, 10, 11 and 12 show additional results for language generation tasks.\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 38.99 31.08 20.29 17.97 15.77 14.52 14.04 13.36 12.01\nRTN 4 53.89 36.79 57.30 31.05 18.84 16.51 15.40 225.66 14.22\nGPTQ 4 45.17 34.52 21.85 19.14 16.56 14.94 14.26 13.81 12.26\nRTN 3 1.4e3 88.04 1.3e4 1.4e4 5.7e3 2.8e3 1.2e3 5.0e3 8.0e3\nGPTQ 3 73.19 47.08 32.10 24.81 21.88 16.68 15.36 28.12 12.86\nTable 9: OPT perplexity results on PTB.\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 43.69 57.96 30.00 25.34 20.83 14.59\nRTN 4 51.10 66.85 33.58 27.68 22.42 15.00\nGPTQ 4 46.97 62.47 31.84 26.49 21.67 14.75\nRTN 3 126. 185. 106. 66.78 35.04 107.\nGPTQ 3 70.35 87.04 46.11 34.02 26.14 15.57\nTable 10: BLOOM perplexity results for PTB.\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 26.56 22.59 16.07 14.34 12.71 12.06 11.44 10.99 10.13\nRTN 4 33.91 26.21 24.51 18.43 14.36 13.36 13.46 309. 11.61\nGPTQ 4 29.22 24.63 16.97 15.00 13.18 12.26 11.57 11.23 10.28",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › A.3 Additional Language Generation Results",
+    "token_estimate": 652,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0070",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 70,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › A.3 Additional Language Generation Results]\nRTN 3 834 55.49 5.2e3 1.1e4 5.3e3 3.1e3 1.4e3 3.5e3 4.6e3\nGPTQ 3 42.41 31.33 21.63 18.17 17.14 13.34 12.23 14.59 10.67\nTable 11: OPT perplexity results on C4. We note that the calibration data used by GPTQ is sampled from the C4 training set, this task is thus not fully zero-shot.\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 26.60 22.05 19.49 17.49 15.20 11.71\nRTN 4 29.89 24.44 21.26 18.76 16.06 12.04\nGPTQ 4 28.00 23.25 20.55 18.10 15.60 11.81\nRTN 3 67.49 60.71 113. 80.49 22.59 598.\nGPTQ 3 35.78 28.83 25.34 21.25 17.67 12.27\nTable 12: BLOOM perplexity results for C4. We note that the calibration data used by GPTQ is sampled from the C4 training set, this task is thus not fully zero-shot.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › A.3 Additional Language Generation Results",
+    "token_estimate": 372,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0071",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 71,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on LAMBADA]\nThis section contains additional results for zero-shot tasks.\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 39.16 46.67 58.80 64.82 68.72 70.23 72.39 74.93 75.59\nRTN 4 18.34 40.62 36.31 59.27 64.66 67.38 70.48 13.08 71.34\nGPTQ 4 34.74 48.38 56.45 62.97 66.37 69.12 72.40 74.50 76.80\nRTN 3 0.10 27.36 0.00 0.00 0.00 0.06 1.46 2.00 0.00\nGPTQ 3 13.93 32.31 37.26 52.26 54.98 64.18 69.69 57.02 76.19\nTable 13: OPT accuracy on LAMBADA.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on LAMBADA",
+    "token_estimate": 288,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0072",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 72,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on LAMBADA]\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 34.06 42.85 46.71 52.12 57.79 67.40\nRTN 4 26.00 39.06 41.92 45.84 50.48 66.70\nGPTQ 4 31.75 39.80 46.28 51.41 54.65 67.71\nRTN 3 9.10 15.95 15.02 24.55 29.90 0.17\nGPTQ 3 21.31 28.70 33.65 43.12 47.41 65.10\nTable 14: BLOOM accuracy on LAMBADA.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on LAMBADA",
+    "token_estimate": 215,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0073",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 73,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on PIQA]\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 62.02 64.74 72.36 74.81 76.39 76.88 78.18 79.76 81.07\nRTN 4 61.43 63.44 67.63 73.72 76.44 76.01 77.26 60.07 78.23\nGPTQ 4 61.26 63.71 70.73 73.99 76.28 76.61 79.00 79.33 81.00\nRTN 3 56.09 60.61 52.77 51.90 50.49 52.99 56.37 50.87 51.25\nGPTQ 3 59.25 61.32 68.34 71.38 73.29 75.24 77.58 71.27 80.03\nTable 15: OPT accuracy on PIQA.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on PIQA",
+    "token_estimate": 276,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0074",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 74,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on PIQA]\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 65.07 67.14 69.97 70.51 73.72 79.16\nRTN 4 63.11 65.29 67.74 69.86 72.69 79.00\nGPTQ 4 64.31 66.05 68.77 69.42 72.96 79.00\nRTN 3 58.60 60.80 60.88 66.28 69.70 53.32\nGPTQ 3 61.62 62.62 65.18 68.34 70.95 77.70\nTable 16: BLOOM accuracy on PIQA.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on PIQA",
+    "token_estimate": 213,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0075",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 75,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on ARC-easy]\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 39.69 40.36 50.93 54.34 60.14 61.83 65.40 67.26 71.04\nRTN 4 36.32 38.55 49.20 52.90 57.68 61.31 61.11 40.66 63.93\nGPTQ 4 39.02 37.92 59.97 53.11 59.72 61.32 65.11 65.35 68.69\nRTN 3 30.43 36.07 27.97 26.05 25.04 30.60 34.22 25.84 26.77\nGPTQ 3 36.15 36.91 46.17 48.19 53.41 56.82 59.72 52.44 65.36\nTable 17: OPT accuracy on ARC-easy.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on ARC-easy",
+    "token_estimate": 278,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0076",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 76,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on ARC-easy]\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 41.71 45.41 48.11 53.24 57.37 67.47\nRTN 4 39.40 42.51 44.70 51.35 56.14 66.33\nGPTQ 4 40.24 44.49 44.49 52.82 56.14 67.42\nRTN 3 45.44 46.87 37.58 45.08 48.61 28.87\nGPTQ 3 39.14 41.79 42.85 46.63 51.56 62.84\nTable 18: BLOOM accuracy on ARC-easy.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on ARC-easy",
+    "token_estimate": 215,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0077",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 77,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on ARC-challenge]\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 22.87 24.06 29.44 31.31 34.56 35.75 38.14 40.02 43.94\nRTN 4 22.44 23.81 24.91 29.18 32.59 35.24 35.41 22.87 37.71\nGPTQ 4 22.95 24.83 28.24 30.12 33.70 34.90 37.80 39.16 42.75\nRTN 3 21.76 22.18 23.55 25.43 25.85 23.81 19.97 25.77 23.81\nGPTQ 3 22.53 25.09 27.65 27.82 31.91 33.02 35.84 31.66 41.04\nTable 19: OPT accuracy on ARC-challenge.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on ARC-challenge",
+    "token_estimate": 278,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0078",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 78,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on ARC-challenge]\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 24.15 25.68 26.79 30.55 33.45 44.97\nRTN 4 23.89 23.34 26.45 29.52 32.17 43.17\nGPTQ 4 23.46 25.51 25.94 28.92 32.25 44.20\nRTN 3 21.67 22.86 23.29 27.13 31.31 24.74\nGPTQ 3 23.21 24.06 24.91 28.58 30.97 40.70\nTable 20: BLOOM accuracy on ARC-challenge.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on ARC-challenge",
+    "token_estimate": 215,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0079",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 79,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on StoryCloze]\nOPT Bits 125M 350M 1.3B 2.7B 6.7B 13B 30B 66B 175B\nfull 16 59.96 63.21 70.78 71.74 74.60 76.64 77.28 77.34 79.82\nRTN 4 60.02 63.08 59.13 70.78 73.65 74.47 75.37 51.24 78.04\nGPTQ 4 59.58 63.46 69.64 70.46 73.90 76.19 77.08 77.15 80.08\nRTN 3 49.65 56.78 47.61 46.98 48.12 49.20 49.84 48.19 46.47\nGPTQ 3 57.03 60.15 65.25 68.43 70.97 73.07 75.68 71.23 78.04\nTable 21: OPT accuracy on StoryCloze.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - OPT on StoryCloze",
+    "token_estimate": 278,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0080",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 80,
+    "text": "[Section: 8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on StoryCloze]\nBLOOM Bits 560M 1.1B 1.7B 3B 7.1B 176B\nfull 16 61.94 63.27 65.44 67.79 71.99 76.89\nRTN 4 60.15 60.66 62.95 67.09 70.72 76.00\nGPTQ 4 61.17 62.32 64.48 67.22 71.36 76.32\nRTN 3 54.87 56.08 55.79 59.83 66.20 48.50\nGPTQ 3 57.80 59.77 61.81 63.97 69.26 75.37\nTable 22: BLOOM accuracy on StoryCloze.",
+    "section_path": "8 REPRODUCIBILITY STATEMENT › Additional Zero-Shot Results - BLOOM on StoryCloze",
+    "token_estimate": 215,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0081",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 81,
+    "text": "[Section: Abstract]\nZATION\nFOR GENERATIVE PRE-TRAINED TRANSFORMERS\nElias Frantar∗\nIST Austria\nSaleh Ashkboos\nETH Zurich\nTorsten Hoeﬂer\nETH Zurich\nDan Alistarh\nIST Austria & NeuralMagic\nABSTRACT\nGenerative Pre-trained Transformer models, known as GPT or OPT, set them-\nselves apart through breakthrough performance across complex language mod-\nelling tasks, but also by their extremely high computational and storage costs.\nSpeciﬁcally, due to their massive size, even inference for large, highly-accurate\nGPT models may require multiple performant GPUs, which limits the usability\nof such models. While there is emerging work on relieving this pressure via\nmodel compression, the applicability and performance of existing compression\ntechniques is limited by the scale and complexity of GPT models. In this paper,\nwe address this challenge, and propose GPTQ, a new one-shot weight quantiza-\ntion method based on approximate second-order information, that is both highly-\naccurate and highly-efﬁcient.",
+    "section_path": "Abstract",
+    "token_estimate": 234,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0082",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 82,
+    "text": "[Section: 1 Introduction]\nnes (NVIDIA A6000). The implemen-\ntation is available at https://github.com/IST-DASLab/gptq.\n1 INTRODUCTION\nPre-trained generative models from the Transformer (Vaswani et al., 2017) family, commonly known\nas GPT or OPT (Radford et al., 2019; Brown et al., 2020; Zhang et al., 2022), have shown break-\nthrough performance for complex language modelling tasks, leading to massive academic and prac-\ntical interest. One major obstacle to their usability is computational and storage cost, which ranks\namong the highest for known models. For instance, the best-performing model variants, e.g. GPT3-\n175B, have in the order of 175 billion parameters and require tens-to-hundreds of GPU years to\ntrain (Zhang et al., 2022). Even the simpler task of inferencing over a pre-trained model, which is\nour focus in this paper, is highly challenging: for instance, the parameters of GPT3-175B occupy\n326GB (counting in multiples of 1024) of memory when stored in a compact ﬂoat16 format.",
+    "section_path": "1 Introduction",
+    "token_estimate": 260,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.17323::c0083",
+    "doc_id": "arxiv:2210.17323",
+    "ordinal": 83,
+    "text": "[Section: 4 The GPTQ Algorithm]\nponding B×B\nblock of H−1 (see also Figure 2). Only once a block has been fully processed, we perform global\nupdates of the entire H−1 and W matrices using the multi-weight versions of Equations (2) and\n(3) given below, with Q denoting a set of indices, and H−1 −Q denoting the inverse matrix with the\ncorresponding rows and columns removed:\nδF = −(wQ − quant(wQ))([H−1 F ]QQ)−1(H−1 F ):,Q, (4)\nH−1 −Q = ( H−1 − H−1 :,Q([H−1]QQ)−1H−1 Q,: ) −Q . (5)\nAlthough this strategy does not reduce the theoretical amount of compute, it effectively addresses\nthe memory-throughput bottleneck. This provides an order of magnitude speedup for very large\nmodels in practice, making it a critical component of our algorithm.\nStep 3: Cholesky Reformulation. The ﬁnal technical issue we have to address is given by numeri-\ncal inaccuracies, which can become a major problem at the scale of existing models, especially when\ncombined with the block updates discussed in the previous step.",
+    "section_path": "4 The GPTQ Algorithm",
+    "token_estimate": 276,
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "topics": [
+      "llm",
+      "quantization",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-31T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

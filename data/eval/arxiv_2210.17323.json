@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2210.17323",
+  "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "gptq_q01",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What is GPTQ as proposed in this paper?",
+      "answer_reference": "A new one-shot weight quantization method based on approximate second-order information that is both highly accurate and highly efficient.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we address this challenge, and propose GPTQ, a new one-shot weight quantiza- tion method based on approximate second-order information, that is both highly- accurate and highly-efﬁcient.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0081"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0081"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q02",
+      "doc_id": "arxiv:2210.17323",
+      "question": "How long does GPTQ take to quantize GPT models with 175 billion parameters, and to what bitwidths?",
+      "answer_reference": "About four GPU hours, reducing bitwidth to 3 or 4 bits per weight with negligible accuracy degradation versus the uncompressed baseline.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "GPTQ can quantize GPT models with 175 billion parameters in approximately four GPU hours, reducing the bitwidth down to 3 or 4 bits per weight, with negligible accuracy degradation relative to the uncompressed baseline.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q03",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What generative-inference deployment milestone does GPTQ enable for a 175B-parameter model?",
+      "answer_reference": "Executing a 175 billion-parameter model inside a single GPU for generative inference for the first time.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "allowing us for the ﬁrst time to execute an 175 billion-parameter model inside a single GPU for generative inference.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q04",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What end-to-end inference speedups over FP16 does GPTQ report on NVIDIA A100 and A6000 GPUs?",
+      "answer_reference": "Around 3.25× on high-end NVIDIA A100 GPUs and 4.5× on more cost-effective NVIDIA A6000 GPUs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "speedups over FP16, of around 3.25x when using high-end GPUs (NVIDIA A100) and 4.5x when using more cost-effective ones (NVIDIA A6000).",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q05",
+      "doc_id": "arxiv:2210.17323",
+      "question": "How much memory do GPT3-175B parameters occupy in compact float16, and why does that matter for inference?",
+      "answer_reference": "326GB (counting in multiples of 1024), which exceeds even the highest-end single GPUs, forcing multi-GPU deployments.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "the parameters of GPT3-175B occupy 326GB (counting in multiples of 1024) of memory when stored in a compact ﬂoat16 format.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0082"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0082"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q06",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What limitation do round-to-nearest (RTN) quantization methods show at GPT-175B scale?",
+      "answer_reference": "Basic RTN works for low compression targets such as 8-bit weights but fails to preserve accuracy at higher compression rates.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "To date, only basic variants of round-to-nearest quantization (Yao et al., 2022; Dettmers et al., 2022) have been applied at the scale of GPT-175B; while this works well for low compression targets, e.g., 8-bit weights, they fail to preserve accuracy at higher rates.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0006"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q07",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What is Optimal Brain Quantization (OBQ) and what framework does it generalize?",
+      "answer_reference": "OBQ generalizes the classic Optimal Brain Surgeon (OBS) second-order weight pruning framework to quantization.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Related Work",
+          "quote": "Finally, Optimal Brain Quantization (OBQ) (Frantar et al., 2022) generalizes the classic Optimal Brain Surgeon (OBS) second-order weight pruning framework (Hassibi et al., 1993; Singh & Alistarh, 2020; Frantar et al., 2021) to apply to quantization.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0013"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q08",
+      "doc_id": "arxiv:2210.17323",
+      "question": "In what order does OBQ quantize weights?",
+      "answer_reference": "Greedy order: it always picks the weight that currently incurs the least additional quantization error.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 The GPTQ Algorithm",
+          "quote": "As explained in the previous section, OBQ quantizes weights in greedy order, i.e. it always picks the weight which currently incurs the least additional quantization error.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0020"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0020"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q09",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What insight about quantization order does GPTQ use relative to OBQ’s greedy selection?",
+      "answer_reference": "Greedy order’s improvement over quantizing weights in arbitrary order is generally small, especially on large, heavily-parametrized layers.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 The GPTQ Algorithm",
+          "quote": "Interestingly, we ﬁnd that, while this quite natural strategy does indeed seem to perform very well, its improvement over quantizing the weights in arbitrary order is generally small, in particular on large, heavily-parametrized layers.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0020"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0020"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q10",
+      "doc_id": "arxiv:2210.17323",
+      "question": "How does GPTQ lazily batch column updates for better GPU utilization?",
+      "answer_reference": "It applies the algorithm to B = 128 columns at a time, keeping updates in those columns and the corresponding B×B block of H⁻¹, then performs global updates once a block is done.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4 The GPTQ Algorithm",
+          "quote": "Concretely, we apply the algorithm to B = 128 columns at a time, keeping updates contained to those columns and the corresponding B×B block of H−1 (see also Figure 2).",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0024"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q11",
+      "doc_id": "arxiv:2210.17323",
+      "question": "Why does GPTQ introduce a Cholesky reformulation of the inverse Hessian updates?",
+      "answer_reference": "To address numerical inaccuracies that become a major problem at model scale, especially when combined with block updates.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4 The GPTQ Algorithm",
+          "quote": "Step 3: Cholesky Reformulation. The ﬁnal technical issue we have to address is given by numeri- cal inaccuracies, which can become a major problem at the scale of existing models, especially when combined with the block updates discussed in the previous step.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0083"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0083"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q12",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What calibration data does GPTQ use, and is it task-specific?",
+      "answer_reference": "128 random 2048-token segments from C4 (generic crawled websites); GPTQ does not see task-specific data, so results remain zero-shot.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "5 Experimental Validation",
+          "quote": "Our entire GPTQ calibration data consists of 128 random 2048 token segments from the C4 dataset (Raffel et al., 2020), i.e., excerpts from randomly crawled websites, which represents generic text data.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0032"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0032"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q13",
+      "doc_id": "arxiv:2210.17323",
+      "question": "What quantization grid and granularity does GPTQ use in experiments?",
+      "answer_reference": "Standard uniform per-row asymmetric quantization on the min-max grid, similar to Dettmers et al. (2022).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "5 Experimental Validation",
+          "quote": "We perform standard uniform per-row asymmetric quantization on the min-max grid, similar to Dettmers et al. (2022).",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0032"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0032"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "gptq_q14",
+      "doc_id": "arxiv:2210.17323",
+      "question": "How does GPTQ’s runtime scaling compare to OBQ, and what block-size trick makes GPTQ practical on billion-parameter models?",
+      "answer_reference": "OBQ’s runtime has cubic dependency O(d_row · d_col³), making billion-parameter models extremely expensive; GPTQ lazily batches B=128 columns at a time for much better GPU utilization.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Background",
+          "quote": "the fact that OBQ’s runtime for a drow ×dcol matrix W has cubic input dependency O(drow ·d3 col) means that applying it to models with billions of parameters is extremely expensive.",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0019"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "4 The GPTQ Algorithm",
+          "quote": "Concretely, we apply the algorithm to B = 128 columns at a time, keeping updates contained to those columns and the corresponding B×B block of H−1 (see also Figure 2).",
+          "chunk_ids": [
+            "arxiv:2210.17323::c0024"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2210.17323::c0019",
+        "arxiv:2210.17323::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    }
+  ]
+}
