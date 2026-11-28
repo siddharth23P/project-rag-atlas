@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:langgraph",
+  "title": "LangGraph Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL/markdown-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Natural-chunk rematch only (no coverage carve).",
+  "questions": [
+    {
+      "question_id": "lg_q01",
+      "doc_id": "url:langgraph",
+      "question": "What is LangGraph?",
+      "answer_reference": "A low-level orchestration framework and runtime for long-running, stateful agents.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "overview",
+          "quote": "LangGraph is a low-level orchestration framework and runtime for long-running, stateful agents.",
+          "chunk_ids": [
+            "url:langgraph::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q02",
+      "doc_id": "url:langgraph",
+      "question": "What orchestration capabilities does LangGraph focus on?",
+      "answer_reference": "Durable execution, streaming, and human-in-the-loop.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "overview",
+          "quote": "LangGraph focuses on orchestration capabilities such as [durable execution](https://docs.langchain.com/oss/python/langgraph/persistence.md), [streaming](https://docs.langchain.com/oss/python/langgraph/streaming.md), and [human-in-the-loop](https://docs.langchain.com/oss/python/langgraph/interrupts.md).",
+          "chunk_ids": [
+            "url:langgraph::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q03",
+      "doc_id": "url:langgraph",
+      "question": "Does LangGraph prescribe prompts or a fixed agent architecture?",
+      "answer_reference": "No — it does not prescribe prompts or agent architecture.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "overview",
+          "quote": "It does not prescribe prompts or agent architecture.",
+          "chunk_ids": [
+            "url:langgraph::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q04",
+      "doc_id": "url:langgraph",
+      "question": "How do you define workflows in LangGraph?",
+      "answer_reference": "As graphs of shared state, nodes, and edges, mixing deterministic and LLM-driven steps.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "overview",
+          "quote": "You define workflows as graphs of shared state, nodes, and edges, and can mix deterministic steps with LLM-driven steps in the same graph.",
+          "chunk_ids": [
+            "url:langgraph::c0001"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q05",
+      "doc_id": "url:langgraph",
+      "question": "What is the Graph API's model of an agent workflow?",
+      "answer_reference": "A graph of state, nodes, and edges.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "graph-api",
+          "quote": "The Graph API defines agent workflows as a graph of [state](#state), [nodes](#nodes), and [edges](#edges).",
+          "chunk_ids": [
+            "url:langgraph::c0081"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0081"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q06",
+      "doc_id": "url:langgraph",
+      "question": "What is StateGraph in LangGraph?",
+      "answer_reference": "The main graph builder, parameterized with a state schema.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "graph-api",
+          "quote": "[`StateGraph`](https://reference.langchain.com/python/langgraph/graph/state/StateGraph) is the main graph builder. Parameterize it with your state schema.",
+          "chunk_ids": [
+            "url:langgraph::c0084"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0084"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q07",
+      "doc_id": "url:langgraph",
+      "question": "When designing with the Graph API, what should you do before writing code?",
+      "answer_reference": "Map the workflow into discrete steps (nodes) and sketch how they connect.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "thinking-in-graph-api",
+          "quote": "Start by identifying the distinct steps in your process. Each step becomes a **node** (a function that does one specific thing). Then sketch how these steps connect. Do this before writing code.",
+          "chunk_ids": [
+            "url:langgraph::c0050"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q08",
+      "doc_id": "url:langgraph",
+      "question": "How does LangGraph persistence provide short-term vs long-term memory?",
+      "answer_reference": "Short-term via checkpointers; long-term via stores.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "persistence",
+          "quote": "LangGraph's persistence layer gives agents short-term memory through checkpointers and long-term memory through stores.",
+          "chunk_ids": [
+            "url:langgraph::c0139"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0139"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q09",
+      "doc_id": "url:langgraph",
+      "question": "What are checkpointers used for in LangGraph?",
+      "answer_reference": "Short-term, thread-scoped memory including conversation continuity, human-in-the-loop, time travel, and fault tolerance.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "persistence",
+          "quote": "Use them for short-term, thread-scoped memory, including conversation continuity, human-in-the-loop workflows, time travel, and fault tolerance.",
+          "chunk_ids": [
+            "url:langgraph::c0139"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0139"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q10",
+      "doc_id": "url:langgraph",
+      "question": "How do workflows differ from agents in the LangGraph patterns guide?",
+      "answer_reference": "Workflows have predetermined code paths; agents are dynamic and define their own processes and tool usage.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "workflows-agents",
+          "quote": "Workflows have predetermined code paths and are designed to operate in a certain order.\n* Agents are dynamic and define their own processes and tool usage.",
+          "chunk_ids": [
+            "url:langgraph::c0149"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0149"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q11",
+      "doc_id": "url:langgraph",
+      "question": "What do interrupts allow you to do?",
+      "answer_reference": "Pause graph execution at specific points and wait for external input before continuing.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "interrupts",
+          "quote": "Interrupts allow you to pause graph execution at specific points and wait for external input before continuing.",
+          "chunk_ids": [
+            "url:langgraph::c0247"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0247"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q12",
+      "doc_id": "url:langgraph",
+      "question": "How do you resume after an interrupt() call?",
+      "answer_reference": "Re-invoke the graph using Command, which becomes the return value of interrupt() inside the node.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "interrupts",
+          "quote": "When you're ready to continue, you resume execution by re-invoking the graph using `Command`, which then becomes the return value of the `interrupt()` call from inside the node.",
+          "chunk_ids": [
+            "url:langgraph::c0247"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0247"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q13",
+      "doc_id": "url:langgraph",
+      "question": "How do dynamic interrupts differ from static breakpoints?",
+      "answer_reference": "Interrupts can be placed anywhere and can be conditional; static breakpoints pause before/after specific nodes.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "interrupts",
+          "quote": "Unlike static breakpoints (which pause before or after specific nodes), interrupts are **dynamic**: they can be placed anywhere in your code and can be conditional based on your application logic.",
+          "chunk_ids": [
+            "url:langgraph::c0247"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0247"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "lg_q14",
+      "doc_id": "url:langgraph",
+      "question": "How do persistence checkpointers and interrupts work together for human-in-the-loop?",
+      "answer_reference": "Interrupts pause for external input and save state via the persistence layer; checkpointers provide the short-term thread memory that makes resume possible.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "persistence",
+          "quote": "LangGraph's persistence layer gives agents short-term memory through checkpointers and long-term memory through stores.",
+          "chunk_ids": [
+            "url:langgraph::c0139"
+          ]
+        },
+        {
+          "page": 7,
+          "section": "interrupts",
+          "quote": "When an interrupt is triggered, LangGraph saves the graph state using its [persistence](https://docs.langchain.com/oss/python/langgraph/persistence.md) layer and waits indefinitely until you resume execution.",
+          "chunk_ids": [
+            "url:langgraph::c0247"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:langgraph::c0139",
+        "url:langgraph::c0247"
+      ],
+      "human_approved": true,
+      "approved_by": "url-markdown-manual-review",
+      "approved_at": "2026-11-28T15:10:00Z",
+      "notes": null
+    }
+  ]
+}

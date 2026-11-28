@@ -25,6 +25,7 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "www.pydantic.dev",
         "python.langchain.com",
         "langchain-ai.github.io",
+        "docs.langchain.com",
         "docs.smith.langchain.com",
         "ai.pydantic.dev",
         "platform.openai.com",

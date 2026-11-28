@@ -32,13 +32,15 @@ def raw_text_path_for(doc_id: str) -> Path:
 
 
 def source_path_for(doc_id: str) -> Path:
-    """Resolve the on-disk source artifact (PDF preferred, else ``.txt``)."""
+    """Resolve the on-disk source artifact (PDF, then ``.txt`` / ``.md`` / HTML)."""
     pdf = pdf_path_for(doc_id)
     if pdf.is_file():
         return pdf
-    txt = raw_text_path_for(doc_id)
-    if txt.is_file():
-        return txt
+    slug = doc_id_to_slug(doc_id)
+    for ext in (".txt", ".md", ".markdown", ".html", ".htm"):
+        path = RAW_DIR / f"{slug}{ext}"
+        if path.is_file():
+            return path
     return pdf
 
 

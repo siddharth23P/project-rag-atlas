@@ -17,6 +17,7 @@ data/eval/arxiv_2312.00752.json   # Mamba (Wave E Batch 2)
 data/eval/arxiv_2305.14314.json   # QLoRA (Wave E)
 data/eval/arxiv_2005.14165.json   # GPT-3 (Wave E)
 data/eval/url_pydantic-docs.json  # Pydantic v2 docs (Batch 3, source=url)
+data/eval/url_langgraph.json      # LangGraph docs (Batch 3, source=url)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -34,6 +35,7 @@ python -m scripts.validate_eval --doc-id arxiv:2312.00752
 python -m scripts.validate_eval --doc-id arxiv:2305.14314
 python -m scripts.validate_eval --doc-id arxiv:2005.14165
 python -m scripts.validate_eval --doc-id url:pydantic-docs
+python -m scripts.validate_eval --doc-id url:langgraph
 ```
 
 Schema-only:
