@@ -17,16 +17,14 @@
           "section": "Abstract",
           "quote": "We propose Low-Rank Adaptation, or LoRA, which freezes the pre- trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable pa- rameters for downstream tasks.",
           "chunk_ids": [
-            "arxiv:2106.09685::c0108",
-            "arxiv:2106.09685::c0109"
+            "arxiv:2106.09685::c0108"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2106.09685::c0108",
-        "arxiv:2106.09685::c0109"
+        "arxiv:2106.09685::c0108"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
