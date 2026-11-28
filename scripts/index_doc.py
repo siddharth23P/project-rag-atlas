@@ -3,6 +3,8 @@
 Usage:
   python -m scripts.index_doc --doc-id arxiv:1706.03762
   python -m scripts.index_doc --doc-id arxiv:1706.03762 --strategy agentic --chunk-size 1000
+  # Formal approved-gold @k (matches integrity lock + coverage chunks):
+  python -m scripts.index_doc --doc-id arxiv:1706.03762 --from-lock
 """
 
 from __future__ import annotations
@@ -30,6 +32,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--chunk-size", type=int, default=1000)
     p.add_argument("--overlap", type=int, default=0)
     p.add_argument("--min-chunk-chars", type=int, default=40)
+    p.add_argument(
+        "--from-lock",
+        action="store_true",
+        default=False,
+        help=(
+            "Upsert tracked data/eval/locks snapshot for this strategy "
+            "(formal @k; no live agentic chat split)."
+        ),
+    )
     args = p.parse_args(argv)
 
     config = ChunkConfig(
@@ -38,8 +49,13 @@ def main(argv: list[str] | None = None) -> int:
         overlap=args.overlap,
         min_chunk_chars=args.min_chunk_chars,
     )
-    print(f"Indexing {args.doc_id} with {config.strategy_id()} …")
-    result = run_index(args.doc_id, config=config)
+    lock_note = " [from-lock]" if args.from_lock else ""
+    print(f"Indexing {args.doc_id} with {config.strategy_id()}{lock_note} …")
+    try:
+        result = run_index(args.doc_id, config=config, use_locked_chunks=args.from_lock)
+    except FileNotFoundError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
     summary = {
         "doc_id": result.doc_id,
         "chunk_strategy_id": result.chunk_strategy_id,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date, datetime, timezone
 
 from langchain_text_splitters import CharacterTextSplitter, RecursiveCharacterTextSplitter
 
@@ -162,6 +163,27 @@ def _pieces_for_strategy(text: str, config: ChunkConfig) -> list[tuple[str | Non
     raise NotImplementedError(f"Strategy {config.strategy.value!r} is not implemented")
 
 
+def rfc3339_date(value: date | str | None) -> str | None:
+    """Normalize a date / ISO date string to RFC3339 UTC midnight for DATETIME indexes."""
+    if value is None:
+        return None
+    if isinstance(value, date):
+        return datetime(value.year, value.month, value.day, tzinfo=timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        )
+    s = str(value).strip()
+    if not s:
+        return None
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return f"{s}T00:00:00Z"
+    # Already timestamp-like — force Zulu if offset-naive date-time.
+    if s.endswith("Z") or re.search(r"[+-]\d{2}:\d{2}$", s):
+        return s
+    if "T" in s:
+        return f"{s}Z" if not s.endswith("Z") else s
+    return s
+
+
 def chunk_document(
     text: str,
     meta: DocumentMeta,
@@ -172,7 +194,7 @@ def chunk_document(
     """Split full document text into Chunk records with inherited metadata."""
     pieces = _pieces_for_strategy(text, config)
     strategy_id = config.strategy_id()
-    published = meta.published_date.isoformat() if meta.published_date else None
+    published = rfc3339_date(meta.published_date)
     paper_type = meta.paper_type.value if meta.paper_type else None
 
     chunks: list[Chunk] = []

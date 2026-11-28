@@ -67,7 +67,7 @@ Coverage target (from Phase 1 research): ~40% factual, ~20% definition, ~30% met
 5. **Approved anchors** — `human_approved` questions require `page` + non-empty `quote` + `chunk_ids`.
 6. **Multi-hop** — `multi_hop_within_doc` needs ≥2 distinct gold chunk ids (single-chunk “multi-hop” fails).
 
-For the agentic lock, integrity prefers the tracked snapshot under `data/eval/locks/` so quote checks stay deterministic without re-calling the chat model. Remap with `python -m scripts.remap_agentic_gold` after re-chunking.
+For the agentic lock, integrity prefers the tracked snapshot under `data/eval/locks/` so quote checks stay deterministic without re-calling the chat model. Remap with `python -m scripts.remap_agentic_gold` after re-chunking. Formal approved-gold @k must index that snapshot (`python -m scripts.index_doc --from-lock`) so coverage chunk ids exist in Qdrant.
 
 Unit coverage: `tests/eval/test_integrity.py` (invented id, empty gold, bad quote, single-chunk multi-hop, strategy_id parse).
 

@@ -23,7 +23,7 @@ Practical Phase 1 variant of [agentic / LLM smart chunking](https://www.ibm.com/
 
 **Not** the full per-proposition assignment loop (one LLM call per sentence) — that is too expensive for multi-doc ingest. Full proposition→agent packing remains deferred.
 
-Approved gold for Attention is remapped onto this lock (`data/eval/locks/agentic_v1_c1000_o0_std_arxiv_1706.03762.chunks.json`). Re-stamp with `python -m scripts.remap_agentic_gold` after re-chunking. Live @k re-gate on approved gold needs Qdrant + embeddings.
+Approved gold for Attention is remapped onto this lock (`data/eval/locks/agentic_v1_c1000_o0_std_arxiv_1706.03762.chunks.json`). Re-stamp with `python -m scripts.remap_agentic_gold` after re-chunking. Live @k re-gate on approved gold needs Qdrant + embeddings — **upsert the lock** (`index_doc --from-lock`), not a fresh agentic LLM split (coverage chunk ids would miss).
 
 ## Ablation (Attention Is All You Need, draft gold, `--allow-draft`)
 
@@ -71,7 +71,11 @@ Primary gate: **Recall@5**, then MRR, then Precision@5.
 # Full expanded grid (includes agentic; slower)
 python -m scripts.run_chunk_ablation --doc-id arxiv:1706.03762 --allow-draft
 
-# Index with the locked default
+# Formal approved-gold @k: upsert the tracked lock (incl. coverage chunks)
+python -m scripts.index_doc --doc-id arxiv:1706.03762 --from-lock
+python -m scripts.run_eval --doc-id arxiv:1706.03762
+
+# Live agentic re-chunk (ablation / remap — then re-run remap_agentic_gold)
 python -m scripts.index_doc --doc-id arxiv:1706.03762 \
   --strategy agentic --chunk-size 1000 --overlap 0
 

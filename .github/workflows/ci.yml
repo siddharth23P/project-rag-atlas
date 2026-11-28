@@ -28,5 +28,5 @@ jobs:
       - name: Pytest
         run: pytest -q
 
-      - name: Validate gold eval integrity (Step 3)
+      - name: Validate eval integrity (agentic lock)
         run: python -m scripts.validate_eval --doc-id arxiv:1706.03762
