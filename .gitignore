@@ -27,22 +27,16 @@ data/raw/**
 !data/raw/arxiv_1810.04805.pdf
 !data/raw/arxiv_2106.09685.pdf
 !data/raw/arxiv_2005.11401.pdf
-<<<<<<< HEAD
 !data/raw/arxiv_2210.17323.pdf
-=======
 !data/raw/arxiv_2210.03629.pdf
->>>>>>> 7f93d06 (feat(wave-e): ingest ReAct arxiv:2210.03629 Steps 1–5)
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
 !data/meta/arxiv_1810.04805.json
 !data/meta/arxiv_2106.09685.json
 !data/meta/arxiv_2005.11401.json
-<<<<<<< HEAD
 !data/meta/arxiv_2210.17323.json
-=======
 !data/meta/arxiv_2210.03629.json
->>>>>>> 7f93d06 (feat(wave-e): ingest ReAct arxiv:2210.03629 Steps 1–5)
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -50,11 +44,8 @@ data/eval/**
 !data/eval/arxiv_1810.04805.json
 !data/eval/arxiv_2106.09685.json
 !data/eval/arxiv_2005.11401.json
-<<<<<<< HEAD
 !data/eval/arxiv_2210.17323.json
-=======
 !data/eval/arxiv_2210.03629.json
->>>>>>> 7f93d06 (feat(wave-e): ingest ReAct arxiv:2210.03629 Steps 1–5)
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -69,15 +60,12 @@ data/runs/**
 # Wave E RAG (Lewis) formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/rag_agentic_formal/
 !data/runs/rag_agentic_formal/**
-<<<<<<< HEAD
 # Wave E GPTQ formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/gptq_agentic_formal/
 !data/runs/gptq_agentic_formal/**
-=======
 # Wave E ReAct formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/react_agentic_formal/
 !data/runs/react_agentic_formal/**
->>>>>>> 7f93d06 (feat(wave-e): ingest ReAct arxiv:2210.03629 Steps 1–5)
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**
