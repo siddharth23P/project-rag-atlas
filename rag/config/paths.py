@@ -11,6 +11,7 @@ DATA_DIR = REPO_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 META_DIR = DATA_DIR / "meta"
 EVAL_DIR = DATA_DIR / "eval"
+RUNS_DIR = DATA_DIR / "runs"
 RECEIPTS_DIR = DATA_DIR / "receipts"
 SEEDS_DIR = DATA_DIR / "seeds"
 SEED_LIST_PATH = SEEDS_DIR / "seed_list.json"
@@ -37,6 +38,13 @@ def eval_path_for(doc_id: str) -> Path:
     return EVAL_DIR / f"{doc_id_to_slug(doc_id)}.json"
 
 
+def runs_dir_for(doc_id: str | None = None) -> Path:
+    """Return ``data/runs/`` or ``data/runs/<slug>/`` for a doc."""
+    if doc_id is None:
+        return RUNS_DIR
+    return RUNS_DIR / doc_id_to_slug(doc_id)
+
+
 def ensure_data_dirs() -> None:
-    for d in (RAW_DIR, META_DIR, EVAL_DIR, RECEIPTS_DIR, SEEDS_DIR):
+    for d in (RAW_DIR, META_DIR, EVAL_DIR, RUNS_DIR, RECEIPTS_DIR, SEEDS_DIR):
         d.mkdir(parents=True, exist_ok=True)

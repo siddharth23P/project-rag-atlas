@@ -1,6 +1,8 @@
 """Eval package: gold loaders (Step 3); RAGAS + @k harness (Step 4)."""
 
-from rag.eval.loader import load_eval_set, load_eval_set_for_doc
+from rag.eval.harness import EvalRunResult, format_metric_table, run_eval
+from rag.eval.loader import filter_eval_cases, load_eval_set, load_eval_set_for_doc
+from rag.eval.metrics_atk import AtKScores, precision_at_k, recall_at_k, reciprocal_rank, score_atk
 from rag.models.eval_case import (
     Difficulty,
     EvalCase,
@@ -10,11 +12,20 @@ from rag.models.eval_case import (
 )
 
 __all__ = [
+    "AtKScores",
     "Difficulty",
     "EvalCase",
+    "EvalRunResult",
     "EvalSet",
     "QuestionType",
     "RelevantAnchor",
+    "filter_eval_cases",
+    "format_metric_table",
     "load_eval_set",
     "load_eval_set_for_doc",
+    "precision_at_k",
+    "recall_at_k",
+    "reciprocal_rank",
+    "run_eval",
+    "score_atk",
 ]

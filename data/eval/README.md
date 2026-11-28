@@ -50,3 +50,15 @@ Coverage target (from Phase 1 research): ~40% factual, ~20% definition, ~30% met
 2. Human edits wrong anchors / soft questions.
 3. Set each question (and the file) to `human_approved: true` with `approved_by` + `approved_at`.
 4. Step 4 metrics gate must not treat unapproved drafts as frozen gold.
+
+## Step 4 harness
+
+```bash
+# Approved-only (default metrics gate)
+python -m scripts.run_eval --doc-id arxiv:1706.03762
+
+# Dry-run on drafts
+python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft
+```
+
+Requires `OPENAI_API_KEY`, indexed Qdrant points, and `pip install -e ".[eval]"` for RAGAS. Run JSON → `data/runs/<slug>/`.
