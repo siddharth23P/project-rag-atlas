@@ -37,6 +37,7 @@ data/raw/**
 !data/raw/url_langchain-python-docs.txt
 !data/raw/url_ragas-docs.txt
 !data/raw/url_openai-api-docs.txt
+!data/raw/url_qdrant-docs.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -53,6 +54,7 @@ data/meta/**
 !data/meta/url_langchain-python-docs.json
 !data/meta/url_ragas-docs.json
 !data/meta/url_openai-api-docs.json
+!data/meta/url_qdrant-docs.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -70,6 +72,7 @@ data/eval/**
 !data/eval/url_langchain-python-docs.json
 !data/eval/url_ragas-docs.json
 !data/eval/url_openai-api-docs.json
+!data/eval/url_qdrant-docs.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -114,6 +117,9 @@ data/runs/**
 # Wave E OpenAI API docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/openai_api_agentic_formal/
 !data/runs/openai_api_agentic_formal/**
+# Wave E Qdrant docs formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/qdrant_agentic_formal/
+!data/runs/qdrant_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

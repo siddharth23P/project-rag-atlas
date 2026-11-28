@@ -82,6 +82,12 @@ python -m scripts.ingest_url --slug openai-api-docs
 python -m scripts.validate_eval --doc-id url:openai-api-docs
 python -m scripts.index_doc --doc-id url:openai-api-docs --from-lock
 python -m scripts.run_eval --doc-id url:openai-api-docs
+
+# Qdrant example:
+python -m scripts.ingest_url --slug qdrant-docs
+python -m scripts.validate_eval --doc-id url:qdrant-docs
+python -m scripts.index_doc --doc-id url:qdrant-docs --from-lock
+python -m scripts.run_eval --doc-id url:qdrant-docs
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.
