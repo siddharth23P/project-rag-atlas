@@ -65,6 +65,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Do not write data/runs/ artifact",
     )
+    p.add_argument(
+        "--batch",
+        action="store_true",
+        default=False,
+        help=(
+            "Generate grounded answers via OpenAI Batch API (~50%% cheaper, ≤24h). "
+            "Also set OPENAI_USE_BATCH=1. Prefer for formal @k; keep sync for smoke."
+        ),
+    )
     args = p.parse_args(argv)
 
     result = run_eval(
@@ -74,6 +83,7 @@ def main(argv: list[str] | None = None) -> int:
         skip_ragas=args.skip_ragas,
         chunk_strategy_id=args.chunk_strategy_id,
         persist=not args.no_persist,
+        use_batch=True if args.batch else None,
     )
 
     print(format_metric_table(result))

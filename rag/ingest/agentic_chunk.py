@@ -140,6 +140,8 @@ def _llm_split_window(
         f"SECTION TEXT:\n{window}"
     )
     try:
+        # System message first (stable across windows) so supported models can
+        # reuse prompt-prefix cache on repeated agentic splits.
         resp = client.chat.completions.create(
             model=model,
             temperature=0,

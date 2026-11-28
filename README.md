@@ -102,6 +102,8 @@ python -m scripts.retrieve --query "What is multi-head attention?" \
 
 **Locked default** `chunk_strategy_id`: `agentic_v1_c1000_o0_std` (LLM section-scoped smart chunking). Cheap alternative: `recursive_v1_c1000_o150_std`. See [`docs/chunk-strategy.md`](docs/chunk-strategy.md).
 
+**Wave E cost:** OpenAI Batch API (`OPENAI_USE_BATCH=1` / `--batch`) for formal @k answers and multi-doc `--from-lock` embeds; prompt-prefix caching via stable system/protocol first. Interactive smoke stays sync. See [`docs/openai-batch-cache.md`](docs/openai-batch-cache.md).
+
 Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear blocked note.
 
 ## Step 3 (gold eval set)
@@ -185,7 +187,8 @@ scripts/
   run_eval.py
   run_chunk_ablation.py
 docs/
-  chunk-strategy.md   # locked default + ablation table
+  chunk-strategy.md      # locked default + ablation table
+  openai-batch-cache.md  # Batch API + prompt prefix caching
 data/
   raw/ meta/ eval/ runs/
 ```

@@ -81,11 +81,26 @@ def require_openai_api_key() -> str:
     return key
 
 
-def embed_texts(texts: list[str], *, model: str | None = None) -> list[list[float]]:
-    """Embed a batch of texts. Raises MissingOpenAIKeyError if key absent."""
+def embed_texts(
+    texts: list[str],
+    *,
+    model: str | None = None,
+    use_batch: bool | None = None,
+) -> list[list[float]]:
+    """Embed a batch of texts. Raises MissingOpenAIKeyError if key absent.
+
+    When ``OPENAI_USE_BATCH=1`` (or ``use_batch=True``) and ``len(texts)`` meets
+    ``OPENAI_BATCH_MIN_ITEMS``, uses the OpenAI Batch API (~50% cheaper, ≤24h).
+    Single-query retrieve / interactive smoke stay on the sync path.
+    """
     api_key = require_openai_api_key()
     settings = get_settings()
     model_name = model or settings.openai_embedding_model
+
+    from rag.openai_batch import embed_texts_batch, should_use_batch
+
+    if should_use_batch(len(texts), override=use_batch):
+        return embed_texts_batch(texts, model=model_name, api_key=api_key)
 
     from openai import OpenAI
 
@@ -105,5 +120,6 @@ def embed_texts(texts: list[str], *, model: str | None = None) -> list[list[floa
 
 
 def embed_query(query: str, *, model: str | None = None) -> list[float]:
-    vectors = embed_texts([query], model=model)
+    # Always sync — interactive retrieve must not wait on a Batch job.
+    vectors = embed_texts([query], model=model, use_batch=False)
     return vectors[0]

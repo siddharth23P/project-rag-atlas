@@ -13,11 +13,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
-
 from rag.config import get_settings
 from rag.config.paths import doc_id_to_slug, ensure_data_dirs, runs_dir_for
-from rag.eval.generate import generate_answer_from_contexts, prepare_generation_contexts
+from rag.eval.generate import generate_answers_batch, prepare_generation_contexts
 from rag.eval.loader import filter_eval_cases, load_eval_set_for_doc
 from rag.eval.metrics_atk import AtKScores, mean_ignore_none, score_atk
 from rag.eval.ragas_secondary import RagasRunResult, run_ragas_metrics
@@ -196,11 +194,15 @@ def run_eval(
     chunk_strategy_id: str | None = None,
     persist: bool = True,
     gold_chunk_ids_by_question: dict[str, list[str]] | None = None,
+    use_batch: bool | None = None,
 ) -> EvalRunResult:
     """Run retrieval eval for one doc. Exits early with blocked note if no OpenAI key.
 
     ``gold_chunk_ids_by_question`` overrides per-question gold ids (used by Step 5
     ablation after quote→chunk remapping).
+
+    ``use_batch=True`` (or ``OPENAI_USE_BATCH=1``) routes bulk answer generation
+    through the OpenAI Batch API when enough questions are present.
     """
     settings = get_settings()
     eval_set: EvalSet = load_eval_set_for_doc(doc_id)
@@ -396,30 +398,39 @@ def run_eval(
 
     # Generate grounded answers (needed for faithfulness / answer relevancy).
     # Prepare contexts once so Faithfulness judges the same truncation as gen.
+    # Prefer Batch API for formal @k / Wave E when OPENAI_USE_BATCH=1.
     prepared_contexts: dict[str, list[str]] = {}
     with traced_span(
         "generate.answer",
         trace_name="step4-eval-generate",
         metadata=meta,
         tags=tags,
-        input={"n": len(rows), "skip_ragas": skip_ragas},
+        input={"n": len(rows), "skip_ragas": skip_ragas, "use_batch": use_batch},
     ) as span:
         if not skip_ragas:
-            gen_client = OpenAI(api_key=api_key)
             for row in rows:
                 # Same prepare() input for gen + Faithfulness (idempotent on raw).
                 prepared_contexts[row.question_id] = prepare_generation_contexts(
                     row.retrieved_contexts
                 )
-                try:
-                    row.generated_answer = generate_answer_from_contexts(
-                        row.question,
-                        row.retrieved_contexts,
-                        api_key=api_key,
-                        model=settings.openai_chat_model,
-                        client=gen_client,
-                    )
-                except Exception as exc:  # noqa: BLE001
+            try:
+                answers = generate_answers_batch(
+                    [
+                        {
+                            "custom_id": row.question_id,
+                            "question": row.question,
+                            "contexts": row.retrieved_contexts,
+                        }
+                        for row in rows
+                    ],
+                    api_key=api_key,
+                    model=settings.openai_chat_model,
+                    use_batch=use_batch,
+                )
+                for row in rows:
+                    row.generated_answer = answers.get(row.question_id, "")
+            except Exception as exc:  # noqa: BLE001
+                for row in rows:
                     row.generate_error = str(exc)
                     row.generated_answer = ""
         span.update(
