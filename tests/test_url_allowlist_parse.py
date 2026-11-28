@@ -61,6 +61,8 @@ def test_fastapi_hosts_allowlisted() -> None:
     assert host_allowed("https://fastapi.tiangolo.com/features/")
     assert url_host_allowed("https://docs.tiangolo.com/fastapi/")
     assert not url_host_allowed("https://evil.example/fastapi/")
+
+
 def test_hf_transformers_hosts_allowlisted() -> None:
     assert url_host_allowed("https://huggingface.co/docs/transformers/")
     assert url_host_allowed(
@@ -68,6 +70,16 @@ def test_hf_transformers_hosts_allowlisted() -> None:
     )
     assert host_allowed("https://huggingface.co/docs/transformers/quicktour.md")
     assert url_host_allowed("https://cdn.huggingface.co/docs/transformers/")
+
+
+def test_vllm_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.vllm.ai/")
+    assert url_host_allowed("https://docs.vllm.ai/en/stable/")
+    assert url_host_allowed(
+        "https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/"
+    )
+    assert host_allowed("https://docs.vllm.ai/en/stable/getting_started/quickstart/")
+    assert url_host_allowed("https://cdn.vllm.ai/anything")
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -78,6 +90,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("qdrant-docs") == "url:qdrant-docs"
     assert doc_id_for_url_slug("fastapi-docs") == "url:fastapi-docs"
     assert doc_id_for_url_slug("hf-transformers") == "url:hf-transformers"
+    assert doc_id_for_url_slug("vllm-docs") == "url:vllm-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

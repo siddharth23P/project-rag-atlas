@@ -1,0 +1,26 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:vllm-docs",
+  "title": "vLLM Documentation (official)",
+  "authors": [
+    "vLLM team"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://docs.vllm.ai/",
+  "abstract": "Official vLLM documentation: high-throughput LLM serving engine, quickstart and installation, OpenAI-compatible server, offline inference, supported models, engine arguments, automatic prefix caching, and architecture overview.",
+  "topics": [
+    "llm",
+    "quantization",
+    "rag"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "3887d3737878e1488c80a999dba779b5816ba2f8178c639b0a25879d299c3b3b",
+  "ingested_at": "2026-11-28T16:05:20.477577Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

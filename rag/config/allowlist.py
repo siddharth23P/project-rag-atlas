@@ -70,6 +70,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".huggingface.co"):
         return True
+    if host.endswith(".vllm.ai"):
+        return True
     return False
 
 
@@ -91,5 +93,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".tiangolo.com"):
         return True
     if host.endswith(".huggingface.co"):
+        return True
+    if host.endswith(".vllm.ai"):
         return True
     return False

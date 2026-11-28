@@ -100,6 +100,12 @@ python -m scripts.ingest_url --slug hf-transformers
 python -m scripts.validate_eval --doc-id url:hf-transformers
 python -m scripts.index_doc --doc-id url:hf-transformers --from-lock --batch
 python -m scripts.run_eval --doc-id url:hf-transformers --batch
+
+# vLLM example:
+python -m scripts.ingest_url --slug vllm-docs
+python -m scripts.validate_eval --doc-id url:vllm-docs
+python -m scripts.index_doc --doc-id url:vllm-docs --from-lock --batch
+python -m scripts.run_eval --doc-id url:vllm-docs --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.
