@@ -26,7 +26,7 @@
   "page_count": 15,
   "pdf_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
   "ingested_at": "2026-11-28T09:23:08.259582Z",
-  "chunk_strategy_id": "recursive_v1_c2800_o350_std",
+  "chunk_strategy_id": "",
   "human_locked": false,
   "needs_human_edit": [
     "related_papers"

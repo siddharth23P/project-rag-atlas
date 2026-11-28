@@ -13,12 +13,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from openai import OpenAI
+
 from rag.config import get_settings
 from rag.config.paths import RUNS_DIR, doc_id_to_slug, ensure_data_dirs
-from rag.eval.generate import generate_answer_from_contexts
+from rag.eval.generate import generate_answer_from_contexts, prepare_generation_contexts
 from rag.eval.loader import filter_eval_cases, load_eval_set_for_doc
 from rag.eval.metrics_atk import AtKScores, mean_ignore_none, score_atk
-from rag.eval.ragas_secondary import RagasRunResult, run_ragas_context_metrics
+from rag.eval.ragas_secondary import RagasRunResult, run_ragas_metrics
 from rag.ingest.embed import MissingOpenAIKeyError, require_openai_api_key
 from rag.models.eval_case import EvalCase, EvalSet
 from rag.observability.langfuse_tracing import traced_span
@@ -375,7 +377,9 @@ def run_eval(
             result.artifact_path = _persist_run(result)
         return result
 
-    # Generate grounded answers (needed for faithfulness / answer relevancy)
+    # Generate grounded answers (needed for faithfulness / answer relevancy).
+    # Prepare contexts once so Faithfulness judges the same truncation as gen.
+    prepared_contexts: dict[str, list[str]] = {}
     with traced_span(
         "generate.answer",
         trace_name="step4-eval-generate",
@@ -384,13 +388,19 @@ def run_eval(
         input={"n": len(rows), "skip_ragas": skip_ragas},
     ) as span:
         if not skip_ragas:
+            gen_client = OpenAI(api_key=api_key)
             for row in rows:
+                # Same prepare() input for gen + Faithfulness (idempotent on raw).
+                prepared_contexts[row.question_id] = prepare_generation_contexts(
+                    row.retrieved_contexts
+                )
                 try:
                     row.generated_answer = generate_answer_from_contexts(
                         row.question,
                         row.retrieved_contexts,
                         api_key=api_key,
                         model=settings.openai_chat_model,
+                        client=gen_client,
                     )
                 except Exception as exc:  # noqa: BLE001
                     row.generate_error = str(exc)
@@ -423,7 +433,10 @@ def run_eval(
                 {
                     "question_id": r.question_id,
                     "user_input": r.question,
-                    "retrieved_contexts": r.retrieved_contexts,
+                    # Same truncation the chat model saw (not full retrieve list).
+                    "retrieved_contexts": prepared_contexts.get(
+                        r.question_id, r.retrieved_contexts
+                    ),
                     "reference": next(
                         (c.answer_reference for c in cases if c.question_id == r.question_id),
                         "",
@@ -432,7 +445,7 @@ def run_eval(
                 }
                 for r in rows
             ]
-            ragas_result = run_ragas_context_metrics(
+            ragas_result = run_ragas_metrics(
                 samples,
                 judge_model=settings.openai_chat_model,
                 api_key=api_key,

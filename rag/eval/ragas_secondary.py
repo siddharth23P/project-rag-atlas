@@ -57,7 +57,7 @@ def _append_error(row: RagasQuestionScores, msg: str) -> None:
     row.error = f"{row.error}; {msg}" if row.error else msg
 
 
-def run_ragas_context_metrics(
+def run_ragas_metrics(
     samples: list[dict[str, Any]],
     *,
     judge_model: str,
@@ -71,6 +71,9 @@ def run_ragas_context_metrics(
       question_id, user_input, retrieved_contexts (list[str]), reference (str)
     For faithfulness / answer_relevancy also:
       response (str) — generated answer from retrieved context
+
+    Pass the same truncated ``retrieved_contexts`` used for generation so
+    Faithfulness judges what the answer model actually saw.
     """
     if not api_key.strip():
         return RagasRunResult(
@@ -185,3 +188,7 @@ def run_ragas_context_metrics(
         mean_faithfulness=_mean([r.faithfulness for r in per_q]),
         mean_answer_relevancy=_mean([r.answer_relevancy for r in per_q]),
     )
+
+
+# Thin alias — older harness / callers used the context-only name.
+run_ragas_context_metrics = run_ragas_metrics
