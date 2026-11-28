@@ -7,8 +7,11 @@ Usage:
   # Metrics gate (approved-only; fails if none approved):
   python -m scripts.run_eval --doc-id arxiv:1706.03762
 
-  # Skip secondary RAGAS judge:
+  # Skip secondary RAGAS judge (also skips answer generation):
   python -m scripts.run_eval --doc-id arxiv:1706.03762 --allow-draft --skip-ragas
+
+RAGAS secondary metrics: context recall/precision, faithfulness, answer
+relevancy. Gen metrics generate a grounded answer from retrieved context first.
 
 Requires OPENAI_API_KEY + indexed Qdrant collection. Exit 2 when blocked
 (missing key / empty index / no approved Qs) — scores are never faked.
@@ -46,7 +49,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument(
         "--skip-ragas",
         action="store_true",
-        help="Skip secondary RAGAS context recall/precision",
+        help=(
+            "Skip secondary RAGAS (context recall/precision, faithfulness, "
+            "answer relevancy) and answer generation"
+        ),
     )
     p.add_argument(
         "--chunk-strategy-id",

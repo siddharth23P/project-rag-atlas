@@ -89,7 +89,7 @@ See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) mus
 
 ## Step 4 (eval harness)
 
-Primary gate: classic **Recall@k / Precision@k / MRR** on gold chunk ids. Secondary: RAGAS context recall/precision. Artifacts land under `data/runs/<slug>/`.
+Primary gate: classic **Recall@k / Precision@k / MRR** on gold chunk ids. Secondary: RAGAS context recall/precision plus faithfulness / answer relevancy (answers generated from retrieved context). Artifacts land under `data/runs/<slug>/`.
 
 ```bash
 # Index first (needs OPENAI_API_KEY + Qdrant)
