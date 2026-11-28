@@ -85,6 +85,8 @@ Done when `data/eval/` has 8–15 schema-valid, **PDF-verified** questions for *
 python -m scripts.validate_eval --doc-id arxiv:1706.03762
 ```
 
+**Tests / CI:** `pytest -q` (incl. `tests/eval/`) and the same `validate_eval` command run in `.github/workflows/ci.yml` so gold integrity cannot regress silently.
+
 See `data/eval/README.md` and `rag/models/eval_case.py`. Step 4 (RAGAS + @k) must not treat unapproved drafts as the metrics gate.
 
 ## Layout
