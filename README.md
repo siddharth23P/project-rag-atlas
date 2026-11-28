@@ -79,7 +79,7 @@ Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear b
 
 ## Step 3 (gold eval set)
 
-Done when `data/eval/` has 8–15 schema-valid questions for *Attention Is All You Need*. Drafts stay `human_approved: false` until you review.
+Done when `data/eval/` has 8–15 schema-valid, **PDF-verified** questions for *Attention Is All You Need* with `human_approved: true`. Validator rebuilds chunks from the PDF and rejects invented / empty / quote-mismatched gold (`rag/eval/integrity.py`).
 
 ```bash
 python -m scripts.validate_eval --doc-id arxiv:1706.03762

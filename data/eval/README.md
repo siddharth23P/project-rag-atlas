@@ -1,6 +1,6 @@
 # Gold evaluation sets (Step 3)
 
-Per-document gold questions for retrieval / chunk ablation. **LLM drafts are not gold until a human sets `human_approved: true`.**
+Per-document gold questions for retrieval / chunk ablation. **LLM drafts are not gold until `human_approved: true` after PDF verification.**
 
 ## File layout
 
@@ -12,10 +12,16 @@ data/eval/arxiv_1706.03762.json
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
 
-Load:
+Load + anti-cheat integrity (rebuilds PDF chunks, checks gold ids/quotes):
 
 ```bash
 python -m scripts.validate_eval --doc-id arxiv:1706.03762
+```
+
+Schema-only:
+
+```bash
+python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 ```
 
 ## Schema (eval_v1)
@@ -25,7 +31,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762
 | `schema_version` | Always `eval_v1` |
 | `doc_id` / `title` | Must match `DocumentMeta` |
 | `chunk_strategy_id` | Strategy used when mapping `chunk_ids` (provisional until Step 5 freeze) |
-| `human_approved` | File-level gate; false until every question is approved |
+| `human_approved` | File-level gate; true only when every question is approved |
 | `questions[]` | 8–15 cases |
 
 Per question:
@@ -36,17 +42,31 @@ Per question:
 | `question` | Natural-language query |
 | `answer_reference` | Short gold claims (for faithfulness / context recall later) |
 | `relevant_anchors` | Prefer **page + section + quote**; also `chunk_ids` when mapped |
-| `relevant_chunk_ids` | Flattened ids for @k harness (auto-filled from anchors if omitted) |
+| `relevant_chunk_ids` | Flattened ids for @k harness (must equal union of anchor `chunk_ids`) |
 | `question_type` | `factual` \| `definition` \| `method` \| `multi_hop_within_doc` |
 | `difficulty` | `easy` \| `medium` \| `hard` |
-| `human_approved` | Must stay `false` until user review |
-| `approved_by` / `approved_at` | Only when approved |
+| `human_approved` | `true` only after PDF verification |
+| `approved_by` / `approved_at` | Required when approved |
 
 Coverage target (from Phase 1 research): ~40% factual, ~20% definition, ~30% method, ≥1 multi-hop within the same paper.
 
+## Anti-cheat / integrity (required for metrics)
+
+`rag/eval/integrity.py` + `scripts/validate_eval.py` reject gold that would let retrieval metrics look good without real evidence:
+
+1. **Non-empty gold** — every question must have ≥1 `chunk_id`; empty gold → undefined @k (blocked).
+2. **Self-consistent ids** — `relevant_chunk_ids` must equal the union of anchor `chunk_ids` (no orphan / shadow ids).
+3. **Index membership** — rebuild chunks from the PDF with `chunk_strategy_id`; every gold id must exist in that rebuilt index (invented `::c9999` fails).
+4. **Quote ⊃ claimed chunks** — each anchor quote must appear (normalized) in at least one claimed chunk (stops AI-faked page/quote/id triples).
+5. **Approved anchors** — `human_approved` questions require `page` + non-empty `quote` + `chunk_ids`.
+6. **Multi-hop** — `multi_hop_within_doc` needs ≥2 distinct gold chunk ids (single-chunk “multi-hop” fails).
+
+Step 4 harness should also refuse empty gold and unapproved drafts (unless `--allow-draft`). Integrity here is the Step 3 gate so bad gold never becomes a metrics baseline.
+
 ## Approval workflow
 
-1. Draft JSON (this step) with `human_approved: false`.
-2. Human edits wrong anchors / soft questions.
-3. Set each question (and the file) to `human_approved: true` with `approved_by` + `approved_at`.
-4. Step 4 metrics gate must not treat unapproved drafts as frozen gold.
+1. Draft JSON with `human_approved: false`.
+2. Manually verify each answer + quote against the PDF; fix wrong pages / chunks.
+3. Run `python -m scripts.validate_eval --doc-id …` (integrity must pass).
+4. Set each question (and the file) to `human_approved: true` with `approved_by` + `approved_at`.
+5. Step 4 metrics gate uses approved questions only.

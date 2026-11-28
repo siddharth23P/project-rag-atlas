@@ -1,10 +1,16 @@
-"""Validate gold eval JSON against EvalSet schema (Step 3)."""
+"""Validate gold eval JSON: schema + anti-cheat integrity vs PDF chunks.
+
+Usage:
+  python -m scripts.validate_eval --doc-id arxiv:1706.03762
+  python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
+"""
 
 from __future__ import annotations
 
 import argparse
 import sys
 
+from rag.eval.integrity import validate_eval_integrity
 from rag.eval.loader import load_eval_set_for_doc
 from rag.models.eval_case import QuestionType
 
@@ -12,6 +18,11 @@ from rag.models.eval_case import QuestionType
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--doc-id", default="arxiv:1706.03762")
+    parser.add_argument(
+        "--skip-integrity",
+        action="store_true",
+        help="Schema-only (skip PDF rebuild / chunk_id quote checks)",
+    )
     args = parser.parse_args(argv)
 
     eval_set = load_eval_set_for_doc(args.doc_id)
@@ -33,10 +44,25 @@ def main(argv: list[str] | None = None) -> int:
         print(f"WARNING: expected 8–15 questions, got {n}", file=sys.stderr)
     if QuestionType.multi_hop_within_doc.value not in by_type:
         print("WARNING: missing multi_hop_within_doc question", file=sys.stderr)
+
+    if not args.skip_integrity:
+        report = validate_eval_integrity(eval_set)
+        print(f"integrity_chunks_rebuilt: {report.n_chunks}")
+        for issue in report.issues:
+            loc = f" [{issue.question_id}]" if issue.question_id else ""
+            line = f"{issue.level.upper()} {issue.code}{loc}: {issue.message}"
+            print(line, file=sys.stderr if issue.level == "error" else sys.stdout)
+        if not report.ok:
+            print("Integrity FAILED — gold chunk_ids/quotes inconsistent with PDF index")
+            return 1
+        print("integrity: OK (chunk_ids ⊂ rebuilt index; quotes ⊂ claimed chunks)")
+    else:
+        print("integrity: skipped")
+
     if eval_set.human_approved:
         print("NOTE: file marked human_approved — ready for Step 4 metrics gate")
     else:
-        print("NOTE: draft only — user must approve before metrics gate")
+        print("NOTE: draft only — approve before metrics gate")
 
     print("Eval set OK")
     return 0

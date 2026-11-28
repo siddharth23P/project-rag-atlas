@@ -90,6 +90,40 @@ class EvalCase(BaseModel):
                     if cid not in seen:
                         seen.append(cid)
             object.__setattr__(self, "relevant_chunk_ids", seen)
+        # Reject empty / self-inconsistent gold (anti-cheat: no silent empty @k).
+        anchor_ids: list[str] = []
+        for anchor in self.relevant_anchors:
+            for cid in anchor.chunk_ids:
+                if cid not in anchor_ids:
+                    anchor_ids.append(cid)
+        if not self.relevant_chunk_ids:
+            raise ValueError(
+                f"{self.question_id}: empty relevant_chunk_ids "
+                "(anchors must list real chunk_ids)"
+            )
+        if set(self.relevant_chunk_ids) != set(anchor_ids):
+            raise ValueError(
+                f"{self.question_id}: relevant_chunk_ids must equal union of "
+                f"anchor chunk_ids ({self.relevant_chunk_ids} vs {anchor_ids})"
+            )
+        if self.question_type == QuestionType.multi_hop_within_doc:
+            if len(set(self.relevant_chunk_ids)) < 2:
+                raise ValueError(
+                    f"{self.question_id}: multi_hop_within_doc needs ≥2 distinct "
+                    "gold chunk_ids"
+                )
+        if self.human_approved:
+            for i, anchor in enumerate(self.relevant_anchors):
+                if anchor.page is None or not (anchor.quote and anchor.quote.strip()):
+                    raise ValueError(
+                        f"{self.question_id}: approved anchors require page + quote "
+                        f"(anchor[{i}])"
+                    )
+                if not anchor.chunk_ids:
+                    raise ValueError(
+                        f"{self.question_id}: approved anchors require chunk_ids "
+                        f"(anchor[{i}])"
+                    )
         return self
 
 

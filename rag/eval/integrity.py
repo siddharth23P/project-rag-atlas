@@ -1,0 +1,316 @@
+"""Anti-cheat integrity checks for gold eval sets (Step 3 / Step 4 gate).
+
+Metrics can be faked if gold ``chunk_ids`` are invented, empty, or point at
+chunks that do not contain the claimed quote. These checks rebuild the
+document's chunks from the PDF with the gold ``chunk_strategy_id`` and require:
+
+1. Non-empty gold chunk id sets per question
+2. ``relevant_chunk_ids`` consistent with union of anchor ``chunk_ids``
+3. Every gold ``chunk_id`` exists in the rebuilt index
+4. Every anchor quote appears (normalized) in at least one of its claimed chunks
+5. multi_hop_within_doc questions list ≥2 distinct gold chunk ids
+6. Approved questions must carry page + non-empty quote anchors
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from rag.config.paths import meta_path_for, pdf_path_for
+from rag.ingest.chunk import chunk_document
+from rag.ingest.parse import extract_full_text
+from rag.models.chunk import Chunk, ChunkConfig, ChunkStrategy
+from rag.models.document_meta import DocumentMeta
+from rag.models.eval_case import EvalCase, EvalSet, QuestionType
+
+
+def normalize_for_match(text: str) -> str:
+    """Collapse whitespace / unicode so PDF extract noise does not break matches."""
+    if not text:
+        return ""
+    t = unicodedata.normalize("NFKC", text)
+    t = t.replace("\u00ad", "")
+    t = t.lower()
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"[^\w\s√−–—/=.]", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def parse_chunk_strategy_id(strategy_id: str) -> ChunkConfig:
+    """Parse ``{strategy}_{version}_c{size}_o{overlap}_{sep_tag}`` into ChunkConfig.
+
+    Only ``std`` separators are supported for integrity rebuilds.
+    """
+    m = re.fullmatch(
+        r"(fixed|recursive|section_aware)_(v\d+)_c(\d+)_o(\d+)_(std|custom)",
+        strategy_id.strip(),
+    )
+    if not m:
+        raise ValueError(f"unparseable chunk_strategy_id: {strategy_id!r}")
+    strategy_s, version, size_s, overlap_s, sep_tag = m.groups()
+    if sep_tag != "std":
+        raise ValueError(
+            f"integrity rebuild only supports sep_tag=std, got {strategy_id!r}"
+        )
+    if strategy_s != "recursive":
+        # Step 2/3 integrity path rebuilds recursive only; other strategies
+        # need their splitter available (Step 5). Still parse for clear errors.
+        raise ValueError(
+            f"integrity rebuild on this branch supports recursive only, got {strategy_id!r}"
+        )
+    return ChunkConfig(
+        strategy=ChunkStrategy(strategy_s),
+        chunk_size=int(size_s),
+        overlap=int(overlap_s),
+        strategy_version=version,
+    )
+
+
+def rebuild_chunks_for_doc(
+    doc_id: str,
+    strategy_id: str,
+    *,
+    pdf_path: Path | None = None,
+    meta_path: Path | None = None,
+    embed_model: str = "integrity-check",
+) -> list[Chunk]:
+    """Extract PDF text and chunk with the gold strategy (no embedding / Qdrant)."""
+    pdf = pdf_path or pdf_path_for(doc_id)
+    meta_p = meta_path or meta_path_for(doc_id)
+    if not pdf.is_file():
+        raise FileNotFoundError(f"PDF missing for integrity check: {pdf}")
+    if not meta_p.is_file():
+        raise FileNotFoundError(f"metadata missing for integrity check: {meta_p}")
+    meta = DocumentMeta.model_validate_json(meta_p.read_text(encoding="utf-8"))
+    if meta.doc_id != doc_id:
+        raise ValueError(f"meta doc_id {meta.doc_id!r} != eval doc_id {doc_id!r}")
+    cfg = parse_chunk_strategy_id(strategy_id)
+    if cfg.strategy_id() != strategy_id:
+        raise ValueError(
+            f"strategy_id round-trip mismatch: parsed {cfg.strategy_id()!r} != {strategy_id!r}"
+        )
+    text = extract_full_text(pdf)
+    if not text.strip():
+        raise ValueError(f"empty PDF text extract: {pdf}")
+    return chunk_document(text, meta, cfg, embed_model=embed_model)
+
+
+@dataclass
+class IntegrityIssue:
+    level: str  # error | warning
+    question_id: str | None
+    code: str
+    message: str
+
+
+@dataclass
+class IntegrityReport:
+    doc_id: str
+    strategy_id: str
+    n_chunks: int
+    issues: list[IntegrityIssue] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not any(i.level == "error" for i in self.issues)
+
+    def add(
+        self,
+        level: str,
+        code: str,
+        message: str,
+        *,
+        question_id: str | None = None,
+    ) -> None:
+        self.issues.append(
+            IntegrityIssue(
+                level=level, question_id=question_id, code=code, message=message
+            )
+        )
+
+
+def _anchor_chunk_union(case: EvalCase) -> list[str]:
+    seen: list[str] = []
+    for anchor in case.relevant_anchors:
+        for cid in anchor.chunk_ids:
+            if cid not in seen:
+                seen.append(cid)
+    return seen
+
+
+def _quote_in_chunk(quote: str, chunk_text: str) -> bool:
+    needle = normalize_for_match(quote)
+    hay = normalize_for_match(chunk_text)
+    if not needle:
+        return False
+    if needle in hay:
+        return True
+    words = needle.split()
+    if len(words) >= 8:
+        half = " ".join(words[: max(4, len(words) // 2)])
+        if half in hay:
+            return True
+        half2 = " ".join(words[-(max(4, len(words) // 2)) :])
+        return half2 in hay
+    return False
+
+
+def check_case_against_chunks(
+    case: EvalCase,
+    chunk_map: dict[str, Chunk],
+    report: IntegrityReport,
+) -> None:
+    """Validate one question; append errors/warnings onto ``report``."""
+    qid = case.question_id
+    anchor_ids = _anchor_chunk_union(case)
+    flat = list(case.relevant_chunk_ids)
+
+    if not anchor_ids:
+        report.add(
+            "error",
+            "empty_gold_chunk_ids",
+            "no chunk_ids on any relevant_anchor — metrics would be undefined/fakeable",
+            question_id=qid,
+        )
+    if not flat:
+        report.add(
+            "error",
+            "empty_relevant_chunk_ids",
+            "relevant_chunk_ids empty after flatten — reject",
+            question_id=qid,
+        )
+
+    if flat and anchor_ids and set(flat) != set(anchor_ids):
+        report.add(
+            "error",
+            "chunk_id_inconsistency",
+            f"relevant_chunk_ids {flat} != anchor union {anchor_ids}",
+            question_id=qid,
+        )
+
+    for cid in set(flat) | set(anchor_ids):
+        if cid not in chunk_map:
+            report.add(
+                "error",
+                "unknown_chunk_id",
+                f"gold chunk_id {cid!r} not in rebuilt index "
+                f"({report.strategy_id}, n={report.n_chunks})",
+                question_id=qid,
+            )
+
+    for i, anchor in enumerate(case.relevant_anchors):
+        if case.human_approved:
+            if anchor.page is None:
+                report.add(
+                    "error",
+                    "approved_missing_page",
+                    f"anchor[{i}] approved question missing page",
+                    question_id=qid,
+                )
+            if not (anchor.quote and anchor.quote.strip()):
+                report.add(
+                    "error",
+                    "approved_missing_quote",
+                    f"anchor[{i}] approved question missing quote",
+                    question_id=qid,
+                )
+            if not anchor.chunk_ids:
+                report.add(
+                    "error",
+                    "approved_missing_chunk_ids",
+                    f"anchor[{i}] approved question missing chunk_ids",
+                    question_id=qid,
+                )
+
+        quote = (anchor.quote or "").strip()
+        if quote and anchor.chunk_ids:
+            hits = [
+                cid
+                for cid in anchor.chunk_ids
+                if cid in chunk_map and _quote_in_chunk(quote, chunk_map[cid].text)
+            ]
+            if not hits:
+                report.add(
+                    "error",
+                    "quote_not_in_claimed_chunks",
+                    f"anchor[{i}] quote not found in claimed chunks {anchor.chunk_ids}",
+                    question_id=qid,
+                )
+
+    if case.question_type == QuestionType.multi_hop_within_doc:
+        distinct = set(anchor_ids) or set(flat)
+        if len(distinct) < 2:
+            report.add(
+                "error",
+                "multi_hop_single_chunk",
+                "multi_hop_within_doc needs ≥2 distinct gold chunk_ids "
+                "(otherwise single-chunk retrieval fakes multi-hop)",
+                question_id=qid,
+            )
+
+
+def validate_eval_integrity(
+    eval_set: EvalSet,
+    *,
+    chunks: list[Chunk] | None = None,
+    pdf_path: Path | None = None,
+    meta_path: Path | None = None,
+) -> IntegrityReport:
+    """Run anti-cheat checks; return report (``ok`` False if any error)."""
+    report = IntegrityReport(
+        doc_id=eval_set.doc_id,
+        strategy_id=eval_set.chunk_strategy_id,
+        n_chunks=0,
+    )
+
+    if not eval_set.chunk_strategy_id.strip():
+        report.add("error", "missing_strategy_id", "chunk_strategy_id is required")
+        return report
+
+    if not (8 <= len(eval_set.questions) <= 15):
+        report.add(
+            "warning",
+            "question_count",
+            f"expected 8–15 questions, got {len(eval_set.questions)}",
+        )
+
+    types = {q.question_type for q in eval_set.questions}
+    if QuestionType.multi_hop_within_doc not in types:
+        report.add(
+            "warning",
+            "missing_multi_hop",
+            "no multi_hop_within_doc question",
+        )
+
+    try:
+        rebuilt = chunks or rebuild_chunks_for_doc(
+            eval_set.doc_id,
+            eval_set.chunk_strategy_id,
+            pdf_path=pdf_path,
+            meta_path=meta_path,
+        )
+    except Exception as exc:  # noqa: BLE001 — surface as integrity error
+        report.add("error", "rebuild_failed", str(exc))
+        return report
+
+    report.n_chunks = len(rebuilt)
+    if report.n_chunks == 0:
+        report.add("error", "empty_index", "rebuilt chunk index is empty")
+        return report
+
+    chunk_map = {c.chunk_id: c for c in rebuilt}
+    for case in eval_set.questions:
+        check_case_against_chunks(case, chunk_map, report)
+
+    if eval_set.human_approved and not all(q.human_approved for q in eval_set.questions):
+        report.add(
+            "error",
+            "file_approval_inconsistent",
+            "EvalSet.human_approved=true but some questions are unapproved",
+        )
+
+    return report
