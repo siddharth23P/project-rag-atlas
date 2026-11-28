@@ -116,7 +116,7 @@ def main() -> int:
     samples = []
     for q, filt in queries:
         try:
-            hits = retrieve(q, k=3, **filt)
+            hits = retrieve(q, k=3, chunk_strategy_id=strategy_id, **filt)
         except MissingOpenAIKeyError as exc:
             print(f"BLOCKED mid-search: {exc}", file=sys.stderr)
             return 2
