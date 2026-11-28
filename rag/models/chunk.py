@@ -54,7 +54,7 @@ class Chunk(BaseModel):
     title: str = ""
     topics: list[str] = Field(default_factory=list)
     paper_type: str | None = None
-    published_date: str | None = None  # ISO date string for payload
+    published_date: str | None = None  # RFC3339 datetime for DATETIME payload index
     chunk_strategy_id: str = ""
     embed_model: str = ""
     schema_version: Literal["chunk_v1"] = "chunk_v1"

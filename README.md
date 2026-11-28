@@ -4,15 +4,13 @@ Phase 1 research RAG lab: **lock retrieval** (chunking + Qdrant + eval) before m
 
 Stack: OpenAI · LangChain · LangGraph · Pydantic · Qdrant · Langfuse (local Docker) · RAGAS (later).
 
-## Step 0 (this scaffold)
+## Step 0
 
 Done when:
 
 1. Local **Qdrant** is up and an empty collection `research_chunks_v1` can be created (dense vector `dense`, Cosine, dim 1536) with payload indexes for planned filters.
 2. Local **Langfuse** accepts one **hello** smoke span.
 3. You can run the steps below from a clean checkout.
-
-Fetch/chunk/eval live in later steps — do not expect ingest here.
 
 ## Quick start
 
@@ -23,7 +21,7 @@ cp .env.example .env
 # Optional for Step 0: OPENAI_API_KEY (needed from Step 1+)
 ```
 
-`.env.example` ships local-only Langfuse init keys (`pk-lf-local-smoke` / `sk-lf-local-smoke`) that match `docker-compose` bootstrap. Rotate before any shared host.
+`.env.example` ships local-only Langfuse init UUID keys (`pk-lf-3333…` / `sk-lf-4444…`) that match `docker-compose` bootstrap. Rotate before any shared host.
 
 ### 2. Docker (Qdrant + Langfuse)
 
@@ -75,7 +73,18 @@ python -m scripts.retrieve --query "What is multi-head attention?" \
 
 Default `chunk_strategy_id`: `recursive_v1_c2800_o350_std` (RecursiveCharacter, ~10–15% overlap). Section-aware ablation is Step 5.
 
+Chunk ids include strategy (`{doc_id}::{strategy_id}::cNNNN`) so multi-strategy points coexist; re-index deletes only the matching `doc_id` + `chunk_strategy_id`.
+
 Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear blocked note.
+
+### Tests / CI
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+```
+
+GitHub Actions runs install + pytest on push/PR (ruff lint is non-blocking).
 
 ## Layout
 

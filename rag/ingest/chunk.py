@@ -42,7 +42,11 @@ def chunk_document(
     )
     pieces = splitter.split_text(text)
     strategy_id = config.strategy_id()
-    published = meta.published_date.isoformat() if meta.published_date else None
+    # DATETIME payload index expects RFC3339; date-only strings are brittle for range filters.
+    if meta.published_date:
+        published = f"{meta.published_date.isoformat()}T00:00:00Z"
+    else:
+        published = None
     paper_type = meta.paper_type.value if meta.paper_type else None
 
     chunks: list[Chunk] = []
@@ -51,7 +55,8 @@ def chunk_document(
         cleaned = piece.strip()
         if len(cleaned) < config.min_chunk_chars:
             continue
-        chunk_id = f"{meta.doc_id}::c{ordinal:04d}"
+        # Strategy in chunk_id → stable distinct point ids across ablations (Step 5).
+        chunk_id = f"{meta.doc_id}::{strategy_id}::c{ordinal:04d}"
         chunks.append(
             Chunk(
                 chunk_id=chunk_id,

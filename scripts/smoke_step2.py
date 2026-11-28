@@ -92,7 +92,18 @@ def main() -> int:
             )
         return 2
 
-    # Filtered search samples
+    if result.points_upserted != result.chunk_count:
+        print(
+            f"ASSERT FAIL: points_upserted ({result.points_upserted}) "
+            f"!= chunk_count ({result.chunk_count})",
+            file=sys.stderr,
+        )
+        return 1
+    if result.chunk_count <= 0:
+        print("ASSERT FAIL: expected chunk_count > 0", file=sys.stderr)
+        return 1
+
+    # Filtered search samples — assert hits, scores, filter exclusivity.
     queries = [
         ("What is multi-head attention?", {"doc_id": DOC_ID}),
         ("scaled dot-product attention", {"doc_id": DOC_ID, "topics": ["transformers"]}),
@@ -105,6 +116,40 @@ def main() -> int:
         except MissingOpenAIKeyError as exc:
             print(f"BLOCKED mid-search: {exc}", file=sys.stderr)
             return 2
+        if not hits:
+            print(f"ASSERT FAIL: no hits for query={q!r} filter={filt}", file=sys.stderr)
+            return 1
+        top = hits[0]
+        if top.get("score") is None or float(top["score"]) <= 0:
+            print(f"ASSERT FAIL: non-positive top score for {q!r}: {top}", file=sys.stderr)
+            return 1
+        if "doc_id" in filt and top.get("doc_id") != filt["doc_id"]:
+            print(
+                f"ASSERT FAIL: doc_id filter leak for {q!r}: got {top.get('doc_id')}",
+                file=sys.stderr,
+            )
+            return 1
+        if "topics" in filt:
+            hit_topics = set(top.get("topics") or [])
+            wanted = set(filt["topics"])
+            if hit_topics.isdisjoint(wanted):
+                print(
+                    f"ASSERT FAIL: topics filter exclusivity for {q!r}: "
+                    f"wanted any of {wanted}, got {hit_topics}",
+                    file=sys.stderr,
+                )
+                return 1
+        # Strategy-scoped chunk ids: doc_id::strategy_id::cNNNN
+        cid = str(top.get("chunk_id") or "")
+        if not cid.startswith(f"{DOC_ID}::{strategy_id}::"):
+            # Topics-only query may hit other docs later; for Attention-only corpus require prefix.
+            if "doc_id" in filt or DOC_ID in cid:
+                print(
+                    f"ASSERT FAIL: unexpected chunk_id shape {cid!r} "
+                    f"(expected prefix {DOC_ID}::{strategy_id}::)",
+                    file=sys.stderr,
+                )
+                return 1
         samples.append(
             {
                 "query": q,
