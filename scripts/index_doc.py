@@ -2,7 +2,7 @@
 
 Usage:
   python -m scripts.index_doc --doc-id arxiv:1706.03762
-  python -m scripts.index_doc --doc-id arxiv:1706.03762 --chunk-size 2800 --overlap 350
+  python -m scripts.index_doc --doc-id arxiv:1706.03762 --chunk-size 1000 --overlap 150
 """
 
 from __future__ import annotations
@@ -27,8 +27,8 @@ def main(argv: list[str] | None = None) -> int:
         default="recursive",
         choices=[s.value for s in ChunkStrategy],
     )
-    p.add_argument("--chunk-size", type=int, default=2800)
-    p.add_argument("--overlap", type=int, default=350)
+    p.add_argument("--chunk-size", type=int, default=1000)
+    p.add_argument("--overlap", type=int, default=150)
     p.add_argument("--min-chunk-chars", type=int, default=40)
     args = p.parse_args(argv)
 
