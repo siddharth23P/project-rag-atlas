@@ -1,0 +1,3403 @@
+[
+  {
+    "chunk_id": "url:httpx-tenacity::c0000",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 0,
+    "text": "[Section: 1 httpx]\nURL: https://pypi.org/pypi/httpx/json",
+    "section_path": "1 httpx",
+    "token_estimate": 20,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0001",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 1,
+    "text": "[Section: httpx › Introduction to HTTPX]\nThe next generation HTTP client.\n\nHTTPX - A next-generation HTTP client for Python.\n\nHTTPX is a fully featured HTTP client library for Python 3. It includes an integrated command line client, has support for both HTTP/1.1 and HTTP/2, and provides both sync and async APIs.",
+    "section_path": "httpx › Introduction to HTTPX",
+    "token_estimate": 72,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0002",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 2,
+    "text": "[Section: httpx › Installing HTTPX]\nInstall HTTPX using pip:\n\n```shell\n$ pip install httpx\n```\n\nNow, let's get started:\n\n```pycon\n>>> import httpx\n>>> r = httpx.get('https://www.example.org/')\n>>> r\n<Response [200 OK]>\n>>> r.status_code\n200\n>>> r.headers['content-type']\n'text/html; charset=UTF-8'\n>>> r.text\n'<!doctype html>\\n<html>\\n<head>\\n<title>Example Domain</title>...'\n```",
+    "section_path": "httpx › Installing HTTPX",
+    "token_estimate": 112,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0003",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 3,
+    "text": "[Section: Features › HTTPX Features Overview]\nHTTPX builds on the well-established usability of `requests`, and gives you:\n\n* A broadly [requests-compatible API](https://www.python-httpx.org/compatibility/).\n* An integrated command-line client.\n* HTTP/1.1 [and HTTP/2 support](https://www.python-httpx.org/http2/).\n* Standard synchronous interface, but with [async support if you need it](https://www.python-httpx.org/async/).\n* Ability to make requests directly to [WSGI applications](https://www.python-httpx.org/advanced/transports/#wsgi-transport) or [ASGI applications](https://www.python-httpx.org/advanced/transports/#asgi-transport).\n* Strict timeouts everywhere.\n* Fully type annotated.\n* 100% test coverage.",
+    "section_path": "Features › HTTPX Features Overview",
+    "token_estimate": 172,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0004",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 4,
+    "text": "[Section: Features › Standard Requests Features Supported by HTTPX]\nPlus all the standard features of `requests`...\n\n* International Domains and URLs\n* Keep-Alive & Connection Pooling\n* Sessions with Cookie Persistence\n* Browser-style SSL Verification\n* Basic/Digest Authentication\n* Elegant Key/Value Cookies\n* Automatic Decompression\n* Automatic Content Decoding\n* Unicode Response Bodies\n* Multipart File Uploads\n* HTTP(S) Proxy Support\n* Connection Timeouts\n* Streaming Downloads\n* .netrc Support\n* Chunked Requests",
+    "section_path": "Features › Standard Requests Features Supported by HTTPX",
+    "token_estimate": 113,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0005",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 5,
+    "text": "[Section: Installation › Basic Installation]\nInstall with pip:\n\n```shell\n$ pip install httpx\n```\n\nOr, to include the optional HTTP/2 support, use:\n\n```shell\n$ pip install httpx[http2]\n```\n\nHTTPX requires Python 3.9+.",
+    "section_path": "Installation › Basic Installation",
+    "token_estimate": 59,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0006",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 6,
+    "text": "[Section: Documentation › Project Documentation Overview]\nProject documentation is available at https://www.python-httpx.org/.",
+    "section_path": "Documentation › Project Documentation Overview",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0007",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 7,
+    "text": "[Section: Documentation › QuickStart Guide]\nFor a run-through of all the basics, head over to the QuickStart (https://www.python-httpx.org/quickstart/).",
+    "section_path": "Documentation › QuickStart Guide",
+    "token_estimate": 37,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0008",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 8,
+    "text": "[Section: Documentation › Advanced Topics]\nFor more advanced topics, see the Advanced Usage (https://www.python-httpx.org/advanced/) section, the async support (https://www.python-httpx.org/async/) section, or the HTTP/2 (https://www.python-httpx.org/http2/) section.",
+    "section_path": "Documentation › Advanced Topics",
+    "token_estimate": 64,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0009",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 9,
+    "text": "[Section: Documentation › Developer Interface]\nThe Developer Interface (https://www.python-httpx.org/api/) provides a comprehensive API reference.",
+    "section_path": "Documentation › Developer Interface",
+    "token_estimate": 27,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0010",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 10,
+    "text": "[Section: Documentation › Third Party Packages]\nTo find out about tools that integrate with HTTPX, see Third Party Packages (https://www.python-httpx.org/third_party_packages/).",
+    "section_path": "Documentation › Third Party Packages",
+    "token_estimate": 38,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0011",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 11,
+    "text": "[Section: Contribute]\nIf you want to contribute with HTTPX check out the [Contributing Guide](https://www.python-httpx.org/contributing/) to learn how to start.",
+    "section_path": "Contribute",
+    "token_estimate": 39,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0012",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 12,
+    "text": "[Section: Dependencies › Core Dependencies]\nThe HTTPX project relies on these excellent libraries:\n\n* `httpcore` - The underlying transport implementation for `httpx`.\n  * `h11` - HTTP/1.1 support.\n* `certifi` - SSL certificates.\n* `idna` - Internationalized domain name support.\n* `sniffio` - Async library autodetection.",
+    "section_path": "Dependencies › Core Dependencies",
+    "token_estimate": 81,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0013",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 13,
+    "text": "[Section: Dependencies › Optional Dependencies]\nAs well as these optional installs:\n\n* `h2` - HTTP/2 support. *(Optional, with `httpx[http2]`)*\n* `socksio` - SOCKS proxy support. *(Optional, with `httpx[socks]`)*\n* `rich` - Rich terminal support. *(Optional, with `httpx[cli]`)*\n* `click` - Command line client support. *(Optional, with `httpx[cli]`)*\n* `brotli` or `brotlicffi` - Decoding for \"brotli\" compressed responses. *(Optional, with `httpx[brotli]`)*\n* `zstandard` - Decoding for \"zstd\" compressed responses. *(Optional, with `httpx[zstd]`)*",
+    "section_path": "Dependencies › Optional Dependencies",
+    "token_estimate": 178,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0014",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 14,
+    "text": "[Section: Dependencies › Acknowledgements and License]\nA huge amount of credit is due to `requests` for the API layout that\nmuch of this work follows, as well as to `urllib3` for plenty of design\ninspiration around the lower-level networking details.\n\n---\n\n<p align=\"center\"><i>HTTPX is <a href=\"https://github.com/encode/httpx/blob/master/LICENSE.md\">BSD licensed</a> code.<br/>Designed & crafted with care.</i><br/>&mdash; 🦋 &mdash;</p>",
+    "section_path": "Dependencies › Acknowledgements and License",
+    "token_estimate": 117,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0015",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 15,
+    "text": "[Section: Added › Expose FunctionAuth]\n* Expose `FunctionAuth` from the public API. (#3699)\n\n---\n\n[Full changelog](https://github.com/encode/httpx/blob/master/CHANGELOG.md)",
+    "section_path": "Added › Expose FunctionAuth",
+    "token_estimate": 47,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0016",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 16,
+    "text": "[Section: 2 readme › Introduction and Features]\nHTTPX is a fully featured HTTP client library for Python 3. It includes an integrated command line client, has support for both HTTP/1.1 and HTTP/2, and provides both sync and async APIs.",
+    "section_path": "2 readme › Introduction and Features",
+    "token_estimate": 55,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0017",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 17,
+    "text": "[Section: 2 readme › Installation]\nInstall HTTPX using pip:\n\n```shell\n$ pip install httpx\n```",
+    "section_path": "2 readme › Installation",
+    "token_estimate": 25,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0018",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 18,
+    "text": "[Section: 2 readme › Basic Usage Example]\nNow, let's get started:\n\n```pycon\n>>> import httpx\n>>> r = httpx.get('https://www.example.org/')\n>>> r\n<Response [200 OK]>\n>>> r.status_code\n200\n>>> r.headers['content-type']\n'text/html; charset=UTF-8'\n>>> r.text\n'<!doctype html>\\n<html>\\n<head>\\n<title>Example Domain</title>...'\n```",
+    "section_path": "2 readme › Basic Usage Example",
+    "token_estimate": 96,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0019",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 19,
+    "text": "[Section: 2 readme › Command Line Client Installation]\nOr, using the command-line client.\n\n```shell\n$ pip install 'httpx[cli]'  # The command line client is an optional dependency.\n```\n\nWhich now allows us to use HTTPX directly from the command-line...",
+    "section_path": "2 readme › Command Line Client Installation",
+    "token_estimate": 59,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0020",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 20,
+    "text": "[Section: 2 readme › Command Line Client Usage]\nSending a request...\n\n<p align=\"center\">\n  <img width=\"700\" src=\"docs/img/httpx-request.png\" alt='httpx http://httpbin.org/json'>\n</p>",
+    "section_path": "2 readme › Command Line Client Usage",
+    "token_estimate": 51,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0021",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 21,
+    "text": "[Section: Features › HTTPX Features Overview]\nHTTPX builds on the well-established usability of `requests`, and gives you:\n\n* A broadly [requests-compatible API](https://www.python-httpx.org/compatibility/).\n* An integrated command-line client.\n* HTTP/1.1 [and HTTP/2 support](https://www.python-httpx.org/http2/).\n* Standard synchronous interface, but with [async support if you need it](https://www.python-httpx.org/async/).\n* Ability to make requests directly to [WSGI applications](https://www.python-httpx.org/advanced/transports/#wsgi-transport) or [ASGI applications](https://www.python-httpx.org/advanced/transports/#asgi-transport).\n* Strict timeouts everywhere.\n* Fully type annotated.\n* 100% test coverage.",
+    "section_path": "Features › HTTPX Features Overview",
+    "token_estimate": 172,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0022",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 22,
+    "text": "[Section: Features › Standard Requests Features Supported by HTTPX]\nPlus all the standard features of `requests`...\n\n* International Domains and URLs\n* Keep-Alive & Connection Pooling\n* Sessions with Cookie Persistence\n* Browser-style SSL Verification\n* Basic/Digest Authentication\n* Elegant Key/Value Cookies\n* Automatic Decompression\n* Automatic Content Decoding\n* Unicode Response Bodies\n* Multipart File Uploads\n* HTTP(S) Proxy Support\n* Connection Timeouts\n* Streaming Downloads\n* .netrc Support\n* Chunked Requests",
+    "section_path": "Features › Standard Requests Features Supported by HTTPX",
+    "token_estimate": 113,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0023",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 23,
+    "text": "[Section: Installation › Basic Installation]\nInstall with pip:\n\n```shell\n$ pip install httpx\n```\n\nOr, to include the optional HTTP/2 support, use:\n\n```shell\n$ pip install httpx[http2]\n```\n\nHTTPX requires Python 3.9+.",
+    "section_path": "Installation › Basic Installation",
+    "token_estimate": 59,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0024",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 24,
+    "text": "[Section: Documentation › Project Documentation Overview]\nProject documentation is available at https://www.python-httpx.org/.",
+    "section_path": "Documentation › Project Documentation Overview",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0025",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 25,
+    "text": "[Section: Documentation › QuickStart Guide]\nFor a run-through of all the basics, head over to the QuickStart https://www.python-httpx.org/quickstart/.",
+    "section_path": "Documentation › QuickStart Guide",
+    "token_estimate": 35,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0026",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 26,
+    "text": "[Section: Documentation › Advanced Topics]\nFor more advanced topics, see the Advanced Usage section https://www.python-httpx.org/advanced/, the async support section https://www.python-httpx.org/async/, or the HTTP/2 section https://www.python-httpx.org/http2/.",
+    "section_path": "Documentation › Advanced Topics",
+    "token_estimate": 58,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0027",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 27,
+    "text": "[Section: Documentation › Developer Interface]\nThe Developer Interface https://www.python-httpx.org/api/ provides a comprehensive API reference.",
+    "section_path": "Documentation › Developer Interface",
+    "token_estimate": 26,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0028",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 28,
+    "text": "[Section: Documentation › Third Party Packages]\nTo find out about tools that integrate with HTTPX, see Third Party Packages https://www.python-httpx.org/third_party_packages/.",
+    "section_path": "Documentation › Third Party Packages",
+    "token_estimate": 36,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0029",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 29,
+    "text": "[Section: Contribute]\nIf you want to contribute with HTTPX check out the [Contributing Guide](https://www.python-httpx.org/contributing/) to learn how to start.",
+    "section_path": "Contribute",
+    "token_estimate": 39,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0030",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 30,
+    "text": "[Section: Dependencies › Core Dependencies]\nThe HTTPX project relies on these excellent libraries:\n\n* `httpcore` - The underlying transport implementation for `httpx`.\n  * `h11` - HTTP/1.1 support.\n* `certifi` - SSL certificates.\n* `idna` - Internationalized domain name support.\n* `sniffio` - Async library autodetection.",
+    "section_path": "Dependencies › Core Dependencies",
+    "token_estimate": 81,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0031",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 31,
+    "text": "[Section: Dependencies › Optional Dependencies]\nAs well as these optional installs:\n\n* `h2` - HTTP/2 support. *(Optional, with `httpx[http2]`)*\n* `socksio` - SOCKS proxy support. *(Optional, with `httpx[socks]`)*\n* `rich` - Rich terminal support. *(Optional, with `httpx[cli]`)*\n* `click` - Command line client support. *(Optional, with `httpx[cli]`)*\n* `brotli` or `brotlicffi` - Decoding for \"brotli\" compressed responses. *(Optional, with `httpx[brotli]`)*\n* `zstandard` - Decoding for \"zstd\" compressed responses. *(Optional, with `httpx[zstd]`)*",
+    "section_path": "Dependencies › Optional Dependencies",
+    "token_estimate": 178,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0032",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 32,
+    "text": "[Section: Dependencies › Acknowledgements and License]\nA huge amount of credit is due to `requests` for the API layout that\nmuch of this work follows, as well as to `urllib3` for plenty of design\ninspiration around the lower-level networking details.\n\n---\n\n<p align=\"center\"><i>HTTPX is <a href=\"https://github.com/encode/httpx/blob/master/LICENSE.md\">BSD licensed</a> code.<br/>Designed & crafted with care.</i><br/>&mdash; 🦋 &mdash;</p>",
+    "section_path": "Dependencies › Acknowledgements and License",
+    "token_estimate": 117,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0033",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 33,
+    "text": "[Section: 3 index › Introduction and Features]\nHTTPX is a fully featured HTTP client for Python 3, which provides sync and async APIs, and support for both HTTP/1.1 and HTTP/2.",
+    "section_path": "3 index › Introduction and Features",
+    "token_estimate": 45,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0034",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 34,
+    "text": "[Section: 3 index › Installation]\nInstall HTTPX using pip:\n\n```shell\n$ pip install httpx\n```",
+    "section_path": "3 index › Installation",
+    "token_estimate": 25,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0035",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 35,
+    "text": "[Section: 3 index › Basic Usage Example]\nNow, let's get started:\n\n```pycon\n>>> import httpx\n>>> r = httpx.get('https://www.example.org/')\n>>> r\n<Response [200 OK]>\n>>> r.status_code\n200\n>>> r.headers['content-type']\n'text/html; charset=UTF-8'\n>>> r.text\n'<!doctype html>\\n<html>\\n<head>\\n<title>Example Domain</title>...'\n```\n\nOr, using the command-line client.\n\n```shell",
+    "section_path": "3 index › Basic Usage Example",
+    "token_estimate": 107,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0036",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 36,
+    "text": "[Section: The command line client is an optional dependency. › Installing HTTPX CLI]\n$ pip install 'httpx[cli]'\n```\n\nWhich now allows us to use HTTPX directly from the command-line...",
+    "section_path": "The command line client is an optional dependency. › Installing HTTPX CLI",
+    "token_estimate": 43,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0037",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 37,
+    "text": "[Section: The command line client is an optional dependency. › Using HTTPX CLI Help]\n![httpx --help](img/httpx-help.png)",
+    "section_path": "The command line client is an optional dependency. › Using HTTPX CLI Help",
+    "token_estimate": 31,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0038",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 38,
+    "text": "[Section: The command line client is an optional dependency. › Sending a Request with HTTPX CLI]\nSending a request...\n\n![httpx http://httpbin.org/json](img/httpx-request.png)",
+    "section_path": "The command line client is an optional dependency. › Sending a Request with HTTPX CLI",
+    "token_estimate": 41,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0039",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 39,
+    "text": "[Section: Features › HTTPX Features Overview]\nHTTPX builds on the well-established usability of `requests`, and gives you:\n\n* A broadly [requests-compatible API](compatibility.md).\n* Standard synchronous interface, but with [async support if you need it](async.md).\n* HTTP/1.1 [and HTTP/2 support](http2.md).\n* Ability to make requests directly to [WSGI applications](advanced/transports.md#wsgi-transport) or [ASGI applications](advanced/transports.md#asgi-transport).\n* Strict timeouts everywhere.\n* Fully type annotated.\n* 100% test coverage.",
+    "section_path": "Features › HTTPX Features Overview",
+    "token_estimate": 127,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0040",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 40,
+    "text": "[Section: Features › Standard Features from Requests]\nPlus all the standard features of `requests`...\n\n* International Domains and URLs\n* Keep-Alive & Connection Pooling\n* Sessions with Cookie Persistence\n* Browser-style SSL Verification\n* Basic/Digest Authentication\n* Elegant Key/Value Cookies\n* Automatic Decompression\n* Automatic Content Decoding\n* Unicode Response Bodies\n* Multipart File Uploads\n* HTTP(S) Proxy Support\n* Connection Timeouts\n* Streaming Downloads\n* .netrc Support\n* Chunked Requests",
+    "section_path": "Features › Standard Features from Requests",
+    "token_estimate": 110,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0041",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 41,
+    "text": "[Section: Documentation › Introduction and Basic Usage]\nFor a run-through of all the basics, head over to the [QuickStart](quickstart.md).",
+    "section_path": "Documentation › Introduction and Basic Usage",
+    "token_estimate": 31,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0042",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 42,
+    "text": "[Section: Documentation › Advanced Topics]\nFor more advanced topics, see the **Advanced** section, the [async support](async.md) section, or the [HTTP/2](http2.md) section.",
+    "section_path": "Documentation › Advanced Topics",
+    "token_estimate": 43,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0043",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 43,
+    "text": "[Section: Documentation › API Reference]\nThe [Developer Interface](api.md) provides a comprehensive API reference.",
+    "section_path": "Documentation › API Reference",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0044",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 44,
+    "text": "[Section: Documentation › Integration Tools]\nTo find out about tools that integrate with HTTPX, see [Third Party Packages](third_party_packages.md).",
+    "section_path": "Documentation › Integration Tools",
+    "token_estimate": 30,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0045",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 45,
+    "text": "[Section: Dependencies › Core Dependencies]\nThe HTTPX project relies on these excellent libraries:\n\n* `httpcore` - The underlying transport implementation for `httpx`.\n  * `h11` - HTTP/1.1 support.\n* `certifi` - SSL certificates.\n* `idna` - Internationalized domain name support.\n* `sniffio` - Async library autodetection.",
+    "section_path": "Dependencies › Core Dependencies",
+    "token_estimate": 81,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0046",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 46,
+    "text": "[Section: Dependencies › Optional Dependencies]\nAs well as these optional installs:\n\n* `h2` - HTTP/2 support. *(Optional, with `httpx[http2]`)*\n* `socksio` - SOCKS proxy support. *(Optional, with `httpx[socks]`)*\n* `rich` - Rich terminal support. *(Optional, with `httpx[cli]`)*\n* `click` - Command line client support. *(Optional, with `httpx[cli]`)*\n* `brotli` or `brotlicffi` - Decoding for \"brotli\" compressed responses. *(Optional, with `httpx[brotli]`)*\n* `zstandard` - Decoding for \"zstd\" compressed responses. *(Optional, with `httpx[zstd]`)*",
+    "section_path": "Dependencies › Optional Dependencies",
+    "token_estimate": 178,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0047",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 47,
+    "text": "[Section: Dependencies › Acknowledgements]\nA huge amount of credit is due to `requests` for the API layout that\nmuch of this work follows, as well as to `urllib3` for plenty of design\ninspiration around the lower-level networking details.",
+    "section_path": "Dependencies › Acknowledgements",
+    "token_estimate": 55,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0048",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 48,
+    "text": "[Section: Installation › Basic Installation]\nInstall with pip:\n\n```shell\n$ pip install httpx\n```\n\nOr, to include the optional HTTP/2 support, use:\n\n```shell\n$ pip install httpx[http2]\n```\n\nTo include the optional brotli and zstandard decoders support, use:\n\n```shell\n$ pip install httpx[brotli,zstd]\n```\n\nHTTPX requires Python 3.9+",
+    "section_path": "Installation › Basic Installation",
+    "token_estimate": 91,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0049",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 49,
+    "text": "[Section: 4 quickstart]\nURL: https://raw.githubusercontent.com/encode/httpx/master/docs/quickstart.md",
+    "section_path": "4 quickstart",
+    "token_estimate": 25,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0050",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 50,
+    "text": "[Section: QuickStart › Importing HTTPX and Making a GET Request]\nFirst, start by importing HTTPX:\n\n```pycon\n>>> import httpx\n```\n\nNow, let’s try to get a webpage.\n\n```pycon\n>>> r = httpx.get('https://httpbin.org/get')\n>>> r\n<Response [200 OK]>\n```",
+    "section_path": "QuickStart › Importing HTTPX and Making a GET Request",
+    "token_estimate": 72,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0051",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 51,
+    "text": "[Section: QuickStart › Making POST, PUT, DELETE, HEAD, and OPTIONS Requests]\nSimilarly, to make an HTTP POST request:\n\n```pycon\n>>> r = httpx.post('https://httpbin.org/post', data={'key': 'value'})\n```\n\nThe PUT, DELETE, HEAD, and OPTIONS requests all follow the same style:\n\n```pycon\n>>> r = httpx.put('https://httpbin.org/put', data={'key': 'value'})\n>>> r = httpx.delete('https://httpbin.org/delete')\n>>> r = httpx.head('https://httpbin.org/get')\n>>> r = httpx.options('https://httpbin.org/get')\n```",
+    "section_path": "QuickStart › Making POST, PUT, DELETE, HEAD, and OPTIONS Requests",
+    "token_estimate": 140,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0052",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 52,
+    "text": "[Section: Passing Parameters in URLs]\nTo include URL query parameters in the request, use the `params` keyword:\n\n```pycon\n>>> params = {'key1': 'value1', 'key2': 'value2'}\n>>> r = httpx.get('https://httpbin.org/get', params=params)\n```\n\nTo see how the values get encoding into the URL string, we can inspect the\nresulting URL that was used to make the request:\n\n```pycon\n>>> r.url\nURL('https://httpbin.org/get?key2=value2&key1=value1')\n```\n\nYou can also pass a list of items as a value:\n\n```pycon\n>>> params = {'key1': 'value1', 'key2': ['value2', 'value3']}\n>>> r = httpx.get('https://httpbin.org/get', params=params)\n>>> r.url\nURL('https://httpbin.org/get?key1=value1&key2=value2&key2=value3')\n```",
+    "section_path": "Passing Parameters in URLs",
+    "token_estimate": 206,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0053",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 53,
+    "text": "[Section: Response Content › Automatic decoding of response content]\nHTTPX will automatically handle decoding the response content into Unicode text.\n\n```pycon\n>>> r = httpx.get('https://www.example.org/')\n>>> r.text\n'<!doctype html>\\n<html>\\n<head>\\n<title>Example Domain</title>...'\n```\n\nYou can inspect what encoding will be used to decode the response.\n\n```pycon\n>>> r.encoding\n'UTF-8'\n```\n\nIn some cases the response may not contain an explicit encoding, in which case HTTPX\nwill attempt to automatically determine an encoding to use.\n\n```pycon\n>>> r.encoding\nNone\n>>> r.text\n'<!doctype html>\\n<html>\\n<head>\\n<title>Example Domain</title>...'\n```\n\nIf you need to override the standard behaviour and explicitly set the encoding to\nuse, then you can do that too.\n\n```pycon\n>>> r.encoding = 'ISO-8859-1'\n```",
+    "section_path": "Response Content › Automatic decoding of response content",
+    "token_estimate": 201,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0054",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 54,
+    "text": "[Section: Binary Response Content › Binary Response Content]\nThe response content can also be accessed as bytes, for non-text responses:\n\n```pycon\n>>> r.content\nb'<!doctype html>\\n<html>\\n<head>\\n<title>Example Domain</title>...'\n```\n\nAny `gzip` and `deflate` HTTP response encodings will automatically\nbe decoded for you. If `brotlipy` is installed, then the `brotli` response\nencoding will be supported. If `zstandard` is installed, then `zstd`\nresponse encodings will also be supported.\n\nFor example, to create an image from binary data returned by a request, you can use the following code:\n\n```pycon\n>>> from PIL import Image\n>>> from io import BytesIO\n>>> i = Image.open(BytesIO(r.content))\n```",
+    "section_path": "Binary Response Content › Binary Response Content",
+    "token_estimate": 173,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0055",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 55,
+    "text": "[Section: JSON Response Content › JSON Encoding in Web API Responses]\nOften Web API responses will be encoded as JSON.\n\n```pycon\n>>> r = httpx.get('https://api.github.com/events')\n>>> r.json()\n[{u'repository': {u'open_issues': 0, u'url': 'https://github.com/...' ...  }}]\n```",
+    "section_path": "JSON Response Content › JSON Encoding in Web API Responses",
+    "token_estimate": 75,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0056",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 56,
+    "text": "[Section: Custom Headers › Including Custom Headers in Requests]\nTo include additional headers in the outgoing request, use the `headers` keyword argument:\n\n```pycon\n>>> url = 'https://httpbin.org/headers'\n>>> headers = {'user-agent': 'my-app/0.0.1'}\n>>> r = httpx.get(url, headers=headers)\n```",
+    "section_path": "Custom Headers › Including Custom Headers in Requests",
+    "token_estimate": 74,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0057",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 57,
+    "text": "[Section: Sending Form Encoded Data › Sending Form Encoded Data]\nSome types of HTTP requests, such as `POST` and `PUT` requests, can include data in the request body. One common way of including that is as form-encoded data, which is used for HTML forms.\n\n```pycon\n>>> data = {'key1': 'value1', 'key2': 'value2'}\n>>> r = httpx.post(\"https://httpbin.org/post\", data=data)\n>>> print(r.text)\n{\n  ...\n  \"form\": {\n    \"key2\": \"value2\",\n    \"key1\": \"value1\"\n  },\n  ...\n}\n```\n\nForm encoded data can also include multiple values from a given key.\n\n```pycon\n>>> data = {'key1': ['value1', 'value2']}\n>>> r = httpx.post(\"https://httpbin.org/post\", data=data)\n>>> print(r.text)\n{\n  ...\n  \"form\": {\n    \"key1\": [\n      \"value1\",\n      \"value2\"\n    ]\n  },\n  ...\n}\n```",
+    "section_path": "Sending Form Encoded Data › Sending Form Encoded Data",
+    "token_estimate": 223,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0058",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 58,
+    "text": "[Section: Sending Multipart File Uploads › Basic Multipart File Upload]\nYou can also upload files, using HTTP multipart encoding:\n\n```pycon\n>>> with open('report.xls', 'rb') as report_file:\n...     files = {'upload-file': report_file}\n...     r = httpx.post(\"https://httpbin.org/post\", files=files)\n>>> print(r.text)\n{\n  ...\n  \"files\": {\n    \"upload-file\": \"<... binary content ...>\"\n  },\n  ...\n}\n```",
+    "section_path": "Sending Multipart File Uploads › Basic Multipart File Upload",
+    "token_estimate": 105,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0059",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 59,
+    "text": "[Section: Sending Multipart File Uploads › Setting Filename and Content Type]\nYou can also explicitly set the filename and content type, by using a tuple\nof items for the file value:\n\n```pycon\n>>> with open('report.xls', 'rb') as report_file:\n...     files = {'upload-file': ('report.xls', report_file, 'application/vnd.ms-excel')}\n...     r = httpx.post(\"https://httpbin.org/post\", files=files)\n>>> print(r.text)\n{\n  ...\n  \"files\": {\n    \"upload-file\": \"<... binary content ...>\"\n  },\n  ...\n}\n```",
+    "section_path": "Sending Multipart File Uploads › Setting Filename and Content Type",
+    "token_estimate": 128,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0060",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 60,
+    "text": "[Section: Sending Multipart File Uploads › Including Non-File Data Fields]\nIf you need to include non-file data fields in the multipart form, use the `data=...` parameter:\n\n```pycon\n>>> data = {'message': 'Hello, world!'}\n>>> with open('report.xls', 'rb') as report_file:\n...     files = {'file': report_file}\n...     r = httpx.post(\"https://httpbin.org/post\", data=data, files=files)\n>>> print(r.text)\n{\n  ...\n  \"files\": {\n    \"file\": \"<... binary content ...>\"\n  },\n  \"form\": {\n    \"message\": \"Hello, world!\",\n  },\n  ...\n}\n```",
+    "section_path": "Sending Multipart File Uploads › Including Non-File Data Fields",
+    "token_estimate": 147,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0061",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 61,
+    "text": "[Section: Sending JSON Encoded Data › Using JSON Encoding for Complex Data]\nForm encoded data is okay if all you need is a simple key-value data structure. For more complicated data structures you'll often want to use JSON encoding instead.\n\n```pycon\n>>> data = {'integer': 123, 'boolean': True, 'list': ['a', 'b', 'c']}\n>>> r = httpx.post(\"https://httpbin.org/post\", json=data)\n>>> print(r.text)\n{\n  ...\n  \"json\": {\n    \"boolean\": true,\n    \"integer\": 123,\n    \"list\": [\n      \"a\",\n      \"b\",\n      \"c\"\n    ]\n  },\n  ...\n}\n```",
+    "section_path": "Sending JSON Encoded Data › Using JSON Encoding for Complex Data",
+    "token_estimate": 146,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0062",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 62,
+    "text": "[Section: Sending Binary Request Data › Sending Binary Request Data]\nFor other encodings, you should use the `content=...` parameter, passing either a `bytes` type or a generator that yields `bytes`.\n\n```pycon\n>>> content = b'Hello, world'\n>>> r = httpx.post(\"https://httpbin.org/post\", content=content)\n```\n\nYou may also want to set a custom `Content-Type` header when uploading binary data.",
+    "section_path": "Sending Binary Request Data › Sending Binary Request Data",
+    "token_estimate": 95,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0063",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 63,
+    "text": "[Section: Response Status Codes › Inspecting HTTP Status Code]\nWe can inspect the HTTP status code of the response:\n\n```pycon\n>>> r = httpx.get('https://httpbin.org/get')\n>>> r.status_code\n200\n```\n\nHTTPX also includes an easy shortcut for accessing status codes by their text phrase.\n\n```pycon\n>>> r.status_code == httpx.codes.OK\nTrue\n```",
+    "section_path": "Response Status Codes › Inspecting HTTP Status Code",
+    "token_estimate": 84,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0064",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 64,
+    "text": "[Section: Response Status Codes › Raising Exceptions for Non-2xx Responses]\nWe can raise an exception for any responses which are not a 2xx success code:\n\n```pycon\n>>> not_found = httpx.get('https://httpbin.org/status/404')\n>>> not_found.status_code\n404\n>>> not_found.raise_for_status()\nTraceback (most recent call last):\n  File \"/Users/tomchristie/GitHub/encode/httpcore/httpx/models.py\", line 837, in raise_for_status\n    raise HTTPStatusError(message, response=self)\nhttpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n```\n\nAny successful response codes will return the `Response` instance rather than raising an exception.",
+    "section_path": "Response Status Codes › Raising Exceptions for Non-2xx Responses",
+    "token_estimate": 185,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0065",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 65,
+    "text": "[Section: Response Status Codes › Using raise_for_status Inline]\n```pycon\n>>> r.raise_for_status()\n```\n\nThe method returns the response instance, allowing you to use it inline. For example:\n\n```pycon\n>>> r = httpx.get('...').raise_for_status()\n>>> data = httpx.get('...').raise_for_status().json()\n```",
+    "section_path": "Response Status Codes › Using raise_for_status Inline",
+    "token_estimate": 75,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0066",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 66,
+    "text": "[Section: Response Headers › Response Headers Overview]\nThe response headers are available as a dictionary-like interface.\n\n```pycon\n>>> r.headers\nHeaders({\n    'content-encoding': 'gzip',\n    'transfer-encoding': 'chunked',\n    'connection': 'close',\n    'server': 'nginx/1.0.4',\n    'x-runtime': '148ms',\n    'etag': '\"e1ca502697e5c9317743dc078f67693f\"',\n    'content-type': 'application/json'\n})\n```\n\nThe `Headers` data type is case-insensitive, so you can use any capitalization.\n\n```pycon\n>>> r.headers['Content-Type']\n'application/json'\n\n>>> r.headers.get('content-type')\n'application/json'\n```\n\nMultiple values for a single response header are represented as a single comma-separated value, as per [RFC 7230](https://tools.ietf.org/html/rfc7230#section-3.2):\n\n> A recipient MAY combine multiple header fields with the same field name into one “field-name: field-value” pair, without changing the semantics of the message, by appending each subsequent field-value to the combined field value in order, separated by a comma.",
+    "section_path": "Response Headers › Response Headers Overview",
+    "token_estimate": 254,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0067",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 67,
+    "text": "[Section: Streaming Responses › Introduction to Streaming Responses]\nFor large downloads you may want to use streaming responses that do not load the entire response body into memory at once.",
+    "section_path": "Streaming Responses › Introduction to Streaming Responses",
+    "token_estimate": 34,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0068",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 68,
+    "text": "[Section: Streaming Responses › Streaming Binary Content]\nYou can stream the binary content of the response...\n\n```pycon\n>>> with httpx.stream(\"GET\", \"https://www.example.com\") as r:\n...     for data in r.iter_bytes():\n...         print(data)\n```",
+    "section_path": "Streaming Responses › Streaming Binary Content",
+    "token_estimate": 57,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0069",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 69,
+    "text": "[Section: Streaming Responses › Streaming Text Content]\nOr the text of the response...\n\n```pycon\n>>> with httpx.stream(\"GET\", \"https://www.example.com\") as r:\n...     for text in r.iter_text():\n...         print(text)\n```",
+    "section_path": "Streaming Responses › Streaming Text Content",
+    "token_estimate": 54,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0070",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 70,
+    "text": "[Section: Streaming Responses › Streaming Text Line-by-Line]\nOr stream the text, on a line-by-line basis...\n\n```pycon\n>>> with httpx.stream(\"GET\", \"https://www.example.com\") as r:\n...     for line in r.iter_lines():\n...         print(line)\n```\n\nHTTPX will use universal line endings, normalising all cases to `\\n`.",
+    "section_path": "Streaming Responses › Streaming Text Line-by-Line",
+    "token_estimate": 78,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0071",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 71,
+    "text": "[Section: Streaming Responses › Accessing Raw Bytes Without Decoding]\nIn some cases you might want to access the raw bytes on the response without applying any HTTP content decoding. In this case any content encoding that the web server has applied such as `gzip`, `deflate`, `brotli`, or `zstd` will\nnot be automatically decoded.\n\n```pycon\n>>> with httpx.stream(\"GET\", \"https://www.example.com\") as r:\n...     for chunk in r.iter_raw():\n...         print(chunk)\n```",
+    "section_path": "Streaming Responses › Accessing Raw Bytes Without Decoding",
+    "token_estimate": 110,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0072",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 72,
+    "text": "[Section: Streaming Responses › Limitations and Conditional Loading]\nIf you're using streaming responses in any of these ways then the `response.content` and `response.text` attributes will not be available, and will raise errors if accessed. However you can also use the response streaming functionality to conditionally load the response body:\n\n```pycon\n>>> with httpx.stream(\"GET\", \"https://www.example.com\") as r:\n...     if int(r.headers['Content-Length']) < TOO_LONG:\n...         r.read()\n...         print(r.text)\n```",
+    "section_path": "Streaming Responses › Limitations and Conditional Loading",
+    "token_estimate": 112,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0073",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 73,
+    "text": "[Section: Cookies › Accessing Cookies from Response]\nAny cookies that are set on the response can be easily accessed:\n\n```pycon\n>>> r = httpx.get('https://httpbin.org/cookies/set?chocolate=chip')\n>>> r.cookies['chocolate']\n'chip'\n```",
+    "section_path": "Cookies › Accessing Cookies from Response",
+    "token_estimate": 60,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0074",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 74,
+    "text": "[Section: Cookies › Including Cookies in Outgoing Requests]\nTo include cookies in an outgoing request, use the `cookies` parameter:\n\n```pycon\n>>> cookies = {\"peanut\": \"butter\"}\n>>> r = httpx.get('https://httpbin.org/cookies', cookies=cookies)\n>>> r.json()\n{'cookies': {'peanut': 'butter'}}\n```",
+    "section_path": "Cookies › Including Cookies in Outgoing Requests",
+    "token_estimate": 77,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0075",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 75,
+    "text": "[Section: Cookies › Cookies Instance and Domain-Specific Cookies]\nCookies are returned in a `Cookies` instance, which is a dict-like data structure\nwith additional API for accessing cookies by their domain or path.\n\n```pycon\n>>> cookies = httpx.Cookies()\n>>> cookies.set('cookie_on_domain', 'hello, there!', domain='httpbin.org')\n>>> cookies.set('cookie_off_domain', 'nope.', domain='example.org')\n>>> r = httpx.get('http://httpbin.org/cookies', cookies=cookies)\n>>> r.json()\n{'cookies': {'cookie_on_domain': 'hello, there!'}}\n```",
+    "section_path": "Cookies › Cookies Instance and Domain-Specific Cookies",
+    "token_estimate": 128,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0076",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 76,
+    "text": "[Section: Redirection and History › Default Redirect Behavior]\nBy default, HTTPX will **not** follow redirects for all HTTP methods, although this can be explicitly enabled.\n\nFor example, GitHub redirects all HTTP requests to HTTPS.\n\n```pycon\n>>> r = httpx.get('http://github.com/')\n>>> r.status_code\n301\n>>> r.history\n[]\n>>> r.next_request\n<Request('GET', 'https://github.com/')>\n```",
+    "section_path": "Redirection and History › Default Redirect Behavior",
+    "token_estimate": 92,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0077",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 77,
+    "text": "[Section: Redirection and History › Enabling Redirects and Inspecting History]\nYou can modify the default redirection handling with the `follow_redirects` parameter:\n\n```pycon\n>>> r = httpx.get('http://github.com/', follow_redirects=True)\n>>> r.url\nURL('https://github.com/')\n>>> r.status_code\n200\n>>> r.history\n[<Response [301 Moved Permanently]>]\n```\n\nThe `history` property of the response can be used to inspect any followed redirects. It contains a list of any redirect responses that were followed, in the order in which they were made.",
+    "section_path": "Redirection and History › Enabling Redirects and Inspecting History",
+    "token_estimate": 127,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0078",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 78,
+    "text": "[Section: Timeouts › Timeouts in HTTPX]\nHTTPX defaults to including reasonable timeouts for all network operations, meaning that if a connection is not properly established then it should always raise an error rather than hanging indefinitely.\n\nThe default timeout for network inactivity is five seconds. You can modify the value to be more or less strict:\n\n```pycon\n>>> httpx.get('https://github.com/', timeout=0.001)\n```\n\nYou can also disable the timeout behavior completely...\n\n```pycon\n>>> httpx.get('https://github.com/', timeout=None)\n```\n\nFor advanced timeout management, see [Timeout fine-tuning](advanced/timeouts.md#fine-tuning-the-configuration).",
+    "section_path": "Timeouts › Timeouts in HTTPX",
+    "token_estimate": 142,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0079",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 79,
+    "text": "[Section: Authentication › Basic Authentication]\nHTTPX supports Basic and Digest HTTP authentication.\n\nTo provide Basic authentication credentials, pass a 2-tuple of plaintext `str` or `bytes` objects as the `auth` argument to the request functions:\n\n```pycon\n>>> httpx.get(\"https://example.com\", auth=(\"my_user\", \"password123\"))\n```",
+    "section_path": "Authentication › Basic Authentication",
+    "token_estimate": 74,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0080",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 80,
+    "text": "[Section: Authentication › Digest Authentication]\nTo provide credentials for Digest authentication you'll need to instantiate a `DigestAuth` object with the plaintext username and password as arguments. This object can be then passed as the `auth` argument to the request methods as above:\n\n```pycon\n>>> auth = httpx.DigestAuth(\"my_user\", \"password123\")\n>>> httpx.get(\"https://example.com\", auth=auth)\n<Response [200 OK]>\n```",
+    "section_path": "Authentication › Digest Authentication",
+    "token_estimate": 93,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0081",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 81,
+    "text": "[Section: Exceptions › Overview of HTTPX Exceptions]\nHTTPX will raise exceptions if an error occurs.\n\nThe most important exception classes in HTTPX are `RequestError` and `HTTPStatusError`.\n\nThe `RequestError` class is a superclass that encompasses any exception that occurs\nwhile issuing an HTTP request. These exceptions include a `.request` attribute.\n\n```python\ntry:\n    response = httpx.get(\"https://www.example.com/\")\nexcept httpx.RequestError as exc:\n    print(f\"An error occurred while requesting {exc.request.url!r}.\")\n```",
+    "section_path": "Exceptions › Overview of HTTPX Exceptions",
+    "token_estimate": 115,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0082",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 82,
+    "text": "[Section: Exceptions › HTTPStatusError Exception]\nThe `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.\nThese exceptions include both a `.request` and a `.response` attribute.\n\n```python\nresponse = httpx.get(\"https://www.example.com/\")\ntry:\n    response.raise_for_status()\nexcept httpx.HTTPStatusError as exc:\n    print(f\"Error response {exc.response.status_code} while requesting {exc.request.url!r}.\")\n```",
+    "section_path": "Exceptions › HTTPStatusError Exception",
+    "token_estimate": 108,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0083",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 83,
+    "text": "[Section: Exceptions › Using the HTTPError Base Class]\nThere is also a base class `HTTPError` that includes both of these categories, and can be used\nto catch either failed requests, or 4xx and 5xx responses.\n\nYou can either use this base class to catch both categories...\n\n```python\ntry:\n    response = httpx.get(\"https://www.example.com/\")\n    response.raise_for_status()\nexcept httpx.HTTPError as exc:\n    print(f\"Error while requesting {exc.request.url!r}.\")\n```\n\nOr handle each case explicitly...\n\n```python\ntry:\n    response = httpx.get(\"https://www.example.com/\")\n    response.raise_for_status()\nexcept httpx.RequestError as exc:\n    print(f\"An error occurred while requesting {exc.request.url!r}.\")\nexcept httpx.HTTPStatusError as exc:\n    print(f\"Error response {exc.response.status_code} while requesting {exc.request.url!r}.\")\n```\n\nFor a full list of available exceptions, see [Exceptions (API Reference)](exceptions.md).",
+    "section_path": "Exceptions › Using the HTTPError Base Class",
+    "token_estimate": 218,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0084",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 84,
+    "text": "[Section: 5 async]\nURL: https://raw.githubusercontent.com/encode/httpx/master/docs/async.md",
+    "section_path": "5 async",
+    "token_estimate": 23,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0085",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 85,
+    "text": "[Section: Async Support › Async Support Overview]\nHTTPX offers a standard synchronous API by default, but also gives you the option of an async client if you need it.\n\nAsync is a concurrency model that is far more efficient than multi-threading, and can provide significant performance benefits and enable the use of long-lived network connections such as WebSockets.\n\nIf you're working with an async web framework then you'll also want to use an async client for sending outgoing HTTP requests.",
+    "section_path": "Async Support › Async Support Overview",
+    "token_estimate": 96,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0086",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 86,
+    "text": "[Section: Making Async requests › Making Async Requests with AsyncClient]\nTo make asynchronous requests, you'll need an `AsyncClient`.\n\n```pycon\n>>> async with httpx.AsyncClient() as client:\n...     r = await client.get('https://www.example.com/')\n...\n>>> r\n<Response [200 OK]>\n```\n\n!!! tip\n    Use [IPython](https://ipython.readthedocs.io/en/stable/) or Python 3.9+ with `python -m asyncio` to try this code interactively, as they support executing `async`/`await` expressions in the console.",
+    "section_path": "Making Async requests › Making Async Requests with AsyncClient",
+    "token_estimate": 125,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0087",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 87,
+    "text": "[Section: API Differences]\nIf you're using an async client then there are a few bits of API that\nuse async methods.",
+    "section_path": "API Differences",
+    "token_estimate": 27,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0088",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 88,
+    "text": "[Section: Making requests › Async Request Methods]\nThe request methods are all async, so you should use `response = await client.get(...)` style for all of the following:\n\n* `AsyncClient.get(url, ...)`\n* `AsyncClient.options(url, ...)`\n* `AsyncClient.head(url, ...)`\n* `AsyncClient.post(url, ...)`\n* `AsyncClient.put(url, ...)`\n* `AsyncClient.patch(url, ...)`\n* `AsyncClient.delete(url, ...)`\n* `AsyncClient.request(method, url, ...)`\n* `AsyncClient.send(request, ...)`",
+    "section_path": "Making requests › Async Request Methods",
+    "token_estimate": 119,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0089",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 89,
+    "text": "[Section: Opening and closing clients › Context-managed client usage]\nUse `async with httpx.AsyncClient()` if you want a context-managed client...\n\n```python\nasync with httpx.AsyncClient() as client:\n    ...\n```\n\n!!! warning\n    In order to get the most benefit from connection pooling, make sure you're not instantiating multiple client instances - for example by using `async with` inside a \"hot loop\". This can be achieved either by having a single scoped client that's passed throughout wherever it's needed, or by having a single global client instance.",
+    "section_path": "Opening and closing clients › Context-managed client usage",
+    "token_estimate": 118,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0090",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 90,
+    "text": "[Section: Opening and closing clients › Explicit client closing]\nAlternatively, use `await client.aclose()` if you want to close a client explicitly:\n\n```python\nclient = httpx.AsyncClient()\n...\nawait client.aclose()\n```",
+    "section_path": "Opening and closing clients › Explicit client closing",
+    "token_estimate": 47,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0091",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 91,
+    "text": "[Section: Streaming responses › AsyncClient.stream usage]\nThe `AsyncClient.stream(method, url, ...)` method is an async context block.\n\n```pycon\n>>> client = httpx.AsyncClient()\n>>> async with client.stream('GET', 'https://www.example.com/') as response:\n...     async for chunk in response.aiter_bytes():\n...         ...\n```\n\nThe async response streaming methods are:\n\n* `Response.aread()` - For conditionally reading a response inside a stream block.\n* `Response.aiter_bytes()` - For streaming the response content as bytes.\n* `Response.aiter_text()` - For streaming the response content as text.\n* `Response.aiter_lines()` - For streaming the response content as lines of text.\n* `Response.aiter_raw()` - For streaming the raw response bytes, without applying content decoding.\n* `Response.aclose()` - For closing the response. You don't usually need this, since `.stream` block closes the response automatically on exit.",
+    "section_path": "Streaming responses › AsyncClient.stream usage",
+    "token_estimate": 206,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0092",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 92,
+    "text": "[Section: Streaming responses › Manual streaming mode with client.send]\nFor situations when context block usage is not practical, it is possible to enter \"manual mode\" by sending a [`Request` instance](advanced/clients.md#request-instances) using `client.send(..., stream=True)`.\n\nExample in the context of forwarding the response to a streaming web endpoint with [Starlette](https://www.starlette.io):\n\n```python\nimport httpx\nfrom starlette.background import BackgroundTask\nfrom starlette.responses import StreamingResponse\n\nclient = httpx.AsyncClient()\n\nasync def home(request):\n    req = client.build_request(\"GET\", \"https://www.example.com/\")\n    r = await client.send(req, stream=True)\n    return StreamingResponse(r.aiter_text(), background=BackgroundTask(r.aclose))\n```\n\n!!! warning\n    When using this \"manual streaming mode\", it is your duty as a developer to make sure that `Response.aclose()` is called eventually. Failing to do so would leave connections open, most likely resulting in resource leaks down the line.",
+    "section_path": "Streaming responses › Manual streaming mode with client.send",
+    "token_estimate": 218,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0093",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 93,
+    "text": "[Section: Streaming requests › Streaming requests with AsyncClient]\nWhen sending a streaming request body with an `AsyncClient` instance, you should use an async bytes generator instead of a bytes generator:\n\n```python\nasync def upload_bytes():\n    ...  # yield byte content\n\nawait client.post(url, content=upload_bytes())\n```",
+    "section_path": "Streaming requests › Streaming requests with AsyncClient",
+    "token_estimate": 66,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0094",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 94,
+    "text": "[Section: Explicit transport instances › Instantiating AsyncHTTPTransport]\nWhen instantiating a transport instance directly, you need to use `httpx.AsyncHTTPTransport`.\n\nFor instance:\n\n```pycon\n>>> import httpx\n>>> transport = httpx.AsyncHTTPTransport(retries=1)\n>>> async with httpx.AsyncClient(transport=transport) as client:\n>>>     ...\n```",
+    "section_path": "Explicit transport instances › Instantiating AsyncHTTPTransport",
+    "token_estimate": 76,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0095",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 95,
+    "text": "[Section: Supported async environments › Supported async environments]\nHTTPX supports either `asyncio` or `trio` as an async environment.\n\nIt will auto-detect which of those two to use as the backend\nfor socket operations and concurrency primitives.",
+    "section_path": "Supported async environments › Supported async environments",
+    "token_estimate": 51,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0096",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 96,
+    "text": "[Section: [AsyncIO](https://docs.python.org/3/library/asyncio.html) › Introduction to AsyncIO]\nAsyncIO is Python's [built-in library](https://docs.python.org/3/library/asyncio.html) for writing concurrent code with the async/await syntax.",
+    "section_path": "[AsyncIO](https://docs.python.org/3/library/asyncio.html) › Introduction to AsyncIO",
+    "token_estimate": 60,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0097",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 97,
+    "text": "[Section: [AsyncIO](https://docs.python.org/3/library/asyncio.html) › AsyncIO Example Code]\n```python\nimport asyncio\nimport httpx\n\nasync def main():\n    async with httpx.AsyncClient() as client:\n        response = await client.get('https://www.example.com/')\n        print(response)\n\nasyncio.run(main())\n```",
+    "section_path": "[AsyncIO](https://docs.python.org/3/library/asyncio.html) › AsyncIO Example Code",
+    "token_estimate": 74,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0098",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 98,
+    "text": "[Section: [Trio](https://github.com/python-trio/trio) › Overview]\nTrio is [an alternative async library](https://trio.readthedocs.io/en/stable/), designed around the [the principles of structured concurrency](https://en.wikipedia.org/wiki/Structured_concurrency).",
+    "section_path": "[Trio](https://github.com/python-trio/trio) › Overview",
+    "token_estimate": 63,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0099",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 99,
+    "text": "[Section: [Trio](https://github.com/python-trio/trio) › Example Usage]\n```python\nimport httpx\nimport trio\n\nasync def main():\n    async with httpx.AsyncClient() as client:\n        response = await client.get('https://www.example.com/')\n        print(response)\n\ntrio.run(main)\n```",
+    "section_path": "[Trio](https://github.com/python-trio/trio) › Example Usage",
+    "token_estimate": 69,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0100",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 100,
+    "text": "[Section: [Trio](https://github.com/python-trio/trio) › Installation Note]\n!!! important\n    The `trio` package must be installed to use the Trio backend.",
+    "section_path": "[Trio](https://github.com/python-trio/trio) › Installation Note",
+    "token_estimate": 40,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0101",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 101,
+    "text": "[Section: [AnyIO](https://github.com/agronholm/anyio) › Overview of AnyIO]\nAnyIO is an [asynchronous networking and concurrency library](https://anyio.readthedocs.io/) that works on top of either `asyncio` or `trio`. It blends in with native libraries of your chosen backend (defaults to `asyncio`).",
+    "section_path": "[AnyIO](https://github.com/agronholm/anyio) › Overview of AnyIO",
+    "token_estimate": 77,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0102",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 102,
+    "text": "[Section: [AnyIO](https://github.com/agronholm/anyio) › Example Usage of AnyIO]\n```python\nimport httpx\nimport anyio\n\nasync def main():\n    async with httpx.AsyncClient() as client:\n        response = await client.get('https://www.example.com/')\n        print(response)\n\nanyio.run(main, backend='trio')\n```",
+    "section_path": "[AnyIO](https://github.com/agronholm/anyio) › Example Usage of AnyIO",
+    "token_estimate": 79,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0103",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 103,
+    "text": "[Section: Calling into Python Web Apps]\nFor details on calling directly into ASGI applications, see [the `ASGITransport` docs](../advanced/transports#asgitransport).",
+    "section_path": "Calling into Python Web Apps",
+    "token_estimate": 40,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0104",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 104,
+    "text": "[Section: 6 api]\nURL: https://raw.githubusercontent.com/encode/httpx/master/docs/api.md",
+    "section_path": "6 api",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0105",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 105,
+    "text": "[Section: Helper Functions › Note on Using Helper Functions]\n!!! note\n    Only use these functions if you're testing HTTPX in a console\n    or making a small number of requests. Using a `Client` will\n    enable HTTP/2 and connection pooling for more efficient and\n    long-lived connections.",
+    "section_path": "Helper Functions › Note on Using Helper Functions",
+    "token_estimate": 64,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0106",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 106,
+    "text": "[Section: Helper Functions › httpx.request Function]\n::: httpx.request\n    :docstring:",
+    "section_path": "Helper Functions › httpx.request Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0107",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 107,
+    "text": "[Section: Helper Functions › httpx.get Function]\n::: httpx.get\n    :docstring:",
+    "section_path": "Helper Functions › httpx.get Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0108",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 108,
+    "text": "[Section: Helper Functions › httpx.options Function]\n::: httpx.options\n    :docstring:",
+    "section_path": "Helper Functions › httpx.options Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0109",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 109,
+    "text": "[Section: Helper Functions › httpx.head Function]\n::: httpx.head\n    :docstring:",
+    "section_path": "Helper Functions › httpx.head Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0110",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 110,
+    "text": "[Section: Helper Functions › httpx.post Function]\n::: httpx.post\n    :docstring:",
+    "section_path": "Helper Functions › httpx.post Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0111",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 111,
+    "text": "[Section: Helper Functions › httpx.put Function]\n::: httpx.put\n    :docstring:",
+    "section_path": "Helper Functions › httpx.put Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0112",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 112,
+    "text": "[Section: Helper Functions › httpx.patch Function]\n::: httpx.patch\n    :docstring:",
+    "section_path": "Helper Functions › httpx.patch Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0113",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 113,
+    "text": "[Section: Helper Functions › httpx.delete Function]\n::: httpx.delete\n    :docstring:",
+    "section_path": "Helper Functions › httpx.delete Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0114",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 114,
+    "text": "[Section: Helper Functions › httpx.stream Function]\n::: httpx.stream\n    :docstring:",
+    "section_path": "Helper Functions › httpx.stream Function",
+    "token_estimate": 22,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0115",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 115,
+    "text": "[Section: `Client`]\n::: httpx.Client\n    :docstring:\n    :members: headers cookies params auth request get head options post put patch delete stream build_request send close",
+    "section_path": "`Client`",
+    "token_estimate": 39,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0116",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 116,
+    "text": "[Section: `AsyncClient`]\n::: httpx.AsyncClient\n    :docstring:\n    :members: headers cookies params auth request get head options post put patch delete stream build_request send aclose",
+    "section_path": "`AsyncClient`",
+    "token_estimate": 42,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0117",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 117,
+    "text": "[Section: `Response` › Response Attributes and Methods]\n*An HTTP response.*",
+    "section_path": "`Response` › Response Attributes and Methods",
+    "token_estimate": 17,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0118",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 118,
+    "text": "[Section: `Response` › Response Attributes and Methods]\n* `def __init__(...)`\n* `.status_code` - **int**\n* `.reason_phrase` - **str**\n* `.http_version` - `\"HTTP/2\"` or `\"HTTP/1.1\"`\n* `.url` - **URL**\n* `.headers` - **Headers**\n* `.content` - **bytes**\n* `.text` - **str**\n* `.encoding` - **str**\n* `.is_redirect` - **bool**\n* `.request` - **Request**\n* `.next_request` - **Optional[Request]**\n* `.cookies` - **Cookies**\n* `.history` - **List[Response]**\n* `.elapsed` - **[timedelta](https://docs.python.org/3/library/datetime.html)**\n  * The amount of time elapsed between sending the request and calling `close()` on the corresponding response received for that request.\n  [total_seconds()](https://docs.python.org/3/library/datetime.html#datetime.timedelta.total_seconds) to correctly get\n  the total elapsed seconds.\n* `def .raise_for_status()` - **Response**\n* `def .json()` - **Any**\n* `def .read()` - **bytes**\n* `def .iter_raw([chunk_size])` - **bytes iterator**\n* `def .iter_bytes([chunk_size])` - **bytes iterator**",
+    "section_path": "`Response` › Response Attributes and Methods",
+    "token_estimate": 290,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0119",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 119,
+    "text": "[Section: `Response` › Response Attributes and Methods]\n* `def .iter_text([chunk_size])` - **text iterator**\n* `def .iter_lines()` - **text iterator**\n* `def .close()` - **None**\n* `def .next()` - **Response**\n* `def .aread()` - **bytes**\n* `def .aiter_raw([chunk_size])` - **async bytes iterator**\n* `def .aiter_bytes([chunk_size])` - **async bytes iterator**\n* `def .aiter_text([chunk_size])` - **async text iterator**\n* `def .aiter_lines()` - **async text iterator**\n* `def .aclose()` - **None**\n* `def .anext()` - **Response**",
+    "section_path": "`Response` › Response Attributes and Methods",
+    "token_estimate": 161,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0120",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 120,
+    "text": "[Section: `Request` › HTTP Request Construction and Usage]\nAn HTTP request. Can be constructed explicitly for more control over exactly what gets sent over the wire.\n\n```pycon\n>>> request = httpx.Request(\"GET\", \"https://example.org\", headers={'host': 'example.org'})\n>>> response = client.send(request)\n```\n\n`def __init__(method, url, [params], [headers], [cookies], [content], [data], [files], [json], [stream])`\n\n`.method` - **str**\n\n`.url` - **URL**\n\n`.content` - **byte**, **byte iterator**, or **byte async iterator**\n\n`.headers` - **Headers**\n\n`.cookies` - **Cookies**",
+    "section_path": "`Request` › HTTP Request Construction and Usage",
+    "token_estimate": 148,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0121",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 121,
+    "text": "[Section: `URL` › URL class overview]\nA normalized, IDNA supporting URL.\n\n```pycon\n>>> url = URL(\"https://example.org/\")\n>>> url.host\n'example.org'\n```\n\n* `def __init__(url, **kwargs)`\n* `.scheme` - **str**\n* `.authority` - **str**\n* `.host` - **str**\n* `.port` - **int**\n* `.path` - **str**\n* `.query` - **str**\n* `.raw_path` - **str**\n* `.fragment` - **str**\n* `.is_ssl` - **bool**\n* `.is_absolute_url` - **bool**\n* `.is_relative_url` - **bool**\n* `def .copy_with([scheme], [authority], [path], [query], [fragment])` - **URL**",
+    "section_path": "`URL` › URL class overview",
+    "token_estimate": 174,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0122",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 122,
+    "text": "[Section: `Headers` › Headers Overview]\n*A case-insensitive multi-dict.*\n\n```pycon\n>>> headers = Headers({'Content-Type': 'application/json'})\n>>> headers['content-type']\n'application/json'\n```\n\n* `def __init__(self, headers, encoding=None)`\n* `def copy()` - **Headers**",
+    "section_path": "`Headers` › Headers Overview",
+    "token_estimate": 68,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0123",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 123,
+    "text": "[Section: `Cookies` › Cookies Overview]\n*A dict-like cookie store.*\n\n```pycon\n>>> cookies = Cookies()\n>>> cookies.set(\"name\", \"value\", domain=\"example.org\")\n```\n\n* `def __init__(cookies: [dict, Cookies, CookieJar])`\n* `.jar` - **CookieJar**\n* `def extract_cookies(response)`\n* `def set_cookie_header(request)`\n* `def set(name, value, [domain], [path])`\n* `def get(name, [domain], [path])`\n* `def delete(name, [domain], [path])`\n* `def clear([domain], [path])`\n* *Standard mutable mapping interface*",
+    "section_path": "`Cookies` › Cookies Overview",
+    "token_estimate": 141,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0124",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 124,
+    "text": "[Section: `Proxy` › Proxy Configuration and Initialization]\nA configuration of the proxy server.\n\n```pycon\n>>> proxy = Proxy(\"http://proxy.example.com:8030\")\n>>> client = Client(proxy=proxy)\n```\n\n* `def __init__(url, [ssl_context], [auth], [headers])`\n* `.url` - **URL**\n* `.auth` - **tuple[str, str]**\n* `.headers` - **Headers**\n* `.ssl_context` - **SSLContext**",
+    "section_path": "`Proxy` › Proxy Configuration and Initialization",
+    "token_estimate": 104,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0125",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 125,
+    "text": "[Section: 7 exceptions]\nURL: https://raw.githubusercontent.com/encode/httpx/master/docs/exceptions.md",
+    "section_path": "7 exceptions",
+    "token_estimate": 23,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0126",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 126,
+    "text": "[Section: Exceptions › HTTPX Exceptions Overview]\nThis page lists exceptions that may be raised when using HTTPX.\n\nFor an overview of how to work with HTTPX exceptions, see [Exceptions (Quickstart)](quickstart.md#exceptions).",
+    "section_path": "Exceptions › HTTPX Exceptions Overview",
+    "token_estimate": 49,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0127",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 127,
+    "text": "[Section: The exception hierarchy › Exception Hierarchy Overview]\n* HTTPError\n    * RequestError\n        * TransportError\n            * TimeoutException\n                * ConnectTimeout\n                * ReadTimeout\n                * WriteTimeout\n                * PoolTimeout\n            * NetworkError\n                * ConnectError\n                * ReadError\n                * WriteError\n                * CloseError\n            * ProtocolError\n                * LocalProtocolError\n                * RemoteProtocolError\n            * ProxyError\n            * UnsupportedProtocol\n        * DecodingError\n        * TooManyRedirects\n    * HTTPStatusError\n* InvalidURL\n* CookieConflict\n* StreamError\n    * StreamConsumed\n    * ResponseNotRead\n    * RequestNotRead\n    * StreamClosed",
+    "section_path": "The exception hierarchy › Exception Hierarchy Overview",
+    "token_estimate": 156,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0128",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 128,
+    "text": "[Section: Exception classes › Exception classes]\n::: httpx.HTTPError\n    :docstring:\n\n::: httpx.RequestError\n    :docstring:\n\n::: httpx.TransportError\n    :docstring:\n\n::: httpx.TimeoutException\n    :docstring:\n\n::: httpx.ConnectTimeout\n    :docstring:\n\n::: httpx.ReadTimeout\n    :docstring:\n\n::: httpx.WriteTimeout\n    :docstring:\n\n::: httpx.PoolTimeout\n    :docstring:\n\n::: httpx.NetworkError\n    :docstring:\n\n::: httpx.ConnectError\n    :docstring:\n\n::: httpx.ReadError\n    :docstring:\n\n::: httpx.WriteError\n    :docstring:\n\n::: httpx.CloseError\n    :docstring:\n\n::: httpx.ProtocolError\n    :docstring:\n\n::: httpx.LocalProtocolError\n    :docstring:\n\n::: httpx.RemoteProtocolError\n    :docstring:\n\n::: httpx.ProxyError\n    :docstring:\n\n::: httpx.UnsupportedProtocol\n    :docstring:\n\n::: httpx.DecodingError\n    :docstring:\n\n::: httpx.TooManyRedirects\n    :docstring:\n\n::: httpx.HTTPStatusError\n    :docstring:\n\n::: httpx.InvalidURL\n    :docstring:\n\n::: httpx.CookieConflict\n    :docstring:\n\n::: httpx.StreamError\n    :docstring:",
+    "section_path": "Exception classes › Exception classes",
+    "token_estimate": 304,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0129",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 129,
+    "text": "[Section: Exception classes › Exception classes]\n::: httpx.StreamConsumed\n    :docstring:\n\n::: httpx.StreamClosed\n    :docstring:\n\n::: httpx.ResponseNotRead\n    :docstring:\n\n::: httpx.RequestNotRead\n    :docstring:",
+    "section_path": "Exception classes › Exception classes",
+    "token_estimate": 60,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0130",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 130,
+    "text": "[Section: 8 tenacity]\nURL: https://pypi.org/pypi/tenacity/json",
+    "section_path": "8 tenacity",
+    "token_estimate": 21,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0131",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 131,
+    "text": "[Section: tenacity › Introduction to Tenacity]\nRetry code until it succeeds\n\nTenacity is a general-purpose retrying library to simplify the task of adding retry behavior to just about anything.\n\nSee the `documentation <https://tenacity.readthedocs.io/>`_ for examples and the API reference.",
+    "section_path": "tenacity › Introduction to Tenacity",
+    "token_estimate": 62,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0132",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 132,
+    "text": "[Section: 9 index › Overview and Introduction]\nTenacity\n========\n.. image:: https://img.shields.io/pypi/v/tenacity.svg\n    :target: https://pypi.org/project/tenacity\n\n.. image:: https://img.shields.io/pypi/pyversions/tenacity.svg\n    :target: https://pypi.org/project/tenacity\n\n.. image:: https://github.com/jd/tenacity/actions/workflows/ci.yaml/badge.svg?branch=main\n    :target: https://github.com/jd/tenacity/actions/workflows/ci.yaml\n\n.. image:: https://img.shields.io/endpoint.svg?url=https://api.mergify.com/badges/jd/tenacity&style=flat\n   :target: https://mergify.io\n   :alt: Mergify Status\n\n**Please refer to the** `tenacity documentation <https://tenacity.readthedocs.io/en/latest/>`_ **for a better experience.**",
+    "section_path": "9 index › Overview and Introduction",
+    "token_estimate": 208,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0133",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 133,
+    "text": "[Section: 9 index › Overview and Introduction]\nTenacity is an Apache 2.0 licensed general-purpose retrying library, written in\nPython, to simplify the task of adding retry behavior to just about anything.\nIt originates from `a fork of retrying\n<https://github.com/rholder/retrying/issues/65>`_ which is sadly no longer\n`maintained <https://julien.danjou.info/python-tenacity/>`_. Tenacity isn't\napi compatible with retrying but adds significant new functionality and\nfixes a number of longstanding bugs.",
+    "section_path": "9 index › Overview and Introduction",
+    "token_estimate": 120,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0134",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 134,
+    "text": "[Section: 9 index › Basic Usage Example]\nThe simplest use case is retrying a flaky function whenever an `Exception`\noccur until a value is returned.\n\n.. testcode::\n\n    import random\n    from tenacity import retry\n\n    @retry\n    def do_something_unreliable():\n        if random.randint(0, 10) > 1:\n            raise IOError(\"Broken sauce, everything is hosed!!!111one\")\n        else:\n            return \"Awesome sauce!\"\n\n    print(do_something_unreliable())\n\n.. testoutput::\n   :hide:\n\n   Awesome sauce!",
+    "section_path": "9 index › Basic Usage Example",
+    "token_estimate": 122,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0135",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 135,
+    "text": "[Section: 9 index › Documentation and TOC]\n.. toctree::\n    :hidden:\n    :maxdepth: 2\n\n    changelog\n    api",
+    "section_path": "9 index › Documentation and TOC",
+    "token_estimate": 35,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0136",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 136,
+    "text": "[Section: 9 index › Features]\nFeatures\n--------\n\n- Generic Decorator API\n- Specify stop condition (i.e. limit by number of attempts)\n- Specify wait condition (i.e. exponential backoff sleeping between attempts)\n- Customize retrying on Exceptions\n- Customize retrying on expected returned result\n- Retry on coroutines\n- Retry code block with context manager",
+    "section_path": "9 index › Features",
+    "token_estimate": 76,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0137",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 137,
+    "text": "[Section: 9 index › Installation]\nInstallation\n------------\n\nTo install *tenacity*, simply:\n\n.. code-block:: bash\n\n    $ pip install tenacity",
+    "section_path": "9 index › Installation",
+    "token_estimate": 33,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0138",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 138,
+    "text": "[Section: 9 index › Examples Introduction]\nExamples\n----------\n\nBasic Retry\n~~~~~~~~~~~\n\n.. testsetup::\n\n    import logging\n    #",
+    "section_path": "9 index › Examples Introduction",
+    "token_estimate": 29,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0139",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 139,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Import and Basic Retry]\nfrom tenacity import *\n\nclass MyException(Exception):\n        pass\n\nAs you saw above, the default behavior is to retry forever without waiting when\nan exception is raised.\n\n.. testcode::\n\n@retry\n    def never_gonna_give_you_up():\n        print(\"Retry forever ignoring Exceptions, don't wait between retries\")\n        raise Exception",
+    "section_path": "Production code should always explicitly import the names it needs. › Import and Basic Retry",
+    "token_estimate": 88,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0140",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 140,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Stopping Conditions]\nStopping\n~~~~~~~~\n\nLet's be a little less persistent and set some boundaries, such as the number\nof attempts before giving up.\n\n.. testcode::\n\n@retry(stop=stop_after_attempt(7))\n    def stop_after_7_attempts():\n        print(\"Stopping after 7 attempts\")\n        raise Exception\n\nWe don't have all day, so let's set a boundary for how long we should be\nretrying stuff.\n\n.. testcode::\n\n@retry(stop=stop_after_delay(10))\n    def stop_after_10_s():\n        print(\"Stopping after 10 seconds\")\n        raise Exception\n\nIf you're on a tight deadline, and exceeding your delay time isn't ok,\nthen you can give up on retries one attempt before you would exceed the delay.\n\n.. testcode::\n\n@retry(stop=stop_before_delay(10))\n    def stop_before_10_s():\n        print(\"Stopping 1 attempt before 10 seconds\")\n        raise Exception\n\nYou can combine several stop conditions by using the `|` operator:\n\n.. testcode::",
+    "section_path": "Production code should always explicitly import the names it needs. › Stopping Conditions",
+    "token_estimate": 229,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0141",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 141,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Stopping Conditions]\n@retry(stop=(stop_after_delay(10) | stop_after_attempt(5)))\n    def stop_after_10_s_or_5_retries():\n        print(\"Stopping after 10 seconds or 5 retries\")\n        raise Exception",
+    "section_path": "Production code should always explicitly import the names it needs. › Stopping Conditions",
+    "token_estimate": 65,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0142",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 142,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Waiting Before Retrying]\nWaiting before retrying\n~~~~~~~~~~~~~~~~~~~~~~~\n\nMost things don't like to be polled as fast as possible, so let's just wait 2\nseconds between retries.\n\n.. testcode::\n\n@retry(wait=wait_fixed(2))\n    def wait_2_s():\n        print(\"Wait 2 second between retries\")\n        raise Exception\n\nSome things perform best with a bit of randomness injected.\n\n.. testcode::\n\n@retry(wait=wait_random(min=1, max=2))\n    def wait_random_1_to_2_s():\n        print(\"Randomly wait 1 to 2 seconds between retries\")\n        raise Exception\n\nThen again, it's hard to beat exponential backoff when retrying distributed\nservices and other remote endpoints.\n\n.. testcode::\n\n@retry(wait=wait_exponential(multiplier=1, min=4, max=10))\n    def wait_exponential_1():\n        print(\"Wait 2^x * 1 second between each retry starting with 4 seconds, then up to 10 seconds, then 10 seconds afterwards\")\n        raise Exception",
+    "section_path": "Production code should always explicitly import the names it needs. › Waiting Before Retrying",
+    "token_estimate": 239,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0143",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 143,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Waiting Before Retrying]\nThen again, it's also hard to beat combining fixed waits and jitter (to\nhelp avoid thundering herds) when retrying distributed services and other\nremote endpoints.\n\n.. testcode::\n\n@retry(wait=wait_fixed(3) + wait_random(0, 2))\n    def wait_fixed_jitter():\n        print(\"Wait at least 3 seconds, and add up to 2 seconds of random delay\")\n        raise Exception\n\nWhen multiple processes are in contention for a shared resource, exponentially\nincreasing jitter helps minimise collisions.\n\n.. testcode::\n\n@retry(wait=wait_random_exponential(multiplier=1, max=60))\n    def wait_exponential_jitter():\n        print(\"Randomly wait up to 2^x * 1 seconds between each retry until the range reaches 60 seconds, then randomly up to 60 seconds afterwards\")\n        raise Exception\n\nSometimes it's necessary to build a chain of backoffs.\n\n.. testcode::",
+    "section_path": "Production code should always explicitly import the names it needs. › Waiting Before Retrying",
+    "token_estimate": 215,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0144",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 144,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Waiting Before Retrying]\n@retry(wait=wait_chain(*[wait_fixed(3) for i in range(3)] +\n                           [wait_fixed(7) for i in range(2)] +\n                           [wait_fixed(9)]))\n    def wait_fixed_chained():\n        print(\"Wait 3s for 3 attempts, 7s for the next 2 attempts and 9s for all attempts thereafter\")\n        raise Exception",
+    "section_path": "Production code should always explicitly import the names it needs. › Waiting Before Retrying",
+    "token_estimate": 104,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0145",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 145,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Retry Conditions]\nWhether to retry\n~~~~~~~~~~~~~~~~\n\nWe have a few options for dealing with retries that raise specific or general\nexceptions, as in the cases here.\n\n.. testcode::\n\nclass ClientError(Exception):\n        \"\"\"Some type of client error.\"\"\"\n\n@retry(retry=retry_if_exception_type(IOError))\n    def might_io_error():\n        print(\"Retry forever with no wait if an IOError occurs, raise any other errors\")\n        raise Exception\n\n@retry(retry=retry_if_not_exception_type(ClientError))\n    def might_client_error():\n        print(\"Retry forever with no wait if any error other than ClientError occurs. Immediately raise ClientError.\")\n        raise Exception\n\nWe can also use the result of the function to alter the behavior of retrying.\n\n.. testcode::\n\ndef is_none_p(value):\n        \"\"\"Return True if value is None\"\"\"\n        return value is None\n\n@retry(retry=retry_if_result(is_none_p))\n    def might_return_none():\n        print(\"Retry with no wait if return value is None\")\n\nSee also these methods:",
+    "section_path": "Production code should always explicitly import the names it needs. › Retry Conditions",
+    "token_estimate": 227,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0146",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 146,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Retry Conditions]\n.. testcode::\n\nretry_if_exception\n    retry_if_exception_type\n    retry_if_not_exception_type\n    retry_unless_exception_type\n    retry_if_result\n    retry_if_not_result\n    retry_if_exception_message\n    retry_if_not_exception_message\n    retry_any\n    retry_all\n\nWe can also combine several conditions:\n\n.. testcode::\n\ndef is_none_p(value):\n        \"\"\"Return True if value is None\"\"\"\n        return value is None\n\n@retry(retry=(retry_if_result(is_none_p) | retry_if_exception_type()))\n    def might_return_none():\n        print(\"Retry forever ignoring Exceptions with no wait if return value is None\")\n\nAny combination of stop, wait, etc. is also supported to give you the freedom\nto mix and match.\n\nIt's also possible to retry explicitly at any time by raising the `TryAgain`\nexception:\n\n.. testcode::\n\n@retry\n   def do_something():\n       result = something_else()\n       if result == 23:\n          raise TryAgain",
+    "section_path": "Production code should always explicitly import the names it needs. › Retry Conditions",
+    "token_estimate": 222,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0147",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 147,
+    "text": "[Section: Production code should always explicitly import the names it needs. › Error Handling]\nError Handling\n~~~~~~~~~~~~~~\n\nNormally when your function fails its final time (and will not be retried again based on your settings),\na `RetryError` is raised. The exception your code encountered will be shown somewhere in the *middle*\nof the stack trace.\n\nIf you would rather see the exception your code encountered at the *end* of the stack trace (where it\nis most visible), you can set `reraise=True`.\n\n.. testcode::\n\n@retry(reraise=True, stop=stop_after_attempt(3))\n    def raise_my_exception():\n        raise MyException(\"Fail\")\n\ntry:\n        raise_my_exception()\n    except MyException:",
+    "section_path": "Production code should always explicitly import the names it needs. › Error Handling",
+    "token_estimate": 153,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0148",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 148,
+    "text": "[Section: timed out retrying › Before and After Retry, and Logging]\nIt's possible to execute an action before any attempt of calling the function by using the before callback function:\n\n.. testcode::\n\n    import logging\n    import sys\n\n    logging.basicConfig(stream=sys.stderr, level=logging.DEBUG)\n\n    logger = logging.getLogger(__name__)\n\n    @retry(stop=stop_after_attempt(3), before=before_log(logger, logging.DEBUG))\n    def raise_my_exception():\n        raise MyException(\"Fail\")\n\nIn the same spirit, It's possible to execute after a call that failed:\n\n.. testcode::\n\n    import logging\n    import sys\n\n    logging.basicConfig(stream=sys.stderr, level=logging.DEBUG)\n\n    logger = logging.getLogger(__name__)\n\n    @retry(stop=stop_after_attempt(3), after=after_log(logger, logging.DEBUG))\n    def raise_my_exception():\n        raise MyException(\"Fail\")\n\nIt's also possible to only log failures that are going to be retried. Normally retries happen after a wait interval, so the keyword argument is called ``before_sleep``:\n\n.. testcode::",
+    "section_path": "timed out retrying › Before and After Retry, and Logging",
+    "token_estimate": 220,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0149",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 149,
+    "text": "[Section: timed out retrying › Before and After Retry, and Logging]\nimport logging\n    import sys\n\n    logging.basicConfig(stream=sys.stderr, level=logging.DEBUG)\n\n    logger = logging.getLogger(__name__)\n\n    @retry(stop=stop_after_attempt(3),\n           before_sleep=before_sleep_log(logger, logging.DEBUG))\n    def raise_my_exception():\n        raise MyException(\"Fail\")",
+    "section_path": "timed out retrying › Before and After Retry, and Logging",
+    "token_estimate": 78,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0150",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 150,
+    "text": "[Section: timed out retrying › Statistics]\nYou can access the statistics about the retry made over a function by using the `statistics` attribute attached to the function:\n\n.. testcode::\n\n    @retry(stop=stop_after_attempt(3))\n    def raise_my_exception():\n        raise MyException(\"Fail\")\n\n    try:\n        raise_my_exception()\n    except Exception:\n        pass\n\n    print(raise_my_exception.statistics)\n\n.. testoutput::\n   :hide:\n\n   ...",
+    "section_path": "timed out retrying › Statistics",
+    "token_estimate": 95,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0151",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 151,
+    "text": "[Section: timed out retrying › Custom Callbacks]\nYou can also define your own callbacks. The callback should accept one parameter called ``retry_state`` that contains all information about current retry invocation.\n\nFor example, you can call a custom callback function after all retries failed, without raising an exception (or you can re-raise or do anything really)\n\n.. testcode::\n\n    def return_last_value(retry_state):\n        \"\"\"return the result of the last call attempt\"\"\"\n        return retry_state.outcome.result()\n\n    def is_false(value):\n        \"\"\"Return True if value is False\"\"\"\n        return value is False",
+    "section_path": "timed out retrying › Custom Callbacks",
+    "token_estimate": 123,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0152",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 152,
+    "text": "[Section: will return False after trying 3 times to get a different result › Example of retry returning False after 3 attempts]\n@retry(stop=stop_after_attempt(3),\n           retry_error_callback=return_last_value,\n           retry=retry_if_result(is_false))\n    def eventually_return_false():\n        return False",
+    "section_path": "will return False after trying 3 times to get a different result › Example of retry returning False after 3 attempts",
+    "token_estimate": 64,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0153",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 153,
+    "text": "[Section: will return False after trying 3 times to get a different result › RetryCallState attributes and example logging elapsed time]\n``retry_state`` argument is an object of :class:`~tenacity.RetryCallState` class.\nIts most useful attributes are:\n\n* ``attempt_number`` — number of the current attempt (starts at 1)\n* ``outcome`` — a :class:`concurrent.futures.Future` holding the last result or exception\n* ``seconds_since_start`` — total elapsed seconds from the first attempt to the last outcome (``None`` if no outcome yet)\n* ``idle_for`` — cumulative seconds spent sleeping between attempts\n* ``start_time`` — :func:`time.monotonic` timestamp of the first attempt\n\nFor example, to log the total elapsed time after all retries:\n\n.. testcode::\n\nimport logging\n\nlogging.basicConfig(stream=sys.stderr, level=logging.DEBUG)\n\nlogger = logging.getLogger(__name__)\n\ndef log_elapsed(retry_state):\n        logger.info('Finished after %.3fs', retry_state.seconds_since_start)\n\n@retry(stop=stop_after_attempt(3), after=log_elapsed)\n    def raise_my_exception():\n        raise MyException(\"Fail\")",
+    "section_path": "will return False after trying 3 times to get a different result › RetryCallState attributes and example logging elapsed time",
+    "token_estimate": 240,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0154",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 154,
+    "text": "[Section: will return False after trying 3 times to get a different result › RetryCallState attributes and example logging elapsed time]\ntry:\n        raise_my_exception()\n    except RetryError:\n        pass",
+    "section_path": "will return False after trying 3 times to get a different result › RetryCallState attributes and example logging elapsed time",
+    "token_estimate": 41,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0155",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 155,
+    "text": "[Section: will return False after trying 3 times to get a different result › Custom callbacks for retry behavior]\nOther Custom Callbacks\n~~~~~~~~~~~~~~~~~~~~~~\n\nIt's also possible to define custom callbacks for other keyword arguments.\n\n.. function:: my_stop(retry_state)\n\n:param RetryCallState retry_state: info about current retry invocation\n   :return: whether or not retrying should stop\n   :rtype: bool\n\n.. function:: my_wait(retry_state)\n\n:param RetryCallState retry_state: info about current retry invocation\n   :return: number of seconds to wait before next retry\n   :rtype: float\n\n.. function:: my_retry(retry_state)\n\n:param RetryCallState retry_state: info about current retry invocation\n   :return: whether or not retrying should continue\n   :rtype: bool\n\n.. function:: my_before(retry_state)\n\n:param RetryCallState retry_state: info about current retry invocation\n\n.. function:: my_after(retry_state)\n\n:param RetryCallState retry_state: info about current retry invocation\n\n.. function:: my_before_sleep(retry_state)\n\n:param RetryCallState retry_state: info about current retry invocation",
+    "section_path": "will return False after trying 3 times to get a different result › Custom callbacks for retry behavior",
+    "token_estimate": 232,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0156",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 156,
+    "text": "[Section: will return False after trying 3 times to get a different result › Example of custom before_sleep callback with logging]\nHere's an example with a custom ``before_sleep`` function:\n\n.. testcode::\n\nimport logging\n\nlogging.basicConfig(stream=sys.stderr, level=logging.DEBUG)\n\nlogger = logging.getLogger(__name__)\n\ndef my_before_sleep(retry_state):\n        if retry_state.attempt_number < 1:\n            loglevel = logging.INFO\n        else:\n            loglevel = logging.WARNING\n        logger.log(\n            loglevel, 'Retrying %s: attempt %s ended with: %s',\n            retry_state.fn, retry_state.attempt_number, retry_state.outcome)\n\n@retry(stop=stop_after_attempt(3), before_sleep=my_before_sleep)\n    def raise_my_exception():\n        raise MyException(\"Fail\")\n\ntry:\n        raise_my_exception()\n    except RetryError:\n        pass",
+    "section_path": "will return False after trying 3 times to get a different result › Example of custom before_sleep callback with logging",
+    "token_estimate": 181,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0157",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 157,
+    "text": "[Section: will return False after trying 3 times to get a different result › Common pattern: running setup code between retries]\nCommon Patterns\n~~~~~~~~~~~~~~~\n\n**Running setup code between retries** (e.g. reconnecting):\n\n.. testcode::\n\ndef reconnect(retry_state):\n        print(\"Reconnecting before next attempt...\")\n\n@retry(stop=stop_after_attempt(3), before_sleep=reconnect)\n    def send_data():\n        raise MyException(\"connection lost\")\n\ntry:\n        send_data()\n    except RetryError:\n        pass\n\nThe ``before_sleep`` callback runs after a failed attempt and before sleeping,\nmaking it ideal for re-establishing connections, refreshing tokens, or any\nother setup that needs to happen before the next attempt.",
+    "section_path": "will return False after trying 3 times to get a different result › Common pattern: running setup code between retries",
+    "token_estimate": 150,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0158",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 158,
+    "text": "[Section: will return False after trying 3 times to get a different result › Accessing attempt number inside function using iterator API]\n**Accessing the attempt number inside the function** using the iterator API:\n\n.. testcode::\n\nfrom tenacity import Retrying\n\nfor attempt in Retrying(stop=stop_after_attempt(3)):\n        with attempt:\n            print(f\"Attempt {attempt.retry_state.attempt_number}\")\n            if attempt.retry_state.attempt_number < 3:\n                raise MyException(\"not yet\")",
+    "section_path": "will return False after trying 3 times to get a different result › Accessing attempt number inside function using iterator API",
+    "token_estimate": 103,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0159",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 159,
+    "text": "[Section: will return False after trying 3 times to get a different result › Changing retry arguments at runtime with retry_with]\nChanging Arguments at Run Time\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nYou can change the arguments of a retry decorator as needed when calling it by\nusing the `retry_with` function attached to the wrapped function:\n\n.. testcode::\n\n@retry(stop=stop_after_attempt(3))\n    def raise_my_exception():\n        raise MyException(\"Fail\")\n\nmodified_retry = raise_my_exception.retry_with(stop=stop_after_attempt(4))\n    try:\n        modified_retry()\n    except Exception:\n        pass\n\nprint(modified_retry.statistics)\n\n``retry_with`` returns a new wrapper. Read the statistics from the wrapper you\ncalled; the original function's statistics do not describe that call.",
+    "section_path": "will return False after trying 3 times to get a different result › Changing retry arguments at runtime with retry_with",
+    "token_estimate": 159,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0160",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 160,
+    "text": "[Section: will return False after trying 3 times to get a different result › Using Retrying directly and patching retry attributes]\nIf you want to use variables to set up the retry parameters, you don't have\nto use the `retry` decorator - you can instead use `Retrying` directly:\n\n.. testcode::\n\ndef never_good_enough(arg1):\n        raise Exception('Invalid argument: {}'.format(arg1))\n\ndef try_never_good_enough(max_attempts=3):\n        retryer = Retrying(stop=stop_after_attempt(max_attempts), reraise=True)\n        retryer(never_good_enough, 'I really do try')\n\nYou may also want to change the behaviour of a decorated function temporarily,\nlike in tests to avoid unnecessary wait times. You can modify/patch the `retry`\nattribute attached to the function. Bear in mind this is a write-only attribute,\nstatistics should be read from the function `statistics` attribute.\n\n.. testcode::\n\n@retry(stop=stop_after_attempt(3), wait=wait_fixed(3))\n    def raise_my_exception():\n        raise MyException(\"Fail\")\n\nfrom unittest import mock",
+    "section_path": "will return False after trying 3 times to get a different result › Using Retrying directly and patching retry attributes",
+    "token_estimate": 231,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0161",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 161,
+    "text": "[Section: will return False after trying 3 times to get a different result › Using Retrying directly and patching retry attributes]\nwith mock.patch.object(raise_my_exception.retry, \"wait\", wait_fixed(0)):\n        try:\n            raise_my_exception()\n        except Exception:\n            pass\n\nprint(raise_my_exception.statistics)",
+    "section_path": "will return False after trying 3 times to get a different result › Using Retrying directly and patching retry attributes",
+    "token_estimate": 67,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0162",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 162,
+    "text": "[Section: will return False after trying 3 times to get a different result › Disabling retries]\nYou can disable retrying entirely by passing ``enabled=False``. When disabled, the decorated function is called directly without any retry logic. This is useful during development or testing when you want fast feedback on failures:\n\n.. testcode::\n\nimport os\n\n@retry(\n        enabled=os.getenv(\"ENABLE_RETRIES\", \"1\") != \"0\",\n        stop=stop_after_attempt(5),\n        wait=wait_fixed(1),\n    )\n    def call_api():\n        pass  # your code here\n\ncall_api()",
+    "section_path": "will return False after trying 3 times to get a different result › Disabling retries",
+    "token_estimate": 124,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0163",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 163,
+    "text": "[Section: will return False after trying 3 times to get a different result › Disabling retries per call]\nYou can also use ``retry_with`` to disable retries on a per-call basis:\n\n.. testcode::\n\n@retry(stop=stop_after_attempt(5))\n    def call_api():\n        pass  # your code here",
+    "section_path": "will return False after trying 3 times to get a different result › Disabling retries per call",
+    "token_estimate": 66,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0164",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 164,
+    "text": "[Section: In tests: › Retrying code block]\nTenacity allows you to retry a code block without the need to wraps it in an\nisolated function. This makes it easy to isolate failing block while sharing\ncontext. The trick is to combine a for loop and a context manager.\n\n.. testcode::\n\n   from tenacity import Retrying, RetryError, stop_after_attempt\n\n   try:\n       for attempt in Retrying(stop=stop_after_attempt(3)):\n           with attempt:\n               raise Exception('My code is failing!')\n   except RetryError:\n       pass\n\nYou can configure every details of retry policy by configuring the Retrying\nobject.\n\nWith async code you can use AsyncRetrying.\n\n.. testcode::\n\n   from tenacity import AsyncRetrying, RetryError, stop_after_attempt\n\n   async def function():\n      try:\n          async for attempt in AsyncRetrying(stop=stop_after_attempt(3)):\n              with attempt:\n                  raise Exception('My code is failing!')\n      except RetryError:\n          pass",
+    "section_path": "In tests: › Retrying code block",
+    "token_estimate": 207,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0165",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 165,
+    "text": "[Section: In tests: › Retrying code block]\nIn both cases, you may want to set the result to the attempt so it's available\nin retry strategies like ``retry_if_result``. This can be done accessing the\n``retry_state`` property:\n\n.. testcode::\n\n    from tenacity import AsyncRetrying, retry_if_result\n\n    async def function():\n       async for attempt in AsyncRetrying(retry=retry_if_result(lambda x: x < 3)):\n           with attempt:\n               result = 1  # Some complex calculation, function call, etc.\n           if not attempt.retry_state.outcome.failed:\n               attempt.retry_state.set_result(result)\n       return result",
+    "section_path": "In tests: › Retrying code block",
+    "token_estimate": 139,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0166",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 166,
+    "text": "[Section: In tests: › Async and retry]\nFinally, ``retry`` works also on asyncio, Trio, and Tornado coroutines.\nSleeps are done asynchronously too.\n\n.. code-block:: python\n\n    @retry\n    async def my_asyncio_function():\n        await asyncio.get_running_loop().getaddrinfo('8.8.8.8', 53)\n\n.. code-block:: python\n\n    @retry\n    async def my_async_trio_function():\n        await trio.socket.getaddrinfo('8.8.8.8', 53)\n\n.. code-block:: python\n\n    @retry\n    async def my_async_tornado_function(http_client, url):\n        await http_client.fetch(url)\n\nYou can use alternative event loops by passing the correct sleep function:\n\n.. code-block:: python\n\n    @retry(sleep=trio.sleep)\n    async def my_async_trio_function_with_sleep():\n        ...",
+    "section_path": "In tests: › Async and retry",
+    "token_estimate": 186,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0167",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 167,
+    "text": "[Section: In tests: › Generators]\n``retry`` does not support generator or async generator functions. Decorating a\ngenerator with ``@retry`` will not retry on exceptions raised during iteration\n— the decorator wraps the function call itself, which for generators simply\nreturns a generator object without executing any of the body.\n\nAlso note that generators passed *as arguments* to a retried function will be\nexhausted after the first attempt and will not be rewound automatically on\nretry. If you need to pass a generator as an argument, consider passing a\nfactory function instead:\n\n.. code-block:: python",
+    "section_path": "In tests: › Generators",
+    "token_estimate": 124,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0168",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 168,
+    "text": "[Section: Bad: generator will be exhausted after the first attempt › Generator exhaustion issue with retries]\n@retry\n    def process(items):\n        for item in items:\n            do_work(item)\n\n    process(my_generator())  # retries will see an empty generator",
+    "section_path": "Bad: generator will be exhausted after the first attempt › Generator exhaustion issue with retries",
+    "token_estimate": 52,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0169",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 169,
+    "text": "[Section: Good: pass a factory so a fresh generator is created on each attempt › Good: pass a factory so a fresh generator is created on each attempt]\n@retry\n    def process(items_factory):\n        for item in items_factory():\n            do_work(item)\n\n    process(my_generator)  # each retry gets a fresh generator",
+    "section_path": "Good: pass a factory so a fresh generator is created on each attempt › Good: pass a factory so a fresh generator is created on each attempt",
+    "token_estimate": 67,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0170",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 170,
+    "text": "[Section: Good: pass a factory so a fresh generator is created on each attempt › Contribute]\nContribute\n----------\n\n#. Check for open issues or open a fresh issue to start a discussion around a\n   feature idea or a bug.\n#. Fork `the repository`_ on GitHub to start making your changes to the\n   **main** branch (or branch off of it).\n#. Write a test which shows that the bug was fixed or that the feature works as\n   expected.\n#. Add a `changelog <#Changelogs>`_\n#. Make the docs better (or more detailed, or more easier to read, or ...)\n\nRunning the test suite locally::\n\n    uv run poe check    # run tests + build docs\n    uv run poe lint     # run ruff linter\n    uv run poe mypy     # run type checker\n    uv run poe all      # run everything\n\n.. _`the repository`: https://github.com/jd/tenacity",
+    "section_path": "Good: pass a factory so a fresh generator is created on each attempt › Contribute",
+    "token_estimate": 204,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0171",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 171,
+    "text": "[Section: 10 api › Retry Main API]\n.. autofunction:: tenacity.retry\n   :noindex:\n\n.. autoclass:: tenacity.Retrying\n   :members:\n\n.. autoclass:: tenacity.AsyncRetrying\n   :members:\n\n.. autoclass:: tenacity.tornadoweb.TornadoRetrying\n   :members:\n\n.. autoclass:: tenacity.RetryCallState\n   :members:",
+    "section_path": "10 api › Retry Main API",
+    "token_estimate": 86,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0172",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 172,
+    "text": "[Section: 10 api › After Functions]\nThose functions can be used as the `after` keyword argument of\n:py:func:`tenacity.retry`.\n\n.. automodule:: tenacity.after\n   :members:",
+    "section_path": "10 api › After Functions",
+    "token_estimate": 45,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0173",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 173,
+    "text": "[Section: 10 api › Before Functions]\nThose functions can be used as the `before` keyword argument of\n:py:func:`tenacity.retry`.\n\n.. automodule:: tenacity.before\n   :members:",
+    "section_path": "10 api › Before Functions",
+    "token_estimate": 45,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0174",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 174,
+    "text": "[Section: 10 api › Before Sleep Functions]\nThose functions can be used as the `before_sleep` keyword argument of\n:py:func:`tenacity.retry`.\n\n.. automodule:: tenacity.before_sleep\n   :members:",
+    "section_path": "10 api › Before Sleep Functions",
+    "token_estimate": 48,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0175",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 175,
+    "text": "[Section: 10 api › Nap Functions]\nThose functions can be used as the `sleep` keyword argument of\n:py:func:`tenacity.retry`.\n\n.. automodule:: tenacity.nap\n   :members:",
+    "section_path": "10 api › Nap Functions",
+    "token_estimate": 46,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0176",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 176,
+    "text": "[Section: 10 api › Retry Functions]\nThose functions can be used as the `retry` keyword argument of\n:py:func:`tenacity.retry`.\n\n.. automodule:: tenacity.retry\n   :members:",
+    "section_path": "10 api › Retry Functions",
+    "token_estimate": 45,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0177",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 177,
+    "text": "[Section: 10 api › Stop Functions]\nThose functions can be used as the `stop` keyword argument of\n:py:func:`tenacity.retry`.\n\n.. automodule:: tenacity.stop\n   :members:",
+    "section_path": "10 api › Stop Functions",
+    "token_estimate": 45,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:httpx-tenacity::c0178",
+    "doc_id": "url:httpx-tenacity",
+    "ordinal": 178,
+    "text": "[Section: 10 api › Wait Functions]\nThose functions can be used as the `wait` keyword argument of\n:py:func:`tenacity.retry`.\n\n.. automodule:: tenacity.wait\n   :members:",
+    "section_path": "10 api › Wait Functions",
+    "token_estimate": 45,
+    "title": "httpx + tenacity (PyPI / GitHub README docs)",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

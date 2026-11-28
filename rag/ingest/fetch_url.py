@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -110,23 +111,49 @@ def fetch_seed_page(
         body = data.decode(resp.encoding or "utf-8", errors="replace")
         ctype = (resp.headers.get("content-type") or "").lower()
         path = urlparse(final).path.lower()
-        is_markdown = (
-            path.endswith(".md")
-            or path.endswith(".markdown")
-            or "text/markdown" in ctype
-            or "text/plain" in ctype
-        )
-        if is_markdown and "<html" not in body[:500].lower():
-            text = body.strip()
-            html = body  # raw markdown stored for provenance
-            leaf = path.rsplit("/", 1)[-1].removesuffix(".md").removesuffix(".markdown")
-            title = leaf or urlparse(final).path.rsplit("/", 2)[-2] or url
+        host = (urlparse(final).hostname or "").lower()
+
+        # PyPI JSON API — project pages are JS-walled; description is the README.
+        if (
+            host.endswith("pypi.org")
+            and path.startswith("/pypi/")
+            and path.rstrip("/").endswith("/json")
+            and "json" in ctype
+        ):
+            payload = json.loads(body)
+            info = payload.get("info") or {}
+            name = (info.get("name") or path.split("/")[2] or "package").strip()
+            summary = (info.get("summary") or "").strip()
+            desc = (info.get("description") or "").strip()
+            parts = [p for p in (f"# {name}", summary, desc) if p]
+            text = "\n\n".join(parts).strip()
+            html = body  # provenance: raw JSON
+            title = name
         else:
-            html = body
-            text = html_to_text(html)
-            title = _page_title(
-                html, fallback=urlparse(final).path.rsplit("/", 2)[-2] or url
+            is_plain = (
+                path.endswith(".md")
+                or path.endswith(".markdown")
+                or path.endswith(".rst")
+                or "text/markdown" in ctype
+                or "text/plain" in ctype
+                or "text/x-rst" in ctype
             )
+            if is_plain and "<html" not in body[:500].lower():
+                text = body.strip()
+                html = body  # raw markdown/rst stored for provenance
+                leaf = (
+                    path.rsplit("/", 1)[-1]
+                    .removesuffix(".md")
+                    .removesuffix(".markdown")
+                    .removesuffix(".rst")
+                )
+                title = leaf or urlparse(final).path.rsplit("/", 2)[-2] or url
+            else:
+                html = body
+                text = html_to_text(html)
+                title = _page_title(
+                    html, fallback=urlparse(final).path.rsplit("/", 2)[-2] or url
+                )
         if len(text.strip()) < 80:
             raise ValueError(f"Extracted text too short for {url}")
         return SeedPage(

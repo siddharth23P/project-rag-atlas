@@ -106,6 +106,12 @@ python -m scripts.ingest_url --slug vllm-docs
 python -m scripts.validate_eval --doc-id url:vllm-docs
 python -m scripts.index_doc --doc-id url:vllm-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:vllm-docs --batch
+
+# httpx + tenacity (PyPI / GitHub README) example:
+python -m scripts.ingest_url --slug httpx-tenacity
+python -m scripts.validate_eval --doc-id url:httpx-tenacity
+python -m scripts.index_doc --doc-id url:httpx-tenacity --from-lock --batch
+python -m scripts.run_eval --doc-id url:httpx-tenacity --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.

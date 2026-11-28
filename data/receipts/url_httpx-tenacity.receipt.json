@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:httpx-tenacity",
+  "arxiv_id": null,
+  "pdf_url": "https://pypi.org/project/httpx/",
+  "pdf_path": "data/raw/url_httpx-tenacity.txt",
+  "pdf_sha256": "d7715174152230bb465e6c0cb863cae7c6e284f1dfcc04358d7c7bc4d460b055",
+  "byte_size": 66431,
+  "fetched_at": "2026-11-28T17:44:34.112305Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://pypi.org/pypi/httpx/json",
+    "https://raw.githubusercontent.com/encode/httpx/master/README.md",
+    "https://raw.githubusercontent.com/encode/httpx/master/docs/index.md",
+    "https://raw.githubusercontent.com/encode/httpx/master/docs/quickstart.md",
+    "https://raw.githubusercontent.com/encode/httpx/master/docs/async.md",
+    "https://raw.githubusercontent.com/encode/httpx/master/docs/api.md",
+    "https://raw.githubusercontent.com/encode/httpx/master/docs/exceptions.md",
+    "https://pypi.org/pypi/tenacity/json",
+    "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/index.rst",
+    "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/api.rst"
+  ]
+}
