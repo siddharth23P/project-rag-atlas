@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2210.03629",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "react_q01",
+      "doc_id": "arxiv:2210.03629",
+      "question": "What does ReAct have LLMs generate in an interleaved manner?",
+      "answer_reference": "Both reasoning traces and task-specific actions.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we\nexplore the use of LLMs to generate both reasoning traces and task-speciﬁc actions\nin an interleaved manner",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0000"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": "ReAct interleaves reasoning traces with task-specific actions."
+    },
+    {
+      "question_id": "react_q02",
+      "doc_id": "arxiv:2210.03629",
+      "question": "By how much absolute success rate does ReAct beat imitation/RL methods on ALFWorld and WebShop in the abstract?",
+      "answer_reference": "34% on ALFWorld and 10% on WebShop, with only one or two in-context examples.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "ReAct outperforms imitation and reinforcement learning methods by\nan absolute success rate of 34% and 10% respectively, while being prompted with\nonly one or two in-context examples.",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q03",
+      "doc_id": "arxiv:2210.03629",
+      "question": "How do the authors summarize ReAct as a contribution?",
+      "answer_reference": "A novel prompt-based paradigm to synergize reasoning and acting in language models for general task solving.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "we introduce ReAct, a novel prompt-\nbased paradigm to synergize reasoning and acting in language models for general task solving",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0128"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0128"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q04",
+      "doc_id": "arxiv:2210.03629",
+      "question": "What overall approach works best for combining internal and external knowledge on HotpotQA/Fever?",
+      "answer_reference": "A combination of ReAct and CoT that uses both internal knowledge and externally obtained information.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "The best approach overall is a combination of ReAct\nand CoT that allows for the use of both internal knowledge and externally obtained information\nduring reasoning.",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0009"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q05",
+      "doc_id": "arxiv:2210.03629",
+      "question": "What does the Wikipedia API search[entity] action return?",
+      "answer_reference": "The first 5 sentences from the entity wiki page if it exists (else top-5 similar entities).",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Setup",
+          "quote": "We design a simple Wikipedia web API with three types of actions to support\ninteractive information retrieval: (1) search[entity], which returns the ﬁrst 5 sentences from\nthe corresponding entity wiki page if it exists",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0019"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0019"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q06",
+      "doc_id": "arxiv:2210.03629",
+      "question": "What labels can FEVER claims take?",
+      "answer_reference": "SUPPORTS, REFUTES, or NOT ENOUGH INFO.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Setup",
+          "quote": "FEVER (Thorne et al., 2018), a fact veriﬁcation\nbenchmark where each claim is annotated SUPPORTS, REFUTES, or NOT ENOUGH INFO",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0018"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q07",
+      "doc_id": "arxiv:2210.03629",
+      "question": "What does the finish[answer] Wikipedia API action do?",
+      "answer_reference": "It finishes the current task with the given answer.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Setup",
+          "quote": "(3) finish[answer], which\nwould ﬁnish the current task with answer",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0019"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0019"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q08",
+      "doc_id": "arxiv:2210.03629",
+      "question": "How do CoT vs ReAct false-positive hallucination rates compare on HotpotQA success-mode analysis?",
+      "answer_reference": "CoT has a much higher false positive rate than ReAct (14% vs. 6%).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.3 Results and Observations",
+          "quote": "Hallucination is a serious problem for CoT, resulting in much higher false positive rate than\nReAct (14% vs. 6%) in success mode",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0026"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0026"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q09",
+      "doc_id": "arxiv:2210.03629",
+      "question": "How does ReAct compare to CoT on Fever accuracy and HotpotQA EM?",
+      "answer_reference": "ReAct beats CoT on Fever (60.9 vs. 56.3) but slightly lags on HotpotQA (27.4 vs. 29.4).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.3 Results and Observations",
+          "quote": "ReAct outperforms CoT on Fever (60.9 vs. 56.3) and slightly\nlags behind CoT on HotpotQA (27.4 vs. 29.4).",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0026"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0026"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q10",
+      "doc_id": "arxiv:2210.03629",
+      "question": "What is ALFWorld in this paper?",
+      "answer_reference": "A synthetic text-based game designed to align with the embodied ALFRED benchmark.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4 Decision Making Tasks",
+          "quote": "ALFWorld (Shridhar et al., 2020b) (Figure 1(2)) is a synthetic text-based game designed\nto align with the embodied ALFRED benchmark (Shridhar et al., 2020a).",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0033"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0033"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q11",
+      "doc_id": "arxiv:2210.03629",
+      "question": "How large is the WebShop product catalog and instruction set?",
+      "answer_reference": "1.18M real-world products and 12k human instructions.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4 Decision Making Tasks",
+          "quote": "We investigate WebShop (Yao et al., 2022), a recently proposed online shopping\nwebsite environment with 1.18M real-world products and 12k human instructions.",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0036"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q12",
+      "doc_id": "arxiv:2210.03629",
+      "question": "On ALFWorld and WebShop, how does few-shot ReAct compare to imitation/RL methods trained on 10^3–10^5 instances?",
+      "answer_reference": "One- or two-shot ReAct beats those methods by absolute success-rate gains of 34% and 10%.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "two or even one-shot ReAct prompting is able\nto outperform imitation or reinforcement learning methods trained with 103 ∼ 105 task instances,\nwith an absolute improvement of 34% and 10% in success rates respectively.",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0128"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0128"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q13",
+      "doc_id": "arxiv:2210.03629",
+      "question": "How can humans control a ReAct agent during execution?",
+      "answer_reference": "By editing the agent's thoughts on the go (thought editing).",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "2 ReAct",
+          "quote": "humans can also control or correct the agent behavior on the go by thought editing",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0016"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q14",
+      "doc_id": "arxiv:2210.03629",
+      "question": "What overall (All) success rate does ReAct (best of 6) achieve on ALFWorld in Table 3?",
+      "answer_reference": "71%.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Table 3",
+          "quote": "ReAct (best of 6) 92 58 96 86 78 41 71",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0038"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "react_q15",
+      "doc_id": "arxiv:2210.03629",
+      "question": "How does few-shot ReAct’s absolute success-rate gains on ALFWorld and WebShop relate to the scale of imitation/RL training it outperforms?",
+      "answer_reference": "It gains +34% / +10% absolute success while using only one or two in-context examples, beating IL/RL methods trained on 10^3–10^5 task instances.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "ReAct outperforms imitation and reinforcement learning methods by\nan absolute success rate of 34% and 10% respectively, while being prompted with\nonly one or two in-context examples.",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0001"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "two or even one-shot ReAct prompting is able\nto outperform imitation or reinforcement learning methods trained with 103 ∼ 105 task instances,\nwith an absolute improvement of 34% and 10% in success rates respectively.",
+          "chunk_ids": [
+            "arxiv:2210.03629::c0128"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2210.03629::c0001",
+        "arxiv:2210.03629::c0128"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": "Multi-hop: Abstract absolute gains + Intro few-shot vs IL/RL training scale."
+    }
+  ]
+}

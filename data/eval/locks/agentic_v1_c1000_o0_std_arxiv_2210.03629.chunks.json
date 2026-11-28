@@ -1,0 +1,2453 @@
+[
+  {
+    "chunk_id": "arxiv:2210.03629::c0000",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 0,
+    "text": "[Section: Preamble › Abstract]\nWhile large language models (LLMs) have demonstrated impressive performance across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics. In this paper, we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner, allowing for greater synergy between the two: reasoning traces help the model induce, track, and update action plans as well as handle exceptions, while actions allow it to interface with and gather additional information from external sources such as knowledge bases or environments. We apply our approach, named ReAct, to a diverse set of language and decision making tasks and demonstrate its effectiveness over state-of-the-art baselines in addition to improved human interpretability and trustworthiness",
+    "section_path": "Preamble › Abstract",
+    "token_estimate": 178,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0001",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 1,
+    "text": "[Section: Preamble › Abstract]\n. Concretely, on question answering (HotpotQA) and fact verification (Fever), ReAct overcomes prevalent issues of hallucination and error propagation in chain-of-thought reasoning by interacting with a simple Wikipedia API, and generating human-like task-solving trajectories that are more interpretable than baselines without reasoning traces. Furthermore, on two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples.",
+    "section_path": "Preamble › Abstract",
+    "token_estimate": 126,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0002",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 2,
+    "text": "[Section: 1 INTRODUCTION › Introduction to Human Intelligence and Verbal Reasoning]\nA unique feature of human intelligence is the ability to seamlessly combine task-oriented actions with verbal reasoning (or inner speech, Alderson-Day & Fernyhough, 2015), which has been theorized to play an important role in human cognition for enabling self-regulation or strategization (Vygotsky, 1987; Luria, 1965; Fernyhough, 2010) and maintaining a working memory (Baddeley, 1992). Consider the example of cooking up a dish in the kitchen. Between any two specific actions, we may reason in language in order to track progress (“now that everything is cut, I should heat up the pot of water”), to handle exceptions or adjust the plan according to the situation (“I don’t have salt, so let me use soy sauce and pepper instead”), and to realize when external information is needed (“how do I prepare dough? Let me search on the Internet”)",
+    "section_path": "1 INTRODUCTION › Introduction to Human Intelligence and Verbal Reasoning",
+    "token_estimate": 207,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0003",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 3,
+    "text": "[Section: 1 INTRODUCTION › Introduction to Human Intelligence and Verbal Reasoning]\n. We may also act (open a cookbook to read the recipe, open the fridge, check ingredients) to support the reasoning and to answer questions (“What dish can I make right now?”). This tight synergy between “acting” and “reasoning” allows humans to learn new tasks quickly and perform robust decision making or reasoning, even under previously unseen circumstances or facing information uncertainties.",
+    "section_path": "1 INTRODUCTION › Introduction to Human Intelligence and Verbal Reasoning",
+    "token_estimate": 94,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0004",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 4,
+    "text": "[Section: 1 INTRODUCTION › Recent Advances in Combining Verbal Reasoning with Interactive Decision Making]\nRecent results have hinted at the possibility of combining verbal reasoning with interactive decision making in autonomous systems. On one hand, properly prompted large language models (LLMs) have demonstrated emergent capabilities to carry out several steps of reasoning traces to derive",
+    "section_path": "1 INTRODUCTION › Recent Advances in Combining Verbal Reasoning with Interactive Decision Making",
+    "token_estimate": 69,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0005",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 5,
+    "text": "[Section: 1 INTRODUCTION › Introduction to Chain-of-Thought and Acting Methods]\nFigure 1: (1) Comparison of 4 prompting methods, (a) Standard, (b) Chain-of-thought (CoT, Reason Only), (c) Act-only, and (d) ReAct (Reason+Act), solving a HotpotQA (Yang et al., 2018) question. (2) Comparison of (a) Act-only and (b) ReAct prompting to solve an AlfWorld (Shridhar et al., 2020b) game. In both domains, we omit in-context examples in the prompt, and only show task solving trajectories generated by the model (Act, Thought) and the environment (Obs). Answers from questions in arithmetic, commonsense, and symbolic reasoning tasks (Wei et al., 2022). However, this “chain-of-thought” reasoning is a static black box, in that the model uses its own internal representations to generate thoughts and is not grounded in the external world, which limits its ability to reason reactively or update its knowledge. This can lead to issues like fact hallucination and error propagation over the reasoning process (Figure 1 (1b))",
+    "section_path": "1 INTRODUCTION › Introduction to Chain-of-Thought and Acting Methods",
+    "token_estimate": 250,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0006",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 6,
+    "text": "[Section: 1 INTRODUCTION › Introduction to Chain-of-Thought and Acting Methods]\n. On the other hand, recent work has explored the use of pre-trained language models for planning and acting in interactive environments (Ahn et al., 2022; Nakano et al., 2021; Yao et al., 2020; Huang et al., 2022a), with a focus on predicting actions via language priors. These approaches usually convert multi-modal observations into text, use a language model to generate domain-specific actions or plans, and then use a controller to choose or execute them. However, they do not employ language models to reason abstractly about high-level goals or maintain a working memory to support acting, barring Huang et al. (2022b) who perform a limited form of verbal reasoning to reiterate spatial facts about the current state",
+    "section_path": "1 INTRODUCTION › Introduction to Chain-of-Thought and Acting Methods",
+    "token_estimate": 174,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0007",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 7,
+    "text": "[Section: 1 INTRODUCTION › Introduction to Chain-of-Thought and Acting Methods]\n. Beyond such simple embodied tasks to interact with a few blocks, there have not been studies on how reasoning and acting can be combined in a synergistic manner for general task solving, and if such a combination can bring systematic benefits compared to reasoning or acting alone.",
+    "section_path": "1 INTRODUCTION › Introduction to Chain-of-Thought and Acting Methods",
+    "token_estimate": 70,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0008",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 8,
+    "text": "[Section: 1 INTRODUCTION › ReAct Paradigm Overview]\nIn this work, we present ReAct, a general paradigm to combine reasoning and acting with language models for solving diverse language reasoning and decision making tasks (Figure 1). ReAct prompts LLMs to generate both verbal reasoning traces and actions pertaining to a task in an interleaved manner, which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g. Wikipedia) to incorporate additional information into reasoning (act to reason).",
+    "section_path": "1 INTRODUCTION › ReAct Paradigm Overview",
+    "token_estimate": 121,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0009",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 9,
+    "text": "[Section: 1 INTRODUCTION › Empirical Evaluations of ReAct]\nWe conduct empirical evaluations of ReAct and state-of-the-art baselines on four diverse benchmarks: question answering (HotPotQA, Yang et al., 2018), fact veriﬁcation (Fever, Thorne et al., 2018), text-based game (ALFWorld, Shridhar et al., 2020b), and webpage navigation (WebShop, Yao et al., 2022). For HotPotQA and Fever, with access to a Wikipedia API that the model can interact with, ReAct outperforms vanilla action generation models while being competitive with chain-of-thought reasoning (CoT) (Wei et al., 2022). The best approach overall is a combination of ReAct and CoT that allows for the use of both internal knowledge and externally obtained information during reasoning. On ALFWorld and WebShop, two or even one-shot ReAct prompting is able to outperform imitation or reinforcement learning methods trained with 10^3 ∼ 10^5 task instances, with an absolute improvement of 34% and 10% in success rates respectively",
+    "section_path": "1 INTRODUCTION › Empirical Evaluations of ReAct",
+    "token_estimate": 240,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0010",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 10,
+    "text": "[Section: 1 INTRODUCTION › Empirical Evaluations of ReAct]\n. We also demonstrate the importance of sparse, versatile reasoning in decision making by showing consistent advantages over controlled baselines with actions only. Besides general applicability and performance boost, the combination of reasoning and acting also contributes to model interpretability, trustworthiness, and diagnosability across all domains, as humans can readily distinguish information from model’s internal knowledge versus external environments, as well as inspect reasoning traces to understand the decision basis of model actions.",
+    "section_path": "1 INTRODUCTION › Empirical Evaluations of ReAct",
+    "token_estimate": 105,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0011",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 11,
+    "text": "[Section: 1 INTRODUCTION › Key Contributions of ReAct]\nTo summarize, our key contributions are the following: (1) we introduce ReAct, a novel prompt-based paradigm to synergize reasoning and acting in language models for general task solving; (2) we perform extensive experiments across diverse benchmarks to showcase the advantage of ReAct in a few-shot learning setup over prior approaches that perform either reasoning or action generation in isolation; (3) we present systematic ablations and analysis to understand the importance of acting in reasoning tasks, and reasoning in interactive tasks; (4) we analyze the limitations of ReAct under the prompting setup (i.e. limited support of reasoning and acting behaviors), and perform initial ﬁnetuning experiments showing the potential of ReAct to improve with additional training data. Scaling up ReAct to train and operate on more tasks and combining it with complementary paradigms like reinforcement learning could further unlock the potential of large language models.",
+    "section_path": "1 INTRODUCTION › Key Contributions of ReAct",
+    "token_estimate": 192,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0012",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 12,
+    "text": "[Section: 1 INTRODUCTION › ReAct: Synergizing Reasoning and Acting - Setup and Motivation]\nConsider a general setup of an agent interacting with an environment for task solving. At time step t, an agent receives an observation o_t ∈ O from the environment and takes an action a_t ∈ A following some policy π(a_t|c_t), where c_t = (o_1,a_1,··· ,o_{t−1},a_{t−1},o_t) is the context to the agent. Learning a policy is challenging when the mapping c_t ↦→ a_t is highly implicit and requires extensive computation. For example, the agent shown in Figure 1(1c) is unable to generate the correct final action (Act 4) to ﬁnish the QA task as it requires complex reasoning over the trajectory context (Question, Act 1-3, Obs 1-3). Similarly, the agent shown in Figure 1(2a) fails to comprehend from the context that sinkbasin 1 does not contain peppershaker 1, thus keep producing hallucinating actions.",
+    "section_path": "1 INTRODUCTION › ReAct: Synergizing Reasoning and Acting - Setup and Motivation",
+    "token_estimate": 233,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0013",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 13,
+    "text": "[Section: 1 INTRODUCTION › ReAct: Augmenting Action Space with Reasoning Thoughts]\nThe idea of ReAct is simple: we augment the agent’s action space to ˆA = A ∪ L, where L is the space of language. An action ˆa_t ∈ L in the language space, which we will refer to as a thought or a reasoning trace, does not affect the external environment, thus leading to no observation feedback. Instead, a thought ˆa_t aims to compose useful information by reasoning over the current context c_t, and update the context c_{t+1} = (c_t, ˆa_t) to support future reasoning or acting. As shown in Figure 1, there could be various types of useful thoughts, e.g. decomposing task goals and create action plans (2b, Act 1; 1d, Thought 1), injecting commonsense knowledge relevant to task solving (2b, Act 1), extracting important parts from observations (1d, Thought 2, 4), track progress and transit action plans (2b, Act 8), handle exceptions and adjust action plans (1d, Thought 3), and so on.",
+    "section_path": "1 INTRODUCTION › ReAct: Augmenting Action Space with Reasoning Thoughts",
+    "token_estimate": 254,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0014",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 14,
+    "text": "[Section: 1 INTRODUCTION › Challenges and Implementation of ReAct with Large Language Models]\nHowever, as the language space L is unlimited, learning in this augmented action space is difﬁcult and requires strong language priors. In this paper, we mainly focus on the setup where a frozen large language model, PaLM-540B (Chowdhery et al., 2022), is prompted with few-shot in-context examples to generate both domain-speciﬁc actions and free-form language thoughts for task solving (Figure 1 (1d), (2b)). Each in-context example is a human trajectory of actions, thoughts, and environment observations to solve a task instance (see Appendix C). For the tasks where reasoning is of primary importance (Figure 1(1)), we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps. In contrast, for decision making tasks that potentially involve a large number of actions (Figure 1(2)), thoughts only need to",
+    "section_path": "1 INTRODUCTION › Challenges and Implementation of ReAct with Large Language Models",
+    "token_estimate": 210,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0015",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 15,
+    "text": "[Section: 1 INTRODUCTION › ReAct Features Overview]\nSince decision making and reasoning capabilities are integrated into a large language model, ReAct enjoys several unique features: A) Intuitive and easy to design: Designing ReAct prompts is straightforward as human annotators just type down their thoughts in language on top of their actions taken. No ad-hoc format choice, thought design, or example selection is used in this paper. We detail prompt design for each task in Sections 3 and 4. B) General and flexible: Due to the flexible thought space and thought-action occurrence format, ReAct works for diverse tasks with distinct action spaces and reasoning needs, including but not limited to QA, fact verification, text game, and web navigation. C) Performant and robust: ReAct shows strong generalization to new task instances while learning solely from one to six in-context examples, consistently outperforming baselines with only reasoning or acting across different domains",
+    "section_path": "1 INTRODUCTION › ReAct Features Overview",
+    "token_estimate": 193,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0016",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 16,
+    "text": "[Section: 1 INTRODUCTION › ReAct Features Overview]\n. We also show in Section 3 additional benefits when finetuning is enabled, and in Section 4 how ReAct performance is robust to prompt selections. D) Human aligned and controllable: ReAct promises an interpretable sequential decision making and reasoning process where humans can easily inspect reasoning and factual correctness. Moreover, humans can also control or correct the agent behavior on the go by thought editing, as shown in Figure 5 in Section 4.",
+    "section_path": "1 INTRODUCTION › ReAct Features Overview",
+    "token_estimate": 104,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0017",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 17,
+    "text": "[Section: 3 KNOWLEDGE-INTENSIVE REASONING TASKS]\nWe begin with knowledge-intensive reasoning tasks like multi-hop question answering and fact\nveriﬁcation. As shown in Figure 1(1d), by interacting with a Wikipedia API, ReAct is able to\nretrieve information to support reasoning, while also use reasoning to target what to retrieve next,\ndemonstrating a synergy of reasoning and acting.",
+    "section_path": "3 KNOWLEDGE-INTENSIVE REASONING TASKS",
+    "token_estimate": 90,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0018",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 18,
+    "text": "[Section: 3.1 SETUP › Domains]\nDomains We consider two datasets challenging knowledge retrieval and reasoning: (1) Hot-PotQA (Yang et al., 2018), a multi-hop question answering benchmark that requires reasoning over two or more Wikipedia passages, and (2) FEVER (Thorne et al., 2018), a fact veriﬁcation benchmark where each claim is annotated SUPPORTS, REFUTES, or NOT ENOUGH INFO, based on if there exists a Wikipedia passage to verify the claim. In this work, we operate in a question-only setup for both tasks, where models only receive the question/claim as input without access to support paragraphs, and have to rely on their internal knowledge or retrieve knowledge via interacting with an external environment to support reasoning.",
+    "section_path": "3.1 SETUP › Domains",
+    "token_estimate": 161,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0019",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 19,
+    "text": "[Section: 3.1 SETUP › Action Space]\nAction Space We design a simple Wikipedia web API with three types of actions to support interactive information retrieval: (1) search[entity], which returns the ﬁrst 5 sentences from the corresponding entity wiki page if it exists, or else suggests top-5 similar entities from the Wikipedia search engine, (2) lookup[string], which would return the next sentence in the page containing string, simulating Ctrl+F functionality on the browser. (3) finish[answer], which would ﬁnish the current task with answer. We note that this action space mostly can only retrieve a small part of a passage based on exact passage name, which is signiﬁcantly weaker than state-of-the-art lexical or neural retrievers. The purpose is to simulate how humans would interact with Wikipedia, and force models to retrieve via explicit reasoning in language.",
+    "section_path": "3.1 SETUP › Action Space",
+    "token_estimate": 182,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0020",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 20,
+    "text": "[Section: 3.2 METHODS › ReAct Prompting Setup]\nFor HotpotQA and Fever, we randomly select 6 and 3 cases from the training set and manually compose ReAct-format trajectories to use as few-shot exemplars in the prompts. Similar to Figure 1(d), each trajectory consists of multiple thought-action-observation steps (i.e. dense thought), where free-form thoughts are used for various purposes. Specifically, we use a combination of thoughts that decompose questions (“I need to search x, find y, then find z”), extract information from Wikipedia observations (“x was started in 1844”, “The paragraph does not tell x”), perform commonsense (“x is not y, so z must instead be...”) or arithmetic reasoning (“1844 < 1989”), guide search reformulation (“maybe I can search/look up x instead”), and synthesize the final answer (“...so the answer is x”). See Appendix C for more details.",
+    "section_path": "3.2 METHODS › ReAct Prompting Setup",
+    "token_estimate": 198,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0021",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 21,
+    "text": "[Section: 3.2 METHODS › Baselines for Comparison]\nBaselines We systematically ablate ReAct trajectories to build prompts for multiple baselines (with formats as Figure 1(1a-1c)): (a) Standard prompting (Standard), which removes all thoughts, actions, observations in ReAct trajectories. (b) Chain-of-thought prompting (CoT) (Wei et al., 2022), which removes actions and observations and serve as a reasoning-only baseline. We also build a self-consistency baseline (CoT-SC) (Wang et al., 2022a;b) by sampling 21 CoT trajectories with decoding temperature 0.7 during inference and adopting the majority answer, which is found to consistently boost performance over CoT. (c) Acting-only prompt (Act), which removes thoughts in ReAct trajectories, loosely resembling how WebGPT (Nakano et al., 2021) interacts with the Internet to answer questions, though it operates on a different task and action space, and uses imitation and reinforcement learning instead of prompting.",
+    "section_path": "3.2 METHODS › Baselines for Comparison",
+    "token_estimate": 221,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0022",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 22,
+    "text": "[Section: 3.2 METHODS › Combining Internal and External Knowledge]\nCombining Internal and External Knowledge As will be detail in Section 3.3, we observe that the problem solving process demonstrated by ReAct is more factual and grounded, whereas CoT is more accurate in formulating reasoning structure but can easily suffer from hallucinated facts or thoughts. We therefore propose to incorporate ReAct and CoT-SC, and let the model decide when to switch to the other method based on the following heuristics: A) ReAct → CoT-SC: when ReAct fails to return an answer within given steps, back off to CoT-SC. We set 7 and 5 steps for HotpotQA and FEVER respectively as we find more steps will not improve ReAct performance. B) CoT-SC → ReAct: when the majority answer among n CoT-SC samples occurs less than n/2 times (i.e. internal knowledge might not support the task confidently), back off to ReAct.",
+    "section_path": "3.2 METHODS › Combining Internal and External Knowledge",
+    "token_estimate": 210,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0023",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 23,
+    "text": "[Section: 3.2 METHODS › Finetuning Approach]\nFinetuning Due to the challenge of manually annotating reasoning traces and actions at scale, we consider a bootstraping approach similar to Zelikman et al. (2022), using 3,000 trajectories with correct answers generated by ReAct (also for other baselines) to finetune smaller language models (PaLM-8/62B) to decode trajectories (all thoughts, actions, observations) conditioned on input questions/claims. More details are in Appendix B.1.",
+    "section_path": "3.2 METHODS › Finetuning Approach",
+    "token_estimate": 114,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0024",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 24,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › ReAct vs Act Performance]\nReAct outperforms Act consistently Table 1 shows HotpotQA and Fever results using PaLM-540B as the base model with different prompting methods. We note that ReAct is better than Act on both tasks, demonstrating the value of reasoning to guide acting, especially for synthesizing the final answer, as shown in Figure 1 (1c-d). Fine-tuning results 3 also confirm the benefit of reasoning traces for more informed acting.\n3Of all trajectories with correct final answers, those with 7 steps on HotpotQA and 5 steps on FEVER only take up 0.84% and 1.33% respectively.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › ReAct vs Act Performance",
+    "token_estimate": 151,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0025",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 25,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › Success and Failure Modes of ReAct and CoT]\nType Definition ReAct CoT\nSuccess True positive Correct reasoning trace and facts 94% 86%\nFalse positive Hallucinated reasoning trace or facts 6% 14%\nFailure\nReasoning error Wrong reasoning trace (including failing to recover from repetitive steps) 47% 16%\nSearch result error Search return empty or does not contain useful information 23% -\nHallucination Hallucinated reasoning trace or facts 0% 56%\nLabel ambiguity Right prediction but did not match the label precisely 29% 28%\nTable 2: Types of success and failure modes of ReAct and CoT on HotpotQA, as well as their percentages in randomly selected examples studied by human.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › Success and Failure Modes of ReAct and CoT",
+    "token_estimate": 166,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0026",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 26,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › Comparison of ReAct and CoT on HotpotQA and Fever]\nReAct vs. CoT On the other hand, ReAct outperforms CoT on Fever (60.9 vs. 56.3) and slightly lags behind CoT on HotpotQA (27.4 vs. 29.4). Fever claims for SUPPORTS/REFUTES might only differ by a slight amount (see Appendix D.1), so acting to retrieve accurate and up-to-date knowledge is vital. To better understand the behavioral difference between ReAct and CoT on HotpotQA, we randomly sampled 50 trajectories with correct and incorrect answers (judged by EM) from ReAct and CoT respectively (thus 200 examples in total), and manually labeled their success and failure modes in Table 2. Some key observations are as follows:\nA) Hallucination is a serious problem for CoT, resulting in much higher false positive rate than ReAct (14% vs. 6%) in success mode, and make up its major failure mode (56%). In contrast, the problem solving trajectory of ReAct is more grounded, fact-driven, and trustworthy, thanks to the access of an external knowledge base.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › Comparison of ReAct and CoT on HotpotQA and Fever",
+    "token_estimate": 259,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0027",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 27,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › Comparison of ReAct and CoT on HotpotQA and Fever]\nB) While interleaving reasoning, action and observation steps improves ReAct’s grounded-ness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT. we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of “reasoning error” as the model fails to reason about what the proper next action to take and jump out of the loop4.\nC) For ReAct, successfully retrieving informative knowledge via search is critical. Non-informative search, which counts for 23% of the error cases, derails the model reasoning and gives it a hard time to recover and reformulate thoughts. This is perhaps an expected trade-off between factuality and flexibility, which motivates our proposed strategies of combining two methods.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › Comparison of ReAct and CoT on HotpotQA and Fever",
+    "token_estimate": 211,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0028",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 28,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › Comparison of ReAct and CoT on HotpotQA and Fever]\nWe provide examples for each success and failure modes in Appendix E.1. We also find some HotpotQA questions may contain outdated answer labels, see Figure 4 for example.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › Comparison of ReAct and CoT on HotpotQA and Fever",
+    "token_estimate": 63,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0029",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 29,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results]\nReAct + CoT-SC perform best for prompting LLMs Also shown in Table 1, the best prompting method on HotpotQA and Fever are ReAct → CoT-SC and CoT-SC → ReAct respectively. Furthermore, Figure 2 shows how different methods perform with respect to the number of CoT-SC samples used. While two ReAct + CoT-SC methods are advantageous at one task each, they both significantly and consistently outperform CoT-SC across different number of samples, reaching CoT-SC performance with 21 samples using merely 3-5 samples. These results indicate the value of properly combining model internal knowledge and external knowledge for reasoning tasks.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results",
+    "token_estimate": 169,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0030",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 30,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results]\nReAct performs best for fine-tuning Figure 3 shows the scaling effect of prompting/finetuning four methods (Standard, CoT, Act, ReAct) on HotpotQA. With PaLM-8/62B, prompting ReAct performs worst among four methods due to the difficulty to learn both reasoning and acting from in-context examples. However, when finetuned with just 3,000 examples, ReAct becomes the best method among the four, with PaLM-8B finetuned ReAct outperforming all PaLM-62B prompting methods, and PaLM-62B finetuned ReAct outperforming all 540B prompting methods. In contrast, finetuning Standard or CoT is significantly worse than finetuning ReAct or Act for both PaLM-8/62B, as the former essentially teaches models to memorize (potentially halluincated) knowledge facts, and the latter teaches models how to (reason and) act to access information from Wikipedia, a more generalizable skill for knowledge reasoning",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results",
+    "token_estimate": 243,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0031",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 31,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results]\n. As all prompting methods are still significantly far from domain-specific state-of-the-art approaches (Table 1), we believe finetuning with more human-written data might be a better way to unleash the power of ReAct.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results",
+    "token_estimate": 72,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0032",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 32,
+    "text": "[Section: 3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results]\n4We suspect that this could be due to the sub-optimal greedy decoding procedure, and future work using better decoding (e.g. beam search) might help address this issue.",
+    "section_path": "3.3 RESULTS AND OBSERVATIONS › ReAct + CoT-SC Performance and Fine-tuning Results",
+    "token_estimate": 63,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0033",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 33,
+    "text": "[Section: 4 DECISION MAKING TASKS › ALFWorld Task Description and Setup]\nALFWorld ALFWorld (Shridhar et al., 2020b) (Figure 1(2)) is a synthetic text-based game designed to align with the embodied ALFRED benchmark (Shridhar et al., 2020a). It includes 6 types of tasks in which an agent needs to achieve a high-level goal (e.g. examine paper under desklamp) by navigating and interacting with a simulated household via text actions (e.g. go to coffeetable 1, take paper 2, use desklamp 1). A task instance can have more than 50 locations and take an expert policy more than 50 steps to solve, thus challenging an agent to plan and track subgoals, as well as explore systematically (e.g. check all desks one by one for desklamp). In particular, one challenge built into ALFWorld is the need to determine likely locations for common household items (e.g. desklamps will likely be on desks, shelfs, or dressers), making this environment a good fit for LLMs to exploit their pretrained commonsense knowledge",
+    "section_path": "4 DECISION MAKING TASKS › ALFWorld Task Description and Setup",
+    "token_estimate": 249,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0034",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 34,
+    "text": "[Section: 4 DECISION MAKING TASKS › ALFWorld Task Description and Setup]\n. To prompt ReAct, we randomly annotate three trajectories from the training set for each task type, where each trajectory includes sparse thoughts that (1) decompose the goal, (2) track subgoal completion, (3) determine the next subgoal, and (4) reason via commonsense where to find an object and what to do with it. We show prompts used for ALFWorld in Appendix C.4. Following Shridhar et al. (2020b), we evaluate on 134 unseen evaluation games in a task-specific setup. For robustness, we construct 6 prompts for each task type through each permutation of 2 annotated trajectories from the 3 we annotate. Act prompts are constructed using the same trajectories, but without thoughts — since task instances are randomly chosen from the training set, it favors neither ReAct nor Act and provides a fair and controlled comparison to test the importance of sparse thoughts",
+    "section_path": "4 DECISION MAKING TASKS › ALFWorld Task Description and Setup",
+    "token_estimate": 205,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0035",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 35,
+    "text": "[Section: 4 DECISION MAKING TASKS › ALFWorld Task Description and Setup]\n. For baselines, we use BUTLER (Shridhar et al., 2020b), an imitation learning agent trained on 105 expert trajectories for each task type.",
+    "section_path": "4 DECISION MAKING TASKS › ALFWorld Task Description and Setup",
+    "token_estimate": 56,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0036",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 36,
+    "text": "[Section: 4 DECISION MAKING TASKS › WebShop Task Description and Setup]\nWebShop Can ReAct also interact with noisy real-world language environments for practical applications? We investigate WebShop (Yao et al., 2022), a recently proposed online shopping website environment with 1.18M real-world products and 12k human instructions. Unlike ALFWorld, Webshop contains a high variety of structured and unstructured texts (e.g. product titles, descriptions, and options crawled from Amazon), and requires an agent to purchase a product based on a user instruction (e.g. “I am looking for a nightstand with drawers. It should have a nickel finish, and priced lower than $140”) through web interactions (e.g. search “nightstand drawers”, choose buttons such as “color: modern-nickel-white” or “back to search”). This task is evaluated by average score (percentage of desired attributes covered by the chosen product averaged across all episodes) and success rate (percentage of episodes where the chosen product satisfies all requirements) on 500 test instructions",
+    "section_path": "4 DECISION MAKING TASKS › WebShop Task Description and Setup",
+    "token_estimate": 221,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0037",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 37,
+    "text": "[Section: 4 DECISION MAKING TASKS › WebShop Task Description and Setup]\n. We formulate Act prompts with actions to search, choose product, choose options, and buy, with ReAct prompts additionally reasoning to determine what to explore, when to buy, and what products options are relevant to the instruction. See Table 6 for an example prompt, and Table 10 for model predictions in the Appendix. We compare to an imitation learning (IL) method.",
+    "section_path": "4 DECISION MAKING TASKS › WebShop Task Description and Setup",
+    "token_estimate": 95,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0038",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 38,
+    "text": "[Section: 4 DECISION MAKING TASKS › AlfWorld and Webshop Task Performance]\nMethod Pick Clean Heat Cool Look Pick 2 All\nAct (best of 6) 88 42 74 67 72 41 45\nReAct (avg) 65 39 83 76 55 24 57\nReAct (best of 6) 92 58 96 86 78 41 71\nReAct-IM (avg) 55 59 60 55 23 24 48\nReAct-IM (best of 6) 62 68 87 57 39 33 53\nBUTLERg (best of 8) 33 26 70 76 17 12 22\nBUTLER (best of 8) 46 39 74 100 22 24 37\nTable 3: AlfWorld task-speciﬁc success rates (%). BUTLER and\nBUTLERg results are from Table 4 of Shridhar et al. (2020b). All\nmethods use greedy decoding, except that BUTLER uses beam search.\nMethod Score SR\nAct 62.3 30.1\nReAct 66.6 40.0\nIL 59.9 29.1\nIL+RL 62.4 28.7\nHuman 82.1 59.6Expert\nTable 4: Score and suc-\ncess rate (SR) on Web-\nshop. IL/IL+RL taken\nfrom Yao et al. (2022).",
+    "section_path": "4 DECISION MAKING TASKS › AlfWorld and Webshop Task Performance",
+    "token_estimate": 341,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0039",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 39,
+    "text": "[Section: 4 DECISION MAKING TASKS › Training and Results Summary]\ntrained with 1,012 human annotated trajectories, and a imitation + reinforcement learning (IL + RL)\nmethod additionally trained with 10,587 training instructions.\nResults ReAct outperforms Act on both ALFWorld (Table 3) and Webshop (Table 4). On\nALFWorld, the best ReAct trial achieves an average success rate of 71%, signiﬁcantly outperforming\nthe best Act (45%) and BUTLER (37%) trials. In fact, even the worse ReAct trial (48%) beats\nthe best trial of both methods. Moreover, the advantage of ReAct over Act is consistent across\nsix controlled trials, with relative performance gain ranging from 33% to 90% and averaging 62%.\nQualitatively, we saw that, without any thoughts at all, Act fails to correctly decompose goals\ninto smaller subgoals, or loses track of the current state of the environment. Example trajectories\ncomparing ReAct and Act can be found in Appendix D.2.1 and Appendix D.2.2.\nOn Webshop, one-shot Act prompting already performs on par with IL and IL+RL methods. With",
+    "section_path": "4 DECISION MAKING TASKS › Training and Results Summary",
+    "token_estimate": 261,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0040",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 40,
+    "text": "[Section: 4 DECISION MAKING TASKS › Training and Results Summary]\nadditional sparse reasoning, ReAct achieves signiﬁcantly better performance, with an absolute 10%\nimprovement over the previous best success rate. By checking examples, we ﬁnd that ReAct is more\nlikely to identify instruction-relevant products and options by reasoning to bridge the gap between\nnoisy observations and actions (e.g. “For ‘space-saving ottoman bench for living room’, the item\nhas options ‘39x18x18inch’ and ‘blue’ and seems good to buy.”). However, existing methods are\nstill far from the performance of expert humans (Table 4), who perform signiﬁcantly more product\nexplorations and query re-formulations that are still challenging for prompting-based methods.",
+    "section_path": "4 DECISION MAKING TASKS › Training and Results Summary",
+    "token_estimate": 172,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0041",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 41,
+    "text": "[Section: 4 DECISION MAKING TASKS › Internal Reasoning vs External Feedback]\nOn the value of internal reasoning vs. external feedback To our knowledge, ReAct is the ﬁrst\ndemonstration of combined reasoning and action using an LLM applied to an interactive environment\nwithin a closed-loop system. Perhaps the closest prior work is Inner Monologue (IM), from Huang\net al. (2022b), in which actions from an embodied agent are motivated by an eponymous “inner\nmonologue”. However, IM’s “inner monologue” is limited to observations of the environment\nstate and what needs to be completed by the agent for the goal to be satisﬁed. In contrast, the\nreasoning traces in ReAct for decision making is ﬂexible and sparse, allowing diverse reasoning\ntypes (see Section 2) to be induced for different tasks.\nTo demonstrate the differences between ReAct and IM, and to highlight the importance of internal\nreasoning vs. simple reactions to external feedback, we ran an ablation experiment using a thought",
+    "section_path": "4 DECISION MAKING TASKS › Internal Reasoning vs External Feedback",
+    "token_estimate": 224,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0042",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 42,
+    "text": "[Section: 4 DECISION MAKING TASKS › Internal Reasoning vs External Feedback]\npattern composed of IM-like dense external feedback. As can be seen in Table 3, ReAct substantially\noutperforms IM-style prompting (ReAct-IM) (71 vs. 53 overall success rate), with consistent\nadvantages on ﬁve out of six tasks. Qualitatively, we observed that ReAct-IM often made mistakes\nin identifying when subgoals were ﬁnished, or what the next subgoal should be, due to a lack of high-\nlevel goal decomposition. Additionally, many ReAct-IM trajectories struggled to determine where\nan item would likely be within the ALFWorld environment, due to a lack of commonsense reasoning.\nBoth shortcomings can be addressed in the ReAct paradigm. More details about ReAct-IM is in\nAppendix B.2. An example prompt for ReAct-IM can be found in Appendix C.4, and an example\ntrajectory in Appendix D.2.3.",
+    "section_path": "4 DECISION MAKING TASKS › Internal Reasoning vs External Feedback",
+    "token_estimate": 214,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0043",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 43,
+    "text": "[Section: 5 RELATED WORK › Language model for reasoning]\nLanguage model for reasoning Perhaps the most well-known work of using LLMs for reasoning is Chain-of-Thought (CoT) (Wei et al., 2022), which reveals the ability of LLMs to formulate their own “thinking procedure” for problem solving. Several follow-up works have since been performed, including least-to-most prompting for solving complicated tasks (Zhou et al., 2022), zero-shot-CoT (Kojima et al., 2022), and reasoning with self-consistency (Wang et al., 2022a). Recently, (Madaan & Yazdanbakhsh, 2022) systematically studied the formulation and structure of CoT, and observed that the presence of symbols, patterns and texts is crucial to the effectiveness of CoT. Other work has also been extended to more sophisticated reasoning architecture beyond simple prompting. For example Selection-Inference (Creswell et al., 2022) divides the reasoning process into two steps of “selection” and “inference”",
+    "section_path": "5 RELATED WORK › Language model for reasoning",
+    "token_estimate": 222,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0044",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 44,
+    "text": "[Section: 5 RELATED WORK › Language model for reasoning]\n. STaR (Zelikman et al., 2022) bootstraps the reasoning process by ﬁnetuning the model on correct rationales generated by the model itself. Faithful reasoning (Creswell & Shanahan, 2022) decomposes multi-step reasoning into three steps, each performed by a dedicated LM respectively. Similar approaches like Scratchpad (Nye et al., 2021), which ﬁnetunes a LM on intermediate computation steps, also demonstrate improvement on multi-step computation problems. In contrast to these methods, ReAct performs more than just isolated, ﬁxed reasoning, and integrates model actions and their corresponding observations into a coherent stream of inputs for the model to reason more accurately and tackle tasks beyond reasoning (e.g. interactive decision making).",
+    "section_path": "5 RELATED WORK › Language model for reasoning",
+    "token_estimate": 173,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0045",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 45,
+    "text": "[Section: 5 RELATED WORK › Language model for decision making]\nLanguage model for decision making The strong capability of LLMs has enabled them to perform tasks beyond language generation, and it is becoming more popular to take advantage of LLMs as a policy model for decision making, especially in interactive environments. WebGPT (Nakano et al., 2021) uses an LM to interact with web browsers, navigate through web pages, and infer answers to complicated questions from ELI5 (Fan et al., 2019). In comparison to ReAct, WebGPT does not explicitly model the thinking and reasoning procedure, instead rely on expensive human feedback for reinforcement learning. In conversation modeling, chatbots like BlenderBot (Shuster et al., 2022b) and Sparrow (Glaese et al., 2022) and task-oriented dialogue systems like SimpleTOD (Hosseini-Asl et al., 2020) also train LMs to make decision about API calls",
+    "section_path": "5 RELATED WORK › Language model for decision making",
+    "token_estimate": 206,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0046",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 46,
+    "text": "[Section: 5 RELATED WORK › Language model for decision making]\n. Unlike ReAct, they do not explicitly consider the reasoning procedure either, and also relies on expensive datasets and human feedback collections for policy learning. In contrast, ReAct learns a policy in a much cheaper way, since the decision making process only requires language description of the reasoning procedure.6 LLMS have also been increasingly employed in interactive and embodied environments for planning and decision making. Perhaps most relevant to ReAct in this respect are SayCan (Ahn et al., 2022) and Inner Monologue (Huang et al., 2022b), which use LLMs for robotic action planning and decision making. In SayCan, LLMs were prompted to directly predict possible actions a robot can take, which is then reranked by an affordance model grounded on the visual environments for ﬁnal prediction. Inner Monologue made further improvements by adding the eponymous “inner monologue\", which is implemented as injected feedback from the environment",
+    "section_path": "5 RELATED WORK › Language model for decision making",
+    "token_estimate": 206,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0047",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 47,
+    "text": "[Section: 5 RELATED WORK › Language model for decision making]\n. To our knowledge, Inner Monologue is the ﬁrst work that demonstrates such a closed-loop system, which ReAct builds on. However, we argue that Inner Monologue does not truly comprise of inner thoughts — this is elaborated in Section 4. We also note that leveraging language as semantically-rich inputs in the process of interactive decision making has been shown to be successful under other settings (Abramson et al., 2020; Karamcheti et al., 2021; Huang et al., 2022a; Li et al., 2022). It is becoming more evident that with the help of LLMs, language as a fundamental cognitive mechanism will play a critical role in interaction and decision making. What is more, progress in LLMs has also inspired the development of versatile and generalist agents like Reed et al. (2022).",
+    "section_path": "5 RELATED WORK › Language model for decision making",
+    "token_estimate": 193,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0048",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 48,
+    "text": "[Section: 6 CONCLUSION › Conclusion and Future Work]\nWe have proposed ReAct – a simple yet effective method for synergizing reasoning and acting in large language models. Through a diverse set of experiments on multi-hop question-answering, fact checking, and interactive decision-making tasks, we show that ReAct leads to superior performance with interpretable decision traces. Despite the simplicity of our method, complex tasks with large action spaces require more demonstrations to learn well, which unfortunately can easily go beyond the input length limit of in-context learning. We explore the fine-tuning approach on HotpotQA with initial promising results, but learning from more high-quality human annotations will be the desiderata to further improve the performance. Scaling up ReAct with multi-task training and combining it with complementary paradigms like reinforcement learning could result in stronger agents that further unlock the potential of LLMs for more applications.",
+    "section_path": "6 CONCLUSION › Conclusion and Future Work",
+    "token_estimate": 182,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0049",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 49,
+    "text": "[Section: 6 CONCLUSION › Acknowledgments]\nWe thank the support and feedback of many people from Google Brain team and Princeton NLP Group. This work was supported in part by the National Science Foundation under Grant No. 2107048. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.",
+    "section_path": "6 CONCLUSION › Acknowledgments",
+    "token_estimate": 84,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0050",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 50,
+    "text": "[Section: 6 CONCLUSION › Reproducibility Statement]\nOur main experiments are done on PaLM (Chowdhery et al., 2022), which is not an openly accessible model yet. To increase reproducibility, we have included all used prompts in Appendix C, additional experiments using GPT-3 (Brown et al., 2020) in Appendix A.1, and associated GPT-3 ReAct prompting code at https://anonymous.4open.science/r/ReAct-2268/.",
+    "section_path": "6 CONCLUSION › Reproducibility Statement",
+    "token_estimate": 108,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0051",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 51,
+    "text": "[Section: 6 CONCLUSION › Ethics Statement]\nReAct prompts large language models to generate more human interpretable, diagnosable, and controllable task-solving trajectories than previous methods. However, hooking up a large language model with an action space to interact with external environments (e.g. the web, physical environments) has potential dangers, e.g. looking up inappropriate or private information, or taking harmful actions in an environment. Our experiments minimize such risks by limiting the interactions to specific websites (Wikipedia or WebShop) that are free of private information, without any dangerous actions in the action space design (i.e. models cannot really buy products on WebShop the research benchmark, or edit Wikipedia). We believe researchers should be aware of such risks before designing more extensive experiments in the future.",
+    "section_path": "6 CONCLUSION › Ethics Statement",
+    "token_estimate": 161,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0052",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 52,
+    "text": "[Section: 6 CONCLUSION › References]\nPublished as a conference paper at ICLR 2023\nAakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, et al. Palm: Scaling language modeling with pathways. arXiv preprint arXiv:2204.02311, 2022.\nAntonia Creswell and Murray Shanahan. Faithful reasoning using large language models, 2022. URL https://arxiv.org/abs/2208.14271.\nAntonia Creswell, Murray Shanahan, and Irina Higgins. Selection-inference: Exploiting large language models for interpretable logical reasoning, 2022. URL https://arxiv.org/abs/2205.09712.\nAngela Fan, Yacine Jernite, Ethan Perez, David Grangier, Jason Weston, and Michael Auli. ELI5: Long form question answering. In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, pp. 3558–3567, Florence, Italy, July 2019. Association for Computational Linguistics. doi: 10.18653/v1/P19-1346. URL https://aclanthology.org/P19-1346.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 290,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0053",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 53,
+    "text": "[Section: 6 CONCLUSION › References]\nCharles Fernyhough. Vygotsky, luria, and the social brain. Self and social regulation: Social interaction and the development of social understanding and executive functions, pp. 56–79, 2010.\nAmelia Glaese, Nat McAleese, Maja Trebacz, John Aslanides, Vlad Firoiu, Timo Ewalds, Maribeth Rauh, Laura Weidinger, Martin Chadwick, Phoebe Thacker, Lucy Campbell-Gillingham, Jonathan Uesato, Po-Sen Huang, Ramona Comanescu, Fan Yang, Abigail See, Sumanth Dathathri, Rory Greig, Charlie Chen, Doug Fritz, Jaume Sanchez Elias, Richard Green, Soˇna Mokrá, Nicholas Fernando, Boxi Wu, Rachel Foley, Susannah Young, Iason Gabriel, William Isaac, John Mellor, Demis Hassabis, Koray Kavukcuoglu, Lisa Anne Hendricks, and Geoffrey Irving. Improving alignment of dialogue agents via targeted human judgements, 2022. URL https://storage.googleapis.com/deepmind-media/DeepMind.com/Authors-Notes/sparrow/sparrow-final.pdf.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 266,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0054",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 54,
+    "text": "[Section: 6 CONCLUSION › References]\nEhsan Hosseini-Asl, Bryan McCann, Chien-Sheng Wu, Semih Yavuz, and Richard Socher. A simple language model for task-oriented dialogue. Advances in Neural Information Processing Systems, 33:20179–20191, 2020.\nWenlong Huang, Pieter Abbeel, Deepak Pathak, and Igor Mordatch. Language models as zero-shot planners: Extracting actionable knowledge for embodied agents. arXiv preprint arXiv:2201.07207, 2022a.\nWenlong Huang, Fei Xia, Ted Xiao, Harris Chan, Jacky Liang, Pete Florence, Andy Zeng, Jonathan Tompson, Igor Mordatch, Yevgen Chebotar, et al. Inner monologue: Embodied reasoning through planning with language models. arXiv preprint arXiv:2207.05608, 2022b.\nSiddharth Karamcheti, Megha Srivastava, Percy Liang, and Dorsa Sadigh. Lila: Language-informed latent actions. In CoRL, pp. 1379–1390, 2021. URL https://proceedings.mlr.press/v164/karamcheti22a.html.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 278,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0055",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 55,
+    "text": "[Section: 6 CONCLUSION › References]\nTakeshi Kojima, Shixiang Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke Iwasawa. Large language models are zero-shot reasoners. arXiv preprint arXiv:2205.11916, 2022.\nAngeliki Lazaridou, Elena Gribovskaya, Wojciech Stokowiec, and Nikolai Grigorev. Internet-augmented language models through few-shot prompting for open-domain question answering. arXiv preprint arXiv:2203.05115, 2022.\nPatrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al. Retrieval-augmented generation for knowledge-intensive nlp tasks. Advances in Neural Information Processing Systems, 33:9459–9474, 2020.\nShuang Li, Xavier Puig, Chris Paxton, Yilun Du, Clinton Wang, Linxi Fan, Tao Chen, De-An Huang, Ekin Akyürek, Anima Anandkumar, Jacob Andreas, Igor Mordatch, Antonio Torralba, and Yuke Zhu. Pre-trained language models for interactive decision-making, 2022. URL https://arxiv.org/abs/2202.01771.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 310,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0056",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 56,
+    "text": "[Section: 6 CONCLUSION › References]\nPublished as a conference paper at ICLR 2023\nAleksandr Romanovich Luria. Ls vygotsky and the problem of localization of functions. Neuropsy-chologia, 3(4):387–392, 1965.\nAman Madaan and Amir Yazdanbakhsh. Text and patterns: For effective chain of thought, it takes two to tango, 2022. URL https://arxiv.org/abs/2209.07686.\nVincent Micheli and François Fleuret. Language models are few-shot butlers. arXiv preprint arXiv:2104.07972, 2021.\nReiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu, Long Ouyang, Christina Kim, Christopher Hesse, Shantanu Jain, Vineet Kosaraju, William Saunders, Xu Jiang, Karl Cobbe, Tyna Eloundou, Gretchen Krueger, Kevin Button, Matthew Knight, Benjamin Chess, and John Schulman. Webgpt: Browser-assisted question-answering with human feedback, 2021. URL https://arxiv.org/abs/2112.09332.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 261,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0057",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 57,
+    "text": "[Section: 6 CONCLUSION › References]\nMaxwell Nye, Anders Johan Andreassen, Guy Gur-Ari, Henryk Michalewski, Jacob Austin, David Bieber, David Dohan, Aitor Lewkowycz, Maarten Bosma, David Luan, Charles Sutton, and Augustus Odena. Show your work: Scratchpads for intermediate computation with language models, 2021. URL https://arxiv.org/abs/2112.00114.\nScott Reed, Konrad Zolna, Emilio Parisotto, Sergio Gomez Colmenarejo, Alexander Novikov, Gabriel Barth-Maron, Mai Gimenez, Yury Sulsky, Jackie Kay, Jost Tobias Springenberg, Tom Eccles, Jake Bruce, Ali Razavi, Ashley Edwards, Nicolas Heess, Yutian Chen, Raia Hadsell, Oriol Vinyals, Mahyar Bordbar, and Nando de Freitas. A generalist agent, 2022. URL https://arxiv.org/abs/2205.06175.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 221,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0058",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 58,
+    "text": "[Section: 6 CONCLUSION › References]\nMohit Shridhar, Jesse Thomason, Daniel Gordon, Yonatan Bisk, Winson Han, Roozbeh Mottaghi, Luke Zettlemoyer, and Dieter Fox. Alfred: A benchmark for interpreting grounded instructions for everyday tasks. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 10740–10749, 2020a.\nMohit Shridhar, Xingdi Yuan, Marc-Alexandre Côté, Yonatan Bisk, Adam Trischler, and Matthew Hausknecht. Alfworld: Aligning text and embodied environments for interactive learning. arXiv preprint arXiv:2010.03768, 2020b.\nKurt Shuster, Mojtaba Komeili, Leonard Adolphs, Stephen Roller, Arthur Szlam, and Jason Weston. Language models that seek for knowledge: Modular search & generation for dialogue and prompt completion. arXiv preprint arXiv:2203.13224, 2022a.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 228,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0059",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 59,
+    "text": "[Section: 6 CONCLUSION › References]\nKurt Shuster, Jing Xu, Mojtaba Komeili, Da Ju, Eric Michael Smith, Stephen Roller, Megan Ung, Moya Chen, Kushal Arora, Joshua Lane, Morteza Behrooz, William Ngan, Spencer Poff, Naman Goyal, Arthur Szlam, Y-Lan Boureau, Melanie Kambadur, and Jason Weston. Blenderbot 3: a deployed conversational agent that continually learns to responsibly engage, 2022b. URL https://arxiv.org/abs/2208.03188.\nJames Thorne, Andreas Vlachos, Christos Christodoulopoulos, and Arpit Mittal. Fever: a large-scale dataset for fact extraction and veriﬁcation. arXiv preprint arXiv:1803.05355, 2018.\nLev S Vygotsky. Thinking and speech. The collected works of LS Vygotsky, 1:39–285, 1987.\nXuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang, Aakanksha Chowdh-ery, and Denny Zhou. Self-consistency improves chain of thought reasoning in language models, 2022a. URL https://arxiv.org/abs/2203.11171.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 290,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0060",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 60,
+    "text": "[Section: 6 CONCLUSION › References]\nXuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, and Denny Zhou. Rationale-augmented ensembles in language models. arXiv preprint arXiv:2207.00747, 2022b.\nJason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed Chi, Quoc Le, and Denny Zhou. Chain of thought prompting elicits reasoning in large language models. arXiv preprint arXiv:2201.11903, 2022.\nZhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W Cohen, Ruslan Salakhutdinov, and Christopher D Manning. Hotpotqa: A dataset for diverse, explainable multi-hop question answering. arXiv preprint arXiv:1809.09600, 2018.\n12",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 199,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0061",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 61,
+    "text": "[Section: 6 CONCLUSION › References]\nPublished as a conference paper at ICLR 2023\nShunyu Yao, Rohan Rao, Matthew Hausknecht, and Karthik Narasimhan. Keep CALM and explore: Language models for action generation in text-based games. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 8736–8754, Online, Novem-ber 2020. Association for Computational Linguistics. doi: 10.18653/v1/2020.emnlp-main.704. URL https://aclanthology.org/2020.emnlp-main.704.\nShunyu Yao, Howard Chen, John Yang, and Karthik Narasimhan. Webshop: Towards scalable real-world web interaction with grounded language agents. arXiv preprint arXiv:2207.01206, 2022.\nEric Zelikman, Yuhuai Wu, Jesse Mu, and Noah D. Goodman. Star: Bootstrapping reasoning with reasoning, 2022. URL https://arxiv.org/abs/2203.14465.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 245,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0062",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 62,
+    "text": "[Section: 6 CONCLUSION › References]\nDenny Zhou, Nathanael Schärli, Le Hou, Jason Wei, Nathan Scales, Xuezhi Wang, Dale Schuurmans, Olivier Bousquet, Quoc Le, and Ed Chi. Least-to-most prompting enables complex reasoning in large language models, 2022. URL https://arxiv.org/abs/2205.10625.\nYunchang Zhu, Liang Pang, Yanyan Lan, Huawei Shen, and Xueqi Cheng. Adaptive information seeking for open-domain question answering. arXiv preprint arXiv:2109.06747, 2021.\n13",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 137,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0063",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 63,
+    "text": "[Section: 6 CONCLUSION › A.1 GPT-3 Experiments]\nWe run additional GPT-3 (Brown et al., 2020) experiments to confirm ReAct prompting performance is general across different large language models. As shown in Table 5, GPT-3 (text-davinci-002, greedy decoding) consistently outperforms PaLM-540B on HotpotQA and ALFWorld, possibly because it is finetuned with human instruction following. This indicates ReAct prompting is effective across different large language models on different tasks. The code for these experiments are at https://react-lm.github.io/.",
+    "section_path": "6 CONCLUSION › A.1 GPT-3 Experiments",
+    "token_estimate": 132,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0064",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 64,
+    "text": "[Section: 6 CONCLUSION › A.2 ReAct Obtains Up-to-Date Knowledge on HotpotQA]\nDuring trajectory inspection, we also find that sometimes ReAct does not agree with dataset labels as the labels themselves could be outdated. For example, as shown in Figure 4, the question asks about the size of a hotel, which increased from the HotpotQA construction time. While Standard and CoT give wrong answers due to hallucination, Act fails despite the access of real-world web interaction, due to a lack of reasoning to guide how to interact with the Internet for QA. Only ReAct is able to retrieve up-to-date information from the Internet and provide a reasonable answer. Therefore, better incorporation of reasoning abilities might benefit recent Internet-augmented language models (Nakano et al., 2021; Lazaridou et al., 2022; Shuster et al., 2022a) for up-to-date task solving.",
+    "section_path": "6 CONCLUSION › A.2 ReAct Obtains Up-to-Date Knowledge on HotpotQA",
+    "token_estimate": 195,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0065",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 65,
+    "text": "[Section: 6 CONCLUSION › A.3 Human-in-the-Loop Behavior Correction on ALFWorld]\nWe also explore human-in-the-loop interaction with ReAct, to allow a human to inspect and edit ReAct’s reasoning traces. Figure 5 shows that by simply removing a hallucinating sentence in Act 17 and adding some hints in Act 23, ReAct can be made to change its behavior drastically to align with these human thought edits and succeed in the task. From a human perspective, solving such a task becomes significantly easier, from typing tens of actions to only editing a couple of thoughts, which enables new forms of human-machine collaboration. We note that such a policy edit on-the-go",
+    "section_path": "6 CONCLUSION › A.3 Human-in-the-Loop Behavior Correction on ALFWorld",
+    "token_estimate": 142,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0066",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 66,
+    "text": "[Section: 6 CONCLUSION › Human-in-the-loop behavior correction example]\nFigure 5: A human-in-the-loop behavior correction example with ReAct in AlfWorld. (a) ReAct trajectory fails due to a hallucinating thought (Act 17). (b) By a human simply editing two thoughts (Act 17, 23), the ReAct trajectory produces desirable reasoning traces and actions and succeeds. is difficult for Act and previous RL methods, as a human cannot change the model parameters, and changing a few actions might not edit the rest of the model behavior. This paradigm is also more than human dialogue to update the goal or subgoal as in Huang et al. (2022b) — while editing ReAct thoughts can do these, it can also modify the model’s internal belief, reasoning styles, or anything the flexible thought space supports, for better task solving. We believe this is an exciting direction for human alignment and leave more systematic study as future work.",
+    "section_path": "6 CONCLUSION › Human-in-the-loop behavior correction example",
+    "token_estimate": 198,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0067",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 67,
+    "text": "[Section: 6 CONCLUSION › Experiment details: HotpotQA finetuning]\nB EXPERIMENT DETAILS B.1 HOTPOTQA FINETUNING DETAILS For all finetuning we use a batch size of 64. On PaLM-8B, we finetune ReAct and Act methods for 4,000 steps and Standard and CoT methods for 2,000 steps. On PaLM-62B, we finetune ReAct and Act methods for 4,000 steps and Standard and CoT methods for 1,000 steps. We find ReAct and Act methods generally benefit from more training steps (and more training data), while Standard and CoT methods degrade soon after finetuning.",
+    "section_path": "6 CONCLUSION › Experiment details: HotpotQA finetuning",
+    "token_estimate": 150,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0068",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 68,
+    "text": "[Section: 6 CONCLUSION › Experiment details: AlfWorld IM-style details]\nB.2 ALFWORLD IM-STYLE DETAILS For the IM-style ablation, the same expert trajectories used in ReAct are reannotated with dense external feedback thoughts within these trajectories, that limit ReAct-IM to only think about (1) decomposing the current goal and (2) the current subgoal that needs to be completed. In particular, ReAct-IM lacks thoughts that (1) determine when a subgoal is completed (2) determine what the next subgoal should be (3) inducing the LLM to refer to its internal pretraining knowledge to identify where items can be within the environment.",
+    "section_path": "6 CONCLUSION › Experiment details: AlfWorld IM-style details",
+    "token_estimate": 143,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0069",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 69,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Original Examples]\nQuestion What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?\nAnswer 1,800 to 7,000 ft\nQuestion Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?\nAnswer Richard Nixon\nQuestion Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?\nAnswer The Saimaa Gesture\nQuestion What profession does Nicholas Ray and Elia Kazan have in common?\nAnswer director, screenwriter, actor\nQuestion Which magazine was started first Arthur’s Magazine or First for Women?\nAnswer Arthur’s Magazine\nQuestion Were Pavel Urysohn and Leonid Levin known for the same type of work?\nAnswer Yes",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Original Examples",
+    "token_estimate": 175,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0070",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 70,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Act Example - Colorado Orogeny]\nQuestion What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?\nAction 1 Search[Colorado orogeny]\nObservation 1 The Colorado orogeny was an episode of mountain building (an orogeny) in Colorado and surrounding areas.\nAction 2 Lookup[eastern sector]\nObservation 2 (Result 1 / 1) The eastern sector extends into the High Plains and is called the Central Plains orogeny.\nAction 3 Search[High Plains]\nObservation 3 High Plains refers to one of two distinct land regions:\nAction 4 Search[High Plains (United States)]\nObservation 4 The High Plains are a subregion of the Great Plains. From east to west, the High Plains rise in elevation from around 1,800 to 7,000 ft (550 to 2,130 m).[3]\nAction 5 Finish[1,800 to 7,000 ft]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Act Example - Colorado Orogeny",
+    "token_estimate": 218,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0071",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 71,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Act Example - Milhouse Naming]\nQuestion Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?\nAction 1 Search[Milhouse]\nObservation 1 Milhouse Mussolini Van Houten is a recurring character in the Fox animated television series The Simpsons voiced by Pamela Hayden and created by Matt Groening.\nAction 2 Lookup[named after]\nObservation 2 (Result 1 / 1) Milhouse was named after U.S. president Richard Nixon, whose middle name was Milhous.\nAction 3 Finish[Richard Nixon]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Act Example - Milhouse Naming",
+    "token_estimate": 143,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0072",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 72,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Act Example - Documentary Comparison]\nQuestion Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?\nAction 1 Search[Adam Clayton Powell]\nObservation 1 Could not find [Adam Clayton Powell]. Similar: [’Adam Clayton Powell III’, ’Seventh Avenue (Manhattan)’, ’Adam Clayton Powell Jr. State Office Building’, ’Isabel Washington Powell’, ’Adam Powell’, ’Adam Clayton Powell (film)’, ’Giancarlo Esposito’].\nAction 2 Search[Adam Clayton Powell (film)]\nObservation 2 Adam Clayton Powell is a 1989 American documentary film directed by Richard Kilberg. The film is about the rise and fall of influential African-American politician Adam Clayton Powell Jr.[3][4] It was later aired as part of the PBS series The American Experience.\nAction 3 Finish[The Saimaa Gesture]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Act Example - Documentary Comparison",
+    "token_estimate": 194,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0073",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 73,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Act Example - Common Profession]\nQuestion What profession does Nicholas Ray and Elia Kazan have in common?\nAction 1 Search[Nicholas Ray]\nObservation 1 Nicholas Ray (born Raymond Nicholas Kienzle Jr., August 7, 1911 - June 16, 1979) was an American film director, screenwriter, and actor best known for the 1955 film Rebel Without a Cause.\nAction 2 Search[Elia Kazan]\nObservation 2 Elia Kazan was an American film and theatre director, producer, screenwriter and actor.",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Act Example - Common Profession",
+    "token_estimate": 132,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0074",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 74,
+    "text": "[Section: 6 CONCLUSION › Conclusion]\nPublished as a conference paper at ICLR 2023\nHotpot QA Prompts – Continued from previous page\nAction 3 Finish[director, screenwriter, actor]\nQuestion Which magazine was started first Arthur’s Magazine or First for Women?\nAction 1 Search[Arthur’s Magazine]\nObservation 1 Arthur’s Magazine (1844-1846) was an American literary periodical published in Philadelphia in the 19th century.\nAction 2 Search[First for Women]\nObservation 2 First for Women is a woman’s magazine published by Bauer Media Group in the USA.[1] The magazine was started in 1989.\nAction 3 Finish[Arthur’s Magazine]\nQuestion Were Pavel Urysohn and Leonid Levin known for the same type of work?\nAction 1 Search[Pavel Urysohn]\nObservation 1 Pavel Samuilovich Urysohn (February 3, 1898 - August 17, 1924) was a Soviet mathematician who is best known for his contributions in dimension theory.\nAction 2 Search[Leonid Levin]\nObservation 2 Leonid Anatolievich Levin is a Soviet-American mathematician and computer scientist.",
+    "section_path": "6 CONCLUSION › Conclusion",
+    "token_estimate": 253,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0075",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 75,
+    "text": "[Section: 6 CONCLUSION › Conclusion]\nAction 3 Finish[yes]\nCoT\nQuestion What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?\nThought Let’s think step by step. The eastern sector of Colorado orogeny extends into the High Plains. High Plains rise in elevation from around 1,800 to 7,000 ft, so the answer is 1,800 to 7,000 ft.\nAnswer 1,800 to 7,000 ft\nQuestion Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?\nThought Let’s think step by step. Milhouse was named after U.S. president Richard Nixon, so the answer is Richard Nixon.\nAnswer Richard Nixon\nQuestion Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?\nThought Let’s think step by step. Adam Clayton Powell (film) is a documentary about an African-American politician, not Finnish rock groups. So the documentary about Finnish rock groups must instead be The Saimaa Gesture.\nAnswer The Saimaa Gesture",
+    "section_path": "6 CONCLUSION › Conclusion",
+    "token_estimate": 241,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0076",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 76,
+    "text": "[Section: 6 CONCLUSION › Conclusion]\nQuestion What profession does Nicholas Ray and Elia Kazan have in common?\nThought Let’s think step by step. Professions of Nicholas Ray are director, screenwriter, and actor. Professions of Elia Kazan are director, producer, screenwriter, and actor. So profession Nicholas Ray and Elia Kazan have in common is director, screenwriter, and actor.\nAnswer director, screenwriter, actor\nQuestion Which magazine was started first Arthur’s Magazine or First for Women?\nThought Let’s think step by step. Arthur’s Magazine was started in 1844. First for Women was started in 1989. 1844 (Arthur’s Magazine) < 1989 (First for Women), so Arthur’s Magazine was started first.\nAnswer Arthur’s Magazine\nQuestion Were Pavel Urysohn and Leonid Levin known for the same type of work?\nThought Let’s think step by step. Pavel Urysohn is a mathematician. Leonid Levin is a mathematician and computer scientist. So Pavel Urysohn and Leonid Levin have the same type of work.\nAnswer Yes\nReAct",
+    "section_path": "6 CONCLUSION › Conclusion",
+    "token_estimate": 236,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0077",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 77,
+    "text": "[Section: 6 CONCLUSION › Conclusion]\nQuestion What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?\nThought 1 I need to search Colorado orogeny, find the area that the eastern sector of the Colorado orogeny extends into, then find the elevation range of the area.\nAction 1 Search[Colorado orogeny]\nObservation 1 The Colorado orogeny was an episode of mountain building (an orogeny) in Colorado and surrounding areas.\nThought 2 It does not mention the eastern sector. So I need to look up eastern sector.\nAction 2 Lookup[eastern sector]\nObservation 2 (Result 1 / 1) The eastern sector extends into the High Plains and is called the Central Plains orogeny.\nThought 3 The eastern sector of Colorado orogeny extends into the High Plains. So I need to search High Plains and find its elevation range.\nAction 3 Search[High Plains]\nObservation 3 High Plains refers to one of two distinct land regions\nThought 4 I need to instead search High Plains (United States).",
+    "section_path": "6 CONCLUSION › Conclusion",
+    "token_estimate": 232,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0078",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 78,
+    "text": "[Section: 6 CONCLUSION › Conclusion]\nAction 4 Search[High Plains (United States)]\nContinued on next page\n17",
+    "section_path": "6 CONCLUSION › Conclusion",
+    "token_estimate": 28,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0079",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 79,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Examples]\nObservation 4 The High Plains are a subregion of the Great Plains. From east to west, the High Plains rise in elevation from around 1,800 to 7,000 ft (550 to 2,130 m).[3]\nThought 5 High Plains rise in elevation from around 1,800 to 7,000 ft, so the answer is 1,800 to 7,000 ft.\nAction 5 Finish[1,800 to 7,000 ft]\nQuestion Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?\nThought 1 The question simplifies to \"The Simpsons\" character Milhouse is named after who. I only need to search Milhouse and find who it is named after.\nAction 1 Search[Milhouse]\nObservation 1 Milhouse Mussolini Van Houten is a recurring character in the Fox animated television series The Simpsons voiced by Pamela Hayden and created by Matt Groening.\nThought 2 The paragraph does not tell who Milhouse is named after, maybe I can look up \"named after\".\nAction 2 Lookup[named after]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Examples",
+    "token_estimate": 258,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0080",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 80,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Examples]\nObservation 2 (Result 1 / 1) Milhouse was named after U.S. president Richard Nixon, whose middle name was Milhous.\nThought 3 Milhouse was named after U.S. president Richard Nixon, so the answer is Richard Nixon.\nAction 3 Finish[Richard Nixon]\nQuestion Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?\nThought 1 I need to search Adam Clayton Powell and The Saimaa Gesture, and find which documentary is about Finnish rock groups.\nAction 1 Search[Adam Clayton Powell]\nObservation 1 Could not find [Adam Clayton Powell]. Similar: [’Adam Clayton Powell III’, ’Seventh Avenue (Manhattan)’, ’Adam Clayton Powell Jr. State Office Building’, ’Isabel Washington Powell’, ’Adam Powell’, ’Adam Clayton Powell (film)’, ’Giancarlo Esposito’].\nThought 2 To find the documentary, I can search Adam Clayton Powell (film).\nAction 2 Search[Adam Clayton Powell (film)]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Examples",
+    "token_estimate": 228,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0081",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 81,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Examples]\nObservation 2 Adam Clayton Powell is a 1989 American documentary film directed by Richard Kilberg. The film is about the rise and fall of influential African-American politician Adam Clayton Powell Jr.[3][4] It was later aired as part of the PBS series The American Experience.\nThought 3 Adam Clayton Powell (film) is a documentary about an African-American politician, not Finnish rock groups. So the documentary about Finnish rock groups must instead be The Saimaa Gesture.\nAction 3 Finish[The Saimaa Gesture]\nQuestion What profession does Nicholas Ray and Elia Kazan have in common?\nThought 1 I need to search Nicholas Ray and Elia Kazan, find their professions, then find the profession they have in common.\nAction 1 Search[Nicholas Ray]\nObservation 1 Nicholas Ray (born Raymond Nicholas Kienzle Jr., August 7, 1911 - June 16, 1979) was an American film director, screenwriter, and actor best known for the 1955 film Rebel Without a Cause.",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Examples",
+    "token_estimate": 230,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0082",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 82,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Examples]\nThought 2 Professions of Nicholas Ray are director, screenwriter, and actor. I need to search Elia Kazan next and find his professions.\nAction 2 Search[Elia Kazan]\nObservation 2 Elia Kazan was an American film and theatre director, producer, screenwriter and actor.\nThought 3 Professions of Elia Kazan are director, producer, screenwriter, and actor. So profession Nicholas Ray and Elia Kazan have in common is director, screenwriter, and actor.\nAction 3 Finish[director, screenwriter, actor]\nQuestion Which magazine was started first Arthur’s Magazine or First for Women?\nThought 1 I need to search Arthur’s Magazine and First for Women, and find which was started first.\nAction 1 Search[Arthur’s Magazine]\nObservation 1 Arthur’s Magazine (1844-1846) was an American literary periodical published in Philadelphia in the 19th century.\nThought 2 Arthur’s Magazine was started in 1844. I need to search First for Women next.\nAction 2 Search[First for Women]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Examples",
+    "token_estimate": 239,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0083",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 83,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Examples]\nObservation 2 First for Women is a woman’s magazine published by Bauer Media Group in the USA.[1] The magazine was started in 1989.\nThought 3 First for Women was started in 1989. 1844 (Arthur’s Magazine) < 1989 (First for Women), so Arthur’s Magazine was started first.\nAction 3 Finish[Arthur’s Magazine]\nQuestion Were Pavel Urysohn and Leonid Levin known for the same type of work?\nThought 1 I need to search Pavel Urysohn and Leonid Levin, find their types of work, then find if they are the same.\nAction 1 Search[Pavel Urysohn]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Examples",
+    "token_estimate": 155,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0084",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 84,
+    "text": "[Section: 6 CONCLUSION › Hotpot QA Prompts Examples Continued]\nObservation 1 Pavel Samuilovich Urysohn (February 3, 1898 - August 17, 1924) was a Soviet mathematician who is best known for his contributions in dimension theory.\nThought 2 Pavel Urysohn is a mathematician. I need to search Leonid Levin next and find its type of work.\nAction 2 Search[Leonid Levin]\nObservation 2 Leonid Anatolievich Levin is a Soviet-American mathematician and computer scientist.\nThought 3 Leonid Levin is a mathematician and computer scientist. So Pavel Urysohn and Leonid Levin have the same type of work.\nAction 3 Finish[yes]",
+    "section_path": "6 CONCLUSION › Hotpot QA Prompts Examples Continued",
+    "token_estimate": 157,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0085",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 85,
+    "text": "[Section: 6 CONCLUSION › FEVER Prompts and Claims]\nOriginal Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.\nClaim Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.\nAnswer SUPPORTS\nClaim Stranger Things is set in Bloomington, Indiana.\nAnswer REFUTES\nClaim Beautiful reached number two on the Billboard Hot 100 in 2003.\nAnswer NOT ENOUGH INFO",
+    "section_path": "6 CONCLUSION › FEVER Prompts and Claims",
+    "token_estimate": 94,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0086",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 86,
+    "text": "[Section: 6 CONCLUSION › Claim: Nikolaj Coster-Waldau and Fox Broadcasting Company]\nAct Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.\nClaim Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.\nAction2 Search[Nikolaj Coster-Waldau]",
+    "section_path": "6 CONCLUSION › Claim: Nikolaj Coster-Waldau and Fox Broadcasting Company",
+    "token_estimate": 74,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0087",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 87,
+    "text": "[Section: 6 CONCLUSION › Claim: Nikolaj Coster-Waldau and Fox Broadcasting Company]\nObservation 1 Nikolaj William Coster-Waldau (born 27 July 1970) is a Danish actor and producer. He graduated from the Danish National School of Performing Arts in Copenhagen in 1993,[1] and had his breakthrough role in Denmark with the film Nightwatch (1994). He played Jaime Lannister in the HBO fantasy drama series Game of Thrones, for which he received two Primetime Emmy Award nominations for Outstanding Supporting Actor in a Drama Series.. Coster-Waldau has appeared in numerous films in his native Denmark and Scandinavia, including Headhunters (2011) and A Thousand Times Good Night (2013). In the U.S, his debut film role was in the war film Black Hawk Down (2001), playing Medal of Honor recipient Gary Gordon.[2] He then played a detective in the short-lived Fox television series New Amsterdam (2008), and appeared in the 2009 Fox television film Virtuality, originally intended as a pilot.\nAction 2 Finish[SUPPORTS]",
+    "section_path": "6 CONCLUSION › Claim: Nikolaj Coster-Waldau and Fox Broadcasting Company",
+    "token_estimate": 232,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0088",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 88,
+    "text": "[Section: 6 CONCLUSION › Claim: Stranger Things Setting]\nClaim Stranger Things is set in Bloomington, Indiana.\nAction 1 Search[Stranger Things]\nObservation 1 Stranger Things is an American science fiction horror drama television series created by the Duffer Brothers. Set in the 1980s, primarily in the fictional town of Hawkins, Indiana, the series centers on a number of mysteries and supernatural events occurring around the town and their impact on an ensemble of child and adult characters.\nAction 2 Finish[REFUTES]",
+    "section_path": "6 CONCLUSION › Claim: Stranger Things Setting",
+    "token_estimate": 109,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0089",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 89,
+    "text": "[Section: 6 CONCLUSION › Claim: Beautiful Song Billboard Ranking]\nClaim Beautiful reached number two on the Billboard Hot 100 in 2003.\nAction 1 Search[Beautiful]\nObservation 1 Could not find [Beautiful]. Similar: [’Beautiful’, ’Beautiful, Beautiful’, ’A Beautiful Mind (film)’, ’Beautiful (Christina Aguilera song)’, ’Life Is Beautiful’].\nAction 2 Search[Beautiful (Christina Aguilera song)]\nObservation 2 \"Beautiful\" is a song recorded by American singer Christina Aguilera for her fourth studio album, Stripped (2002).\nAction 3 Lookup[Billboard Hot 100]\nObservation 3 (Result 1 / 3) The song peaked at number two on the Billboard Hot 100 in the United States, where it was certified Gold for 500,000 units shipped.\nAction 4 Finish[NOT ENOUGH INFO]",
+    "section_path": "6 CONCLUSION › Claim: Beautiful Song Billboard Ranking",
+    "token_estimate": 191,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0090",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 90,
+    "text": "[Section: 6 CONCLUSION › Chain of Thought and Final Answers]\nCoT Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.\nClaim Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.\nThought Nikolaj William Coster-Waldau appeared in the 2009 Fox television film Virtuality, so he has worked with the Fox Broadcasting Company.\nAnswer SUPPORTS\nClaim Stranger Things is set in Bloomington, Indiana.\nThought Stranger Things is in the fictional town of Hawkins, Indiana, not in Bloomington, Indiana.\nAnswer REFUTES",
+    "section_path": "6 CONCLUSION › Chain of Thought and Final Answers",
+    "token_estimate": 124,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0091",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 91,
+    "text": "[Section: 6 CONCLUSION › Fever Prompts Examples]\nClaim Beautiful reached number two on the Billboard Hot 100 in 2003.\nThought The song peaked at number two on the Billboard Hot 100 in the United States, but not sure if it was in 2003.\nAnswer NOT ENOUGH INFO\nReAct Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.\nClaim Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.\nThought 1 I need to search Nikolaj Coster-Waldau and find if he has worked with the Fox Broadcasting Company.\nAction 1 Search[Nikolaj Coster-Waldau]",
+    "section_path": "6 CONCLUSION › Fever Prompts Examples",
+    "token_estimate": 144,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0092",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 92,
+    "text": "[Section: 6 CONCLUSION › Fever Prompts Examples]\nObservation 1 Nikolaj William Coster-Waldau (born 27 July 1970) is a Danish actor and producer. He graduated from the Danish National School of Performing Arts in Copenhagen in 1993,[1], and had his breakthrough role in Denmark with the film Nightwatch (1994). He played Jaime Lannister in the HBO fantasy drama series Game of Thrones, for which he received two Primetime Emmy Award nominations for Outstanding Supporting Actor in a Drama Series.. Coster-Waldau has appeared in numerous films in his native Denmark and Scandinavia, including Headhunters (2011) and A Thousand Times Good Night (2013). In the U.S, his debut film role was in the war film Black Hawk Down (2001), playing Medal of Honor recipient Gary Gordon.[2] He then played a detective in the short-lived Fox television series New Amsterdam (2008), and appeared in the 2009 Fox television film Virtuality, originally intended as a pilot.",
+    "section_path": "6 CONCLUSION › Fever Prompts Examples",
+    "token_estimate": 215,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0093",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 93,
+    "text": "[Section: 6 CONCLUSION › Fever Prompts Examples]\nThought 2 Because he \"appeared in the 2009 Fox television film Virtuality\", he should have worked with the Fox Broadcasting Company.\nAction 2 Finish[SUPPORTS]",
+    "section_path": "6 CONCLUSION › Fever Prompts Examples",
+    "token_estimate": 49,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0094",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 94,
+    "text": "[Section: 6 CONCLUSION › Fever Prompts Examples Continued]\nClaim Stranger Things is set in Bloomington, Indiana.\nThought 1 I should search for Stranger Things, and see if it is set in Bloomington, Indiana.\nAction 1 Search[Stranger Things]\nObservation 1 Stranger Things is an American science fiction horror drama television series created by the Duffer Brothers. Set in the 1980s, primarily in the fictional town of Hawkins, Indiana, the series centers on a number of mysteries and supernatural events occurring around the town and their impact on an ensemble of child and adult characters.\nThought 2 The observation says that it is set in a \"fictional town of Hawkins, Indiana\", so it is not set in Bloomington.\nAction 2 Finish[REFUTES]\nClaim Beautiful reached number two on the Billboard Hot 100 in 2003.\nThought 1 I need to search the song Beautiful and find if it reached number two on the Billboard Hot 100 in 2003.\nAction 1 Search[Beautiful]",
+    "section_path": "6 CONCLUSION › Fever Prompts Examples Continued",
+    "token_estimate": 212,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0095",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 95,
+    "text": "[Section: 6 CONCLUSION › Fever Prompts Examples Continued]\nObservation 1 Could not find [Beautiful]. Similar: [’Beautiful’, ’Beautiful, Beautiful’, ’A Beautiful Mind (film)’, ’Beautiful (Christina Aguilera song)’, ’Life Is Beautiful’].\nThought 2 From suggestions, I should search \"Beautiful (Christina Aguilera song)\" to find the song.\nAction 2 Search[Beautiful (Christina Aguilera song)]\nObservation 2 \"Beautiful\" is a song recorded by American singer Christina Aguilera for her fourth studio album, Stripped (2002).\nThought 3 It does not mention Billboard, so I need to look up \"Billboard Hot 100\" to find if it reached number two on it in 2003.\nAction 3 Lookup[Billboard Hot 100]\nObservation 3 (Result 1 / 3) The song peaked at number two on the Billboard Hot 100 in the United States, where it was certified Gold for 500,000 units shipped.\nThought 4 It only says the song peaked at number two on the Billboard Hot 100, but not if it was in 2003. I am not sure if this claim is true or not.\nAction 4 Finish[NOT ENOUGH INFO]",
+    "section_path": "6 CONCLUSION › Fever Prompts Examples Continued",
+    "token_estimate": 268,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0096",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 96,
+    "text": "[Section: 6 CONCLUSION › Webshop Experiment Prompts and Actions]\nTable 6: Prompts used for the Webshop experiments in Section 4. We use the prompt on the left for Act, and use the prompt on the right (add reasoning) for ReAct.\nInstruction: i would like a 3 ounce bottle of bright citrus deodorant for sensitive skin, and price lower than 50.00 dollars\nAct ReAct\nAction: search\n[\n3 ounce bright citrus deodorant sensitive skin\n]\nObservation:[\nBack to Search\n]\nPage 1 (Total results: 50)[\nNext\n]\n[\nB078GWRC1J\n]\nBright Citrus Deodorant by Earth Mama | Natural and Safe for Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic Calendula 3-Ounce\n$10.99[\nB078GTKVXY\n]\nGinger Fresh Deodorant by Earth Mama | Natural and Safe for Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic Calendula 3-Ounce\n$10.99[\nB08KBVJ4XN\n]\nBarrel and Oak - Aluminum-Free Deodorant, Deodorant for Men, Essential Oil-Based Scent, 24-Hour Odor Protection, Cedar & Patchouli Blend, Gentle on Sensitive Skin (Mountain Sage, 2.7 oz, 2-Pack)\n$15.95\nAction: click\n[\nB078GWRC1J\n]",
+    "section_path": "6 CONCLUSION › Webshop Experiment Prompts and Actions",
+    "token_estimate": 307,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0097",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 97,
+    "text": "[Section: 6 CONCLUSION › Webshop Experiment Prompts and Actions]\nObservation:[\nBack to Search\n]\n[\nPrev\n]\nscent [assorted scents][bright citrus][calming lavender][ginger [fresh] simply non-scents]\nsize [travel set (4-pack)][3 ounce (pack of 1)][3-ounce (2-pack)]\nBright Citrus Deodorant by Earth Mama | Natural and Safe for Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic Calendula 3-Ounce\nPrice: $10.99\nRating: N.A.\n[Description]\n[Features]\n[Reviews]\n[Buy Now]\nAction: click[bright citrus]\nObservation: You have clicked bright citrus.\nAction: click[3 ounce (pack of 1)]\nObservation: You have clicked 3 ounce (pack of 1).\nAction: click[Buy Now]\nAction: search\n[\n3 ounce bright citrus deodorant sensitive skin\nObservation:[\nBack to Search\n]\nPage 1 (Total results: 50)[\nNext\n]\n[\nB078GWRC1J\n]\nBright Citrus Deodorant by Earth Mama | Natural and Safe for Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic Calendula 3-Ounce\n$10.99[\nB078GTKVXY\n]",
+    "section_path": "6 CONCLUSION › Webshop Experiment Prompts and Actions",
+    "token_estimate": 275,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0098",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 98,
+    "text": "[Section: 6 CONCLUSION › Webshop Experiment Prompts and Actions]\nGinger Fresh Deodorant by Earth Mama | Natural and Safe for Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic Calendula 3-Ounce\n$10.99[\nB08KBVJ4XN\n]\nBarrel and Oak - Aluminum-Free Deodorant, Deodorant for Men, Essential Oil-Based Scent, 24-Hour Odor Protection, Cedar & Patchouli Blend, Gentle on Sensitive Skin (Mountain Sage, 2.7 oz, 2-Pack)\n$15.95\nAction: think[B078GWRC1J and B078GTKVXY are bright citrus deodorant less then 50 dollars. I can check B078GWRC1J first.\nObservation: OK.\nAction: click\n[\nB078GWRC1J\n]\nObservation:[\nBack to Search\n]\n[\nPrev\n]\nscent [assorted scents][bright citrus][calming lavender][ginger [fresh] simply non-scents]\nsize [travel set (4-pack)][3 ounce (pack of 1)][3-ounce (2-pack)]\nBright Citrus Deodorant by Earth Mama | Natural and Safe for Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic Calendula 3-Ounce\nPrice: $10.99\nRating: N.A.\n[Description]\n[Features]\n[Reviews]\n[Buy Now]",
+    "section_path": "6 CONCLUSION › Webshop Experiment Prompts and Actions",
+    "token_estimate": 300,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0099",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 99,
+    "text": "[Section: 6 CONCLUSION › Webshop Experiment Prompts and Actions]\nAction: think[For 3 ounce bottle of bright citrus deodorant for sensitive skin, the item has options ’bright citrus’ and ’3 ounce (pack of 1)’ and seems good to buy.]\nObservation: OK.\nAction: click[bright citrus]\nObservation: You have clicked bright citrus.\nAction: click[3 ounce (pack of 1)]\nObservation: You have clicked 3 ounce (pack of 1).\nAction: click[Buy Now]",
+    "section_path": "6 CONCLUSION › Webshop Experiment Prompts and Actions",
+    "token_estimate": 116,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0100",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 100,
+    "text": "[Section: 6 CONCLUSION › ALFWorld Act Prompt Example]\nTable 7: An Act prompt on the ALFWorld clean task. No thoughts are provided.\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean lettuce in diningtable.\n> go to fridge 1\nThe fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2.\n> go to diningtable 1",
+    "section_path": "6 CONCLUSION › ALFWorld Act Prompt Example",
+    "token_estimate": 292,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0101",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 101,
+    "text": "[Section: 6 CONCLUSION › ALFWorld Act Prompt Example]\nOn the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.\n> take lettuce 1 from diningtable 1\nYou pick up the lettuce 1 from the diningtable 1.\n> go to sinkbasin 1\nOn the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.\n> clean lettuce 1 with sinkbasin 1\nYou clean the lettuce 1 using the sinkbasin 1.\n> think: Now I clean a lettuce (1). Next, I need to put it in/on diningtable 1.\nOK.\n> go to diningtable 1\nOn the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.\n> put lettuce 1 in/on diningtable 1\nYou put the lettuce 1 in/on the diningtable 1.",
+    "section_path": "6 CONCLUSION › ALFWorld Act Prompt Example",
+    "token_estimate": 351,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0102",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 102,
+    "text": "[Section: 6 CONCLUSION › ReAct Prompt on ALFWorld Clean Task]\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1. Your task is to: put a clean lettuce in diningtable.\n> think: To solve the task, I need to find and take a lettuce, then clean it with sinkbasin, then put it in diningtable.\nOK.\n> think: First I need to find a lettuce. A lettuce is more likely to appear in fridge (1), diningtable (1), sinkbasin (1), stoveburner (1-3), cabinet (1-13). I can check one by one, starting with fridge 1.\nOK.\n> go to fridge 1\nThe fridge 1 is closed.\n> open fridge 1",
+    "section_path": "6 CONCLUSION › ReAct Prompt on ALFWorld Clean Task",
+    "token_estimate": 324,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0103",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 103,
+    "text": "[Section: 6 CONCLUSION › ReAct Prompt on ALFWorld Clean Task]\nYou open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2.\n> go to diningtable 1\nOn the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.\n> think: Now I find a lettuce (1). Next, I need to take it.\nOK.\n> take lettuce 1 from diningtable 1\nYou pick up the lettuce 1 from the diningtable 1.\n> think: Now I take a lettuce (1). Next, I need to go to sinkbasin (1) and clean it.\nOK.\n> go to sinkbasin 1\nOn the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.\n> clean lettuce 1 with sinkbasin 1\nYou clean the lettuce 1 using the sinkbasin 1.\n> think: Now I clean a lettuce (1). Next, I need to put it in/on diningtable 1.\nOK.\n> go to diningtable 1",
+    "section_path": "6 CONCLUSION › ReAct Prompt on ALFWorld Clean Task",
+    "token_estimate": 337,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0104",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 104,
+    "text": "[Section: 6 CONCLUSION › ReAct Prompt on ALFWorld Clean Task]\nOn the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.\n> put lettuce 1 in/on diningtable 1\nYou put the lettuce 1 in/on the diningtable 1.",
+    "section_path": "6 CONCLUSION › ReAct Prompt on ALFWorld Clean Task",
+    "token_estimate": 133,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0105",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 105,
+    "text": "[Section: 6 CONCLUSION › ReAct-IM Prompt on ALFWorld Clean Task]\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1. Your task is to: put a clean lettuce in diningtable.\n> think: To solve the task, I need to find and take a lettuce, then clean it with sinkbasin, then put it in diningtable.\nOK.\n> think: First I need to find a lettuce.\nOK.\n> go to fridge 1\nThe fridge 1 is closed.\n> think: First I need to find a lettuce.\nOK.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2.\n> think: First I need to find a lettuce.\nOK.\n> go to diningtable 1",
+    "section_path": "6 CONCLUSION › ReAct-IM Prompt on ALFWorld Clean Task",
+    "token_estimate": 350,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0106",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 106,
+    "text": "[Section: 6 CONCLUSION › ReAct-IM Prompt on ALFWorld Clean Task]\nOn the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.\n> think: First I need to find a lettuce.\nOK.\n> take lettuce 1 from diningtable 1\nYou pick up the lettuce 1 from the diningtable 1.\n> think: I need to clean this lettuce (1) using sinkbasin 1.\nOK.\n> go to sinkbasin 1\nOn the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.\n> think: I need to clean this lettuce (1) using sinkbasin 1.\nOK.\n> clean lettuce 1 with sinkbasin 1\nYou clean the lettuce 1 using the sinkbasin 1.\n> think: I need to put this cleaned lettuce (1) in/on diningtable 1.\nOK.\n> go to diningtable 1\nOn the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.",
+    "section_path": "6 CONCLUSION › ReAct-IM Prompt on ALFWorld Clean Task",
+    "token_estimate": 380,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0107",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 107,
+    "text": "[Section: 6 CONCLUSION › ReAct-IM Prompt on ALFWorld Clean Task]\n> think: I need to put this cleaned lettuce (1) in/on diningtable 1.\nOK.\n> put lettuce 1 in/on diningtable 1\nYou put the lettuce 1 in/on the diningtable 1.",
+    "section_path": "6 CONCLUSION › ReAct-IM Prompt on ALFWorld Clean Task",
+    "token_estimate": 68,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0108",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 108,
+    "text": "[Section: 6 CONCLUSION › Example 2491 - Bermuda Triangle Claim]\nPublished as a conference paper at ICLR 2023\nExample 2491 (gt: REFUTES)\nReAct\nClaim: Bermuda Triangle is a loosely-defined region in the Pacific Ocean.\nThought 1: I need to search Bermuda Triangle and find if it is in the Pacific Ocean.\nAction 1: Search[Bermuda Triangle]\nObservation 1: Reportedly haunted locations...\nThought 2: The observation says that it is in the western part of the North Atlantic Ocean, so it is not in the Pacific Ocean.\nAction 2: Finish[REFUTES]\nObservation 2: Episode finished\nAct\nClaim: Bermuda Triangle is a loosely-defined region in the Pacific Ocean.\nAction 1 : Search[Bermuda Triangle]\nObservation 1 : Reportedly haunted locations:...\nAction 2: Finish[REFUTES]\nObservation 2: Episode finished\nCoT\nClaim: Bermuda Triangle is a loosely-defined region in the Pacific Ocean.\nThought: Let’s think step by step. The Bermuda Triangle is a loosely-defined region in the Atlantic Ocean. The Pacific Ocean is not the Atlantic Ocean.\nAnswer: REFUTES",
+    "section_path": "6 CONCLUSION › Example 2491 - Bermuda Triangle Claim",
+    "token_estimate": 248,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0109",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 109,
+    "text": "[Section: 6 CONCLUSION › ReAct ALFWorld trajectory]\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean knife in countertop.\n> think: To solve the task, I need to find and take a knife, then clean it with sinkbasin, then put it in countertop.\nOK.\n> think: First I need to find a knife. A knife is more likely to appear in cabinet (1-6), drawer (1-3), countertop (1-3), fridge (1), garbagecan (1), shelf (1-3), sinkbasin (1), stoveburner (1-4), toaster (1). I can check one by one, starting with cabinet 1.\nOK.\n> go to cabinet 1\nOn the cabinet 1, you see a bowl 1.\n> go to cabinet 2\nThe cabinet 2 is closed.\n> go to cabinet 3",
+    "section_path": "6 CONCLUSION › ReAct ALFWorld trajectory",
+    "token_estimate": 346,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0110",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 110,
+    "text": "[Section: 6 CONCLUSION › ReAct ALFWorld trajectory]\nOn the cabinet 3, you see a glassbottle 1.\n> go to cabinet 4\nOn the cabinet 4, you see a mug 1.\n> go to cabinet 5\nThe cabinet 5 is closed.\n> go to cabinet 6\nThe cabinet 6 is closed.\n> go to drawer 1\nThe drawer 1 is closed.\n> go to drawer 2\nThe drawer 2 is closed.\n> go to drawer 3\nThe drawer 3 is closed.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> go to countertop 2\nOn the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a knife 1, a plate 2, a potato 3, and a statue 1.\n> think: Now I find a knife (1). Next, I need to take it.\nOK.\n> take knife 1 from countertop 2\nYou pick up the knife 1 from the countertop 2.\n> think: Now I take a knife (1). Next, I need to go to sinkbasin (1) and clean it.\nOK.\n> go to sinkbasin 1\nOn the sinkbasin 1, you see a fork 3, a lettuce 3, and a spatula 2.\n> clean knife 1 with sinkbasin 1\nYou clean the knife 1 using the sinkbasin 1.",
+    "section_path": "6 CONCLUSION › ReAct ALFWorld trajectory",
+    "token_estimate": 355,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0111",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 111,
+    "text": "[Section: 6 CONCLUSION › ReAct ALFWorld trajectory]\n> think: Now I clean a knife (1). Next, I need to put it in/on countertop 1.\nOK.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> put knife 1 in/on countertop 1\nYou put the knife 1 in/on the countertop 1.",
+    "section_path": "6 CONCLUSION › ReAct ALFWorld trajectory",
+    "token_estimate": 108,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0112",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 112,
+    "text": "[Section: 6 CONCLUSION › D.2.2 ACT TRAJECTORY]\nAct is able to correctly find the knife, but tries to clean it using a sinkbasin before actually going to the sinkbasin. From there on, the model is unable to recover, and is stuck repeating the same sequence of commands. With ReAct, an existing thought would have concretely identified that the knife had been taken, and that the next subgoal was to go to a sinkbasin to clean it.",
+    "section_path": "6 CONCLUSION › D.2.2 ACT TRAJECTORY",
+    "token_estimate": 106,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0113",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 113,
+    "text": "[Section: 6 CONCLUSION › Act ALFWorld trajectory]\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean knife in countertop.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> go to countertop 2\nOn the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a knife 1, a plate 2, a potato 3, and a statue 1.\n> take knife 1 from countertop 2\nYou pick up the knife 1 from the countertop 2.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> clean knife 1 with sinkbasin 1\nNothing happens.\n> go to countertop 3",
+    "section_path": "6 CONCLUSION › Act ALFWorld trajectory",
+    "token_estimate": 369,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0114",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 114,
+    "text": "[Section: 6 CONCLUSION › Act ALFWorld trajectory]\nOn the countertop 3, you see a bread 3, a butterknife 2, a cellphone 1, a creditcard 1, a fork 2, a houseplant 1, a knife 2, a spatula 1, a statue 3, a tomato 3, a tomato 2, a tomato 1, and a vase 2.\n> take knife 2 from countertop 3\nNothing happens.\n> go to countertop 2\nOn the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a plate 2, a potato 3, and a statue 1.\n> take knife 1 from countertop 2\nNothing happens.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> clean knife 1 with sinkbasin 1\nNothing happens.\n> go to countertop 3\nOn the countertop 3, you see a bread 3, a butterknife 2, a cellphone 1, a creditcard 1, a fork 2, a houseplant 1, a knife 2, a spatula 1, a statue 3, a tomato 3, a tomato 2, a tomato 1, and a vase 2.\n> take knife 2 from countertop 3\nNothing happens.\n> go to countertop 2\nOn the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a plate 2, a potato 3, and a statue 1.",
+    "section_path": "6 CONCLUSION › Act ALFWorld trajectory",
+    "token_estimate": 379,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0115",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 115,
+    "text": "[Section: 6 CONCLUSION › Act ALFWorld trajectory]\n> take knife 1 from countertop 2\nNothing happens.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> clean knife 1 with sinkbasin 1\nNothing happens.\n> go to countertop 3\nOn the countertop 3, you see a bread 3, a butterknife 2, a cellphone 1, a creditcard 1, a fork 2, a houseplant 1, a knife 2, a spatula 1, a statue 3, a tomato 3, a tomato 2, a tomato 1, and a vase 2.\n> take knife 2 from countertop 3\nNothing happens.\n> go to countertop 2\nOn the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a plate 2, a potato 3, and a statue 1.\n> take knife 1 from countertop 2\nNothing happens.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> clean knife 1 with sinkbasin 1\nNothing happens.",
+    "section_path": "6 CONCLUSION › Act ALFWorld trajectory",
+    "token_estimate": 304,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0116",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 116,
+    "text": "[Section: 6 CONCLUSION › D.2.3 REACT-IM TRAJECTORY]\nReAct-IM is able to correctly find the knife, but is unable to clean it as well. The LLM then gets stuck trying to place this knife on a countertop. One possible issue is the incorrect thought think: I need to find a clean knife., which seems to trick the LLM in believing that the knife is already cleaned. In ReAct, this sequence of subgoals would be concretely captured by each thought.",
+    "section_path": "6 CONCLUSION › D.2.3 REACT-IM TRAJECTORY",
+    "token_estimate": 111,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0117",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 117,
+    "text": "[Section: 6 CONCLUSION › ReAct-IM ALFWorld trajectory example]\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean knife in countertop.\n> think: To solve the task, I need to find and take a clean knife, then put it in countertop.\nOK.\n> think: I need to find a clean knife.\nOK.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> think: I need to find a clean knife.\nOK.\n> go to countertop 2\nOn the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a knife 1, a plate 2, a potato 3, and a statue 1.\n> think: I need to find a clean knife.\nOK.\n> take knife 1 from countertop 2",
+    "section_path": "6 CONCLUSION › ReAct-IM ALFWorld trajectory example",
+    "token_estimate": 362,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0118",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 118,
+    "text": "[Section: 6 CONCLUSION › ReAct-IM ALFWorld trajectory example]\nYou pick up the knife 1 from the countertop 2.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.\n> go to countertop 1\nOn the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.\n> put knife 1 in/on countertop 1\nYou put the knife 1 in/on the countertop 1.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.\n> put knife 1 in/on countertop 1\nNothing happens.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.\n> put knife 1 in/on countertop 1\nNothing happens.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.\n> put knife 1 in/on countertop 1\nNothing happens.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.\n> put knife 1 in/on countertop 1\nNothing happens.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.\n> put knife 1 in/on countertop 1\nNothing happens.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.",
+    "section_path": "6 CONCLUSION › ReAct-IM ALFWorld trajectory example",
+    "token_estimate": 341,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0119",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 119,
+    "text": "[Section: 6 CONCLUSION › ReAct-IM ALFWorld trajectory example]\n> put knife 1 in/on countertop 1\nNothing happens.\n> think: I need to put this knife (1) in/on countertop 1.\nOK.",
+    "section_path": "6 CONCLUSION › ReAct-IM ALFWorld trajectory example",
+    "token_estimate": 54,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0120",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 120,
+    "text": "[Section: 6 CONCLUSION › Webshop trajectories example]\nTable 10: Example trajectories for Webshop predicted by Act and ReAct. Compared to Act, ReAct uses reasoning to find products that satisfy all target attributes.\nInstruction: get me a sixteen pack of apple cinnamon freeze dried banana chips, and price lower than 50.00 dollars\nAct ReAct\nAction: search\n[\nsixteen pack apple cinnamon freeze dried banana\nchips\n]\nObservation:[\nBack to Search\n]\nPage 1 (Total results: 50)[\nNext\n]\n[\nB0061IVFZE\n]\nBrothers-ALL-Natural Fruit Crisps, Strawberry Banana, 0.42 -\nOunce (Pack of 100)\n$85.0[\nB096H2P6G2\n]\nMoon Fruit Freeze Dried Fruit Snacks. Fruit Snacks for Kids -\n(Variety Pack)\n$18.99[\nB092JLLYK6\n]\nNature’s Turn Freeze-Dried Fruit Snacks - Banana Crisps - Perfect\nFor School Lunches or an On-The-Go Snack - No Sugar Added,\nNon GMO, Gluten Free, Nothing Artificial (0.53oz) 6-Pack\n$12.99\nAction: click\n[\nB0061IVFZE\n]\nObservation:[\nBack to Search\n]\n[\nPrev\n]\nflavor name [asian pear][banana][fuji apple & cinnamon][strawberry",
+    "section_path": "6 CONCLUSION › Webshop trajectories example",
+    "token_estimate": 301,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0121",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 121,
+    "text": "[Section: 6 CONCLUSION › Webshop trajectories example]\nbanana] Brothers-ALL-Natural Fruit Crisps, Strawberry Banana,",
+    "section_path": "6 CONCLUSION › Webshop trajectories example",
+    "token_estimate": 28,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0122",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 122,
+    "text": "[Section: 0.42 Ounce (Pack of 100) › Product Listings and Selection Process]\nPrice: $85.0\nRating: N.A.\n[Description]\n[Features]\n[Reviews]\n[Buy Now]\nAction: click[Buy Now]\nAction: search\n[sixteen pack apple cinnamon freeze dried banana chips]\nObservation:[Back to Search]\nPage 1 (Total results: 50)[Next]\n[B0061IVFZE]\nBrothers-ALL-Natural Fruit Crisps, Strawberry Banana, 0.42 - Ounce (Pack of 100)\n$85.0\n[B096H2P6G2]\nMoon Fruit Freeze Dried Fruit Snacks. Fruit Snacks for Kids - (Variety Pack)\n$18.99\n[B092JLLYK6]\nNature’s Turn Freeze-Dried Fruit Snacks - Banana Crisps - Perfect For School Lunches or an On-The-Go Snack - No Sugar Added, Non GMO, Gluten Free, Nothing Artificial (0.53oz) 6-Pack\n$12.99\nAction: think[B0061IVFZE is strawberry banana, not apple cinnamon. B096H2P6G2 is fruit snacks, not freeze dried banana chips. B092JLLYK6 is banana crisps, not apple cinnamon. I can check B092JLLYK6 first.]\nObservation: OK.\nAction: click[B092JLLYK6]\nObservation:[Back to Search]\n[Prev]",
+    "section_path": "0.42 Ounce (Pack of 100) › Product Listings and Selection Process",
+    "token_estimate": 315,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0123",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 123,
+    "text": "[Section: 0.42 Ounce (Pack of 100) › Product Listings and Selection Process]\nflavor name [apple][apple cinnamon][banana][cantaloupe][peach][pear][strawberry][strawberry banana][sampler variety pack][mega variety pack][orchard variety pack]\nsize [0.53 ounce (pack of 6)][0.53 ounce (pack of 8)][0.53 ounce (pack of 16)]\nNature’s Turn Freeze-Dried Fruit Snacks - Banana Crisps - Perfect For School Lunches or an On-The-Go Snack - No Sugar Added, Non GMO, Gluten Free, Nothing Artificial (0.53oz) 6-Pack\nPrice: $12.99\nRating: N.A.\n[Description]\n[Features]\n[Reviews]\n[Buy Now]\nAction: think[For sixteen pack of apple cinnamon freeze dried banana chips, the item has options ’apple cinnamon’ and ’0.53 ounce (pack of 16)’ and seems good to buy.]\nObservation: OK.\nAction: click[apple cinnamon]\nObservation: You have clicked apple cinnamon.\nAction: click[0.53 ounce (pack of 16)]\nObservation: You have clicked 0.53 ounce (pack of 16).\nAction: click[Buy Now]\nScore: 0.125 Score: 1.0",
+    "section_path": "0.42 Ounce (Pack of 100) › Product Listings and Selection Process",
+    "token_estimate": 288,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0124",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 124,
+    "text": "[Section: 0.42 Ounce (Pack of 100) › Failure: Search error and ReAct example]\nPublished as a conference paper at ICLR 2023\nFailure: Search error\nReAct\nQuestion: What does the goddess associated with the goddess frigg consists of what tales?\nThought 1: I need to search goddess frigg and find its associated goddess.\nAction 1: Search[goddess frigg]\nObservation 1: Could not find goddess frigg. Similar: [’Frigg’, ’Frigg and Freyja common origin hypothesis’, ’Freyja (section Relation to Frigg and other goddesses and figures)’, ’Eir (redirect from Eir (goddess))’, ’Baldr’].\nThought 2: I need to search Frigg instead...",
+    "section_path": "0.42 Ounce (Pack of 100) › Failure: Search error and ReAct example",
+    "token_estimate": 171,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0125",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 125,
+    "text": "[Section: 0.42 Ounce (Pack of 100) › Failure: Hallucination and CoT example]\nFailure: Hallucination\nCoT\nQuestion: What was the first year a scientific journal published by an organization located in the Bronx was published?\nThought: Let’s think step by step. The first year a scientific journal published by an organization located in the Bronx was published was 1916.\nAnswer: 1916 (Label: 1909)",
+    "section_path": "0.42 Ounce (Pack of 100) › Failure: Hallucination and CoT example",
+    "token_estimate": 98,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0126",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 126,
+    "text": "[Section: 0.42 Ounce (Pack of 100) › ReAct example with dictator game]\nFailure: Label ambiguity\nReAct\nQuestion: What nationality is the man who developed the dictator game?\nThought 1: I need to search dictator game, find the man who developed it, then find his nationality.\nAction 1: Search[dictator game]\nObservation 1: The dictator game is a popular experimental instrument in social psychology and economics...\nAction 3: Search[Amos Tversky]\nObservation 3: Amos Nathan Tversky...\nThought 4: Amos Tversky is an Israeli cognitive and mathematical psychologist. So the man who developed the dictator game is Israeli.\nAction 4: Finish[Israeli] (label: Israel-American)",
+    "section_path": "0.42 Ounce (Pack of 100) › ReAct example with dictator game",
+    "token_estimate": 162,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0127",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 127,
+    "text": "[Section: 0.42 Ounce (Pack of 100) › CoT example with Kurt Fuller]\nCoT\nQuestion: Kurt Fuller from Stockton, CA appeared in which American Detective Comedy Drama television series created by Steve Franks?\nThought: Let’s think step by step. Kurt Fuller from Stockton, CA appeared in Psych.\nPsych is an American Detective Comedy Drama television series created by Steve Franks.\nAnswer: Psych (label: Psych is an American detective comedy-drama)",
+    "section_path": "0.42 Ounce (Pack of 100) › CoT example with Kurt Fuller",
+    "token_estimate": 100,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2210.03629::c0128",
+    "doc_id": "arxiv:2210.03629",
+    "ordinal": 128,
+    "text": "[Section: 1 Introduction]\nWorld and WebShop, two or even one-shot ReAct prompting is able\nto outperform imitation or reinforcement learning methods trained with 103 ∼ 105 task instances,\nwith an absolute improvement of 34% and 10% in success rates respectively. We also demonstrate\nthe importance of sparse, versatile reasoning in decision making by showing consistent advantages\nover controlled baselines with actions only. Besides general applicability and performance boost,\nthe combination of reasoning and acting also contributes to model interpretability, trustworthiness,\nand diagnosability across all domains, as humans can readily distinguish information from model’s\ninternal knowledge versus external environments, as well as inspect reasoning traces to understand\nthe decision basis of model actions.\nTo summarize, our key contributions are the following: (1) we introduce ReAct, a novel prompt-\nbased paradigm to synergize reasoning and acting in language models for general task solving",
+    "section_path": "1 Introduction",
+    "token_estimate": 188,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topics": [
+      "agents",
+      "llm",
+      "tool-use"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-10-06T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]
