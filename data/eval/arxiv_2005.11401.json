@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2005.11401",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "rag_q01",
+      "doc_id": "arxiv:2005.11401",
+      "question": "What does the acronym RAG stand for in this paper?",
+      "answer_reference": "Retrieval-augmented generation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "retrieval-augmented generation\n(RAG)",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q02",
+      "doc_id": "arxiv:2005.11401",
+      "question": "What are the parametric and non-parametric memory components in the introduced RAG models?",
+      "answer_reference": "Parametric memory is a pre-trained seq2seq model; non-parametric memory is a dense vector index of Wikipedia accessed with a pre-trained neural retriever.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "the parametric\nmemory is a pre-trained seq2seq model and the\nnon-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q03",
+      "doc_id": "arxiv:2005.11401",
+      "question": "How do the two RAG formulations differ in how they condition on retrieved passages?",
+      "answer_reference": "One conditions on the same retrieved passages across the whole generated sequence; the other can use different passages per token.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "two RAG formulations, one which conditions on the same retrieved passages\nacross the whole generated sequence, and another which can use different passages\nper token",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q04",
+      "doc_id": "arxiv:2005.11401",
+      "question": "What is the defining generation behavior of the RAG-Sequence model?",
+      "answer_reference": "It uses the same retrieved document to generate the complete sequence.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.1 Models",
+          "quote": "RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate\nthe complete sequence",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0011"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q05",
+      "doc_id": "arxiv:2005.11401",
+      "question": "How does RAG-Token select documents when generating an answer?",
+      "answer_reference": "It can draw a different latent document for each target token and marginalize accordingly.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.1 Models",
+          "quote": "RAG-Token Model In the RAG-Token model we can draw a different latent document for each\ntarget token and marginalize accordingly",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0012"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0012"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q06",
+      "doc_id": "arxiv:2005.11401",
+      "question": "Which retriever architecture is used for pη(z|x), and what is it based on?",
+      "answer_reference": "Dense Passage Retriever (DPR) with a bi-encoder architecture.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Retriever: DPR",
+          "quote": "The retrieval component pη(z|x) is based on DPR [26]. DPR follows a bi-encoder architecture",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0013"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q07",
+      "doc_id": "arxiv:2005.11401",
+      "question": "Which generator model and size do the authors use for pθ?",
+      "answer_reference": "BART-large, a pre-trained seq2seq transformer with 400M parameters.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.3 Generator: BART",
+          "quote": "We use\nBART-large [32], a pre-trained seq2seq transformer [58] with 400M parameters",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0014"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q08",
+      "doc_id": "arxiv:2005.11401",
+      "question": "During fine-tuning, which components stay fixed and which are updated?",
+      "answer_reference": "The document encoder and index stay fixed; only the query encoder BERTq and the BART generator are fine-tuned.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "2.4 Training",
+          "quote": "keep the document encoder (and\nindex) ﬁxed, only ﬁne-tuning the query encoder BERTq and the BART generator",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0015"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q09",
+      "doc_id": "arxiv:2005.11401",
+      "question": "How is the Wikipedia non-parametric knowledge source chunked for the document index?",
+      "answer_reference": "December 2018 Wikipedia dump split into disjoint 100-word chunks, totaling 21M documents.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Experiments",
+          "quote": "we use the December 2018 dump. Each Wikipedia article is split into disjoint\n100-word chunks, to make a total of 21M documents",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0019"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0019"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q10",
+      "doc_id": "arxiv:2005.11401",
+      "question": "What Exact Match score does RAG-Sequence report on Natural Questions (NQ) in Table 1?",
+      "answer_reference": "44.5 Exact Match on NQ.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Table 1",
+          "quote": "RAG-Seq. 44.5 56.8/68.0 45.2 52.2",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0094"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0094"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q11",
+      "doc_id": "arxiv:2005.11401",
+      "question": "In the Jeopardy factuality human evaluation, how often was RAG judged more factual than BART versus the reverse?",
+      "answer_reference": "RAG more factual in 42.7% of cases; BART more factual in only 7.1%.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.3 Jeopardy Question Generation",
+          "quote": "Evaluators indicated that BART was more factual\nthan RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0033"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0033"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q12",
+      "doc_id": "arxiv:2005.11401",
+      "question": "Which pre-trained retriever and which generator does RAG combine, and how does RAG-Token differ from RAG-Sequence when generating tokens?",
+      "answer_reference": "Retriever is DPR; generator is BART-large. RAG-Token can use a different latent document per target token, while RAG-Sequence uses one document for the whole sequence.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Retriever: DPR",
+          "quote": "The retrieval component pη(z|x) is based on DPR [26]. DPR follows a bi-encoder architecture",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0013"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "2.1 Models",
+          "quote": "RAG-Token Model In the RAG-Token model we can draw a different latent document for each\ntarget token and marginalize accordingly",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0012"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0013",
+        "arxiv:2005.11401::c0012"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q13",
+      "doc_id": "arxiv:2005.11401",
+      "question": "How can RAG’s world knowledge be updated without retraining the parametric model?",
+      "answer_reference": "By replacing its non-parametric memory (the document index).",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4.5 Additional Results",
+          "quote": "This shows we can update RAG’s world knowledge by simply replacing its non-parametric memory",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0040"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "rag_q14",
+      "doc_id": "arxiv:2005.11401",
+      "question": "For FEVER, do the authors use supervision on retrieved evidence when training RAG?",
+      "answer_reference": "No — unlike most other FEVER approaches, they do not use supervision on retrieved evidence.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.4 Fact Verification",
+          "quote": "Crucially, unlike most other approaches to FEVER, we do not use supervision on\nretrieved evidence",
+          "chunk_ids": [
+            "arxiv:2005.11401::c0028"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2005.11401::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:30:00Z",
+      "notes": null
+    }
+  ]
+}
