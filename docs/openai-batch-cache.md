@@ -40,7 +40,7 @@ python -m scripts.smoke_step2
 ## Cost notes
 
 - **Batch API:** ~50% discount vs sync on eligible embed + chat/completions; separate queued-token limits; completion within 24h (often faster).
-- **Prompt caching:** automatic on supported chat models when the *rendered prefix* matches. Cached input tokens are billed at the model’s reduced cached-input rate (often ~50%+ off those tokens). Requires enough shared prefix (typically ≥1024 tokens) — our eval generate path prepends a stable protocol block so Wave E runs can hit.
+- **Prompt caching:** automatic on supported chat models when the *rendered prefix* matches. Cached input tokens are billed at the model’s reduced cached-input rate (often ~50%+ off those tokens). Requires enough shared prefix (typically **≥1024 tokens**). Our eval generate path prepends a stable protocol that is **tiktoken-padded to clear that floor** (`SYSTEM` + protocol ≥ 1024; asserted in `tests/test_openai_cache.py`) so Wave E runs can actually hit the cache — not just look cache-shaped.
 - **Stacking:** Batch discount and prompt-cache savings are complementary on the sync path; Batch already discounts the full request. Prefer Batch for bulk; keep cache-friendly message order either way.
 - **Do not** enable Batch for smoke — you will wait up to the poll timeout for a tiny job.
 
@@ -71,8 +71,8 @@ Fall back (leave `OPENAI_USE_BATCH` unset / `0`, omit `--batch`) when:
 
 ```
 system: short task rules (stable)
-system: shared eval protocol (stable, long — cache floor)
+system: shared eval protocol + deterministic pad → ≥1024 tokens with system
 user:   Context excerpts: … / Question: … / Answer:   ← only this varies
 ```
 
-Set `OPENAI_PROMPT_CACHE=0` to drop the protocol block (minimal prompts for debugging).
+`OPENAI_PROMPT_CACHE=1` (default) is safe now that the prefix meets the floor. Set `0` to drop the protocol block (minimal prompts for debugging / token-saving when you do not need cache hits).

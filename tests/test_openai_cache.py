@@ -2,12 +2,29 @@
 
 from __future__ import annotations
 
+from rag.eval.generate import SYSTEM, build_generate_messages, generate_answers_batch
 from rag.openai_cache import (
     EVAL_GENERATE_PROTOCOL,
+    MIN_PROMPT_CACHE_PREFIX_TOKENS,
+    _EVAL_SYSTEM_REF,
     cacheable_chat_messages,
+    count_prefix_tokens,
     prompt_cache_enabled,
+    protocol_for_system,
 )
-from rag.eval.generate import SYSTEM, build_generate_messages, generate_answers_batch
+
+
+def test_eval_system_ref_matches_generate_system() -> None:
+    """Keep cache pad bootstrap in sync with generate.SYSTEM."""
+    assert SYSTEM == _EVAL_SYSTEM_REF
+
+
+def test_stable_prefix_meets_openai_cache_floor() -> None:
+    n = count_prefix_tokens(SYSTEM, EVAL_GENERATE_PROTOCOL)
+    assert n >= MIN_PROMPT_CACHE_PREFIX_TOKENS
+    # protocol_for_system must clear the floor for arbitrary short systems too
+    short = protocol_for_system("SYS")
+    assert count_prefix_tokens("SYS", short) >= MIN_PROMPT_CACHE_PREFIX_TOKENS
 
 
 def test_cacheable_messages_stable_prefix_first(monkeypatch) -> None:
@@ -16,10 +33,14 @@ def test_cacheable_messages_stable_prefix_first(monkeypatch) -> None:
     monkeypatch.setenv("OPENAI_PROMPT_CACHE", "1")
     get_settings.cache_clear()
     assert prompt_cache_enabled() is True
-    msgs = cacheable_chat_messages(system="SYS", user="variable question")
-    assert msgs[0] == {"role": "system", "content": "SYS"}
+    msgs = cacheable_chat_messages(system=SYSTEM, user="variable question")
+    assert msgs[0] == {"role": "system", "content": SYSTEM}
     assert msgs[1]["role"] == "system"
-    assert EVAL_GENERATE_PROTOCOL in msgs[1]["content"]
+    assert "Shared eval protocol" in msgs[1]["content"]
+    assert "Stable cache-prefix padding" in msgs[1]["content"]
+    assert count_prefix_tokens(msgs[0]["content"], msgs[1]["content"]) >= (
+        MIN_PROMPT_CACHE_PREFIX_TOKENS
+    )
     assert msgs[2] == {"role": "user", "content": "variable question"}
     get_settings.cache_clear()
 
@@ -43,6 +64,10 @@ def test_build_generate_messages_puts_variable_last() -> None:
     assert msgs[-1]["role"] == "user"
     assert "What is attention?" in msgs[-1]["content"]
     assert "ctx A" in msgs[-1]["content"]
+    assert (
+        count_prefix_tokens(msgs[0]["content"], msgs[1]["content"])
+        >= MIN_PROMPT_CACHE_PREFIX_TOKENS
+    )
 
 
 def test_generate_answers_batch_sync_path(monkeypatch) -> None:

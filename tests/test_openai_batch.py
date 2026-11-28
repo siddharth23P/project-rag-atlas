@@ -114,6 +114,32 @@ def test_embed_texts_batch_preserves_order() -> None:
     assert vectors == [[0.1, 0.1], [0.2, 0.2]]
 
 
+def test_embed_query_forces_sync_when_batch_env_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Interactive retrieve must not wait on Batch even if OPENAI_USE_BATCH=1."""
+    from rag.config.settings import get_settings
+    from rag.ingest import embed as embed_mod
+
+    monkeypatch.setenv("OPENAI_USE_BATCH", "1")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    get_settings.cache_clear()
+
+    called: dict[str, object] = {}
+
+    def fake_embed_texts(texts, *, model=None, use_batch=None):  # noqa: ANN001
+        called["use_batch"] = use_batch
+        called["n"] = len(texts)
+        return [[0.0, 1.0]]
+
+    monkeypatch.setattr(embed_mod, "embed_texts", fake_embed_texts)
+    # Bypass require_openai_api_key path inside embed_texts by calling embed_query
+    # which wraps embed_texts(..., use_batch=False).
+    out = embed_mod.embed_query("hello")
+    assert out == [0.0, 1.0]
+    assert called["use_batch"] is False
+    assert called["n"] == 1
+    get_settings.cache_clear()
+
+
 def test_chat_completions_batch_extracts_content() -> None:
     out_lines = [
         json.dumps(
