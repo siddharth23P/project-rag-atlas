@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:hf-transformers",
+  "title": "Hugging Face Transformers Documentation (official)",
+  "authors": [
+    "Hugging Face"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://huggingface.co/docs/transformers/",
+  "abstract": "Official Hugging Face Transformers docs: library overview, installation, quickstart, philosophy, Pipeline inference, text generation, fine-tuning with Trainer, and PEFT integration.",
+  "topics": [
+    "llm",
+    "transformers"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 8,
+  "pdf_sha256": "95f922f16ca072840dad9b4667e7a6073d6666d3feaaa7e55203ea6c321660fd",
+  "ingested_at": "2026-11-28T16:04:48.380360Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

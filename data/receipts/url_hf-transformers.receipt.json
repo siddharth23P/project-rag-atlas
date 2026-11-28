@@ -1,0 +1,27 @@
+{
+  "doc_id": "url:hf-transformers",
+  "arxiv_id": null,
+  "pdf_url": "https://huggingface.co/docs/transformers/",
+  "pdf_path": "data/raw/url_hf-transformers.txt",
+  "pdf_sha256": "95f922f16ca072840dad9b4667e7a6073d6666d3feaaa7e55203ea6c321660fd",
+  "byte_size": 84767,
+  "fetched_at": "2026-11-28T16:04:49.707842Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=8",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://huggingface.co/docs/transformers/index.md",
+    "https://huggingface.co/docs/transformers/installation.md",
+    "https://huggingface.co/docs/transformers/quicktour.md",
+    "https://huggingface.co/docs/transformers/philosophy.md",
+    "https://huggingface.co/docs/transformers/pipeline_tutorial.md",
+    "https://huggingface.co/docs/transformers/llm_tutorial.md",
+    "https://huggingface.co/docs/transformers/training.md",
+    "https://huggingface.co/docs/transformers/peft.md"
+  ]
+}

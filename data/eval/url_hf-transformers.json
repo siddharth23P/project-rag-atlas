@@ -1,0 +1,344 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:hf-transformers",
+  "title": "Hugging Face Transformers Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL/markdown-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=63, llm_fallback=0); 2 coverage carves (hf_q09 PEFT, hf_q11) then minimal rematch.",
+  "questions": [
+    {
+      "question_id": "hf_q01",
+      "doc_id": "url:hf-transformers",
+      "question": "What role does Transformers play as a model-definition framework?",
+      "answer_reference": "It is the model-definition framework for SOTA ML models across text, vision, audio, video, and multimodal modalities for inference and training.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 index",
+          "quote": "Transformers acts as the model-definition framework for state-of-the-art machine learning models in text, computer vision, audio, video, and multimodal models, for both inference and training.",
+          "chunk_ids": [
+            "url:hf-transformers::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q02",
+      "doc_id": "url:hf-transformers",
+      "question": "Why does Transformers centralize model definitions across the ecosystem?",
+      "answer_reference": "So the definition is agreed upon across frameworks; supported models stay compatible with training frameworks and inference engines.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 index",
+          "quote": "It centralizes the model definition so that this definition is agreed upon across the ecosystem.",
+          "chunk_ids": [
+            "url:hf-transformers::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q03",
+      "doc_id": "url:hf-transformers",
+      "question": "Which Python and PyTorch versions has Transformers been tested with?",
+      "answer_reference": "Python 3.11+ and PyTorch 2.6+.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 installation",
+          "quote": "Transformers works with [PyTorch](https://pytorch.org/get-started/locally/). It has been tested on Python 3.11+ and PyTorch 2.6+.",
+          "chunk_ids": [
+            "url:hf-transformers::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q04",
+      "doc_id": "url:hf-transformers",
+      "question": "How many user-facing abstractions does the quickstart say Transformers exposes for models and APIs?",
+      "answer_reference": "Three classes for instantiating a model and two APIs for inference or training.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 quicktour",
+          "quote": "The number of user-facing abstractions is limited to only three classes for instantiating a model, and two APIs for inference or training.",
+          "chunk_ids": [
+            "url:hf-transformers::c0031"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q05",
+      "doc_id": "url:hf-transformers",
+      "question": "What is Transformers' philosophy regarding PyTorch and paper fidelity?",
+      "answer_reference": "It is a PyTorch-first library providing models faithful to their papers that are easy to use and hack.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 philosophy",
+          "quote": "Transformers is a PyTorch-first library. It provides models that are faithful to their papers, easy to use, and easy to hack.",
+          "chunk_ids": [
+            "url:hf-transformers::c0066"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0066"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q06",
+      "doc_id": "url:hf-transformers",
+      "question": "How can the core Transformers classes be initialized from pretrained checkpoints?",
+      "answer_reference": "Via a common from_pretrained() method that downloads, caches, and loads class instances and associated data.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 philosophy › What you can expect",
+          "quote": "All of these classes can be initialized in a simple and unified way from pretrained instances by using a common\n    `from_pretrained()` method",
+          "chunk_ids": [
+            "url:hf-transformers::c0069"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0069"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q07",
+      "doc_id": "url:hf-transformers",
+      "question": "What is the Pipeline API in Transformers?",
+      "answer_reference": "A simple but powerful inference API for many ML tasks with any model from the Hugging Face Hub.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 pipeline_tutorial",
+          "quote": "The [Pipeline](/docs/transformers/v5.24.1/en/main_classes/pipelines#transformers.Pipeline) is a simple but powerful inference API that is readily available for a variety of machine learning tasks with any model from the Hugging Face [Hub](https://hf.co/models).",
+          "chunk_ids": [
+            "url:hf-transformers::c0086"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q08",
+      "doc_id": "url:hf-transformers",
+      "question": "What does the text-generation tutorial say about generate() in Transformers?",
+      "answer_reference": "generate() is the API that handles text generation and is available for models with generative capabilities.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 llm_tutorial",
+          "quote": "In Transformers, the [generate()](/docs/transformers/v5.24.1/en/main_classes/text_generation#transformers.GenerationMixin.generate) API handles text generation, and it is available for all models with generative capabilities.",
+          "chunk_ids": [
+            "url:hf-transformers::c0118"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0118"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q09",
+      "doc_id": "url:hf-transformers",
+      "question": "How do Pipeline inference and PEFT fine-tuning relate in the Transformers docs?",
+      "answer_reference": "Pipeline is the Hub-ready inference API; PEFT fine-tunes only small adapter parameters on a pretrained model.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 pipeline_tutorial",
+          "quote": "The [Pipeline](/docs/transformers/v5.24.1/en/main_classes/pipelines#transformers.Pipeline) is a simple but powerful inference API that is readily available for a variety of machine learning tasks with any model from the Hugging Face [Hub](https://hf.co/models).",
+          "chunk_ids": [
+            "url:hf-transformers::c0086"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 peft",
+          "quote": "[Parameter-efficient fine-tuning (PEFT)](https://huggingface.co/docs/peft/index) methods only fine-tune a small number of extra model parameters (adapters) on top of a pretrained model.",
+          "chunk_ids": [
+            "url:hf-transformers::c0197"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0086",
+        "url:hf-transformers::c0197"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q13",
+      "doc_id": "url:hf-transformers",
+      "question": "How do the docs define fine-tuning relative to pretraining weights?",
+      "answer_reference": "Fine-tuning continues training a pretrained model on a smaller task/domain dataset and does not start from random weights.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 training",
+          "quote": "Fine-tuning continues training a large pretrained model on a smaller dataset specific to a task or domain.",
+          "chunk_ids": [
+            "url:hf-transformers::c0147"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0147"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q10",
+      "doc_id": "url:hf-transformers",
+      "question": "What do PEFT methods fine-tune according to the Transformers docs?",
+      "answer_reference": "Only a small number of extra adapter parameters on top of a pretrained model.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 peft",
+          "quote": "[Parameter-efficient fine-tuning (PEFT)](https://huggingface.co/docs/peft/index) methods only fine-tune a small number of extra model parameters (adapters) on top of a pretrained model.",
+          "chunk_ids": [
+            "url:hf-transformers::c0197"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0197"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q11",
+      "doc_id": "url:hf-transformers",
+      "question": "How does Transformers integrate with the PEFT library?",
+      "answer_reference": "Through PeftAdapterMixin added to all PreTrainedModel classes.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 peft",
+          "quote": "Transformers integrates directly with the PEFT library through [PeftAdapterMixin](/docs/transformers/v5.24.1/en/main_classes/peft#transformers.integrations.PeftAdapterMixin), added to all [PreTrainedModel](/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel) classes.",
+          "chunk_ids": [
+            "url:hf-transformers::c0198"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0198"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hf_q12",
+      "doc_id": "url:hf-transformers",
+      "question": "What minimum PEFT version does the Transformers integration require?",
+      "answer_reference": "peft >= 0.20.0",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 peft",
+          "quote": "Install PEFT to get started. The integration requires `peft >= 0.20.0`.",
+          "chunk_ids": [
+            "url:hf-transformers::c0167"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:hf-transformers::c0167"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:40:00Z",
+      "notes": null
+    }
+  ]
+}
