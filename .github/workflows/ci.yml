@@ -47,3 +47,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:qdrant-docs
           python -m scripts.validate_eval --doc-id url:fastapi-docs
           python -m scripts.validate_eval --doc-id url:hf-transformers
+          python -m scripts.validate_eval --doc-id url:vllm-docs

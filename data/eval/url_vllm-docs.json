@@ -1,0 +1,403 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:vllm-docs",
+  "title": "vLLM Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Live agentic LLM split (llm_ok=135, llm_fallback=1); formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "vllm_q01",
+      "doc_id": "url:vllm-docs",
+      "question": "How do the official docs introduce what vLLM is?",
+      "answer_reference": "A fast and easy-to-use library for LLM inference and serving.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Welcome to vLLM",
+          "quote": "vLLM is a fast and easy-to-use library for LLM inference and serving.",
+          "chunk_ids": [
+            "url:vllm-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q02",
+      "doc_id": "url:vllm-docs",
+      "question": "What tagline do the docs use for vLLM?",
+      "answer_reference": "Easy, fast, and cheap LLM serving for everyone.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Welcome to vLLM",
+          "quote": "Easy, fast, and cheap LLM serving for everyone",
+          "chunk_ids": [
+            "url:vllm-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q03",
+      "doc_id": "url:vllm-docs",
+      "question": "Where was vLLM originally developed according to the welcome page?",
+      "answer_reference": "The Sky Computing Lab at UC Berkeley.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Welcome to vLLM",
+          "quote": "Originally developed in the Sky Computing Lab at UC Berkeley, vLLM has grown into one of the most active open-source AI projects",
+          "chunk_ids": [
+            "url:vllm-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q04",
+      "doc_id": "url:vllm-docs",
+      "question": "How does vLLM manage attention key and value memory according to the feature list?",
+      "answer_reference": "With PagedAttention.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Welcome to vLLM",
+          "quote": "Efficient management of attention key and value memory with PagedAttention",
+          "chunk_ids": [
+            "url:vllm-docs::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q05",
+      "doc_id": "url:vllm-docs",
+      "question": "Which quantization formats does the welcome page list for vLLM?",
+      "answer_reference": "FP8, MXFP8/MXFP4, NVFP4, INT8, INT4, GPTQ/AWQ, GGUF, compressed-tensors, ModelOpt, TorchAO, and more.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Welcome to vLLM",
+          "quote": "Quantization: FP8, MXFP8/MXFP4, NVFP4, INT8, INT4, GPTQ/AWQ, GGUF, compressed-tensors, ModelOpt, TorchAO, and more",
+          "chunk_ids": [
+            "url:vllm-docs::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q06",
+      "doc_id": "url:vllm-docs",
+      "question": "What offline Quickstart mode is listed, and how does Online Serving introduce the HTTP server?",
+      "answer_reference": "Offline batched inference; an HTTP server compatible with many interfaces.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Quickstart",
+          "quote": "Offline batched inference",
+          "chunk_ids": [
+            "url:vllm-docs::c0006"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "4 Online Serving",
+          "quote": "vLLM provides an HTTP server that is compatible with many interfaces!",
+          "chunk_ids": [
+            "url:vllm-docs::c0042"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0006",
+        "url:vllm-docs::c0042"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q07",
+      "doc_id": "url:vllm-docs",
+      "question": "Which imports does the Quickstart use to set up the offline LLM engine and sampling?",
+      "answer_reference": "from vllm import LLM, SamplingParams",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Quickstart",
+          "quote": "from vllm import LLM, SamplingParams",
+          "chunk_ids": [
+            "url:vllm-docs::c0016"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q08",
+      "doc_id": "url:vllm-docs",
+      "question": "Which example model does the Quickstart pass to LLM for offline inference?",
+      "answer_reference": "facebook/opt-125m",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Quickstart",
+          "quote": "llm = LLM(model=\"facebook/opt-125m\")",
+          "chunk_ids": [
+            "url:vllm-docs::c0018"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q09",
+      "doc_id": "url:vllm-docs",
+      "question": "How do the Installation docs recommend installing vLLM on NVIDIA GPUs?",
+      "answer_reference": "Using pip directly.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Installation",
+          "quote": "If you are using NVIDIA GPUs, you can install vLLM using pip directly.",
+          "chunk_ids": [
+            "url:vllm-docs::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q10",
+      "doc_id": "url:vllm-docs",
+      "question": "What does the OpenAI-Compatible Server page say vLLM's HTTP server implements?",
+      "answer_reference": "OpenAI's Completions API, Chat API, and more.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 OpenAI-Compatible Server",
+          "quote": "vLLM provides an HTTP server that implements OpenAI's Completions API, Chat API, and more!",
+          "chunk_ids": [
+            "url:vllm-docs::c0108"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0108"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q11",
+      "doc_id": "url:vllm-docs",
+      "question": "How can you run offline inference in your own code according to the Offline Inference page?",
+      "answer_reference": "Using vLLM's LLM class.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Offline Inference",
+          "quote": "Offline inference is possible in your own code using vLLM's LLM class.",
+          "chunk_ids": [
+            "url:vllm-docs::c0164"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0164"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q12",
+      "doc_id": "url:vllm-docs",
+      "question": "Which model categories does the Supported Models page say vLLM covers?",
+      "answer_reference": "Generative and pooling models across various tasks.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Supported Models",
+          "quote": "vLLM supports generative and pooling models across various tasks.",
+          "chunk_ids": [
+            "url:vllm-docs::c0193"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0193"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q13",
+      "doc_id": "url:vllm-docs",
+      "question": "What do Engine Arguments control, and what does Automatic Prefix Caching store for reuse?",
+      "answer_reference": "Engine arguments control vLLM engine behavior; APC caches KV cache of existing queries for shared-prefix reuse.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Engine Arguments",
+          "quote": "Engine arguments control the behavior of the vLLM engine.",
+          "chunk_ids": [
+            "url:vllm-docs::c0295"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "9 Automatic Prefix Caching",
+          "quote": "Automatic Prefix Caching (APC in short) caches the KV cache of existing queries, so that a new query can directly reuse the KV cache if it shares the same prefix with one of the existing queries, allowing the new query to skip the computation of the shared part.",
+          "chunk_ids": [
+            "url:vllm-docs::c0513"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0295",
+        "url:vllm-docs::c0513"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q14",
+      "doc_id": "url:vllm-docs",
+      "question": "What does Automatic Prefix Caching (APC) cache, and why?",
+      "answer_reference": "It caches the KV cache of existing queries so a new query sharing a prefix can reuse it and skip shared computation.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 Automatic Prefix Caching",
+          "quote": "Automatic Prefix Caching (APC in short) caches the KV cache of existing queries, so that a new query can directly reuse the KV cache if it shares the same prefix with one of the existing queries, allowing the new query to skip the computation of the shared part.",
+          "chunk_ids": [
+            "url:vllm-docs::c0513"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0513"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "vllm_q15",
+      "doc_id": "url:vllm-docs",
+      "question": "What does the Architecture Overview document provide?",
+      "answer_reference": "An overview of the vLLM architecture.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "10 Architecture Overview",
+          "quote": "This document provides an overview of the vLLM architecture.",
+          "chunk_ids": [
+            "url:vllm-docs::c0524"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:vllm-docs::c0524"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T16:20:00Z",
+      "notes": null
+    }
+  ]
+}

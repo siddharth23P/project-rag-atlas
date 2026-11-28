@@ -211,7 +211,6 @@ FASTAPI_DOCS = UrlSeedSpec(
 )
 
 
-
 # Primary entry: https://huggingface.co/docs/transformers/
 # Markdown endpoints (core inference/training cluster; never expand via link crawl).
 HF_TRANSFORMERS_DOCS = UrlSeedSpec(
@@ -239,6 +238,37 @@ HF_TRANSFORMERS_DOCS = UrlSeedSpec(
 )
 
 
+# Primary entry: https://docs.vllm.ai/ → /en/stable/
+# Core intro + serving/inference cluster only — never expand via link crawl.
+VLLM_DOCS = UrlSeedSpec(
+    slug="vllm-docs",
+    title="vLLM Documentation (official)",
+    source_url="https://docs.vllm.ai/",
+    seed_urls=(
+        "https://docs.vllm.ai/en/stable/",
+        "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
+        "https://docs.vllm.ai/en/stable/getting_started/installation/",
+        # openai_compatible_server/ is a meta-refresh stub → online_serving/
+        "https://docs.vllm.ai/en/stable/serving/online_serving/",
+        "https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/",
+        "https://docs.vllm.ai/en/stable/serving/offline_inference/",
+        "https://docs.vllm.ai/en/stable/models/supported_models/",
+        "https://docs.vllm.ai/en/stable/configuration/engine_args/",
+        "https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/",
+        "https://docs.vllm.ai/en/stable/design/arch_overview/",
+    ),
+    topics=("llm", "quantization", "rag"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official vLLM documentation: high-throughput LLM serving engine, "
+        "quickstart and installation, OpenAI-compatible server, offline "
+        "inference, supported models, engine arguments, automatic prefix "
+        "caching, and architecture overview."
+    ),
+    authors=("vLLM team",),
+)
+
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -248,4 +278,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     QDRANT_DOCS.slug: QDRANT_DOCS,
     FASTAPI_DOCS.slug: FASTAPI_DOCS,
     HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
+    VLLM_DOCS.slug: VLLM_DOCS,
 }

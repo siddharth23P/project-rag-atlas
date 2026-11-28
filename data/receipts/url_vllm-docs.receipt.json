@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:vllm-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://docs.vllm.ai/",
+  "pdf_path": "data/raw/url_vllm-docs.txt",
+  "pdf_sha256": "3887d3737878e1488c80a999dba779b5816ba2f8178c639b0a25879d299c3b3b",
+  "byte_size": 234898,
+  "fetched_at": "2026-11-28T16:05:21.393372Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://docs.vllm.ai/en/stable/",
+    "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
+    "https://docs.vllm.ai/en/stable/getting_started/installation/",
+    "https://docs.vllm.ai/en/stable/serving/online_serving/",
+    "https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/",
+    "https://docs.vllm.ai/en/stable/serving/offline_inference/",
+    "https://docs.vllm.ai/en/stable/models/supported_models/",
+    "https://docs.vllm.ai/en/stable/configuration/engine_args/",
+    "https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/",
+    "https://docs.vllm.ai/en/stable/design/arch_overview/"
+  ]
+}
