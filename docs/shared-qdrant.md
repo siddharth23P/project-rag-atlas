@@ -15,12 +15,12 @@
 Production / Cursor Cloud Agents **must** set:
 
 ```bash
-QDRANT_URL=https://YOUR-SHARED-QDRANT-HOST:6333   # fill via Cursor secret — do not invent
+QDRANT_URL=https://YOUR-SHARED-QDRANT-HOST:443   # fill via Cursor secret — do not invent
 QDRANT_API_KEY=                                   # optional; set if the cluster requires it
 QDRANT_COLLECTION=research_chunks_v1
 ```
 
-Local `docker compose` Qdrant (`http://localhost:6333`) is for **solo laptop** Step 0 / smoke only. Leaving the default localhost URL on a cloud agent creates an isolated empty DB and wastes embed cost.
+For HTTPS reverse proxies / Cloudflare quick tunnels, use **`:443`** (or omit the port — `get_qdrant_client` normalizes port-less `https://` to 443). A bare `https://host` without that fix makes `qdrant-client` dial **6333** and fail with network errors. Local `docker compose` Qdrant (`http://localhost:6333`) is for **solo laptop** Step 0 / smoke only. Leaving the default localhost URL on a cloud agent creates an isolated empty DB and wastes embed cost.
 
 ## Skip re-embed
 

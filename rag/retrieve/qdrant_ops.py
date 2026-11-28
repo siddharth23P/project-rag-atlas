@@ -25,10 +25,38 @@ PAYLOAD_INDEXES: list[tuple[str, qm.PayloadSchemaType]] = [
 VECTOR_NAME = "dense"
 
 
+def normalize_qdrant_url(url: str) -> str:
+    """Ensure HTTPS Cloudflare / reverse-proxy URLs use port 443.
+
+    ``qdrant-client`` defaults a port-less URL to **6333**, which breaks
+    HTTPS tunnels that terminate on 443 (e.g. ``*.trycloudflare.com``).
+    """
+    from urllib.parse import urlparse, urlunparse
+
+    raw = (url or "").strip().rstrip("/")
+    if not raw:
+        return raw
+    parsed = urlparse(raw)
+    if parsed.scheme == "https" and parsed.port is None and parsed.hostname:
+        # urlparse omits :443 from .port; rebuild with explicit 443 so the
+        # client does not fall back to 6333.
+        netloc = parsed.hostname
+        if parsed.username:
+            auth = parsed.username
+            if parsed.password:
+                auth += f":{parsed.password}"
+            netloc = f"{auth}@{netloc}"
+        netloc = f"{netloc}:443"
+        return urlunparse(
+            (parsed.scheme, netloc, parsed.path, parsed.params, parsed.query, parsed.fragment)
+        ).rstrip("/")
+    return raw
+
+
 def get_qdrant_client() -> QdrantClient:
     settings = get_settings()
     return QdrantClient(
-        url=settings.qdrant_url,
+        url=normalize_qdrant_url(settings.qdrant_url),
         api_key=settings.qdrant_api_key or None,
         timeout=60,
         check_compatibility=False,
