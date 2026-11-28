@@ -1,0 +1,10 @@
+{
+  "doc_id": "url:pydantic-docs",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "blocked": true,
+  "blocked_reason": "OpenAI API 429: no credits remaining (embeddings + chat). Formal @k not computed; no fake scores.",
+  "n_questions_approved": 12,
+  "n_chunks_lock": 95,
+  "integrity_ok": true,
+  "metrics": null
+}

@@ -1,0 +1,27 @@
+{
+  "doc_id": "url:pydantic-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://docs.pydantic.dev/",
+  "pdf_path": "data/raw/url_pydantic-docs.txt",
+  "pdf_sha256": "da7c8159e7acebb0ec7cd76493e05f6a971eba3334f75015693a346bfa88cc64",
+  "byte_size": 60441,
+  "fetched_at": "2026-11-28T15:05:31.629134Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=8",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://docs.pydantic.dev/latest/",
+    "https://docs.pydantic.dev/latest/why/",
+    "https://docs.pydantic.dev/latest/concepts/models/",
+    "https://docs.pydantic.dev/latest/concepts/validators/",
+    "https://docs.pydantic.dev/latest/concepts/fields/",
+    "https://docs.pydantic.dev/latest/concepts/serialization/",
+    "https://docs.pydantic.dev/latest/concepts/config/",
+    "https://docs.pydantic.dev/latest/migration/"
+  ]
+}

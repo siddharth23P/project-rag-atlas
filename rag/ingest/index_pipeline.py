@@ -8,10 +8,10 @@ from pathlib import Path
 from typing import Any
 
 from rag.config import get_settings
-from rag.config.paths import meta_path_for, pdf_path_for
+from rag.config.paths import meta_path_for, source_path_for
 from rag.ingest.chunk import chunk_document
 from rag.ingest.embed import MissingOpenAIKeyError, embed_texts, require_openai_api_key
-from rag.ingest.parse import extract_full_text
+from rag.ingest.parse import extract_document_text
 from rag.models.chunk import Chunk, ChunkConfig, ChunkStrategy
 from rag.models.document_meta import DocumentMeta
 from rag.observability.langfuse_tracing import traced_span
@@ -99,9 +99,9 @@ def run_index(
     config = config or ChunkConfig()
     strategy_id = config.strategy_id()
     meta = load_meta(doc_id)
-    pdf = pdf_path_for(doc_id)
-    if not pdf.exists():
-        raise FileNotFoundError(f"Missing PDF: {pdf}")
+    source = source_path_for(doc_id)
+    if not source.exists():
+        raise FileNotFoundError(f"Missing source artifact (PDF or .txt): {source}")
 
     root_meta: dict[str, Any] = {
         "run_type": "ingest",
@@ -132,7 +132,7 @@ def run_index(
         metadata=root_meta,
         tags=["step2", "index", doc_id],
         input={
-            "pdf": str(pdf),
+            "source": str(source),
             "strategy": config.strategy.value,
             "use_locked_chunks": use_locked_chunks,
         },
@@ -145,7 +145,7 @@ def run_index(
             )
             text_chars = sum(len(c.text) for c in chunks)
         else:
-            text = extract_full_text(pdf)
+            text = extract_document_text(source)
             text_chars = len(text)
             try:
                 chunks = chunk_document(

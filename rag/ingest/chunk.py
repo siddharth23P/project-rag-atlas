@@ -20,6 +20,8 @@ _SECTION_HEADING_RE = re.compile(
     r"\d+(?:\.\d+)*\s+[A-Z][\w\-]*(?:\s+[\w\-/,&:()]+)*"
     r")\s*$"
 )
+# Markdown ATX headings from HTML docs extracts / URL concatenations.
+_MD_HEADING_RE = re.compile(r"^(#{1,3})\s+(\S.*)$")
 _PARAGRAPH_SPLIT_RE = re.compile(r"\n\s*\n+")
 
 
@@ -34,11 +36,21 @@ def estimate_tokens(text: str) -> int:
         return max(1, len(text) // 4)
 
 
-def _is_heading(line: str) -> bool:
+def _heading_path(line: str) -> str | None:
+    """Return section_path if ``line`` is a heading, else None."""
     s = line.strip()
     if not s or len(s) > 120:
-        return False
-    return bool(_SECTION_HEADING_RE.match(s))
+        return None
+    md = _MD_HEADING_RE.match(s)
+    if md:
+        return md.group(2).strip()
+    if _SECTION_HEADING_RE.match(s):
+        return s
+    return None
+
+
+def _is_heading(line: str) -> bool:
+    return _heading_path(line) is not None
 
 
 def split_into_sections(text: str) -> list[tuple[str, str]]:
@@ -53,10 +65,11 @@ def split_into_sections(text: str) -> list[tuple[str, str]]:
     current_lines: list[str] = []
 
     for line in lines:
-        if _is_heading(line):
+        path = _heading_path(line)
+        if path is not None:
             if current_lines and any(ln.strip() for ln in current_lines):
                 sections.append((current_path, current_lines))
-            current_path = line.strip()
+            current_path = path
             current_lines = []
         else:
             current_lines.append(line)

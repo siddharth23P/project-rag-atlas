@@ -26,6 +26,22 @@ def pdf_path_for(doc_id: str) -> Path:
     return RAW_DIR / f"{doc_id_to_slug(doc_id)}.pdf"
 
 
+def raw_text_path_for(doc_id: str) -> Path:
+    """Concatenated plaintext / Markdown extract for ``source=url`` docs."""
+    return RAW_DIR / f"{doc_id_to_slug(doc_id)}.txt"
+
+
+def source_path_for(doc_id: str) -> Path:
+    """Resolve the on-disk source artifact (PDF preferred, else ``.txt``)."""
+    pdf = pdf_path_for(doc_id)
+    if pdf.is_file():
+        return pdf
+    txt = raw_text_path_for(doc_id)
+    if txt.is_file():
+        return txt
+    return pdf
+
+
 def meta_path_for(doc_id: str) -> Path:
     return META_DIR / f"{doc_id_to_slug(doc_id)}.json"
 

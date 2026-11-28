@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E: Attention + BERT + LoRA + RAG (Lewis) + GPTQ + ReAct + Mamba + QLoRA + GPT-3 done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs start with Pydantic (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -73,6 +73,18 @@
       "bucket": "foundations_llms",
       "priority": 9,
       "status": "done"
+    }
+  ],
+  "docs": [
+    {
+      "doc_id": "url:pydantic-docs",
+      "source": "url",
+      "title": "Pydantic Validation Documentation (v2)",
+      "primary_url": "https://docs.pydantic.dev/",
+      "bucket": "libraries_validation",
+      "priority": 1,
+      "status": "in_progress",
+      "seed_pages": 8
     }
   ]
 }

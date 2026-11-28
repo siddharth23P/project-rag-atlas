@@ -24,7 +24,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from rag.config.paths import eval_path_for, meta_path_for, pdf_path_for
+from rag.config.paths import eval_path_for, meta_path_for, source_path_for
 from rag.eval.integrity import save_locked_chunks, validate_eval_integrity
 from rag.eval.loader import load_eval_set_for_doc
 from rag.eval.remap_gold import (
@@ -37,7 +37,7 @@ from rag.ingest.agentic_chunk import get_fallback_stats
 from rag.ingest.chunk import chunk_document, estimate_tokens, rfc3339_date
 from rag.ingest.embed import MissingOpenAIKeyError, require_openai_api_key
 from rag.ingest.index_pipeline import load_meta, update_meta_chunk_strategy
-from rag.ingest.parse import extract_full_text
+from rag.ingest.parse import extract_document_text
 from rag.models.chunk import Chunk, ChunkConfig, ChunkStrategy
 from rag.models.eval_case import EvalSet
 
@@ -176,9 +176,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     meta = load_meta(doc_id)
-    pdf = pdf_path_for(doc_id)
-    text = extract_full_text(pdf)
-    print(f"Chunking {doc_id} with {strategy_id} …", flush=True)
+    source = source_path_for(doc_id)
+    if not source.is_file():
+        print(f"ERROR: missing source artifact: {source}", file=sys.stderr)
+        return 1
+    text = extract_document_text(source)
+    print(f"Chunking {doc_id} with {strategy_id} from {source.name} …", flush=True)
     chunks = chunk_document(text, meta, config, embed_model="integrity-lock")
     stats = get_fallback_stats()
     print(

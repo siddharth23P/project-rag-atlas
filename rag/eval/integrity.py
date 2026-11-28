@@ -25,9 +25,9 @@ import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from rag.config.paths import EVAL_DIR, meta_path_for, pdf_path_for
+from rag.config.paths import EVAL_DIR, meta_path_for, source_path_for
 from rag.ingest.chunk import chunk_document
-from rag.ingest.parse import extract_full_text
+from rag.ingest.parse import extract_document_text
 from rag.models.chunk import Chunk, ChunkConfig, ChunkStrategy
 from rag.models.document_meta import DocumentMeta
 from rag.models.eval_case import EvalCase, EvalSet, QuestionType
@@ -105,20 +105,21 @@ def rebuild_chunks_for_doc(
     embed_model: str = "integrity-check",
     prefer_lock: bool = True,
 ) -> list[Chunk]:
-    """Extract PDF text and chunk with the gold strategy (no embedding / Qdrant).
+    """Extract source text and chunk with the gold strategy (no embedding / Qdrant).
 
     For agentic strategies, prefer the locked snapshot when present so quote
     checks stay deterministic across CI / re-validate without chat drift.
+    Accepts PDF or ``.txt`` URL-doc extracts (``source_path_for``).
     """
     if prefer_lock:
         locked = load_locked_chunks(doc_id, strategy_id)
         if locked is not None:
             return locked
 
-    pdf = pdf_path or pdf_path_for(doc_id)
+    source = pdf_path or source_path_for(doc_id)
     meta_p = meta_path or meta_path_for(doc_id)
-    if not pdf.is_file():
-        raise FileNotFoundError(f"PDF missing for integrity check: {pdf}")
+    if not source.is_file():
+        raise FileNotFoundError(f"source missing for integrity check: {source}")
     if not meta_p.is_file():
         raise FileNotFoundError(f"metadata missing for integrity check: {meta_p}")
     meta = DocumentMeta.model_validate_json(meta_p.read_text(encoding="utf-8"))
@@ -129,9 +130,9 @@ def rebuild_chunks_for_doc(
         raise ValueError(
             f"strategy_id round-trip mismatch: parsed {cfg.strategy_id()!r} != {strategy_id!r}"
         )
-    text = extract_full_text(pdf)
+    text = extract_document_text(source)
     if not text.strip():
-        raise ValueError(f"empty PDF text extract: {pdf}")
+        raise ValueError(f"empty source text extract: {source}")
     return chunk_document(text, meta, cfg, embed_model=embed_model)
 
 

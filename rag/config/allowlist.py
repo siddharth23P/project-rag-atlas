@@ -1,4 +1,4 @@
-"""HTTPS host allowlist for PDF downloads (no open crawl)."""
+"""HTTPS host allowlist for PDF / URL downloads (no open crawl)."""
 
 from __future__ import annotations
 
@@ -16,12 +16,52 @@ ALLOWED_PDF_HOSTS: frozenset[str] = frozenset(
     }
 )
 
+# Wave E Batch 3 — official library docs (seed URLs only; no open crawl).
+# Include redirect targets (e.g. docs.pydantic.dev → pydantic.dev).
+ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
+    {
+        "docs.pydantic.dev",
+        "pydantic.dev",
+        "www.pydantic.dev",
+        "python.langchain.com",
+        "langchain-ai.github.io",
+        "docs.smith.langchain.com",
+        "ai.pydantic.dev",
+        "platform.openai.com",
+        "qdrant.tech",
+        "docs.ragas.io",
+        "huggingface.co",
+        "docs.vllm.ai",
+        "fastapi.tiangolo.com",
+    }
+)
+
+
+def _host(url: str) -> str:
+    return (urlparse(url).hostname or "").lower()
+
 
 def host_allowed(url: str) -> bool:
-    host = (urlparse(url).hostname or "").lower()
+    """True when the URL host is on the PDF and/or URL docs allowlist."""
+    host = _host(url)
     if not host:
         return False
-    if host in ALLOWED_PDF_HOSTS:
+    if host in ALLOWED_PDF_HOSTS or host in ALLOWED_URL_HOSTS:
         return True
     # Allow arxiv.org subdomains (e.g. regional CDN)
-    return host.endswith(".arxiv.org")
+    if host.endswith(".arxiv.org"):
+        return True
+    # Allow pydantic.dev docs CDN / subdomains
+    if host.endswith(".pydantic.dev"):
+        return True
+    return False
+
+
+def url_host_allowed(url: str) -> bool:
+    """Stricter check for HTML/Markdown doc fetches (Batch 3 URL seeds)."""
+    host = _host(url)
+    if not host:
+        return False
+    if host in ALLOWED_URL_HOSTS:
+        return True
+    return host.endswith(".pydantic.dev")

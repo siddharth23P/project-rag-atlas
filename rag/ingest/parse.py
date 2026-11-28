@@ -1,10 +1,26 @@
-"""PDF parse helpers (page count + text extract)."""
+"""PDF / HTML / plaintext parse helpers."""
 
 from __future__ import annotations
 
+import html as html_lib
+import re
 from pathlib import Path
 
 from pypdf import PdfReader
+
+_SCRIPT_RE = re.compile(r"<script[^>]*>.*?</script>", re.I | re.S)
+_STYLE_RE = re.compile(r"<style[^>]*>.*?</style>", re.I | re.S)
+_BR_RE = re.compile(r"<br\s*/?>", re.I)
+_BLOCK_CLOSE_RE = re.compile(r"</(p|div|h[1-6]|li|tr|section|pre|article)>", re.I)
+_H_OPEN_RE = re.compile(r"<h([1-3])[^>]*>", re.I)
+_TAG_RE = re.compile(r"<[^>]+>")
+_MD_CONTENT_RE = re.compile(
+    r'<div[^>]*class="[^"]*sl-markdown-content[^"]*"[^>]*>([\s\S]*?)</div>\s*'
+    r'(?:<footer|</article|<div class="pagination"|<script|</main)',
+    re.I,
+)
+_MAIN_RE = re.compile(r"<main[^>]*>([\s\S]*?)</main>", re.I)
+_ARTICLE_RE = re.compile(r"<article[^>]*>([\s\S]*?)</article>", re.I)
 
 
 def page_count(pdf_path: Path) -> int:
@@ -29,3 +45,40 @@ def extract_full_text(pdf_path: Path) -> str:
         if t.strip():
             parts.append(t.strip())
     return "\n\n".join(parts)
+
+
+def html_to_text(html: str) -> str:
+    """Extract readable text from a docs HTML page (Starlight / generic main)."""
+    body_match = _MD_CONTENT_RE.search(html)
+    if body_match:
+        body = body_match.group(1)
+    else:
+        main_match = _MAIN_RE.search(html)
+        if main_match:
+            body = main_match.group(1)
+        else:
+            art = _ARTICLE_RE.search(html)
+            body = art.group(1) if art else html
+
+    body = _SCRIPT_RE.sub("", body)
+    body = _STYLE_RE.sub("", body)
+    # Promote h1–h3 to Markdown ATX so section splitters see them.
+    body = _H_OPEN_RE.sub(lambda m: "\n" + "#" * int(m.group(1)) + " ", body)
+    body = _BR_RE.sub("\n", body)
+    body = _BLOCK_CLOSE_RE.sub("\n", body)
+    body = _TAG_RE.sub("", body)
+    body = html_lib.unescape(body)
+    body = re.sub(r"[ \t]+", " ", body)
+    body = re.sub(r"\n{3,}", "\n\n", body)
+    return body.strip()
+
+
+def extract_document_text(path: Path) -> str:
+    """Load document text from PDF, plaintext, Markdown, or HTML on disk."""
+    suffix = path.suffix.lower()
+    if suffix == ".pdf":
+        return extract_full_text(path)
+    raw = path.read_text(encoding="utf-8")
+    if suffix in {".html", ".htm"}:
+        return html_to_text(raw)
+    return raw
