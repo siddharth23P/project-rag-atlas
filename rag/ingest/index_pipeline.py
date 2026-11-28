@@ -1,0 +1,171 @@
+"""Index pipeline: load meta+PDF → chunk → embed → upsert → update chunk_strategy_id."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from rag.config import get_settings
+from rag.config.paths import meta_path_for, pdf_path_for
+from rag.ingest.chunk import chunk_document
+from rag.ingest.embed import MissingOpenAIKeyError, embed_texts, require_openai_api_key
+from rag.ingest.parse import extract_full_text
+from rag.models.chunk import Chunk, ChunkConfig
+from rag.models.document_meta import DocumentMeta
+from rag.observability.langfuse_tracing import traced_span
+from rag.retrieve.qdrant_ops import (
+    collection_point_count,
+    ensure_collection,
+    get_qdrant_client,
+    upsert_chunks,
+)
+
+
+@dataclass
+class IndexResult:
+    doc_id: str
+    chunk_strategy_id: str
+    chunk_count: int
+    points_upserted: int
+    collection_points: int
+    meta_path: Path
+    blocked: str | None = None
+    chunks: list[Chunk] = field(default_factory=list, repr=False)
+
+
+def load_meta(doc_id: str) -> DocumentMeta:
+    path = meta_path_for(doc_id)
+    if not path.exists():
+        raise FileNotFoundError(f"Missing DocumentMeta JSON: {path}")
+    return DocumentMeta.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def update_meta_chunk_strategy(meta: DocumentMeta, strategy_id: str) -> Path:
+    """Set chunk_strategy_id on disk without clobbering other human fields."""
+    path = meta_path_for(meta.doc_id)
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else meta.to_json_dict()
+    if data.get("human_locked") and data.get("chunk_strategy_id") not in ("", strategy_id):
+        # Still allow setting strategy id at index time — that field is pipeline-owned.
+        pass
+    data["chunk_strategy_id"] = strategy_id
+    # Keep pydantic validation
+    updated = DocumentMeta.model_validate(data)
+    path.write_text(
+        json.dumps(updated.to_json_dict(), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def run_index(
+    doc_id: str,
+    *,
+    config: ChunkConfig | None = None,
+    replace_doc_points: bool = True,
+) -> IndexResult:
+    """Full index path for one document. Does not fake embeddings if key missing."""
+    settings = get_settings()
+    config = config or ChunkConfig()
+    strategy_id = config.strategy_id()
+    meta = load_meta(doc_id)
+    pdf = pdf_path_for(doc_id)
+    if not pdf.exists():
+        raise FileNotFoundError(f"Missing PDF: {pdf}")
+
+    root_meta: dict[str, Any] = {
+        "run_type": "ingest",
+        "doc_id": doc_id,
+        "chunk_strategy_id": strategy_id,
+        "embed_model": settings.openai_embedding_model,
+    }
+
+    with traced_span(
+        "chunk.split",
+        trace_name="step2-index",
+        metadata=root_meta,
+        tags=["step2", "index", doc_id],
+        input={"pdf": str(pdf), "strategy": config.strategy.value},
+    ) as span:
+        text = extract_full_text(pdf)
+        chunks = chunk_document(
+            text,
+            meta,
+            config,
+            embed_model=settings.openai_embedding_model,
+        )
+        span.update(
+            output={
+                "chunk_count": len(chunks),
+                "text_chars": len(text),
+                "strategy_id": strategy_id,
+            }
+        )
+
+    # Hard stop before any fake vectors
+    try:
+        require_openai_api_key()
+    except MissingOpenAIKeyError as exc:
+        return IndexResult(
+            doc_id=doc_id,
+            chunk_strategy_id=strategy_id,
+            chunk_count=len(chunks),
+            points_upserted=0,
+            collection_points=-1,
+            meta_path=meta_path_for(doc_id),
+            blocked=str(exc),
+            chunks=chunks,
+        )
+
+    with traced_span(
+        "embed.batch",
+        trace_name="step2-index-embed",
+        metadata=root_meta,
+        tags=["step2", "embed", doc_id],
+        input={"n": len(chunks)},
+    ) as span:
+        vectors = embed_texts([c.text for c in chunks])
+        span.update(output={"embedded": len(vectors), "dim": len(vectors[0]) if vectors else 0})
+
+    client = get_qdrant_client()
+    ensure_collection(client)
+
+    if replace_doc_points:
+        # Delete prior points for this doc_id so re-index is clean.
+        from qdrant_client.http import models as qm
+
+        client.delete(
+            collection_name=settings.qdrant_collection,
+            points_selector=qm.FilterSelector(
+                filter=qm.Filter(
+                    must=[
+                        qm.FieldCondition(
+                            key="doc_id", match=qm.MatchValue(value=doc_id)
+                        )
+                    ]
+                )
+            ),
+        )
+
+    with traced_span(
+        "qdrant.upsert",
+        trace_name="step2-index-upsert",
+        metadata=root_meta,
+        tags=["step2", "upsert", doc_id],
+        input={"n": len(chunks)},
+    ) as span:
+        n = upsert_chunks(chunks, vectors, client=client)
+        total = collection_point_count(client)
+        span.update(output={"upserted": n, "collection_points": total})
+
+    meta_path = update_meta_chunk_strategy(meta, strategy_id)
+    return IndexResult(
+        doc_id=doc_id,
+        chunk_strategy_id=strategy_id,
+        chunk_count=len(chunks),
+        points_upserted=n,
+        collection_points=total,
+        meta_path=meta_path,
+        chunks=chunks,
+    )

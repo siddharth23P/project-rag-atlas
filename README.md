@@ -59,25 +59,47 @@ Expected:
 
 Re-running is idempotent for the collection; each run emits another hello span.
 
+## Step 2 (chunk + index + retrieve)
+
+Done when search returns chunks for *Attention Is All You Need* filtered by `doc_id` / `topics`.
+
+```bash
+# Requires OPENAI_API_KEY in .env (vectors are never faked)
+python -m scripts.smoke_step2
+
+# Or step-by-step:
+python -m scripts.index_doc --doc-id arxiv:1706.03762
+python -m scripts.retrieve --query "What is multi-head attention?" \
+  --doc-id arxiv:1706.03762 --topics transformers -k 5
+```
+
+Default `chunk_strategy_id`: `recursive_v1_c2800_o350_std` (RecursiveCharacter, ~10–15% overlap). Section-aware ablation is Step 5.
+
+Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear blocked note.
+
 ## Layout
 
 ```
 rag/
   config/       # settings (Step 0)
-  models/       # DocumentMeta etc. (Step 1)
-  ingest/       # fetch/parse/chunk/upsert (Step 1+)
-  retrieve/     # Qdrant search (Step 2+)
+  models/       # DocumentMeta, ChunkConfig, Chunk
+  ingest/       # fetch/parse/chunk/embed/index
+  retrieve/     # Qdrant upsert + filtered search
+  observability/# Langfuse span helpers
   eval/         # RAGAS + @k (Step 4)
   graphs/       # LangGraph (later)
 scripts/
   smoke_step0.py
+  smoke_step2.py
+  index_doc.py
+  retrieve.py
 data/
   raw/ meta/ eval/ runs/
 ```
 
 ## Dependencies
 
-Declared in `pyproject.toml`. Core: `langchain`, `langgraph`, `pydantic`, `qdrant-client`, `langfuse`, `openai`. Optional: `ragas` via `pip install -e ".[eval]"`.
+Declared in `pyproject.toml`. Core: `langchain`, `langchain-text-splitters`, `langgraph`, `pydantic`, `qdrant-client`, `langfuse`, `openai`. Optional: `ragas` via `pip install -e ".[eval]"`.
 
 ## Phase 1 notes
 
