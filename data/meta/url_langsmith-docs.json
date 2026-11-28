@@ -1,0 +1,26 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:langsmith-docs",
+  "title": "LangSmith Documentation (official)",
+  "authors": [
+    "LangChain"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://docs.smith.langchain.com/",
+  "abstract": "Official LangSmith documentation: observability and tracing concepts, LangChain tracing quickstart, evaluation concepts and how-to, datasets, and prompt engineering / Prompt & Context Hub.",
+  "topics": [
+    "agents",
+    "eval",
+    "llm"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 11,
+  "pdf_sha256": "7dd287fc0f4d10c10c52b174950ed81d8a1de219406ac9da6bf342f60ce63521",
+  "ingested_at": "2026-11-28T17:43:26.798949Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

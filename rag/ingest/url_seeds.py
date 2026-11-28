@@ -298,6 +298,36 @@ HTTPX_TENACITY_DOCS = UrlSeedSpec(
     authors=("Encode OSS", "Julien Danjou", "tenacity contributors"),
 )
 
+# Primary entry: https://docs.smith.langchain.com/ (redirects to docs.langchain.com/langsmith/).
+# Markdown endpoints only — observability / eval / prompts cluster; never expand via crawl.
+LANGSMITH_DOCS = UrlSeedSpec(
+    slug="langsmith-docs",
+    title="LangSmith Documentation (official)",
+    source_url="https://docs.smith.langchain.com/",
+    seed_urls=(
+        # home.md redirects to observability.md — keep one copy only
+        "https://docs.langchain.com/langsmith/observability.md",
+        "https://docs.langchain.com/langsmith/observability-concepts.md",
+        "https://docs.langchain.com/langsmith/observability-quickstart.md",
+        "https://docs.langchain.com/langsmith/trace-with-langchain.md",
+        "https://docs.langchain.com/langsmith/log-llm-trace.md",
+        "https://docs.langchain.com/langsmith/evaluation.md",
+        "https://docs.langchain.com/langsmith/evaluation-concepts.md",
+        "https://docs.langchain.com/langsmith/evaluate-llm-application.md",
+        "https://docs.langchain.com/langsmith/manage-datasets.md",
+        "https://docs.langchain.com/langsmith/prompt-engineering-concepts.md",
+        "https://docs.langchain.com/langsmith/prompt-context-hub.md",
+    ),
+    topics=("eval", "llm", "agents"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official LangSmith documentation: observability and tracing concepts, "
+        "LangChain tracing quickstart, evaluation concepts and how-to, datasets, "
+        "and prompt engineering / Prompt & Context Hub."
+    ),
+    authors=("LangChain",),
+)
+
 
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
@@ -310,4 +340,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
     VLLM_DOCS.slug: VLLM_DOCS,
     HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
+    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
 }
