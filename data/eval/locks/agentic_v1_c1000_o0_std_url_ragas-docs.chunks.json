@@ -1,0 +1,2510 @@
+[
+  {
+    "chunk_id": "url:ragas-docs::c0000",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 0,
+    "text": "[Section: 1 Ragas]\nURL: https://docs.ragas.io/en/stable/",
+    "section_path": "1 Ragas",
+    "token_estimate": 20,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0001",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 1,
+    "text": "[Section: ✨ Introduction]\nRagas is a library that helps you move from \"vibe checks\" to systematic evaluation loops for your AI applications. It provides tools to supercharge the evaluation of Large Language Model (LLM) applications, enabling you to evaluate your LLM applications with ease and confidence.",
+    "section_path": "✨ Introduction",
+    "token_estimate": 62,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0002",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 2,
+    "text": "[Section: Why Ragas?]\nTraditional evaluation metrics don't capture what matters for LLM applications. Manual evaluation doesn't scale. Ragas solves this by combining LLM-driven metrics with systematic experimentation to create a continuous improvement loop.",
+    "section_path": "Why Ragas?",
+    "token_estimate": 47,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0003",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 3,
+    "text": "[Section: Key Features › Experiments-first approach]\nExperiments-first approach: Evaluate changes consistently with experiments. Make changes, run evaluations, observe results, and iterate to improve your LLM application.",
+    "section_path": "Key Features › Experiments-first approach",
+    "token_estimate": 40,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0004",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 4,
+    "text": "[Section: Key Features › Ragas Metrics]\nRagas Metrics: Create custom metrics tailored to your specific use case with simple decorators or use our library of available metrics. Learn more about metrics in Ragas.",
+    "section_path": "Key Features › Ragas Metrics",
+    "token_estimate": 42,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0005",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 5,
+    "text": "[Section: Key Features › Easy to integrate]\nEasy to integrate: Built-in dataset management, result tracking, and integration with popular frameworks like LangChain, LlamaIndex, and more.",
+    "section_path": "Key Features › Easy to integrate",
+    "token_estimate": 38,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0006",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 6,
+    "text": "[Section: Key Features › Getting Started and Resources]\n🚀 Get Started\n\nStart evaluating in 5 minutes with our quickstart guide.\n\n Get Started\n\n📚 Core Concepts\n\nUnderstand experiments, metrics, and datasets—the building blocks of effective evaluation.\n\n Core Concepts\n\n🛠️ How-to Guides\n\nIntegrate Ragas into your workflow with practical guides for specific use cases.\n\n How-to Guides\n\n📖 References\n\nAPI documentation and technical details for diving deeper.",
+    "section_path": "Key Features › Getting Started and Resources",
+    "token_estimate": 97,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0007",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 7,
+    "text": "[Section: Want help improving your AI application using evals? › Improving AI Applications with Evals]\nIn the past 2 years, we have seen and helped improve many AI applications using evals.\n\nWe are compressing this knowledge into a product to replace vibe checks with eval loops so that you can focus on building great AI applications.\n\nIf you want help with improving and scaling up your AI application using evals, \u001f Book a slot or drop us a line: founders@vibrantlabs.com.",
+    "section_path": "Want help improving your AI application using evals? › Improving AI Applications with Evals",
+    "token_estimate": 104,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0008",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 8,
+    "text": "[Section: 2 🚀 Get Started - Ragas]\nURL: https://docs.ragas.io/en/stable/getstarted/",
+    "section_path": "2 🚀 Get Started - Ragas",
+    "token_estimate": 28,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0009",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 9,
+    "text": "[Section: 🚀 Get Started › Introduction to Ragas]\nWelcome to Ragas! The Get Started guides will walk you through the fundamentals of working with Ragas. These tutorials assume basic knowledge of Python and building LLM application pipelines.",
+    "section_path": "🚀 Get Started › Introduction to Ragas",
+    "token_estimate": 49,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0010",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 10,
+    "text": "[Section: 🚀 Get Started › Installation Reminder]\nBefore you proceed further, ensure that you have Ragas installed!",
+    "section_path": "🚀 Get Started › Installation Reminder",
+    "token_estimate": 25,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0011",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 11,
+    "text": "[Section: 🚀 Get Started › Tutorial Overview and Resources]\nNote\n\nThe tutorials provide an overview of what you can accomplish with Ragas and the basic skills needed to utilize it effectively. For an in-depth explanation of the core concepts behind Ragas, check out the Core Concepts page. You can also explore the How-to Guides for specific applications of Ragas.",
+    "section_path": "🚀 Get Started › Tutorial Overview and Resources",
+    "token_estimate": 74,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0012",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 12,
+    "text": "[Section: 🚀 Get Started › Community Support]\nIf you have any questions about Ragas, feel free to join our Discord community and ask in the #questions channel.",
+    "section_path": "🚀 Get Started › Community Support",
+    "token_estimate": 36,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0013",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 13,
+    "text": "[Section: Quickstart › Quick Start Overview]\nStart here to get up and running with Ragas in minutes:\n\nQuick Start: Get Running in 5 Minutes",
+    "section_path": "Quickstart › Quick Start Overview",
+    "token_estimate": 32,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0014",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 14,
+    "text": "[Section: Tutorials › Overview of AI Application Evaluations]\nLearn how to evaluate different types of AI applications:\n\nEvaluate a prompt - Test and compare different prompts\n\nEvaluate a simple RAG system - Evaluate a RAG application\n\nEvaluate an AI Workflow - Evaluate multi-step workflows\n\nEvaluate an AI Agent - Evaluate agentic applications",
+    "section_path": "Tutorials › Overview of AI Application Evaluations",
+    "token_estimate": 65,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0015",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 15,
+    "text": "[Section: 3 Evaluate a simple RAG system - Ragas]\nURL: https://docs.ragas.io/en/stable/getstarted/rag_eval/",
+    "section_path": "3 Evaluate a simple RAG system - Ragas",
+    "token_estimate": 32,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0016",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 16,
+    "text": "[Section: Evaluate a simple RAG system]\nThe purpose of this guide is to illustrate a simple workflow for testing and evaluating a RAG system with ragas. It assumes minimum knowledge in building RAG system and evaluation. Please refer to our installation instruction for installing ragas.",
+    "section_path": "Evaluate a simple RAG system",
+    "token_estimate": 56,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0017",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 17,
+    "text": "[Section: Basic Setup › Basic Setup]\nWe will use langchain_openai to set the LLM and embedding model for building our simple RAG. You may choose any other LLM and embedding model of your choice, to do that please refer to customizing models in langchain.\n\nfrom langchain_openai import ChatOpenAI\nfrom ragas.embeddings import OpenAIEmbeddings\nimport openai\n\nllm = ChatOpenAI(model=\"gpt-4o\")\nopenai_client = openai.OpenAI()\nembeddings = OpenAIEmbeddings(client=openai_client)\n\nOpenAI Embeddings API\n\nragas.embeddings.OpenAIEmbeddings exposes embed_text (single) and embed_texts (batch), not embed_query/embed_documents like some LangChain wrappers. The example below uses embed_texts for documents and embed_text for the query. Please refer to OpenAI embeddings implementation",
+    "section_path": "Basic Setup › Basic Setup",
+    "token_estimate": 177,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0018",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 18,
+    "text": "[Section: Build a Simple RAG System › Overview of RAG Components]\nTo build a simple RAG system, we need to define the following components:\n\nDefine a method to vectorize our docs\n\nDefine a method to retrieve the relevant docs\n\nDefine a method to generate the response",
+    "section_path": "Build a Simple RAG System › Overview of RAG Components",
+    "token_estimate": 57,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0019",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 19,
+    "text": "[Section: Build a Simple RAG System › RAG Class Implementation]\nimport numpy as np\n\nclass RAG:\n def __init__(self, model=\"gpt-4o\"):\n import openai\n\n self.llm = ChatOpenAI(model=model)\n openai_client = openai.OpenAI()\n self.embeddings = OpenAIEmbeddings(client=openai_client)\n self.doc_embeddings = None\n self.docs = None\n\n def load_documents(self, documents):\n \"\"\"Load documents and compute their embeddings.\"\"\"\n self.docs = documents\n self.doc_embeddings = self.embeddings.embed_texts(documents)\n\n def get_most_relevant_docs(self, query):\n \"\"\"Find the most relevant document for a given query.\"\"\"\n if not self.docs or not self.doc_embeddings:\n raise ValueError(\"Documents and their embeddings are not loaded.\")\n\n query_embedding = self.embeddings.embed_text(query)\n similarities = [\n np.dot(query_embedding, doc_emb)\n / (np.linalg.norm(query_embedding) * np.linalg.norm(doc_emb))\n for doc_emb in self.doc_embeddings\n ]\n most_relevant_doc_index = np.argmax(similarities)\n return [self.docs[most_relevant_doc_index]]",
+    "section_path": "Build a Simple RAG System › RAG Class Implementation",
+    "token_estimate": 227,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0020",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 20,
+    "text": "[Section: Build a Simple RAG System › RAG Class Implementation]\ndef generate_answer(self, query, relevant_doc):\n \"\"\"Generate an answer for a given query based on the most relevant document.\"\"\"\n prompt = f\"question: {query}\\n\\nDocuments: {relevant_doc}\"\n messages = [\n (\n \"system\",\n \"You are a helpful assistant that answers questions based on given documents only.\",\n ),\n (\"human\", prompt),\n ]\n ai_msg = self.llm.invoke(messages)\n return ai_msg.content",
+    "section_path": "Build a Simple RAG System › RAG Class Implementation",
+    "token_estimate": 99,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0021",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 21,
+    "text": "[Section: Load Documents › Loading Sample Documents]\nNow, let's load some documents and test our RAG system.\n\nsample_docs = [\n \"Albert Einstein proposed the theory of relativity, which transformed our understanding of time, space, and gravity.\",\n \"Marie Curie was a physicist and chemist who conducted pioneering research on radioactivity and won two Nobel Prizes.\",\n \"Isaac Newton formulated the laws of motion and universal gravitation, laying the foundation for classical mechanics.\",\n \"Charles Darwin introduced the theory of evolution by natural selection in his book 'On the Origin of Species'.\",\n \"Ada Lovelace is regarded as the first computer programmer for her work on Charles Babbage's early mechanical computer, the Analytical Engine.\",\n]",
+    "section_path": "Load Documents › Loading Sample Documents",
+    "token_estimate": 148,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0022",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 22,
+    "text": "[Section: Initialize RAG instance]\nrag = RAG()",
+    "section_path": "Initialize RAG instance",
+    "token_estimate": 13,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0023",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 23,
+    "text": "[Section: Load documents]\nrag.load_documents(sample_docs)",
+    "section_path": "Load documents",
+    "token_estimate": 12,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0024",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 24,
+    "text": "[Section: Query and retrieve the most relevant document]\nquery = \"Who introduced the theory of relativity?\"\nrelevant_doc = rag.get_most_relevant_docs(query)",
+    "section_path": "Query and retrieve the most relevant document",
+    "token_estimate": 33,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0025",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 25,
+    "text": "[Section: Generate an answer › Example of Generating an Answer with RAG]\nanswer = rag.generate_answer(query, relevant_doc)\n\nprint(f\"Query: {query}\")\nprint(f\"Relevant Document: {relevant_doc}\")\nprint(f\"Answer: {answer}\")\n\nOutput:\n\nQuery: Who introduced the theory of relativity?\nRelevant Document: ['Albert Einstein proposed the theory of relativity, which transformed our understanding of time, space, and gravity.']\nAnswer: Albert Einstein introduced the theory of relativity.",
+    "section_path": "Generate an answer › Example of Generating an Answer with RAG",
+    "token_estimate": 103,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0026",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 26,
+    "text": "[Section: Collect Evaluation Data › Collect Evaluation Data]\nTo collect evaluation data, we first need a set of queries to run against our RAG. We can run the queries through the RAG system and collect the response, retrieved_contexts for each query. You may also optionally prepare a set of golden answers for each query to evaluate the system's performance.\n\nsample_queries = [\n \"Who introduced the theory of relativity?\",\n \"Who was the first computer programmer?\",\n \"What did Isaac Newton contribute to science?\",\n \"Who won two Nobel Prizes for research on radioactivity?\",\n \"What is the theory of evolution by natural selection?\",\n]",
+    "section_path": "Collect Evaluation Data › Collect Evaluation Data",
+    "token_estimate": 127,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0027",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 27,
+    "text": "[Section: Collect Evaluation Data › Collect Evaluation Data]\nexpected_responses = [\n \"Albert Einstein proposed the theory of relativity, which transformed our understanding of time, space, and gravity.\",\n \"Ada Lovelace is regarded as the first computer programmer for her work on Charles Babbage's early mechanical computer, the Analytical Engine.\",\n \"Isaac Newton formulated the laws of motion and universal gravitation, laying the foundation for classical mechanics.\",\n \"Marie Curie was a physicist and chemist who conducted pioneering research on radioactivity and won two Nobel Prizes.\",\n \"Charles Darwin introduced the theory of evolution by natural selection in his book 'On the Origin of Species'.\",\n]\n\ndataset = []\n\nfor query, reference in zip(sample_queries, expected_responses):\n relevant_docs = rag.get_most_relevant_docs(query)\n response = rag.generate_answer(query, relevant_docs)\n dataset.append(\n {\n \"user_input\": query,\n \"retrieved_contexts\": relevant_docs,\n \"response\": response,\n \"reference\": reference,\n }\n )",
+    "section_path": "Collect Evaluation Data › Collect Evaluation Data",
+    "token_estimate": 203,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0028",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 28,
+    "text": "[Section: Collect Evaluation Data › Collect Evaluation Data]\nNow, load the dataset into EvaluationDataset object.\n\nfrom ragas import EvaluationDataset\n\nevaluation_dataset = EvaluationDataset.from_list(dataset)",
+    "section_path": "Collect Evaluation Data › Collect Evaluation Data",
+    "token_estimate": 37,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0029",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 29,
+    "text": "[Section: Evaluate › Evaluation Setup and Execution]\nWe have successfully collected the evaluation data. Now, we can evaluate our RAG system on the collected dataset using a set of commonly used RAG evaluation metrics. You may choose any model as evaluator LLM for evaluation.\n\nfrom ragas import evaluate\nfrom ragas.llms import LangchainLLMWrapper\n\nevaluator_llm = LangchainLLMWrapper(llm)\nfrom ragas.metrics import LLMContextRecall, Faithfulness, FactualCorrectness\n\nresult = evaluate(\n dataset=evaluation_dataset,\n metrics=[LLMContextRecall(), Faithfulness(), FactualCorrectness()],\n llm=evaluator_llm,\n)\nresult",
+    "section_path": "Evaluate › Evaluation Setup and Execution",
+    "token_estimate": 139,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0030",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 30,
+    "text": "[Section: Want help in improving your AI application using evals? › Introduction to Evals for AI Application Improvement]\nIn the past 2 years, we have seen and helped improve many AI applications using evals.\n\nWe are compressing this knowledge into a product to replace vibe checks with eval loops so that you can focus on building great AI applications.\n\nIf you want help with improving and scaling up your AI application using evals.\n\n🔗 Book a slot or drop us a line: founders@vibrantlabs.com.",
+    "section_path": "Want help in improving your AI application using evals? › Introduction to Evals for AI Application Improvement",
+    "token_estimate": 107,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0031",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 31,
+    "text": "[Section: Up Next › Generate test data for evaluating RAG]\nGenerate test data for evaluating RAG\n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n November 13, 2026\n\n \n \n \n \n \n \n \n December 16, 2025\n\n \n \n \n \n \n \n \n \n GitHub",
+    "section_path": "Up Next › Generate test data for evaluating RAG",
+    "token_estimate": 55,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0032",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 32,
+    "text": "[Section: Up Next › Generate test data for evaluating RAG]\n\\n",
+    "section_path": "Up Next › Generate test data for evaluating RAG",
+    "token_estimate": 15,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0033",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 33,
+    "text": "[Section: 4 List of available metrics - Ragas]\nURL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+    "section_path": "4 List of available metrics - Ragas",
+    "token_estimate": 32,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0034",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 34,
+    "text": "[Section: List of available metrics › Overview of Ragas Evaluation Metrics]\nRagas provides a set of evaluation metrics that can be used to measure the performance of your LLM application. These metrics are designed to help you objectively measure the performance of your application. Metrics are available for different applications and tasks, such as RAG and Agentic workflows.",
+    "section_path": "List of available metrics › Overview of Ragas Evaluation Metrics",
+    "token_estimate": 70,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0035",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 35,
+    "text": "[Section: List of available metrics › Nature and Customization of Metrics]\nEach metric are essentially paradigms that are designed to evaluate a particular aspect of the application. LLM Based metrics might use one or more LLM calls to arrive at the score or result. One can also modify or write your own metrics using ragas.",
+    "section_path": "List of available metrics › Nature and Customization of Metrics",
+    "token_estimate": 67,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0036",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 36,
+    "text": "[Section: Retrieval Augmented Generation › Context Precision]\nContext Precision",
+    "section_path": "Retrieval Augmented Generation › Context Precision",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0037",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 37,
+    "text": "[Section: Retrieval Augmented Generation › Context Recall]\nContext Recall",
+    "section_path": "Retrieval Augmented Generation › Context Recall",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0038",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 38,
+    "text": "[Section: Retrieval Augmented Generation › Context Entities Recall]\nContext Entities Recall",
+    "section_path": "Retrieval Augmented Generation › Context Entities Recall",
+    "token_estimate": 16,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0039",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 39,
+    "text": "[Section: Retrieval Augmented Generation › Noise Sensitivity]\nNoise Sensitivity",
+    "section_path": "Retrieval Augmented Generation › Noise Sensitivity",
+    "token_estimate": 16,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0040",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 40,
+    "text": "[Section: Retrieval Augmented Generation › Response Relevancy]\nResponse Relevancy",
+    "section_path": "Retrieval Augmented Generation › Response Relevancy",
+    "token_estimate": 18,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0041",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 41,
+    "text": "[Section: Retrieval Augmented Generation › Faithfulness]\nFaithfulness",
+    "section_path": "Retrieval Augmented Generation › Faithfulness",
+    "token_estimate": 15,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0042",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 42,
+    "text": "[Section: Retrieval Augmented Generation › Multimodal Faithfulness]\nMultimodal Faithfulness",
+    "section_path": "Retrieval Augmented Generation › Multimodal Faithfulness",
+    "token_estimate": 20,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0043",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 43,
+    "text": "[Section: Retrieval Augmented Generation › Multimodal Relevance]\nMultimodal Relevance",
+    "section_path": "Retrieval Augmented Generation › Multimodal Relevance",
+    "token_estimate": 20,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0044",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 44,
+    "text": "[Section: Nvidia Metrics › Answer Accuracy]\nAnswer Accuracy",
+    "section_path": "Nvidia Metrics › Answer Accuracy",
+    "token_estimate": 11,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0045",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 45,
+    "text": "[Section: Nvidia Metrics › Context Relevance]\nContext Relevance",
+    "section_path": "Nvidia Metrics › Context Relevance",
+    "token_estimate": 13,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0046",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 46,
+    "text": "[Section: Nvidia Metrics › Response Groundedness]\nResponse Groundedness",
+    "section_path": "Nvidia Metrics › Response Groundedness",
+    "token_estimate": 15,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0047",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 47,
+    "text": "[Section: Agents or Tool use cases › Topic adherence]\nTopic adherence",
+    "section_path": "Agents or Tool use cases › Topic adherence",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0048",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 48,
+    "text": "[Section: Agents or Tool use cases › Tool call Accuracy]\nTool call Accuracy",
+    "section_path": "Agents or Tool use cases › Tool call Accuracy",
+    "token_estimate": 16,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0049",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 49,
+    "text": "[Section: Agents or Tool use cases › Tool Call F1]\nTool Call F1",
+    "section_path": "Agents or Tool use cases › Tool Call F1",
+    "token_estimate": 18,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0050",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 50,
+    "text": "[Section: Agents or Tool use cases › Agent Goal Accuracy]\nAgent Goal Accuracy",
+    "section_path": "Agents or Tool use cases › Agent Goal Accuracy",
+    "token_estimate": 16,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0051",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 51,
+    "text": "[Section: Natural Language Comparison › Factual Correctness]\nFactual Correctness",
+    "section_path": "Natural Language Comparison › Factual Correctness",
+    "token_estimate": 16,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0052",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 52,
+    "text": "[Section: Natural Language Comparison › Semantic Similarity]\nSemantic Similarity",
+    "section_path": "Natural Language Comparison › Semantic Similarity",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0053",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 53,
+    "text": "[Section: Natural Language Comparison › Non LLM String Similarity]\nNon LLM String Similarity",
+    "section_path": "Natural Language Comparison › Non LLM String Similarity",
+    "token_estimate": 20,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0054",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 54,
+    "text": "[Section: Natural Language Comparison › BLEU Score]\nBLEU Score",
+    "section_path": "Natural Language Comparison › BLEU Score",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0055",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 55,
+    "text": "[Section: Natural Language Comparison › CHRF Score]\nCHRF Score",
+    "section_path": "Natural Language Comparison › CHRF Score",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0056",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 56,
+    "text": "[Section: Natural Language Comparison › ROUGE Score]\nROUGE Score",
+    "section_path": "Natural Language Comparison › ROUGE Score",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0057",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 57,
+    "text": "[Section: Natural Language Comparison › String Presence]\nString Presence",
+    "section_path": "Natural Language Comparison › String Presence",
+    "token_estimate": 12,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0058",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 58,
+    "text": "[Section: Natural Language Comparison › Exact Match]\nExact Match",
+    "section_path": "Natural Language Comparison › Exact Match",
+    "token_estimate": 12,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0059",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 59,
+    "text": "[Section: SQL › Execution based Datacompy Score]\nExecution based Datacompy Score",
+    "section_path": "SQL › Execution based Datacompy Score",
+    "token_estimate": 18,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0060",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 60,
+    "text": "[Section: SQL › SQL query Equivalence]\nSQL query Equivalence",
+    "section_path": "SQL › SQL query Equivalence",
+    "token_estimate": 14,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0061",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 61,
+    "text": "[Section: General purpose › Aspect critic]\nAspect critic",
+    "section_path": "General purpose › Aspect critic",
+    "token_estimate": 11,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0062",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 62,
+    "text": "[Section: General purpose › Simple Criteria Scoring]\nSimple Criteria Scoring",
+    "section_path": "General purpose › Simple Criteria Scoring",
+    "token_estimate": 15,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0063",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 63,
+    "text": "[Section: General purpose › Rubrics based scoring]\nRubrics based scoring",
+    "section_path": "General purpose › Rubrics based scoring",
+    "token_estimate": 15,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0064",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 64,
+    "text": "[Section: General purpose › Instance specific rubrics scoring]\nInstance specific rubrics scoring",
+    "section_path": "General purpose › Instance specific rubrics scoring",
+    "token_estimate": 17,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0065",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 65,
+    "text": "[Section: Other tasks › Summarization]\nSummarization",
+    "section_path": "Other tasks › Summarization",
+    "token_estimate": 13,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0066",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 66,
+    "text": "[Section: 5 Faithfulness - Ragas]\nURL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+    "section_path": "5 Faithfulness - Ragas",
+    "token_estimate": 33,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0067",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 67,
+    "text": "[Section: Faithfulness › Faithfulness Metric Definition and Calculation]\nThe Faithfulness metric measures how factually consistent a response is with the retrieved context. It ranges from 0 to 1, with higher scores indicating better consistency.\n\nA response is considered faithful if all its claims can be supported by the retrieved context.\n\nTo calculate this:\n1. Identify all the claims in the response.\n2. Check each claim to see if it can be inferred from the retrieved context.\n3. Compute the faithfulness score using the formula:\n\n\\[\n\\text{Faithfulness Score} = \\frac{\\text{Number of claims in the response supported by the retrieved context}}{\\text{Total number of claims in the response}}\n\\]",
+    "section_path": "Faithfulness › Faithfulness Metric Definition and Calculation",
+    "token_estimate": 146,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0068",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 68,
+    "text": "[Section: Example]\nfrom openai import AsyncOpenAI\nfrom ragas.llms import llm_factory\nfrom ragas.metrics.collections import Faithfulness",
+    "section_path": "Example",
+    "token_estimate": 31,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0069",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 69,
+    "text": "[Section: Setup LLM]\nclient = AsyncOpenAI()\nllm = llm_factory(\"gpt-4o-mini\", client=client)",
+    "section_path": "Setup LLM",
+    "token_estimate": 31,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0070",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 70,
+    "text": "[Section: Create metric]\nscorer = Faithfulness(llm=llm)",
+    "section_path": "Create metric",
+    "token_estimate": 17,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0071",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 71,
+    "text": "[Section: Evaluate › Asynchronous Scoring Example]\nresult = await scorer.ascore(\n user_input=\"When was the first super bowl?\",\n response=\"The first superbowl was held on Jan 15, 1967\",\n retrieved_contexts=[\n \"The First AFL\t6NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles.\"\n ],\n)\nprint(f\"Faithfulness Score: {result.value}\")\n\nOutput:\n\nFaithfulness Score: 1.0",
+    "section_path": "Evaluate › Asynchronous Scoring Example",
+    "token_estimate": 110,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0072",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 72,
+    "text": "[Section: Evaluate › Synchronous Usage]\nIf you prefer synchronous code, you can use the .score() method instead of .ascore():\n\nresult = scorer.score(\n user_input=\"When was the first super bowl?\",\n response=\"The first superbowl was held on Jan 15, 1967\",\n retrieved_contexts=[...],\n)",
+    "section_path": "Evaluate › Synchronous Usage",
+    "token_estimate": 68,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0073",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 73,
+    "text": "[Section: How It’s Calculated › Example of Faithfulness Calculation]\nQuestion: Where and when was Einstein born?\n\nContext: Albert Einstein (born 14 March 1879) was a German-born theoretical physicist, widely held to be one of the greatest and most influential scientists of all time\n\nHigh faithfulness answer: Einstein was born in Germany on 14th March 1879.\n\nLow faithfulness answer: Einstein was born in Germany on 20th March 1879.\n\nLet's examine how faithfulness was calculated using the low faithfulness answer:\n\nStep 1: Break the generated answer into individual statements.\n\nStatements:\nStatement 1: \"Einstein was born in Germany.\"\n\nStatement 2: \"Einstein was born on 20th March 1879.\"\n\nStep 2: For each of the generated statements, verify if it can be inferred from the given context.\n\nStatement 1: Yes\n\nStatement 2: No\n\nStep 3: Use the formula depicted above to calculate faithfulness.\n\n\\[\n\\text{Faithfulness} = { \\text{1} \\over \\text{2} } = 0.5\n\\]",
+    "section_path": "How It’s Calculated › Example of Faithfulness Calculation",
+    "token_estimate": 237,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0074",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 74,
+    "text": "[Section: Legacy Metrics API › Legacy Metrics API Overview]\nThe following examples use the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above.",
+    "section_path": "Legacy Metrics API › Legacy Metrics API Overview",
+    "token_estimate": 36,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0075",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 75,
+    "text": "[Section: Legacy Metrics API › Deprecation Timeline]\nThis API will be deprecated in version 0.4 and removed in version 1.0. Please migrate to the collections-based API shown above.",
+    "section_path": "Legacy Metrics API › Deprecation Timeline",
+    "token_estimate": 42,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0076",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 76,
+    "text": "[Section: Example with SingleTurnSample › Example with SingleTurnSample]\nfrom ragas.dataset_schema import SingleTurnSample\nfrom ragas.metrics import Faithfulness\n\nsample = SingleTurnSample(\n user_input=\"When was the first super bowl?\",\n response=\"The first superbowl was held on Jan 15, 1967\",\n retrieved_contexts=[\n \"The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles.\"\n ],\n)\nscorer = Faithfulness(llm=evaluator_llm)\nawait scorer.single_turn_ascore(sample)\n\nOutput:\n\n1.0",
+    "section_path": "Example with SingleTurnSample › Example with SingleTurnSample",
+    "token_estimate": 133,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0077",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 77,
+    "text": "[Section: Faithfulness with HHEM-2.1-Open › Overview of HHEM-2.1-Open]\nVectara's HHEM-2.1-Open is a classifier model (T5) that is trained to detect hallucinations from LLM generated text. This model can be used in the second step of calculating faithfulness, i.e. when claims are cross-checked with the given context to determine if it can be inferred from the context. The model is free, small, and open-source, making it very efficient in production use cases.",
+    "section_path": "Faithfulness with HHEM-2.1-Open › Overview of HHEM-2.1-Open",
+    "token_estimate": 118,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0078",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 78,
+    "text": "[Section: Faithfulness with HHEM-2.1-Open › Using HHEM-2.1-Open to Calculate Faithfulness]\nTo use the model to calculate faithfulness:\n\nfrom ragas.dataset_schema import SingleTurnSample\nfrom ragas.metrics import FaithfulnesswithHHEM\n\nsample = SingleTurnSample(\n user_input=\"When was the first super bowl?\",\n response=\"The first superbowl was held on Jan 15, 1967\",\n retrieved_contexts=[\n \"The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles.\"\n ],\n)\nscorer = FaithfulnesswithHHEM(llm=evaluator_llm)\nawait scorer.single_turn_ascore(sample)",
+    "section_path": "Faithfulness with HHEM-2.1-Open › Using HHEM-2.1-Open to Calculate Faithfulness",
+    "token_estimate": 161,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0079",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 79,
+    "text": "[Section: Faithfulness with HHEM-2.1-Open › Model Configuration and Inference Settings]\nYou can load the model onto a specified device by setting the device argument and adjust the batch size for inference using the batch_size parameter. By default, the model is loaded on the CPU with a batch size of 10:\n\nmy_device = \"cuda:0\"\nmy_batch_size = 10\n\nscorer = FaithfulnesswithHHEM(device=my_device, batch_size=my_batch_size)\nawait scorer.single_turn_ascore(sample)",
+    "section_path": "Faithfulness with HHEM-2.1-Open › Model Configuration and Inference Settings",
+    "token_estimate": 110,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0080",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 80,
+    "text": "[Section: 6 Context Precision - Ragas]\nURL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+    "section_path": "6 Context Precision - Ragas",
+    "token_estimate": 32,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0081",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 81,
+    "text": "[Section: Context Precision › Context Precision Definition and Calculation]\nContext Precision is a metric that evaluates the retriever's ability to rank relevant chunks higher than irrelevant ones for a given query in the retrieved context. Specifically, it assesses the degree to which relevant chunks in the retrieved context are placed at the top of the ranking.\n\nIt is calculated as the mean of the precision@k for each chunk in the context. Precision@k is the ratio of the number of relevant chunks at rank k to the total number of chunks at rank k.\n\n\\[\n\\text{Context Precision@K} = \\frac{\\sum_{k=1}^{K} \\left( \\text{Precision@k} \\times v_k \\right)}{\\text{Total number of relevant items in the top } K \\text{ results}}\n\\]\n\n\\[\n\\text{Precision@k} = {\\text{true positives@k} \\over (\\text{true positives@k} + \\text{false positives@k})}\n\\]\n\nWhere \\(K\\) is the total number of chunks in retrieved_contexts and \\(v_k \\in \\{0, 1\\}\\) is the relevance indicator at rank \\(k\\).",
+    "section_path": "Context Precision › Context Precision Definition and Calculation",
+    "token_estimate": 246,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0082",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 82,
+    "text": "[Section: Context Precision › ContextPrecision Metric Overview]\nThe ContextPrecision metric evaluates whether retrieved contexts are useful for answering a question by comparing each context against a reference answer. Use this when you have a reference answer available.",
+    "section_path": "Context Precision › ContextPrecision Metric Overview",
+    "token_estimate": 44,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0083",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 83,
+    "text": "[Section: Context Precision › Example Usage Code]\nfrom openai import AsyncOpenAI\nfrom ragas.llms import llm_factory\nfrom ragas.metrics.collections import ContextPrecision",
+    "section_path": "Context Precision › Example Usage Code",
+    "token_estimate": 36,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0084",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 84,
+    "text": "[Section: Setup LLM]\nclient = AsyncOpenAI()\nllm = llm_factory(\"gpt-4o-mini\", client=client)",
+    "section_path": "Setup LLM",
+    "token_estimate": 31,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0085",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 85,
+    "text": "[Section: Create metric]\nscorer = ContextPrecision(llm=llm)",
+    "section_path": "Create metric",
+    "token_estimate": 17,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0086",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 86,
+    "text": "[Section: Evaluate › Asynchronous Scoring Example]\nresult = await scorer.ascore(\n user_input=\"Where is the Eiffel Tower located?\",\n reference=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[\n \"The Eiffel Tower is located in Paris.\",\n \"The Brandenburg Gate is located in Berlin.\",\n ],\n)\nprint(f\"Context Precision Score: {result.value}\")\n\nOutput:\n\nContext Precision Score: 0.9999999999",
+    "section_path": "Evaluate › Asynchronous Scoring Example",
+    "token_estimate": 93,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0087",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 87,
+    "text": "[Section: Evaluate › Synchronous Usage]\nIf you prefer synchronous code, you can use the .score() method instead of .ascore():\n\nresult = scorer.score(\n user_input=\"Where is the Eiffel Tower located?\",\n reference=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[...],\n)",
+    "section_path": "Evaluate › Synchronous Usage",
+    "token_estimate": 65,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0088",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 88,
+    "text": "[Section: Context Utilization › ContextUtilization Metric Overview]\nThe ContextUtilization metric evaluates whether retrieved contexts are useful by comparing each context against the generated response. Use this when you don't have a reference answer but have the response that was generated.",
+    "section_path": "Context Utilization › ContextUtilization Metric Overview",
+    "token_estimate": 51,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0089",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 89,
+    "text": "[Section: Context Utilization › Example Usage Code]\nfrom openai import AsyncOpenAI\nfrom ragas.llms import llm_factory\nfrom ragas.metrics.collections import ContextUtilization",
+    "section_path": "Context Utilization › Example Usage Code",
+    "token_estimate": 38,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0090",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 90,
+    "text": "[Section: Setup LLM]\nclient = AsyncOpenAI()\nllm = llm_factory(\"gpt-4o-mini\", client=client)",
+    "section_path": "Setup LLM",
+    "token_estimate": 31,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0091",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 91,
+    "text": "[Section: Create metric]\nscorer = ContextUtilization(llm=llm)",
+    "section_path": "Create metric",
+    "token_estimate": 18,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0092",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 92,
+    "text": "[Section: Evaluate › Context Utilization Scoring Example]\nresult = await scorer.ascore(\n user_input=\"Where is the Eiffel Tower located?\",\n response=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[\n \"The Eiffel Tower is located in Paris.\",\n \"The Brandenburg Gate is located in Berlin.\",\n ],\n)\nprint(f\"Context Utilization Score: {result.value}\")\n\nOutput:\n\nContext Utilization Score: 0.9999999999\n\nNote that even if an irrelevant chunk is present at the second position in the array, context precision remains the same. However, if this irrelevant chunk is placed at the first position, context precision reduces:\n\nresult = await scorer.ascore(\n user_input=\"Where is the Eiffel Tower located?\",\n response=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[\n \"The Brandenburg Gate is located in Berlin.\",\n \"The Eiffel Tower is located in Paris.\",\n ],\n)\nprint(f\"Context Utilization Score: {result.value}\")\n\nOutput:\n\nContext Utilization Score: 0.49999999995",
+    "section_path": "Evaluate › Context Utilization Scoring Example",
+    "token_estimate": 221,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0093",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 93,
+    "text": "[Section: Legacy Metrics API › Legacy Metrics API Overview]\nThe following examples use the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above.",
+    "section_path": "Legacy Metrics API › Legacy Metrics API Overview",
+    "token_estimate": 36,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0094",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 94,
+    "text": "[Section: Legacy Metrics API › Deprecation Timeline]\nThis API will be deprecated in version 0.4 and removed in version 1.0. Please migrate to the collections-based API shown above.",
+    "section_path": "Legacy Metrics API › Deprecation Timeline",
+    "token_estimate": 42,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0095",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 95,
+    "text": "[Section: Example with SingleTurnSample › Example with SingleTurnSample]\nfrom ragas import SingleTurnSample\nfrom ragas.metrics import LLMContextPrecisionWithoutReference\n\ncontext_precision = LLMContextPrecisionWithoutReference(llm=evaluator_llm)\n\nsample = SingleTurnSample(\n user_input=\"Where is the Eiffel Tower located?\",\n response=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[\"The Eiffel Tower is located in Paris.\"],\n)\n\nawait context_precision.single_turn_ascore(sample)\n\nOutput:\n\n0.9999999999",
+    "section_path": "Example with SingleTurnSample › Example with SingleTurnSample",
+    "token_estimate": 115,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0096",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 96,
+    "text": "[Section: Context Precision without reference › LLMContextPrecisionWithoutReference Metric Description]\nThe LLMContextPrecisionWithoutReference metric can be used without the availability of a reference answer. To estimate if the retrieved contexts are relevant, this method uses the LLM to compare each chunk in retrieved_contexts with the response.",
+    "section_path": "Context Precision without reference › LLMContextPrecisionWithoutReference Metric Description",
+    "token_estimate": 63,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0097",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 97,
+    "text": "[Section: Context Precision without reference › Example Usage of LLMContextPrecisionWithoutReference]\nExample\n\nfrom ragas import SingleTurnSample\nfrom ragas.metrics import LLMContextPrecisionWithoutReference\n\ncontext_precision = LLMContextPrecisionWithoutReference(llm=evaluator_llm)\n\nsample = SingleTurnSample(\n user_input=\"Where is the Eiffel Tower located?\",\n response=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[\"The Eiffel Tower is located in Paris.\"],\n)\n\nawait context_precision.single_turn_ascore(sample)\n\nOutput:\n\n0.9999999999",
+    "section_path": "Context Precision without reference › Example Usage of LLMContextPrecisionWithoutReference",
+    "token_estimate": 120,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0098",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 98,
+    "text": "[Section: Context Precision with reference › LLMContextPrecisionWithReference Metric Description]\nThe LLMContextPrecisionWithReference metric can be used when you have both retrieved contexts and also a reference response associated with a user_input. To estimate if the retrieved contexts are relevant, this method uses the LLM to compare each chunk in retrieved_contexts with the reference.",
+    "section_path": "Context Precision with reference › LLMContextPrecisionWithReference Metric Description",
+    "token_estimate": 72,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0099",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 99,
+    "text": "[Section: Context Precision with reference › Example Usage of LLMContextPrecisionWithReference]\nfrom ragas import SingleTurnSample\nfrom ragas.metrics import LLMContextPrecisionWithReference\n\ncontext_precision = LLMContextPrecisionWithReference(llm=evaluator_llm)\n\nsample = SingleTurnSample(\n user_input=\"Where is the Eiffel Tower located?\",\n reference=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[\"The Eiffel Tower is located in Paris.\"],\n)\n\nawait context_precision.single_turn_ascore(sample)\n\nOutput:\n\n0.9999999999",
+    "section_path": "Context Precision with reference › Example Usage of LLMContextPrecisionWithReference",
+    "token_estimate": 118,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0100",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 100,
+    "text": "[Section: Non LLM Based Context Precision]\nThis metric uses non-LLM-based methods (such as Levenshtein distance measure) to determine whether a retrieved context is relevant.",
+    "section_path": "Non LLM Based Context Precision",
+    "token_estimate": 38,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0101",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 101,
+    "text": "[Section: Context Precision with reference contexts › NonLLMContextPrecisionWithReference Metric Description]\nThe NonLLMContextPrecisionWithReference metric is designed for scenarios where both retrieved contexts and reference contexts are available for a user_input. To determine if a retrieved context is relevant, this method compares each retrieved context or chunk in retrieved_contexts with every context in reference_contexts using a non-LLM-based similarity measure.\n\nNote that this metric would need the rapidfuzz package to be installed: pip install rapidfuzz.",
+    "section_path": "Context Precision with reference contexts › NonLLMContextPrecisionWithReference Metric Description",
+    "token_estimate": 105,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0102",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 102,
+    "text": "[Section: Context Precision with reference contexts › Example Usage of NonLLMContextPrecisionWithReference]\nfrom ragas import SingleTurnSample\nfrom ragas.metrics import NonLLMContextPrecisionWithReference\n\ncontext_precision = NonLLMContextPrecisionWithReference()\n\nsample = SingleTurnSample(\n retrieved_contexts=[\"The Eiffel Tower is located in Paris.\"],\n reference_contexts=[\n \"Paris is the capital of France.\",\n \"The Eiffel Tower is one of the most famous landmarks in Paris.\",\n ],\n)\n\nawait context_precision.single_turn_ascore(sample)\n\nOutput:\n\n0.9999999999",
+    "section_path": "Context Precision with reference contexts › Example Usage of NonLLMContextPrecisionWithReference",
+    "token_estimate": 120,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0103",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 103,
+    "text": "[Section: ID Based Context Precision › ID Based Context Precision Overview]\nIDBasedContextPrecision provides a direct and efficient way to measure precision by comparing the IDs of retrieved contexts with reference context IDs. This metric is particularly useful when you have a unique ID system for your documents and want to evaluate retrieval performance without comparing the actual content.",
+    "section_path": "ID Based Context Precision › ID Based Context Precision Overview",
+    "token_estimate": 66,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0104",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 104,
+    "text": "[Section: ID Based Context Precision › Calculation and Properties of ID Based Context Precision]\nThe metric computes precision using retrieved_context_ids and reference_context_ids, with values ranging between 0 and 1. Higher values indicate better performance. It works with both string and integer IDs.\n\nThe formula for calculating ID-based context precision is as follows:\n\n\\[ \\text{ID-Based Context Precision} = \\frac{\\text{Number of retrieved context IDs found in reference context IDs}}{\\text{Total number of retrieved context IDs}} \\]",
+    "section_path": "ID Based Context Precision › Calculation and Properties of ID Based Context Precision",
+    "token_estimate": 105,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0105",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 105,
+    "text": "[Section: Example › IDBasedContextPrecision Example]\nfrom ragas import SingleTurnSample\nfrom ragas.metrics import IDBasedContextPrecision\n\nsample = SingleTurnSample(\n retrieved_context_ids=[\"doc_1\", \"doc_2\", \"doc_3\", \"doc_4\"],\n reference_context_ids=[\"doc_1\", \"doc_4\", \"doc_5\", \"doc_6\"],\n)\n\nid_precision = IDBasedContextPrecision()\nawait id_precision.single_turn_ascore(sample)\n\nOutput:\n\n0.5\n\nIn this example, out of the 4 retrieved context IDs, only 2 (\"doc_1\" and \"doc_4\") are found in the reference context IDs, resulting in a precision score of 0.5 or 50%.",
+    "section_path": "Example › IDBasedContextPrecision Example",
+    "token_estimate": 154,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0106",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 106,
+    "text": "[Section: 7 Context Recall - Ragas]\nURL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+    "section_path": "7 Context Recall - Ragas",
+    "token_estimate": 32,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0107",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 107,
+    "text": "[Section: Context Recall › Context Recall Definition and Importance]\nContext Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved. It focuses on not missing important results. Higher recall means fewer relevant documents were left out. In short, recall is about not missing anything important.",
+    "section_path": "Context Recall › Context Recall Definition and Importance",
+    "token_estimate": 60,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0108",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 108,
+    "text": "[Section: Context Recall › Calculating Context Recall Using LLM-based Metric]\nSince it is about not missing anything, calculating context recall always requires a reference to compare against. The LLM-based Context Recall metric uses reference as a proxy to reference_contexts, which makes it easier to use as annotating reference contexts can be very time-consuming. To estimate context recall from the reference, the reference is broken down into claims, and each claim is analyzed to determine whether it can be attributed to the retrieved context or not. In an ideal scenario, all claims in the reference answer should be attributable to the retrieved context.",
+    "section_path": "Context Recall › Calculating Context Recall Using LLM-based Metric",
+    "token_estimate": 123,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0109",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 109,
+    "text": "[Section: Context Recall › Context Recall Formula]\nThe formula for calculating context recall is as follows:\n\n\\[\n\\text{Context Recall} = \\frac{\\text{Number of claims in the reference supported by the retrieved context}}{\\text{Total number of claims in the reference}}\n\\]",
+    "section_path": "Context Recall › Context Recall Formula",
+    "token_estimate": 59,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0110",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 110,
+    "text": "[Section: Example]\nfrom openai import AsyncOpenAI\nfrom ragas.llms import llm_factory\nfrom ragas.metrics.collections import ContextRecall",
+    "section_path": "Example",
+    "token_estimate": 32,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0111",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 111,
+    "text": "[Section: Setup LLM]\nclient = AsyncOpenAI()\nllm = llm_factory(\"gpt-4o-mini\", client=client)",
+    "section_path": "Setup LLM",
+    "token_estimate": 31,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0112",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 112,
+    "text": "[Section: Create metric]\nscorer = ContextRecall(llm=llm)",
+    "section_path": "Create metric",
+    "token_estimate": 18,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0113",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 113,
+    "text": "[Section: Evaluate › Asynchronous Scoring Example]\nresult = await scorer.ascore(\n user_input=\"Where is the Eiffel Tower located?\",\n retrieved_contexts=[\"Paris is the capital of France.\"],\n reference=\"The Eiffel Tower is located in Paris.\",\n)\nprint(f\"Context Recall Score: {result.value}\")\n\nOutput:\n\nContext Recall Score: 1.0",
+    "section_path": "Evaluate › Asynchronous Scoring Example",
+    "token_estimate": 76,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0114",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 114,
+    "text": "[Section: Evaluate › Synchronous Scoring Example]\nIf you prefer synchronous code, you can use the .score() method instead of .ascore():\n\nresult = scorer.score(\n user_input=\"Where is the Eiffel Tower located?\",\n retrieved_contexts=[\"Paris is the capital of France.\"],\n reference=\"The Eiffel Tower is located in Paris.\",\n)",
+    "section_path": "Evaluate › Synchronous Scoring Example",
+    "token_estimate": 73,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0115",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 115,
+    "text": "[Section: LLM Based Context Recall (Legacy API) › Legacy API Example for LLM Based Context Recall]\nThe following example uses the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above. This API will be deprecated in version 0.4 and removed in version 1.0.\n\nfrom ragas.dataset_schema import SingleTurnSample\nfrom ragas.metrics import LLMContextRecall\n\nsample = SingleTurnSample(\n user_input=\"Where is the Eiffel Tower located?\",\n response=\"The Eiffel Tower is located in Paris.\",\n reference=\"The Eiffel Tower is located in Paris.\",\n retrieved_contexts=[\"Paris is the capital of France.\"],\n)\n\ncontext_recall = LLMContextRecall(llm=evaluator_llm)\nawait context_recall.single_turn_ascore(sample)\n\nOutput:\n\n1.0",
+    "section_path": "LLM Based Context Recall (Legacy API) › Legacy API Example for LLM Based Context Recall",
+    "token_estimate": 173,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0116",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 116,
+    "text": "[Section: Non LLM Based Context Recall › Non LLM Based Context Recall]\nNonLLMContextRecall metric is computed using retrieved_contexts and reference_contexts, and the values range between 0 and 1, with higher values indicating better performance. This metrics uses non-LLM string comparison metrics to identify if a retrieved context is relevant or not. You can use any non LLM based metrics as distance measure to identify if a retrieved context is relevant or not.\n\nThe formula for calculating context recall is as follows:\n\n\\[\n\\text{context recall} = {|\text{Number of relevant contexts retrieved}| \\over |\text{Total number of reference contexts}|}\n\\]",
+    "section_path": "Non LLM Based Context Recall › Non LLM Based Context Recall",
+    "token_estimate": 139,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0117",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 117,
+    "text": "[Section: Example › Example usage of SingleTurnSample and NonLLMContextRecall]\nfrom ragas.dataset_schema import SingleTurnSample\nfrom ragas.metrics import NonLLMContextRecall\n\nsample = SingleTurnSample(\n retrieved_contexts=[\"Paris is the capital of France.\"],\n reference_contexts=[\n \"Paris is the capital of France.\",\n \"The Eiffel Tower is one of the most famous landmarks in Paris.\",\n ],\n)\n\ncontext_recall = NonLLMContextRecall()\nawait context_recall.single_turn_ascore(sample)\n\nOutput\n0.5",
+    "section_path": "Example › Example usage of SingleTurnSample and NonLLMContextRecall",
+    "token_estimate": 113,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0118",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 118,
+    "text": "[Section: ID BasedContext Recall › ID Based Context Recall]\nIDBasedContextRecall provides a direct and efficient way to measure recall by comparing the IDs of retrieved contexts with reference context IDs. This metric is particularly useful when you have a unique ID system for your documents and want to evaluate retrieval performance without comparing the actual content.\n\nThe metric computes recall using retrieved_context_ids and reference_context_ids, with values ranging between 0 and 1. Higher values indicate better performance. It works with both string and integer IDs.\n\nThe formula for calculating ID-based context recall is as follows:\n\n\\[ \\text{ID-Based Context Recall} = \\frac{\\text{Number of reference context IDs found in retrieved context IDs}}{\\text{Total number of reference context IDs}} \\]",
+    "section_path": "ID BasedContext Recall › ID Based Context Recall",
+    "token_estimate": 154,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0119",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 119,
+    "text": "[Section: Example › Example usage of IDBasedContextRecall]\nfrom ragas.dataset_schema import SingleTurnSample\nfrom ragas.metrics import IDBasedContextRecall\n\nsample = SingleTurnSample(\n retrieved_context_ids=[\"doc_1\", \"doc_2\", \"doc_3\"],\n reference_context_ids=[\"doc_1\", \"doc_4\", \"doc_5\", \"doc_6\"],\n)\n\nid_recall = IDBasedContextRecall()\nawait id_recall.single_turn_ascore(sample)\n\nOutput\n\n0.25",
+    "section_path": "Example › Example usage of IDBasedContextRecall",
+    "token_estimate": 106,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0120",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 120,
+    "text": "[Section: 8 Response Relevancy - Ragas]\nURL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/",
+    "section_path": "8 Response Relevancy - Ragas",
+    "token_estimate": 36,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0121",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 121,
+    "text": "[Section: Answer Relevancy › Answer Relevancy Metric Definition and Calculation]\nThe Answer Relevancy metric measures how relevant a response is to the user input. It ranges from 0 to 1, with higher scores indicating better alignment with the user input.\n\nAn answer is considered relevant if it directly and appropriately addresses the original question. This metric focuses on how well the answer matches the intent of the question, without evaluating factual accuracy. It penalizes answers that are incomplete or include unnecessary details.\n\nThis metric is calculated using the user_input and the response as follows: \n\nGenerate a set of artificial questions (default is 3) based on the response. These questions are designed to reflect the content of the response. \n\nCompute the cosine similarity between the embedding of the user input (\\(E_o\\)) and the embedding of each generated question (\\(E_{g_i}\\)). \n\nTake the average of these cosine similarity scores to get the Answer Relevancy:",
+    "section_path": "Answer Relevancy › Answer Relevancy Metric Definition and Calculation",
+    "token_estimate": 195,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0122",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 122,
+    "text": "[Section: Answer Relevancy › Answer Relevancy Metric Definition and Calculation]\n\\[\n\\text{Answer Relevancy} = \\frac{1}{N} \\sum_{i=1}^{N} \\text{cosine similarity}(E_{g_i}, E_o)\n\\]\n\n\\[\n\\text{Answer Relevancy} = \\frac{1}{N} \\sum_{i=1}^{N} \\frac{E_{g_i} \\cdot E_o}{\\|E_{g_i}\\| \\|E_o\\|}\n\\]\n\nWhere:\n\n- \\(E_{g_i}\\): Embedding of the \\(i^{th}\\) generated question.\n\n- \\(E_o\\): Embedding of the user input.\n\n- \\(N\\): Number of generated questions (default is 3, configurable via strictness parameter). \n\nNote: While the score usually falls between 0 and 1, it is not guaranteed due to cosine similarity's mathematical range of -1 to 1.",
+    "section_path": "Answer Relevancy › Answer Relevancy Metric Definition and Calculation",
+    "token_estimate": 208,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0123",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 123,
+    "text": "[Section: Example]\nfrom openai import AsyncOpenAI\nfrom ragas.llms import llm_factory\nfrom ragas.embeddings.base import embedding_factory\nfrom ragas.metrics.collections import AnswerRelevancy",
+    "section_path": "Example",
+    "token_estimate": 43,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0124",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 124,
+    "text": "[Section: Setup LLM and embeddings]\nclient = AsyncOpenAI()\nllm = llm_factory(\"gpt-4o-mini\", client=client)\nembeddings = embedding_factory(\"openai\", model=\"text-embedding-3-small\", client=client)",
+    "section_path": "Setup LLM and embeddings",
+    "token_estimate": 55,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0125",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 125,
+    "text": "[Section: Create metric]\nscorer = AnswerRelevancy(llm=llm, embeddings=embeddings)",
+    "section_path": "Create metric",
+    "token_estimate": 24,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0126",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 126,
+    "text": "[Section: Evaluate › Asynchronous Scoring Example]\nresult = await scorer.ascore(\n user_input=\"When was the first super bowl?\",\n response=\"The first superbowl was held on Jan 15, 1967\",\n)\nprint(f\"Answer Relevancy Score: {result.value}\")\n\nOutput:\n\nAnswer Relevancy Score: 0.9165088378587264",
+    "section_path": "Evaluate › Asynchronous Scoring Example",
+    "token_estimate": 76,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0127",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 127,
+    "text": "[Section: Evaluate › Synchronous Scoring Usage]\nIf you prefer synchronous code, you can use the .score() method instead of .ascore():\n\nresult = scorer.score(\n user_input=\"When was the first super bowl?\",\n response=\"The first superbowl was held on Jan 15, 1967\",\n)",
+    "section_path": "Evaluate › Synchronous Scoring Usage",
+    "token_estimate": 64,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0128",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 128,
+    "text": "[Section: How It’s Calculated › Example and Calculation Steps]\nExample\n\nQuestion: Where is France and what is it's capital?\n\nLow relevance answer: France is in western Europe.\n\nHigh relevance answer: France is in western Europe and Paris is its capital.\n\nTo calculate the relevance of the answer to the given question, we follow two steps:\n\nStep 1: Reverse-engineer 'n' variants of the question from the generated answer using a Large Language Model (LLM). \nFor instance, for the first answer, the LLM might generate the following possible questions:\n\nQuestion 1: \"In which part of Europe is France located?\"\n\nQuestion 2: \"What is the geographical location of France within Europe?\"\n\nQuestion 3: \"Can you identify the region of Europe where France is situated?\"\n\nStep 2: Calculate the mean cosine similarity between the generated questions and the actual question.\n\nThe underlying concept is that if the answer correctly addresses the question, it is highly probable that the original question can be reconstructed solely from the answer.",
+    "section_path": "How It’s Calculated › Example and Calculation Steps",
+    "token_estimate": 209,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0129",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 129,
+    "text": "[Section: Legacy Metrics API › Legacy Metrics API Overview]\nThe following examples use the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above.",
+    "section_path": "Legacy Metrics API › Legacy Metrics API Overview",
+    "token_estimate": 36,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0130",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 130,
+    "text": "[Section: Legacy Metrics API › Deprecation Timeline]\nThis API will be deprecated in version 0.4 and removed in version 1.0. Please migrate to the collections-based API shown above.",
+    "section_path": "Legacy Metrics API › Deprecation Timeline",
+    "token_estimate": 42,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:ragas-docs::c0131",
+    "doc_id": "url:ragas-docs",
+    "ordinal": 131,
+    "text": "[Section: Example with SingleTurnSample › Example with SingleTurnSample]\nfrom ragas import SingleTurnSample\nfrom ragas.metrics import ResponseRelevancy\n\nsample = SingleTurnSample(\n user_input=\"When was the first super bowl?\",\n response=\"The first superbowl was held on Jan 15, 1967\",\n retrieved_contexts=[\n \"The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles.\"\n ],\n)\n\nscorer = ResponseRelevancy(llm=evaluator_llm, embeddings=evaluator_embeddings)\nawait scorer.single_turn_ascore(sample)\n\nOutput:\n\n0.9165088378587264",
+    "section_path": "Example with SingleTurnSample › Example with SingleTurnSample",
+    "token_estimate": 146,
+    "title": "Ragas Documentation (official)",
+    "topics": [
+      "eval",
+      "llm",
+      "rag"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

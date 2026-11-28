@@ -1,0 +1,1544 @@
+# 1 Ragas
+URL: https://docs.ragas.io/en/stable/
+
+# ✨ Introduction
+
+Ragas is a library that helps you move from "vibe checks" to systematic evaluation loops for your AI applications. It provides tools to supercharge the evaluation of Large Language Model (LLM) applications, enabling you to evaluate your LLM applications with ease and confidence.
+
+## Why Ragas?
+
+Traditional evaluation metrics don't capture what matters for LLM applications. Manual evaluation doesn't scale. Ragas solves this by combining LLM-driven metrics with systematic experimentation to create a continuous improvement loop.
+
+### Key Features
+
+Experiments-first approach: Evaluate changes consistently with experiments. Make changes, run evaluations, observe results, and iterate to improve your LLM application.
+
+Ragas Metrics: Create custom metrics tailored to your specific use case with simple decorators or use our library of available metrics. Learn more about metrics in Ragas.
+
+Easy to integrate: Built-in dataset management, result tracking, and integration with popular frameworks like LangChain, LlamaIndex, and more.
+
+🚀 Get Started
+
+Start evaluating in 5 minutes with our quickstart guide.
+
+ Get Started
+
+📚 Core Concepts
+
+Understand experiments, metrics, and datasets—the building blocks of effective evaluation.
+
+ Core Concepts
+
+🛠️ How-to Guides
+
+Integrate Ragas into your workflow with practical guides for specific use cases.
+
+ How-to Guides
+
+📖 References
+
+API documentation and technical details for diving deeper.
+
+ References
+
+## Want help improving your AI application using evals?
+
+In the past 2 years, we have seen and helped improve many AI applications using evals.
+
+We are compressing this knowledge into a product to replace vibe checks with eval loops so that you can focus on building great AI applications.
+
+If you want help with improving and scaling up your AI application using evals, 🔗 Book a slot or drop us a line: founders@vibrantlabs.com.
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +4
+
+
+# 2 🚀 Get Started - Ragas
+URL: https://docs.ragas.io/en/stable/getstarted/
+
+# 🚀 Get Started
+
+Welcome to Ragas! The Get Started guides will walk you through the fundamentals of working with Ragas. These tutorials assume basic knowledge of Python and building LLM application pipelines.
+
+Before you proceed further, ensure that you have Ragas installed!
+
+Note
+
+The tutorials provide an overview of what you can accomplish with Ragas and the basic skills needed to utilize it effectively. For an in-depth explanation of the core concepts behind Ragas, check out the Core Concepts page. You can also explore the How-to Guides for specific applications of Ragas.
+
+If you have any questions about Ragas, feel free to join our Discord community and ask in the #questions channel.
+
+## Quickstart
+
+Start here to get up and running with Ragas in minutes:
+
+Quick Start: Get Running in 5 Minutes 
+
+## Tutorials
+
+Learn how to evaluate different types of AI applications:
+
+Evaluate a prompt - Test and compare different prompts
+
+Evaluate a simple RAG system - Evaluate a RAG application
+
+Evaluate an AI Workflow - Evaluate multi-step workflows
+
+Evaluate an AI Agent - Evaluate agentic applications
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +2
+
+
+# 3 Evaluate a simple RAG system - Ragas
+URL: https://docs.ragas.io/en/stable/getstarted/rag_eval/
+
+# Evaluate a simple RAG system
+
+The purpose of this guide is to illustrate a simple workflow for testing and evaluating a RAG system with ragas. It assumes minimum knowledge in building RAG system and evaluation. Please refer to our installation instruction for installing ragas.
+
+## Basic Setup
+
+We will use langchain_openai to set the LLM and embedding model for building our simple RAG. You may choose any other LLM and embedding model of your choice, to do that please refer to customizing models in langchain.
+
+from langchain_openai import ChatOpenAI
+from ragas.embeddings import OpenAIEmbeddings
+import openai
+
+llm = ChatOpenAI(model="gpt-4o")
+openai_client = openai.OpenAI()
+embeddings = OpenAIEmbeddings(client=openai_client)
+
+OpenAI Embeddings API
+
+ragas.embeddings.OpenAIEmbeddings exposes embed_text (single) and embed_texts (batch), not embed_query/embed_documents like some LangChain wrappers. The example below uses embed_texts for documents and embed_text for the query. Please refer to OpenAI embeddings implementation
+
+### Build a Simple RAG System
+
+To build a simple RAG system, we need to define the following components:
+
+Define a method to vectorize our docs
+
+Define a method to retrieve the relevant docs
+
+Define a method to generate the response
+
+Click to View the Code
+import numpy as np
+
+class RAG:
+ def __init__(self, model="gpt-4o"):
+ import openai
+
+ self.llm = ChatOpenAI(model=model)
+ openai_client = openai.OpenAI()
+ self.embeddings = OpenAIEmbeddings(client=openai_client)
+ self.doc_embeddings = None
+ self.docs = None
+
+ def load_documents(self, documents):
+ """Load documents and compute their embeddings."""
+ self.docs = documents
+ self.doc_embeddings = self.embeddings.embed_texts(documents)
+
+ def get_most_relevant_docs(self, query):
+ """Find the most relevant document for a given query."""
+ if not self.docs or not self.doc_embeddings:
+ raise ValueError("Documents and their embeddings are not loaded.")
+
+ query_embedding = self.embeddings.embed_text(query)
+ similarities = [
+ np.dot(query_embedding, doc_emb)
+ / (np.linalg.norm(query_embedding) * np.linalg.norm(doc_emb))
+ for doc_emb in self.doc_embeddings
+ ]
+ most_relevant_doc_index = np.argmax(similarities)
+ return [self.docs[most_relevant_doc_index]]
+
+ def generate_answer(self, query, relevant_doc):
+ """Generate an answer for a given query based on the most relevant document."""
+ prompt = f"question: {query}\n\nDocuments: {relevant_doc}"
+ messages = [
+ (
+ "system",
+ "You are a helpful assistant that answers questions based on given documents only.",
+ ),
+ ("human", prompt),
+ ]
+ ai_msg = self.llm.invoke(messages)
+ return ai_msg.content
+
+### Load Documents
+
+Now, let's load some documents and test our RAG system.
+
+sample_docs = [
+ "Albert Einstein proposed the theory of relativity, which transformed our understanding of time, space, and gravity.",
+ "Marie Curie was a physicist and chemist who conducted pioneering research on radioactivity and won two Nobel Prizes.",
+ "Isaac Newton formulated the laws of motion and universal gravitation, laying the foundation for classical mechanics.",
+ "Charles Darwin introduced the theory of evolution by natural selection in his book 'On the Origin of Species'.",
+ "Ada Lovelace is regarded as the first computer programmer for her work on Charles Babbage's early mechanical computer, the Analytical Engine.",
+]
+
+# Initialize RAG instance
+rag = RAG()
+
+# Load documents
+rag.load_documents(sample_docs)
+
+# Query and retrieve the most relevant document
+query = "Who introduced the theory of relativity?"
+relevant_doc = rag.get_most_relevant_docs(query)
+
+# Generate an answer
+answer = rag.generate_answer(query, relevant_doc)
+
+print(f"Query: {query}")
+print(f"Relevant Document: {relevant_doc}")
+print(f"Answer: {answer}")
+
+Output:
+
+Query: Who introduced the theory of relativity?
+Relevant Document: ['Albert Einstein proposed the theory of relativity, which transformed our understanding of time, space, and gravity.']
+Answer: Albert Einstein introduced the theory of relativity.
+
+## Collect Evaluation Data
+
+To collect evaluation data, we first need a set of queries to run against our RAG. We can run the queries through the RAG system and collect the response, retrieved_contextsfor each query. You may also optionally prepare a set of golden answers for each query to evaluate the system's performance.
+
+sample_queries = [
+ "Who introduced the theory of relativity?",
+ "Who was the first computer programmer?",
+ "What did Isaac Newton contribute to science?",
+ "Who won two Nobel Prizes for research on radioactivity?",
+ "What is the theory of evolution by natural selection?",
+]
+
+expected_responses = [
+ "Albert Einstein proposed the theory of relativity, which transformed our understanding of time, space, and gravity.",
+ "Ada Lovelace is regarded as the first computer programmer for her work on Charles Babbage's early mechanical computer, the Analytical Engine.",
+ "Isaac Newton formulated the laws of motion and universal gravitation, laying the foundation for classical mechanics.",
+ "Marie Curie was a physicist and chemist who conducted pioneering research on radioactivity and won two Nobel Prizes.",
+ "Charles Darwin introduced the theory of evolution by natural selection in his book 'On the Origin of Species'.",
+]
+
+dataset = []
+
+for query, reference in zip(sample_queries, expected_responses):
+ relevant_docs = rag.get_most_relevant_docs(query)
+ response = rag.generate_answer(query, relevant_docs)
+ dataset.append(
+ {
+ "user_input": query,
+ "retrieved_contexts": relevant_docs,
+ "response": response,
+ "reference": reference,
+ }
+ )
+
+Now, load the dataset into EvaluationDataset object.
+
+from ragas import EvaluationDataset
+
+evaluation_dataset = EvaluationDataset.from_list(dataset)
+
+## Evaluate
+
+We have successfully collected the evaluation data. Now, we can evaluate our RAG system on the collected dataset using a set of commonly used RAG evaluation metrics. You may choose any model as evaluator LLM for evaluation. 
+
+from ragas import evaluate
+from ragas.llms import LangchainLLMWrapper
+
+evaluator_llm = LangchainLLMWrapper(llm)
+from ragas.metrics import LLMContextRecall, Faithfulness, FactualCorrectness
+
+result = evaluate(
+ dataset=evaluation_dataset,
+ metrics=[LLMContextRecall(), Faithfulness(), FactualCorrectness()],
+ llm=evaluator_llm,
+)
+result
+
+Output
+
+{'context_recall': 1.0000, 'faithfulness': 0.8571, 'factual_correctness': 0.7280}
+
+### Want help in improving your AI application using evals?
+
+In the past 2 years, we have seen and helped improve many AI applications using evals. 
+
+We are compressing this knowledge into a product to replace vibe checks with eval loops so that you can focus on building great AI applications.
+
+If you want help with improving and scaling up your AI application using evals.
+
+🔗 Book a slot or drop us a line: founders@vibrantlabs.com.
+
+## Up Next
+
+Generate test data for evaluating RAG
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ November 13, 2026
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +3
+
+
+# 4 List of available metrics - Ragas
+URL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/
+
+# List of available metrics
+
+Ragas provides a set of evaluation metrics that can be used to measure the performance of your LLM application. These metrics are designed to help you objectively measure the performance of your application. Metrics are available for different applications and tasks, such as RAG and Agentic workflows. 
+
+Each metric are essentially paradigms that are designed to evaluate a particular aspect of the application. LLM Based metrics might use one or more LLM calls to arrive at the score or result. One can also modify or write your own metrics using ragas.
+
+## Retrieval Augmented Generation
+
+Context Precision
+
+Context Recall
+
+Context Entities Recall
+
+Noise Sensitivity
+
+Response Relevancy
+
+Faithfulness
+
+Multimodal Faithfulness
+
+Multimodal Relevance
+
+## Nvidia Metrics
+
+Answer Accuracy
+
+Context Relevance
+
+Response Groundedness
+
+## Agents or Tool use cases
+
+Topic adherence
+
+Tool call Accuracy
+
+Tool Call F1
+
+Agent Goal Accuracy
+
+## Natural Language Comparison
+
+Factual Correctness
+
+Semantic Similarity
+
+Non LLM String Similarity
+
+BLEU Score
+
+CHRF Score
+
+ROUGE Score
+
+String Presence
+
+Exact Match
+
+## SQL
+
+Execution based Datacompy Score
+
+SQL query Equivalence
+
+## General purpose
+
+Aspect critic
+
+Simple Criteria Scoring
+
+Rubrics based scoring
+
+Instance specific rubrics scoring
+
+## Other tasks
+
+Summarization
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +2
+
+
+# 5 Faithfulness - Ragas
+URL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/
+
+# Faithfulness
+
+## Faithfulness
+
+The Faithfulness metric measures how factually consistent a response is with the retrieved context. It ranges from 0 to 1, with higher scores indicating better consistency.
+
+A response is considered faithful if all its claims can be supported by the retrieved context.
+
+To calculate this:
+1. Identify all the claims in the response.
+2. Check each claim to see if it can be inferred from the retrieved context.
+3. Compute the faithfulness score using the formula:
+
+\[
+\text{Faithfulness Score} = \frac{\text{Number of claims in the response supported by the retrieved context}}{\text{Total number of claims in the response}}
+\]
+
+### Example
+
+from openai import AsyncOpenAI
+from ragas.llms import llm_factory
+from ragas.metrics.collections import Faithfulness
+
+# Setup LLM
+client = AsyncOpenAI()
+llm = llm_factory("gpt-4o-mini", client=client)
+
+# Create metric
+scorer = Faithfulness(llm=llm)
+
+# Evaluate
+result = await scorer.ascore(
+ user_input="When was the first super bowl?",
+ response="The first superbowl was held on Jan 15, 1967",
+ retrieved_contexts=[
+ "The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles."
+ ],
+)
+print(f"Faithfulness Score: {result.value}")
+
+Output:
+
+Faithfulness Score: 1.0
+
+Synchronous Usage
+
+If you prefer synchronous code, you can use the .score() method instead of .ascore():
+
+result = scorer.score(
+ user_input="When was the first super bowl?",
+ response="The first superbowl was held on Jan 15, 1967",
+ retrieved_contexts=[...],
+)
+
+### How It’s Calculated
+
+Example
+
+Question: Where and when was Einstein born?
+
+Context: Albert Einstein (born 14 March 1879) was a German-born theoretical physicist, widely held to be one of the greatest and most influential scientists of all time
+
+High faithfulness answer: Einstein was born in Germany on 14th March 1879.
+
+Low faithfulness answer: Einstein was born in Germany on 20th March 1879.
+
+Let's examine how faithfulness was calculated using the low faithfulness answer:
+
+Step 1: Break the generated answer into individual statements.
+
+Statements:
+Statement 1: "Einstein was born in Germany."
+
+Statement 2: "Einstein was born on 20th March 1879."
+
+Step 2: For each of the generated statements, verify if it can be inferred from the given context.
+
+Statement 1: Yes
+
+Statement 2: No
+
+Step 3: Use the formula depicted above to calculate faithfulness.
+
+\[
+\text{Faithfulness} = { \text{1} \over \text{2} } = 0.5
+\]
+
+## Legacy Metrics API
+
+The following examples use the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above.
+
+Deprecation Timeline
+
+This API will be deprecated in version 0.4 and removed in version 1.0. Please migrate to the collections-based API shown above.
+
+### Example with SingleTurnSample
+
+from ragas.dataset_schema import SingleTurnSample
+from ragas.metrics import Faithfulness
+
+sample = SingleTurnSample(
+ user_input="When was the first super bowl?",
+ response="The first superbowl was held on Jan 15, 1967",
+ retrieved_contexts=[
+ "The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles."
+ ],
+)
+scorer = Faithfulness(llm=evaluator_llm)
+await scorer.single_turn_ascore(sample)
+
+Output:
+
+1.0
+
+### Faithfulness with HHEM-2.1-Open
+
+Vectara's HHEM-2.1-Open is a classifier model (T5) that is trained to detect hallucinations from LLM generated text. This model can be used in the second step of calculating faithfulness, i.e. when claims are cross-checked with the given context to determine if it can be inferred from the context. The model is free, small, and open-source, making it very efficient in production use cases.
+
+To use the model to calculate faithfulness:
+
+from ragas.dataset_schema import SingleTurnSample
+from ragas.metrics import FaithfulnesswithHHEM
+
+sample = SingleTurnSample(
+ user_input="When was the first super bowl?",
+ response="The first superbowl was held on Jan 15, 1967",
+ retrieved_contexts=[
+ "The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles."
+ ],
+)
+scorer = FaithfulnesswithHHEM(llm=evaluator_llm)
+await scorer.single_turn_ascore(sample)
+
+You can load the model onto a specified device by setting the device argument and adjust the batch size for inference using the batch_size parameter. By default, the model is loaded on the CPU with a batch size of 10:
+
+my_device = "cuda:0"
+my_batch_size = 10
+
+scorer = FaithfulnesswithHHEM(device=my_device, batch_size=my_batch_size)
+await scorer.single_turn_ascore(sample)
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ November 13, 2026
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +2
+
+
+# 6 Context Precision - Ragas
+URL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/
+
+# Context Precision
+
+Context Precision is a metric that evaluates the retriever's ability to rank relevant chunks higher than irrelevant ones for a given query in the retrieved context. Specifically, it assesses the degree to which relevant chunks in the retrieved context are placed at the top of the ranking.
+
+It is calculated as the mean of the precision@k for each chunk in the context. Precision@k is the ratio of the number of relevant chunks at rank k to the total number of chunks at rank k.
+
+\[
+\text{Context Precision@K} = \frac{\sum_{k=1}^{K} \left( \text{Precision@k} \times v_k \right)}{\text{Total number of relevant items in the top } K \text{ results}}
+\]
+
+\[
+\text{Precision@k} = {\text{true positives@k} \over (\text{true positives@k} + \text{false positives@k})}
+\]
+
+Where \(K\) is the total number of chunks in retrieved_contexts and \(v_k \in \{0, 1\}\) is the relevance indicator at rank \(k\).
+
+## Examples
+
+### Context Precision
+
+The ContextPrecision metric evaluates whether retrieved contexts are useful for answering a question by comparing each context against a reference answer. Use this when you have a reference answer available.
+
+from openai import AsyncOpenAI
+from ragas.llms import llm_factory
+from ragas.metrics.collections import ContextPrecision
+
+# Setup LLM
+client = AsyncOpenAI()
+llm = llm_factory("gpt-4o-mini", client=client)
+
+# Create metric
+scorer = ContextPrecision(llm=llm)
+
+# Evaluate
+result = await scorer.ascore(
+ user_input="Where is the Eiffel Tower located?",
+ reference="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=[
+ "The Eiffel Tower is located in Paris.",
+ "The Brandenburg Gate is located in Berlin.",
+ ],
+)
+print(f"Context Precision Score: {result.value}")
+
+Output:
+
+Context Precision Score: 0.9999999999
+
+Synchronous Usage
+
+If you prefer synchronous code, you can use the .score() method instead of .ascore():
+
+result = scorer.score(
+ user_input="Where is the Eiffel Tower located?",
+ reference="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=[...],
+)
+
+### Context Utilization
+
+The ContextUtilization metric evaluates whether retrieved contexts are useful by comparing each context against the generated response. Use this when you don't have a reference answer but have the response that was generated.
+
+from openai import AsyncOpenAI
+from ragas.llms import llm_factory
+from ragas.metrics.collections import ContextUtilization
+
+# Setup LLM
+client = AsyncOpenAI()
+llm = llm_factory("gpt-4o-mini", client=client)
+
+# Create metric
+scorer = ContextUtilization(llm=llm)
+
+# Evaluate
+result = await scorer.ascore(
+ user_input="Where is the Eiffel Tower located?",
+ response="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=[
+ "The Eiffel Tower is located in Paris.",
+ "The Brandenburg Gate is located in Berlin.",
+ ],
+)
+print(f"Context Utilization Score: {result.value}")
+
+Output:
+
+Context Utilization Score: 0.9999999999
+
+Note that even if an irrelevant chunk is present at the second position in the array, context precision remains the same. However, if this irrelevant chunk is placed at the first position, context precision reduces:
+
+result = await scorer.ascore(
+ user_input="Where is the Eiffel Tower located?",
+ response="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=[
+ "The Brandenburg Gate is located in Berlin.",
+ "The Eiffel Tower is located in Paris.",
+ ],
+)
+print(f"Context Utilization Score: {result.value}")
+
+Output:
+
+Context Utilization Score: 0.49999999995
+
+## Legacy Metrics API
+
+The following examples use the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above.
+
+Deprecation Timeline
+
+This API will be deprecated in version 0.4 and removed in version 1.0. Please migrate to the collections-based API shown above.
+
+### Example with SingleTurnSample
+
+from ragas import SingleTurnSample
+from ragas.metrics import LLMContextPrecisionWithoutReference
+
+context_precision = LLMContextPrecisionWithoutReference(llm=evaluator_llm)
+
+sample = SingleTurnSample(
+ user_input="Where is the Eiffel Tower located?",
+ response="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=["The Eiffel Tower is located in Paris."],
+)
+
+await context_precision.single_turn_ascore(sample)
+
+Output:
+
+0.9999999999
+
+### Context Precision without reference
+
+The LLMContextPrecisionWithoutReference metric can be used without the availability of a reference answer. To estimate if the retrieved contexts are relevant, this method uses the LLM to compare each chunk in retrieved_contexts with the response.
+
+Example
+
+from ragas import SingleTurnSample
+from ragas.metrics import LLMContextPrecisionWithoutReference
+
+context_precision = LLMContextPrecisionWithoutReference(llm=evaluator_llm)
+
+sample = SingleTurnSample(
+ user_input="Where is the Eiffel Tower located?",
+ response="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=["The Eiffel Tower is located in Paris."],
+)
+
+await context_precision.single_turn_ascore(sample)
+
+Output:
+
+0.9999999999
+
+### Context Precision with reference
+
+The LLMContextPrecisionWithReference metric can be used when you have both retrieved contexts and also a reference response associated with a user_input. To estimate if the retrieved contexts are relevant, this method uses the LLM to compare each chunk in retrieved_contexts with the reference.
+
+Example
+
+from ragas import SingleTurnSample
+from ragas.metrics import LLMContextPrecisionWithReference
+
+context_precision = LLMContextPrecisionWithReference(llm=evaluator_llm)
+
+sample = SingleTurnSample(
+ user_input="Where is the Eiffel Tower located?",
+ reference="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=["The Eiffel Tower is located in Paris."],
+)
+
+await context_precision.single_turn_ascore(sample)
+
+Output:
+
+0.9999999999
+
+## Non LLM Based Context Precision
+
+This metric uses non-LLM-based methods (such as Levenshtein distance measure) to determine whether a retrieved context is relevant.
+
+### Context Precision with reference contexts
+
+The NonLLMContextPrecisionWithReference metric is designed for scenarios where both retrieved contexts and reference contexts are available for a user_input. To determine if a retrieved context is relevant, this method compares each retrieved context or chunk in retrieved_contexts with every context in reference_contexts using a non-LLM-based similarity measure.
+
+Note that this metric would need the rapidfuzz package to be installed: pip install rapidfuzz.
+
+Example
+
+from ragas import SingleTurnSample
+from ragas.metrics import NonLLMContextPrecisionWithReference
+
+context_precision = NonLLMContextPrecisionWithReference()
+
+sample = SingleTurnSample(
+ retrieved_contexts=["The Eiffel Tower is located in Paris."],
+ reference_contexts=[
+ "Paris is the capital of France.",
+ "The Eiffel Tower is one of the most famous landmarks in Paris.",
+ ],
+)
+
+await context_precision.single_turn_ascore(sample)
+
+Output:
+
+0.9999999999
+
+## ID Based Context Precision
+
+IDBasedContextPrecision provides a direct and efficient way to measure precision by comparing the IDs of retrieved contexts with reference context IDs. This metric is particularly useful when you have a unique ID system for your documents and want to evaluate retrieval performance without comparing the actual content.
+
+The metric computes precision using retrieved_context_ids and reference_context_ids, with values ranging between 0 and 1. Higher values indicate better performance. It works with both string and integer IDs.
+
+The formula for calculating ID-based context precision is as follows:
+
+\[ \text{ID-Based Context Precision} = \frac{\text{Number of retrieved context IDs found in reference context IDs}}{\text{Total number of retrieved context IDs}} \]
+
+### Example
+
+from ragas import SingleTurnSample
+from ragas.metrics import IDBasedContextPrecision
+
+sample = SingleTurnSample(
+ retrieved_context_ids=["doc_1", "doc_2", "doc_3", "doc_4"],
+ reference_context_ids=["doc_1", "doc_4", "doc_5", "doc_6"],
+)
+
+id_precision = IDBasedContextPrecision()
+await id_precision.single_turn_ascore(sample)
+
+Output:
+
+0.5
+
+In this example, out of the 4 retrieved context IDs, only 2 ("doc_1" and "doc_4") are found in the reference context IDs, resulting in a precision score of 0.5 or 50%.
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ November 13, 2026
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +7
+
+
+# 7 Context Recall - Ragas
+URL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/
+
+# Context Recall
+
+Context Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved. It focuses on not missing important results. Higher recall means fewer relevant documents were left out. In short, recall is about not missing anything important. 
+
+Since it is about not missing anything, calculating context recall always requires a reference to compare against. The LLM-based Context Recall metric uses reference as a proxy to reference_contexts, which makes it easier to use as annotating reference contexts can be very time-consuming. To estimate context recall from the reference, the reference is broken down into claims, and each claim is analyzed to determine whether it can be attributed to the retrieved context or not. In an ideal scenario, all claims in the reference answer should be attributable to the retrieved context.
+
+The formula for calculating context recall is as follows:
+
+\[
+\text{Context Recall} = \frac{\text{Number of claims in the reference supported by the retrieved context}}{\text{Total number of claims in the reference}}
+\]
+
+## Example
+
+from openai import AsyncOpenAI
+from ragas.llms import llm_factory
+from ragas.metrics.collections import ContextRecall
+
+# Setup LLM
+client = AsyncOpenAI()
+llm = llm_factory("gpt-4o-mini", client=client)
+
+# Create metric
+scorer = ContextRecall(llm=llm)
+
+# Evaluate
+result = await scorer.ascore(
+ user_input="Where is the Eiffel Tower located?",
+ retrieved_contexts=["Paris is the capital of France."],
+ reference="The Eiffel Tower is located in Paris.",
+)
+print(f"Context Recall Score: {result.value}")
+
+Output:
+
+Context Recall Score: 1.0
+
+Synchronous Usage
+
+If you prefer synchronous code, you can use the .score() method instead of .ascore():
+
+result = scorer.score(
+ user_input="Where is the Eiffel Tower located?",
+ retrieved_contexts=["Paris is the capital of France."],
+ reference="The Eiffel Tower is located in Paris.",
+)
+
+## LLM Based Context Recall (Legacy API)
+
+Legacy API
+
+The following example uses the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above. This API will be deprecated in version 0.4 and removed in version 1.0.
+
+from ragas.dataset_schema import SingleTurnSample
+from ragas.metrics import LLMContextRecall
+
+sample = SingleTurnSample(
+ user_input="Where is the Eiffel Tower located?",
+ response="The Eiffel Tower is located in Paris.",
+ reference="The Eiffel Tower is located in Paris.",
+ retrieved_contexts=["Paris is the capital of France."],
+)
+
+context_recall = LLMContextRecall(llm=evaluator_llm)
+await context_recall.single_turn_ascore(sample)
+
+Output:
+
+1.0
+
+## Non LLM Based Context Recall
+
+NonLLMContextRecall metric is computed using retrieved_contexts and reference_contexts, and the values range between 0 and 1, with higher values indicating better performance. This metrics uses non-LLM string comparison metrics to identify if a retrieved context is relevant or not. You can use any non LLM based metrics as distance measure to identify if a retrieved context is relevant or not.
+
+The formula for calculating context recall is as follows:
+
+\[
+\text{context recall} = {|\text{Number of relevant contexts retrieved}| \over |\text{Total number of reference contexts}|}
+\]
+
+### Example
+
+from ragas.dataset_schema import SingleTurnSample
+from ragas.metrics import NonLLMContextRecall
+
+sample = SingleTurnSample(
+ retrieved_contexts=["Paris is the capital of France."],
+ reference_contexts=[
+ "Paris is the capital of France.",
+ "The Eiffel Tower is one of the most famous landmarks in Paris.",
+ ],
+)
+
+context_recall = NonLLMContextRecall()
+await context_recall.single_turn_ascore(sample)
+
+Output
+0.5
+
+## ID BasedContext Recall
+
+ID Based Context Recall
+IDBasedContextRecall provides a direct and efficient way to measure recall by comparing the IDs of retrieved contexts with reference context IDs. This metric is particularly useful when you have a unique ID system for your documents and want to evaluate retrieval performance without comparing the actual content.
+
+The metric computes recall using retrieved_context_ids and reference_context_ids, with values ranging between 0 and 1. Higher values indicate better performance. It works with both string and integer IDs.
+
+The formula for calculating ID-based context recall is as follows:
+
+\[ \text{ID-Based Context Recall} = \frac{\text{Number of reference context IDs found in retrieved context IDs}}{\text{Total number of reference context IDs}} \]
+
+### Example
+
+from ragas.dataset_schema import SingleTurnSample
+from ragas.metrics import IDBasedContextRecall
+
+sample = SingleTurnSample(
+ retrieved_context_ids=["doc_1", "doc_2", "doc_3"],
+ reference_context_ids=["doc_1", "doc_4", "doc_5", "doc_6"],
+)
+
+id_recall = IDBasedContextRecall()
+await id_recall.single_turn_ascore(sample)
+
+Output
+
+0.25
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ November 13, 2026
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +3
+
+
+# 8 Response Relevancy - Ragas
+URL: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/
+
+# Response Relevancy
+
+## Answer Relevancy
+
+The Answer Relevancy metric measures how relevant a response is to the user input. It ranges from 0 to 1, with higher scores indicating better alignment with the user input.
+
+An answer is considered relevant if it directly and appropriately addresses the original question. This metric focuses on how well the answer matches the intent of the question, without evaluating factual accuracy. It penalizes answers that are incomplete or include unnecessary details.
+
+This metric is calculated using the user_input and the response as follows: 
+
+Generate a set of artificial questions (default is 3) based on the response. These questions are designed to reflect the content of the response. 
+
+Compute the cosine similarity between the embedding of the user input (\(E_o\)) and the embedding of each generated question (\(E_{g_i}\)). 
+
+Take the average of these cosine similarity scores to get the Answer Relevancy: 
+
+\[
+\text{Answer Relevancy} = \frac{1}{N} \sum_{i=1}^{N} \text{cosine similarity}(E_{g_i}, E_o)
+\]
+
+\[
+\text{Answer Relevancy} = \frac{1}{N} \sum_{i=1}^{N} \frac{E_{g_i} \cdot E_o}{\|E_{g_i}\| \|E_o\|}
+\]
+
+Where:
+
+- \(E_{g_i}\): Embedding of the \(i^{th}\) generated question.
+
+- \(E_o\): Embedding of the user input.
+
+- \(N\): Number of generated questions (default is 3, configurable via strictness parameter). 
+
+Note: While the score usually falls between 0 and 1, it is not guaranteed due to cosine similarity's mathematical range of -1 to 1.
+
+### Example
+
+from openai import AsyncOpenAI
+from ragas.llms import llm_factory
+from ragas.embeddings.base import embedding_factory
+from ragas.metrics.collections import AnswerRelevancy
+
+# Setup LLM and embeddings
+client = AsyncOpenAI()
+llm = llm_factory("gpt-4o-mini", client=client)
+embeddings = embedding_factory("openai", model="text-embedding-3-small", client=client)
+
+# Create metric
+scorer = AnswerRelevancy(llm=llm, embeddings=embeddings)
+
+# Evaluate
+result = await scorer.ascore(
+ user_input="When was the first super bowl?",
+ response="The first superbowl was held on Jan 15, 1967",
+)
+print(f"Answer Relevancy Score: {result.value}")
+
+Output:
+
+Answer Relevancy Score: 0.9165088378587264
+
+Synchronous Usage
+
+If you prefer synchronous code, you can use the .score() method instead of .ascore():
+
+result = scorer.score(
+ user_input="When was the first super bowl?",
+ response="The first superbowl was held on Jan 15, 1967",
+)
+
+### How It’s Calculated
+
+Example
+
+Question: Where is France and what is it's capital?
+
+Low relevance answer: France is in western Europe.
+
+High relevance answer: France is in western Europe and Paris is its capital.
+
+To calculate the relevance of the answer to the given question, we follow two steps:
+
+Step 1: Reverse-engineer 'n' variants of the question from the generated answer using a Large Language Model (LLM). 
+ For instance, for the first answer, the LLM might generate the following possible questions:
+
+Question 1: "In which part of Europe is France located?"
+
+Question 2: "What is the geographical location of France within Europe?"
+
+Question 3: "Can you identify the region of Europe where France is situated?"
+
+Step 2: Calculate the mean cosine similarity between the generated questions and the actual question.
+
+The underlying concept is that if the answer correctly addresses the question, it is highly probable that the original question can be reconstructed solely from the answer.
+
+## Legacy Metrics API
+
+The following examples use the legacy metrics API pattern. For new projects, we recommend using the collections-based API shown above.
+
+Deprecation Timeline
+
+This API will be deprecated in version 0.4 and removed in version 1.0. Please migrate to the collections-based API shown above.
+
+### Example with SingleTurnSample
+
+from ragas import SingleTurnSample
+from ragas.metrics import ResponseRelevancy
+
+sample = SingleTurnSample(
+ user_input="When was the first super bowl?",
+ response="The first superbowl was held on Jan 15, 1967",
+ retrieved_contexts=[
+ "The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles."
+ ],
+)
+
+scorer = ResponseRelevancy(llm=evaluator_llm, embeddings=evaluator_embeddings)
+await scorer.single_turn_ascore(sample)
+
+Output:
+
+0.9165088378587264
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ November 13, 2026
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ December 16, 2025
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ GitHub
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ +4

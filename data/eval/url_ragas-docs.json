@@ -1,0 +1,337 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:ragas-docs",
+  "title": "Ragas Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "URL-verified quotes from allowlisted Ragas docs seed (source=url). Remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Natural-chunk rematch only (no coverage carve). Agentic LLM split succeeded (llm_ok=51, llm_fallback=0).",
+  "questions": [
+    {
+      "question_id": "ragas_q01",
+      "doc_id": "url:ragas-docs",
+      "question": "How does the Ragas intro describe what the library helps you move from and toward?",
+      "answer_reference": "From vibe checks to systematic evaluation loops for AI applications.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Ragas",
+          "quote": "Ragas is a library that helps you move from \"vibe checks\" to systematic evaluation loops for your AI applications.",
+          "chunk_ids": [
+            "url:ragas-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q02",
+      "doc_id": "url:ragas-docs",
+      "question": "Why does Ragas say traditional and manual evaluation fall short for LLM applications?",
+      "answer_reference": "Traditional metrics don't capture what matters for LLM apps, and manual evaluation doesn't scale.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Ragas › Why Ragas?",
+          "quote": "Traditional evaluation metrics don't capture what matters for LLM applications. Manual evaluation doesn't scale.",
+          "chunk_ids": [
+            "url:ragas-docs::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q03",
+      "doc_id": "url:ragas-docs",
+      "question": "What audience background do the Get Started guides assume?",
+      "answer_reference": "Basic knowledge of Python and building LLM application pipelines.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 🚀 Get Started - Ragas",
+          "quote": "These tutorials assume basic knowledge of Python and building LLM application pipelines.",
+          "chunk_ids": [
+            "url:ragas-docs::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q04",
+      "doc_id": "url:ragas-docs",
+      "question": "What is the purpose of the simple RAG evaluation guide?",
+      "answer_reference": "To illustrate a simple workflow for testing and evaluating a RAG system with ragas.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Evaluate a simple RAG system - Ragas",
+          "quote": "The purpose of this guide is to illustrate a simple workflow for testing and evaluating a RAG system with ragas.",
+          "chunk_ids": [
+            "url:ragas-docs::c0016"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q05",
+      "doc_id": "url:ragas-docs",
+      "question": "Which three commonly used RAG metrics does the evaluate() example import?",
+      "answer_reference": "LLMContextRecall, Faithfulness, and FactualCorrectness.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Evaluate a simple RAG system - Ragas › Evaluate",
+          "quote": "from ragas.metrics import LLMContextRecall, Faithfulness, FactualCorrectness",
+          "chunk_ids": [
+            "url:ragas-docs::c0029"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0029"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q06",
+      "doc_id": "url:ragas-docs",
+      "question": "What does Ragas say its evaluation metrics are designed to help you do?",
+      "answer_reference": "Objectively measure the performance of your LLM application.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 List of available metrics - Ragas",
+          "quote": "These metrics are designed to help you objectively measure the performance of your application.",
+          "chunk_ids": [
+            "url:ragas-docs::c0034"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q07",
+      "doc_id": "url:ragas-docs",
+      "question": "What does the Faithfulness metric measure?",
+      "answer_reference": "How factually consistent a response is with the retrieved context (0 to 1).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Faithfulness - Ragas",
+          "quote": "The Faithfulness metric measures how factually consistent a response is with the retrieved context. It ranges from 0 to 1, with higher scores indicating better consistency.",
+          "chunk_ids": [
+            "url:ragas-docs::c0067"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0067"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q08",
+      "doc_id": "url:ragas-docs",
+      "question": "When is a response considered faithful according to Ragas?",
+      "answer_reference": "When all its claims can be supported by the retrieved context.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Faithfulness - Ragas",
+          "quote": "A response is considered faithful if all its claims can be supported by the retrieved context.",
+          "chunk_ids": [
+            "url:ragas-docs::c0067"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0067"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q09",
+      "doc_id": "url:ragas-docs",
+      "question": "What does Context Precision evaluate about a retriever?",
+      "answer_reference": "The retriever's ability to rank relevant chunks higher than irrelevant ones for a query.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Context Precision - Ragas",
+          "quote": "Context Precision is a metric that evaluates the retriever's ability to rank relevant chunks higher than irrelevant ones for a given query in the retrieved context.",
+          "chunk_ids": [
+            "url:ragas-docs::c0081"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0081"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_q10",
+      "doc_id": "url:ragas-docs",
+      "question": "What does Context Recall measure, and what formula does NonLLMContextRecall use?",
+      "answer_reference": "How many relevant documents were successfully retrieved; NonLLMContextRecall is |relevant contexts retrieved| / |reference contexts|.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Context Recall - Ragas",
+          "quote": "Context Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved.",
+          "chunk_ids": [
+            "url:ragas-docs::c0107"
+          ]
+        },
+        {
+          "page": 7,
+          "section": "7 Context Recall - Ragas › Non LLM Based Context Recall",
+          "quote": "NonLLMContextRecall metric is computed using retrieved_contexts and reference_contexts, and the values range between 0 and 1, with higher values indicating better performance.",
+          "chunk_ids": [
+            "url:ragas-docs::c0116"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0107",
+        "url:ragas-docs::c0116"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": "Within-page hop: Context Recall intro + NonLLMContextRecall."
+    },
+    {
+      "question_id": "ragas_q11",
+      "doc_id": "url:ragas-docs",
+      "question": "What does Answer Relevancy measure, and which RAG metrics appear in the available-metrics list?",
+      "answer_reference": "Answer Relevancy scores response↔user_input alignment (0–1). Available RAG metrics include Context Precision, Context Recall, and Faithfulness.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Response Relevancy - Ragas",
+          "quote": "The Answer Relevancy metric measures how relevant a response is to the user input. It ranges from 0 to 1, with higher scores indicating better alignment with the user input.",
+          "chunk_ids": [
+            "url:ragas-docs::c0121"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "4 List of available metrics - Ragas › Retrieval Augmented Generation",
+          "quote": "Ragas provides a set of evaluation metrics that can be used to measure the performance of your LLM application.",
+          "chunk_ids": [
+            "url:ragas-docs::c0034"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0121",
+        "url:ragas-docs::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": "Cross-page hop: Answer Relevancy + available metrics."
+    },
+    {
+      "question_id": "ragas_q12",
+      "doc_id": "url:ragas-docs",
+      "question": "How does Ragas compute Faithfulness after identifying claims, and what does Context Precision assess about ranking?",
+      "answer_reference": "Faithfulness checks whether each claim can be inferred from retrieved context; Context Precision assesses how strongly relevant chunks sit at the top of the ranking.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Faithfulness - Ragas",
+          "quote": "Check each claim to see if it can be inferred from the retrieved context.",
+          "chunk_ids": [
+            "url:ragas-docs::c0067"
+          ]
+        },
+        {
+          "page": 6,
+          "section": "6 Context Precision - Ragas",
+          "quote": "Specifically, it assesses the degree to which relevant chunks in the retrieved context are placed at the top of the ranking.",
+          "chunk_ids": [
+            "url:ragas-docs::c0081"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:ragas-docs::c0067",
+        "url:ragas-docs::c0081"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T15:35:00Z",
+      "notes": "Cross-page hop: Faithfulness + Context Precision."
+    }
+  ]
+}
