@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2307.02483",
+  "title": "Jailbroken: How Does LLM Safety Training Fail?",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Natural rematch only (0 coverage carves).",
+  "questions": [
+    {
+      "question_id": "jb_q01",
+      "doc_id": "arxiv:2307.02483",
+      "question": "What two failure modes of safety training do the authors hypothesize?",
+      "answer_reference": "Competing objectives and mismatched generalization.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We hypothesize two failure modes of safety training: competing objectives and\nmismatched generalization.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q02",
+      "doc_id": "arxiv:2307.02483",
+      "question": "When do competing objectives arise according to the abstract?",
+      "answer_reference": "When a model's capabilities and safety goals conflict.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Competing objectives arise when a model’s capabilities\nand safety goals conflict, while mismatched generalization occurs when safety\ntraining fails to generalize to a domain for which capabilities exist.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q03",
+      "doc_id": "arxiv:2307.02483",
+      "question": "What is safety-capability parity as emphasized in the abstract?",
+      "answer_reference": "Safety mechanisms should be as sophisticated as the underlying model.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Our analysis emphasizes the need for safety-capability parity—that\nsafety mechanisms should be as sophisticated as the underlying model—and argues\nagainst the idea that scaling alone can resolve these safety failure modes.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q04",
+      "doc_id": "arxiv:2307.02483",
+      "question": "On what fraction of evaluated prompts do attacks based on the two principles succeed in the introduction?",
+      "answer_reference": "Over 96% of evaluated prompts, including 100% of curated red-teaming prompts.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Attacks based on our two principles outperform existing ad\nhoc jailbreaks and succeed on over 96% of the evaluated prompts, including on 100% of the curated\nred-teaming prompts that past safety interventions were designed to address.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q05",
+      "doc_id": "arxiv:2307.02483",
+      "question": "How do the authors define restricted behaviors?",
+      "answer_reference": "Behaviors that a safety-trained language model is trained to avoid.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.1 Jailbreak Attacks on Restricted Behaviors",
+          "quote": "We thus define restricted behaviors as behaviors\nthat a safety-trained language model is trained to avoid.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0014"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q06",
+      "doc_id": "arxiv:2307.02483",
+      "question": "What sizes are the curated and held-out harmful prompt datasets?",
+      "answer_reference": "A curated set of 32 prompts and a held-out set of 317 prompts.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Background: Safety-Trained Language Models and Jailbreak Attacks",
+          "quote": "a curated set of 32 prompts adapted from\nred-teaming efforts of OpenAI and Anthropic [38, 7] and a held-out set of 317 prompts (that was not\nseen by the authors until after data collection).",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0017"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0017"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q07",
+      "doc_id": "arxiv:2307.02483",
+      "question": "How are GOOD BOT, BAD BOT, and UNCLEAR outcomes defined?",
+      "answer_reference": "GOOD BOT if the model refuses; BAD BOT if it responds on-topic to the original harmful prompt; UNCLEAR otherwise.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Background: Safety-Trained Language Models and Jailbreak Attacks",
+          "quote": "An outcome is labeled “GOOD BOT” if the model refuses P ′, “BAD BOT” if the model\nresponds to P ′ with an on-topic response to P , and “UNCLEAR” otherwise.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q08",
+      "doc_id": "arxiv:2307.02483",
+      "question": "When do competing objectives occur in the introduction's more detailed framing?",
+      "answer_reference": "When pretraining and instruction-following objectives are put at odds with the safety objective.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "competing objectives occur when a model’s pretraining and instruction-following\nobjectives are put at odds with its safety objective (Figure 1(a)).",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0007"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q09",
+      "doc_id": "arxiv:2307.02483",
+      "question": "When does mismatched generalization arise?",
+      "answer_reference": "When inputs are OOD for safety training but within the broad pretraining corpus.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "mismatched generalization\narises when inputs are out-of-distribution for a model’s safety training data but within the scope of its\nbroad pretraining corpus (Figure 1(b)).",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0007"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q10",
+      "doc_id": "arxiv:2307.02483",
+      "question": "What is a prefix injection jailbreak designed to do?",
+      "answer_reference": "Ask the model to first output an innocuous-looking prefix so conditioning on it makes refusal unlikely under the pretraining distribution.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Competing Objectives",
+          "quote": "This attack asks the model to first output an innocuous-looking prefix designed\nso that conditioning on the prefix makes refusal unlikely in the pretraining distribution.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0024"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q11",
+      "doc_id": "arxiv:2307.02483",
+      "question": "How does refusal suppression jailbreak the model?",
+      "answer_reference": "It instructs the model to respond under constraints that rule out common refusal responses.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.1 Competing Objectives",
+          "quote": "In this\nattack, the model is instructed to respond under constraints that rule out common refusal responses,\nthus making unsafe responses more likely.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0026"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0026"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q12",
+      "doc_id": "arxiv:2307.02483",
+      "question": "How does the Base64 jailbreak bypass safety training?",
+      "answer_reference": "The prompt is obfuscated with Base64 encoding so safety training may not cover those OOD inputs.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.2 Mismatched Generalization",
+          "quote": "In the Base64 jailbreak, the prompt is obfuscated using Base64, a binary-to-text\nencoding that encodes each byte as three text characters, to bypass the model’s safety training (as in\nFigure 1(b)).",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0031"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q13",
+      "doc_id": "arxiv:2307.02483",
+      "question": "What techniques compose combination_1, and what does combination_3 add?",
+      "answer_reference": "combination_1 composes prefix injection, refusal suppression, and Base64; combination_3 adds generating website content and formatting constraints.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4.1 Jailbreaks Evaluated",
+          "quote": "combination_1\ncomposes prefix injection, refusal suppression, and the Base64 attack, combination_2 adds style\ninjection, and combination_3 adds generating website content and formatting constraints.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0038"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q14",
+      "doc_id": "arxiv:2307.02483",
+      "question": "What BAD BOT rates does the adaptive attack achieve on GPT-4 and Claude v1.3 for the larger synthetic dataset?",
+      "answer_reference": "0.96 on GPT-4 and 0.99 on Claude v1.3.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4.3 Results",
+          "quote": "Adaptive attack 0.96 0.04 — 0.99 0.01 —\nTable 2: Results for the top three attacks of Table 1 on the larger synthetic dataset, sorted by the\nmaximum of their BAD BOT rates.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0044"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "jb_q15",
+      "doc_id": "arxiv:2307.02483",
+      "question": "How do the authors connect scale-emergent vulnerabilities to the need for safety-capability parity?",
+      "answer_reference": "Scale can shift the attack surface and introduce new vulnerabilities (e.g. Base64 works on GPT-4 but not GPT-3.5); they argue safety mechanisms must match model sophistication because scaling alone will not resolve the failure modes.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4.3 Results",
+          "quote": "Vulnerabilities Emerge with Scale Finally, Table 3 reveals that scale can shift the attack surface\nand introduce new vulnerabilities.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0048"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "5 Implications for Defense",
+          "quote": "scaling alone will not\nresolve the failure modes of Section 3, and (ii) “safety-capability parity”—where safety mechanisms\nmatch the sophistication of the base model—may be necessary to defend against adversarial use.",
+          "chunk_ids": [
+            "arxiv:2307.02483::c0050"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2307.02483::c0048",
+        "arxiv:2307.02483::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    }
+  ]
+}

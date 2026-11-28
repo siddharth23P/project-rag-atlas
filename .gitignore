@@ -40,6 +40,7 @@ data/raw/**
 !data/raw/arxiv_2310.10383.pdf
 !data/raw/arxiv_2205.14135.pdf
 !data/raw/arxiv_2401.10774.pdf
+!data/raw/arxiv_2307.02483.pdf
 !data/raw/url_pydantic-docs.txt
 !data/raw/url_langgraph.txt
 !data/raw/url_langchain-python-docs.txt
@@ -72,6 +73,7 @@ data/meta/**
 !data/meta/arxiv_2310.10383.json
 !data/meta/arxiv_2205.14135.json
 !data/meta/arxiv_2401.10774.json
+!data/meta/arxiv_2307.02483.json
 !data/meta/url_pydantic-docs.json
 !data/meta/url_langgraph.json
 !data/meta/url_langchain-python-docs.json
@@ -105,6 +107,7 @@ data/eval/**
 !data/eval/arxiv_2310.10383.json
 !data/eval/arxiv_2205.14135.json
 !data/eval/arxiv_2401.10774.json
+!data/eval/arxiv_2307.02483.json
 !data/eval/url_pydantic-docs.json
 !data/eval/url_langgraph.json
 !data/eval/url_langchain-python-docs.json
@@ -156,6 +159,9 @@ data/runs/**
 # Wave E FlashAttention formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/flashattention_agentic_formal/
 !data/runs/flashattention_agentic_formal/**
+# Wave E Jailbroken formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/jailbroken_agentic_formal/
+!data/runs/jailbroken_agentic_formal/**
 # Wave E Pydantic docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/pydantic_agentic_formal/
 !data/runs/pydantic_agentic_formal/**
