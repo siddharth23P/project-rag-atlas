@@ -27,3 +27,45 @@ def test_carve_keeps_quote_when_section_prefix_would_truncate() -> None:
     assert body.startswith("[Section: 1 Introduction]\n")
     assert len(body) <= 1000
     assert normalize_for_match(quote) in normalize_for_match(body)
+
+
+def test_carve_keeps_quote_when_paragraph_exceeds_budget() -> None:
+    # Huge paragraph before/after the quote — old carve truncated after prefix.
+    quote = "ALPHA UNIQUE GOLD QUOTE SPAN OMEGA"
+    filler = ("word " * 200).strip()
+    text = filler + "\n\n" + filler + " " + quote + " " + filler + "\n\n" + filler
+    body = _carve_quote_span(
+        text,
+        quote,
+        section="4.1 Low-Rank-Parametrized Update Matrices",
+        chunk_size=1000,
+    )
+    assert body is not None
+    assert body.startswith("[Section: 4.1 Low-Rank-Parametrized Update Matrices]\n")
+    assert normalize_for_match(quote) in normalize_for_match(body)
+    assert len(body) <= 1000
+
+
+def test_carve_overflow_when_quote_exceeds_budget() -> None:
+    """Quote alone longer than budget — emit prefix + exact match (may exceed size)."""
+    quote = ("LONGQUOTETOKEN " * 80).strip()  # >> 1000 once prefixed
+    text = "intro\n\n" + quote + "\n\noutro"
+    body = _carve_quote_span(
+        text,
+        quote,
+        section="Abstract",
+        chunk_size=1000,
+    )
+    assert body is not None
+    assert body.startswith("[Section: Abstract]\n")
+    assert normalize_for_match(quote) in normalize_for_match(body)
+
+
+def test_carve_returns_none_for_missing_quote() -> None:
+    body = _carve_quote_span(
+        "nothing relevant here",
+        "completely absent gold quote xyzzy",
+        section="Abstract",
+        chunk_size=1000,
+    )
+    assert body is None
