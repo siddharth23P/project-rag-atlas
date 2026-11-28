@@ -1,0 +1,35 @@
+{
+  "doc_id": "arxiv:2401.10774",
+  "strategy": "agentic_v1_c1000_o0_std",
+  "run_id": "20261128T193734Z_arxiv_2401.10774_agentic_v1_c1000_o0_std",
+  "n_questions": 15,
+  "lock_chunks": 127,
+  "path": "batch",
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.3333333333333333,
+      "precision_at_k": 0.13333333333333333,
+      "mrr": 0.14444444444444443
+    },
+    "k5": {
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.12000000000000001,
+      "mrr": 0.19111111111111112
+    },
+    "k10": {
+      "recall_at_k": 0.6333333333333333,
+      "precision_at_k": 0.07333333333333333,
+      "mrr": 0.20444444444444443
+    }
+  },
+  "ragas": {
+    "context_recall": 0.9333333333333333,
+    "context_precision": 0.7837287414845043,
+    "faithfulness": 0.9777777777777777,
+    "answer_relevancy": 0.7812885043844658,
+    "n_scored": 15,
+    "n_errors": 7,
+    "judge": "gpt-4.1-mini"
+  },
+  "source_artifact": "data/runs/arxiv_2401.10774/20261128T193734Z_arxiv_2401.10774_agentic_v1_c1000_o0_std.json"
+}
