@@ -41,6 +41,8 @@ data/raw/**
 !data/raw/arxiv_2205.14135.pdf
 !data/raw/arxiv_2401.10774.pdf
 !data/raw/arxiv_2307.02483.pdf
+
+!data/raw/arxiv_2309.06180.pdf
 !data/raw/url_pydantic-docs.txt
 !data/raw/url_langgraph.txt
 !data/raw/url_langchain-python-docs.txt
@@ -74,6 +76,8 @@ data/meta/**
 !data/meta/arxiv_2205.14135.json
 !data/meta/arxiv_2401.10774.json
 !data/meta/arxiv_2307.02483.json
+
+!data/meta/arxiv_2309.06180.json
 !data/meta/url_pydantic-docs.json
 !data/meta/url_langgraph.json
 !data/meta/url_langchain-python-docs.json
@@ -108,6 +112,8 @@ data/eval/**
 !data/eval/arxiv_2205.14135.json
 !data/eval/arxiv_2401.10774.json
 !data/eval/arxiv_2307.02483.json
+
+!data/eval/arxiv_2309.06180.json
 !data/eval/url_pydantic-docs.json
 !data/eval/url_langgraph.json
 !data/eval/url_langchain-python-docs.json
@@ -216,6 +222,9 @@ data/runs/**
 # Wave E Medusa formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/medusa_agentic_formal/
 !data/runs/medusa_agentic_formal/**
+# Wave E vLLM/PagedAttention paper formal @k (distinct from url:vllm-docs)
+!data/runs/pagedattention_agentic_formal/
+!data/runs/pagedattention_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

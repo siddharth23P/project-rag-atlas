@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -144,6 +144,14 @@
       "title": "Jailbroken: How Does LLM Safety Training Fail?",
       "bucket": "security_safety",
       "priority": 18,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2309.06180",
+      "arxiv_id": "2309.06180",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "bucket": "serving_systems",
+      "priority": 19,
       "status": "done"
     }
   ],
