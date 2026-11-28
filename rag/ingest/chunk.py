@@ -1,4 +1,4 @@
-"""Document chunking — recursive, fixed, and section-aware strategies."""
+"""Document chunking — recursive, fixed, section-aware, and paragraph strategies."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ _SECTION_HEADING_RE = re.compile(
     r"\d+(?:\.\d+)*\s+[A-Z][\w\-]*(?:\s+[\w\-/,&:()]+)*"
     r")\s*$"
 )
+_PARAGRAPH_SPLIT_RE = re.compile(r"\n\s*\n+")
 
 
 def estimate_tokens(text: str) -> int:
@@ -79,10 +80,49 @@ def _fixed_splitter(config: ChunkConfig) -> CharacterTextSplitter:
     return CharacterTextSplitter(
         chunk_size=config.chunk_size,
         chunk_overlap=config.overlap,
-        separator="\n\n",
+        separator="",
         length_function=len,
         is_separator_regex=False,
     )
+
+
+def _pack_paragraphs(text: str, config: ChunkConfig) -> list[str]:
+    """Pack blank-line paragraphs up to ``chunk_size`` (structure-lite packing).
+
+    Oversized single paragraphs fall back to the recursive splitter. Overlap is
+    applied only when the recursive fallback splits a long paragraph — packing
+    itself does not slide-window across paragraph boundaries (PDF-structure
+    guidance: overlap mainly repairs mid-sentence cuts).
+    """
+    paras = [p.strip() for p in _PARAGRAPH_SPLIT_RE.split(text) if p.strip()]
+    if not paras:
+        return []
+
+    splitter = _recursive_splitter(config)
+    out: list[str] = []
+    buf = ""
+
+    def _flush(block: str) -> None:
+        block = block.strip()
+        if not block:
+            return
+        if len(block) <= config.chunk_size:
+            out.append(block)
+            return
+        out.extend(splitter.split_text(block))
+
+    for para in paras:
+        if not buf:
+            buf = para
+            continue
+        candidate = f"{buf}\n\n{para}"
+        if len(candidate) <= config.chunk_size:
+            buf = candidate
+        else:
+            _flush(buf)
+            buf = para
+    _flush(buf)
+    return out
 
 
 def _pieces_for_strategy(text: str, config: ChunkConfig) -> list[tuple[str | None, str]]:
@@ -93,7 +133,12 @@ def _pieces_for_strategy(text: str, config: ChunkConfig) -> list[tuple[str | Non
     if config.strategy == ChunkStrategy.fixed:
         return [(None, p) for p in _fixed_splitter(config).split_text(text)]
 
+    if config.strategy == ChunkStrategy.paragraph:
+        return [(None, p) for p in _pack_paragraphs(text, config)]
+
     if config.strategy == ChunkStrategy.section_aware:
+        # Prefer zero/low overlap inside sections; config.overlap still applies
+        # when a section is recursively split.
         splitter = _recursive_splitter(config)
         out: list[tuple[str | None, str]] = []
         for section_path, body in split_into_sections(text):

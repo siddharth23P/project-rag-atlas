@@ -73,7 +73,7 @@ python -m scripts.retrieve --query "What is multi-head attention?" \
   --doc-id arxiv:1706.03762 --topics transformers -k 5
 ```
 
-**Locked default** `chunk_strategy_id`: `recursive_v1_c2800_o350_std` (RecursiveCharacter, ~10–15% overlap). See [`docs/chunk-strategy.md`](docs/chunk-strategy.md) for the Step 5 ablation table.
+**Locked default** `chunk_strategy_id`: `recursive_v1_c1000_o150_std` (RecursiveCharacter, ~15% overlap). See [`docs/chunk-strategy.md`](docs/chunk-strategy.md) for the expanded Step 5 ablation table.
 
 Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear blocked note.
 
@@ -113,7 +113,7 @@ Compare 2–3 chunk strategies on the same gold + embed model; lock the default 
 python -m scripts.run_chunk_ablation --doc-id arxiv:1706.03762 --allow-draft
 ```
 
-Implements `section_aware` (heading split + recursive within section) and quote→chunk remapping so @k stays fair when boundaries change. Comparison lands in `data/runs/chunk_ablation_*.{json,md}`; recommendation in [`docs/chunk-strategy.md`](docs/chunk-strategy.md).
+Implements `section_aware`, `paragraph`, and `fixed` plus size/overlap sweeps; quote→chunk remapping keeps @k fair when boundaries change. Comparison lands in `data/runs/chunk_ablation_*.{json,md}`; recommendation in [`docs/chunk-strategy.md`](docs/chunk-strategy.md).
 
 ## Layout
 
