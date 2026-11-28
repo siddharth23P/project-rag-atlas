@@ -39,7 +39,7 @@ curl -sf http://localhost:3000/api/public/health
 ```
 
 - Qdrant UI: http://localhost:6333/dashboard  
-- Langfuse UI: http://localhost:3000 (sign in with `dev@localhost` / `changeme-local-only` from `.env.example`)
+- Langfuse UI: http://localhost:3000 (sign in with `dev@example.com` / `changeme-local-only` from `.env.example`)
 
 ### 3. Python + smoke
 

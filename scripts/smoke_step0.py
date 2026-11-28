@@ -52,7 +52,7 @@ def ensure_collection(client: QdrantClient, name: str, dim: int) -> str:
 
 
 def emit_langfuse_hello() -> str:
-    """Emit one root span named hello; flush so it lands in local Langfuse."""
+    """Emit one hello span under a smoke trace; flush so it lands in local Langfuse."""
     settings = get_settings()
     if not settings.langfuse_tracing_enabled:
         return "skipped:LANGFUSE_TRACING_ENABLED=false"
@@ -69,16 +69,32 @@ def emit_langfuse_hello() -> str:
         secret_key=settings.langfuse_secret_key,
         host=settings.langfuse_host,
     )
-    # SDK v2/v3 compatible: prefer start_as_current_span if present, else start_span
+
+    # Prefer v3-style context manager when present; else Langfuse v2 trace/span API.
     if hasattr(lf, "start_as_current_span"):
         with lf.start_as_current_span(
             name="hello",
             metadata={"run_type": "smoke", "step": "0"},
         ) as span:
             span.update(output={"message": "hello from project-rag-atlas step 0"})
-    else:
+    elif hasattr(lf, "start_span"):
         span = lf.start_span(name="hello")
         span.update(metadata={"run_type": "smoke", "step": "0"})
+        span.end()
+    else:
+        trace = lf.trace(
+            name="step0-smoke",
+            metadata={"run_type": "smoke", "step": "0"},
+            input={"ping": True},
+            output={"message": "hello from project-rag-atlas step 0"},
+            tags=["smoke", "step0"],
+        )
+        span = trace.span(
+            name="hello",
+            input={"ping": True},
+            output={"message": "hello from project-rag-atlas step 0"},
+            metadata={"run_type": "smoke", "step": "0"},
+        )
         span.end()
 
     lf.flush()
@@ -92,9 +108,9 @@ def main() -> int:
         url=settings.qdrant_url,
         api_key=settings.qdrant_api_key or None,
         timeout=30,
+        check_compatibility=False,
     )
 
-    # brief retry while compose healthchecks settle
     last_err: Exception | None = None
     for attempt in range(1, 13):
         try:
