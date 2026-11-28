@@ -33,6 +33,9 @@ data/eval/**
 !data/eval/arxiv_1706.03762.json
 data/runs/**
 !data/runs/.gitkeep
+# Step 5 ablation comparison (stable aliases; per-run JSON stays ignored)
+!data/runs/chunk_ablation_summary.json
+!data/runs/chunk_ablation_table.md
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

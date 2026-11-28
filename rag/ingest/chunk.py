@@ -1,11 +1,24 @@
-"""Document chunking — Phase 1 starts with recursive character split."""
+"""Document chunking — recursive, fixed, and section-aware strategies."""
 
 from __future__ import annotations
 
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+import re
+
+from langchain_text_splitters import CharacterTextSplitter, RecursiveCharacterTextSplitter
 
 from rag.models.chunk import Chunk, ChunkConfig, ChunkStrategy
 from rag.models.document_meta import DocumentMeta
+
+# Academic PDF headings: Abstract / numbered sections / References.
+# Requires a letter after the number so table rows like "1 512 512 …" are skipped.
+_SECTION_HEADING_RE = re.compile(
+    r"^(?:"
+    r"Abstract|References|Acknowledgement?s|"
+    r"Appendix(?:\s+[A-Z0-9]+)?"
+    r"|"
+    r"\d+(?:\.\d+)*\s+[A-Z][\w\-]*(?:\s+[\w\-/,&:()]+)*"
+    r")\s*$"
+)
 
 
 def estimate_tokens(text: str) -> int:
@@ -19,6 +32,85 @@ def estimate_tokens(text: str) -> int:
         return max(1, len(text) // 4)
 
 
+def _is_heading(line: str) -> bool:
+    s = line.strip()
+    if not s or len(s) > 120:
+        return False
+    return bool(_SECTION_HEADING_RE.match(s))
+
+
+def split_into_sections(text: str) -> list[tuple[str, str]]:
+    """Split document text into ``(section_path, body)`` pairs.
+
+    Preamble before the first heading is labeled ``Preamble``. Bodies exclude
+    the heading line itself (heading is carried via ``section_path``).
+    """
+    lines = text.splitlines()
+    sections: list[tuple[str, list[str]]] = []
+    current_path = "Preamble"
+    current_lines: list[str] = []
+
+    for line in lines:
+        if _is_heading(line):
+            if current_lines and any(ln.strip() for ln in current_lines):
+                sections.append((current_path, current_lines))
+            current_path = line.strip()
+            current_lines = []
+        else:
+            current_lines.append(line)
+
+    if current_lines and any(ln.strip() for ln in current_lines):
+        sections.append((current_path, current_lines))
+
+    return [(path, "\n".join(body_lines).strip()) for path, body_lines in sections if body_lines]
+
+
+def _recursive_splitter(config: ChunkConfig) -> RecursiveCharacterTextSplitter:
+    return RecursiveCharacterTextSplitter(
+        chunk_size=config.chunk_size,
+        chunk_overlap=config.overlap,
+        separators=config.separators,
+        length_function=len,
+        is_separator_regex=False,
+    )
+
+
+def _fixed_splitter(config: ChunkConfig) -> CharacterTextSplitter:
+    return CharacterTextSplitter(
+        chunk_size=config.chunk_size,
+        chunk_overlap=config.overlap,
+        separator="\n\n",
+        length_function=len,
+        is_separator_regex=False,
+    )
+
+
+def _pieces_for_strategy(text: str, config: ChunkConfig) -> list[tuple[str | None, str]]:
+    """Return ``(section_path, piece_text)`` tuples ready for Chunk construction."""
+    if config.strategy == ChunkStrategy.recursive:
+        return [(None, p) for p in _recursive_splitter(config).split_text(text)]
+
+    if config.strategy == ChunkStrategy.fixed:
+        return [(None, p) for p in _fixed_splitter(config).split_text(text)]
+
+    if config.strategy == ChunkStrategy.section_aware:
+        splitter = _recursive_splitter(config)
+        out: list[tuple[str | None, str]] = []
+        for section_path, body in split_into_sections(text):
+            if not body.strip():
+                continue
+            # Prefix so the embedding sees real structure (techniques research).
+            prefix = f"[Section: {section_path}]\n"
+            if len(body) <= config.chunk_size:
+                out.append((section_path, prefix + body))
+            else:
+                for piece in splitter.split_text(body):
+                    out.append((section_path, prefix + piece))
+        return out
+
+    raise NotImplementedError(f"Strategy {config.strategy.value!r} is not implemented")
+
+
 def chunk_document(
     text: str,
     meta: DocumentMeta,
@@ -27,27 +119,14 @@ def chunk_document(
     embed_model: str,
 ) -> list[Chunk]:
     """Split full document text into Chunk records with inherited metadata."""
-    if config.strategy != ChunkStrategy.recursive:
-        raise NotImplementedError(
-            f"Strategy {config.strategy.value!r} not implemented in Step 2; "
-            "use recursive (section_aware comes in Step 5 ablation)."
-        )
-
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=config.chunk_size,
-        chunk_overlap=config.overlap,
-        separators=config.separators,
-        length_function=len,
-        is_separator_regex=False,
-    )
-    pieces = splitter.split_text(text)
+    pieces = _pieces_for_strategy(text, config)
     strategy_id = config.strategy_id()
     published = meta.published_date.isoformat() if meta.published_date else None
     paper_type = meta.paper_type.value if meta.paper_type else None
 
     chunks: list[Chunk] = []
     ordinal = 0
-    for piece in pieces:
+    for section_path, piece in pieces:
         cleaned = piece.strip()
         if len(cleaned) < config.min_chunk_chars:
             continue
@@ -58,7 +137,7 @@ def chunk_document(
                 doc_id=meta.doc_id,
                 ordinal=ordinal,
                 text=cleaned,
-                section_path=None,
+                section_path=section_path,
                 token_estimate=estimate_tokens(cleaned),
                 title=meta.title,
                 topics=list(meta.topics),

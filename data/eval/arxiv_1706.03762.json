@@ -4,7 +4,7 @@
   "title": "Attention Is All You Need",
   "chunk_strategy_id": "recursive_v1_c2800_o350_std",
   "human_approved": false,
-  "notes": "LLM/agent draft for Step 3. Do not use as metrics gate until human_approved=true. chunk_ids mapped to recursive_v1; prefer page/section/quote if strategy changes.",
+  "notes": "LLM/agent draft for Step 3. Do not use as metrics gate until human_approved=true. Step 5 locked default chunk_strategy_id=recursive_v1_c2800_o350_std; chunk_ids mapped to that strategy. Prefer page/section/quote + scripts remap when comparing other strategies.",
   "questions": [
     {
       "question_id": "attn_q01",

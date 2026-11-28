@@ -1,0 +1,108 @@
+{
+  "doc_id": "arxiv:1706.03762",
+  "embed_model": "text-embedding-3-small",
+  "allow_draft": true,
+  "ks": [
+    3,
+    5,
+    10
+  ],
+  "created_at": "2026-11-28T10:04:18.750468+00:00",
+  "locked_chunk_strategy_id": "recursive_v1_c2800_o350_std",
+  "recommendation": "Lock `recursive_v1_c2800_o350_std` as default (Recall@5=0.929, Precision@5=0.257, MRR=0.625; compared against section_aware_v1_c2800_o350_std, recursive_v1_c1600_o200_std). Decision uses draft gold + quote remapping; re-confirm after human approval.",
+  "notes": [],
+  "rows": [
+    {
+      "chunk_strategy_id": "recursive_v1_c2800_o350_std",
+      "strategy": "recursive",
+      "chunk_size": 2800,
+      "overlap": 350,
+      "chunk_count": 23,
+      "points_upserted": 23,
+      "n_questions": 14,
+      "remap_unmatched": 0,
+      "aggregate_atk": {
+        "k3": {
+          "recall_at_k": 0.6071428571428571,
+          "precision_at_k": 0.2857142857142857,
+          "mrr": 0.625
+        },
+        "k5": {
+          "recall_at_k": 0.9285714285714286,
+          "precision_at_k": 0.2571428571428572,
+          "mrr": 0.625
+        },
+        "k10": {
+          "recall_at_k": 0.9285714285714286,
+          "precision_at_k": 0.1285714285714286,
+          "mrr": 0.625
+        }
+      },
+      "eval_run_id": "20261128T100420Z_arxiv_1706.03762_recursive_v1_c2800_o350_std",
+      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T100420Z_arxiv_1706.03762_recursive_v1_c2800_o350_std.json",
+      "blocked": null
+    },
+    {
+      "chunk_strategy_id": "section_aware_v1_c2800_o350_std",
+      "strategy": "section_aware",
+      "chunk_size": 2800,
+      "overlap": 350,
+      "chunk_count": 31,
+      "points_upserted": 31,
+      "n_questions": 14,
+      "remap_unmatched": 0,
+      "aggregate_atk": {
+        "k3": {
+          "recall_at_k": 0.7857142857142857,
+          "precision_at_k": 0.3095238095238095,
+          "mrr": 0.875
+        },
+        "k5": {
+          "recall_at_k": 0.8928571428571429,
+          "precision_at_k": 0.21428571428571427,
+          "mrr": 0.875
+        },
+        "k10": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.1285714285714286,
+          "mrr": 0.875
+        }
+      },
+      "eval_run_id": "20261128T100425Z_arxiv_1706.03762_section_aware_v1_c2800_o350_std",
+      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T100425Z_arxiv_1706.03762_section_aware_v1_c2800_o350_std.json",
+      "blocked": null
+    },
+    {
+      "chunk_strategy_id": "recursive_v1_c1600_o200_std",
+      "strategy": "recursive",
+      "chunk_size": 1600,
+      "overlap": 200,
+      "chunk_count": 36,
+      "points_upserted": 36,
+      "n_questions": 14,
+      "remap_unmatched": 0,
+      "aggregate_atk": {
+        "k3": {
+          "recall_at_k": 0.6666666666666667,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.7702380952380953
+        },
+        "k5": {
+          "recall_at_k": 0.8928571428571429,
+          "precision_at_k": 0.27142857142857146,
+          "mrr": 0.7702380952380953
+        },
+        "k10": {
+          "recall_at_k": 0.9285714285714286,
+          "precision_at_k": 0.14285714285714285,
+          "mrr": 0.7702380952380953
+        }
+      },
+      "eval_run_id": "20261128T100430Z_arxiv_1706.03762_recursive_v1_c1600_o200_std",
+      "artifact_path": "/agent/repos/project-rag-atlas/data/runs/arxiv_1706.03762/20261128T100430Z_arxiv_1706.03762_recursive_v1_c1600_o200_std.json",
+      "blocked": null
+    }
+  ],
+  "primary_gate": "classic_atk_recall@5_then_mrr_then_precision",
+  "gold_remapping": "quote_then_section"
+}

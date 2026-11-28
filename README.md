@@ -73,7 +73,7 @@ python -m scripts.retrieve --query "What is multi-head attention?" \
   --doc-id arxiv:1706.03762 --topics transformers -k 5
 ```
 
-Default `chunk_strategy_id`: `recursive_v1_c2800_o350_std` (RecursiveCharacter, ~10–15% overlap). Section-aware ablation is Step 5.
+**Locked default** `chunk_strategy_id`: `recursive_v1_c2800_o350_std` (RecursiveCharacter, ~10–15% overlap). See [`docs/chunk-strategy.md`](docs/chunk-strategy.md) for the Step 5 ablation table.
 
 Without `OPENAI_API_KEY`, chunking still runs and smoke exits `2` with a clear blocked note.
 
@@ -105,6 +105,16 @@ python -m scripts.run_eval --doc-id arxiv:1706.03762
 
 Without `OPENAI_API_KEY`, or with an empty Qdrant collection, the harness exits `2` and writes a blocked run artifact — scores are never faked. Langfuse tags every eval span with `doc_id`, `chunk_strategy_id`, `embed_model`.
 
+## Step 5 (chunk ablation)
+
+Compare 2–3 chunk strategies on the same gold + embed model; lock the default before multi-doc ingest.
+
+```bash
+python -m scripts.run_chunk_ablation --doc-id arxiv:1706.03762 --allow-draft
+```
+
+Implements `section_aware` (heading split + recursive within section) and quote→chunk remapping so @k stays fair when boundaries change. Comparison lands in `data/runs/chunk_ablation_*.{json,md}`; recommendation in [`docs/chunk-strategy.md`](docs/chunk-strategy.md).
+
 ## Layout
 
 ```
@@ -123,6 +133,9 @@ scripts/
   retrieve.py
   validate_eval.py
   run_eval.py
+  run_chunk_ablation.py
+docs/
+  chunk-strategy.md   # locked default + ablation table
 data/
   raw/ meta/ eval/ runs/
 ```

@@ -66,9 +66,10 @@ def ensure_collection(
     return f"created:{name}"
 
 
-def point_id_for(chunk_id: str) -> str:
-    """Stable UUID string from chunk_id (Qdrant accepts UUID or unsigned int)."""
-    digest = hashlib.sha1(chunk_id.encode("utf-8")).hexdigest()
+def point_id_for(chunk_id: str, *, chunk_strategy_id: str = "") -> str:
+    """Stable UUID from strategy + chunk_id (strategies can share ordinals)."""
+    key = f"{chunk_strategy_id}|{chunk_id}" if chunk_strategy_id else chunk_id
+    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()
     return str(uuid.UUID(digest[:32]))
 
 
@@ -89,7 +90,7 @@ def upsert_chunks(
 
     points = [
         qm.PointStruct(
-            id=point_id_for(ch.chunk_id),
+            id=point_id_for(ch.chunk_id, chunk_strategy_id=ch.chunk_strategy_id),
             vector={VECTOR_NAME: vec},
             payload=ch.payload(),
         )
