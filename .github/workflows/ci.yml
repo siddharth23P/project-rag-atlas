@@ -29,4 +29,6 @@ jobs:
         run: pytest -q
 
       - name: Validate eval integrity (agentic lock)
-        run: python -m scripts.validate_eval --doc-id arxiv:1706.03762
+        run: |
+          python -m scripts.validate_eval --doc-id arxiv:1706.03762
+          python -m scripts.validate_eval --doc-id arxiv:1810.04805

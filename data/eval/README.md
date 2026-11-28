@@ -8,6 +8,7 @@ One JSON file per doc, slug matching metadata:
 
 ```
 data/eval/arxiv_1706.03762.json
+data/eval/arxiv_1810.04805.json
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -16,6 +17,7 @@ Load + anti-cheat integrity (rebuilds PDF chunks, checks gold ids/quotes):
 
 ```bash
 python -m scripts.validate_eval --doc-id arxiv:1706.03762
+python -m scripts.validate_eval --doc-id arxiv:1810.04805
 ```
 
 Schema-only:
@@ -36,9 +38,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 
 ### Chunk strategy lock / remap (Step 5)
 
-Project preference now locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`) on the Step 5 / ablation stack. This Step 3 gold file keeps **`recursive_v1_c2800_o350_std`** so it stays consistent with PR #1/#2 chunking and the integrity rebuild path (`recursive` + `std` only).
-
-**Do not** stamp agentic ids onto this branch’s gold without rematching quotes → chunk ids and extending `parse_chunk_strategy_id` / rebuild beyond recursive. When the agentic lock lands on the eval stack: rematch approved quotes onto the agentic index, re-run integrity, then update `chunk_strategy_id`.
+Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention and BERT is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. BERT formal gold is coverage-heavier than Attention, so cross-paper @k is not 1:1 comparable to the Attention ablation table.
 
 Per question:
 

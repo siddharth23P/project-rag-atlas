@@ -49,7 +49,11 @@ def _carve_quote_span(
     section: str | None,
     chunk_size: int,
 ) -> str | None:
-    """Return a ≤chunk_size verbatim window from ``text`` containing ``quote``."""
+    """Return a ≤chunk_size verbatim window from ``text`` containing ``quote``.
+
+    Centers on the quote when a paragraph window + ``[Section: …]`` prefix would
+    truncate the matched span (common near page/section boundaries).
+    """
     words = re.findall(r"\S+", quote)
     if not words:
         return None
@@ -60,23 +64,37 @@ def _carve_quote_span(
     if not m:
         return None
     start, end = m.start(), m.end()
-    left = text.rfind("\n\n", max(0, end - chunk_size), start)
-    left = left + 2 if left != -1 else max(0, end - chunk_size)
-    right = text.find("\n\n", end, left + chunk_size)
-    right = right if right != -1 else min(len(text), left + chunk_size)
-    span = text[left:right].strip()
-    if normalize_for_match(quote) not in normalize_for_match(span):
-        pad = max(0, (chunk_size - (end - start)) // 2)
-        left = max(0, start - pad)
-        right = min(len(text), left + chunk_size)
-        span = text[left:right].strip()
     prefix = f"[Section: {section}]\n" if section else ""
-    if prefix and len(prefix) + len(span) > chunk_size:
-        span = span[: chunk_size - len(prefix)]
-    body = prefix + span
-    if normalize_for_match(quote) not in normalize_for_match(body):
-        return None
-    return body
+    budget = max(1, chunk_size - len(prefix))
+
+    def _body_from(left: int, right: int) -> str | None:
+        span = text[left:right].strip()
+        if len(span) > budget:
+            # Keep the quote inside the truncated window.
+            local = text[left:right]
+            rel = local.find(text[start:end])
+            if rel < 0:
+                rel = 0
+            qlen = end - start
+            keep_left = max(0, rel - max(0, (budget - qlen) // 2))
+            span = local[keep_left : keep_left + budget].strip()
+        body = prefix + span
+        if normalize_for_match(quote) not in normalize_for_match(body):
+            return None
+        return body
+
+    left = text.rfind("\n\n", max(0, end - budget), start)
+    left = left + 2 if left != -1 else max(0, end - budget)
+    right = text.find("\n\n", end, left + budget)
+    right = right if right != -1 else min(len(text), left + budget)
+    body = _body_from(left, right)
+    if body:
+        return body
+    # Center a raw window on the quote (ignores paragraph boundaries).
+    pad = max(0, (budget - (end - start)) // 2)
+    left = max(0, start - pad)
+    right = min(len(text), left + budget)
+    return _body_from(left, right)
 
 
 def ensure_gold_quote_coverage(
@@ -186,7 +204,8 @@ def main(argv: list[str] | None = None) -> int:
         for anchor in case.relevant_anchors:
             ids: list[str] = []
             if anchor.quote:
-                ids = find_chunks_for_quote(anchor.quote, chunks)
+                # Prefer a single natural hit over natural+coverage duals.
+                ids = find_chunks_for_quote(anchor.quote, chunks, minimal=True)
             if not ids and anchor.section:
                 ids = find_chunks_for_section(anchor.section, chunks)
             if not ids:

@@ -1,0 +1,344 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:1810.04805",
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "bert_q01",
+      "doc_id": "arxiv:1810.04805",
+      "question": "What does the acronym BERT stand for?",
+      "answer_reference": "Bidirectional Encoder Representations from Transformers.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "BERT, which stands for\nBidirectional Encoder Representations from\nTransformers.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q02",
+      "doc_id": "arxiv:1810.04805",
+      "question": "How does BERT pre-train bidirectional representations?",
+      "answer_reference": "By jointly conditioning on both left and right context in all layers from unlabeled text.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "BERT is designed to pre-\ntrain deep bidirectional representations from\nunlabeled text by jointly conditioning on both\nleft and right context in all layers.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0087"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0087"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q03",
+      "doc_id": "arxiv:1810.04805",
+      "question": "What GLUE score does BERT report, and by how many absolute points does it improve?",
+      "answer_reference": "80.5% GLUE, a 7.7 point absolute improvement.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "pushing the GLUE score to\n80.5% (7.7% point absolute improvement)",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q04",
+      "doc_id": "arxiv:1810.04805",
+      "question": "What two strategies exist for applying pre-trained language representations to downstream tasks?",
+      "answer_reference": "Feature-based and fine-tuning.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "There are two existing strategies for apply-\ning pre-trained language representations to down-\nstream tasks: feature-based and ﬁne-tuning.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0088"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0088"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q05",
+      "doc_id": "arxiv:1810.04805",
+      "question": "How does the masked language model (MLM) objective enable bidirectional pre-training?",
+      "answer_reference": "It lets the representation fuse left and right context, enabling a deep bidirectional Transformer.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "the MLM ob-\njective enables the representation to fuse the left\nand the right context, which allows us to pre-\ntrain a deep bidirectional Transformer.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0089"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0089"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q06",
+      "doc_id": "arxiv:1810.04805",
+      "question": "Besides MLM, what additional pre-training task does BERT use for text-pair representations?",
+      "answer_reference": "A next sentence prediction task that jointly pre-trains text-pair representations.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "a “next sentence prediction” task that jointly pre-\ntrains text-pair representations.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0089"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0089"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q07",
+      "doc_id": "arxiv:1810.04805",
+      "question": "What are the layer, hidden, and attention-head sizes of BERTBASE and BERTLARGE?",
+      "answer_reference": "BERTBASE: L=12, H=768, A=12 (110M params). BERTLARGE: L=24, H=1024, A=16 (340M params).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 BERT",
+          "quote": "BERTBASE (L=12, H=768, A=12, Total Param-\neters=110M) and BERTLARGE (L=24, H=1024,\nA=16, Total Parameters=340M).",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0090"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0090"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q08",
+      "doc_id": "arxiv:1810.04805",
+      "question": "What fraction of WordPiece tokens does BERT mask during MLM pre-training?",
+      "answer_reference": "15% of all WordPiece tokens in each sequence at random.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Pre-training BERT",
+          "quote": "we mask 15% of all WordPiece to-\nkens in each sequence at random.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0091"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0091"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q09",
+      "doc_id": "arxiv:1810.04805",
+      "question": "How are IsNext vs NotNext labels assigned in next sentence prediction pre-training?",
+      "answer_reference": "50% of the time B is the actual next sentence (IsNext); 50% of the time it is a random sentence (NotNext).",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Pre-training BERT",
+          "quote": "when choosing the sentences A and B for each pre-\ntraining example, 50% of the time B is the actual\nnext sentence that follows A (labeled as IsNext),\nand 50% of the time it is a random sentence from\nthe corpus (labeled as NotNext).",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0092"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0092"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q10",
+      "doc_id": "arxiv:1810.04805",
+      "question": "What three embeddings are summed to form BERT input embeddings?",
+      "answer_reference": "Token embeddings, segmentation embeddings, and position embeddings.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Input/Output Representations",
+          "quote": "The input embeddings are the sum of the token embeddings, the segmenta-\ntion embeddings and the position embeddings.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0093"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0093"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q11",
+      "doc_id": "arxiv:1810.04805",
+      "question": "Which corpora are used for BERT pre-training, and roughly how large is each?",
+      "answer_reference": "BooksCorpus (800M words) and English Wikipedia (2,500M words).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.1 Pre-training BERT",
+          "quote": "BooksCorpus (800M words) (Zhu et al.,\n2015) and English Wikipedia (2,500M words).",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0024"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "bert_q12",
+      "doc_id": "arxiv:1810.04805",
+      "question": "What GLUE score does BERT achieve, and what are the BERTBASE vs BERTLARGE parameter counts?",
+      "answer_reference": "GLUE 80.5% (7.7 point absolute improvement). BERTBASE 110M params; BERTLARGE 340M params.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "pushing the GLUE score to\n80.5% (7.7% point absolute improvement)",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0002"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "3 BERT",
+          "quote": "BERTBASE (L=12, H=768, A=12, Total Param-\neters=110M) and BERTLARGE (L=24, H=1024,\nA=16, Total Parameters=340M).",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0090"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0002",
+        "arxiv:1810.04805::c0090"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": "Spans Abstract GLUE claim and §3 model-size specs; distinct chunks required."
+    },
+    {
+      "question_id": "bert_q13",
+      "doc_id": "arxiv:1810.04805",
+      "question": "Apart from output layers, are pre-training and fine-tuning architectures the same in BERT?",
+      "answer_reference": "Yes — apart from output layers, the same architectures are used in both pre-training and fine-tuning.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 BERT",
+          "quote": "Apart from output layers, the same architec-\ntures are used in both pre-training and ﬁne-tuning.",
+          "chunk_ids": [
+            "arxiv:1810.04805::c0094"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1810.04805::c0094"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T13:30:00Z",
+      "notes": null
+    }
+  ]
+}

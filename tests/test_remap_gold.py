@@ -51,6 +51,54 @@ def test_empty_quote_returns_empty() -> None:
     assert find_chunks_for_quote("", [_chunk("c0", "hello")]) == []
 
 
+def test_minimal_quote_prefers_earliest_ordinal() -> None:
+    """Natural+coverage duals: keep lowest ordinal when both full-match."""
+    natural = Chunk(
+        chunk_id="doc:1::c0001",
+        doc_id="doc:1",
+        ordinal=1,
+        text="BERT stands for Bidirectional Encoder Representations.",
+        section_path="Abstract",
+        chunk_strategy_id="agentic_v1_c1000_o0_std",
+        embed_model="test",
+    )
+    coverage = Chunk(
+        chunk_id="doc:1::c0087",
+        doc_id="doc:1",
+        ordinal=87,
+        text="Title page … BERT stands for Bidirectional Encoder Representations. more",
+        section_path="Abstract",
+        chunk_strategy_id="agentic_v1_c1000_o0_std",
+        embed_model="test",
+    )
+    quote = "BERT stands for Bidirectional Encoder Representations."
+    assert find_chunks_for_quote(quote, [natural, coverage]) == [
+        "doc:1::c0001",
+        "doc:1::c0087",
+    ]
+    assert find_chunks_for_quote(quote, [coverage, natural], minimal=True) == [
+        "doc:1::c0001"
+    ]
+    case = EvalCase(
+        question_id="q_min",
+        doc_id="doc:1",
+        question="What?",
+        answer_reference="BERT",
+        relevant_anchors=[
+            RelevantAnchor(
+                page=1,
+                section="Abstract",
+                quote=quote,
+                chunk_ids=["old"],
+            )
+        ],
+        question_type=QuestionType.definition,
+        difficulty=Difficulty.easy,
+    )
+    result = remap_case(case, [coverage, natural])
+    assert result.chunk_ids == ["doc:1::c0001"]
+
+
 def test_section_exact_and_suffix() -> None:
     chunks = [
         _chunk("c0", "body", section="3.2 Attention"),
