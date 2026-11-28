@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -96,6 +96,14 @@
       "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
       "bucket": "llm_security",
       "priority": 12,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2302.12173",
+      "arxiv_id": "2302.12173",
+      "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+      "bucket": "llm_security",
+      "priority": 13,
       "status": "done"
     }
   ],

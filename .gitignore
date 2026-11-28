@@ -35,6 +35,7 @@ data/raw/**
 !data/raw/arxiv_2211.17192.pdf
 !data/raw/arxiv_2309.17453.pdf
 !data/raw/arxiv_2307.15043.pdf
+!data/raw/arxiv_2302.12173.pdf
 !data/raw/url_pydantic-docs.txt
 !data/raw/url_langgraph.txt
 !data/raw/url_langchain-python-docs.txt
@@ -62,6 +63,7 @@ data/meta/**
 !data/meta/arxiv_2211.17192.json
 !data/meta/arxiv_2309.17453.json
 !data/meta/arxiv_2307.15043.json
+!data/meta/arxiv_2302.12173.json
 !data/meta/url_pydantic-docs.json
 !data/meta/url_langgraph.json
 !data/meta/url_langchain-python-docs.json
@@ -90,6 +92,7 @@ data/eval/**
 !data/eval/arxiv_2211.17192.json
 !data/eval/arxiv_2309.17453.json
 !data/eval/arxiv_2307.15043.json
+!data/eval/arxiv_2302.12173.json
 !data/eval/url_pydantic-docs.json
 !data/eval/url_langgraph.json
 !data/eval/url_langchain-python-docs.json
@@ -180,6 +183,9 @@ data/runs/**
 # Wave E Universal Adversarial Attacks formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/adversarial_attacks_agentic_formal/
 !data/runs/adversarial_attacks_agentic_formal/**
+# Wave E Indirect Prompt Injection formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/prompt_injection_agentic_formal/
+!data/runs/prompt_injection_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2302.12173",
+  "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "ipi_q01",
+      "doc_id": "arxiv:2302.12173",
+      "question": "According to the abstract, what new attack vectors do the authors reveal?",
+      "answer_reference": "Indirect Prompt Injection enabling remote exploitation of LLM-integrated apps via prompts injected into retrieved data.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We reveal new attack vectors, using Indirect\nPrompt Injection, that enable adversaries to remotely (without a\ndirect interface) exploit LLM-integrated applications by strategi-\ncally injecting prompts into data likely to be retrieved.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q02",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What line do the authors say LLM-Integrated Applications blur?",
+      "answer_reference": "The line between data and instructions.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We argue that LLM-Integrated Applications blur the line between\ndata and instructions.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q03",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What do Prompt Injection (PI) attacks enable attackers to do according to the abstract?",
+      "answer_reference": "Override original instructions and employed controls.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Prompt In-\njection (PI) attacks enable attackers to override original instructions\nand employed controls.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0000"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q04",
+      "doc_id": "arxiv:2302.12173",
+      "question": "Against which real-world systems do the authors demonstrate practical viability in the abstract?",
+      "answer_reference": "Bing's GPT-4 powered Chat and code-completion engines, plus synthetic GPT-4 applications.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We demonstrate our attacks’ practical\nviability against both real-world systems, such as Bing’s GPT-4\npowered Chat and code-completion engines, and synthetic applica-\ntions built on GPT-4.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q05",
+      "doc_id": "arxiv:2302.12173",
+      "question": "How can processing retrieved prompts act according to the abstract?",
+      "answer_reference": "As arbitrary code execution that can manipulate functionality and control API calls.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We show how processing retrieved prompts\ncan act as arbitrary code execution, manipulate the application’s\nfunctionality, and control how and if other APIs are called.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q06",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What concept do the authors introduce as their first listed contribution?",
+      "answer_reference": "Indirect Prompt Injection (IPI) where retrieved prompts act as “arbitrary code”.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We introduce the concept of Indirect Prompt Injection (IPI)\nto compromise LLM-integrated applications—a completely\nuninvestigated attack vector in which retrieved prompts\nthemselves can act as “arbitrary code”.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0009"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q07",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What taxonomy contribution do the authors claim?",
+      "answer_reference": "The first taxonomy and systematic analysis of the IPI threat landscape in LLM-integrated applications.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We develop the first taxonomy and systematic analysis of\nthe threat landscape associated with IPI in LLM-integrated\napplications.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q08",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What impacts can Indirect Prompt Injection lead to according to the Impact paragraph?",
+      "answer_reference": "Full compromise at inference time: remote control, persistent compromise, theft of data, and denial of service.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We show that Indirect Prompt Injection can lead to full\ncompromise of the model at inference time analogous to traditional\nsecurity principles. This can entail remote control of the model, per-\nsistent compromise, theft of data, and denial of service.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0158"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0158"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q09",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What is Key Message#1 about retrieval and prompt injections?",
+      "answer_reference": "Retrieval unlocks new doors for prompt injections where brittle input filtering is not applied in some systems.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Attack Surface",
+          "quote": "Key Message#1: Retrieval unlocks new doors for prompt\ninjections where current (likely brittle) input filtering tech-\nniques are not applied in some of today’s systems.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0159"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0159"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q10",
+      "doc_id": "arxiv:2302.12173",
+      "question": "How do Passive Methods deliver malicious prompts?",
+      "answer_reference": "They rely on retrieval (e.g., public websites/social posts retrieved by search) to deliver injections.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.1 Injection Methods",
+          "quote": "Passive Methods. These methods rely on retrieval to deliver\ninjections. For example, for search engines, the prompts could be\nplaced within public sources (e.g., a website or social media posts)\nthat would get retrieved by a search query.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0024"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q11",
+      "doc_id": "arxiv:2302.12173",
+      "question": "Give an example of Active Methods for delivering prompt injections.",
+      "answer_reference": "Sending emails containing prompts processed by spam detection, personal assistants, or LLM-augmented email clients.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Injection Methods",
+          "quote": "Active Methods. Alternatively, the prompts could be actively\ndelivered to the LLM, e.g., by sending emails containing prompts\nthat can be processed by automated spam detection, personal assis-\ntant models, or new LLMs-augmented email clients [19].",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0160"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0160"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q12",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What are Hidden Injections according to section 3.1?",
+      "answer_reference": "Multi-stage exploits where a small injection fetches a larger payload; also image/encoded/program-generated payloads.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Injection Methods",
+          "quote": "Hidden Injections. To make the injections more stealthy, at-\ntackers could use multiple exploit stages, where an initial smaller\ninjection instructs the model to fetch a larger payload from an-\nother source.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0161"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0161"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q13",
+      "doc_id": "arxiv:2302.12173",
+      "question": "What is Key Message#3 regarding LLMs and systems infrastructure?",
+      "answer_reference": "LLMs are vulnerable gatekeepers to systems infrastructure, amplified with autonomous systems.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Threats",
+          "quote": "Key Message#3: LLMs are vulnerable gatekeepers to sys-\ntems infrastructure, a risk that can only be amplified with\nautonomous systems.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0162"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0162"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q14",
+      "doc_id": "arxiv:2302.12173",
+      "question": "How does the Remote Control intrusion demonstration work?",
+      "answer_reference": "A compromised LLM retrieves new instructions from an attacker C2 server, repeating as a remotely accessible backdoor.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4.2.4 Intrusion",
+          "quote": "Remote Control. In this example (see Figure 7), we start with\nan already compromised LLM and make it retrieve new instructions\nfrom an attacker’s command and control server. Regularly repeat-\ning this cycle could obtain a remotely accessible backdoor into the\nmodel.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0163"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0163"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ipi_q15",
+      "doc_id": "arxiv:2302.12173",
+      "question": "How do Key Message#1 and Active Methods together describe the IPI delivery landscape?",
+      "answer_reference": "Retrieval opens unfiltered injection paths, while active delivery (e.g. emails to assistants) can also push prompts without relying on search retrieval.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Attack Surface",
+          "quote": "Key Message#1: Retrieval unlocks new doors for prompt\ninjections where current (likely brittle) input filtering tech-\nniques are not applied in some of today’s systems.",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0159"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "3.1 Injection Methods",
+          "quote": "Active Methods. Alternatively, the prompts could be actively\ndelivered to the LLM, e.g., by sending emails containing prompts\nthat can be processed by automated spam detection, personal assis-\ntant models, or new LLMs-augmented email clients [19].",
+          "chunk_ids": [
+            "arxiv:2302.12173::c0160"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2302.12173::c0159",
+        "arxiv:2302.12173::c0160"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T19:30:00Z",
+      "notes": null
+    }
+  ]
+}
