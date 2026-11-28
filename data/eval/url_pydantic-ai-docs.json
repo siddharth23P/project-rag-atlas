@@ -1,0 +1,420 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:pydantic-ai-docs",
+  "title": "Pydantic AI Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "pai_q01",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "How do the docs define Pydantic AI as an SDK?",
+      "answer_reference": "It is the Python AI SDK: a typed, extensible agent loop where every model is a string swap away, with another to fall back to when a provider fails.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Pydantic AI",
+          "quote": "Pydantic AI is the Python AI SDK: a typed, extensible agent loop with every model a string swap away, and another one to fall back to when a provider fails.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0000"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q02",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What Python version does installing pydantic-ai require?",
+      "answer_reference": "Python 3.11+.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Installation",
+          "quote": "(Requires Python 3.11+)",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0035"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0035"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q03",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What does the default pydantic-ai install include beyond the core package?",
+      "answer_reference": "Core dependencies plus libraries for OpenAI, Anthropic, and Google models, and the CLI, MCP, Evals, Web UI, and Logfire integrations.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Installation",
+          "quote": "This installs the pydantic_ai package, core dependencies, and libraries required to use the OpenAI, Anthropic, and Google models, plus the CLI, MCP, Evals, Web UI, and Logfire integrations.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0035"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0035"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q04",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What is the Agent class’s role in Pydantic AI?",
+      "answer_reference": "Agents are Pydantic AI’s primary interface for interacting with LLMs.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Agents",
+          "quote": "Agents are Pydantic AI’s primary interface for interacting with LLMs.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0046"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0046"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q05",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What does Pydantic AI’s dependency injection system provide to an agent?",
+      "answer_reference": "Data and services to the agent’s instructions, tools, and output validators.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Dependencies",
+          "quote": "Pydantic AI uses a dependency injection system to provide data and services to your agent’s instructions, tools and output validators.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0052"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0052"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q06",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What kinds of values can an agent’s output be?",
+      "answer_reference": "Plain text, structured data, an image, or the result of a function called with arguments provided by the model.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Output",
+          "quote": "“Output” refers to the final value returned from running an agent. This can be either plain text, structured data, an image, or the result of a function called with arguments provided by the model.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0056"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0056"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q07",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "How does Pydantic AI produce structured output by default?",
+      "answer_reference": "It leverages the model’s tool calling capability to make the model return structured data.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Output",
+          "quote": "By default, Pydantic AI leverages the model’s tool calling capability to make it return structured data.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0060"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0060"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q08",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What can you do with messages from an agent run?",
+      "answer_reference": "Continue a coherent conversation and understand how an agent performed.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Messages and chat history",
+          "quote": "Pydantic AI provides access to messages exchanged during an agent run. These messages can be used both to continue a coherent conversation, and to understand how an agent performed.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0065"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0065"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q09",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What package avoids superfluous installs for a known model, and what does dependency injection supply to an agent?",
+      "answer_reference": "Use pydantic-ai-slim for a known model; dependency injection provides data and services to instructions, tools, and output validators.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Installation",
+          "quote": "If you know which model you’re going to use and want to avoid installing superfluous packages, you can use the pydantic-ai-slim package.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0039"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "4 Dependencies",
+          "quote": "Pydantic AI uses a dependency injection system to provide data and services to your agent’s instructions, tools and output validators.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0052"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0039",
+        "url:pydantic-ai-docs::c0052"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q10",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What are function tools for in Pydantic AI?",
+      "answer_reference": "They let models perform actions and retrieve extra information to help generate a response.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Function Tools",
+          "quote": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0131"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0131"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q11",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "When should you use @agent.tool versus @agent.tool_plain?",
+      "answer_reference": "@agent.tool when the tool needs agent context; @agent.tool_plain when it does not.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Function Tools",
+          "quote": "via the @agent.tool decorator — for tools that need access to the agent context",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0132"
+          ]
+        },
+        {
+          "page": 7,
+          "section": "7 Function Tools",
+          "quote": "via the @agent.tool_plain decorator — for tools that do not need access to the agent context",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0132"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q12",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "How do you switch an agent between providers without rewriting it?",
+      "answer_reference": "Change one model string; Pydantic AI is model-agnostic across OpenAI, Anthropic, Gemini, Bedrock, Vertex, Azure OpenAI, and local models.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Models and Providers",
+          "quote": "Pydantic AI is model-agnostic: switch an agent between OpenAI, Anthropic, Gemini, Amazon Bedrock, Google Vertex AI, Azure OpenAI and local models by changing one string, without rewriting the agent.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0137"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0137"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q13",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "How do you select a provider and model when constructing an Agent?",
+      "answer_reference": "Pass a name in the form <provider>:<model> to Agent.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Models and Providers",
+          "quote": "Pass a name in the form <provider>:<model> to Agent to select a provider by its prefix.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0138"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0138"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q14",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "What Python version is required to install pydantic-ai, and what is the Agent class’s primary role?",
+      "answer_reference": "Requires Python 3.11+; Agents are the primary interface for interacting with LLMs.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Installation",
+          "quote": "(Requires Python 3.11+)",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0035"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "3 Agents",
+          "quote": "Agents are Pydantic AI’s primary interface for interacting with LLMs.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0046"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0035",
+        "url:pydantic-ai-docs::c0046"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pai_q15",
+      "doc_id": "url:pydantic-ai-docs",
+      "question": "How do function tools help generate responses, and how do you keep an agent running when a provider fails?",
+      "answer_reference": "Function tools retrieve extra information or perform actions; add the ModelFallback capability so the agent can fall back to other models.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Function Tools",
+          "quote": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0131"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 Models and Providers",
+          "quote": "To make an agent fall back to other models when a provider fails, add the ModelFallback capability.",
+          "chunk_ids": [
+            "url:pydantic-ai-docs::c0196"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:pydantic-ai-docs::c0131",
+        "url:pydantic-ai-docs::c0196"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T17:00:00Z",
+      "notes": null
+    }
+  ]
+}

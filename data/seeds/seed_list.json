@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas + OpenAI API + Qdrant + FastAPI + HF Transformers + vLLM done (source=url).",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers done through GPT-3; Batch 3 library docs through LangSmith + httpx/tenacity + Pydantic AI done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -185,6 +185,16 @@
       "priority": 11,
       "status": "done",
       "seed_pages": 11
+    },
+    {
+      "doc_id": "url:pydantic-ai-docs",
+      "source": "url",
+      "title": "Pydantic AI Documentation (official)",
+      "primary_url": "https://ai.pydantic.dev/",
+      "bucket": "libraries_agents",
+      "priority": 12,
+      "status": "done",
+      "seed_pages": 8
     }
   ]
 }

@@ -118,6 +118,11 @@ python -m scripts.ingest_url --slug langsmith-docs
 python -m scripts.validate_eval --doc-id url:langsmith-docs
 python -m scripts.index_doc --doc-id url:langsmith-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:langsmith-docs --batch
+# Pydantic AI example:
+python -m scripts.ingest_url --slug pydantic-ai-docs
+python -m scripts.validate_eval --doc-id url:pydantic-ai-docs
+python -m scripts.index_doc --doc-id url:pydantic-ai-docs --from-lock --batch
+python -m scripts.run_eval --doc-id url:pydantic-ai-docs --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `data/seeds/seed_list.json` (`docs[]`). Content SHA is stored in frozen `pdf_sha256`.

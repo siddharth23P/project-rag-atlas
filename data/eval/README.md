@@ -27,6 +27,7 @@ data/eval/url_hf-transformers.json  # HF Transformers docs (Batch 3C, source=url
 data/eval/url_vllm-docs.json        # vLLM docs (Batch 3C, source=url)
 data/eval/url_httpx-tenacity.json   # httpx + tenacity (Batch 3D, source=url)
 data/eval/url_langsmith-docs.json   # LangSmith docs (Batch 3D, source=url)
+data/eval/url_pydantic-ai-docs.json # Pydantic AI docs (Batch 3D, source=url)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -54,6 +55,7 @@ python -m scripts.validate_eval --doc-id url:hf-transformers
 python -m scripts.validate_eval --doc-id url:vllm-docs
 python -m scripts.validate_eval --doc-id url:httpx-tenacity
 python -m scripts.validate_eval --doc-id url:langsmith-docs
+python -m scripts.validate_eval --doc-id url:pydantic-ai-docs
 ```
 
 Schema-only:

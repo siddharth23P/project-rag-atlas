@@ -268,7 +268,6 @@ VLLM_DOCS = UrlSeedSpec(
     authors=("vLLM team",),
 )
 
-
 # Primary: PyPI + GitHub README/docs (Batch 3D extras).
 # PyPI project HTML is JS-walled — use /pypi/<pkg>/json description + raw GitHub.
 # Never expand via link crawl.
@@ -328,6 +327,31 @@ LANGSMITH_DOCS = UrlSeedSpec(
     authors=("LangChain",),
 )
 
+# Primary entry: https://ai.pydantic.dev/ (redirects to pydantic.dev/docs/ai/).
+# Core agent SDK cluster only — never expand via link crawl.
+PYDANTIC_AI_DOCS = UrlSeedSpec(
+    slug="pydantic-ai-docs",
+    title="Pydantic AI Documentation (official)",
+    source_url="https://ai.pydantic.dev/",
+    seed_urls=(
+        "https://pydantic.dev/docs/ai/overview/",
+        "https://pydantic.dev/docs/ai/overview/install/",
+        "https://pydantic.dev/docs/ai/core-concepts/agent/",
+        "https://pydantic.dev/docs/ai/core-concepts/dependencies/",
+        "https://pydantic.dev/docs/ai/core-concepts/output/",
+        "https://pydantic.dev/docs/ai/core-concepts/message-history/",
+        "https://pydantic.dev/docs/ai/tools-toolsets/tools/",
+        "https://pydantic.dev/docs/ai/models/overview/",
+    ),
+    topics=("agents", "llm", "tool-use"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Pydantic AI documentation: Python AI SDK overview and install, "
+        "Agent core concepts, dependencies, structured output, message history, "
+        "function tools, and model providers."
+    ),
+    authors=("Samuel Colvin", "Pydantic team"),
+)
 
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
@@ -341,4 +365,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     VLLM_DOCS.slug: VLLM_DOCS,
     HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
     LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
+    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
 }
