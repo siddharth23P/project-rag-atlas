@@ -13,6 +13,7 @@ data/eval/arxiv_2106.09685.json   # LoRA (Wave E)
 data/eval/arxiv_2005.11401.json   # RAG Lewis et al. (Wave E)
 data/eval/arxiv_2210.17323.json   # GPTQ (Wave E)
 data/eval/arxiv_2210.03629.json   # ReAct (Wave E)
+data/eval/arxiv_2312.00752.json   # Mamba (Wave E Batch 2)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -26,6 +27,7 @@ python -m scripts.validate_eval --doc-id arxiv:2106.09685
 python -m scripts.validate_eval --doc-id arxiv:2005.11401
 python -m scripts.validate_eval --doc-id arxiv:2210.17323
 python -m scripts.validate_eval --doc-id arxiv:2210.03629
+python -m scripts.validate_eval --doc-id arxiv:2312.00752
 ```
 
 Schema-only:
@@ -46,7 +48,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 
 ### Chunk strategy lock / remap (Step 5)
 
-Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, and ReAct is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct) depresses R@k/MRR vs Attention — compare within-doc, not 1:1 to the Attention ablation table.
+Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, ReAct, and Mamba is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct) depresses R@k/MRR vs Attention — compare within-doc, not 1:1 to the Attention ablation table.
 
 Per question:
 

@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2312.00752",
+  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Natural-chunk rematch only (no coverage carve).",
+  "questions": [
+    {
+      "question_id": "mamba_q01",
+      "doc_id": "arxiv:2312.00752",
+      "question": "What architecture does Mamba integrate selective SSMs into?",
+      "answer_reference": "A simplified end-to-end neural network without attention or even MLP blocks.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba).",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q02",
+      "doc_id": "arxiv:2312.00752",
+      "question": "By how much higher is Mamba’s inference throughput compared to Transformers?",
+      "answer_reference": "5× higher throughput than Transformers.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Mamba enjoys fast\ninference (5× higher throughput than Transformers) and linear scaling in sequence length",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q03",
+      "doc_id": "arxiv:2312.00752",
+      "question": "How does Mamba-3B compare to Transformers in language modeling?",
+      "answer_reference": "It outperforms Transformers of the same size and matches Transformers twice its size in pretraining and downstream evaluation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "our Mamba-3B model\noutperforms Transformers of the same size and matches Transformers twice its size, both in pretraining and downstream\nevaluation.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q04",
+      "doc_id": "arxiv:2312.00752",
+      "question": "What key weakness do the authors identify in prior subquadratic models relative to attention?",
+      "answer_reference": "Inability to perform content-based reasoning.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We identify that a key weakness of such models is their inability to perform content-based\nreasoning, and make several improvements.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q05",
+      "doc_id": "arxiv:2312.00752",
+      "question": "What fundamental drawback of self-attention’s dense routing do the authors highlight regarding window length?",
+      "answer_reference": "Quadratic scaling with respect to the window length (plus inability to model outside a finite window).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "quadratic scaling with respect to the window length.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0004"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q06",
+      "doc_id": "arxiv:2312.00752",
+      "question": "How do the authors implement the selection mechanism for SSMs?",
+      "answer_reference": "By parameterizing the SSM parameters based on the input so the model can filter irrelevant information and remember relevant information indefinitely.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "we design a simple selection mechanism by parameterizing the SSM\nparameters based on the input. This allows the model to filter out irrelevant information and remember relevant information\nindefinitely.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0007"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q07",
+      "doc_id": "arxiv:2312.00752",
+      "question": "How is the hardware-aware algorithm for selective SSMs computed, relative to convolutions?",
+      "answer_reference": "It computes the model recurrently with a scan instead of convolution, without materializing the expanded state across GPU memory hierarchy levels.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "a hardware-aware algorithm that computes the model recurrently with a scan instead of convolution, but does not\nmaterialize the expanded state in order to avoid IO access between different levels of the GPU memory hierarchy.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0008"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q08",
+      "doc_id": "arxiv:2312.00752",
+      "question": "How much faster is the selective SSM implementation on A100 GPUs versus previous methods?",
+      "answer_reference": "Up to 3× faster on A100 GPUs.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "up to 3× faster on A100 GPUs).",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q09",
+      "doc_id": "arxiv:2312.00752",
+      "question": "What fundamental problem of sequence modeling do the authors use to motivate selection?",
+      "answer_reference": "Compressing context into a smaller state.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.1 Motivation: Selection as a Means of Compression",
+          "quote": "We argue that a fundamental problem of sequence modeling is compressing context into a smaller state.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0023"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q10",
+      "doc_id": "arxiv:2312.00752",
+      "question": "Which SSM parameters become input-dependent in the selection mechanism (Algorithm 2 / S6)?",
+      "answer_reference": "Δ, B, and C are made functions of the input (time-varying).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Improving SSMs with Selection",
+          "quote": "The main difference is simply making several\nparameters Δ, 𝑩, 𝑪 functions of the input, along with the associated changes to tensor shapes throughout.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0027"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q11",
+      "doc_id": "arxiv:2312.00752",
+      "question": "Which three classical techniques does the selective scan use for hardware-aware state expansion?",
+      "answer_reference": "Kernel fusion, parallel scan, and recomputation.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.3.2 Overview of Selective Scan: Hardware-Aware State Expansion",
+          "quote": "We address this with three classical techniques: kernel fusion, parallel scan, and\nrecomputation.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0033"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0033"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q12",
+      "doc_id": "arxiv:2312.00752",
+      "question": "What expansion factor E do the authors fix for the Mamba block in experiments?",
+      "answer_reference": "E = 2.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.4 A Simplified SSM Architecture",
+          "quote": "We always fix to 𝐸 = 2 in our experiments and use two stacks of the block to match the 12𝐷 2\nparameters of a Transformer’s interleaved MHA (multi-head attention) and MLP blocks.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0037"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q13",
+      "doc_id": "arxiv:2312.00752",
+      "question": "How does a large versus small Δ affect the selective SSM state?",
+      "answer_reference": "A large Δ resets the state and focuses on the current input; a small Δ persists the state and ignores the current input.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "3.5.2 Interpretation of Selection Mechanisms",
+          "quote": "a large Δ resets the state ℎ and focuses on the current input 𝑥,\nwhile a small Δ persists the state and ignores the current input.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0046"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0046"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mamba_q14",
+      "doc_id": "arxiv:2312.00752",
+      "question": "How does selection enable both Selective Copying and long induction-head extrapolation?",
+      "answer_reference": "Selection parameterizes SSM dynamics on the input so content can be remembered or ignored; on induction heads the selective SSM generalizes perfectly to million-length sequences (4000× training length).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.1 Motivation: Selection as a Means of Compression",
+          "quote": "The Selective Copying task modifies the popular Copying task (Arjovsky, Shah, and Bengio 2016) by varying the\nposition of the tokens to memorize.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0024"
+          ]
+        },
+        {
+          "page": 10,
+          "section": "4.1.2 Induction Heads",
+          "quote": "It generalizes\nperfectly to million-length sequences, or 4000× longer than it saw during training, while no other method goes\nbeyond 2×.",
+          "chunk_ids": [
+            "arxiv:2312.00752::c0059"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2312.00752::c0024",
+        "arxiv:2312.00752::c0059"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-28T14:25:00Z",
+      "notes": null
+    }
+  ]
+}
