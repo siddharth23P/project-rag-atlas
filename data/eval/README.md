@@ -38,7 +38,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 
 ### Chunk strategy lock / remap (Step 5)
 
-Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention and BERT is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking; formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`.
+Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention and BERT is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. BERT formal gold is coverage-heavier than Attention, so cross-paper @k is not 1:1 comparable to the Attention ablation table.
 
 Per question:
 

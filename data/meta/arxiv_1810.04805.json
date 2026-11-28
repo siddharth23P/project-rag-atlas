@@ -25,7 +25,5 @@
   "ingested_at": "2026-11-28T13:14:13.561195Z",
   "chunk_strategy_id": "agentic_v1_c1000_o0_std",
   "human_locked": false,
-  "needs_human_edit": [
-    "llm_draft_review"
-  ]
+  "needs_human_edit": []
 }

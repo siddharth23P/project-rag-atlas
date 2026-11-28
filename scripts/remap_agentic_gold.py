@@ -204,7 +204,8 @@ def main(argv: list[str] | None = None) -> int:
         for anchor in case.relevant_anchors:
             ids: list[str] = []
             if anchor.quote:
-                ids = find_chunks_for_quote(anchor.quote, chunks)
+                # Prefer a single natural hit over natural+coverage duals.
+                ids = find_chunks_for_quote(anchor.quote, chunks, minimal=True)
             if not ids and anchor.section:
                 ids = find_chunks_for_section(anchor.section, chunks)
             if not ids:

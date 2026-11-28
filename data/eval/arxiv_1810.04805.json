@@ -17,16 +17,14 @@
           "section": "Abstract",
           "quote": "BERT, which stands for\nBidirectional Encoder Representations from\nTransformers.",
           "chunk_ids": [
-            "arxiv:1810.04805::c0001",
-            "arxiv:1810.04805::c0087"
+            "arxiv:1810.04805::c0001"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:1810.04805::c0001",
-        "arxiv:1810.04805::c0087"
+        "arxiv:1810.04805::c0001"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -269,16 +267,14 @@
           "section": "3.1 Pre-training BERT",
           "quote": "BooksCorpus (800M words) (Zhu et al.,\n2015) and English Wikipedia (2,500M words).",
           "chunk_ids": [
-            "arxiv:1810.04805::c0024",
-            "arxiv:1810.04805::c0093"
+            "arxiv:1810.04805::c0024"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:1810.04805::c0024",
-        "arxiv:1810.04805::c0093"
+        "arxiv:1810.04805::c0024"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

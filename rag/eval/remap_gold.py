@@ -40,19 +40,33 @@ class RemapResult:
     matched_via: list[str]  # quote | section | none
 
 
-def find_chunks_for_quote(quote: str, chunks: list[Chunk]) -> list[str]:
+def find_chunks_for_quote(
+    quote: str,
+    chunks: list[Chunk],
+    *,
+    minimal: bool = False,
+) -> list[str]:
     """Return chunk_ids whose text contains the full normalized quote.
 
     No half-quote fallback — partial fabrication must miss (agents.md §2).
+
+    When ``minimal`` is True and several chunks full-match, keep only the
+    lowest-ordinal hit so coverage carve ids do not inflate ``|relevant|``
+    beside an earlier natural window that already contains the quote.
     """
     needle = normalize_for_match(quote)
     if not needle:
         return []
-    found: list[str] = []
+    found: list[Chunk] = []
     for ch in chunks:
         if needle in normalize_for_match(ch.text):
-            found.append(ch.chunk_id)
-    return found
+            found.append(ch)
+    if not found:
+        return []
+    if minimal:
+        found.sort(key=lambda c: c.ordinal)
+        return [found[0].chunk_id]
+    return [c.chunk_id for c in found]
 
 
 def find_chunks_for_section(section: str, chunks: list[Chunk]) -> list[str]:
@@ -80,7 +94,7 @@ def remap_case(case: EvalCase, chunks: list[Chunk]) -> RemapResult:
         matched: list[str] = []
         how = "none"
         if anchor.quote:
-            matched = find_chunks_for_quote(anchor.quote, chunks)
+            matched = find_chunks_for_quote(anchor.quote, chunks, minimal=True)
             if matched:
                 how = "quote"
         if not matched and anchor.section:

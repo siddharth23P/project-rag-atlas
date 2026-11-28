@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention done; BERT + LoRA next.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E: Attention + BERT done; LoRA next.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -16,7 +16,7 @@
       "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
       "bucket": "foundations_transformers",
       "priority": 2,
-      "status": "wave_e_ingest"
+      "status": "done"
     },
     {
       "doc_id": "arxiv:2106.09685",
