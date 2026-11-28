@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + Ragas done; LangChain in progress (source=url).",
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers done through GPT-3; Batch 3 library docs: Pydantic + LangGraph + LangChain + Ragas done (source=url).",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
