@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2306.00978",
+  "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "awq_q01",
+      "doc_id": "arxiv:2306.00978",
+      "question": "What is AWQ as proposed in this paper?",
+      "answer_reference": "Activation-aware Weight Quantization (AWQ), a hardware-friendly approach for LLM low-bit weight-only quantization.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose Activation-aware Weight Quantization (AWQ), a hardware-friendly approach for LLM low-bit weight-only quantization.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0000"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q02",
+      "doc_id": "arxiv:2306.00978",
+      "question": "What fraction of salient weights does AWQ say can greatly reduce quantization error if protected?",
+      "answer_reference": "Protecting only 1% salient weights can greatly reduce quantization error.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Protecting only 1% salient weights can greatly reduce quantization error.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0000"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q03",
+      "doc_id": "arxiv:2306.00978",
+      "question": "How should salient weight channels be identified according to the abstract?",
+      "answer_reference": "By referring to the activation distribution, not weights.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "To identify salient weight channels, we should refer to the activation distribution, not weights.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0000"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q04",
+      "doc_id": "arxiv:2306.00978",
+      "question": "Why does AWQ claim it generalizes across domains and modalities without overfitting the calibration set?",
+      "answer_reference": "Because it does not rely on any backpropagation or reconstruction.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "AWQ does not rely on any backpropagation or reconstruction, so it generalizes to different domains and modalities without overfitting the calibration set.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0001"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q05",
+      "doc_id": "arxiv:2306.00978",
+      "question": "What speedup does TinyChat report over Huggingface FP16 on desktop and mobile GPUs?",
+      "answer_reference": "More than 3× speedup with kernel fusion and platform-aware weight packing.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "With kernel fusion and platform-aware weight packing, TinyChat offers more than 3× speedup over the Huggingface FP16 implementation on both desktop and mobile GPUs.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q06",
+      "doc_id": "arxiv:2306.00978",
+      "question": "What Llama-2 deployment milestone does TinyChat/AWQ democratize on mobile GPUs?",
+      "answer_reference": "Deployment of the 70B Llama-2 model on mobile GPUs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "It also democratizes the deployment of the 70B Llama-2 model on mobile GPUs.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q07",
+      "doc_id": "arxiv:2306.00978",
+      "question": "What fraction range of salient weights does the paper observe, and what happens if their quantization is skipped?",
+      "answer_reference": "A small fraction (0.1%-1%) of salient weights; skipping their quantization significantly reduces quantization loss.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "There is a small fraction (0.1%-1%) of salient weights; skipping the quantization of these salient weights will significantly reduce the quantization loss (Ta- ble 1).",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0084"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0084"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q08",
+      "doc_id": "arxiv:2306.00978",
+      "question": "Why are weight channels tied to larger activation magnitudes considered more salient?",
+      "answer_reference": "Because they process more important features.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "weight channels corresponding to larger activation magnitudes are more salient since they process more important features.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0004"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q09",
+      "doc_id": "arxiv:2306.00978",
+      "question": "What does the Searching to scale procedure automatically search for?",
+      "answer_reference": "An optimal per-input-channel scaling factor that minimizes the output difference after quantization for a certain layer.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.2 Protecting Salient Weights by Activation-aware Scaling",
+          "quote": "Searching to scale. To consider both salient and non- salient weights, we choose to automatically search for an optimal (per input channel) scaling factor that minimizes the output difference after quantization for a certain layer.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0085"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0085"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q10",
+      "doc_id": "arxiv:2306.00978",
+      "question": "How does AWQ identify salient weight channels, and what TinyChat speedup over Huggingface FP16 does the abstract report?",
+      "answer_reference": "Salient channels are identified from the activation distribution (not weights); TinyChat offers more than 3× speedup over Huggingface FP16 on desktop and mobile GPUs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "To identify salient weight channels, we should refer to the activation distribution, not weights.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0000"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "With kernel fusion and platform-aware weight packing, TinyChat offers more than 3× speedup over the Huggingface FP16 implementation on both desktop and mobile GPUs.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0001"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0000",
+        "arxiv:2306.00978::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q11",
+      "doc_id": "arxiv:2306.00978",
+      "question": "Which calibration dataset does AWQ use, and why?",
+      "answer_reference": "A small calibration set from the Pile, so as not to overfit to a specific downstream domain.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "5.1 Settings",
+          "quote": "we used a small calibration set from the Pile (Gao et al., 2020) dataset in order not to overfit to a specific down- stream domain.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0086"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q12",
+      "doc_id": "arxiv:2306.00978",
+      "question": "How does AWQ compare to RTN and GPTQ on LLaMA and Llama-2 perplexity?",
+      "answer_reference": "AWQ consistently outperforms RTN and GPTQ (with and without reordering) across model scales 7B–70B and generations.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "5.2 Evaluation",
+          "quote": "AWQ consistently outperforms round-to-nearest (RTN) and GPTQ (Frantar et al., 2022) (w/ and w/o reordering) across different model scales (7B-70B) and generations.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0087"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0087"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q13",
+      "doc_id": "arxiv:2306.00978",
+      "question": "What claim does the paper make about VLM low-bit quantization novelty?",
+      "answer_reference": "It is the first study of VLM low-bit quantization to the best of the authors' knowledge.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "5.2 Evaluation",
+          "quote": "It is the first study of VLM low-bit quantization to the best of our knowledge.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0051"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0051"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "awq_q14",
+      "doc_id": "arxiv:2306.00978",
+      "question": "Is AWQ orthogonal to GPTQ, and under what extreme setting is that shown?",
+      "answer_reference": "Yes — combined with GPTQ it further closes the performance gap under extreme low-bit quantization (INT2-g64).",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "5.2 Evaluation",
+          "quote": "Our method is orthogonal to GPTQ: it further closes the performance gap under extreme low-bit quantization (INT2-g64) when combined with GPTQ.",
+          "chunk_ids": [
+            "arxiv:2306.00978::c0053"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.00978::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
