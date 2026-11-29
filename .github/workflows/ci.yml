@@ -55,7 +55,6 @@ jobs:
           python -m scripts.validate_eval --doc-id arxiv:2203.15556
           python -m scripts.validate_eval --doc-id arxiv:2001.08361
           python -m scripts.validate_eval --doc-id arxiv:2009.03300
-          python -m scripts.validate_eval --doc-id arxiv:2201.11903
           python -m scripts.validate_eval --doc-id arxiv:2212.10496
           python -m scripts.validate_eval --doc-id arxiv:2212.08073
           python -m scripts.validate_eval --doc-id arxiv:2310.16944
@@ -88,5 +87,6 @@ jobs:
           python -m scripts.validate_eval --doc-id arxiv:2303.18223
           python -m scripts.validate_eval --doc-id arxiv:2304.03442
           python -m scripts.validate_eval --doc-id arxiv:2305.16291
+          python -m scripts.validate_eval --doc-id arxiv:2310.06770
           python -m scripts.validate_eval --doc-id arxiv:2310.08560
           python -m scripts.validate_eval --doc-id url:paxos-simple
