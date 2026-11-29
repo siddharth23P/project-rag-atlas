@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:owasp-top-ten",
+  "arxiv_id": null,
+  "pdf_url": "https://owasp.org/www-project-top-ten/",
+  "pdf_path": "data/raw/url_owasp-top-ten.txt",
+  "pdf_sha256": "de7bf61dcd9b8c6a0f56d5ae6605f2ead11b9ee28b9b609a9935a9e9f4f7f989",
+  "byte_size": 127854,
+  "fetched_at": "2026-11-29T02:50:28.891943Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://owasp.org/www-project-top-ten/",
+    "https://owasp.org/Top10/2021/",
+    "https://owasp.org/Top10/2021/A01_2021-Broken_Access_Control/",
+    "https://owasp.org/Top10/2021/A02_2021-Cryptographic_Failures/",
+    "https://owasp.org/Top10/2021/A03_2021-Injection/",
+    "https://owasp.org/Top10/2021/A04_2021-Insecure_Design/",
+    "https://owasp.org/Top10/2021/A05_2021-Security_Misconfiguration/",
+    "https://owasp.org/Top10/2021/A07_2021-Identification_and_Authentication_Failures/",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+  ]
+}

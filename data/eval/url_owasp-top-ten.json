@@ -1,0 +1,420 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:owasp-top-ten",
+  "title": "OWASP Top Ten + Cheat Sheets (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "owasp_q01",
+      "doc_id": "url:owasp-top-ten",
+      "question": "How do the OWASP project docs describe global recognition of the Top 10 for developers?",
+      "answer_reference": "It is globally recognized by developers as the first step towards more secure coding.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 About OWASP Top 10",
+          "quote": "Globally recognized by developers as the first step towards more secure coding.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q02",
+      "doc_id": "url:owasp-top-ten",
+      "question": "What is the most current released version of the OWASP Top 10 according to the project page?",
+      "answer_reference": "The OWASP Top 10 2025.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 About OWASP Top 10",
+          "quote": "The most current released version is the OWASP Top 10 2025.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q03",
+      "doc_id": "url:owasp-top-ten",
+      "question": "Where should readers start when exploring the OWASP Top 10:2021 documentation?",
+      "answer_reference": "Start with the Introduction to learn about the OWASP Top 10:2021.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Getting Started",
+          "quote": "Start with the Introduction to learn about the OWASP Top 10:2021.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0010"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q04",
+      "doc_id": "url:owasp-top-ten",
+      "question": "What does access control enforce according to A01:2021 Broken Access Control?",
+      "answer_reference": "Policy such that users cannot act outside of their intended permissions; failures lead to unauthorized disclosure, modification, or destruction of data or functions outside the user's limits.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Description",
+          "quote": "Access control enforces policy such that users cannot act outside of\ntheir intended permissions. Failures typically lead to unauthorized\ninformation disclosure, modification, or destruction of all data or\nperforming a business function outside the user's limits.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q05",
+      "doc_id": "url:owasp-top-ten",
+      "question": "Where is access control effective, and what default stance should non-public resources take?",
+      "answer_reference": "Only in trusted server-side code or server-less API where attackers cannot modify checks; except for public resources, deny by default.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 How to Prevent",
+          "quote": "Access control is only effective in trusted server-side code or\nserver-less API, where the attacker cannot modify the access control\ncheck or metadata.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0018"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "3 How to Prevent",
+          "quote": "Except for public resources, deny by default.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0018"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q06",
+      "doc_id": "url:owasp-top-ten",
+      "question": "How did A02:2021 Cryptographic Failures change relative to the prior Top 10 naming?",
+      "answer_reference": "It shifted up one position to #2; previously known as Sensitive Data Exposure (a broad symptom), the focus is now on cryptography failures that often lead to sensitive data exposure.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Overview",
+          "quote": "Shifting up one position to #2, previously known as Sensitive Data\nExposure, which is more of a broad symptom rather than a root cause,\nthe focus is on failures related to cryptography (or lack thereof).\nWhich often lead to exposure of sensitive data.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0036"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q07",
+      "doc_id": "url:owasp-top-ten",
+      "question": "What do the Cryptographic Failures prevention tips say about storing sensitive data?",
+      "answer_reference": "Don't store sensitive data unnecessarily; discard it ASAP or use PCI DSS compliant tokenization/truncation — data not retained cannot be stolen.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 How to Prevent",
+          "quote": "Don't store sensitive data unnecessarily. Discard it as soon as\n possible or use PCI DSS compliant tokenization or even truncation.\n Data that is not retained cannot be stolen.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0046"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0046"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q08",
+      "doc_id": "url:owasp-top-ten",
+      "question": "What testing coverage and incidence rates does A03:2021 Injection report?",
+      "answer_reference": "94% of applications were tested for some form of injection, with max incidence 19%, average 3%, and 274k occurrences.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Overview",
+          "quote": "Injection slides down to the third position. 94% of the applications\nwere tested for some form of injection with a max incidence rate of 19%, an average incidence rate of 3%, and 274k occurrences.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0061"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0061"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q09",
+      "doc_id": "url:owasp-top-ten",
+      "question": "What is the preferred option for preventing injection according to A03:2021?",
+      "answer_reference": "Use a safe API that avoids the interpreter, provides a parameterized interface, or migrates to ORMs — keeping data separate from commands and queries.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 How to Prevent",
+          "quote": "Preventing injection requires keeping data separate from commands and queries:\n\nThe preferred option is to use a safe API, which avoids using the\n interpreter entirely, provides a parameterized interface, or\n migrates to Object Relational Mapping Tools (ORMs).",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0064"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0064"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q10",
+      "doc_id": "url:owasp-top-ten",
+      "question": "Why was A04:2021 Insecure Design added as a new Top 10 category?",
+      "answer_reference": "It focuses on design and architectural flaw risks and calls for more threat modeling, secure design patterns, and reference architectures.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Overview",
+          "quote": "A new category for 2021 focuses on risks related to design and architectural flaws, with a call for more use of threat modeling, secure design patterns, and reference architectures.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0079"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0079"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q11",
+      "doc_id": "url:owasp-top-ten",
+      "question": "How does OWASP define insecure design, and how does it differ from insecure implementation?",
+      "answer_reference": "A broad category of missing or ineffective control design; it is not the source of all other Top 10 risks, and design flaws differ from implementation defects in root cause and remediation.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Description",
+          "quote": "Insecure design is a broad category representing different weaknesses, expressed as “missing or ineffective control design.” Insecure design is not the source for all other Top 10 risk categories. There is a difference between insecure design and insecure implementation.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0080"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0080"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q12",
+      "doc_id": "url:owasp-top-ten",
+      "question": "What hardening and cloud-permission issue can make an application vulnerable to A05:2021 Security Misconfiguration?",
+      "answer_reference": "Missing appropriate security hardening across any part of the application stack or improperly configured permissions on cloud services.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Description",
+          "quote": "Missing appropriate security hardening across any part of the\n application stack or improperly configured permissions on cloud\n services.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0097"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0097"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "owasp_q13",
+      "doc_id": "url:owasp-top-ten",
+      "question": "How do A01 deny-by-default access control and A07 multi-factor authentication each help stop unauthorized use?",
+      "answer_reference": "A01: except for public resources, deny by default. A07: implement MFA where possible to prevent credential stuffing, brute force, and stolen credential reuse.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 How to Prevent",
+          "quote": "Except for public resources, deny by default.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0018"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 How to Prevent",
+          "quote": "Where possible, implement multi-factor authentication to prevent\n automated credential stuffing, brute force, and stolen credential\n reuse attacks.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0118"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0018",
+        "url:owasp-top-ten::c0118"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": "Multi-hop across A01 Broken Access Control and A07 Identification/Authentication Failures."
+    },
+    {
+      "question_id": "owasp_q14",
+      "doc_id": "url:owasp-top-ten",
+      "question": "How does the Authentication Cheat Sheet define AuthN, and how does that relate to A07's multi-factor prevention advice?",
+      "answer_reference": "AuthN verifies an individual/entity/website via authenticators (passwords, fingerprints, tokens); A07 recommends MFA to stop credential stuffing, brute force, and stolen credential reuse.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 Introduction",
+          "quote": "Authentication (AuthN) is the process of verifying that an individual, entity, or website is who or what it claims to be by determining the validity of one or more authenticators (like passwords, fingerprints, or security tokens) that are used to back up this claim.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0128"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 How to Prevent",
+          "quote": "Where possible, implement multi-factor authentication to prevent\n automated credential stuffing, brute force, and stolen credential\n reuse attacks.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0118"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0128",
+        "url:owasp-top-ten::c0118"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": "Spans A07 Top Ten page and Authentication Cheat Sheet."
+    },
+    {
+      "question_id": "owasp_q15",
+      "doc_id": "url:owasp-top-ten",
+      "question": "What is a CSRF attack, and why must XSS still be considered when applying CSRF mitigations?",
+      "answer_reference": "CSRF tricks an authenticated user's browser into unwanted actions on a trusted site; XSS can defeat all CSRF mitigation techniques.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "10 Introduction",
+          "quote": "A Cross-Site Request Forgery (CSRF) attack occurs when a malicious web site, email, blog, instant message, or program tricks an authenticated user's web browser into performing an unwanted action on a trusted site. If a target user is authenticated to the site, unprotected target sites cannot distinguish between legitimate authorized requests and forged authenticated requests.",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0196"
+          ]
+        },
+        {
+          "page": 10,
+          "section": "10 Introduction",
+          "quote": "IMPORTANT: Remember that Cross-Site Scripting (XSS) can defeat all CSRF mitigation techniques!",
+          "chunk_ids": [
+            "url:owasp-top-ten::c0198"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:owasp-top-ten::c0196",
+        "url:owasp-top-ten::c0198"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:05:00Z",
+      "notes": null
+    }
+  ]
+}

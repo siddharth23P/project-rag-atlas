@@ -87,6 +87,7 @@ data/raw/**
 !data/raw/url_use-the-index-luke.txt
 !data/raw/url_linux-man7-kernel.txt
 !data/raw/url_ietf-tcp-http-tls.txt
+!data/raw/url_owasp-top-ten.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -151,6 +152,7 @@ data/meta/**
 !data/meta/url_use-the-index-luke.json
 !data/meta/url_linux-man7-kernel.json
 !data/meta/url_ietf-tcp-http-tls.json
+!data/meta/url_owasp-top-ten.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -216,6 +218,7 @@ data/eval/**
 !data/eval/url_use-the-index-luke.json
 !data/eval/url_linux-man7-kernel.json
 !data/eval/url_ietf-tcp-http-tls.json
+!data/eval/url_owasp-top-ten.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -416,6 +419,10 @@ data/runs/**
 !data/runs/linux_man7_kernel_agentic_formal/**
 !data/runs/ietf_tcp_http_tls_agentic_formal/
 !data/runs/ietf_tcp_http_tls_agentic_formal/**
+
+# Wave E Batch 6D OWASP Top Ten formal @k (stable alias; timestamped dirs stay ignored)
+!data/runs/owasp_agentic_formal/
+!data/runs/owasp_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

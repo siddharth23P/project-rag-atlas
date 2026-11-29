@@ -171,6 +171,18 @@ def test_ietf_rfc_hosts_allowlisted() -> None:
     assert not url_host_allowed("https://evil.example/rfc-editor/")
 
 
+def test_owasp_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://owasp.org/www-project-top-ten/")
+    assert url_host_allowed("https://www.owasp.org/Top10/2021/")
+    assert url_host_allowed("https://top10.owasp.org/")
+    assert url_host_allowed(
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    )
+    assert host_allowed("https://docs.owasp.org/anything")
+    assert not url_host_allowed("https://evil.example/owasp/")
+    assert not url_host_allowed("https://evil.owasp.org.evil.example/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -190,6 +202,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("websocket-docs") == "url:websocket-docs"
     assert doc_id_for_url_slug("use-the-index-luke") == "url:use-the-index-luke"
     assert doc_id_for_url_slug("ietf-tcp-http-tls") == "url:ietf-tcp-http-tls"
+    assert doc_id_for_url_slug("owasp-top-ten") == "url:owasp-top-ten"
 
 
 def test_html_to_text_starlight_snippet() -> None:

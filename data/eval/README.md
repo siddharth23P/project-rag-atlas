@@ -64,6 +64,7 @@ data/eval/url_kubernetes-docs.json  # Kubernetes Concepts (Batch 6A, source=url)
 data/eval/url_kafka-docs.json       # Apache Kafka docs (Batch 6B, source=url)
 data/eval/url_websocket-docs.json  # WebSocket RFC+MDN+nginx (Batch 6B, source=url)
 data/eval/url_use-the-index-luke.json  # Use The Index, Luke (Batch 6C, source=url)
+data/eval/url_owasp-top-ten.json    # OWASP Top Ten + Cheat Sheets (Batch 6D, source=url)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -138,6 +139,7 @@ python -m scripts.validate_eval --doc-id url:sre-book
 python -m scripts.validate_eval --doc-id url:kubernetes-docs
 python -m scripts.validate_eval --doc-id url:kafka-docs
 python -m scripts.validate_eval --doc-id url:websocket-docs
+python -m scripts.validate_eval --doc-id url:owasp-top-ten
 ```
 
 Schema-only:
