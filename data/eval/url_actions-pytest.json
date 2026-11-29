@@ -1,0 +1,403 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:actions-pytest",
+  "title": "GitHub Actions + pytest Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "cipy_q01",
+      "doc_id": "url:actions-pytest",
+      "question": "How do the GitHub Actions docs describe what GitHub Actions is?",
+      "answer_reference": "A CI/CD platform that automates build, test, and deployment pipelines.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Overview",
+          "quote": "GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline.",
+          "chunk_ids": [
+            "url:actions-pytest::c0030"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q02",
+      "doc_id": "url:actions-pytest",
+      "question": "What is a workflow according to the Understanding GitHub Actions docs?",
+      "answer_reference": "A configurable automated process that runs one or more jobs, defined by a YAML file in the repository.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Workflows",
+          "quote": "A workflow is a configurable automated process that will run one or more jobs. Workflows are defined by a YAML file checked in to your repository and will run when triggered by an event in your repository, or they can be triggered manually, or at a defined schedule.",
+          "chunk_ids": [
+            "url:actions-pytest::c0034"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q03",
+      "doc_id": "url:actions-pytest",
+      "question": "Where are GitHub Actions workflows defined in a repository?",
+      "answer_reference": "In the .github/workflows directory.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Workflows",
+          "quote": "Workflows are defined in the .github/workflows directory in a repository.",
+          "chunk_ids": [
+            "url:actions-pytest::c0035"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0035"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q04",
+      "doc_id": "url:actions-pytest",
+      "question": "What is an event in GitHub Actions?",
+      "answer_reference": "A specific activity in a repository that triggers a workflow run.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Events",
+          "quote": "An event is a specific activity in a repository that triggers a workflow run.",
+          "chunk_ids": [
+            "url:actions-pytest::c0037"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q05",
+      "doc_id": "url:actions-pytest",
+      "question": "How do the docs define a job in a GitHub Actions workflow?",
+      "answer_reference": "A set of steps executed on the same runner.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Jobs",
+          "quote": "A job is a set of steps in a workflow that is executed on the same runner.",
+          "chunk_ids": [
+            "url:actions-pytest::c0040"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q06",
+      "doc_id": "url:actions-pytest",
+      "question": "How do you give a job a unique identifier in a workflow?",
+      "answer_reference": "Use jobs.<job_id> as a unique key under the jobs object.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Setting an ID for a job",
+          "quote": "Use jobs.<job_id> to give your job a unique identifier. The key job_id is a string and its value is a map of the job's configuration data. You must replace <job_id> with a string that is unique to the jobs object. The <job_id> must start with a letter or _ and contain only alphanumeric characters, -, or _.",
+          "chunk_ids": [
+            "url:actions-pytest::c0075"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0075"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q07",
+      "doc_id": "url:actions-pytest",
+      "question": "How do you declare that one job depends on another finishing successfully?",
+      "answer_reference": "Use jobs.<job_id>.needs to name jobs that must complete successfully first.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Defining prerequisite jobs",
+          "quote": "Use jobs.<job_id>.needs to identify any jobs that must complete successfully before this job will run. It can be a string or array of strings. If a job fails or is skipped, all jobs that need it are skipped unless the jobs use a conditional expression that causes the job to continue.",
+          "chunk_ids": [
+            "url:actions-pytest::c0078"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0078"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q08",
+      "doc_id": "url:actions-pytest",
+      "question": "Which YAML key specifies what events trigger a GitHub Actions workflow?",
+      "answer_reference": "The on key.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Using events to trigger workflows",
+          "quote": "Use the on key to specify what events trigger your workflow. For more information about events you can use, see Events that trigger workflows.",
+          "chunk_ids": [
+            "url:actions-pytest::c0102"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0102"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q09",
+      "doc_id": "url:actions-pytest",
+      "question": "Which GITHUB_TOKEN-triggered events always create a new workflow run?",
+      "answer_reference": "workflow_dispatch and repository_dispatch.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Triggering a workflow from a workflow",
+          "quote": "workflow_dispatch and repository_dispatch events always create workflow runs.",
+          "chunk_ids": [
+            "url:actions-pytest::c0096"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0096"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q10",
+      "doc_id": "url:actions-pytest",
+      "question": "What do the Actions security docs say about storing sensitive data in workflow files?",
+      "answer_reference": "Sensitive data should never be stored as plaintext in workflow files; mask non-secret sensitive values with ::add-mask::VALUE.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Mask sensitive data",
+          "quote": "Sensitive data should never be stored as plaintext in workflow files. Mask all sensitive information that is not a GitHub secret by using ::add-mask::VALUE. This causes the value to be treated as a secret and redacted from logs.",
+          "chunk_ids": [
+            "url:actions-pytest::c0156"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0156"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q11",
+      "doc_id": "url:actions-pytest",
+      "question": "What does the pytest docs homepage say the pytest framework makes easy?",
+      "answer_reference": "Writing small, readable tests that can scale to complex functional testing.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 pytest: helps you write better programs",
+          "quote": "The pytest framework makes it easy to write small, readable tests, and can\nscale to support complex functional testing for applications and libraries.",
+          "chunk_ids": [
+            "url:actions-pytest::c0216"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0216"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q12",
+      "doc_id": "url:actions-pytest",
+      "question": "How do test functions request fixtures in pytest?",
+      "answer_reference": "By declaring fixtures as arguments; pytest matches parameter names to fixture names and injects return values.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Requesting fixtures",
+          "quote": "At a basic level, test functions request fixtures they require by declaring\nthem as arguments.\n\nWhen pytest goes to run a test, it looks at the parameters in that test\nfunction’s signature, and then searches for fixtures that have the same names as\nthose parameters. Once pytest finds them, it runs those fixtures, captures what\nthey returned (if anything), and passes those objects into the test function as\narguments.",
+          "chunk_ids": [
+            "url:actions-pytest::c0231"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0231"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q13",
+      "doc_id": "url:actions-pytest",
+      "question": "What does @pytest.mark.parametrize enable for test functions?",
+      "answer_reference": "Parametrization of arguments so a test runs with multiple input sets.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 @pytest.mark.parametrize",
+          "quote": "The builtin pytest.mark.parametrize decorator enables\nparametrization of arguments for a test function.",
+          "chunk_ids": [
+            "url:actions-pytest::c0363"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0363"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q14",
+      "doc_id": "url:actions-pytest",
+      "question": "How do GitHub Actions workflow jobs and pytest fixtures each structure reusable work for CI testing?",
+      "answer_reference": "A job is a set of steps on one runner; pytest fixtures are requested as test arguments and injected by name matching.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Jobs",
+          "quote": "A job is a set of steps in a workflow that is executed on the same runner.",
+          "chunk_ids": [
+            "url:actions-pytest::c0040"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 Requesting fixtures",
+          "quote": "At a basic level, test functions request fixtures they require by declaring\nthem as arguments.",
+          "chunk_ids": [
+            "url:actions-pytest::c0231"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0040",
+        "url:actions-pytest::c0231"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cipy_q15",
+      "doc_id": "url:actions-pytest",
+      "question": "How do Actions workflow triggers and pytest's assert statement each decide when work runs or fails?",
+      "answer_reference": "The on key selects triggering events; pytest uses standard Python assert to verify expectations.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Using events to trigger workflows",
+          "quote": "Use the on key to specify what events trigger your workflow.",
+          "chunk_ids": [
+            "url:actions-pytest::c0102"
+          ]
+        },
+        {
+          "page": 10,
+          "section": "10 Asserting with the assert statement",
+          "quote": "pytest allows you to use the standard Python assert for verifying\nexpectations and values in Python tests.",
+          "chunk_ids": [
+            "url:actions-pytest::c0380"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:actions-pytest::c0102",
+        "url:actions-pytest::c0380"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    }
+  ]
+}

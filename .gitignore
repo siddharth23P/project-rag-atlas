@@ -90,6 +90,7 @@ data/raw/**
 !data/raw/url_owasp-top-ten.txt
 !data/raw/url_prometheus-otel.txt
 !data/raw/url_python-concurrency.txt
+!data/raw/url_actions-pytest.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -157,6 +158,7 @@ data/meta/**
 !data/meta/url_owasp-top-ten.json
 !data/meta/url_prometheus-otel.json
 !data/meta/url_python-concurrency.json
+!data/meta/url_actions-pytest.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -225,6 +227,7 @@ data/eval/**
 !data/eval/url_owasp-top-ten.json
 !data/eval/url_prometheus-otel.json
 !data/eval/url_python-concurrency.json
+!data/eval/url_actions-pytest.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -434,6 +437,8 @@ data/runs/**
 !data/runs/prometheus_otel_agentic_formal/**
 !data/runs/python_concurrency_agentic_formal/
 !data/runs/python_concurrency_agentic_formal/**
+!data/runs/actions_pytest_agentic_formal/
+!data/runs/actions_pytest_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

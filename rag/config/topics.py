@@ -38,6 +38,8 @@ TOPICS: frozenset[str] = frozenset(
 
         # Wave E Batch 6D — Python concurrency stdlib
         "concurrency",
+        # Wave E Batch 6D — CI/CD docs (GitHub Actions + pytest)
+        "cicd",
     }
 )
 
