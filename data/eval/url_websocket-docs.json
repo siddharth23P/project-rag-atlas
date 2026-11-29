@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:websocket-docs",
+  "title": "WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "ws_q01",
+      "doc_id": "url:websocket-docs",
+      "question": "What does the WebSocket Protocol enable, and what security model does it use?",
+      "answer_reference": "Two-way communication between untrusted client code and an opted-in remote host, using the browser origin-based security model; it uses an opening handshake then message framing over TCP.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "The WebSocket Protocol enables two-way communication between a client running untrusted code in a controlled environment to a remote host that has opted-in to communications from that code. The security model used for this is the origin-based security model commonly used by web browsers. The protocol consists of an opening handshake followed by basic message framing, layered over TCP.",
+          "chunk_ids": [
+            "url:websocket-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q02",
+      "doc_id": "url:websocket-docs",
+      "question": "What does a client's WebSocket opening handshake request look like in RFC 6455?",
+      "answer_reference": "GET /chat with Upgrade: websocket, Connection: Upgrade, Sec-WebSocket-Key, Origin, Sec-WebSocket-Protocol, and Sec-WebSocket-Version: 13.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1. Introduction",
+          "quote": "The handshake from the client looks as follows:\n\n GET /chat HTTP/1.1\n Host: server.example.com\n Upgrade: websocket\n Connection: Upgrade\n Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\n Origin: http://example.com\n Sec-WebSocket-Protocol: chat, superchat\n Sec-WebSocket-Version: 13",
+          "chunk_ids": [
+            "url:websocket-docs::c0342"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0342"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q03",
+      "doc_id": "url:websocket-docs",
+      "question": "How does a server compute Sec-WebSocket-Accept from Sec-WebSocket-Key?",
+      "answer_reference": "Concatenate the key with GUID 258EAFA5-E914-47DA-95CA-C5AB0DC85B11 and take the SHA-1 hash (then base64 for the header).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1.3. Opening Handshake",
+          "quote": "the server would concatenate the string \"258EAFA5-E914-47DA-95CA-C5AB0DC85B11\" to form the string \"dGhlIHNhbXBsZSBub25jZQ==258EAFA5-E914-47DA-95CA- C5AB0DC85B11\". The server would then take the SHA-1 hash of this",
+          "chunk_ids": [
+            "url:websocket-docs::c0343"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0343"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q04",
+      "doc_id": "url:websocket-docs",
+      "question": "What WebSocket frame opcodes are defined in RFC 6455?",
+      "answer_reference": "0 continuation, 1 text, 2 binary, 3-7 reserved non-control, 8 close, 9 ping, A pong, B-F reserved control.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "5.2. Base Framing Protocol",
+          "quote": "Opcode: 4 bits\n\n Defines the interpretation of the \"Payload data\". If an unknown opcode is received, the receiving endpoint MUST _Fail the WebSocket Connection_. The following values are defined.\n\n * %x0 denotes a continuation frame\n\n * %x1 denotes a text frame\n\n * %x2 denotes a binary frame\n\n * %x3-7 are reserved for further non-control frames\n\n * %x8 denotes a connection close\n\n * %x9 denotes a ping\n\n * %xA denotes a pong\n\n * %xB-F are reserved for further control frames",
+          "chunk_ids": [
+            "url:websocket-docs::c0344"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0344"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q05",
+      "doc_id": "url:websocket-docs",
+      "question": "Must client-to-server WebSocket frames be masked, including over TLS?",
+      "answer_reference": "Yes — masking is done whether or not WebSocket runs over TLS; the server must close on an unmasked frame (may send Close 1002).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "5.1. Overview",
+          "quote": "masking is done whether or not the WebSocket Protocol is running over TLS.) The server MUST close the connection upon receiving a frame that is not masked. In this case, a server MAY send a Close frame with a status code of 1002 (protocol error)",
+          "chunk_ids": [
+            "url:websocket-docs::c0071"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0071"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q06",
+      "doc_id": "url:websocket-docs",
+      "question": "What does the MDN WebSocket API enable in the browser?",
+      "answer_reference": "A two-way interactive session so the page can send messages and receive replies without polling the server.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "WebSocket API (WebSockets)",
+          "quote": "The WebSocket API makes it possible to open a two-way interactive communication session between the user's browser and a server. With this API, you can send messages to a server and receive responses without having to poll the server for a reply.",
+          "chunk_ids": [
+            "url:websocket-docs::c0202"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0202"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q07",
+      "doc_id": "url:websocket-docs",
+      "question": "Does the WebSocket interface support backpressure, and what alternative does MDN suggest?",
+      "answer_reference": "No; if backpressure is an issue, use the WebTransport API instead.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "WebSocket API (WebSockets)",
+          "quote": "The WebSocket interface doesn't support backpressure. As a result, when messages arrive faster than the application can process them, it will either fill up the device's memory by buffering those messages, become unresponsive due to 100% CPU usage, or both. If backpressure is an issue, use the WebTransport API instead",
+          "chunk_ids": [
+            "url:websocket-docs::c0203"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0203"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q08",
+      "doc_id": "url:websocket-docs",
+      "question": "What does the WebSocket object provide according to MDN?",
+      "answer_reference": "The API for creating and managing a WebSocket connection and for sending and receiving data on it.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "WebSocket",
+          "quote": "The WebSocket object provides the API for creating and managing a WebSocket connection to a server, as well as for sending and receiving data on the connection.",
+          "chunk_ids": [
+            "url:websocket-docs::c0242"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0242"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q09",
+      "doc_id": "url:websocket-docs",
+      "question": "What do WebSocket.close() and WebSocket.send() do?",
+      "answer_reference": "close() closes the connection; send() enqueues data to be transmitted.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Instance methods",
+          "quote": "WebSocket.close()\n\nCloses the connection.\n\nWebSocket.send()\n\nEnqueues data to be transmitted.",
+          "chunk_ids": [
+            "url:websocket-docs::c0345"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0345"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q10",
+      "doc_id": "url:websocket-docs",
+      "question": "How does nginx support WebSocket proxying since version 1.3.13?",
+      "answer_reference": "It can tunnel when the proxied server returns 101 Switching Protocols and the client requested Upgrade.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "WebSocket proxying",
+          "quote": "Since version 1.3.13, nginx implements special mode of operation that allows setting up a tunnel between a client and proxied server if the proxied server returned a response with the code 101 (Switching Protocols), and the client asked for a protocol switch via the “Upgrade” header in a request.",
+          "chunk_ids": [
+            "url:websocket-docs::c0271"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0271"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q11",
+      "doc_id": "url:websocket-docs",
+      "question": "Why must nginx explicitly pass Upgrade and Connection headers for WebSocket reverse proxying?",
+      "answer_reference": "Upgrade is hop-by-hop and is not passed to the proxied server by default, so headers must be set explicitly.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "WebSocket proxying",
+          "quote": "since the “Upgrade” is a hop-by-hop header, it is not passed from a client to proxied server.",
+          "chunk_ids": [
+            "url:websocket-docs::c0271"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0271"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q12",
+      "doc_id": "url:websocket-docs",
+      "question": "What proxy_set_header directives does the nginx WebSocket example use?",
+      "answer_reference": "proxy_set_header Upgrade $http_upgrade; and proxy_set_header Connection \"upgrade\";",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "WebSocket proxying",
+          "quote": "proxy_set_header Upgrade $http_upgrade;\n proxy_set_header Connection \"upgrade\";",
+          "chunk_ids": [
+            "url:websocket-docs::c0273"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0273"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q13",
+      "doc_id": "url:websocket-docs",
+      "question": "What is a WebSocket server at the lowest level per MDN?",
+      "answer_reference": "An application listening on a TCP port that follows the WebSocket protocol.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Writing WebSocket servers",
+          "quote": "A WebSocket server is nothing more than an application listening on any port of a TCP server that follows a specific protocol.",
+          "chunk_ids": [
+            "url:websocket-docs::c0276"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0276"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q14",
+      "doc_id": "url:websocket-docs",
+      "question": "When creating a WebSocket client, which URL schemes should production pages use?",
+      "answer_reference": "Serve pages over HTTPS and use the wss protocol for the WebSocket connection (ws is only for localhost examples).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Creating a WebSocket object",
+          "quote": "In this example we're using the ws protocol for the connection, because in the example we're connecting to localhost. In a real application, web pages should be served using HTTPS, and the WebSocket connection should use wss as the protocol.",
+          "chunk_ids": [
+            "url:websocket-docs::c0309"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0309"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ws_q15_mh",
+      "doc_id": "url:websocket-docs",
+      "question": "Across the RFC handshake and nginx proxy docs, how do Upgrade and protocol switching relate to establishing a WebSocket?",
+      "answer_reference": "Clients send Upgrade: websocket in the handshake; nginx must explicitly forward hop-by-hop Upgrade/Connection and tunnels when the backend returns 101 Switching Protocols.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1. Introduction",
+          "quote": "The handshake from the client looks as follows:\n\n GET /chat HTTP/1.1\n Host: server.example.com\n Upgrade: websocket\n Connection: Upgrade\n Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\n Origin: http://example.com\n Sec-WebSocket-Protocol: chat, superchat\n Sec-WebSocket-Version: 13",
+          "chunk_ids": [
+            "url:websocket-docs::c0342"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "WebSocket proxying",
+          "quote": "Since version 1.3.13, nginx implements special mode of operation that allows setting up a tunnel between a client and proxied server if the proxied server returned a response with the code 101 (Switching Protocols), and the client asked for a protocol switch via the “Upgrade” header in a request.",
+          "chunk_ids": [
+            "url:websocket-docs::c0271"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:websocket-docs::c0342",
+        "url:websocket-docs::c0271"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}

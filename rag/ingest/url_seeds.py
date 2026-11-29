@@ -940,6 +940,21 @@ GRPC_DOCS = UrlSeedSpec(
         "https://grpc.io/docs/guides/auth/",
         "https://grpc.io/docs/guides/cancellation/",
         "https://grpc.io/docs/guides/keepalive/",
+
+# Primary: https://www.rfc-editor.org/rfc/rfc6455.html
+# Wave E Batch 6B — RFC 6455 + MDN WebSocket API + nginx proxy; no crawl.
+WEBSOCKET_DOCS = UrlSeedSpec(
+    slug="websocket-docs",
+    title="WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+    source_url="https://www.rfc-editor.org/rfc/rfc6455.html",
+        "https://www.rfc-editor.org/rfc/rfc6455.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+        "https://nginx.org/en/docs/http/websocket.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications",
+        "https://developer.mozilla.org/en-US/docs/Web/API/CloseEvent",
+        "https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent",
     ),
     topics=("networking",),
     paper_type=PaperType.systems,
@@ -949,8 +964,37 @@ GRPC_DOCS = UrlSeedSpec(
         "error handling, authentication, cancellation, and keepalive."
     ),
     authors=("gRPC Authors", "CNCF"),
+        "WebSocket protocol RFC 6455, MDN WebSockets API and WebSocket "
+        "interface, writing WebSocket servers and clients, CloseEvent and "
+        "MessageEvent, plus nginx HTTP WebSocket proxying."
+    authors=("IETF", "MDN Web Docs", "nginx"),
 )
 
+URL_SEEDS: dict[str, UrlSeedSpec] = {
+PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
+    LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
+    LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
+    RAGAS_DOCS.slug: RAGAS_DOCS,
+    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
+    QDRANT_DOCS.slug: QDRANT_DOCS,
+    FASTAPI_DOCS.slug: FASTAPI_DOCS,
+    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
+    VLLM_DOCS.slug: VLLM_DOCS,
+    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
+    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
+    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
+    DOCKER_DOCS.slug: DOCKER_DOCS,
+    REDIS_DOCS.slug: REDIS_DOCS,
+    KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
+    POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
+    GRPC_DOCS.slug: GRPC_DOCS,
+<<<<<<< HEAD
+    SRE_BOOK.slug: SRE_BOOK,
+=======
+    WEBSOCKET_DOCS.slug: WEBSOCKET_DOCS,
+}
+
+>>>>>>> 2a1f16e (feat(wave-e): ingest WebSocket RFC+MDN+nginx url:websocket-docs (Batch 6B))
 SRE_BOOK = UrlSeedSpec(
     slug="sre-book",
     title="Google SRE Book (selected chapters)",

@@ -560,6 +560,17 @@
       "status": "done",
       "seed_pages": 10,
       "notes": "Wave E Batch 6B; bounded AK 4.4 HTML pages (no documentation/ crawl)"
+    },
+    {
+      "doc_id": "url:websocket-docs",
+      "source": "url",
+      "title": "WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+      "primary_url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "bucket": "backend_networking",
+      "priority": 20,
+      "status": "in_progress",
+      "seed_pages": 8,
+      "notes": "Wave E Batch 6B; RFC 6455 + MDN WebSockets + nginx proxy; bounded seeds"
     }
   ]
 }

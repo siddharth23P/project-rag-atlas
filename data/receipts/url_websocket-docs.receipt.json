@@ -1,0 +1,27 @@
+{
+  "doc_id": "url:websocket-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+  "pdf_path": "data/raw/url_websocket-docs.txt",
+  "pdf_sha256": "69bc9ee0c6e9370787fade08d06d283f123621c5faeb10e780dfdbc3a4d50435",
+  "byte_size": 193998,
+  "fetched_at": "2026-11-29T02:41:24.866491Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=8",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://www.rfc-editor.org/rfc/rfc6455.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+    "https://nginx.org/en/docs/http/websocket.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications",
+    "https://developer.mozilla.org/en-US/docs/Web/API/CloseEvent",
+    "https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent"
+  ]
+}
