@@ -190,6 +190,12 @@ def test_prometheus_otel_hosts_allowlisted() -> None:
     assert url_host_allowed("https://docs.opentelemetry.io/anything")
     assert not url_host_allowed("https://evil.example/prometheus/")
     assert not url_host_allowed("https://evil.prometheus.io.evil.example/")
+def test_python_docs_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.python.org/3/library/asyncio.html")
+    assert url_host_allowed("https://docs.python.org/3/library/threading.html")
+    assert host_allowed("https://docs.python.org/3/library/multiprocessing.html")
+    assert url_host_allowed("https://cdn.python.org/anything")
+    assert not url_host_allowed("https://evil.example/python/")
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -213,6 +219,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("ietf-tcp-http-tls") == "url:ietf-tcp-http-tls"
     assert doc_id_for_url_slug("owasp-top-ten") == "url:owasp-top-ten"
     assert doc_id_for_url_slug("prometheus-otel") == "url:prometheus-otel"
+    assert doc_id_for_url_slug("python-concurrency") == "url:python-concurrency"
 
 
 def test_html_to_text_starlight_snippet() -> None:

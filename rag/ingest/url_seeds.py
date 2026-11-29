@@ -713,6 +713,31 @@ PROMETHEUS_OTEL_DOCS = UrlSeedSpec(
         "and Python instrumentation."
     ),
     authors=("Prometheus Authors", "OpenTelemetry Authors"),
+# Primary: https://docs.python.org/3/library/asyncio.html
+# asyncio + threading + concurrent.futures + multiprocessing only — never expand via crawl.
+PYTHON_CONCURRENCY = UrlSeedSpec(
+    slug="python-concurrency",
+    title="Python asyncio + threading Documentation (official)",
+    source_url="https://docs.python.org/3/library/asyncio.html",
+    seed_urls=(
+        "https://docs.python.org/3/library/asyncio.html",
+        "https://docs.python.org/3/library/asyncio-task.html",
+        "https://docs.python.org/3/library/asyncio-runner.html",
+        "https://docs.python.org/3/library/asyncio-sync.html",
+        "https://docs.python.org/3/library/asyncio-queue.html",
+        "https://docs.python.org/3/library/asyncio-eventloop.html",
+        "https://docs.python.org/3/library/threading.html",
+        "https://docs.python.org/3/library/concurrent.futures.html",
+        "https://docs.python.org/3/library/multiprocessing.html",
+    ),
+    topics=("concurrency",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Python library documentation for concurrency: asyncio overview, "
+        "tasks/coroutines, runners, sync primitives, queues, event loop; threading; "
+        "concurrent.futures; and multiprocessing."
+    ),
+    authors=("Python Software Foundation",),
 )
 
 URL_SEEDS: dict[str, UrlSeedSpec] = {
@@ -757,4 +782,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     IETF_TCP_HTTP_TLS.slug: IETF_TCP_HTTP_TLS,
     OWASP_TOP_TEN.slug: OWASP_TOP_TEN,
     PROMETHEUS_OTEL_DOCS.slug: PROMETHEUS_OTEL_DOCS,
+    PYTHON_CONCURRENCY.slug: PYTHON_CONCURRENCY,
 }

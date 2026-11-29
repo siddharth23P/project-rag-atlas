@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C IETF TCP/HTTP/TLS (url:ietf-tcp-http-tls) done; Batch 6D (url:owasp-top-ten) queued; Batch 6D (url:prometheus-otel) done.",
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C IETF TCP/HTTP/TLS (url:ietf-tcp-http-tls) done; Batch 6D (url:owasp-top-ten) queued; Batch 6D (url:prometheus-otel) done; Batch 6D (url:python-concurrency) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -549,6 +549,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Lamport OA PDF"
+    },
+    {
+      "doc_id": "url:python-concurrency",
+      "source": "url",
+      "title": "Python asyncio + threading Documentation (official)",
+      "primary_url": "https://docs.python.org/3/library/asyncio.html",
+      "bucket": "libraries_runtime",
+      "priority": 18,
+      "status": "done",
+      "seed_pages": 9,
+      "notes": "Wave E Batch 6D \u2014 asyncio/threading/futures/multiprocessing (no crawl)"
     },
     {
       "doc_id": "url:grpc-docs",

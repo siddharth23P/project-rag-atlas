@@ -102,3 +102,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:owasp-top-ten
           python -m scripts.validate_eval --doc-id url:prometheus-otel
 
+python -m scripts.validate_eval --doc-id url:python-concurrency

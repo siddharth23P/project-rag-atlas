@@ -239,6 +239,11 @@ python -m scripts.validate_eval --doc-id url:prometheus-otel
 python -m scripts.index_doc --doc-id url:prometheus-otel --from-lock --batch
 python -m scripts.run_eval --doc-id url:prometheus-otel --batch
 
+# Python asyncio + threading (Batch 6D; bounded seeds, no crawl):
+python -m scripts.ingest_url --slug python-concurrency
+python -m scripts.validate_eval --doc-id url:python-concurrency
+python -m scripts.index_doc --doc-id url:python-concurrency --from-lock --batch
+python -m scripts.run_eval --doc-id url:python-concurrency --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.

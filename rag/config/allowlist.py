@@ -91,6 +91,8 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "www.owasp.org",
         "top10.owasp.org",
         "cheatsheetseries.owasp.org",
+        # Wave E Batch 6D — Python stdlib concurrency docs
+        "docs.python.org",
         # Wave E Batch 6D — Prometheus + OpenTelemetry
         "prometheus.io",
         "www.prometheus.io",
