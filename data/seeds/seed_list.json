@@ -667,9 +667,9 @@
       "primary_url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
       "bucket": "distributed_systems",
       "priority": 20,
-      "status": "in_progress",
+      "status": "done",
       "seed_pages": 1,
-      "notes": "Wave E Batch 7D; Dynamo SOSP07 OA PDF"
+      "notes": "Wave E Batch 7D; Dynamo SOSP07 OA PDF; formal @k live R@5=0.458"
     }
   ]
 }
