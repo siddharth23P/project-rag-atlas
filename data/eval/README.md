@@ -90,6 +90,7 @@ python -m scripts.validate_eval --doc-id arxiv:2211.09110
 python -m scripts.validate_eval --doc-id arxiv:1910.02054
 python -m scripts.validate_eval --doc-id arxiv:2203.15556
 python -m scripts.validate_eval --doc-id arxiv:2309.15217
+python -m scripts.validate_eval --doc-id arxiv:2306.05685
 python -m scripts.validate_eval --doc-id arxiv:2001.08361
 python -m scripts.validate_eval --doc-id arxiv:2212.10496
 python -m scripts.validate_eval --doc-id arxiv:2212.08073

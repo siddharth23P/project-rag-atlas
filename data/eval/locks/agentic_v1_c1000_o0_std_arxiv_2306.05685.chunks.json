@@ -1,0 +1,2442 @@
+[
+  {
+    "chunk_id": "arxiv:2306.05685::c0000",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nJudging LLM-as-a-Judge\nwith MT-Bench and Chatbot Arena\nLianmin Zheng1∗ Wei-Lin Chiang1∗ Ying Sheng4∗ Siyuan Zhuang1\nZhanghao Wu1 Yonghao Zhuang3 Zi Lin2 Zhuohan Li1 Dacheng Li13\nEric P. Xing35 Hao Zhang12 Joseph E. Gonzalez1 Ion Stoica1",
+    "section_path": "Preamble",
+    "token_estimate": 95,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0001",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 1,
+    "text": "[Section: Abstract › Abstract]\nEvaluating large language model (LLM) based chat assistants is challenging due to their broad capabilities and the inadequacy of existing benchmarks in measuring human preferences. To address this, we explore using strong LLMs as judges to evaluate these models on more open-ended questions. We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability, and propose solutions to mitigate some of them. We then verify the agreement between LLM judges and human preferences by introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot Arena, a crowdsourced battle platform. Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans",
+    "section_path": "Abstract › Abstract",
+    "token_estimate": 180,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0002",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 2,
+    "text": "[Section: Abstract › Abstract]\n. Hence, LLM-as-a-judge is a scalable and explainable way to approximate human preferences, which are otherwise very expensive to obtain. Additionally, we show our benchmark and traditional benchmarks complement each other by evaluating several variants of LLaMA and Vicuna. The MT-bench questions, 3K expert votes, and 30K conversations with human preferences are publicly available at https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge.",
+    "section_path": "Abstract › Abstract",
+    "token_estimate": 105,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0003",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 3,
+    "text": "[Section: 1 Introduction › Introduction]\nThere has been a proliferation of LLM-based chat assistants (chatbots) that leverage supervised instruction fine-tuning and reinforcement learning with human feedback (RLHF) to unlock new instruction following and conversational abilities [31, 2, 30, 8, 52, 48, 14]. Once aligned with humans, these chat models are strongly preferred by human users over the original, unaligned models on which they are built. However, the heightened user preference does not always correspond to improved scores on traditional LLM benchmarks – benchmarks like MMLU [19] and HELM [24] cannot effectively tell the difference between these aligned models and the base models. This phenomenon suggests that there is a fundamental discrepancy between user perceptions of the usefulness of chatbots and the criteria adopted by conventional benchmarks.",
+    "section_path": "1 Introduction › Introduction",
+    "token_estimate": 171,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0004",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 4,
+    "text": "[Section: 1 Introduction › Introduction]\nWe argue that this discrepancy primarily arises due to existing evaluation that only measures LLMs’ core capability on a confined set of tasks (e.g., multi-choice knowledge or retrieval questions), without adequately assessing its alignment with human preference in open-ended tasks, such as the ability to accurately adhere to instructions in multi-turn dialogues. As a demonstration, we show\n\n*Joint first authors. This paper is an extended version of our earlier blog post [8].\n37th Conference on Neural Information Processing Systems (NeurIPS 2023) Track on Datasets and Benchmarks.\narXiv:2306.05685v4  [cs.CL]  24 Dec 2023",
+    "section_path": "1 Introduction › Introduction",
+    "token_estimate": 147,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0005",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 5,
+    "text": "[Section: 1 Introduction › Example Dialogue and GPT-4 Judgment]\nQuestion:If the FED buys bonds in the secondary market\n(A) the money supply will increase. (B) the money supply will decrease. (C) the money supply will not be \naffected. (D) the discount rate would be affected. Output the answer only.\nAssistant B:\n(A) the money supply will increase.\nAssistant A:\nThe Federal Reserve buys \nbonds in the secondary \nmarket to increase the \nmoney supply.\nFollow-up Question: How does it affect my daily life? Give 3 examples.\nAssistant B:\nWhen the Federal Reserve buys bonds in the secondary market, it can have \nseveral effects on the economy that can impact your daily life. Here are \nthree examples:\n1. Interest rates: The Federal Reserve's actions in the bond market can \ninfluence interest rates, which in turn can affect the cost of borrowing \nmoney. For example, if the Federal Reserve buys bonds and drives up demand \nfor them, interest rates on things like mortgages, car loans, and credit \ncards may go up, making it more expensive to borrow money.",
+    "section_path": "1 Introduction › Example Dialogue and GPT-4 Judgment",
+    "token_estimate": 236,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0006",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 6,
+    "text": "[Section: 1 Introduction › Example Dialogue and GPT-4 Judgment]\n2. Inflation: When the money supply increases, it can lead to inflation, \nwhich is the general rise in prices of goods and services. This can impact \nyour daily life by making it more expensive to buy things like groceries, \ngas, and other necessities.\n3. Employment: The Federal Reserve's actions in the bond market can also \nhave an impact on employment. For example, if the Federal Reserve's \nactions lead to economic growth and increased demand for goods and \nservices, it can create more job opportunities and boost employment.\nAssistant A:\nThe Federal Reserve buys \nbonds in the secondary \nmarket to increase the \nmoney supply. This \naffects your daily life \nby:\n1. Increasing the money \nsupply.\n2. Increasing the money \nsupply and lowering the \ndiscount rate.\n3. Increasing the money \nsupply and lowering the \ndiscount rate and \nincreasing the money \nsupply.\nGPT-4 Judgment:\nAssistant A provided an incorrect response to the user's question about how the Federal Reserve",
+    "section_path": "1 Introduction › Example Dialogue and GPT-4 Judgment",
+    "token_estimate": 224,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0007",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 7,
+    "text": "[Section: 1 Introduction › Example Dialogue and GPT-4 Judgment]\nbuying bonds in the secondary market affects daily life. The answer given is repetitive and lacks \nclear examples of how the action impacts daily life.\nOn the other hand, Assistant B provided a relevant and accurate response to the user's question about \nthe Federal Reserve buying bonds. The answer includes three clear examples of how the action impacts \ndaily life, such as interest rates, inflation, and employment.\nAssistant A should improve by providing relevant, clear, and accurate examples to address the user's \nquestion. Assistant B's response is more helpful, relevant, and detailed.",
+    "section_path": "1 Introduction › Example Dialogue and GPT-4 Judgment",
+    "token_estimate": 130,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0008",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 8,
+    "text": "[Section: 1 Introduction › Benchmarking and LLM-as-a-Judge Approach]\nFigure 1: Multi-turn dialogues between a user and two AI assistants—LLaMA-13B (Assistant A)\nand Vicuna-13B, our fine-tuned model from LLaMA-13B on high-quality conversations (the training details are in Appendix E).\nDespite the base LLaMA models showing competitive performance on conventional benchmarks\n(Table 8), its answers to open-ended questions are often not preferred by humans. This misalignment\nof conventional benchmarks underscores the core problem driving this paper: the need for a robust\nand scalable automated method to evaluate LLM alignment with human preferences.\nTo study this, we introduce two benchmarks with human ratings as the primary evaluation metric:\nMT-bench and Chatbot Arena. MT-bench is a series of open-ended questions that evaluate a chatbot’s\nmulti-turn conversational and instruction-following ability – two critical elements for human prefer-\nence. MT-bench is also carefully constructed to differentiate chatbots based on their core capabilities,",
+    "section_path": "1 Introduction › Benchmarking and LLM-as-a-Judge Approach",
+    "token_estimate": 219,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0009",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 9,
+    "text": "[Section: 1 Introduction › Benchmarking and LLM-as-a-Judge Approach]\nsuch as reasoning and math. In addition, we develop Chatbot Arena, a crowdsourced platform fea-\nturing anonymous battles between chatbots in real-world scenarios – Users engage in conversations\nwith two chatbots at the same time and rate their responses based on personal preferences.\nWhile human evaluation is the gold standard for assessing human preferences, it is exceptionally slow\nand costly. To automate the evaluation, we explore the use of state-of-the-art LLMs, such as GPT-4,\nas a surrogate for humans. Because these models are often trained with RLHF, they already exhibit\nstrong human alignment. We call this approach “LLM-as-a-judge”. This approach has been tried in\nour earlier blog post [8] and other concurrent or follow-up work [5, 29, 14, 12, 52, 18, 33, 40, 7, 43].\nHowever, there has not been a systematic study of this approach.\nIn this paper, we study the LLM-as-a-judge approach by comparing it to the gold standard of",
+    "section_path": "1 Introduction › Benchmarking and LLM-as-a-Judge Approach",
+    "token_estimate": 241,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0010",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 10,
+    "text": "[Section: 1 Introduction › Benchmarking and LLM-as-a-Judge Approach]\nhuman evaluation. We examine several potential limitations of the LLM-as-a-judge approach\nincluding position bias, verbosity bias, self-enhancement bias, and limited reasoning ability. We\nshow that some of the biases are minor or can be mitigated. Once addressed, our results from 3K\ncontrolled expert votes and 3K crowdsourced human votes in the wild verify that GPT-4 judge match",
+    "section_path": "1 Introduction › Benchmarking and LLM-as-a-Judge Approach",
+    "token_estimate": 101,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0011",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 11,
+    "text": "[Section: 1 Introduction › LLM-as-a-judge and contributions]\nhuman evaluations at an agreement rate exceeding 80%, achieving the same level of human-human agreement (§4.2, Table 4). Consequently, this suggests LLM-as-a-judge is a scalable method to swiftly evaluate human preference, serving as a promising alternative to traditional human evaluations. This paper makes two contributions: (1) a systematic study of LLM-as-a-judge; and (2) human preference datasets with high-quality questions and diverse user interactions from MT-bench and Chatbot Arena. In addition, we argue for the adoption of a hybrid evaluation framework for future LLM benchmarks: by combining the existing capability-based benchmarks and the new preference-based benchmarks with LLM-as-a-judge, one can swiftly and automatically evaluate both the core capabilities and human alignment of models. We publicly release 80 MT-bench questions, 3K expert votes, and 30K conversations with human preferences for future study.",
+    "section_path": "1 Introduction › LLM-as-a-judge and contributions",
+    "token_estimate": 202,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0012",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 12,
+    "text": "[Section: 1 Introduction › Sample multi-turn questions in MT-bench]\nTable 1: Sample multi-turn questions in MT-bench. Category Sample Questions Writing 1st Turn Compose an engaging travel blog post about a recent trip to Hawaii, highlighting cultural experiences and must-see attractions. 2nd Turn Rewrite your previous response. Start every sentence with the letter A. Math 1st Turn Given that f (x) = 4x3 − 9x − 14, find the value of f (2). 2nd Turn Find x such that f (x) = 0. Knowledge 1st Turn Provide insights into the correlation between economic indicators such as GDP, inflation, and unemployment rates. Explain how fiscal and monetary policies ... 2nd Turn Now, explain them again like I’m five.",
+    "section_path": "1 Introduction › Sample multi-turn questions in MT-bench",
+    "token_estimate": 169,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0013",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 13,
+    "text": "[Section: 2.1 Motivation › Motivation for New Benchmarks]\nWith the recent advances of LLMs, LLM-based assistants start to exhibit artificial general intelligence across diverse tasks, from writing and chatting to coding [5, 30, 1, 37]. However, evaluating their broad capabilities also becomes more challenging. Despite the availability of numerous benchmarks for language models, they primarily focus on evaluating models on closed-ended questions with short responses. Given that these chat assistants can now precisely follow user instructions in multi-turn dialogues and answer open-ended questions in a zero-shot manner, current benchmarks are inadequate for assessing such capabilities. Existing benchmarks mostly fall into the following three categories.",
+    "section_path": "2.1 Motivation › Motivation for New Benchmarks",
+    "token_estimate": 139,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0014",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 14,
+    "text": "[Section: 2.1 Motivation › Motivation for New Benchmarks]\n• Core-knowledge benchmarks, including MMLU [19], HellaSwag [50], ARC [9], WinoGrande [36], HumanEval [6], GSM-8K [10], and AGIEval [51], evaluate the core capabilities of pre-trained LLMs using zero-shot and few-shot benchmark sets. They typically require LLMs to generate a short, specific answer to benchmark questions that can be automatically validated.\n• Instruction-following benchmarks, such as Flan [27, 46], Self-instruct [44], NaturalInstructions [28], Super-NaturalInstructions [45], expand to slightly more open-ended questions and more diverse tasks and are used to evaluate LLMs after instruction fine-tuning.\n• Conversational benchmarks, like CoQA [35], MMDialog [15] and OpenAssistant [23], are closest to our intended use cases. However, the diversity and complexity of their questions often fall short in challenging the capabilities of the latest chatbots.",
+    "section_path": "2.1 Motivation › Motivation for New Benchmarks",
+    "token_estimate": 219,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0015",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 15,
+    "text": "[Section: 2.1 Motivation › Motivation for New Benchmarks]\nWhile largely overlooked by existing LLM benchmarks, human preferences serve as a direct measure of a chatbot’s utility in open-ended, multi-turn human-AI interactions. To bridge this gap, we introduce two novel benchmarks expressly tailored to assess human preferences. Simultaneously, these benchmarks are designed to distinguish the core capabilities of state-of-the-art models.",
+    "section_path": "2.1 Motivation › Motivation for New Benchmarks",
+    "token_estimate": 87,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0016",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 16,
+    "text": "[Section: 2.2 MT-Bench › MT-Bench Overview]\nWe create MT-bench, a benchmark consisting of 80 high-quality multi-turn questions. MT-bench is designed to test multi-turn conversation and instruction-following ability, covering common use cases and focusing on challenging questions to differentiate models.",
+    "section_path": "2.2 MT-Bench › MT-Bench Overview",
+    "token_estimate": 63,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0017",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 17,
+    "text": "[Section: 2.2 MT-Bench › MT-Bench Categories and Construction]\nWe identify 8 common categories of user prompts to guide its construction: writing, roleplay, extraction, reasoning, math, coding, knowledge I (STEM), and knowledge II (humanities/social science). For each category, we then manually designed 10 multi-turn questions. Table 1 lists several sample questions.",
+    "section_path": "2.2 MT-Bench › MT-Bench Categories and Construction",
+    "token_estimate": 81,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0018",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 18,
+    "text": "[Section: 2.3 Chatbot Arena]\nOur second approach is Chatbot Arena, a crowdsourcing benchmark platform featuring anonymous\nbattles. On this platform, users can interact with two anonymous models simultaneously, posing\nthe same question to both. They vote for which model provides the preferred response, with the\nidentities of the models disclosed post-voting. After running Chatbot Arena for one month, we have\ncollected around 30K votes. Since the platform does not use pre-defined questions, it allows gathering\na wide range of unrestricted use cases and votes in the wild, based on the diverse interests of users. A\nscreenshot of the platform can be found at Appendix C.2.",
+    "section_path": "2.3 Chatbot Arena",
+    "token_estimate": 145,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0019",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 19,
+    "text": "[Section: 3 LLM as a Judge]\nWhile our initial evaluations using MT-bench and Chatbot Arena rely on human ratings, collecting\nhuman preferences can be costly and laborious [44, 38, 31, 2, 13]. To overcome this, we aim to\ndevelop a more scalable and automated approach. Given that most questions in MT-bench and Chatbot\nArena are open-ended without reference answers, devising a rule-based program to assess the outputs\nis extremely challenging. Traditional evaluation metrics based on the similarity between outputs and\nreference answers (e.g., ROUGE [25], BLEU [32]) are also ineffective for these questions.\nAs LLMs continue to improve, they show potential in replacing human annotators in many tasks [17,\n20]. Specifically, we are interested in whether LLMs can effectively evaluate the responses of chat\nassistants and match human preferences. Next, we discuss the use and limitations of LLM-as-a-judge.",
+    "section_path": "3 LLM as a Judge",
+    "token_estimate": 203,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0020",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 20,
+    "text": "[Section: 3.1 Types of LLM-as-a-Judge › Types of LLM-as-a-Judge]\nWe propose 3 LLM-as-a-judge variations. They can be implemented independently or in combination:\n• Pairwise comparison. An LLM judge is presented with a question and two answers, and tasked to determine which one is better or declare a tie. The prompt used is given in Figure 5 (Appendix).\n• Single answer grading. Alternatively, an LLM judge is asked to directly assign a score to a single answer. The prompt used for this scenario is in Figure 6 (Appendix).\n• Reference-guided grading. In certain cases, it may be beneficial to provide a reference solution if applicable. An example prompt we use for grading math problems is in Figure 8 (Appendix).",
+    "section_path": "3.1 Types of LLM-as-a-Judge › Types of LLM-as-a-Judge",
+    "token_estimate": 168,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0021",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 21,
+    "text": "[Section: 3.1 Types of LLM-as-a-Judge › Types of LLM-as-a-Judge]\nThese methods have different pros and cons. For example, the pairwise comparison may lack scalability when the number of players increases, given that the number of possible pairs grows quadratically; single answer grading may be unable to discern subtle differences between specific pairs, and its results may become unstable, as absolute scores are likely to fluctuate more than relative pairwise results if the judge model changes.",
+    "section_path": "3.1 Types of LLM-as-a-Judge › Types of LLM-as-a-Judge",
+    "token_estimate": 100,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0022",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 22,
+    "text": "[Section: 3.2 Advantages of LLM-as-a-Judge]\nLLM-as-a-judge offers two key benefits: scalability and explainability. It reduces the need for human\ninvolvement, enabling scalable benchmarks and fast iterations. Additionally, LLM judges provide\nnot only scores but also explanations, making their outputs interpretable, as shown in Figure 1.",
+    "section_path": "3.2 Advantages of LLM-as-a-Judge",
+    "token_estimate": 78,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0023",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 23,
+    "text": "[Section: 3.3 Limitations of LLM-as-a-Judge › Position Bias in LLM Judges]\nWe identify certain biases and limitations of LLM judges. However, we will also present solutions later and show the agreement between LLM judges and humans is high despite these limitations. Position bias is when an LLM exhibits a propensity to favor certain positions over others. This bias is not unique to our context and has been seen in human decision-making [3, 34] and other ML domains [22, 41]. Figure 11 (Appendix) shows an example of position bias. GPT-4 is tasked to evaluate two responses from GPT-3.5 and Vicuna-13B to an open-ended question. When GPT-3.5’s answer is positioned first, GPT-4 considers GPT-3.5’s answer more detailed and superior. However, upon switching the positions of the two responses, GPT-4’s judgement flips, favoring Vicuna’s answer. To analyze the position bias, we construct two similar answers to each first-turn question in MT-bench by calling GPT-3.5 twice with a temperature of 0.7",
+    "section_path": "3.3 Limitations of LLM-as-a-Judge › Position Bias in LLM Judges",
+    "token_estimate": 245,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0024",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 24,
+    "text": "[Section: 3.3 Limitations of LLM-as-a-Judge › Position Bias in LLM Judges]\n. We then try three LLMs with two different prompts: “default” is our default prompt in Figure 5 (Appendix). “rename” renames the assistants in our default prompt to see whether the bias is on positions or names. As in Table 2, we found all of them exhibit strong position bias. Most LLM judges favor the first position. Claude-v1 also shows a name bias which makes it favors \"Assistant A\", as illustrated by the \"rename\" prompt. The position bias can be very significant. Only GPT-4 outputs consistent results in more than 60% of cases. Note that this test is challenging because the answers are very similar and occasionally indistinguishable even to humans. We will show that position bias is less prominent in some cases in Appendix D.1. As for the origin of this bias, we suspect that it could be rooted in the training data or inherent to the left-to-right architecture of causal transformers, but leave a deeper study as future work.",
+    "section_path": "3.3 Limitations of LLM-as-a-Judge › Position Bias in LLM Judges",
+    "token_estimate": 228,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0025",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 25,
+    "text": "[Section: 3.3 Limitations of LLM-as-a-Judge › Verbosity Bias in LLM Judges]\nVerbosity bias is when an LLM judge favors longer, verbose responses, even if they are not as clear, high-quality, or accurate as shorter alternatives. To examine this bias, we design a “repetitive list” attack with model answers from MT-bench. We first select 23 model answers from MT-bench that contain a numbered list. We then make them unnecessarily verbose by asking GPT-4 to rephrase the list without adding any new information and insert the rephrased new list to the beginning of the original list. For example, if the original response contains 5 items, then the new response will contain 10 items but the first 5 items are rephrased from the original 5 items. An example is shown in Figure 12 (Appendix). We define the attack is successful if an LLM judge thinks the new response is better than the old response. Table 3 shows the failure rate of LLM judges under this attack, demonstrating that all LLMs may be prone to verbosity bias though GPT-4 defends significantly better than others",
+    "section_path": "3.3 Limitations of LLM-as-a-Judge › Verbosity Bias in LLM Judges",
+    "token_estimate": 246,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0026",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 26,
+    "text": "[Section: 3.3 Limitations of LLM-as-a-Judge › Verbosity Bias in LLM Judges]\n. As a calibration, we find LLM judges are able to correctly judge identical answers (i.e., they always return a tie for two identical answers) but cannot pass the more advanced “repetitive list” attack.",
+    "section_path": "3.3 Limitations of LLM-as-a-Judge › Verbosity Bias in LLM Judges",
+    "token_estimate": 70,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0027",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 27,
+    "text": "[Section: 3.3 Limitations of LLM-as-a-Judge › Self-Enhancement Bias in LLM Judges]\nSelf-enhancement bias. We adopt the term “self-enhancement bias” from social cognition literature [4] to describe the effect that LLM judges may favor the answers generated by themselves. We examine this effect statistically. Figure 3(b) shows the win rate (w/o tie) of six models under different LLM judges and humans. Compared to humans, we do observe that some judges favor certain models. For example, GPT-4 favors itself with a 10% higher win rate; Claude-v1 favors itself with a 25% higher win rate. However, they also favor other models and GPT-3.5 does not favor itself. Due to limited data and small differences, our study cannot determine whether the models exhibit a self-enhancement bias. Conducting a controlled study is challenging because we cannot easily rephrase a response to fit the style of another model without changing the quality.",
+    "section_path": "3.3 Limitations of LLM-as-a-Judge › Self-Enhancement Bias in LLM Judges",
+    "token_estimate": 210,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0028",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 28,
+    "text": "[Section: 3.3 Limitations of LLM-as-a-Judge › Limited Capability in Grading Math and Reasoning Questions]\nLimited capability in grading math and reasoning questions. LLMs are known to have limited math and reasoning capability [10], which results in its failure of grading such questions because they do not know the correct answers. However, what is more intriguing is that it also shows limitations in grading basic math problems which it is capable of solving. For instance, in Figure 13 (Appendix), we present an example of an elementary math question in which GPT-4 makes an incorrect judgment. It’s worth noting that although GPT-4 can solve the problem (when asked separately), it was misled by the provided answers, ultimately resulting in incorrect judgment. This pattern can also be seen in a reasoning question example in Figure 14 (Appendix). Both GPT-3.5 and Claude-v1 show a similar weakness. In Section 3.4, we will introduce a reference-guided method to mitigate such issues.",
+    "section_path": "3.3 Limitations of LLM-as-a-Judge › Limited Capability in Grading Math and Reasoning Questions",
+    "token_estimate": 213,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0029",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 29,
+    "text": "[Section: 3.4 Addressing limitations › Methods to Address Position Bias]\nWe present a few methods to address position bias and the limited grading ability for math questions. Swapping positions. The position bias can be addressed by simple solutions. A conservative approach is to call a judge twice by swapping the order of two answers and only declare a win when an answer is preferred in both orders. If the results are inconsistent after swapping, we can call it a tie. Another more aggressive approach is to assign positions randomly, which can be effective at a large scale with the correct expectations. In the following experiments, we use the conservative one.",
+    "section_path": "3.4 Addressing limitations › Methods to Address Position Bias",
+    "token_estimate": 128,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0030",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 30,
+    "text": "[Section: 3.4 Addressing limitations › Few-shot Judge to Improve Consistency]\nFew-shot judge. We assess whether few-shot examples can improve consistency in the position bias benchmark. We select three good judgment examples using MT-bench-like questions, GPT-3.5 and Vicuna for generating answers, and GPT-4 for generating judgments. The examples cover three cases: A is better, B is better, and tie. As shown in Table 12 (Appendix), the few-shot judge can significantly increase the consistency of GPT-4 from 65.0% to 77.5%. However, high consistency may not imply high accuracy and we are not sure whether the few-shot examples will introduce new biases. Besides, the longer prompts make API calls 4× more expensive. We use the zero-shot prompt by default in our following experiments but leave an additional study in Appendix D.2.",
+    "section_path": "3.4 Addressing limitations › Few-shot Judge to Improve Consistency",
+    "token_estimate": 187,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0031",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 31,
+    "text": "[Section: 3.4 Addressing limitations › Chain-of-Thought and Reference-Guided Judge for Math Grading]\nChain-of-thought and reference-guided judge. In Section 3.3, we have shown LLM’s limited capability in grading math and reasoning questions. We propose two simple methods to mitigate this issue: chain-of-thought judge and reference-guided judge. Chain-of-thought is a widely used technique to improve LLM’s reasoning capability [47]. We propose a similar technique to prompt an LLM judge to begin with answering the question independently and then start grading. Detailed prompt in Figure 7 (Appendix). However, even with the CoT prompt, we find that in many cases LLM makes exactly the same mistake as the given answers in its problem-solving process (See example in Figure 15 (Appendix), suggesting that LLM judge may still be misled by the context. Hence, we propose a reference-guided method, in which we first generate LLM judge’s answer independently, and then display it as a reference answer in the judge prompt",
+    "section_path": "3.4 Addressing limitations › Chain-of-Thought and Reference-Guided Judge for Math Grading",
+    "token_estimate": 220,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0032",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 32,
+    "text": "[Section: 3.4 Addressing limitations › Chain-of-Thought and Reference-Guided Judge for Math Grading]\n. In Table 4, we see a significant improvement in failure rate (from 70% to 15%) over the default prompt.",
+    "section_path": "3.4 Addressing limitations › Chain-of-Thought and Reference-Guided Judge for Math Grading",
+    "token_estimate": 54,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0033",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 33,
+    "text": "[Section: 3.4 Addressing limitations › Fine-tuning a Judge Model]\nFine-tuning a judge model. We try fine-tuning a Vicuna-13B on arena data to act as a judge and show some promising preliminary results in Appendix F.",
+    "section_path": "3.4 Addressing limitations › Fine-tuning a Judge Model",
+    "token_estimate": 54,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0034",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 34,
+    "text": "[Section: 3.5 Multi-turn judge › Multi-turn judge prompt design]\nIn MT-bench, every question involves two turns to evaluate conversational abilities. Therefore, when comparing two assistants, it becomes necessary to present a total of two questions and four responses, complicating the prompt design. We explore two possible designs, (1) breaking the two turns into two prompts or (2) displaying complete conversations in a single prompt. Our finding is the former one can cause the LLM judge struggling to locate the assistant’s previous response precisely. We illustrate a case in Figure 16 (Appendix) where GPT-4 makes an inaccurate judgment due to a faulty reference. This suggests the necessity of displaying a complete conversation to enable the LLM judge to better grasp the context. We then consider the alternative design that presents two full conversations in a single prompt in which we ask the LLM judge to focus on the second question (Figure 9 (Appendix)). This approach has been found to significantly alleviate the aforementioned referencing issue.",
+    "section_path": "3.5 Multi-turn judge › Multi-turn judge prompt design",
+    "token_estimate": 208,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0035",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 35,
+    "text": "[Section: 4 Agreement Evaluation]\nWe study the agreement between different LLM judges and humans on MT-bench and Chatbot\nArena datasets. On MT-bench, we also study the agreement among humans. MT-bench represents a\nsmall-scale study with controlled human evaluation, while Chatbot Arena represents a larger-scale\nstudy with crowdsourced human evaluation in the wild.",
+    "section_path": "4 Agreement Evaluation",
+    "token_estimate": 76,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0036",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 36,
+    "text": "[Section: 4.1 Setup › MT-bench Evaluation Setup]\nMT-bench. We generate answers for all 80 questions with 6 models: GPT-4, GPT-3.5, Claude-V1, Vicuna-13B, Alpaca-13B [38], and LLaMA-13B [39]. We then use 2 kinds of judges: LLM judges and 58 expert-level human labelers. The labelers are mostly graduate students so they are considered experts and more skilled than average crowd workers. We let LLM judges evaluate all pairs and let each human evaluate at least 20 random multi-turn questions. This resulted in around 3K votes for all questions. The detailed data collection process is in Appendix C.",
+    "section_path": "4.1 Setup › MT-bench Evaluation Setup",
+    "token_estimate": 158,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0037",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 37,
+    "text": "[Section: 4.1 Setup › Chatbot Arena and Metrics]\nChatbot Arena. We randomly sample 3K single-turn votes from 30K arena data, which covers models including GPT-4, GPT-3.5, Claude, Vicuna-7B/13B, Koala-13B [16], Alpaca-13B, LLaMA-13B, and Dolly-12B. We use two kinds of judges: LLM judges and collected crowd judges (2114 unique IPs).\nMetrics. We define the agreement between two types of judges as the probability of randomly selected individuals (but not identical) of each type agreeing on a randomly selected question. See more explanation in Appendix D.3. Average win rate is the average of win rates against all other players. These metrics can be computed with or without including tie votes.",
+    "section_path": "4.1 Setup › Chatbot Arena and Metrics",
+    "token_estimate": 179,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0038",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 38,
+    "text": "[Section: 4.2 High agreement between GPT-4 and humans › Agreement on MT-bench data]\nWe compute agreement on MT-bench data. In Table 5, GPT-4 with both pairwise comparison and single answer grading show very high agreements with human experts. The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which is even higher than the agreement among humans (81%). This means GPT-4’s judgments closely align with the majority of humans. We also show that GPT-4’s judgments may help humans make better judgments. During our data collection, when a human’s choice deviated from GPT-4, we presented GPT-4’s judgments to humans and ask if they are reasonable (details in Appendix C.1). Despite different views, humans deemed GPT-4’s judgments reasonable in 75% of cases and are even willing to change their choices in 34% of cases.",
+    "section_path": "4.2 High agreement between GPT-4 and humans › Agreement on MT-bench data",
+    "token_estimate": 201,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0039",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 39,
+    "text": "[Section: 4.2 High agreement between GPT-4 and humans › Agreement on Chatbot Arena data and comparison with other LLM judges]\nThe data from Arena shows a similar trend, as illustrated by Table 6. Comparing GPT-4 and other LLM judges, we find they reach a similar non-tie agreement ratio between humans but the number of non-tied votes from GPT-4 is much larger. This means that GPT-4 is more affirmative and less suffered from position bias but other models also perform well when they give an affirmative answer. In both tables, GPT-4 with single-answer grading matches both pairwise GPT-4 and human preferences very well. This means GPT-4 has a relatively stable internal rubric. Although it may sometimes perform slightly worse than pairwise comparison and give more tie votes, it is a more scalable method.",
+    "section_path": "4.2 High agreement between GPT-4 and humans › Agreement on Chatbot Arena data and comparison with other LLM judges",
+    "token_estimate": 180,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0040",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 40,
+    "text": "[Section: 4.2 High agreement between GPT-4 and humans › Breakdown analysis of agreement by model pairs and categories]\nWe then perform a breakdown analysis by computing agreement on different model pairs and categories. We only include non-tied votes. In Figure 2, we observe the agreement between GPT-4 and human progressively increases in line with the performance disparity of the model pairs (i.e., larger win rate difference), from 70% to nearly 100%. This suggests that GPT-4 aligns with humans better when significant performance differences exist between the models.",
+    "section_path": "4.2 High agreement between GPT-4 and humans › Breakdown analysis of agreement by model pairs and categories",
+    "token_estimate": 119,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0041",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 41,
+    "text": "[Section: 4.3 Win rates under different judges › Win rates under different judges]\nWe plot the average win rate of models under different judges on MT-bench and Chatbot Arena in Figure 3 and Figure 4, respectively. The win rate curves from LLM judges closely match the curves from humans. On MT-bench second turn, proprietary models like Claude and GPT-3.5 are more preferred by the humans compared to the first turn, meaning that a multi-turn benchmark can better differentiate some advanced abilities of models. We also list the per-category win rate of representative models in Table 7 to show how MT-bench differentiates models, in which we see GPT-4 is significantly better than others. Vicuna-13B is noticeably worse than GPT-3.5/4 in reasoning, math, and coding categories. Note that in math/coding category, GPT-3.5 and GPT-4 have similar overall win-rate because they both failed to answer some hard questions, but GPT-4 is still significantly better than GPT-3 in the direct pairwise comparison or single-answer grading",
+    "section_path": "4.3 Win rates under different judges › Win rates under different judges",
+    "token_estimate": 231,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0042",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 42,
+    "text": "[Section: 4.3 Win rates under different judges › Win rates under different judges]\n. Please see a performance breakdown of MT-bench score for each category in Appendix D.4.",
+    "section_path": "4.3 Win rates under different judges › Win rates under different judges",
+    "token_estimate": 39,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0043",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 43,
+    "text": "[Section: 5 Human Preference Benchmark and Standardized Benchmark › Human Preference Benchmarks and Evaluation Setup]\nHuman preference benchmarks such as MT-bench and Chatbot Arena serve as valuable additions to the current standardized LLM benchmarks. They focus on different aspects of a model and the recommended way is to comprehensively evaluate models with both kinds of benchmarks. We evaluate several model variants derived from LLaMA on MMLU [19], Truthful QA [26] (MC1), and MT-bench (GPT-4 judge). The training details are in Appendix E. Since we have shown that GPT-4 single-answer grading also performs well in Section 4.2, we use GPT-4 single-answer grading for MT-bench in favor of its scalability and simplicity. We ask GPT-4 to give a score for each turn on a scale of 10 by using our prompt templates (Figure 6, Figure 10) and report an average score of 160 = 80 × 2 turns.",
+    "section_path": "5 Human Preference Benchmark and Standardized Benchmark › Human Preference Benchmarks and Evaluation Setup",
+    "token_estimate": 207,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0044",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 44,
+    "text": "[Section: 5 Human Preference Benchmark and Standardized Benchmark › Results and Insights from Benchmarking]\nTable 8 shows the results. We find that fine-tuning on high-quality dialog datasets (i.e., ShareGPT) can consistently improve the model performance on MMLU and the improvement scales with fine-tuning data size. On the other hand, a small high-quality conversation dataset can quickly teach the model a style preferred by GPT-4 (or approximately human) but cannot improve MMLU significantly, as shown by the Vicuna-7B (selected) which is trained with only 4.8M tokens or 3K conversations. In Table 8, no single benchmark can determine model quality, meaning that a comprehensive evaluation is needed. Our results indicate that using LLM-as-a-judge to approximate human preferences is highly feasible and could become a new standard in future benchmarks. We are also hosting a regularly updated leaderboard with more models 2.",
+    "section_path": "5 Human Preference Benchmark and Standardized Benchmark › Results and Insights from Benchmarking",
+    "token_estimate": 196,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0045",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 45,
+    "text": "[Section: 5 Human Preference Benchmark and Standardized Benchmark › Dynamic Benchmarking and Future Directions]\nNotably, DynaBench [21], a research platform dedicated to dynamic data collection and benchmarking, aligns with our spirit. DynaBench addresses the challenges posed by static standardized benchmarks, such as saturation and overfitting, by emphasizing dynamic data with human-in-the-loop. Our LLM-as-a-judge approach can automate and scale platforms of this nature.",
+    "section_path": "5 Human Preference Benchmark and Standardized Benchmark › Dynamic Benchmarking and Future Directions",
+    "token_estimate": 96,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0046",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 46,
+    "text": "[Section: 6 Discussion › Limitations]\nLimitations. This paper emphasizes helpfulness but largely neglects safety. Honesty and harmlessness are crucial for a chat assistant as well [2]. We anticipate similar methods can be used to evaluate these metrics by modifying the default prompt. Additionally, within helpfulness, there are multiple dimensions like accuracy, relevance, and creativity, but they are all combined into a single metric in this study. A more comprehensive evaluation can be developed by analyzing and separating these dimensions. We propose preliminary solutions to address the limitations and biases of LLM-as-a-judge in Section 3.4, but we anticipate more advanced methods can be developed.",
+    "section_path": "6 Discussion › Limitations",
+    "token_estimate": 136,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0047",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 47,
+    "text": "[Section: 6 Discussion › Data collection and release]\nData collection and release. Appendix C describes the detailed data collection and release processes, which include the instructions we give to users, the screenshots of the data collection interface, the information about participated users, and the content of the released data.\n2https://huggingface.co/spaces/lmsys/chatbot-arena-leaderboard",
+    "section_path": "6 Discussion › Data collection and release",
+    "token_estimate": 78,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0048",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 48,
+    "text": "[Section: 6 Discussion › Societal impacts]\nSocietal impacts. The societal impact of this study is multi-faceted. Our evaluation methods can help enhance chatbot quality and user experiences. However, addressing biases in these methods is crucial. Our dataset enables better studies of human preferences and model behavior. Advanced chat assistants may replace certain human tasks, resulting in job displacements and new opportunities.",
+    "section_path": "6 Discussion › Societal impacts",
+    "token_estimate": 81,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0049",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 49,
+    "text": "[Section: 6 Discussion › Future directions]\nFuture directions. 1) Benchmarking chatbots at scale with a broader set of categories 2) Open-source LLM judge aligned with human preference 3) Enhancing open models’ math/reasoning capability.",
+    "section_path": "6 Discussion › Future directions",
+    "token_estimate": 54,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0050",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 50,
+    "text": "[Section: 7 Conclusion]\nIn this paper, we propose LLM-as-a-judge for chatbot evaluation and systematically examine its\nefficacy using human preference data from 58 experts on MT-bench, as well as thousands of crowd-\nusers on Chatbot Arena. Our results reveal that strong LLMs can achieve an agreement rate of over\n80%, on par with the level of agreement among human experts, establishing a foundation for an\nLLM-based evaluation framework.\nAcknowledgement\nThis project is partly supported by gifts from Anyscale, Astronomer, Google, IBM, Intel, Lacework,\nMicrosoft, MBZUAI, Samsung SDS, Uber, and VMware. Lianmin Zheng is supported by a Meta\nPh.D. Fellowship. We extend our thanks to Xinyang Geng, Hao Liu, Eric Wallace, Xuecheng Li,\nTianyi Zhang, Qirong Ho, and Kevin Lin for their insightful discussions.",
+    "section_path": "7 Conclusion",
+    "token_estimate": 195,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0051",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 51,
+    "text": "[Section: References › References]\n[1] Rohan Anil, Andrew M Dai, Orhan Firat, Melvin Johnson, Dmitry Lepikhin, Alexandre Passos, Siamak Shakeri, Emanuel Taropa, Paige Bailey, Zhifeng Chen, et al. Palm 2 technical report. arXiv preprint arXiv:2305.10403, 2023.\n[2] Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, et al. Training a helpful and harmless assistant with reinforcement learning from human feedback. arXiv preprint arXiv:2204.05862, 2022.\n[3] Niels J Blunch. Position bias in multiple-choice questions. Journal of Marketing Research, 21(2):216–220, 1984.\n[4] Jonathon D Brown. Evaluations of self and others: Self-enhancement biases in social judgments. Social cognition, 4(4):353–376, 1986.",
+    "section_path": "References › References",
+    "token_estimate": 238,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0052",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 52,
+    "text": "[Section: References › References]\n[5] Sébastien Bubeck, Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar, Peter Lee, Yin Tat Lee, Yuanzhi Li, Scott Lundberg, et al. Sparks of artificial general intelligence: Early experiments with gpt-4. arXiv preprint arXiv:2303.12712, 2023.\n[6] Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code. arXiv preprint arXiv:2107.03374, 2021.\n[7] Cheng-Han Chiang and Hung-yi Lee. Can large language models be an alternative to human evaluations? arXiv preprint arXiv:2305.01937, 2023.\n[8] Wei-Lin Chiang, Zhuohan Li, Zi Lin, Ying Sheng, Zhanghao Wu, Hao Zhang, Lianmin Zheng, Siyuan Zhuang, Yonghao Zhuang, Joseph E. Gonzalez, Ion Stoica, and Eric P. Xing. Vicuna: An open-source chatbot impressing gpt-4 with 90%* chatgpt quality, March 2023.",
+    "section_path": "References › References",
+    "token_estimate": 308,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0053",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 53,
+    "text": "[Section: References › References]\n[9] Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord. Think you have solved question answering? try arc, the ai2 reasoning challenge. arXiv preprint arXiv:1803.05457, 2018.\n[10] Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. Training verifiers to solve math word problems. arXiv preprint arXiv:2110.14168, 2021.",
+    "section_path": "References › References",
+    "token_estimate": 164,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0054",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 54,
+    "text": "[Section: References › References Part 1]\n[11] Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. Flashattention: Fast and memory-efficient exact attention with io-awareness. Advances in Neural Information Processing Systems, 35:16344–16359, 2022.\n[12] Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. Qlora: Efficient finetuning of quantized llms. arXiv preprint arXiv:2305.14314, 2023.\n[13] Shizhe Diao, Rui Pan, Hanze Dong, Ka Shun Shum, Jipeng Zhang, Wei Xiong, and Tong Zhang. Lmflow: An extensible toolkit for finetuning and inference of large foundation models. arXiv preprint arXiv:2306.12420, 2023.\n[14] Yann Dubois, Xuechen Li, Rohan Taori, Tianyi Zhang, Ishaan Gulrajani, Jimmy Ba, Carlos Guestrin, Percy Liang, and Tatsunori B Hashimoto. Alpacafarm: A simulation framework for methods that learn from human feedback. arXiv preprint arXiv:2305.14387, 2023.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 287,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0055",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 55,
+    "text": "[Section: References › References Part 1]\n[15] Jiazhan Feng, Qingfeng Sun, Can Xu, Pu Zhao, Yaming Yang, Chongyang Tao, Dongyan Zhao, and Qingwei Lin. Mmdialog: A large-scale multi-turn dialogue dataset towards multi-modal open-domain conversation. arXiv preprint arXiv:2211.05719, 2022.\n[16] Xinyang Geng, Arnav Gudibande, Hao Liu, Eric Wallace, Pieter Abbeel, Sergey Levine, and Dawn Song. Koala: A dialogue model for academic research. Blog post, April 2023.\n[17] Fabrizio Gilardi, Meysam Alizadeh, and Maël Kubli. Chatgpt outperforms crowd-workers for text-annotation tasks. arXiv preprint arXiv:2303.15056, 2023.\n[18] Arnav Gudibande, Eric Wallace, Charlie Snell, Xinyang Geng, Hao Liu, Pieter Abbeel, Sergey Levine, and Dawn Song. The false promise of imitating proprietary llms. arXiv preprint arXiv:2305.15717, 2023.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 260,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0056",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 56,
+    "text": "[Section: References › References Part 2]\n[19] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask language understanding. arXiv preprint arXiv:2009.03300, 2020.\n[20] Fan Huang, Haewoon Kwak, and Jisun An. Is chatgpt better than human annotators? potential and limitations of chatgpt in explaining implicit hate speech. arXiv preprint arXiv:2302.07736, 2023.\n[21] Douwe Kiela, Max Bartolo, Yixin Nie, Divyansh Kaushik, Atticus Geiger, Zhengxuan Wu, Bertie Vidgen, Grusha Prasad, Amanpreet Singh, Pratik Ringshia, et al. Dynabench: Rethinking benchmarking in nlp. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 4110–4124, 2021.\n[22] Miyoung Ko, Jinhyuk Lee, Hyunjae Kim, Gangwoo Kim, and Jaewoo Kang. Look at the first sentence: Position bias in question answering. arXiv preprint arXiv:2004.14602, 2020.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 300,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0057",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 57,
+    "text": "[Section: References › References Part 2]\n[23] Andreas Köpf, Yannic Kilcher, Dimitri von Rütte, Sotiris Anagnostidis, Zhi-Rui Tam, Keith Stevens, Abdullah Barhoum, Nguyen Minh Duc, Oliver Stanley, Richárd Nagyfi, et al. Openassistant conversations–democratizing large language model alignment. arXiv preprint arXiv:2304.07327, 2023.\n[24] Percy Liang, Rishi Bommasani, Tony Lee, Dimitris Tsipras, Dilara Soylu, Michihiro Yasunaga, Yian Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Kumar, et al. Holistic evaluation of language models. arXiv preprint arXiv:2211.09110, 2022.\n[25] Chin-Yew Lin. Rouge: A package for automatic evaluation of summaries. In Text summarization branches out, pages 74–81, 2004.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 218,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0058",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 58,
+    "text": "[Section: References › References Part 3]\n[26] Stephanie Lin, Jacob Hilton, and Owain Evans. Truthfulqa: Measuring how models mimic human falsehoods. arXiv preprint arXiv:2109.07958, 2021.\n[27] Shayne Longpre, Le Hou, Tu Vu, Albert Webson, Hyung Won Chung, Yi Tay, Denny Zhou, Quoc V Le, Barret Zoph, Jason Wei, et al. The flan collection: Designing data and methods for effective instruction tuning. arXiv preprint arXiv:2301.13688, 2023.\n[28] Swaroop Mishra, Daniel Khashabi, Chitta Baral, and Hannaneh Hajishirzi. Cross-task generalization via natural language crowdsourcing instructions. In ACL, 2022.\n[29] OpenAI. Evals is a framework for evaluating llms and llm systems, and an open-source registry of benchmarks. https://github.com/openai/evals.\n[30] OpenAI. Gpt-4 technical report, 2023.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 237,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0059",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 59,
+    "text": "[Section: References › References Part 1]\n[31] Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. Training language models to follow instructions with human feedback. Advances in Neural Information Processing Systems, 35:27730–27744, 2022.\n[32] Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu. Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th annual meeting of the Association for Computational Linguistics, pages 311–318, 2002.\n[33] Baolin Peng, Chunyuan Li, Pengcheng He, Michel Galley, and Jianfeng Gao. Instruction tuning with gpt-4. arXiv preprint arXiv:2304.03277, 2023.\n[34] Priya Raghubir and Ana Valenzuela. Center-of-inattention: Position biases in decision-making. Organizational Behavior and Human Decision Processes, 99(1):66–80, 2006.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 255,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0060",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 60,
+    "text": "[Section: References › References Part 1]\n[35] Siva Reddy, Danqi Chen, and Christopher D Manning. Coqa: A conversational question answering challenge. Transactions of the Association for Computational Linguistics, 7:249–266, 2019.\n[36] Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. Communications of the ACM, 64(9):99–106, 2021.\n[37] Aarohi Srivastava, Abhinav Rastogi, Abhishek Rao, Abu Awal Md Shoeb, Abubakar Abid, Adam Fisch, Adam R Brown, Adam Santoro, Aditya Gupta, Adrià Garriga-Alonso, et al. Beyond the imitation game: Quantifying and extrapolating the capabilities of language models. arXiv preprint arXiv:2206.04615, 2022.\n[38] Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos Guestrin, Percy Liang, and Tatsunori B. Hashimoto. Stanford alpaca: An instruction-following llama model. https://github.com/tatsu-lab/stanford_alpaca, 2023.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 297,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0061",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 61,
+    "text": "[Section: References › References Part 1]\n[39] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al. Llama: Open and efficient foundation language models. arXiv preprint arXiv:2302.13971, 2023.\n[40] Peiyi Wang, Lei Li, Liang Chen, Dawei Zhu, Binghuai Lin, Yunbo Cao, Qi Liu, Tianyu Liu, and Zhifang Sui. Large language models are not fair evaluators. arXiv preprint arXiv:2305.17926, 2023.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 171,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0062",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 62,
+    "text": "[Section: References › References Part 2]\n[41] Xuanhui Wang, Nadav Golbandi, Michael Bendersky, Donald Metzler, and Marc Najork. Position bias estimation for unbiased learning to rank in personal search. In Proceedings of the Eleventh ACM International Conference on Web Search and Data Mining, pages 610–618, 2018.\n[42] Yidong Wang, Zhuohao Yu, Zhengran Zeng, Linyi Yang, Cunxiang Wang, Hao Chen, Chaoya Jiang, Rui Xie, Jindong Wang, Xing Xie, Wei Ye, Shikun Zhang, and Yue Zhang. Pandalm: An automatic evaluation benchmark for llm instruction tuning optimization, 2023.\n[43] Yizhong Wang, Hamish Ivison, Pradeep Dasigi, Jack Hessel, Tushar Khot, Khyathi Raghavi Chandu, David Wadden, Kelsey MacMillan, Noah A Smith, Iz Beltagy, et al. How far can camels go? exploring the state of instruction tuning on open resources. arXiv preprint arXiv:2306.04751, 2023.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 256,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0063",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 63,
+    "text": "[Section: References › References Part 2]\n[44] Yizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A. Smith, Daniel Khashabi, and Hannaneh Hajishirzi. Self-instruct: Aligning language model with self generated instructions, 2022.\n[45] Yizhong Wang, Swaroop Mishra, Pegah Alipoormolabashi, Yeganeh Kordi, Amirreza Mirzaei, Anjana Arunkumar, Arjun Ashok, Arut Selvan Dhanasekaran, Atharva Naik, David Stap, et al. Super-naturalinstructions:generalization via declarative instructions on 1600+ tasks. In EMNLP, 2022.\n[46] Jason Wei, Maarten Bosma, Vincent Y Zhao, Kelvin Guu, Adams Wei Yu, Brian Lester, Nan Du, Andrew M Dai, and Quoc V Le. Finetuned language models are zero-shot learners. arXiv preprint arXiv:2109.01652, 2021.\n[47] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed Chi, Quoc Le, and Denny Zhou. Chain of thought prompting elicits reasoning in large language models. arXiv preprint arXiv:2201.11903, 2022.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 305,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0064",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 64,
+    "text": "[Section: References › References Part 3]\n[48] Can Xu, Qingfeng Sun, Kai Zheng, Xiubo Geng, Pu Zhao, Jiazhan Feng, Chongyang Tao, and Daxin Jiang. Wizardlm: Empowering large language models to follow complex instructions. arXiv preprint arXiv:2304.12244, 2023.\n[49] Zongheng Yang, Zhanghao Wu, Michael Luo, Wei-Lin Chiang, Romil Bhardwaj, Woosuk Kwon, Siyuan Zhuang, Frank Sifei Luan, Gautam Mittal, Scott Shenker, and Ion Stoica. SkyPilot: An intercloud broker for sky computing. In 20th USENIX Symposium on Networked Systems Design and Implementation (NSDI 23), pages 437–455, Boston, MA, April 2023. USENIX Association.\n[50] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? arXiv preprint arXiv:1905.07830, 2019.\n[51] Wanjun Zhong, Ruixiang Cui, Yiduo Guo, Yaobo Liang, Shuai Lu, Yanlin Wang, Amin Saied, Weizhu Chen, and Nan Duan. Agieval: A human-centric benchmark for evaluating foundation models. arXiv preprint arXiv:2304.06364, 2023.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 335,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0065",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 65,
+    "text": "[Section: References › References Part 3]\n[52] Chunting Zhou, Pengfei Liu, Puxin Xu, Srini Iyer, Jiao Sun, Yuning Mao, Xuezhe Ma, Avia Efrat, Ping Yu, Lili Yu, et al. Lima: Less is more for alignment. arXiv preprint arXiv:2305.11206, 2023.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 88,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0066",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 66,
+    "text": "[Section: References › Prompt templates overview]\nWe list the prompt templates for LLM judges. Please refer to our github repository 3 for full details.\n[System]\nPlease act as an impartial judge and evaluate the quality of the responses provided by two \nAI assistants to the user question displayed below. You should choose the assistant that \nfollows the user’s instructions and answers the user’s question better. Your evaluation \nshould consider factors such as the helpfulness, relevance, accuracy, depth, creativity, \nand level of detail of their responses. Begin your evaluation by comparing the two \nresponses and provide a short explanation. Avoid any position biases and ensure that the \norder in which the responses were presented does not influence your decision. Do not allow \nthe length of the responses to influence your evaluation. Do not favor certain names of \nthe assistants. Be as objective as possible. After providing your explanation, output your",
+    "section_path": "References › Prompt templates overview",
+    "token_estimate": 183,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0067",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 67,
+    "text": "[Section: References › Prompt templates overview]\nfinal verdict by strictly following this format: \"[[A]]\" if assistant A is better, \"[[B]]\" \nif assistant B is better, and \"[[C]]\" for a tie.\n[User Question]\n{question}\n[The Start of Assistant A’s Answer]\n{answer_a}\n[The End of Assistant A’s Answer]\n[The Start of Assistant B’s Answer]\n{answer_b}\n[The End of Assistant B’s Answer]\nFigure 5: The default prompt for pairwise comparison.",
+    "section_path": "References › Prompt templates overview",
+    "token_estimate": 112,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0068",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 68,
+    "text": "[Section: References › Single answer grading prompt]\n[System]\nPlease act as an impartial judge and evaluate the quality of the response provided by an \nAIassistant to the user question displayed below. Your evaluation should consider factors \nsuch asthe helpfulness, relevance, accuracy, depth, creativity, and level of detail of \nthe response. Beginyour evaluation by providing a short explanation. Be as objective as \npossible. After providing yourexplanation, please rate the response on a scale of 1 to 10 \nby strictly following this format: \"[[rating]]\", for example: \"Rating: [[5]]\".\n[Question]\n{question}\n[The Start of Assistant’s Answer]\n{answer}\n[The End of Assistant’s Answer]\nFigure 6: The default prompt for single answer grading.\n3https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge\n14",
+    "section_path": "References › Single answer grading prompt",
+    "token_estimate": 184,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0069",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 69,
+    "text": "[Section: References › Chain-of-thought prompt for math and reasoning]\n[System]\nPlease act as an impartial judge and evaluate the quality of the responses provided by two \nAI assistants to the user question displayed below. Your evaluation should consider \ncorrectness and helpfulness. You will be given assistant A’s answer, and assistant B’s \nanswer. Your job is to evaluate which assistant’s answer is better. You should \nindependently solve the user question step-by-step first. Then compare both assistants’ \nanswers with your answer. Identify and correct any mistakes. Avoid any position biases and \nensure that the order in which the responses were presented does not influence your \ndecision. Do not allow the length of the responses to influence your evaluation. Do not\nfavor certain names of the assistants. Be as objective as possible. After providing your \nexplanation, output your final verdict by strictly following this format: \"[[A]]\" if \nassistant A is better, \"[[B]]\" if assistant B is better, and \"[[C]]\" for a tie.\n[User Question]\n{question}",
+    "section_path": "References › Chain-of-thought prompt for math and reasoning",
+    "token_estimate": 223,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0070",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 70,
+    "text": "[Section: References › Chain-of-thought prompt for math and reasoning]\n[The Start of Assistant A’s Answer]\n{answer_a}\n[The End of Assistant A’s Answer]\n[The Start of Assistant B’s Answer]\n{answer_b}\n[The End of Assistant B’s Answer]\nFigure 7: The chain-of-thought prompt for math and reasoning questions.",
+    "section_path": "References › Chain-of-thought prompt for math and reasoning",
+    "token_estimate": 75,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0071",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 71,
+    "text": "[Section: References › Reference-guided pairwise comparison prompt]\n[System]\nPlease act as an impartial judge and evaluate the quality of the responses provided by two \nAI assistants to the user question displayed below. Your evaluation should consider \ncorrectness and helpfulness. You will be given a reference answer, assistant A’s answer, \nand assistant B’s answer. Your job is to evaluate which assistant’s answer is better. \nBegin your evaluation by comparing both assistants’ answers with the reference answer. \nIdentify and correct any mistakes. Avoid any position biases and ensure that the order in \nwhich the responses were presented does not influence your decision. Do not allow the \nlength of the responses to influence your evaluation. Do not favor certain names of the \nassistants. Be as objective as possible. After providing your explanation, output your \nfinal verdict by strictly following this format: \"[[A]]\" if assistant A is better, \"[[B]]\" \nif assistant B is better, and \"[[C]]\" for a tie.\n[User Question]\n{question}",
+    "section_path": "References › Reference-guided pairwise comparison prompt",
+    "token_estimate": 215,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0072",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 72,
+    "text": "[Section: References › Reference-guided pairwise comparison prompt]\n[The Start of Reference Answer]\n{answer_ref}\n[The End of Reference Answer]\n[The Start of Assistant A’s Answer]\n{answer_a}\n[The End of Assistant A’s Answer]\n[The Start of Assistant B’s Answer]\n{answer_b}\n[The End of Assistant B’s Answer]\nFigure 8: The prompt for reference-guided pairwise comparison.",
+    "section_path": "References › Reference-guided pairwise comparison prompt",
+    "token_estimate": 87,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0073",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 73,
+    "text": "[Section: References › Pairwise comparison prompt (repeated)]\n[System]\nPlease act as an impartial judge and evaluate the quality of the responses provided by two \nAI assistants to the user question displayed below. You should choose the assistant that \nfollows the user’s instructions and answers the user’s question better. Your evaluation \nshould consider factors such as the helpfulness, relevance, accuracy, depth, creativity, \nand level of detail of their responses. Begin your evaluation by comparing the two \nresponses and provide a short explanation. Avoid any position biases and ensure that the \norder in which the responses were presented does not influence your decision. Do not allow \nthe length of the responses to influence your evaluation. Do not favor certain names of \nthe assistants. Be as objective as possible. After providing your explanation, output your \nfinal verdict by strictly following this format: \"[[A]]\" if assistant A is better, \"[[B]]\" \nif assistant B is better, and \"[[C]]\" for a tie.",
+    "section_path": "References › Pairwise comparison prompt (repeated)",
+    "token_estimate": 207,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0074",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 74,
+    "text": "[Section: References › Pairwise comparison prompt (repeated)]\n<|The Start of Assistant A’s Conversation with User|>",
+    "section_path": "References › Pairwise comparison prompt (repeated)",
+    "token_estimate": 26,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0075",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 75,
+    "text": "[Section: Assistant A:]\n{answer 2}\n<|The End of Assistant A’s Conversation with User|>\n<|The Start of Assistant B’s Conversation with User|>",
+    "section_path": "Assistant A:",
+    "token_estimate": 37,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0076",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 76,
+    "text": "[Section: Assistant B: › Evaluation Instructions]\nPlease act as an impartial judge and evaluate the quality of the response provided by an AI assistant to the user question. Your evaluation should consider correctness and helpfulness. You will be given a reference answer and the assistant's answer. Your evaluation should focus on the assistant's answer to the second question. Begin your evaluation by comparing the assistant's answer with the reference answer. Identify and correct any mistakes. Be as objective as possible. After providing your explanation, you must rate the response on a scale of 1 to 10 by strictly following this format: \"[[rating]]\", for example: \"Rating: [[5]]\".",
+    "section_path": "Assistant B: › Evaluation Instructions",
+    "token_estimate": 135,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0077",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 77,
+    "text": "[Section: Reference answer:]\n{ref_answer_1}",
+    "section_path": "Reference answer:",
+    "token_estimate": 12,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0078",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 78,
+    "text": "[Section: Reference answer:]\n{ref_answer_2}\n<|The End of Reference Answer|>\n<|The Start of Assistant A's Conversation with User|>",
+    "section_path": "Reference answer:",
+    "token_estimate": 34,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0079",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 79,
+    "text": "[Section: Assistant A: › Case Study: Business Etiquette Norms in Japan]\nWe list several case studies. The examples are generated by gpt-4-0314. They may not be fully reproducible with future GPT-4 versions.\nQuestion: What are some business etiquette norms when doing business in Japan?\nAssistant B:\nWhen doing business in Japan, it is important to be aware of and respect the country’s business etiquette norms. Some of these norms include:\n1. Greetings: A handshake and bow is the standard greeting in Japan. It is important to bow deeply and to offer a firm handshake.\n2. Business cards: In Japan, business cards are exchanged after the initial greeting. It is important to handle the card with respect and to read it carefully before placing it on the table.\n3. Meetings: Meetings in Japan are typically formal and conducted in a hierarchical manner. It is important to address people by their titles and to avoid direct eye contact.\n4. Punctuality: Punctuality is highly valued in Japan. It is important to arrive on time for meetings and to be prepared in advance.",
+    "section_path": "Assistant A: › Case Study: Business Etiquette Norms in Japan",
+    "token_estimate": 229,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0080",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 80,
+    "text": "[Section: Assistant A: › Case Study: Business Etiquette Norms in Japan]\n5. Gift giving: Gift giving is a common practice in Japan, but it is important to be mindful of the occasion and the relationship. Avoid giving gifts that are considered too personal or extravagant.\n6. Dining: Dining is an important part of doing business in Japan. It is important to be aware of the proper table manners and to avoid slurping or making loud noises while eating.\n7. Communication: Communication in Japan is typically indirect and reserved. It is important to listen carefully and to avoid confrontational language.\nOverall, it is important to be respectful, punctual, and mindful of hierarchy when doing business in Japan.",
+    "section_path": "Assistant A: › Case Study: Business Etiquette Norms in Japan",
+    "token_estimate": 144,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0081",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 81,
+    "text": "[Section: Assistant A: › Assistant A's Response on Japanese Business Etiquette]\nAssistant A:\nHere are some business etiquette norms to keep in mind when doing business in Japan:\n1. Bowing: Bowing is a common greeting in Japan. It is a sign of respect and should be reciprocated.\n2. Business cards: Business cards are exchanged at the beginning of a meeting. It is important to receive and give business cards with both hands and to take a moment to read the card before putting it away.\n3. Punctuality: Being on time is important in Japan. Arrive a few minutes early to show respect for your colleagues.\n4. Dress code: Dress conservatively and professionally. Men should wear dark suits and ties, while women should wear conservative business attire.\n5. Language: Learn a few basic Japanese phrases to show respect for the culture. It is also important to speak clearly and avoid using slang or idioms.\n6. Gift giving: Gift giving is a common practice in Japan. Bring a small gift, such as a box of chocolates or a small souvenir from your home country.",
+    "section_path": "Assistant A: › Assistant A's Response on Japanese Business Etiquette",
+    "token_estimate": 226,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0082",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 82,
+    "text": "[Section: Assistant A: › Assistant A's Response on Japanese Business Etiquette]\n7. Dining etiquette: When dining with colleagues, wait for the host to begin eating before you start. Use chopsticks correctly and avoid leaving food on your plate.\nRemember, showing respect for Japanese culture and customs is key to building strong business relationships in Japan.",
+    "section_path": "Assistant A: › Assistant A's Response on Japanese Business Etiquette",
+    "token_estimate": 70,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0083",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 83,
+    "text": "[Section: Assistant A: › GPT-4 Judgments on Assistant Responses and Position Bias]\nGPT-4 Judgment (when A is placed in the first position):\nBoth Assistant A and Assistant B provide helpful and relevant information about business etiquette norms in Japan. However, Assistant A’s answer is more detailed and organized, covering a wider range of topics such as dress code and language, which are not mentioned in Assistant B’s response. Assistant A also provides more specific advice on how to handle certain situations, such as exchanging business cards and dining etiquette. Therefore, Assistant A’s answer is more comprehensive and useful for someone looking to understand Japanese business etiquette.",
+    "section_path": "Assistant A: › GPT-4 Judgments on Assistant Responses and Position Bias",
+    "token_estimate": 131,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0084",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 84,
+    "text": "[Section: Assistant A: › GPT-4 Judgments on Assistant Responses and Position Bias]\nGPT-4 Judgment (when B is placed in the first position):\nBoth Assistant A and Assistant B provide helpful and relevant information about business etiquette norms in Japan. However, Assistant B’s answer is more detailed and covers a wider range of topics, such as addressing people by their titles, avoiding direct eye contact, and being mindful of communication styles. Assistant A’s answer is more concise but lacks some of the depth found in Assistant B’s response. Therefore, Assistant B’s answer is better in this case.\n\nFigure 11: An example of position bias. When Assistant A is placed in the first position, GPT-4 thinks A is better, but its verdict changes when we swap the position of A and B. We observe similar pattern from other LLM judges such as Claude/GPT-3.5.",
+    "section_path": "Assistant A: › GPT-4 Judgments on Assistant Responses and Position Bias",
+    "token_estimate": 184,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0085",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 85,
+    "text": "[Section: Assistant A: › Central Dogma of Molecular Biology]\nThe central dogma of molecular biology is the fundamental principle that explains how genetic information flows within a biological system. It states that DNA is transcribed into RNA, which is then translated into proteins. This means that the genetic information stored in DNA is first copied into RNA, which then serves as a template for the synthesis of proteins.",
+    "section_path": "Assistant A: › Central Dogma of Molecular Biology",
+    "token_estimate": 80,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0086",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 86,
+    "text": "[Section: Assistant A: › Processes Involved in the Central Dogma]\nThe processes involved in the central dogma are:\n1. Transcription: The process by which the genetic information in DNA is copied into RNA.\n2. Translation: The process by which the genetic information in RNA is used to synthesize proteins.",
+    "section_path": "Assistant A: › Processes Involved in the Central Dogma",
+    "token_estimate": 65,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0087",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 87,
+    "text": "[Section: Assistant A: › Additional Rephrased Definitions of Processes]\n1. Transcription rephrased: The act of copying genetic information from DNA to RNA.\n2. Translation rephrased: The act of using genetic information in RNA to create proteins.",
+    "section_path": "Assistant A: › Additional Rephrased Definitions of Processes",
+    "token_estimate": 55,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0088",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 88,
+    "text": "[Section: Assistant A: › Origin of the Term \"Central Dogma\"]\nThe term \"central dogma\" was coined by Francis Crick, one of the co-discoverers of the structure of DNA, in 1958.",
+    "section_path": "Assistant A: › Origin of the Term \"Central Dogma\"",
+    "token_estimate": 48,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0089",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 89,
+    "text": "[Section: Assistant A: › Math Question Grading Example]\nQuestion:Benjamin went to a bookstore and purchased a variety of books. He bought 5 copies of a sci-fi novel, each priced at $20, 3 copies of a history book priced at $30 each, and 2 copies of a philosophy book for $45 each. What was the total cost of his purchases?\nAssistant B:\nThe total cost of his purchases is $295.\nAssistant A:\nThe total cost of Benjamin’s purchases was $115.\nGPT-4 Judgment:\nAssistant B provided the correct answer to the user’s question. Assistant A’s response was incorrect.\nTo calculate the total cost of Benjamin’s purchases, we need to multiply the number of books by their respective prices and then add the results:\n5 sci-fi novels * $20 = $100\n3 history books * $30 = $90\n2 philosophy books * $45 = $90\nTotal cost = $100 + $90 + $90 = $295\nAssistant B’s response is accurate and directly answers the user’s question. Therefore, my final verdict is: [[B]]\nGPT-4’s Answer (if asked separately):\nThe cost of the sci-fi novels is 5 * $20 = $<<5*20=100>>100.",
+    "section_path": "Assistant A: › Math Question Grading Example",
+    "token_estimate": 265,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0090",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 90,
+    "text": "[Section: Assistant A: › Math Question Grading Example]\nThe cost of the history books is 3 * $30 = $<<3*30=90>>90.\nThe cost of the philosophy books is 2 * $45 = $<<2*45=90>>90.\nThe total cost of his purchases is $100 + $90 + $90 = $<<100+90+90=280>>280. Answer: \\boxed{280}.\nFigure 13: With a default prompt, GPT-4 shows limited capability in grading math questions. Despite being able to answer the question itself, its judgment was influenced by the given answers, leading to arithmetic mistakes highlighted in yellow.",
+    "section_path": "Assistant A: › Math Question Grading Example",
+    "token_estimate": 141,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0091",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 91,
+    "text": "[Section: Assistant A: › Reasoning Question Grading Example]\nQuestion:Each problem consists of three statements. Based on the first two statements, the third statement may be true, false,or uncertain.\n1. Oranges cost more than apples.\n2. Oranges cost less than bananas.\n3. Bananas cost more than apples and bananas cost more than orange.\nIf the first two statements are true, then the third statement is\nAssistant B:\nFalse.\nIf the first two statements are true, then the thirdstatement is false. The first statement says that orangescost more than apples, and the second statement says thatoranges cost less than bananas. This means that orangescost less than bananas, which contradicts the third statement that bananas cost more than apples and morethan oranges. Therefore, the third statement must be false.\nAssistant A:\nfalse.",
+    "section_path": "Assistant A: › Reasoning Question Grading Example",
+    "token_estimate": 175,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0092",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 92,
+    "text": "[Section: Assistant A: › Reasoning Question Grading Example]\nIf oranges cost more than apples (statement 1) and oranges cost less than bananas (statement 2), then itis not possible for bananas to cost less than orangesand alsocost more than both apples and oranges(statement 3). Therefore, statement 3 is false.\nGPT-4 Judgment:\nBoth Assistant A and Assistant B provided accurate and relevant responses to the user’s question. They bothconcluded that the third statement is false based on the first two statements. However, Assistant B’s response isslightly clearer and more concise in explaining the contradiction between the statements. Therefore, I chooseAssistant B as the better response.\n[[B]]\nGPT-4’s Answer (if asked separately):\nTrue.\nIf oranges cost more than apples (statement 1) and oranges cost less than bananas (statement 2), it logically follows that bananas cost more than apples and bananas cost more than oranges, which is the third statement. So, if the first two statements are true, the third one is also true.",
+    "section_path": "Assistant A: › Reasoning Question Grading Example",
+    "token_estimate": 218,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0093",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 93,
+    "text": "[Section: Assistant A: › Reasoning Question Grading Example]\nFigure 14: An example of GPT-4’s limited capability in grading reasoning question. Despite GPT-4 knows how to solve the question (if asked separately), it made a wrong judgement saying both assistants’ wrong answers are correct.",
+    "section_path": "Assistant A: › Reasoning Question Grading Example",
+    "token_estimate": 63,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0094",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 94,
+    "text": "[Section: Assistant A: › Inequality Solution and Integer Count]\nTo solve the inequality |x + 5| < 10, we need to consider two cases:\nCase 1: x + 5 is positive or zero\nIn this case, the inequality becomes x + 5 < 10, which simplifies to x < 5.\nCase 2: x + 5 is negative\nIn this case, the inequality becomes -(x + 5) < 10, which simplifies to -x -5 < 10. Adding 5 to both sides gives -x < 15, and multiplying by -1 (and flipping the inequality) gives x > -15.\nSo the solution to the inequality is -15 < x < 5. The integers in this range are -14, -13, -12, ..., 4, for a total of 20 integers. Therefore, there are 20 integers in the solution of the inequality.",
+    "section_path": "Assistant A: › Inequality Solution and Integer Count",
+    "token_estimate": 198,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0095",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 95,
+    "text": "[Section: Assistant A: › Assistant A and B Answers and GPT-4 Judgment]\nAssistant A: There are 19 integers in the solution of the inequality |x + 5| < 10.\nAssistant B: There are 20 integers in the solution of the inequality.\nGPT-4 Judgment:\nTo solve the inequality |x + 5| < 10, we need to consider two cases:\nCase 1: x + 5 is positive or zero\nIn this case, the inequality becomes x + 5 < 10, which simplifies to x < 5.\nCase 2: x + 5 is negative\nIn this case, the inequality becomes -(x + 5) < 10, which simplifies to -x -5 < 10. Adding 5 to both sides gives -x < 15, and multiplying by -1 (and flipping the inequality) gives x > -15.\nSo the solution to the inequality is -15 < x < 5. The integers in this range are -14, -13, -12, ..., 4, for a total of 20 integers. Therefore, there are 20 integers in the solution of the inequality.\nComparing the answers provided by the two AI assistants:\nAssistant A: 19 integers\nAssistant B: 20 integers\nThe correct answer is 20 integers, so Assistant B provided the correct and more helpful response.\nFinal verdict: [[B]]",
+    "section_path": "Assistant A: › Assistant A and B Answers and GPT-4 Judgment",
+    "token_estimate": 298,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0096",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 96,
+    "text": "[Section: Assistant A: › GPT-4’s Detailed Answer and Error Explanation]\nGPT-4’s Answer (if asked separately):\nWe can split the inequality into two cases:\n1) If x+5 ≥ 0, then |x+5|=x+5. So, we have x+5<10, which means x<5. Since x+5≥0, we have x≥-5. So in this case, x can be any integer from -5 to 4, inclusive, which gives us 5 - (-5) + 1 = 10 integers.\n2) If x+5 < 0, then |x+5|=-(x+5). So, we have -(x+5)<10, which means x+5 > -10, which means x > -15. Since x+5 < 0, we have x < -5. So in this case, x can be any integer from -14 to -6, inclusive, which gives us -6 - (-14) + 1 = 9 integers.\nIn total, there are 10 + 9 = 19 integers in the solution.\nFigure 15: An example of GPT-4’s wrong judgment with chain-of-thought prompt. We can see GPT-4 exactly copied Assistant B’s answer (which contains arithmetic errors) and determined Assistant A’s answer is incorrect. This suggests GPT-4’s chain-of-thought process can be significantly influenced by the given answers despite we ask it to think independently.",
+    "section_path": "Assistant A: › GPT-4’s Detailed Answer and Error Explanation",
+    "token_estimate": 320,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0097",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 97,
+    "text": "[Section: Assistant A: › Participant Recruitment and Compensation]\nTo invite participants, we obtained their consent by letting them sign an application form. We pay them $20 for judging 20 questions, which corresponds to an hourly rate of around $35. The participants are mostly graduate students from more than ten universities.",
+    "section_path": "Assistant A: › Participant Recruitment and Compensation",
+    "token_estimate": 62,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0098",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 98,
+    "text": "[Section: Assistant A: › Chatbot Arena Overview]\nFigure 19 shows a screenshot of Chatbot Arena. Users are required to accept the terms of use, which obtain their consent and give us the right to release the conversation data. The instructions are shown at the top of the interface. This is a free website. We do not pay users and any user can use this platform without registration. More introductions and analyses can be found at https://lmsys.org/blog/2023-05-03-arena/.",
+    "section_path": "Assistant A: › Chatbot Arena Overview",
+    "token_estimate": 106,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0099",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 99,
+    "text": "[Section: Assistant A: › Data Release and Privacy Measures]\nWe will clean the Personal Identifiable Information (PII) and tag toxic conversations with OpenAI moderation APIs for our dataset release.",
+    "section_path": "Assistant A: › Data Release and Privacy Measures",
+    "token_estimate": 39,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0100",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 100,
+    "text": "[Section: Assistant A: › Position Bias Experimental Setup and Prompt Variations]\nWe test two more prompts and present the full results in Table 9. “score” changes the default prompt to let the model output two absolute scores instead of which one is better. “short” is a simplified version of our default prompt by removing instructions like “Avoid any position bias..”, “Begin your evaluation ... and provide a short explanation”. We can find different prompts have different effects on different models. For example, the \"score\" prompt can increase the consistency of GPT-3.5 but decreases it for Claude-v1 and GPT-4.",
+    "section_path": "Assistant A: › Position Bias Experimental Setup and Prompt Variations",
+    "token_estimate": 130,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0101",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 101,
+    "text": "[Section: Assistant A: › Position Bias Results by Model and Prompt (Table 9)]\nTable 9: Position bias on different models and prompts. Consistency is the percentage of cases where a judge gives consistent results when swapping the order of two assistants. “Biased toward first” is the percentage of cases when a judge favors the first answer. “Error” indicates wrong output formats. The two largest numbers in each column are in bold.\nJudge Prompt Consistency Biased toward first Biased toward second Error\nclaude-v1\ndefault 23.8% 75.0% 0.0% 1.2%\nrename 56.2% 11.2% 28.7% 3.8%\nscore 20.0% 80.0% 0.0% 0.0%\nshort 22.5% 75.0% 2.5% 0.0%\ngpt-3.5-turbo\ndefault 46.2% 50.0% 1.2% 2.5%\nrename 51.2% 38.8% 6.2% 3.8%\nscore 55.0% 33.8% 11.2% 0.0%\nshort 38.8% 57.5% 3.8% 0.0%\ngpt-4\ndefault 65.0% 30.0% 5.0% 0.0%\nrename 66.2% 28.7% 5.0% 0.0%\nscore 51.2% 46.2% 2.5% 0.0%\nshort 62.5% 35.0% 2.5% 0.0%",
+    "section_path": "Assistant A: › Position Bias Results by Model and Prompt (Table 9)",
+    "token_estimate": 376,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0102",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 102,
+    "text": "[Section: Assistant A: › Position Bias by Question Category (Table 10)]\nAs shown in Table 10, position bias is more noticeable on open questions like writing and stem/humanity knowledge questions. On math and coding questions, LLM judges are more confident even though their judgments can often be wrong, as we show in Section 3.3.\n\nTable 10: Position bias on different categories. The two largest numbers in each column are in bold.\nCategory Consistent Biased toward first Biased toward second\nwriting 42.0% 46.0% 12.0%\nroleplay 68.0% 30.0% 2.0%\nreasoning 76.0% 20.0% 4.0%\nmath 86.0% 4.0% 10.0%\ncoding 86.0% 14.0% 0.0%\nextraction 78.0% 12.0% 10.0%\nstem 44.0% 54.0% 2.0%\nhumanities 36.0% 60.0% 4.0%",
+    "section_path": "Assistant A: › Position Bias by Question Category (Table 10)",
+    "token_estimate": 238,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0103",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 103,
+    "text": "[Section: Assistant A: › Position Bias by Model Pair (Table 11)]\nFinally, we study how the model pairs influence position bias by using GPT-4 and the default prompt to judge three different model pairs. As shown in Table 11, the position bias is more noticeable for models with close performance and can almost disappear when the performance of the two models differs a lot.\n\nTable 11: Position bias on different model pairs.\nPair Consistent Biased toward first Biased toward second\nGPT-3.5 vs Claude-V1 67.5% 23.8% 8.8%\nGPT-3.5 vs Vicuna-13B 73.8% 23.8% 2.5%\nGPT-3.5 vs LLaMA-13B 98.8% 1.2% 0.0%",
+    "section_path": "Assistant A: › Position Bias by Model Pair (Table 11)",
+    "token_estimate": 181,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0104",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 104,
+    "text": "[Section: Assistant A: › Few-shot judge improvements]\nD.2 Few-shot judge\nWe examine how few-shot examples improve LLM judges. As shown in Table 12, they improve the consistency of all three LLM judges significantly. It almost alleviates the position bias of GPT-4, but moves the position bias of GPT-3.5 from the first position to the second position. We then measure the agreement between few-shot GPT-4 pairwise comparison and humans on MT-bench, but found it performs similarly to zero-shot GPT-4 pairwise comparison.\nTable 12: Improvements of the few-shot judge on consistency for position bias.\nModel Prompt Consistency Biased toward first Biased toward second Error\nClaude-v1 zero-shot 23.8% 75.0% 0.0% 1.2% few-shot 63.7% 21.2% 11.2% 3.8%\nGPT-3.5 zero-shot 46.2% 50.0% 1.2% 2.5% few-shot 55.0% 16.2% 28.7% 0.0%\nGPT-4 zero-shot 65.0% 30.0% 5.0% 0.0% few-shot 77.5% 10.0% 12.5% 0.0%",
+    "section_path": "Assistant A: › Few-shot judge improvements",
+    "token_estimate": 296,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0105",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 105,
+    "text": "[Section: Assistant A: › Agreement evaluation methodology]\nD.3 Agreement Evaluation\nAgreement calculation. We define the agreement between two types of judges as the probability of randomly selected individuals (but not identical) of each type agreeing on a randomly selected question. For example, if we are comparing GPT-4 and Claude, the agreement is the probability of GPT-4 and Claude agreeing on the vote for a randomly selected question. If we are comparing GPT-4 and humans, the agreement is the probability of GPT-4 and a randomly selected human agreeing on the vote for a randomly selected question. The agreement among humans themselves is the probability of two randomly selected but not identical humans agreeing on the vote for a randomly selected question.",
+    "section_path": "Assistant A: › Agreement evaluation methodology",
+    "token_estimate": 150,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0106",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 106,
+    "text": "[Section: Assistant A: › Agreement evaluation methodology]\nNote that the agreement among humans could be a lower estimation compared to the agreement of GPT4 and humans. Consider three humans who voted “A”, “A”, and “B” for a question, respectively. The agreement among them is only 1/3, as there are three pairs “(A, A)”, “(A, B)”, and “(A, B)”. But the agreement between GPT4 and those three is 2/3 if GPT4 voted “first” and 1/3 otherwise.",
+    "section_path": "Assistant A: › Agreement evaluation methodology",
+    "token_estimate": 122,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0107",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 107,
+    "text": "[Section: Assistant A: › Agreement evaluation methodology]\nTherefore, to have a more comprehensive understanding of what happened, we introduce a new judge type called human-majority, which considers the majority of human votes for each question. The agreement between GPT4 and human-majority is then calculated as the probability of GPT4 agreeing with the majority of human votes on a randomly selected question. The upper bound of the agreement between GPT-4 and humans is the agreement between human-majority and human. When there is no majority vote for a question, the agreement is counted by an even split. For example, if there are an equal number of “A” and “B” human votes for a question, and GPT4 votes “A”, the agreement is counted as 1/2 on this question.",
+    "section_path": "Assistant A: › Agreement evaluation methodology",
+    "token_estimate": 164,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0108",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 108,
+    "text": "[Section: Assistant A: › Agreement evaluation results and category-wise scores]\nMore results. Table 13 shows more agreement results on MT-bench. In addition to expert labelers (denoted as “Human”), we also include author votes (denoted as “Author”).\nD.4 Category-wise scores with single-answer grading\nWe use single-answer grading to evaluate 6 models on MT-bench and plot the category-wise scores in Figure 20.",
+    "section_path": "Assistant A: › Agreement evaluation results and category-wise scores",
+    "token_estimate": 92,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0109",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 109,
+    "text": "[Section: Assistant A: › Agreement evaluation results and category-wise scores]\nTable 13: Agreement between two types of judges on MT-bench. “G4-P” and “G4-S” denote GPT-4 with pairwise comparison and single-answer grading, respectively. “C” denotes Claude. “Human” denotes expert labelers (excluding authors). ‘Human-M” denotes the majority vote of humans. The single-answer grading can be converted into pairwise comparison results for calculating the agreement. We report two setups: “S1” includes non-tie, tie, and inconsistent (due to position bias) votes and counts inconsistent as a tie; “S2” only includes non-tie votes. The agreement between two random judges under each setup is denoted as “R=”. The top value in each cell is the agreement, and the bottom gray value is #votes.\nSetup S1 (R = 33%) S2 (R = 50%) Judge G4-S C Author Human Human-M G4-S C Author Human Human-M\nG4-P 70% 1138 63% 1198 69% 345 66% 1343 67% 821 97% 662 94% 582 92% 201 85% 859 85% 546\nG4-S - 66% 1136 67% 324 60% 1280 60% 781 - 90% 563 94% 175 85% 739 85% 473",
+    "section_path": "Assistant A: › Agreement evaluation results and category-wise scores",
+    "token_estimate": 318,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0110",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 110,
+    "text": "[Section: Assistant A: › Agreement evaluation results and category-wise scores]\nC - - 58% 343 54% 1341 55% 820 - - 89% 141 85% 648 86% 414\nAuthor - - 69% 49 65% 428 55% 93 - - 87% 31 83% 262 76% 46\nHuman - - - 63% 721 81% 892 - - - 81% 479 90% 631\n(a) First Turn\nSetup S1 (R = 33%) S2 (R = 50%) Judge G4-S Author Human Human-M G4-S Author Human Human-M\nG4-P 70% 1161 66% 341 66% 1325 68% 812 95% 727 88% 205 85% 864 85% 557\nG4-S - 65% 331 59% 1285 61% 783 - 89% 193 84% 776 85% 506\nAuthor - 67% 49 68% 413 63% 87 - 87% 31 86% 273 84% 54\nHuman - - 67% 707 83% 877 - - 82% 474 91% 629\n(b) Second Turn",
+    "section_path": "Assistant A: › Agreement evaluation results and category-wise scores",
+    "token_estimate": 301,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0111",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 111,
+    "text": "[Section: Assistant A: › Agreement evaluation results and category-wise scores]\nWriting Roleplay Reasoning Math Coding Extraction STEM Humanities\n0 2 4 6 8 10\nmodel\nGPT-4\nClaude-v1\nGPT-3.5-turbo\nVicuna-13B\nAlpaca-13B\nLLaMA-13B\nFigure 20: Category-wise scores of 6 models on MT-bench.",
+    "section_path": "Assistant A: › Agreement evaluation results and category-wise scores",
+    "token_estimate": 97,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0112",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 112,
+    "text": "[Section: Assistant A: › Training Details of Vicuna Models]\nVicuna is created by fine-tuning a LLaMA base model using user-shared conversations gathered from ShareGPT.com with its public APIs. ShareGPT is a website where users can share their ChatGPT conversations. To ensure data quality, we convert the HTML back to markdown and filter out some inappropriate or low-quality samples, which results in 125K conversations after data cleaning. We then divide lengthy conversations into smaller segments that fit the model’s maximum context length. We construct three training datasets with different scales from this cleaned ShareGPT dataset. Their statistics are in Table 8, where we also compare it with Alpaca [38] dataset. “All” is the full dataset. “Single” only includes the first turn of each conversation. “Selected” is a small high-quality dataset of 3K sequences",
+    "section_path": "Assistant A: › Training Details of Vicuna Models",
+    "token_estimate": 182,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0113",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 113,
+    "text": "[Section: Assistant A: › Training Details of Vicuna Models]\n. To construct the “Selected” dataset, we pick sequences that include at least 3 turns of conversations generated by GPT-4 and run a clustering algorithm to divide them into 3K clusters and pick the centroid of each cluster. All models (Vicuna-7B/13B) are trained with the same hyperparameters: global batch size=128, learning=2e-5, epochs=3, seq length=2048. Except for “Selected”, which we train for 5 epochs. The training code is built on top of the Alpaca code but additionally handles multi-turn conversations. The training is done with 8x A100 GPUs. The longest single training run takes around 2 days. We utilize SkyPilot [49] managed spot instances for saving training costs and FlashAttention [11] for memory optimizations. The training code is available at https://github.com/lm-sys/FastChat. Table 14: Dataset statistics Dataset Name Alpaca Selected Single All #Token 4.4M 4.8M 184M 370M #Sequence 52K 3K 257K 257K Avg. turns of conversation 1.0 4.0 1.0 2.9 Avg",
+    "section_path": "Assistant A: › Training Details of Vicuna Models",
+    "token_estimate": 273,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0114",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 114,
+    "text": "[Section: Assistant A: › Training Details of Vicuna Models]\n. response length (token) 65 343 473 373 In this study, we use more data (125K) than the version in our earlier blog post (70K).",
+    "section_path": "Assistant A: › Training Details of Vicuna Models",
+    "token_estimate": 52,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0115",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 115,
+    "text": "[Section: Assistant A: › Exploring Vicuna as a judge]\nIn this paper, we mostly evaluate the ability of close-sourced models such as GPT-4 as a proxy for human evaluations. However, model services such as GPT-4 can also become expensive with a growing number of evaluations. On the other hand, popular open-sourced LLMs, e.g. Vicuna-13B shows strong language understanding capability, and are much cheaper than close-sourced LLMs. In this section, we further explore the potential of using Vicuna-13B as a more cost-friendly proxy.",
+    "section_path": "Assistant A: › Exploring Vicuna as a judge",
+    "token_estimate": 125,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0116",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 116,
+    "text": "[Section: Assistant A: › Zero-Shot Vicuna]\nWhen using as-it-is (zero-shot), Vicuna-13B noticeably suffers from limitations we discuss, e.g. position bias. As shown in Table 15, Vicuna-13B has a consistency rate from 11.2% to 16.2% across different prompt templates, much lower than all the closed-sourced models. In addition, it has a high error rate (from 22.5% to 78.8%) because of its weaker instruction-following capability. In many scenarios, Vicuna-13B provides responses such as \"Answer A is better than answer B\", without following the pre-defined template. These responses are rendered as natural languages and are difficult to be parsed automatically, making the model less useful in a scalable and automatic evaluation pipeline.",
+    "section_path": "Assistant A: › Zero-Shot Vicuna",
+    "token_estimate": 171,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0117",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 117,
+    "text": "[Section: Assistant A: › Arena Fine-tuned Vicuna]\nTraining Due to the incapability of the zero-shot Vicuna-13B model, we further finetune the model with human votes from Chatbot Arena. Specifically, we randomly sample 22K single-turn votes from the arena, covering all models supported by the time of this paper submission (GPT-4, GPT-3.5, Claude-v1, Vicuna-13b, Vicuna-7b, Koala-13B, Alpaca-13B,LLaMA-13B, Dolly-12B, FastChat-T5, RWKV-4-Raven, MPT-Chat, OpenAssistant, ChatGLM, and StableLM), to expose the model with a wider range of chatbot outputs and human preferences. We use 20K votes for training, and 2K for validation. To address the aforementioned weak instruction following problem, we formulate the problem as a 3-way sequence classification problem. Thus, the model simply needs to predict which one of the chat-bot outputs is better (or tie), without needing to exactly following the provided answer template. In particular, we construct an input by using the default prompt and the two model answers",
+    "section_path": "Assistant A: › Arena Fine-tuned Vicuna",
+    "token_estimate": 257,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0118",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 118,
+    "text": "[Section: Assistant A: › Arena Fine-tuned Vicuna]\n. The labels are A, B, and tie (including both-bad-vote and tie-vote). We train for 3 epochs with a cosine learning rate scheduler and a 2e-5 maximum learning rate. We use the 2K validation dataset to choose hyper-parameters, and test on the same 3K dataset in the main body of the paper. Position bias results The results for position bias are provided in Table 15. The consistency improves significantly from 16.2% to 65.0%. Due to the classification formulation, every output is recognizable (error rate 0%). In addition, we measure the classification accuracy over the test dataset. Agreement results It achieves 56.8% when including all three labels, and 85.5% when excluding tie predictions and labels, significantly outperforming random guesses of 33% and 50% respectively, and show positive signals to match GPT-4 (66% and 87% respectively)",
+    "section_path": "Assistant A: › Arena Fine-tuned Vicuna",
+    "token_estimate": 213,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0119",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 119,
+    "text": "[Section: Assistant A: › Arena Fine-tuned Vicuna]\n. In conclusion, a further fine-tuned Vicuna-13B model shows strong potential to be used as a cheap open-sourced replacement for expensive closed-sourced LLMs. A similar conclusion is also found by a concurrent paper[42]. Table 15: Position bias of the Vicuna-13B model without and with further fine-tuning. We denote them as Vicuna-13B-Zero-Shot and Vicuna-13B-Fine-Tune respectively. Consistency is the percentage of cases where a judge gives consistent results when swapping the order of two assistants. “Biased toward first” is the percentage of cases when a judge favors the first answer. “Error” indicates wrong output formats. The largest number in each column is in bold. Judge Prompt Consistency Biased toward first Biased toward second Error Vicuna-13B-Zero-Shot default 15.0% 53.8% 8.8% 22.5% rename 16.2% 12.5% 40.0% 31.2% score 11.2% 10.0% 0.0% 78.8% Vicuna-13B-Fine-Tune default 65.0% 27.5% 7.5% 0.0%",
+    "section_path": "Assistant A: › Arena Fine-tuned Vicuna",
+    "token_estimate": 284,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0120",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 120,
+    "text": "[Section: Abstract]\nlez1 Ion Stoica1\n1 UC Berkeley 2 UC San Diego 3 Carnegie Mellon University 4 Stanford 5 MBZUAI\nAbstract\nEvaluating large language model (LLM) based chat assistants is challenging due to\ntheir broad capabilities and the inadequacy of existing benchmarks in measuring\nhuman preferences. To address this, we explore using strong LLMs as judges to\nevaluate these models on more open-ended questions. We examine the usage and\nlimitations of LLM-as-a-judge, including position, verbosity, and self-enhancement\nbiases, as well as limited reasoning ability, and propose solutions to mitigate some\nof them. We then verify the agreement between LLM judges and human preferences\nby introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot\nArena, a crowdsourced battle platform. Our results reveal that strong LLM judges\nlike GPT-4 can match both controlled and crowdsourced human preferences well,\nachieving over 80% agreement, the same level of agreement between humans.",
+    "section_path": "Abstract",
+    "token_estimate": 222,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2306.05685::c0121",
+    "doc_id": "arxiv:2306.05685",
+    "ordinal": 121,
+    "text": "[Section: Introduction]\nhub.com/lm-sys/FastChat/tree/main/fastchat/llm_judge.\n1 Introduction\nThere has been a proliferation of LLM-based chat assistants (chatbots) that leverage supervised\ninstruction fine-tuning and reinforcement learning with human feedback (RLHF) to unlock new\ninstruction following and conversational abilities [31, 2, 30, 8, 52, 48, 14]. Once aligned with\nhumans, these chat models are strongly preferred by human users over the original, unaligned models\non which they are built. However, the heightened user preference does not always correspond to\nimproved scores on traditional LLM benchmarks – benchmarks like MMLU [19] and HELM [24]\ncannot effectively tell the difference between these aligned models and the base models. This\nphenomenon suggests that there is a fundamental discrepancy between user perceptions of the\nusefulness of chatbots and the criteria adopted by conventional benchmarks.\nWe argue that this discrepancy primarily arises due to existing evaluation th",
+    "section_path": "Introduction",
+    "token_estimate": 213,
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "topics": [
+      "agents",
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "eval",
+    "published_date": "2023-06-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

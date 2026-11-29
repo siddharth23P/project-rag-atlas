@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2306.05685",
+  "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "judge_q01",
+      "doc_id": "arxiv:2306.05685",
+      "question": "Why is evaluating LLM-based chat assistants challenging?",
+      "answer_reference": "Broad capabilities plus existing benchmarks inadequately measuring human preferences.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Evaluating large language model (LLM) based chat assistants is challenging due to their broad capabilities and the inadequacy of existing benchmarks in measuring human preferences.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q02",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What approach do the authors explore for evaluation?",
+      "answer_reference": "Using strong LLMs as judges on more open-ended questions.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we explore using strong LLMs as judges to evaluate these models on more open-ended questions.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0001"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q03",
+      "doc_id": "arxiv:2306.05685",
+      "question": "Which LLM-as-a-judge limitations do they examine?",
+      "answer_reference": "Position, verbosity, and self-enhancement biases, plus limited reasoning ability.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability, and propose solutions to mitigate some of them.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q04",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What two benchmarks do they introduce?",
+      "answer_reference": "MT-bench (multi-turn question set) and Chatbot Arena (crowdsourced battle platform).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "by introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot Arena, a crowdsourced battle platform.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q05",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What agreement can strong LLM judges like GPT-4 achieve with humans?",
+      "answer_reference": "Over 80% agreement — the same level of agreement between humans.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0120"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0120"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q06",
+      "doc_id": "arxiv:2306.05685",
+      "question": "Why is LLM-as-a-judge useful according to the abstract?",
+      "answer_reference": "It is a scalable and explainable way to approximate expensive human preferences.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Hence, LLM-as-a-judge is a scalable and explainable way to approximate human preferences, which are otherwise very expensive to obtain.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q07",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What discrepancy does the introduction highlight?",
+      "answer_reference": "User perceptions of chatbot usefulness vs criteria of conventional benchmarks (e.g. MMLU/HELM).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "This phenomenon suggests that there is a fundamental discrepancy between user perceptions of the usefulness of chatbots and the criteria adopted by conventional benchmarks. We argue that this discrepancy primarily arises due to existing evaluation th",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0121"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0121"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q08",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What do traditional LLM benchmarks primarily focus on?",
+      "answer_reference": "Closed-ended questions with short responses.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "MT-Bench",
+          "quote": "they primarily focus on evaluating models on closed-ended questions with short responses.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0013"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q09",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What do the authors propose in the conclusion?",
+      "answer_reference": "LLM-as-a-judge for chatbot evaluation, examined with expert MT-bench and crowd Chatbot Arena preference data.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Conclusion",
+          "quote": "In this paper, we propose LLM-as-a-judge for chatbot evaluation and systematically examine its efficacy using human preference data from 58 experts on MT-bench, as well as thousands of crowd- users on Chatbot Arena.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0050"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q10",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What agreement rate do strong LLMs achieve in the conclusion?",
+      "answer_reference": "Over 80%, on par with agreement among human experts.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Conclusion",
+          "quote": "Our results reveal that strong LLMs can achieve an agreement rate of over 80%, on par with the level of agreement among human experts, establishing a foundation for an LLM-based evaluation framework.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0050"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q11",
+      "doc_id": "arxiv:2306.05685",
+      "question": "What limitation do the authors note about safety?",
+      "answer_reference": "The paper emphasizes helpfulness but largely neglects safety.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Limitations",
+          "quote": "Limitations. This paper emphasizes helpfulness but largely neglects safety.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0046"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0046"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "judge_q12_mh",
+      "doc_id": "arxiv:2306.05685",
+      "question": "How do MT-bench/Chatbot Arena relate to the claimed 80% human agreement?",
+      "answer_reference": "The two benchmarks verify LLM-judge vs human preferences; results show GPT-4-class judges exceed 80% agreement, matching human-human levels.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "by introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot Arena, a crowdsourced battle platform.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0001"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans.",
+          "chunk_ids": [
+            "arxiv:2306.05685::c0120"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2306.05685::c0001",
+        "arxiv:2306.05685::c0120"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:25:00Z",
+      "notes": null
+    }
+  ]
+}
