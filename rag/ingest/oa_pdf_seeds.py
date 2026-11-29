@@ -127,12 +127,33 @@ SPANNER_OSDI12 = OaPdfSeedSpec(
     published_date=date(2012, 10, 1),
 )
 
+MAPREDUCE_OSDI04 = OaPdfSeedSpec(
+    slug="mapreduce-osdi04",
+    title="MapReduce: Simplified Data Processing on Large Clusters",
+    pdf_url="https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+    source_url="https://research.google.com/archive/mapreduce-osdi04.pdf",
+    authors=(
+        "Jeffrey Dean",
+        "Sanjay Ghemawat",
+    ),
+    abstract=(
+        "MapReduce is a programming model and an associated implementation for processing "
+        "and generating large data sets. Users specify a map function that processes a "
+        "key/value pair to generate a set of intermediate key/value pairs, and a reduce "
+        "function that merges all intermediate values associated with the same intermediate key."
+    ),
+    topics=("distributed",),
+    paper_type=PaperType.systems,
+    published_date=date(2004, 12, 1),
+)
+
 OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     ORCA_OSDI22.slug: ORCA_OSDI22,
     PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
     RAFT_CONSENSUS.slug: RAFT_CONSENSUS,
     DYNAMO_SOSP07.slug: DYNAMO_SOSP07,
     SPANNER_OSDI12.slug: SPANNER_OSDI12,
+    MAPREDUCE_OSDI04.slug: MAPREDUCE_OSDI04,
 }
 
 

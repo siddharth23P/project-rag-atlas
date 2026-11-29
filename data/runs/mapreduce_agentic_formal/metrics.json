@@ -1,0 +1,8 @@
+{
+  "doc_id": "url:mapreduce-osdi04",
+  "blocked": true,
+  "metrics": null,
+  "blocker": "OpenAI billing hard limit",
+  "lock_chunks": 80,
+  "batch": true
+}

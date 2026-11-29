@@ -139,6 +139,7 @@ python -m scripts.validate_eval --doc-id url:use-the-index-luke
 python -m scripts.validate_eval --doc-id url:paxos-simple
 python -m scripts.validate_eval --doc-id url:dynamo-sosp07
 python -m scripts.validate_eval --doc-id url:raft-consensus
+python -m scripts.validate_eval --doc-id url:mapreduce-osdi04
 python -m scripts.validate_eval --doc-id url:spanner-osdi12
 python -m scripts.validate_eval --doc-id url:grpc-docs
 python -m scripts.validate_eval --doc-id url:sre-book

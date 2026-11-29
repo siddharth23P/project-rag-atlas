@@ -1,0 +1,22 @@
+{
+  "doc_id": "url:mapreduce-osdi04",
+  "arxiv_id": null,
+  "pdf_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+  "pdf_path": "/agent/repos/project-rag-atlas/data/raw/url_mapreduce-osdi04.pdf",
+  "pdf_sha256": "ae84cc48ff0005c5a79e095039e54e91dce5c116f65746e1593e819d21830ce9",
+  "byte_size": 190711,
+  "fetched_at": "2026-11-29T03:14:17.300237Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=13",
+    "no_crawl",
+    "usenix_osdi22"
+  ],
+  "seed_urls": [
+    "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf"
+  ]
+}
