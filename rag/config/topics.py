@@ -24,6 +24,8 @@ TOPICS: frozenset[str] = frozenset(
         "eval",
         # Wave E Batch 3 library docs (Pydantic / FastAPI / similar)
         "validation",
+        # Wave E Batch 6A — containers / runtime
+        "containers",
     }
 )
 

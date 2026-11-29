@@ -1,0 +1,377 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:docker-docs",
+  "title": "Docker Engine + Compose Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "docker_q01",
+      "doc_id": "url:docker-docs",
+      "question": "What is Docker Engine according to the docs?",
+      "answer_reference": "An open source containerization technology for building and containerizing applications; a client-server app with dockerd, APIs, and a docker CLI.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Docker Engine",
+          "quote": "Docker Engine is an open source containerization technology for building and containerizing your applications. Docker Engine acts as a client-server application with: A server with a long-running daemon process dockerd . APIs which specify interfaces that programs can use to talk to and instruct the Docker daemon. A command line interface (CLI) client docker . The CLI uses Docker APIs to control or interact with the Docker daemon through scripting or direct CLI commands. Many other Docker applications use the underlying API and CLI. The daemon creates and manages Docker objects, such as images, containers, networks, and volumes.",
+          "chunk_ids": [
+            "url:docker-docs::c0322"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0322"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q02",
+      "doc_id": "url:docker-docs",
+      "question": "What Docker objects does the daemon create and manage?",
+      "answer_reference": "Images, containers, networks, and volumes.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Docker Engine",
+          "quote": "The daemon creates and manages Docker objects, such as images, containers, networks, and volumes.",
+          "chunk_ids": [
+            "url:docker-docs::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q03",
+      "doc_id": "url:docker-docs",
+      "question": "How is a process isolated when you execute docker run?",
+      "answer_reference": "It has its own filesystem, networking, and process tree separate from the host.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Running containers",
+          "quote": "execute docker run, the container process that runs is isolated in that it has its own file system, its own networking, and its own isolated process tree separate from the host.",
+          "chunk_ids": [
+            "url:docker-docs::c0037"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q04",
+      "doc_id": "url:docker-docs",
+      "question": "What is the general form of a docker run command?",
+      "answer_reference": "docker run [OPTIONS] IMAGE[:TAG|@DIGEST] [COMMAND] [ARG...]",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Running containers",
+          "quote": "A docker run command takes the following form: $ docker run [OPTIONS] IMAGE[:TAG|@DIGEST] [COMMAND] [ARG...]",
+          "chunk_ids": [
+            "url:docker-docs::c0038"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q05",
+      "doc_id": "url:docker-docs",
+      "question": "Why are volumes preferred over bind mounts for persisting container data?",
+      "answer_reference": "Volumes are completely managed by Docker, while bind mounts depend on the host directory structure and OS.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Volumes",
+          "quote": "Volumes are the preferred mechanism for persisting data generated by and used by Docker containers. While bind mounts are dependent on the directory structure and OS of the host machine, volumes are completely managed by Docker. Volumes are a good choice for the following use cases: Volumes are easier to back up or migrate than bind mounts. You can manage volumes using Docker CLI commands or the Docker API. Volumes work on both Linux and Windows containers. Volumes can be more safely shared among multiple containers. New volumes can have their content pre-populated by a container or build. When your application requires high-performance I/O. Volumes are not a good choice if you need to access the files from the host, as the volume is completely managed by Docker. Use bind mounts if you need to access files or directories from both containers and the host.",
+          "chunk_ids": [
+            "url:docker-docs::c0323"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0323"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q06",
+      "doc_id": "url:docker-docs",
+      "question": "How do bind mounts differ from volumes regarding the host?",
+      "answer_reference": "Bind mounts depend on the directory structure and OS of the host machine; volumes are completely managed by Docker.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Volumes",
+          "quote": "While bind mounts are dependent on the directory structure and OS of the host machine, volumes are completely managed by Docker.",
+          "chunk_ids": [
+            "url:docker-docs::c0135"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0135"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q07",
+      "doc_id": "url:docker-docs",
+      "question": "What can containers do once connected to a user-defined network?",
+      "answer_reference": "Communicate with each other using container IP addresses or container names.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Networking overview",
+          "quote": "You can create custom, user-defined networks, and connect groups of containers to the same network. Once connected to a user-defined network, containers can communicate with each other using container IP addresses or container names.",
+          "chunk_ids": [
+            "url:docker-docs::c0324"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0324"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q08",
+      "doc_id": "url:docker-docs",
+      "question": "What is the default Docker network driver?",
+      "answer_reference": "bridge — the default network driver.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Networking overview",
+          "quote": "bridgeThe default network driver.",
+          "chunk_ids": [
+            "url:docker-docs::c0206"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0206"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q09",
+      "doc_id": "url:docker-docs",
+      "question": "What is Docker Compose?",
+      "answer_reference": "A tool for defining and running multi-container applications, managing services, networks, and volumes via a YAML file and a single command.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Docker Compose",
+          "quote": "Docker Compose is a tool for defining and running multi-container applications. It is the key to unlocking a streamlined and efficient development and deployment experience. Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single YAML configuration file. Then, with a single command, you create and start all the services from your configuration file. Compose works in all environments - production, staging, development, testing, as well as CI workflows. It also has commands for managing the whole lifecycle of your application: Start, stop, and rebuild services View the status of running services Stream the log output of running services Run a one-off command on a service",
+          "chunk_ids": [
+            "url:docker-docs::c0325"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0325"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q10",
+      "doc_id": "url:docker-docs",
+      "question": "How do you configure and start an application with Compose?",
+      "answer_reference": "Use a YAML Compose file to configure services, then create and start all services from that config with the Compose CLI.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "How Compose works",
+          "quote": "With Docker Compose you use a YAML configuration file, known as the Compose file , to configure your application’s services, and then you create and start all the services from your configuration with the Compose CLI . The Compose file, or compose.yaml file, follows the rules provided by the Compose Specification in how to define multi-container applications. This is the Docker Compose implementation of the formal Compose Specification .",
+          "chunk_ids": [
+            "url:docker-docs::c0326"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0326"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q11",
+      "doc_id": "url:docker-docs",
+      "question": "In the Compose application model, what is a service?",
+      "answer_reference": "An abstract concept implemented by running the same container image and configuration one or more times.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "How Compose works",
+          "quote": "Computing components of an application are defined as services . A service is an abstract concept implemented on platforms by running the same container image, and configuration, one or more times.",
+          "chunk_ids": [
+            "url:docker-docs::c0326"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0326"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q12",
+      "doc_id": "url:docker-docs",
+      "question": "How do Compose services communicate according to the application model?",
+      "answer_reference": "Through networks — a platform capability abstraction establishing an IP route between containers within connected services.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "How Compose works",
+          "quote": "Services communicate with each other through networks . In the Compose Specification, a network is a platform capability abstraction to establish an IP route between containers within services connected together.",
+          "chunk_ids": [
+            "url:docker-docs::c0326"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0326"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q13",
+      "doc_id": "url:docker-docs",
+      "question": "What is the recommended Compose file format, and what happened to versions 2.x/3.x?",
+      "answer_reference": "The Compose Specification is the latest recommended format; legacy 2.x and 3.x were merged into it (Compose CLI ≥1.27.0 / Compose v2).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Compose file reference",
+          "quote": "The Compose Specification is the latest and recommended version of the Compose file format. It helps you define a Compose file which is used to configure your Docker application’s services, networks, volumes, and more.",
+          "chunk_ids": [
+            "url:docker-docs::c0312"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Compose file reference",
+          "quote": "Legacy versions 2.x and 3.x of the Compose file format were merged into the Compose Specification. It is implemented in versions 1.27.0 and above (also known as Compose v2) of the Docker Compose CLI.",
+          "chunk_ids": [
+            "url:docker-docs::c0312"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0312"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "docker_q14_mh",
+      "doc_id": "url:docker-docs",
+      "question": "Across Engine and Compose docs, how do volumes and Compose volumes relate to persistent data?",
+      "answer_reference": "Engine prefers volumes (Docker-managed) over bind mounts for persistence; Compose models services storing/sharing persistent data in volumes.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Volumes",
+          "quote": "Volumes are the preferred mechanism for persisting data generated by and used by Docker containers. While bind mounts are dependent on the directory structure and OS of the host machine, volumes are completely managed by Docker. Volumes are a good choice for the following use cases: Volumes are easier to back up or migrate than bind mounts. You can manage volumes using Docker CLI commands or the Docker API. Volumes work on both Linux and Windows containers. Volumes can be more safely shared among multiple containers. New volumes can have their content pre-populated by a container or build. When your application requires high-performance I/O. Volumes are not a good choice if you need to access the files from the host, as the volume is completely managed by Docker. Use bind mounts if you need to access files or directories from both containers and the host.",
+          "chunk_ids": [
+            "url:docker-docs::c0323"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "How Compose works",
+          "quote": "Services store and share persistent data into volumes .",
+          "chunk_ids": [
+            "url:docker-docs::c0326"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:docker-docs::c0323",
+        "url:docker-docs::c0326"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    }
+  ]
+}
