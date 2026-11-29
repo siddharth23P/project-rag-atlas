@@ -45,6 +45,9 @@ data/raw/**
 !data/raw/arxiv_2309.06180.pdf
 !data/raw/arxiv_1910.02054.pdf
 !data/raw/arxiv_2001.08361.pdf
+!data/raw/arxiv_2009.03300.pdf
+!data/raw/arxiv_2009.03300.pdf
+!data/raw/arxiv_2009.03300.pdf
 !data/raw/arxiv_2212.10496.pdf
 !data/raw/arxiv_2212.08073.pdf
 !data/raw/arxiv_2310.16944.pdf
@@ -95,6 +98,7 @@ data/meta/**
 !data/meta/arxiv_2309.06180.json
 !data/meta/arxiv_1910.02054.json
 !data/meta/arxiv_2001.08361.json
+!data/meta/arxiv_2009.03300.json
 !data/meta/arxiv_2212.10496.json
 !data/meta/arxiv_2212.08073.json
 !data/meta/arxiv_2310.16944.json
@@ -146,6 +150,7 @@ data/eval/**
 !data/eval/arxiv_2309.06180.json
 !data/eval/arxiv_1910.02054.json
 !data/eval/arxiv_2001.08361.json
+!data/eval/arxiv_2009.03300.json
 !data/eval/arxiv_2212.10496.json
 !data/eval/arxiv_2212.08073.json
 !data/eval/arxiv_2310.16944.json
@@ -303,6 +308,8 @@ data/runs/**
 # Wave E InstructGPT formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/instructgpt_agentic_formal/
 !data/runs/instructgpt_agentic_formal/**
+!data/runs/mmlu_agentic_formal/
+!data/runs/mmlu_agentic_formal/**
 # Wave E DSPy formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/dspy_agentic_formal/
 !data/runs/dspy_agentic_formal/**
