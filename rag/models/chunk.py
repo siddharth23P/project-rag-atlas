@@ -61,10 +61,19 @@ class Chunk(BaseModel):
     published_date: str | None = None  # RFC3339 UTC for Qdrant DATETIME payload
     chunk_strategy_id: str = ""
     embed_model: str = ""
+    # Optional override; when None, derived from title+text at payload time (C1 lexical).
+    special_tokens: list[str] | None = None
     schema_version: Literal["chunk_v1"] = "chunk_v1"
 
     def payload(self) -> dict:
         """Qdrant payload (text included for Phase 1 inspectability)."""
+        if self.special_tokens is not None:
+            tokens = list(self.special_tokens)
+        else:
+            # Lazy import avoids rag.models ↔ rag.retrieve package cycle.
+            from rag.retrieve.special_tokens import extract_special_tokens
+
+            tokens = extract_special_tokens(f"{self.title}\n{self.text}")
         return {
             "chunk_id": self.chunk_id,
             "doc_id": self.doc_id,
@@ -78,4 +87,5 @@ class Chunk(BaseModel):
             "published_date": self.published_date,
             "chunk_strategy_id": self.chunk_strategy_id,
             "embed_model": self.embed_model,
+            "special_tokens": tokens,
         }

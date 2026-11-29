@@ -27,6 +27,7 @@ PAYLOAD_INDEXES: list[tuple[str, qm.PayloadSchemaType]] = [
     ("chunk_strategy_id", qm.PayloadSchemaType.KEYWORD),
     ("published_date", qm.PayloadSchemaType.DATETIME),
     ("embed_model", qm.PayloadSchemaType.KEYWORD),
+    ("special_tokens", qm.PayloadSchemaType.KEYWORD),
 ]
 
 

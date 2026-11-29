@@ -68,6 +68,9 @@ class EvalRunResult:
     artifact_path: Path | None = None
     run_id: str = ""
     created_at: str = ""
+    retrieve_mode: str = "dense"
+    retrieve_rerank: bool = False
+    gate: dict[str, Any] = field(default_factory=dict)
 
 
 def _utc_now() -> datetime:
@@ -86,9 +89,32 @@ def _atk_dict(scores: AtKScores) -> dict[str, float | int | None]:
         "recall_at_k": scores.recall_at_k,
         "precision_at_k": scores.precision_at_k,
         "mrr": scores.mrr,
+        "ndcg_at_k": scores.ndcg_at_k,
         "hits": scores.hits,
         "k": scores.k,
         "n_relevant": scores.n_relevant,
+    }
+
+
+# Product retrieval floors (locked 2026-11-29) — classic @k only.
+GATE_R_AT_3 = 0.80
+GATE_R_AT_5 = 0.95
+
+
+def gate_pass(aggregate_atk: dict[str, dict[str, float | None]]) -> dict[str, Any]:
+    """Per-doc floor check: R@3 ≥ 0.80 and R@5 ≥ 0.95."""
+    r3 = (aggregate_atk.get("k3") or {}).get("recall_at_k")
+    r5 = (aggregate_atk.get("k5") or {}).get("recall_at_k")
+    ok3 = r3 is not None and float(r3) >= GATE_R_AT_3
+    ok5 = r5 is not None and float(r5) >= GATE_R_AT_5
+    return {
+        "r_at_3": r3,
+        "r_at_5": r5,
+        "floor_r_at_3": GATE_R_AT_3,
+        "floor_r_at_5": GATE_R_AT_5,
+        "pass_r_at_3": ok3,
+        "pass_r_at_5": ok5,
+        "pass": ok3 and ok5,
     }
 
 
@@ -123,10 +149,13 @@ def _persist_run(result: EvalRunResult) -> Path:
         "skipped_unapproved": result.skipped_unapproved,
         "collection_points": result.collection_points,
         "blocked": result.blocked,
+        "retrieve_mode": result.retrieve_mode,
+        "retrieve_rerank": result.retrieve_rerank,
+        "gate": result.gate,
         "aggregate_atk": result.aggregate_atk,
         "ragas": result.ragas,
         "per_question": [asdict(q) for q in result.per_question],
-        "primary_gate": "classic_atk",
+        "primary_gate": "classic_atk_retrieval_only",
         "secondary": (
             "ragas_context_recall_precision_faithfulness_answer_relevancy"
         ),
@@ -143,17 +172,29 @@ def format_metric_table(result: EvalRunResult) -> str:
 
     lines = [
         f"doc_id={result.doc_id}  strategy={result.chunk_strategy_id}  "
-        f"embed={result.embed_model}  n={result.n_questions_used}"
+        f"embed={result.embed_model}  n={result.n_questions_used}  "
+        f"mode={result.retrieve_mode}"
+        + ("+rerank" if result.retrieve_rerank else "")
         + ("  [DRAFT]" if result.allow_draft else ""),
         "",
-        f"{'k':>4}  {'Recall@k':>10}  {'Precision@k':>12}  {'MRR@k':>8}",
-        "-" * 40,
+        f"{'k':>4}  {'Recall@k':>10}  {'Precision@k':>12}  {'MRR@k':>8}  {'NDCG@k':>8}",
+        "-" * 50,
     ]
     for k in result.ks:
         agg = result.aggregate_atk.get(f"k{k}", {})
         lines.append(
             f"{k:>4}  {fmt(agg.get('recall_at_k')):>10}  "
-            f"{fmt(agg.get('precision_at_k')):>12}  {fmt(agg.get('mrr')):>8}"
+            f"{fmt(agg.get('precision_at_k')):>12}  {fmt(agg.get('mrr')):>8}  "
+            f"{fmt(agg.get('ndcg_at_k')):>8}"
+        )
+    if result.gate:
+        passed = result.gate.get("pass")
+        lines.append("")
+        lines.append(
+            f"Gate R@3≥{GATE_R_AT_3:.2f} R@5≥{GATE_R_AT_5:.2f}: "
+            f"{'PASS' if passed else 'FAIL'}  "
+            f"(R@3={fmt(result.gate.get('r_at_3'))}  "
+            f"R@5={fmt(result.gate.get('r_at_5'))})"
         )
 
     ragas = result.ragas or {}
@@ -195,6 +236,8 @@ def run_eval(
     persist: bool = True,
     gold_chunk_ids_by_question: dict[str, list[str]] | None = None,
     use_batch: bool | None = None,
+    retrieve_mode: str | None = None,
+    retrieve_rerank: bool | None = None,
 ) -> EvalRunResult:
     """Run retrieval eval for one doc. Exits early with blocked note if no OpenAI key.
 
@@ -203,6 +246,9 @@ def run_eval(
 
     ``use_batch=True`` (or ``OPENAI_USE_BATCH=1``) routes bulk answer generation
     through the OpenAI Batch API when enough questions are present.
+
+    ``retrieve_mode`` / ``retrieve_rerank`` override settings for A0–A2 ablations
+    (product gate is retrieval-only; prefer ``skip_ragas=True``).
     """
     settings = get_settings()
     eval_set: EvalSet = load_eval_set_for_doc(doc_id)
@@ -211,6 +257,16 @@ def run_eval(
     if not ks_list:
         ks_list = list(DEFAULT_KS)
     max_k = max(ks_list)
+    mode = (retrieve_mode if retrieve_mode is not None else settings.retrieve_mode).strip().lower()
+    if mode not in {"dense", "hybrid"}:
+        mode = "dense"
+    do_rerank = (
+        bool(retrieve_rerank)
+        if retrieve_rerank is not None
+        else bool(settings.retrieve_rerank)
+    )
+    if mode == "dense":
+        do_rerank = False
 
     created = _utc_now()
     run_id = _run_id(doc_id, strategy_id)
@@ -230,6 +286,8 @@ def run_eval(
         collection_points=0,
         run_id=run_id,
         created_at=created.isoformat(),
+        retrieve_mode=mode,
+        retrieve_rerank=do_rerank,
     )
 
     tags = [
@@ -248,6 +306,8 @@ def run_eval(
         "allow_draft": allow_draft,
         "ks": ks_list,
         "run_id": run_id,
+        "retrieve_mode": mode,
+        "retrieve_rerank": do_rerank,
     }
 
     with traced_span(
@@ -337,6 +397,8 @@ def run_eval(
                     k=max_k,
                     doc_id=doc_id,
                     chunk_strategy_id=strategy_id,
+                    mode=mode,
+                    rerank=do_rerank,
                 )
             except MissingOpenAIKeyError as exc:
                 result.blocked = str(exc)
@@ -381,12 +443,17 @@ def run_eval(
                     [r.atk[key]["precision_at_k"] for r in rows]  # type: ignore[list-item]
                 ),
                 "mrr": mean_ignore_none([r.atk[key]["mrr"] for r in rows]),  # type: ignore[list-item]
+                "ndcg_at_k": mean_ignore_none(
+                    [r.atk[key]["ndcg_at_k"] for r in rows]  # type: ignore[list-item]
+                ),
             }
         result.aggregate_atk = agg
+        result.gate = gate_pass(agg) if rows and not result.blocked else {}
         span.update(
             output={
                 "n_scored": len(rows),
                 "aggregate_atk": agg,
+                "gate": result.gate,
                 "blocked": result.blocked,
             }
         )

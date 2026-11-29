@@ -36,6 +36,17 @@ class Settings(BaseSettings):
     qdrant_api_key: str | None = None
     qdrant_collection: str = "research_chunks_v1"
 
+    # Hybrid retrieve (default dense until per-doc gates clear; then flip to hybrid)
+    # Env: RETRIEVE_MODE=dense|hybrid, RETRIEVE_RERANK=0|1
+    retrieve_mode: str = "dense"
+    retrieve_k_dense: int = Field(default=30, ge=1)
+    retrieve_k_lex: int = Field(default=30, ge=1)
+    retrieve_rrf_k: int = Field(default=60, ge=1)
+    retrieve_rerank: bool = False
+    retrieve_rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    # Lexical scroll safety cap (doc-scoped formal eval is well under this)
+    retrieve_lex_scroll_limit: int = Field(default=2000, ge=1)
+
     # Langfuse
     langfuse_host: str = "http://localhost:3000"
     langfuse_public_key: str | None = None

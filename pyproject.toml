@@ -30,6 +30,9 @@ dependencies = [
 eval = [
   "ragas>=0.2",
 ]
+rerank = [
+  "sentence-transformers>=3.0",
+]
 dev = [
   "pytest>=8.0",
   "ruff>=0.6",

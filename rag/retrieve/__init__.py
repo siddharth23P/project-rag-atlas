@@ -5,6 +5,7 @@ from rag.retrieve.qdrant_ops import (
     ensure_collection,
     get_qdrant_client,
     search_chunks,
+    search_lexical_special_tokens,
     upsert_chunks,
 )
 from rag.retrieve.search import retrieve
@@ -15,5 +16,6 @@ __all__ = [
     "get_qdrant_client",
     "retrieve",
     "search_chunks",
+    "search_lexical_special_tokens",
     "upsert_chunks",
 ]
