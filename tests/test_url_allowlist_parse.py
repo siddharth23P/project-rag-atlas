@@ -235,3 +235,9 @@ def test_http_rejected_by_fetch_seed_page() -> None:
 
     with pytest.raises(PermissionError, match="HTTPS"):
         fetch_seed_page("http://docs.pydantic.dev/latest/")
+
+
+def test_paxos_pdf_host_allowlisted() -> None:
+    assert host_allowed("https://lamport.azurewebsites.net/pubs/paxos-simple.pdf")
+    assert host_allowed("https://foo.azurewebsites.net/x.pdf")
+    assert not host_allowed("https://evil.example/paxos.pdf")

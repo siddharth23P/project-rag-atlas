@@ -1,0 +1,23 @@
+{
+  "doc_id": "url:paxos-simple",
+  "arxiv_id": null,
+  "pdf_url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+  "pdf_path": "data/raw/url_paxos-simple.pdf",
+  "pdf_sha256": "c83b5141257730d6fd20097ef17ebd02a02dfcb1809bad5873b7739659bb3f2b",
+  "byte_size": 95019,
+  "fetched_at": "2026-11-29T02:49:01.951105Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=14",
+    "no_crawl",
+    "batch_7d",
+    "paxos_simple"
+  ],
+  "seed_urls": [
+    "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf"
+  ]
+}

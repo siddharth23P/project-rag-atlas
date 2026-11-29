@@ -16,6 +16,8 @@ ALLOWED_PDF_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 7B — USENIX OA PDFs (e.g. OSDI Orca)
         "www.usenix.org",
         "usenix.org",
+        # Wave E Batch 7D — Paxos Made Simple (Lamport)
+        "lamport.azurewebsites.net",
     }
 )
 
@@ -77,6 +79,8 @@ def host_allowed(url: str) -> bool:
     if host.endswith(".arxiv.org"):
         return True
     if host.endswith(".usenix.org"):
+        return True
+    if host.endswith(".azurewebsites.net"):
         return True
     # Allow pydantic.dev docs CDN / subdomains
     if host.endswith(".pydantic.dev"):

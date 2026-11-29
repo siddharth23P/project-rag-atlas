@@ -53,8 +53,28 @@ ORCA_OSDI22 = OaPdfSeedSpec(
 )
 
 
+# ACM SIGACT News 2001 — Lamport's accessible Paxos exposition (OA author PDF).
+PAXOS_SIMPLE = OaPdfSeedSpec(
+    slug="paxos-simple",
+    title="Paxos Made Simple",
+    pdf_url="https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+    source_url="https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+    authors=("Leslie Lamport",),
+    abstract=(
+        "The Paxos algorithm, when presented in plain English, is very simple. "
+        "This note explains the consensus algorithm and the distributed state-machine "
+        "replication approach built on it, including proposers, acceptors, learners, "
+        "prepare/accept phases, and how safety and progress interact."
+    ),
+    topics=("distributed",),
+    paper_type=PaperType.systems,
+    published_date=date(2001, 11, 1),
+)
+
+
 OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     ORCA_OSDI22.slug: ORCA_OSDI22,
+    PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
 }
 
 

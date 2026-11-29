@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:paxos-simple",
+  "title": "Paxos Made Simple",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "paxos_q01",
+      "doc_id": "url:paxos-simple",
+      "question": "What are the safety requirements for consensus in Paxos Made Simple?",
+      "answer_reference": "Only a proposed value may be chosen; only a single value is chosen; a process never learns a value was chosen unless it actually has been.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "The Problem",
+          "quote": "The safety requirements for consensus are:\n• Only a value that has been proposed may be chosen,\n• Only a single value is chosen, and\n• A process never learns that a value has been chosen unless it actually\nhas been.",
+          "chunk_ids": [
+            "url:paxos-simple::c0005"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q02",
+      "doc_id": "url:paxos-simple",
+      "question": "What three classes of agents perform the roles in the consensus algorithm?",
+      "answer_reference": "Proposers, acceptors, and learners.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "The Problem",
+          "quote": "We let the three roles in the consensus algorithm be performed by three\nclasses of agents: proposers, acceptors, and learners.",
+          "chunk_ids": [
+            "url:paxos-simple::c0006"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q03",
+      "doc_id": "url:paxos-simple",
+      "question": "What failure model does the paper assume for agent communication?",
+      "answer_reference": "The customary asynchronous, non-Byzantine model.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "The Problem",
+          "quote": "We use the customary asynchronous, non-Byzantine model, in which:",
+          "chunk_ids": [
+            "url:paxos-simple::c0006"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q04",
+      "doc_id": "url:paxos-simple",
+      "question": "When is a value chosen according to the consensus algorithm?",
+      "answer_reference": "When a single proposal with that value has been accepted by a majority of the acceptors.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "A\nvalue is chosen when a single proposal with that value has been accepted by\na majority of the acceptors. In that case, we say that the proposal (as well\nas its value) has been chosen.",
+          "chunk_ids": [
+            "url:paxos-simple::c0009"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q05",
+      "doc_id": "url:paxos-simple",
+      "question": "What does Lamport call the Phase 1 request with number n?",
+      "answer_reference": "A prepare request with number n.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "I will call such a request a prepare request with number n.",
+          "chunk_ids": [
+            "url:paxos-simple::c0015"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q06",
+      "doc_id": "url:paxos-simple",
+      "question": "After majority prepare responses, how does a proposer choose the value v for proposal n?",
+      "answer_reference": "v is the value of the highest-numbered proposal among the responses, or any value the proposer selects if responders reported no proposals.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "If the proposer receives the requested responses from a majority of\nthe acceptors, then it can issue a proposal with number n and value\nv , where v is the value of the highest-numbered proposal among the\nresponses, or is any value selected by the proposer if the responders\nreported no proposals.",
+          "chunk_ids": [
+            "url:paxos-simple::c0015"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q07",
+      "doc_id": "url:paxos-simple",
+      "question": "State property P1a for when an acceptor may accept proposal n.",
+      "answer_reference": "An acceptor can accept a proposal numbered n iff it has not responded to a prepare request having a number greater than n.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "P1a . An acceptor can accept a proposal numbered n iﬀ it has not responded\nto a prepare request having a number greater than n.",
+          "chunk_ids": [
+            "url:paxos-simple::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q08",
+      "doc_id": "url:paxos-simple",
+      "question": "How does P1a relate to P1?",
+      "answer_reference": "P1a subsumes P1.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "Observe that P1a subsumes P1.",
+          "chunk_ids": [
+            "url:paxos-simple::c0016"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q09",
+      "doc_id": "url:paxos-simple",
+      "question": "How does the paper describe the central server in the state-machine approach?",
+      "answer_reference": "As a deterministic state machine that performs client commands in some sequence.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Implementing a State Machine",
+          "quote": "The server can be described as\na deterministic state machine that performs client commands in some se-\nquence.",
+          "chunk_ids": [
+            "url:paxos-simple::c0045"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0045"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q10",
+      "doc_id": "url:paxos-simple",
+      "question": "Why does Lamport say Paxos has been regarded as difficult to understand?",
+      "answer_reference": "Perhaps because the original presentation was Greek to many readers.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "The Paxos algorithm for implementing a fault-tolerant distributed system\nhas been regarded as diﬃcult to understand, perhaps because the original\npresentation was Greek to many readers [5].",
+          "chunk_ids": [
+            "url:paxos-simple::c0004"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q11",
+      "doc_id": "url:paxos-simple",
+      "question": "How does a proposer issue a proposal to acceptors?",
+      "answer_reference": "By sending, to some set of acceptors, a request that the proposal be accepted.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "A proposer issues a proposal by sending, to some set of acceptors, a request\nthat the proposal be accepted.",
+          "chunk_ids": [
+            "url:paxos-simple::c0015"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "paxos_q12_mh",
+      "doc_id": "url:paxos-simple",
+      "question": "Across choosing a value and acceptor rules, what majority acceptance and P1a constraint together ensure about chosen proposals?",
+      "answer_reference": "A value is chosen when a proposal is accepted by a majority; an acceptor may accept n only if it has not answered a higher-numbered prepare (P1a).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "A\nvalue is chosen when a single proposal with that value has been accepted by\na majority of the acceptors. In that case, we say that the proposal (as well\nas its value) has been chosen.",
+          "chunk_ids": [
+            "url:paxos-simple::c0009"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Choosing a Value",
+          "quote": "P1a . An acceptor can accept a proposal numbered n iﬀ it has not responded\nto a prepare request having a number greater than n.",
+          "chunk_ids": [
+            "url:paxos-simple::c0016"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:paxos-simple::c0009",
+        "url:paxos-simple::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    }
+  ]
+}
