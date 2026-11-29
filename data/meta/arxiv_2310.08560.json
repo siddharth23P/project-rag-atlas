@@ -1,0 +1,45 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2310.08560",
+  "title": "MemGPT: Towards LLMs as Operating Systems",
+  "authors": [
+    "Charles Packer",
+    "Sarah Wooders",
+    "Kevin Lin",
+    "Vivian Fang",
+    "Shishir G. Patil",
+    "Ion Stoica",
+    "Joseph E. Gonzalez"
+  ],
+  "published_date": "2023-10-12",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2310.08560v2",
+  "abstract": "Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis. To enable using context beyond limited context windows, we propose virtual context management, a technique drawing inspiration from hierarchical memory systems in traditional operating systems that provide the appearance of large memory resources through data movement between fast and slow memory. Using this technique, we introduce MemGPT (Memory-GPT), a system that intelligently manages different memory tiers in order to effectively provide extended context within the LLM's limited context window, and utilizes interrupts to manage control flow between itself and the user. We evaluate our OS-inspired design in two domains where the limited context windows of modern LLMs severely handicaps their performance: document analysis, where MemGPT is able to analyze large documents that far exceed the underlying LLM's context window, and multi-session chat, where MemGPT can create conversational agents that remember, reflect, and evolve dynamically through long-term interactions with their users. We release MemGPT code and data for our experiments at https://memgpt.ai.",
+  "topics": [
+    "agents",
+    "llm",
+    "long-context",
+    "memory",
+    "tool-use"
+  ],
+  "paper_type": "systems",
+  "related_papers": [
+    {
+      "title": "Hierarchical Memory Networks for Long-Term Context in Language Models",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "Long-Context Language Models: Challenges and Approaches",
+      "doc_id": null,
+      "relation": "prerequisite"
+    }
+  ],
+  "language": "en",
+  "page_count": 13,
+  "pdf_sha256": "9f674bcff69c86f11c813dcfad613d8841f5f8ed17979e3c4df06a91df7762e0",
+  "ingested_at": "2026-11-29T02:40:11.879668Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2310.08560",
+  "title": "MemGPT: Towards LLMs as Operating Systems",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes rematched onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Natural rematch only (0 coverage carves).",
+  "questions": [
+    {
+      "question_id": "memgpt_q01",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What constraint on LLMs limits extended conversations and document analysis?",
+      "answer_reference": "Limited context windows.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q02",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What technique do the authors propose, and what OS idea inspires it?",
+      "answer_reference": "Virtual context management, inspired by hierarchical memory / virtual memory paging.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we propose virtual context management, a technique drawing inspiration from hierarchical memory systems in traditional operating systems which provide the illusion of an extended virtual memory via paging between physical memory and disk.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q03",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What is MemGPT according to the abstract?",
+      "answer_reference": "MemoryGPT — manages storage tiers to extend context within a limited LLM window.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "MemGPT (MemoryGPT), a system that intelligently manages different storage tiers in order to effectively provide extended context within the LLM’s limited context window",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q04",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What two primary memory types does MemGPT’s multi-level architecture delineate?",
+      "answer_reference": "Main context (like RAM) and external context (like disk).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2. MemGPT (MemoryGPT)",
+          "quote": "MemGPT’s OS-inspired multi-level memory architecture delineates between two primary memory types: main context (analogous to main memory/physical memory/RAM) and external context (analogous to disk memory/disk storage).",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q05",
+      "doc_id": "arxiv:2310.08560",
+      "question": "Into which three contiguous sections are MemGPT prompt tokens split?",
+      "answer_reference": "System instructions, working context, and FIFO Queue.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1. Main context (prompt tokens)",
+          "quote": "The prompt tokens in MemGPT are split into three contiguous sections: the system instructions, working context, and FIFO Queue.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q06",
+      "doc_id": "arxiv:2310.08560",
+      "question": "How is working context described, and how can it be written?",
+      "answer_reference": "Fixed-size read/write unstructured text, writable only via MemGPT function calls.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1. Main context (prompt tokens)",
+          "quote": "Working context is a fixed-size read/write block of unstructured text, writeable only via MemGPT function calls.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0009"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q07",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What does the queue manager do when prompt tokens exceed the warning token count?",
+      "answer_reference": "Inserts a memory-pressure system message warning of impending queue eviction.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.2. Queue Manager",
+          "quote": "When the prompt tokens exceed the ‘warning token count‘ of the underlying LLM’s context window (e.g. 70% of the context window), the queue manager inserts a system message into the queue warning the LLM of an impending queue eviction (a ‘memory pressure‘ warning)",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0014"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q08",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What does function chaining allow MemGPT to do?",
+      "answer_reference": "Execute multiple function calls sequentially before returning control to the user.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.4. Control flow and function chaining",
+          "quote": "Function chaining allows MemGPT to execute multiple function calls sequentially before returning control to the user.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0022"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q09",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What kinds of events can trigger LLM inference in MemGPT?",
+      "answer_reference": "User messages, system messages, user interactions, and timed/scheduled events.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.4. Control flow and function chaining",
+          "quote": "In MemGPT, events trigger LLM inference: events are generalized inputs to MemGPT and can consist of user messages (in chat applications), system messages (e.g. main context capacity warnings), user interactions (e.g. an alert that a user just logged in, or an alert that they finished uploading a document), and timed events that are run on a regular schedule (allowing MemGPT to run ‘unprompted’ without user intervention).",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0021"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q10",
+      "doc_id": "arxiv:2310.08560",
+      "question": "On which two criteria do the authors assess MemGPT for conversational agents?",
+      "answer_reference": "Consistency and engagement.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1. MemGPT for conversational agents",
+          "quote": "By evaluating on consistency and engagement, we can determine how well MemGPT handles the challenges of long-term conversational interaction compared to fixed-context baselines.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0023"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q11",
+      "doc_id": "arxiv:2310.08560",
+      "question": "On the deep memory retrieval task, how does MemGPT compare to fixed-memory baselines?",
+      "answer_reference": "MemGPT clearly improves accuracy and ROUGE over the corresponding base LLM baselines.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1.1. Deep Memory Retrieval Task",
+          "quote": "In this task, we see that MemGPT clearly improves the performance of the underlying base LLM: there is a clear drop in both accuracy and ROUGE scores when going from MemGPT to the corresponding LLM baselines.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0027"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q12",
+      "doc_id": "arxiv:2310.08560",
+      "question": "What is the goal of the nested key-value retrieval task?",
+      "answer_reference": "Demonstrate how MemGPT can collate information from multiple data sources.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.2.2. Nested Key-Value Retrieval (KV)",
+          "quote": "The goal of this task is to demonstrate how MemGPT can collate information from multiple data sources.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0040"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q13",
+      "doc_id": "arxiv:2310.08560",
+      "question": "In nested KV retrieval, why may values themselves be keys?",
+      "answer_reference": "So the agent must perform a multi-hop lookup.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.2.2. Nested Key-Value Retrieval (KV)",
+          "quote": "where values themselves may be keys, thus requiring the agent to perform a multi-hop lookup.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0042"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0042"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q14",
+      "doc_id": "arxiv:2310.08560",
+      "question": "How does MemGPT with GPT-4 behave as nesting levels increase in the nested KV task?",
+      "answer_reference": "Unaffected by nesting depth; performs nested lookup via repeated function queries.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.2.2. Nested Key-Value Retrieval (KV)",
+          "quote": "MemGPT with GPT-4 on the other hand is unaffected with the number of nesting levels and is able to perform the nested lookup by accessing the key-value pairs stored in main context repeatedly via function queries.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0043"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0043"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "memgpt_q15",
+      "doc_id": "arxiv:2310.08560",
+      "question": "How does MemGPT move information between main context and external context, and what counts as in-context?",
+      "answer_reference": "Main context is in-context prompt tokens; MemGPT moves data between main and external context via LLM-generated function calls.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2. MemGPT (MemoryGPT)",
+          "quote": "Main context consists of the LLM prompt tokens—anything in main context is considered in-context and can be accessed by the LLM processor during inference.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0008"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "2.3. Function executor",
+          "quote": "MemGPT orchestrates data movement between main context and external context via function calls that are generated by the LLM processor.",
+          "chunk_ids": [
+            "arxiv:2310.08560::c0017"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.08560::c0008",
+        "arxiv:2310.08560::c0017"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    }
+  ]
+}
