@@ -404,3 +404,9 @@ python -m scripts.validate_eval --doc-id url:cap-gilbert-lynch
 python -m scripts.index_doc --doc-id url:cap-gilbert-lynch --from-lock --batch
 python -m scripts.run_eval --doc-id url:cap-gilbert-lynch --batch
 
+# pacelc-abadi (Batch 7D OA PDF):
+python -m scripts.ingest_oa_pdf --slug pacelc-abadi
+python -m scripts.validate_eval --doc-id url:pacelc-abadi
+python -m scripts.index_doc --doc-id url:pacelc-abadi --from-lock --batch
+python -m scripts.run_eval --doc-id url:pacelc-abadi --batch
+

@@ -329,6 +329,11 @@ def test_cap_pdf_host_allowlisted() -> None:
     assert host_allowed("https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf")
     assert host_allowed("https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf")
     assert not host_allowed("https://evil.example/cap.pdf")
+def test_pacelc_pdf_host_allowlisted() -> None:
+    assert host_allowed("https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf")
+    assert host_allowed("https://cs.umd.edu/~abadi/papers/abadi-pacelc.pdf")
+    assert not host_allowed("https://evil.example/pacelc.pdf")
+
 
 
 

@@ -1,0 +1,8 @@
+{
+  "doc_id": "url:pacelc-abadi",
+  "blocked": true,
+  "metrics": null,
+  "blocker": "OpenAI billing hard limit",
+  "lock_chunks": 38,
+  "batch": true
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:pacelc-abadi",
+  "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+  "authors": [
+    "Daniel J. Abadi"
+  ],
+  "published_date": "2012-02-01",
+  "source": "url",
+  "source_url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
+  "abstract": "The CAP theorem's impact on modern distributed database system design is more limited than is often perceived. CAP should be extended to PACELC: if there is a partition (P), how does the system trade off availability and consistency (A and C); else (EL), when the system is running normally in the absence of partitions, how does the system trade off latency (L) and consistency (C)?",
+  "topics": [
+    "databases",
+    "distributed"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 6,
+  "pdf_sha256": "ecc847f31d99f2bc63297b6b4f7f7f97dedd75f048242e831acebc4e2d2b017c",
+  "ingested_at": "2026-11-29T03:18:26.995677Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "related_papers"
+  ]
+}

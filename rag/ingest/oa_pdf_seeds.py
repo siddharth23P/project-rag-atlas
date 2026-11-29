@@ -165,6 +165,24 @@ CAP_GILBERT_LYNCH = OaPdfSeedSpec(
     published_date=date(2012, 2, 1),
 )
 
+PACELC_ABADI = OaPdfSeedSpec(
+    slug="pacelc-abadi",
+    title="Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    pdf_url="https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
+    source_url="https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
+    authors=("Daniel J. Abadi",),
+    abstract=(
+        "The CAP theorem's impact on modern distributed database system design is more limited "
+        "than is often perceived. CAP should be extended to PACELC: if there is a partition (P), "
+        "how does the system trade off availability and consistency (A and C); else (EL), when the "
+        "system is running normally in the absence of partitions, how does the system trade off "
+        "latency (L) and consistency (C)?"
+    ),
+    topics=("distributed", "databases"),
+    paper_type=PaperType.systems,
+    published_date=date(2012, 2, 1),
+)
+
 OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     ORCA_OSDI22.slug: ORCA_OSDI22,
     PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
@@ -173,6 +191,7 @@ OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     SPANNER_OSDI12.slug: SPANNER_OSDI12,
     MAPREDUCE_OSDI04.slug: MAPREDUCE_OSDI04,
     CAP_GILBERT_LYNCH.slug: CAP_GILBERT_LYNCH,
+    PACELC_ABADI.slug: PACELC_ABADI,
 }
 
 

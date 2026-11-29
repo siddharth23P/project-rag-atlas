@@ -80,6 +80,9 @@ data/raw/**
 !data/eval/url_dynamo-sosp07.json
 !data/meta/url_dynamo-sosp07.json
 !data/raw/url_dynamo-sosp07.pdf
+!data/eval/url_pacelc-abadi.json
+!data/meta/url_pacelc-abadi.json
+!data/raw/url_pacelc-abadi.pdf
 !data/eval/url_cap-gilbert-lynch.json
 !data/meta/url_cap-gilbert-lynch.json
 !data/raw/url_cap-gilbert-lynch.pdf
@@ -327,6 +330,8 @@ data/runs/**
 !data/runs/paxos_agentic_formal/**
 !data/runs/raft_agentic_formal/
 !data/runs/raft_agentic_formal/**
+!data/runs/pacelc_agentic_formal/
+!data/runs/pacelc_agentic_formal/**
 !data/runs/cap_agentic_formal/
 !data/runs/cap_agentic_formal/**
 !data/runs/mapreduce_agentic_formal/

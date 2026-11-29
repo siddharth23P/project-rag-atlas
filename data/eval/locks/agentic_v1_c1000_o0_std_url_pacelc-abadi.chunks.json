@@ -1,0 +1,686 @@
+[
+  {
+    "chunk_id": "url:pacelc-abadi::c0000",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nCOVER FEATURE\n37FEBRUARY 2012Published by the IEEE Computer Society0018-9162/12/$31.00 © 2012 IEEE \ncapabilities and in exposing the exaggerated marketing \nhype of many commercial DDBSs. However, since its \ninitial formal proof,7 CAP has become increasingly mis-\nunderstood and misapplied, potentially causing significant \nharm. In particular, many designers incorrectly conclude \nthat the theorem imposes certain restrictions on a DDBS \nduring normal system operation, and therefore imple-\nment an unnecessarily limited system. In reality, CAP only \nposits limitations in the face of certain types of failures, \nand does not constrain any system capabilities during \nnormal operation. \nNonetheless, the fundamental tradeoffs that inhibit \nDDBSs’ capabilities during normal operation have influ-\nenced the different design choices of well-known systems. \nIn fact, one particular tradeoff—between consistency and \nlatency—arguably has been more influential on DDBS",
+    "section_path": "Preamble",
+    "token_estimate": 214,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0001",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 1,
+    "text": "[Section: Preamble]\ndesign than the CAP tradeoffs. Both sets of tradeoffs are \nimportant; unifying CAP and the consistency/latency trade-\noff into a single formulation—PACELC—can accordingly \nlead to a deeper understanding of modern DDBS design.\nCAP IS FOR FAILURES\nCAP basically states that in building a DDBS, designers \ncan choose two of three desirable properties: consistency \n(C), availability (A), and partition tolerance (P). Therefore, \nonly CA systems (consistent and highly available, but not \npartition-tolerant), CP systems (consistent and partition-\ntolerant, but not highly available), and AP systems (highly \navailable and partition-tolerant, but not consistent) are \npossible.\nMany modern DDBSs—including SimpleDB/Dynamo, \nCassandra, Voldemort, Sherpa/PNUTS, and Riak—do not \nA\nlthough research on distributed database sys-\ntems began decades ago, it was not until recently \nthat industry began to make extensive use of \nDDBSs. There are two primary drivers for this",
+    "section_path": "Preamble",
+    "token_estimate": 232,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0002",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 2,
+    "text": "[Section: Preamble]\ntrend. First, modern applications require increased data \nand transactional throughput, which has led to a desire \nfor elastically scalable database systems. Second, the \nincreased globalization and pace of business has led to \nthe requirement to place data near clients who are spread \nacross the world. Examples of DDBSs built in the past 10 \nyears that attempt to achieve high scalability or world-\nwide accessibility (or both) include SimpleDB/Dynamo/\nDynamoDB,1 Cassandra,2 Voldemort (http://project- \nvoldemort.com), Sherpa/PNUTS,3 Riak (http://wiki.basho.\ncom), HBase/BigTable,4 MongoDB (www.mongodb.org), \nVoltDB/H-Store,5 and Megastore.6 \nDDBSs are complex, and building them is difficult. \nTherefore, any tool that helps designers understand the \ntradeoffs involved in creating a DDBS is beneficial. The \nCAP theorem, in particular, has been extremely useful in \nhelping designers to reason through a proposed system’s \nThe CAP theorem’s impact on modern dis-",
+    "section_path": "Preamble",
+    "token_estimate": 239,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0003",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 3,
+    "text": "[Section: Preamble]\ntributed database system design is more \nlimited than is often perceived. Another \ntradeoff—between consistency and latency \n—has had a more direct influence on sev-\neral well-known DDBSs. A proposed new \nformulation, PACELC, unifies this tradeoff \nwith CAP.\nDaniel J. Abadi, Yale University\nConsistency  \nTradeoffs in  \nModern Distributed \nDatabase System \nDesign\nr2aba.indd   37 1/25/12   11:34 AM",
+    "section_path": "Preamble",
+    "token_estimate": 113,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0004",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 4,
+    "text": "[Section: Preamble]\nCOVER FEATURE\ncompUtER 38\nby default guarantee consistency, as defined by CAP. (Al-\nthough consistency of some of these systems became \nadjustable after the initial versions were released, the focus \nhere is on their original design.) In their proof of CAP, Seth \nGilbert and Nancy Lynch7 used the definition of atomic/\nlinearizable consistency: “There must exist a total order \non all operations such that each operation looks as if it \nwere completed at a single instant. This is equivalent to \nrequiring requests of the distributed shared memory to \nact as if they were executing on a single node, responding \nto operations one at a time.” \nGiven that early DDBS research focused on consistent \nsystems, it is natural to assume that CAP was a major influ-\nence on modern system architects, who, during the period \nafter the theorem was proved, built an increasing number \nof systems implementing reduced consistency models. \nThe reasoning behind this assumption is that, because any",
+    "section_path": "Preamble",
+    "token_estimate": 209,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0005",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 5,
+    "text": "[Section: Preamble]\nDDBS must be tolerant of network partitions, according to \nCAP, the system must choose between high availability and \nconsistency. For mission-critical applications in which high \navailability is extremely important, it has no choice but to \nsacrifice consistency.\nHowever, this logic is flawed and not consistent with \nwhat CAP actually says. It is not merely the partition toler-\nance that necessitates a tradeoff between consistency and \navailability; rather, it is the combination of\n • partition tolerance and\n • the existence of a network partition itself. \nThe theorem simply states that a network partition \ncauses the system to have to decide between reducing \navailability or consistency. The probability of a network \npartition is highly dependent on the various details of the \nsystem implementation: Is it distributed over a wide area \nnetwork (WAN), or just a local cluster? What is the quality \nof the hardware? What processes are in place to ensure",
+    "section_path": "Preamble",
+    "token_estimate": 198,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0006",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 6,
+    "text": "[Section: Preamble]\nthat changes to network configuration parameters are \nperformed carefully? What is the level of redundancy? \nNonetheless, in general, network partitions are somewhat \nrare, and are often less frequent than other serious types \nof failure events in DDBSs.8\nAs CAP imposes no system restrictions in the base-\nline case, it is wrong to assume that DDBSs that reduce \nconsistency in the absence of any partitions are doing so \ndue to CAP-based decision-making. In fact, CAP allows \nthe system to make the complete set of ACID (atomicity, \nconsistency, isolation, and durability) guarantees alongside \nhigh availability when there are no partitions. Therefore, \nthe theorem does not completely justify the default con-\nfiguration of DDBSs that reduce consistency (and usually \nseveral other ACID guarantees).\nCONSISTENCY/LATENCY TRADEOFF\nTo understand modern DDBS design, it is important \nto realize the context in which these systems were built. \nAmazon originally designed Dynamo to serve data to the",
+    "section_path": "Preamble",
+    "token_estimate": 222,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0007",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 7,
+    "text": "[Section: Preamble]\ncore services in its e-commerce platform (for example, the \nshopping cart). Facebook constructed Cassandra to power \nits Inbox Search feature. LinkedIn created Voldemort to \nhandle online updates from various write-intensive fea-\ntures on its website. Yahoo built PNUTS to store user data \nthat can be read or written to on every webpage view, to \nstore listings data for Yahoo’s shopping pages, and to store \ndata to serve its social networking applications. Use cases \nsimilar to Amazon’s motivated Riak. \nIn each case, the system typically serves data for web-\npages constructed on the fly and shipped to an active \nwebsite user, and receives online updates. Studies indi-\ncate that latency is a critical factor in online interactions: \nan increase as small as 100 ms can dramatically reduce \nthe probability that a customer will continue to interact or \nreturn in the future.9\nUnfortunately, there is a fundamental tradeoff between",
+    "section_path": "Preamble",
+    "token_estimate": 196,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0008",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 8,
+    "text": "[Section: Preamble]\nconsistency, availability, and latency. (Note that availability \nand latency are arguably the same thing: an unavailable \nsystem essentially provides extremely high latency. For pur-\nposes of this discussion, I consider systems with latencies \nlarger than a typical request timeout, such as a few seconds, \nas unavailable, and latencies smaller than a request timeout, \nbut still approaching hundreds of milliseconds, as “high \nlatency.” However, I will eventually drop this distinction and \nallow the low-latency requirement to subsume both cases. \nTherefore, the tradeoff is really just between consistency \nand latency, as this section’s title suggests.)\nThis tradeoff exists even when there are no network \npartitions, and thus is completely separate from the trade-\noffs CAP describes. Nonetheless, it is a critical factor in the \ndesign of the above-mentioned systems. (It is irrelevant to \nthis discussion whether or not a single machine failure is",
+    "section_path": "Preamble",
+    "token_estimate": 199,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0009",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 9,
+    "text": "[Section: Preamble]\ntreated like a special type of network partition.)\nThe reason for the tradeoff is that a high availability \nrequirement implies that the system must replicate data. \nIf the system runs for long enough, at least one compo-\nnent in the system will eventually fail. When this failure \noccurs, all data that component controlled will become \nunavailable unless the system replicated another version \nof the data prior to the failure. Therefore, the possibility \nof failure, even in the absence of the failure itself, implies \nthat the availability requirement requires some degree of \nIt is wrong to assume that DDBSs that \nreduce consistency in the absence of  \nany partitions are doing so due to CAP-\nbased decision-making.\nr2aba.indd   38 1/25/12   11:34 AM",
+    "section_path": "Preamble",
+    "token_estimate": 174,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0010",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 10,
+    "text": "[Section: Preamble]\n39FEBRUARY 2012\ndata replication during normal system operation. (Note the \nimportant difference between this tradeoff and the CAP \ntradeoffs: while the occurrence of a failure causes the CAP \ntradeoffs, the failure possibility itself results in this tradeoff.)\nTo achieve the highest possible levels of availability, a \nDDBS must replicate data over a WAN to protect against \nthe failure of an entire datacenter due, for example, to a \nhurricane, terrorist attack, or, as in the famous April 2011 \nAmazon EC2 cloud outage, a single network configuration \nerror. The five reduced-consistency systems mentioned \nabove are designed for extremely high availability and \nusually for replication over a WAN. \nDATA REPLICATION\nAs soon as a DDBS replicates data, a tradeoff between \nconsistency and latency arises. This occurs because there \nare only three alternatives for implementing data replica-\ntion: the system sends data updates to all replicas at the",
+    "section_path": "Preamble",
+    "token_estimate": 209,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0011",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 11,
+    "text": "[Section: Preamble]\nsame time, to an agreed-upon master node first, or to a \nsingle (arbitrary) node first. The system can implement \neach of these cases in various ways; however, each imple-\nmentation comes with a consistency/latency tradeoff. \n(1) Data updates sent to all replicas at the  \nsame time\nIf updates do not first pass through a preprocessing \nlayer or some other agreement protocol, replica diver-\ngence—a clear lack of consistency—could ensue (assuming \nmultiple updates to the system are submitted concurrently, \nfor example, from different clients), as each replica might \nchoose a different order in which to apply the updates. \n(Even if all updates are commutative—such that each rep-\nlica will eventually become consistent, despite the fact \nthat the replicas could possibly apply updates in different \norders—Gilbert and Lynch’s strict definition of consis-\ntency7 still does not hold. However, generalized Paxos10 \ncan provide consistent replication in a single round-trip.)",
+    "section_path": "Preamble",
+    "token_estimate": 217,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0012",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 12,
+    "text": "[Section: Preamble]\nOn the other hand, if updates first pass through a pre-\nprocessing layer or all nodes involved in the write use an \nagreement protocol to decide on the order of operations, \nthen it is possible to ensure that all replicas will agree on \nthe order in which to process the updates. However, this \nleads to several sources of increased latency. In the case of \nthe agreement protocol, the protocol itself is the additional \nsource of latency. \nIn the case of the preprocessor, there are two sources \nof latency. First, routing updates through an additional \nsystem component (the preprocessor) increases latency. \nSecond, the preprocessor consists of either multiple \nmachines or a single machine. In the former case, an agree-\nment protocol to decide on operation ordering is needed \nacross the machines. In the latter case, the system forces \nall updates, no matter where they are initiated—potentially \nanywhere in the world—to route all the way to the single",
+    "section_path": "Preamble",
+    "token_estimate": 208,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0013",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 13,
+    "text": "[Section: Preamble]\npreprocessor first, even if another data replica is nearer to \nthe update initiation location. \n(2) Data updates sent to an agreed-upon  \nlocation first\nI will refer to this agreed-upon location as a “master \nnode” (different data items can have different master \nnodes). This master node resolves all requests to update \nthe data item, and the order that it chooses to perform \nthese updates determines the order in which all replicas \nperform the updates. After the master node resolves up-\ndates, it replicates them to all replica locations. \nThere are three replication options:\n a. The replication is synchronous: the master node \nwaits until all updates have made it to the replica(s). \nThis ensures that the replicas remain consistent, but \nsynchronous actions across independent entities, \nespecially over a WAN, increase latency due to the re-\nquirement to pass messages between these entities and \nthe fact that latency is limited by the slowest entity.",
+    "section_path": "Preamble",
+    "token_estimate": 205,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0014",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 14,
+    "text": "[Section: Preamble]\nb. The replication is asynchronous: the system treats \nthe update as if it were completed before it has been \nreplicated. Typically, the update has at least made it to \nstable storage somewhere before the update’s initiator \nlearns that it has completed (in case the master node \nfails), but there are no guarantees that the system has \npropagated the update. The consistency/latency trade-\noff in this case depends on how the system deals with \nreads:\n  i. If the system routes all reads to the master node  \n  and serves them from there, then there is no reduc- \n  tion in consistency. However, there are two latency  \n  problems with this approach:\n  1. Even if there is a replica close to the read- \n  request initiator, the system must still route  \n  the request to the master node, which po- \n  tentially could be physically much farther  \n  away. \n  2. If the master node is overloaded with other  \n  requests or has failed, there is no option to",
+    "section_path": "Preamble",
+    "token_estimate": 226,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0015",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 15,
+    "text": "[Section: Preamble]\nserve the read from a different node. Rather,  \n  the request must wait for the master node  \n  to become free or recover. In other words,  \n  lack of load balancing options increases  \n  latency potential.\nAs soon as a DDBS replicates data, a \ntradeoff between consistency and  \nlatency arises.\nr2aba.indd   39 1/25/12   11:34 AM",
+    "section_path": "Preamble",
+    "token_estimate": 94,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0016",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 16,
+    "text": "[Section: Preamble]\nCOVER FEATURE\ncompUtER 40\n  ii. If the system can serve reads from any node,  \n  read latency is much better, but this can also  \n  result in inconsistent reads of the same data item,  \n  as different locations have different versions  \n  of a data item while the system is still propagat- \n  ing updates, and it could send a read to any of  \n  these locations. Although the level of reduced  \n  consistency can be bounded by keeping track  \n  of update sequence numbers and using them to  \n  implement sequential/timeline consistency or  \n  read-your-writes consistency, these are none- \n  theless reduced consistency options. Further- \n  more, write latency can be high if the master  \n  node for a write operation is geographically  \n  distant from the write requester.\n c. A combination of (a) and (b) is possible: the system \nsends updates to some subset of replicas synchro-\nnously, and the rest asynchronously. The consistency/\nlatency tradeoff in this case again is determined by",
+    "section_path": "Preamble",
+    "token_estimate": 229,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0017",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 17,
+    "text": "[Section: Preamble]\nhow the system deals with reads: \n  i. If it routes reads to at least one node that has  \n  been synchronously updated—for example,  \n  when R + W > N in a quorum protocol, where R  \n  is the number of nodes involved in a synchro- \n  nous read, W is the number of nodes involved  \n  in a synchronous write, and N is the number of  \n  replicas—then consistency can be preserved.  \n  However, the latency problems of (a), (b)(i)(1),  \n  and (b)(i)(2) are all present, though to somewhat  \n  lesser degrees, as the number of nodes involved  \n  in the synchronization is smaller, and more than  \n  one node can potentially serve read requests. \n  ii. If it is possible for the system to serve reads from  \n  nodes that have not been synchronously  \n  updated, for example, when R + W ≤ N, then  \n  inconsistent reads are possible, as in (b)(ii).\n  Technically, simply using a quorum protocol is not \nsufficient to guarantee consistency to the level defined",
+    "section_path": "Preamble",
+    "token_estimate": 244,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0018",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 18,
+    "text": "[Section: Preamble]\nby Gilbert and Lynch. However, the protocol additions \nneeded to ensure complete consistency11 are not rel-\nevant here. Even without these additions, latency is \nalready inherent in the quorum protocol. \n(3) Data updates sent to an arbitrary location \nfirst\nThe system performs updates at that location, and then \npropagates them to the other replicas. The difference be-\ntween this case and (2) is that the location the system \nsends updates to for a particular data item is not always \nthe same. For example, two different updates for a par-\nticular data item can be initiated at two different locations \nsimultaneously. \nThe consistency/latency tradeoff again depends on two \noptions:\n a. If replication is synchronous, then the latency prob-\nlems of (2)(a) are present. Additionally, the system can \nincur extra latency to detect and resolve cases of si-\nmultaneous updates to the same data item initiated at \ntwo different locations.\n b. If replication is asynchronous, then consistency prob-",
+    "section_path": "Preamble",
+    "token_estimate": 223,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0019",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 19,
+    "text": "[Section: Preamble]\nlems similar to (1) and (2)(b) are present.\nTRADEOFF EXAMPLES\nNo matter how a DDBS replicates data, clearly it must \ntrade off consistency and latency. For carefully controlled \nreplication across short distances, reasonable options \nsuch as (2)(a) exist because network communication la-\ntency is small in local datacenters; however, for replication \nover a WAN, there is no way around the consistency/la-\ntency tradeoff.\nTo more fully understand the tradeoff, it is helpful to \nconsider how four DDBSs designed for extremely high \navailability—Dynamo, Cassandra, PNUTS, and Riak— \nreplicate data. As these systems were designed for low-\nlatency interactions with active Web clients, each one \nsacrifices consistency for improved latency. \nDynamo, Cassandra, and Riak use a combination of \n(2)(c) and (3). In particular, the system sends updates to \nthe same node and then propagates these synchronously \nto W other nodes—that is, case (2)(c). The system sends",
+    "section_path": "Preamble",
+    "token_estimate": 239,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0020",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 20,
+    "text": "[Section: Preamble]\nreads synchronously to R nodes, with R + W typically \nbeing set to a number less than or equal to N, leading to \nthe possibility of inconsistent reads. However, the system \ndoes not always send updates to the same node for a par-\nticular data item—for example, this can happen in various \nfailure cases, or due to rerouting by a load balancer. This \nleads to the situation described in (3) and potentially more \nsubstantial consistency shortfalls. PNUTS uses option  \n(2)(b)(ii), achieving excellent latency at reduced \nconsistency. \nA recent study by Jun Rao, Eugene Shekita, and Sandeep \nTata12 provides further evidence of the consistency/latency \ntradeoff in these systems’ baseline implementation. The \nresearchers experimentally evaluated two options in Cas-\nsandra’s consistency/latency tradeoff. The first option, \n“weak reads,” allows the system to service reads from any \nreplica, even if that replica has not received all outstand-\ning updates for a data item. The second option, “quorum",
+    "section_path": "Preamble",
+    "token_estimate": 236,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0021",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 21,
+    "text": "[Section: Preamble]\nreads,” requires the system to explicitly check for incon-\nsistency across multiple replicas before reading data. The \nFor data replication over a WAN, there is \nno way around the consistency/latency \ntradeoff.\nr2aba.indd   40 1/25/12   11:34 AM",
+    "section_path": "Preamble",
+    "token_estimate": 70,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0022",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 22,
+    "text": "[Section: Preamble]\nIgnoring the consistency/latency \ntradeoff of replicated systems is a  \nmajor oversight, as it is present at all \ntimes during system operation.\n41FEBRUARY 2012\nsecond option clearly increases consistency at the cost of \nadditional latency relative to the first option. The differ-\nence in latency between these two options can be a factor \nof four or more. \nAnother study by Hiroshi Wada and colleagues13 seems \nto contradict this result. These researchers found that \nrequesting a consistent read in SimpleDB does not signifi-\ncantly increase latency relative to the default (potentially \ninconsistent) read option. However, the researchers per-\nformed these experiments in a single Amazon region (US \nWest), and they speculate that SimpleDB uses master-slave \nreplication, which is possible to implement with a modest \nlatency cost if the replication occurs over a short dis-\ntance. In particular, Wada and colleagues concluded that  \nSimpleDB forces all consistent reads to go to the master in",
+    "section_path": "Preamble",
+    "token_estimate": 216,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0023",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 23,
+    "text": "[Section: Preamble]\ncharge of writing the same data. As long as the read request \ncomes from a location that is physically close to the master, \nand as long as the master is not overloaded, then the ad-\nditional latency of the consistent read is not visible (both \nthese conditions were true in their experiments). \nIf SimpleDB had replicated data across Amazon regions, \nand the read request came from a different region than the \nmaster’s location, the latency cost of the consistent read \nwould have been more apparent. Even without replication \nacross regions (SimpleDB does not currently support rep-\nlication across regions), official Amazon documentation \nwarns users of increased latency and reduced throughput \nfor consistent reads.\nAll four DDBSs allow users to change the default pa-\nrameters to exchange increased consistency for worse \nlatency—for example, by making R + W more than N in \nquorum-type systems. Nonetheless, the consistency/la-\ntency tradeoff occurs during normal system operation,",
+    "section_path": "Preamble",
+    "token_estimate": 208,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0024",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 24,
+    "text": "[Section: Preamble]\neven in the absence of network partitions. This tradeoff is \nmagnified if there is data replication over a WAN. The obvi-\nous conclusion is that reduced consistency is attributable \nto runtime latency, not CAP.\nPNUTS offers the clearest evidence that CAP is not a \nmajor reason for reduced consistency levels in these sys-\ntems. In PNUTS, a master node owns each data item. The \nsystem routes updates to that item to the master node, and \nthen propagates these updates asynchronously to repli-\ncas over a WAN. PNUTS can serve reads from any replica, \nwhich puts the system into category (2)(b)(ii): it reduces \nconsistency to achieve better latency. However, in the case \nof a network partition, where the master node becomes \nunavailable inside a minority partition, the system by de-\nfault makes the data item unavailable for updates. In other \nwords, the PNUTS default configuration is actually CP: in \nthe case of a partition, the system chooses consistency",
+    "section_path": "Preamble",
+    "token_estimate": 219,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0025",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 25,
+    "text": "[Section: Preamble]\nover availability to avoid the problem of resolving conflict-\ning updates initiated at different master nodes. \nTherefore, the choice to reduce consistency in the base-\nline case is more obviously attributable to the continuous \nconsistency/latency tradeoff than to the consistency/avail-\nability tradeoff in CAP that only occurs upon a network \npartition. Of course, PNUTS’s lack of consistency in the \nbaseline case is also helpful in the network partition case, \nas data mastered in an unavailable partition is still acces-\nsible for reads.\nCAP arguably has more influence on the other three \nsystems. Dynamo, Cassandra, and Riak switch more fully \nto data replication option (3) in the event of a network \npartition and deal with the resulting consistency prob-\nlems using special reconciliation code that runs upon \ndetection of replica divergence. It is therefore reason-\nable to assume that these systems were designed with \nthe possibility of a network partition in mind. Because",
+    "section_path": "Preamble",
+    "token_estimate": 201,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0026",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 26,
+    "text": "[Section: Preamble]\nthese are AP systems, the reconciliation code and abil-\nity to switch to (3) were built into the code from the \nbeginning. However, once that code was there, it is con-\nvenient to reuse some of that consistency flexibility to \nchoose a point in the baseline consistency/latency trade- \noff as well. This argument is more logical than claims \nthat these systems’ designers chose to reduce consistency  \nentirely due to CAP (ignoring the latency factor).\nIn conclusion, CAP is only one of the two major reasons \nthat modern DDBSs reduce consistency. Ignoring the con-\nsistency/latency tradeoff of replicated systems is a major \noversight, as it is present at all times during system opera-\ntion, whereas CAP is only relevant in the arguably rare case \nof a network partition. In fact, the former tradeoff could be \nmore influential because it has a more direct effect on the \nsystems’ baseline operations.\nPACELC\nA more complete portrayal of the space of potential",
+    "section_path": "Preamble",
+    "token_estimate": 220,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0027",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 27,
+    "text": "[Section: Preamble]\nconsistency tradeoffs for DDBSs can be achieved by rewrit-\ning CAP as PACELC (pronounced “pass-elk”): if there is a \npartition (P), how does the system trade off availability and \nconsistency (A and C); else (E), when the system is running \nnormally in the absence of partitions, how does the system \ntrade off latency (L) and consistency (C)? \nNote that the latency/consistency tradeoff (ELC) only \napplies to systems that replicate data. Otherwise, the \nsystem suffers from availability issues upon any type of \nfailure or overloaded node. Because such issues are just \ninstances of extreme latency, the latency part of the ELC \ntradeoff can incorporate the choice of whether or not to \nreplicate data.\nr2aba.indd   41 1/25/12   11:35 AM",
+    "section_path": "Preamble",
+    "token_estimate": 193,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0028",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 28,
+    "text": "[Section: Preamble]\nCOVER FEATURE\ncompUtER 42\nThe default versions of Dynamo, Cassandra, and Riak \nare PA/EL systems: if a partition occurs, they give up con-\nsistency for availability, and under normal operation they \ngive up consistency for lower latency. Giving up both Cs \nin PACELC makes the design simpler; once a system is \nconfigured to handle inconsistencies, it makes sense to \ngive up consistency for both availability and lower latency. \nHowever, these systems have user-adjustable settings to \nalter the ELC tradeoff—for example, by increasing R + W,  \nthey gain more consistency at the expense of latency (al-\nthough they cannot achieve full consistency as defined by \nGilbert and Lynch, even if R + W > N).\nFully ACID systems such as VoltDB/H-Store and Mega-\nstore are PC/EC: they refuse to give up consistency, and \nwill pay the availability and latency costs to achieve it. \nBigTable and related systems such as HBase are also \nPC/EC.\nMongoDB can be classified as a PA/EC system. In the",
+    "section_path": "Preamble",
+    "token_estimate": 234,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0029",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 29,
+    "text": "[Section: Preamble]\nbaseline case, the system guarantees reads and writes to \nbe consistent. However, MongoDB uses data replication \noption (2), and if the master node fails or is partitioned \nfrom the rest of the system, it stores all writes that have \nbeen sent to the master node but not yet replicated in a \nlocal rollback directory. Meanwhile, the rest of the system \nelects a new master to remain available for reads and \nwrites. Therefore, the state of the old master and the \nstate of the new master become inconsistent until the \nsystem repairs the failure and uses the rollback directory \nto reconcile the states, which is a manual process today. \n(Technically, when a partition occurs, MongoDB is not \navailable according to the CAP definition of availability, \nas the minority partition is not available. However, in the \ncontext of PACELC, because a partition causes more con-\nsistency issues than availability issues, MongoDB can be \nclassified as a PA/EC system.)",
+    "section_path": "Preamble",
+    "token_estimate": 208,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0030",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 30,
+    "text": "[Section: Preamble]\nPNUTS is a PC/EL system. In normal operation, it \ngives up consistency for latency; however, if a partition \noccurs, it trades availability for consistency. This is admit-\ntedly somewhat confusing: according to PACELC, PNUTS  \nappears to get more consistent upon a network partition. \nHowever, PC/EL should not be interpreted in this way. PC \ndoes not indicate that the system is fully consistent; rather \nit indicates that the system does not reduce consistency \nbeyond the baseline consistency level when a network \npartition occurs—instead, it reduces availability.\nT\nhe tradeoffs involved in building distributed data-\nbase systems are complex, and neither CAP nor \nPACELC can explain them all. Nonetheless, incorpo-\nrating the consistency/latency tradeoff into modern DDBS \ndesign considerations is important enough to warrant \nbringing the tradeoff closer to the forefront of architec-\ntural discussions. \nAcknowledgments\nThis article went through several iterations and modifica-",
+    "section_path": "Preamble",
+    "token_estimate": 219,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0031",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 31,
+    "text": "[Section: Preamble]\ntions thanks to extremely helpful and detailed feedback from \nSamuel Madden, Andy Pavlo, Evan Jones, Adam Marcus, \nDaniel Weinreb, and three anonymous reviewers.",
+    "section_path": "Preamble",
+    "token_estimate": 41,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0032",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 32,
+    "text": "[Section: References]\n1. G. DeCandia et al., “Dynamo: Amazon’s Highly Available \nKey-Value Store,” Proc. 21st ACM SIGOPS Symp. Operating \nSystems Principles (SOSP 07), ACM, 2007, pp. 205-220.\n 2. A. Lakshman and P. Malik, “Cassandra: Structured Storage \nSystem on a P2P Network,” Proc. 28th ACM Symp. Prin-\nciples of Distributed Computing (PODC 09), ACM, 2009, \narticle no. 5; doi:10.1145/1582716.1582722. \n 3. B.F. Cooper et al., “PNUTS: Yahoo!’s Hosted Data Serving \nPlatform,” Proc. VLDB Endowment (VLDB 08), ACM, 2008, \npp. 1277-1288. \n 4. F. Chang et al., “Bigtable: A Distributed Storage System for \nStructured Data,” Proc. 7th Usenix Symp. Operating Sys-\ntems Design and Implementation (OSDI 06), Usenix, 2006, \npp. 205-218. \n 5. M. Stonebraker et al., “The End of an Architectural Era (It’s \nTime for a Complete Rewrite),” Proc. VLDB Endowment \n(VLDB 07), ACM, 2007, pp. 1150-1160. \n 6. J. Baker et al., “Megastore: Providing Scalable, Highly Avail-\nable Storage for Interactive Services,” Proc. 5th Biennial",
+    "section_path": "References",
+    "token_estimate": 356,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0033",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 33,
+    "text": "[Section: References]\nConf. Innovative Data Systems Research (CIDR 11), ACM, \n2011, pp. 223-234. \n 7. S. Gilbert and N. Lynch, “Brewer’s Conjecture and the Fea-\nsibility of Consistent, Available, Partition-Tolerant Web \nServices,” ACM SIGACT News, June 2002, pp. 51-59. \n 8. M. Stonebraker, “Errors in Database Systems, Even-\ntual Consistency, and the CAP Theorem,” blog, \nComm. ACM, 5 Apr. 2010; http://cacm.acm.org/blogs/\nblog-cacm/83396-errors-in-database-systems-eventual-\nconsistency-and-the-cap-theorem.\n 9. J. Brutlag, “Speed Matters for Google Web Search,” unpub-\nlished paper, 22 June 2009, Google; http://code.google.com/\nspeed/files/delayexp.pdf.\n 10. L. Lamport, Generalized Consensus and Paxos, tech. report \nMSR-TR-2005-33, Microsoft Research, 2005; ftp://ftp. \nresearch.microsoft.com/pub/tr/TR-2005-33.pdf.\n 11. H. Attiya, A. Bar-Noy, and D. Dolev, “Sharing Memory Ro-\nbustly in Message-Passing Systems,” JACM, Jan. 1995, pp. \n124-142.\n 12. J. Rao, E.J. Shekita, and S. Tata, “Using Paxos to Build a",
+    "section_path": "References",
+    "token_estimate": 344,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0034",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 34,
+    "text": "[Section: References]\nScalable, Consistent, and Highly Available Datastore,” Proc. \nVLDB Endowment (VLDB 11), ACM, 2011, pp. 243-254.\n 13. H. Wada et al., “Data Consistency Properties and the \nTrade-offs in Commercial Cloud Storage: The Consum-\ners’ Perspective,” Proc. 5th Biennial Conf. Innovative Data \nSystems Research (CIDR 11), ACM, 2011, pp. 134-143. \nDaniel J. Abadi is an assistant professor in the Department \nof Computer Science at Yale University. His research inter-\nests include database system architecture, cloud computing, \nand scalable systems. Abadi received a PhD in computer sci-\nence from Massachusetts Institute of Technology. Contact \nhim at dna@cs.yale.edu; he blogs at http://dbmsmusings.\nblogspot.com and tweets at @daniel_abadi.\nr2aba.indd   42 1/25/12   11:35 AM",
+    "section_path": "References",
+    "token_estimate": 217,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0035",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 35,
+    "text": "[Section: Introduction]\nties and in exposing the exaggerated marketing \nhype of many commercial DDBSs. However, since its \ninitial formal proof,7 CAP has become increasingly mis-\nunderstood and misapplied, potentially causing significant \nharm. In particular, many designers incorrectly conclude \nthat the theorem imposes certain restrictions on a DDBS \nduring normal system operation, and therefore imple-\nment an unnecessarily limited system. In reality, CAP only \nposits limitations in the face of certain types of failures, \nand does not constrain any system capabilities during \nnormal operation. \nNonetheless, the fundamental tradeoffs that inhibit \nDDBSs’ capabilities during normal operation have influ-\nenced the different design choices of well-known systems. \nIn fact, one particular tradeoff—between consistency and \nlatency—arguably has been more influential on DDBS \ndesign than the CAP tradeoffs. Both sets of tradeoffs are \nimportant; unifying CAP and the consistency/latency trade-\no",
+    "section_path": "Introduction",
+    "token_estimate": 208,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0036",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 36,
+    "text": "[Section: CONSISTENCY/LATENCY TRADEOFF]\nten less frequent than other serious types \nof failure events in DDBSs.8\nAs CAP imposes no system restrictions in the base-\nline case, it is wrong to assume that DDBSs that reduce \nconsistency in the absence of any partitions are doing so \ndue to CAP-based decision-making. In fact, CAP allows \nthe system to make the complete set of ACID (atomicity, \nconsistency, isolation, and durability) guarantees alongside \nhigh availability when there are no partitions. Therefore, \nthe theorem does not completely justify the default con-\nfiguration of DDBSs that reduce consistency (and usually \nseveral other ACID guarantees).\nCONSISTENCY/LATENCY TRADEOFF\nTo understand modern DDBS design, it is important \nto realize the context in which these systems were built. \nAmazon originally designed Dynamo to serve data to the \ncore services in its e-commerce platform (for example, the \nshopping cart). Facebook constructed Cassandra to power \nits Inbox Search feature. L",
+    "section_path": "CONSISTENCY/LATENCY TRADEOFF",
+    "token_estimate": 221,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:pacelc-abadi::c0037",
+    "doc_id": "url:pacelc-abadi",
+    "ordinal": 37,
+    "text": "[Section: TRADEOFF EXAMPLES]\nR 42\nThe default versions of Dynamo, Cassandra, and Riak \nare PA/EL systems: if a partition occurs, they give up con-\nsistency for availability, and under normal operation they \ngive up consistency for lower latency. Giving up both Cs \nin PACELC makes the design simpler; once a system is \nconfigured to handle inconsistencies, it makes sense to \ngive up consistency for both availability and lower latency. \nHowever, these systems have user-adjustable settings to \nalter the ELC tradeoff—for example, by increasing R + W,  \nthey gain more consistency at the expense of latency (al-\nthough they cannot achieve full consistency as defined by \nGilbert and Lynch, even if R + W > N).\nFully ACID systems such as VoltDB/H-Store and Mega-\nstore are PC/EC: they refuse to give up consistency, and \nwill pay the availability and latency costs to achieve it. \nBigTable and related systems such as HBase are also \nPC/EC.\nMongoDB can be classified as a PA/EC system. In the \nbaselin",
+    "section_path": "TRADEOFF EXAMPLES",
+    "token_estimate": 234,
+    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

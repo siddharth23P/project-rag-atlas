@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:pacelc-abadi",
+  "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "pac_q01",
+      "doc_id": "url:pacelc-abadi",
+      "question": "What does CAP basically state about DDBS design properties?",
+      "answer_reference": "Designers can choose two of three desirable properties: consistency (C), availability (A), and partition tolerance (P).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "CAP IS FOR FAILURES",
+          "quote": "CAP basically states that in building a DDBS, designers \ncan choose two of three desirable properties: consistency \n(C), availability (A), and partition tolerance (P). Therefore, \nonly CA systems (consistent and highly available, but not \npartition-tolerant), ",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q02",
+      "doc_id": "url:pacelc-abadi",
+      "question": "What three system classes does the CAP framing allow?",
+      "answer_reference": "CA, CP, and AP systems.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "CAP IS FOR FAILURES",
+          "quote": "CA systems (consistent and highly available, but not \npartition-tolerant), CP systems (consistent and partition-\ntolerant, but not highly available), and AP systems (highly \navailable and partition-tolerant, but not consistent) are \npossible.\nMany modern DDBSs—including SimpleDB/",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q03",
+      "doc_id": "url:pacelc-abadi",
+      "question": "When does CAP constrain system capabilities?",
+      "answer_reference": "Only in the face of certain types of failures; it does not constrain capabilities during normal operation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "CAP only \nposits limitations in the face of certain types of failures, \nand does not constrain any system capabilities during \nnormal operation. \nNonetheless, the fundamental tradeoffs that inhibit \nDDBSs’ capabilities d",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0000"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q04",
+      "doc_id": "url:pacelc-abadi",
+      "question": "Which tradeoff has arguably been more influential on DDBS design than CAP?",
+      "answer_reference": "The consistency/latency tradeoff.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "one particular tradeoff—between consistency and \nlatency—arguably has been more influential on DDBS \ndesign than the CAP tradeoffs. Both sets of tradeoffs are \nimportant; unifying CAP and the consistency/latency trade-\no",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0035"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0035"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q05",
+      "doc_id": "url:pacelc-abadi",
+      "question": "How does PACELC rewrite CAP?",
+      "answer_reference": "If there is a partition (P), how does the system trade off availability and consistency (A and C); else (E), when running normally, how does it trade off latency (L) and consistency (C)?",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "PACELC",
+          "quote": "ing CAP as PACELC (pronounced “pass-elk”): if there is a \npartition (P), how does the system trade off availability and \nconsistency (A and C); else (E), when the system is running \nnormally in the absence of partitions, how does the system \ntrade off latency (L) and consistency (C)? \nNote that the latency/consistency ",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0027"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q06",
+      "doc_id": "url:pacelc-abadi",
+      "question": "When does the latency/consistency (ELC) tradeoff apply?",
+      "answer_reference": "Only to systems that replicate data.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "PACELC",
+          "quote": "Note that the latency/consistency tradeoff (ELC) only \napplies to systems that replicate data. Otherwise, the \nsystem suffers from availability issues upon any type of \nfailure or ",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0027"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q07",
+      "doc_id": "url:pacelc-abadi",
+      "question": "What tradeoff arises as soon as a DDBS replicates data?",
+      "answer_reference": "A tradeoff between consistency and latency.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "DATA REPLICATION",
+          "quote": "As soon as a DDBS replicates data, a tradeoff between \nconsistency and latency arises. This occurs because there \nare only three alternatives for implementing data replica-\ntion: the system sends data updates to all repl",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q08",
+      "doc_id": "url:pacelc-abadi",
+      "question": "Why did Amazon originally design Dynamo?",
+      "answer_reference": "To serve data to core services in its e-commerce platform (e.g., the shopping cart).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "CONSISTENCY/LATENCY TRADEOFF",
+          "quote": "Amazon originally designed Dynamo to serve data to the \ncore services in its e-commerce platform (for example, the \nshopping cart). Facebook constructed Cassandra to power \nits Inbox Search feature. L",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0036"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q09",
+      "doc_id": "url:pacelc-abadi",
+      "question": "How are fully ACID systems like VoltDB/H-Store and Megastore classified in PACELC?",
+      "answer_reference": "PC/EC: they refuse to give up consistency and pay availability and latency costs.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "TRADEOFF EXAMPLES",
+          "quote": "Fully ACID systems such as VoltDB/H-Store and Mega-\nstore are PC/EC: they refuse to give up consistency, and \nwill pay the availability and latency costs to achieve it. \nBigTable and related systems such as HBase are also \nPC/EC.\nMongoDB ca",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0028"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q10",
+      "doc_id": "url:pacelc-abadi",
+      "question": "How are BigTable and HBase classified in PACELC?",
+      "answer_reference": "Also PC/EC.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "TRADEOFF EXAMPLES",
+          "quote": "BigTable and related systems such as HBase are also \nPC/EC.\nMongoDB can be classified as a PA/EC system. In the \nbaselin",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0037"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q11_mh",
+      "doc_id": "url:pacelc-abadi",
+      "question": "Across CAP and PACELC, what does Abadi add for normal (non-partition) operation?",
+      "answer_reference": "Beyond CAP's failure-time A/C tradeoff under partitions, PACELC adds the else-case latency vs consistency tradeoff during normal operation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "CAP IS FOR FAILURES",
+          "quote": "CAP basically states that in building a DDBS, designers \ncan choose two of three desirable properties: consistency \n(C), availability (A), and partition tolerance (P). Therefore, \nonly CA systems (con",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0001"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "PACELC",
+          "quote": "ing CAP as PACELC (pronounced “pass-elk”): if there is a \npartition (P), how does the system trade off availability and \nconsistency (A and C); else (E), when the system is running \nnormally in the absence of partitions, how does the system \ntrade off latency (L) and consistency (C)? \nNote that the ",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0027"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0001",
+        "url:pacelc-abadi::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pac_q12",
+      "doc_id": "url:pacelc-abadi",
+      "question": "Which modern DDBSs does the paper list as examples early on?",
+      "answer_reference": "SimpleDB/Dynamo, Cassandra, Voldemort, Sherpa/PNUTS, and Riak.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "CAP IS FOR FAILURES",
+          "quote": "Many modern DDBSs—including SimpleDB/Dynamo, \nCassandra, Voldemort, Sherpa/PNUTS, and Riak—do not \nA\nlthough research on distributed database sys-\ntems began decades ago, it was no",
+          "chunk_ids": [
+            "url:pacelc-abadi::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:pacelc-abadi::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T05:00:00Z",
+      "notes": null
+    }
+  ]
+}
