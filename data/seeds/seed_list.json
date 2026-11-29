@@ -437,6 +437,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Lamport OA PDF"
+    },
+    {
+      "doc_id": "url:websocket-docs",
+      "source": "url",
+      "title": "WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+      "primary_url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "bucket": "backend_networking",
+      "priority": 20,
+      "status": "done",
+      "seed_pages": 8,
+      "notes": "Wave E Batch 6B; RFC 6455 + MDN WebSockets + nginx proxy; formal @k R@5=0.700 MRR@5=0.530 (run 20261129T042724Z_url_websocket-docs_agentic_v1_c1000_o0_std)"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "doc_id": "url:websocket-docs",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
+  "n_questions": 15,
+  "collection_points": 346,
+  "run_id": "20261129T042724Z_url_websocket-docs_agentic_v1_c1000_o0_std",
+  "blocked": false,
+  "batch": true,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.433,
+      "precision_at_k": 0.156,
+      "mrr": 0.467
+    },
+    "k5": {
+      "recall_at_k": 0.7,
+      "precision_at_k": 0.147,
+      "mrr": 0.53
+    },
+    "k10": {
+      "recall_at_k": 0.767,
+      "precision_at_k": 0.08,
+      "mrr": 0.54
+    }
+  },
+  "ragas": {
+    "context_recall": 0.933,
+    "context_precision": 0.72,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.895,
+    "judge": "gpt-4.1-mini",
+    "n_scored": 15,
+    "n_errors": 7
+  }
+}
