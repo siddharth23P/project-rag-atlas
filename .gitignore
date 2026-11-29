@@ -72,6 +72,7 @@ data/raw/**
 !data/raw/url_paxos-simple.pdf
 !data/raw/url_docker-docs.txt
 !data/raw/url_redis-docs.txt
+!data/raw/arxiv_2302.13971.pdf
 !data/raw/url_kubernetes-docs.txt
 !data/raw/url_postgresql-docs.txt
 data/meta/**
@@ -123,6 +124,7 @@ data/meta/**
 !data/meta/url_paxos-simple.json
 !data/meta/url_docker-docs.json
 !data/meta/url_redis-docs.json
+!data/meta/arxiv_2302.13971.json
 !data/meta/url_kubernetes-docs.json
 !data/meta/url_postgresql-docs.json
 data/eval/**
@@ -175,6 +177,7 @@ data/eval/**
 !data/eval/url_paxos-simple.json
 !data/eval/url_docker-docs.json
 !data/eval/url_redis-docs.json
+!data/eval/arxiv_2302.13971.json
 !data/eval/url_kubernetes-docs.json
 !data/eval/url_postgresql-docs.json
 !data/eval/locks/
@@ -283,6 +286,9 @@ data/runs/**
 # Wave E ZeRO formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/zero_agentic_formal/
 !data/runs/zero_agentic_formal/**
+# Wave E LLaMA formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/llama_agentic_formal/
+!data/runs/llama_agentic_formal/**
 # Wave E Docker Engine+Compose docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/kubernetes_agentic_formal/
 !data/runs/kubernetes_agentic_formal/**
