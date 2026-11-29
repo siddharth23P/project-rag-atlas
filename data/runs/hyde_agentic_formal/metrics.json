@@ -1,0 +1,38 @@
+{
+  "doc_id": "arxiv:2212.10496",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "run_id": "20261129T024550Z_arxiv_2212.10496_agentic_v1_c1000_o0_std",
+  "n_questions_used": 13,
+  "collection_points": 69,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.6153846153846154,
+      "precision_at_k": 0.23076923076923078,
+      "mrr": 0.4487179487179487
+    },
+    "k5": {
+      "recall_at_k": 0.6923076923076923,
+      "precision_at_k": 0.15384615384615385,
+      "mrr": 0.4641025641025641
+    },
+    "k10": {
+      "recall_at_k": 0.7692307692307693,
+      "precision_at_k": 0.08461538461538462,
+      "mrr": 0.4750915750915751
+    }
+  },
+  "ragas": {
+    "enabled": true,
+    "judge_model": "gpt-4.1-mini",
+    "mean_context_recall": 1.0,
+    "mean_context_precision": 0.7869349840894717,
+    "mean_faithfulness": 1.0,
+    "mean_answer_relevancy": 0.6944767902470712,
+    "n_scored": 13,
+    "n_errors": 6,
+    "n_questions": 13
+  },
+  "source_artifact": "data/runs/arxiv_2212.10496/20261129T024550Z_arxiv_2212.10496_agentic_v1_c1000_o0_std.json",
+  "coverage_carves": 7,
+  "notes": "--from-lock --batch index + --batch eval; 7 coverage carves after agentic split"
+}

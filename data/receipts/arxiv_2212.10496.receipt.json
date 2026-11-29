@@ -1,0 +1,17 @@
+{
+  "doc_id": "arxiv:2212.10496",
+  "arxiv_id": "2212.10496",
+  "pdf_url": "https://arxiv.org/pdf/2212.10496v1",
+  "pdf_path": "/agent/repos/project-rag-atlas-hyde/data/raw/arxiv_2212.10496.pdf",
+  "pdf_sha256": "dc0ae3c5584ed146beee122e6a9ad9c48547dde048d53e9be8435d8f1d354531",
+  "byte_size": 424964,
+  "fetched_at": "2026-11-29T02:53:02.130222Z",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [
+    "validated_magic",
+    "size_ok",
+    "pages=11"
+  ],
+  "seed_urls": []
+}

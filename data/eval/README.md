@@ -29,6 +29,7 @@ data/eval/arxiv_2307.02483.json   # Jailbroken (Wave E Batch 7A)
 data/eval/arxiv_2309.06180.json   # vLLM / PagedAttention (Wave E Batch 5A)
 data/eval/arxiv_1910.02054.json   # ZeRO (Wave E Batch 7C)
 data/eval/arxiv_2001.08361.json   # Scaling Laws (Kaplan; Wave E Batch 7C)
+data/eval/arxiv_2212.10496.json   # HyDE (Wave E Batch 4B)
 data/eval/url_pydantic-docs.json  # Pydantic v2 docs (Batch 3, source=url)
 data/eval/url_langgraph.json      # LangGraph docs (Batch 3, source=url)
 data/eval/url_langchain-python-docs.json  # LangChain Python docs (Batch 3, source=url)
@@ -73,6 +74,8 @@ python -m scripts.validate_eval --doc-id arxiv:2307.02483
 
 python -m scripts.validate_eval --doc-id arxiv:2309.06180
 python -m scripts.validate_eval --doc-id arxiv:1910.02054
+python -m scripts.validate_eval --doc-id arxiv:2001.08361
+python -m scripts.validate_eval --doc-id arxiv:2212.10496
 python -m scripts.validate_eval --doc-id url:pydantic-docs
 python -m scripts.validate_eval --doc-id url:langgraph
 python -m scripts.validate_eval --doc-id url:langchain-python-docs
@@ -110,7 +113,7 @@ python -m scripts.validate_eval --doc-id arxiv:1706.03762 --skip-integrity
 
 ### Chunk strategy lock / remap (Step 5)
 
-Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, ReAct, Mamba, QLoRA, GPT-3, Speculative Decoding, StreamingLLM, Universal Adversarial Attacks, Indirect Prompt Injection, SmoothQuant, LLM Privacy survey (`arxiv:2310.10383`), FlashAttention (`arxiv:2205.14135`), Medusa (`arxiv:2401.10774`), Jailbroken (`arxiv:2307.02483`), vLLM/PagedAttention (`arxiv:2309.06180`), ZeRO (`arxiv:1910.02054`), Scaling Laws (`arxiv:2001.08361`), Batch 3 URL docs (Pydantic / LangGraph / LangChain / Ragas / OpenAI API / Qdrant / FastAPI / HF Transformers / vLLM / httpx+tenacity / LangSmith), Orca OSDI22 (`url:orca-osdi22`), and Redis docs (`url:redis-docs`) is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct/QLoRA/Speculative Decoding/StreamingLLM/Universal Adversarial Attacks/Indirect Prompt Injection/SmoothQuant/FlashAttention/Medusa/PagedAttention) depresses R@k/MRR vs Attention; GPT-3 / Jailbroken / LangChain / Ragas / OpenAI API / FastAPI / httpx+tenacity / LangSmith / Privacy survey / ZeRO (1 carve) needed little or no coverage carve — still compare within-doc, not 1:1 to the Attention ablation table.
+Project preference locks **`agentic_v1_c1000_o0_std`** (cheap alt `recursive_v1_c1000_o150_std`). Approved gold for Attention, BERT, LoRA, RAG (Lewis), GPTQ, ReAct, Mamba, QLoRA, GPT-3, Speculative Decoding, StreamingLLM, Universal Adversarial Attacks, Indirect Prompt Injection, SmoothQuant, LLM Privacy survey (`arxiv:2310.10383`), FlashAttention (`arxiv:2205.14135`), Medusa (`arxiv:2401.10774`), Jailbroken (`arxiv:2307.02483`), vLLM/PagedAttention (`arxiv:2309.06180`), ZeRO (`arxiv:1910.02054`), Scaling Laws (`arxiv:2001.08361`), HyDE (`arxiv:2212.10496`), Batch 3 URL docs (Pydantic / LangGraph / LangChain / Ragas / OpenAI API / Qdrant / FastAPI / HF Transformers / vLLM / httpx+tenacity / LangSmith), Orca OSDI22 (`url:orca-osdi22`), and Redis docs (`url:redis-docs`) is remapped onto that lock under `data/eval/locks/`. Rematch with `python -m scripts.remap_agentic_gold --doc-id …` after re-chunking (minimal quote rematch drops coverage ids when a natural chunk already full-matches); formal @k must upsert via `python -m scripts.index_doc --doc-id … --from-lock`. Coverage-heavier gold (BERT/LoRA/RAG/GPTQ/ReAct/QLoRA/Speculative Decoding/StreamingLLM/Universal Adversarial Attacks/Indirect Prompt Injection/SmoothQuant/FlashAttention/Medusa/PagedAttention/HyDE) depresses R@k/MRR vs Attention; GPT-3 / Jailbroken / LangChain / Ragas / OpenAI API / FastAPI / httpx+tenacity / LangSmith / Privacy survey / ZeRO (1 carve) needed little or no coverage carve — still compare within-doc, not 1:1 to the Attention ablation table.
 
 Per question:
 

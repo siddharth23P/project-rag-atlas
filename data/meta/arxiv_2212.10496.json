@@ -1,0 +1,34 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2212.10496",
+  "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+  "authors": [
+    "Luyu Gao",
+    "Xueguang Ma",
+    "Jimmy Lin",
+    "Jamie Callan"
+  ],
+  "published_date": "2022-12-20",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2212.10496v1",
+  "abstract": "While dense retrieval has been shown effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we propose to pivot through Hypothetical Document Embeddings~(HyDE). Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a hypothetical document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder~(e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder's dense bottleneck filtering out the incorrect details. Our experiments show that HyDE significantly outperforms the state-of-the-art unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers, across various tasks (e.g. web search, QA, fact verification) and languages~(e.g. sw, ko, ja).",
+  "topics": [
+    "llm",
+    "rag"
+  ],
+  "paper_type": "method",
+  "related_papers": [
+    {
+      "title": "Contriever: Unsupervised Contrastive Learning for Dense Retrieval",
+      "doc_id": null,
+      "relation": "prerequisite"
+    }
+  ],
+  "language": "en",
+  "page_count": 11,
+  "pdf_sha256": "dc0ae3c5584ed146beee122e6a9ad9c48547dde048d53e9be8435d8f1d354531",
+  "ingested_at": "2026-11-29T02:53:00.741622Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}
