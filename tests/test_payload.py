@@ -18,6 +18,7 @@ PAYLOAD_KEYS = {
     "published_date",
     "chunk_strategy_id",
     "embed_model",
+    "special_tokens",
 }
 
 
@@ -46,6 +47,7 @@ def test_payload_keys_and_values() -> None:
     assert payload["published_date"] == "2017-06-12T00:00:00Z"
     assert payload["chunk_strategy_id"] == "recursive_v1_c1000_o150_std"
     assert payload["embed_model"] == "text-embedding-3-small"
+    assert isinstance(payload["special_tokens"], list)
 
 
 def test_payload_published_date_rfc3339_shape() -> None:

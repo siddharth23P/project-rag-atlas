@@ -1,10 +1,11 @@
-"""Classic ID-based retrieval metrics: Recall@k, Precision@k, MRR.
+"""Classic ID-based retrieval metrics: Recall@k, Precision@k, MRR, NDCG.
 
-Primary gate for Phase 1 chunk ablation (RAGAS is secondary).
+Primary gate for Phase 1 chunk ablation (RAGAS is secondary / out of product gate).
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
@@ -15,6 +16,7 @@ class AtKScores:
     recall_at_k: float | None
     precision_at_k: float | None
     mrr: float | None
+    ndcg_at_k: float | None
     hits: int
     k: int
     n_relevant: int
@@ -58,6 +60,30 @@ def reciprocal_rank(
     return 0.0
 
 
+def ndcg_at_k(
+    relevant_ids: set[str],
+    retrieved_ids: list[str],
+    k: int,
+) -> float | None:
+    """Binary-relevance NDCG@k. None if no gold ids; 0.0 if no hits in top-k."""
+    if not relevant_ids:
+        return None
+    if k <= 0:
+        return None
+    top = retrieved_ids[:k]
+    dcg = 0.0
+    for i, cid in enumerate(top, start=1):
+        if cid in relevant_ids:
+            dcg += 1.0 / math.log2(i + 1)
+    ideal_hits = min(len(relevant_ids), k)
+    if ideal_hits == 0:
+        return None
+    idcg = sum(1.0 / math.log2(i + 1) for i in range(1, ideal_hits + 1))
+    if idcg <= 0:
+        return 0.0
+    return dcg / idcg
+
+
 def score_atk(
     relevant_ids: list[str] | set[str],
     retrieved_ids: list[str],
@@ -71,6 +97,7 @@ def score_atk(
         recall_at_k=recall_at_k(gold, retrieved_ids, k),
         precision_at_k=precision_at_k(gold, retrieved_ids, k),
         mrr=reciprocal_rank(gold, retrieved_ids, k=k),
+        ndcg_at_k=ndcg_at_k(gold, retrieved_ids, k),
         hits=hits,
         k=k,
         n_relevant=len(gold),

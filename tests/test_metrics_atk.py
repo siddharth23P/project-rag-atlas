@@ -6,6 +6,7 @@ import pytest
 
 from rag.eval.metrics_atk import (
     mean_ignore_none,
+    ndcg_at_k,
     precision_at_k,
     recall_at_k,
     reciprocal_rank,
@@ -27,11 +28,24 @@ def test_empty_gold_returns_none() -> None:
     assert recall_at_k(set(), retrieved, k=5) is None
     assert precision_at_k(set(), retrieved, k=5) is None
     assert reciprocal_rank(set(), retrieved, k=5) is None
+    assert ndcg_at_k(set(), retrieved, k=5) is None
     scores = score_atk([], retrieved, k=5)
     assert scores.recall_at_k is None
     assert scores.precision_at_k is None
     assert scores.mrr is None
+    assert scores.ndcg_at_k is None
     assert scores.n_relevant == 0
+
+
+def test_ndcg_perfect_and_miss() -> None:
+    gold = {"a", "b"}
+    perfect = ["a", "b", "x"]
+    assert ndcg_at_k(gold, perfect, k=2) == pytest.approx(1.0)
+    miss = ["x", "y", "z"]
+    assert ndcg_at_k(gold, miss, k=3) == 0.0
+    scores = score_atk(gold, ["b", "x", "a"], k=3)
+    assert scores.ndcg_at_k is not None
+    assert 0.0 < scores.ndcg_at_k <= 1.0
 
 
 def test_empty_retrieved_precision_and_mrr_zero() -> None:

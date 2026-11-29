@@ -74,7 +74,36 @@ def main(argv: list[str] | None = None) -> int:
             "Also set OPENAI_USE_BATCH=1. Prefer for formal @k; keep sync for smoke."
         ),
     )
+    p.add_argument(
+        "--retrieve-mode",
+        choices=("dense", "hybrid"),
+        default=None,
+        help=(
+            "Retrieval stack: dense (baseline) or hybrid (special-token lexical + RRF "
+            "[+ optional rerank]). Default: RETRIEVE_MODE / settings (dense until gates)."
+        ),
+    )
+    p.add_argument(
+        "--rerank",
+        action="store_true",
+        default=False,
+        help="Enable local cross-encoder rerank (hybrid only; A2 ablation).",
+    )
+    p.add_argument(
+        "--no-rerank",
+        action="store_true",
+        default=False,
+        help="Force rerank off (overrides RETRIEVE_RERANK).",
+    )
     args = p.parse_args(argv)
+
+    rerank: bool | None
+    if args.no_rerank:
+        rerank = False
+    elif args.rerank:
+        rerank = True
+    else:
+        rerank = None
 
     result = run_eval(
         args.doc_id,
@@ -84,6 +113,8 @@ def main(argv: list[str] | None = None) -> int:
         chunk_strategy_id=args.chunk_strategy_id,
         persist=not args.no_persist,
         use_batch=True if args.batch else None,
+        retrieve_mode=args.retrieve_mode,
+        retrieve_rerank=rerank,
     )
 
     print(format_metric_table(result))
@@ -93,6 +124,9 @@ def main(argv: list[str] | None = None) -> int:
         "n_questions_used": result.n_questions_used,
         "skipped_unapproved": result.skipped_unapproved,
         "collection_points": result.collection_points,
+        "retrieve_mode": result.retrieve_mode,
+        "retrieve_rerank": result.retrieve_rerank,
+        "gate": result.gate,
         "aggregate_atk": result.aggregate_atk,
         "ragas": result.ragas,
         "artifact_path": str(result.artifact_path) if result.artifact_path else None,
@@ -103,6 +137,9 @@ def main(argv: list[str] | None = None) -> int:
     if result.blocked:
         print(f"\nBLOCKED: {result.blocked}", file=sys.stderr)
         return 2
+    if result.gate and not result.gate.get("pass"):
+        print("\nGATE FAIL: per-doc R@3≥0.80 and R@5≥0.95 not met", file=sys.stderr)
+        return 3
     print("Eval OK")
     return 0
 

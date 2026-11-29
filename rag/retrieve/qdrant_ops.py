@@ -20,6 +20,8 @@ PAYLOAD_INDEXES: list[tuple[str, qm.PayloadSchemaType]] = [
     ("chunk_strategy_id", qm.PayloadSchemaType.KEYWORD),
     ("published_date", qm.PayloadSchemaType.DATETIME),
     ("embed_model", qm.PayloadSchemaType.KEYWORD),
+    # C1 hybrid lexical: gated special-token MatchAny (backfill via scripts/backfill_special_tokens.py)
+    ("special_tokens", qm.PayloadSchemaType.KEYWORD),
 ]
 
 VECTOR_NAME = "dense"
@@ -190,6 +192,21 @@ def build_filter(
     return qm.Filter(must=must)
 
 
+def _hit_dict(point_id: Any, score: float, payload: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": str(point_id),
+        "score": float(score),
+        "chunk_id": payload.get("chunk_id"),
+        "doc_id": payload.get("doc_id"),
+        "ordinal": payload.get("ordinal"),
+        "title": payload.get("title"),
+        "topics": payload.get("topics"),
+        "chunk_strategy_id": payload.get("chunk_strategy_id"),
+        "text_preview": (payload.get("text") or "")[:240],
+        "payload": payload,
+    }
+
+
 def search_chunks(
     query_vector: list[float],
     *,
@@ -224,24 +241,94 @@ def search_chunks(
         with_payload=True,
         search_params=qm.SearchParams(exact=exact) if exact else None,
     )
-    out: list[dict[str, Any]] = []
-    for hit in results.points:
-        payload = dict(hit.payload or {})
-        out.append(
-            {
-                "id": str(hit.id),
-                "score": hit.score,
-                "chunk_id": payload.get("chunk_id"),
-                "doc_id": payload.get("doc_id"),
-                "ordinal": payload.get("ordinal"),
-                "title": payload.get("title"),
-                "topics": payload.get("topics"),
-                "chunk_strategy_id": payload.get("chunk_strategy_id"),
-                "text_preview": (payload.get("text") or "")[:240],
-                "payload": payload,
-            }
+    return [
+        _hit_dict(hit.id, float(hit.score or 0.0), dict(hit.payload or {}))
+        for hit in results.points
+    ]
+
+
+def search_lexical_special_tokens(
+    query_specials: list[str],
+    *,
+    k: int = 30,
+    doc_id: str | None = None,
+    topics: list[str] | None = None,
+    paper_type: str | None = None,
+    chunk_strategy_id: str | None = None,
+    embed_model: str | None = None,
+    client: QdrantClient | None = None,
+    collection: str | None = None,
+    scroll_limit: int | None = None,
+) -> list[dict[str, Any]]:
+    """C1 lexical: MatchAny on payload ``special_tokens``, score by overlap locally.
+
+    Same metadata filter as dense. Returns up to ``k`` hits sorted by overlap desc.
+    Empty ``query_specials`` → empty list (caller should skip the branch).
+    """
+    from rag.retrieve.special_tokens import score_token_overlap
+
+    if not query_specials:
+        return []
+    settings = get_settings()
+    client = client or get_qdrant_client()
+    collection = collection or settings.qdrant_collection
+    limit = scroll_limit or settings.retrieve_lex_scroll_limit
+
+    base = build_filter(
+        doc_id=doc_id,
+        topics=topics,
+        paper_type=paper_type,
+        chunk_strategy_id=chunk_strategy_id,
+        embed_model=embed_model,
+    )
+    special_cond = qm.FieldCondition(
+        key="special_tokens",
+        match=qm.MatchAny(any=list(query_specials)),
+    )
+    if base is None:
+        qfilter = qm.Filter(must=[special_cond])
+    else:
+        must = list(base.must or [])
+        must.append(special_cond)
+        qfilter = qm.Filter(must=must)
+
+    scored: list[dict[str, Any]] = []
+    offset: Any = None
+    fetched = 0
+    while fetched < limit:
+        batch_size = min(256, limit - fetched)
+        points, offset = client.scroll(
+            collection_name=collection,
+            scroll_filter=qfilter,
+            limit=batch_size,
+            offset=offset,
+            with_payload=True,
+            with_vectors=False,
         )
-    return out
+        if not points:
+            break
+        for pt in points:
+            payload = dict(pt.payload or {})
+            chunk_specials = list(payload.get("special_tokens") or [])
+            # Fallback: derive from text if backfill not yet applied
+            if not chunk_specials:
+                from rag.retrieve.special_tokens import extract_special_tokens
+
+                chunk_specials = extract_special_tokens(
+                    f"{payload.get('title') or ''}\n{payload.get('text') or ''}"
+                )
+            ov = score_token_overlap(query_specials, chunk_specials)
+            if ov <= 0:
+                continue
+            scored.append(_hit_dict(pt.id, ov, payload))
+        fetched += len(points)
+        if offset is None:
+            break
+
+    scored.sort(
+        key=lambda h: (-float(h.get("score") or 0.0), str(h.get("chunk_id") or ""))
+    )
+    return scored[:k]
 
 
 def collection_point_count(
