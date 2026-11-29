@@ -689,7 +689,7 @@
       "primary_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
       "bucket": "distributed_systems",
       "priority": 22,
-      "status": "in_progress",
+      "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; MapReduce OSDI04 OA PDF"
     }
