@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:grpc-docs",
+  "title": "gRPC Documentation (official)",
+  "authors": [
+    "gRPC Authors",
+    "CNCF"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://grpc.io/docs/",
+  "abstract": "Official gRPC documentation seed: docs hub, introduction and core concepts (RPC types / streaming), deadlines, metadata, performance, error handling, authentication, cancellation, and keepalive.",
+  "topics": [
+    "networking"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "6c0706a0b4d007857f6992098dedb100149ada751c432307d21ca2bb107cb5d2",
+  "ingested_at": "2026-11-29T02:42:10.810883Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

@@ -1,0 +1,1327 @@
+# 1 Documentation
+URL: https://grpc.io/docs/
+
+Docs
+
+# Documentation
+Learn about key gRPC concepts, try a quick start, find tutorials and reference
+material for all supported languages and platforms:
+New to gRPC? Start with the following pages:
+Introduction to gRPC
+Core concepts, architecture and lifecycle
+FAQ
+
+Eager to see gRPC in action?
+Select a language or platform, then choose its Quick start.
+
+Interested in gRPC feature details?
+Try one of the following:
+Select a language or platform, then choose Tutorial or API reference
+Guides
+
+### Official support
+These are the officially supported gRPC language, platform and OS versions:
+LanguageOSCompilers / SDK
+C/C++Linux, Mac, WindowsSee https://opensource.google/documentation/policies/cplusplus-support
+C#Windows, Linux, Mac.NET Core 3.0+
+DartWindows, Linux, MacDart 2.12+
+GoWindows, Linux, MacGo 1.13+
+JavaWindows, Linux, MacJava 8+ (KitKat+ for Android)
+KotlinWindows, Linux, MacKotlin 1.3+
+Node.jsWindows, Linux, MacNode v8+
+Objective-CmacOS, iOSSee https://opensource.google/documentation/policies/cplusplus-support
+PHPLinux, MacPHP 7.0+
+PythonWindows, Linux, MacPython 3.10+
+RubyWindows, Linux, MacRuby 3.1+
+
+Last modified November 9, 2021: Docs: move menu data into front matter (#897) (809d341)
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 2 Introduction to gRPC
+URL: https://grpc.io/docs/what-is-grpc/introduction/
+
+Docs
+What is gRPC?
+Introduction
+
+# Introduction to gRPC
+An introduction to gRPC and protocol buffers.
+ContentsOverviewWorking with Protocol Buffers
+
+Protocol buffer versions
+
+# Introduction to gRPC
+An introduction to gRPC and protocol buffers.
+This page introduces you to gRPC and protocol buffers. gRPC can use
+protocol buffers as both its Interface Definition Language (IDL) and as its underlying message
+interchange format. If you’re new to gRPC and/or protocol buffers, read this!
+If you just want to dive in and see gRPC in action first,
+select a language and try its Quick start.
+
+## Overview
+In gRPC, a client application can directly call a method on a server application
+on a different machine as if it were a local object, making it easier for you to
+create distributed applications and services. As in many RPC systems, gRPC is
+based around the idea of defining a service, specifying the methods that can be
+called remotely with their parameters and return types. On the server side, the
+server implements this interface and runs a gRPC server to handle client calls.
+On the client side, the client has a stub (referred to as just a client in some
+languages) that provides the same methods as the server.
+
+gRPC clients and servers can run and talk to each other in a variety of
+environments - from servers inside Google to your own desktop - and can be
+written in any of gRPC’s supported languages. So, for example, you can easily
+create a gRPC server in Java with clients in Go, Python, or Ruby. In addition,
+the latest Google APIs will have gRPC versions of their interfaces, letting you
+easily build Google functionality into your applications.
+
+### Working with Protocol Buffers
+By default, gRPC uses Protocol Buffers, Google’s
+mature open source mechanism for serializing structured data (although it
+can be used with other data formats such as JSON). Here’s a quick intro to how
+it works. If you’re already familiar with protocol buffers, feel free to skip
+ahead to the next section.
+The first step when working with protocol buffers is to define the structure
+for the data you want to serialize in a proto file: this is an ordinary text
+file with a .proto extension. Protocol buffer data is structured as
+messages, where each message is a small logical record of information
+containing a series of name-value pairs called fields. Here’s a simple
+example:
+message Person {
+ string name = 1;
+ int32 id = 2;
+ bool has_ponycopter = 3;
+}
+
+Then, once you’ve specified your data structures, you use the protocol buffer
+compiler protoc to generate data access classes in your preferred language(s)
+from your proto definition. These provide simple accessors for each field,
+like name() and set_name(), as well as methods to serialize/parse
+the whole structure to/from raw bytes. So, for instance, if your chosen
+language is C++, running the compiler on the example above will generate a
+class called Person. You can then use this class in your application to
+populate, serialize, and retrieve Person protocol buffer messages.
+You define gRPC services
+in ordinary proto files, with RPC method parameters and return types specified as
+protocol buffer messages:
+// The greeter service definition.
+service Greeter {
+ // Sends a greeting
+ rpc SayHello (HelloRequest) returns (HelloReply) {}
+}
+
+// The request message containing the user's name.
+message HelloRequest {
+ string name = 1;
+}
+
+// The response message containing the greetings
+message HelloReply {
+ string message = 1;
+}
+
+gRPC uses protoc with a special gRPC plugin to
+generate code from your proto file: you get
+generated gRPC client and server code, as well as the regular protocol buffer
+code for populating, serializing, and retrieving your message types. To learn more about protocol buffers, including how to install protoc with the
+gRPC plugin in your chosen language, see the protocol buffers documentation.
+
+## Protocol buffer versions
+While protocol buffers have been available to open source users for some time,
+most examples from this site use protocol buffers version 3 (proto3), which has
+a slightly simplified syntax, some useful new features, and supports more
+languages. Proto3 is currently available in Java, C++, Dart, Python,
+Objective-C, C#, a lite-runtime (Android Java), Ruby, and JavaScript from the
+protocol buffers GitHub repo, as well as a Go language generator from the
+golang/protobuf official package, with more languages in development. You can
+find out more in the proto3 language guide and the reference
+documentation available for each language. The reference documentation also
+includes a formal specification for the .proto file format.
+In general, while you can use proto2 (the current default protocol buffers
+version), we recommend that you use proto3 with gRPC as it lets you use the
+full range of gRPC-supported languages, as well as avoiding compatibility
+issues with proto2 clients talking to proto3 servers and vice versa.
+Last modified November 12, 2024: Embed YouTube videos in different webpages (#1380) (196f408)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 3 Core concepts, architecture and lifecycle
+URL: https://grpc.io/docs/what-is-grpc/core-concepts/
+
+Docs
+What is gRPC?
+Core concepts
+
+# Core concepts, architecture and lifecycle
+An introduction to key gRPC concepts, with an overview of gRPC architecture and RPC life cycle.
+ContentsOverviewService definition
+Using the API
+Synchronous vs. asynchronous
+
+RPC life cycleUnary RPC
+Server streaming RPC
+Client streaming RPC
+Bidirectional streaming RPC
+Deadlines/Timeouts
+RPC termination
+Cancelling an RPC
+Metadata
+Channels
+
+# Core concepts, architecture and lifecycle
+An introduction to key gRPC concepts, with an overview of gRPC architecture and RPC life cycle.
+Not familiar with gRPC? First read Introduction to gRPC. For
+language-specific details, see the quick start, tutorial, and reference
+documentation for your language of choice.
+
+### Overview
+Service definition
+Like many RPC systems, gRPC is based around the idea of defining a service,
+specifying the methods that can be called remotely with their parameters and
+return types. By default, gRPC uses protocol
+buffers as the Interface
+Definition Language (IDL) for describing both the service interface and the
+structure of the payload messages. It is possible to use other alternatives if
+desired.
+service HelloService {
+ rpc SayHello (HelloRequest) returns (HelloResponse);
+}
+
+message HelloRequest {
+ string greeting = 1;
+}
+
+message HelloResponse {
+ string reply = 1;
+}
+
+gRPC lets you define four kinds of service method:
+Unary RPCs where the client sends a single request to the server and gets a
+single response back, just like a normal function call.
+rpc SayHello(HelloRequest) returns (HelloResponse);
+
+Server streaming RPCs where the client sends a request to the server and gets
+a stream to read a sequence of messages back. The client reads from the
+returned stream until there are no more messages. gRPC guarantees message
+ordering within an individual RPC call.
+rpc LotsOfReplies(HelloRequest) returns (stream HelloResponse);
+
+Client streaming RPCs where the client writes a sequence of messages and sends
+them to the server, again using a provided stream. Once the client has
+finished writing the messages, it waits for the server to read them and return
+its response. Again gRPC guarantees message ordering within an individual RPC
+call.
+rpc LotsOfGreetings(stream HelloRequest) returns (HelloResponse);
+
+Bidirectional streaming RPCs where both sides send a sequence of messages
+using a read-write stream. The two streams operate independently, so clients
+and servers can read and write in whatever order they like: for example, the
+server could wait to receive all the client messages before writing its
+responses, or it could alternately read a message then write a message, or
+some other combination of reads and writes. The order of messages in each
+stream is preserved.
+rpc BidiHello(stream HelloRequest) returns (stream HelloResponse);
+
+You’ll learn more about the different types of RPC in the
+RPC life cycle section below.
+Using the API
+Starting from a service definition in a .proto file, gRPC provides protocol
+buffer compiler plugins that generate client- and server-side code. gRPC users
+typically call these APIs on the client side and implement the corresponding API
+on the server side.
+On the server side, the server implements the methods declared by the service
+and runs a gRPC server to handle client calls. The gRPC infrastructure decodes
+incoming requests, executes service methods, and encodes service responses.
+On the client side, the client has a local object known as stub (for some
+languages, the preferred term is client) that implements the same methods as
+the service. The client can then just call those methods on the local object,
+and the methods wrap the parameters for the call in the appropriate protocol buffer
+message type, send the requests to the server, and return the server’s
+protocol buffer responses.
+Synchronous vs. asynchronous
+Synchronous RPC calls that block until a response arrives from the server are
+the closest approximation to the abstraction of a procedure call that RPC
+aspires to. On the other hand, networks are inherently asynchronous and in many
+scenarios it’s useful to be able to start RPCs without blocking the current
+thread.
+The gRPC programming API in most languages comes in both synchronous and
+asynchronous flavors. You can find out more in each language’s tutorial and
+reference documentation (complete reference docs are coming soon).
+
+### RPC life cycle
+In this section, you’ll take a closer look at what happens when a gRPC client
+calls a gRPC server method. For complete implementation details, see the
+language-specific pages.
+Unary RPC
+First consider the simplest type of RPC where the client sends a single request
+and gets back a single response.
+Once the client calls a stub method, the server is
+notified that the RPC has been invoked with the client’s metadata
+for this call, the method name, and the specified deadline if
+applicable.
+The server can then either send back its own initial metadata (which must be
+sent before any response) straight away, or wait for the client’s request
+message. Which happens first, is application-specific.
+Once the server has the client’s request message, it does whatever work is
+necessary to create and populate a response. The response is then returned
+(if successful) to the client together with status details (status code and
+optional status message) and optional trailing metadata.
+If the response status is OK, then the client gets the response, which
+completes the call on the client side.
+Server streaming RPC
+A server-streaming RPC is similar to a unary RPC, except that the server returns
+a stream of messages in response to a client’s request. After sending all its
+messages, the server’s status details (status code and optional status message)
+and optional trailing metadata are sent to the client. This completes processing
+on the server side. The client completes once it has all the server’s messages.
+Client streaming RPC
+A client-streaming RPC is similar to a unary RPC, except that the client sends a
+stream of messages to the server instead of a single message. The server
+responds with a single message (along with its status details and optional
+trailing metadata), typically but not necessarily after it has received all the
+client’s messages.
+Bidirectional streaming RPC
+In a bidirectional streaming RPC, the call is initiated by the client
+invoking the method and the server receiving the client metadata, method name,
+and deadline. The server can choose to send back its initial metadata or
+wait for the client to start streaming messages.
+Client- and server-side stream processing is application specific. Since the two
+streams are independent, the client and server can read and write messages in
+any order. For example, a server can wait until it has received all of a
+client’s messages before writing its messages, or the server and client can play
+“ping-pong” – the server gets a request, then sends back a response, then the
+client sends another request based on the response, and so on.
+Deadlines/Timeouts
+gRPC allows clients to specify how long they are willing to wait for an RPC to
+complete before the RPC is terminated with a DEADLINE_EXCEEDED error. On
+the server side, the server can query to see if a particular RPC has timed out,
+or how much time is left to complete the RPC.
+Specifying a deadline or timeout is language specific: some language APIs work
+in terms of timeouts (durations of time), and some language APIs work in terms
+of a deadline (a fixed point in time) and may or may not have a default deadline.
+RPC termination
+In gRPC, both the client and server make independent and local determinations of
+the success of the call, and their conclusions may not match. This means that,
+for example, you could have an RPC that finishes successfully on the server side
+(“I have sent all my responses!”) but fails on the client side (“The responses
+arrived after my deadline!”). It’s also possible for a server to decide to
+complete before a client has sent all its requests.
+Cancelling an RPC
+Either the client or the server can cancel an RPC at any time. A cancellation
+terminates the RPC immediately so that no further work is done.
+Warning
+Changes made before a cancellation are not rolled back.
+Metadata
+Metadata is information about a particular RPC call (such as authentication
+details) in the form of a list of key-value pairs, where the
+keys are strings and the values are typically strings, but can be binary data.
+Keys are case insensitive and consist of ASCII letters, digits, and special characters -, _,
+. and must not start with grpc- (which is reserved for gRPC itself).
+Binary-valued keys end in -bin while ASCII-valued keys do not.
+User-defined metadata is not used by gRPC, which allows the client to provide information
+associated with the call to the server and vice versa.
+Access to metadata is language dependent.
+Channels
+A gRPC channel provides a connection to a gRPC server on a specified host and
+port. It is used when creating a client stub. Clients can specify channel
+arguments to modify gRPC’s default behavior, such as switching message
+compression on or off. A channel has state, including connected and idle.
+How gRPC deals with closing a channel is language dependent. Some languages also
+permit querying channel state.
+Last modified May 11, 2026: Replace developers.google.com/protocol-buffers with protobuf.dev (#1502) (2e86d79)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 4 Deadlines
+URL: https://grpc.io/docs/guides/deadlines/
+
+Docs
+Guides
+Deadlines
+
+# Deadlines
+Explains how deadlines can be used to effectively deal with unreliable backends.
+ContentsOverview
+Deadlines on the Client
+Deadlines on the ServerDeadline Propagation
+
+Language Support
+Other Resources
+
+# Deadlines
+Explains how deadlines can be used to effectively deal with unreliable backends.
+
+### Overview
+A deadline is used to specify a point in time past which a client is unwilling
+to wait for a response from a server. This simple idea is very important in
+building robust distributed systems. Clients that do not wait around
+unnecessarily and servers that know when to give up processing requests will
+improve the resource utilization and latency of your system.
+Note that while some language APIs have the concept of a deadline, others
+use the idea of a timeout. When an API asks for a deadline, you provide a
+point in time which the call should not go past. A timeout is the max duration
+of time that the call can take. A timeout can be converted to a deadline by
+adding the timeout to the current time when the application starts a call. For
+simplicity, we will only refer to deadline in this document.
+
+### Deadlines on the Client
+By default, gRPC does not set a deadline which means it is possible for a
+client to end up waiting for a response effectively forever. To avoid this you
+should always explicitly set a realistic deadline in your clients. To determine
+the appropriate deadline you would ideally start with an educated guess based on
+what you know about your system (network latency, server processing time, etc.),
+validated by some load testing.
+If a server has gone past the deadline when processing a request, the client
+will give up and fail the RPC with the DEADLINE_EXCEEDED status.
+
+### Deadlines on the Server
+A server might receive RPCs from a client with an unrealistically short
+deadline that would not give the server enough time to ever respond in time.
+This would result in the server just wasting valuable resources and in the worst
+case scenario, crash the server. A gRPC server deals with this situation by
+automatically cancelling a call (CANCELLED status) once a deadline set by the
+client has passed.
+Please note that the server application is responsible for stopping any activity
+it has spawned to service the RPC. If your application is running a
+long-running process you should periodically check if the RPC that initiated
+it has been cancelled and if so, stop the processing.
+Deadline Propagation
+Your server might need to call another server to produce a response. In these
+cases where your server also acts as a client you would want to honor the
+deadline set by the original client. Automatically propagating the deadline from
+an incoming RPC to an outgoing one is supported by some gRPC
+implementations. In some languages this behavior needs to be explicitly
+enabled (e.g. C++) and in others it is enabled by default (e.g. Java and Go).
+Using this capability lets you avoid the error-prone approach of manually
+including the deadline for each outgoing RPC.
+Since a deadline is set point in time, propagating it as-is to a server can be
+problematic as the clocks on the two servers might not be synchronized. To
+address this gRPC converts the deadline to a timeout from which the already
+elapsed time is already deducted. This shields your system from any clock skew
+issues.
+%%{init: { "sequence": { "mirrorActors": false }}}%%
+sequenceDiagram
+ participant c as Client
+ participant us as User Server
+ participant bs as Billing Server
+ note right of c: Request at 13:00:00<br>Should complete in 2s
+ activate c
+ c ->> us: GetUserProfile<br>(deadline: 13:00:02)
+ activate us
+ note right of us: 0.5s spent before<br>calling billing server
+ us ->> bs: GetTransactionHistory<br>(timeout: 1.5s)
+ activate bs
+ bs ->> bs: Retrieve transactions
+ note left of bs: It's 13:00:02<br>Time's up!
+ note right of c: Stop waiting for server
+ c ->> c: Stop waiting for server<br>DEADLINE_EXCEEDED
+ deactivate c
+ us ->> us: Stop waiting for server
+ us -->> c: Cancel
+ deactivate us
+ bs -->> us: Cancel
+ bs ->> bs: Clean up resources<br>(after noticing that the<br>call was cancelled)
+ deactivate bs
+ 
+
+### Language Support
+LanguageExample
+JavaJava example
+GoGo example
+C++C++ example
+PythonPython example
+
+### Other Resources
+Deadlines blogpost
+Last modified July 7, 2025: Add link to C++ deadline example (#1445) (78db5a6)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 5 Metadata
+URL: https://grpc.io/docs/guides/metadata/
+
+Docs
+Guides
+Metadata
+
+# Metadata
+Explains what metadata is, how it is transmitted, and what it is used for.
+ContentsOverviewBe Aware
+Headers
+Trailers
+
+For more details, please see the following gRFCs
+Language Support
+
+# Metadata
+Explains what metadata is, how it is transmitted, and what it is used for.
+
+### Overview
+Metadata is a side channel that allows clients and servers to provide
+information to each other that is associated with an RPC.
+gRPC metadata is a key-value pair of data that is sent with initial or final
+gRPC requests or responses. It is used to provide additional information about
+the call, such as authentication credentials, tracing information, or custom
+headers.
+gRPC metadata is implemented using HTTP/2 headers. The keys are ASCII
+strings, while the values can be either ASCII strings or binary data. The keys
+are case insensitive
+and must not start with the prefix grpc-, which is reserved for gRPC itself.
+gRPC metadata can be sent and received by both the client and the server.
+Headers are sent from the client to the server before the initial request and
+from the server to the client before the initial response of an RPC call.
+Trailers are sent by the server when it closes an RPC.
+gRPC metadata is useful for a variety of purposes, such as:
+Authentication: gRPC metadata can be used to send authentication
+credentials to the server.
+This can be used to implement different authentication schemes, such as OAuth2
+or JWT using the standard HTTP Authorization header.
+Tracing: gRPC metadata can be used to send tracing information to the
+server.
+This can be used to track the progress of a request through a distributed
+system.
+Custom headers: gRPC metadata can be used to send custom headers to the
+server or from the server to the client.
+This can be used to implement application-specific features, such as load
+balancing, rate limiting or providing detailed error messages from the server
+to the client.
+Internal usages: gRPC uses HTTP/2 headers and trailers, which will be
+integrated with the metadata specified by your application.
+See Core Concepts
+Be Aware
+WARNING: Servers may limit the size of Request-Headers, with a default of 8 KiB suggested.
+
+Custom metadata must follow the “Custom-Metadata” format listed in
+PROTOCOL-HTTP2
+, with the exception of binary headers not needing to be base64 encoded.
+Headers
+Headers are sent before the initial request data message from the client to the
+server and similarly before the initial response data from the server to the
+client. The header includes things like authentication credentials and how to
+handle the RPC. Some of the headers, such as authorization, are generated by
+gRPC for you.
+Custom header handling is language dependent, generally through
+interceptors.
+Trailers
+Trailers are a special kind of header that is sent after the message data. They
+are used internally to communicate the outcome of an RPC. At the application
+level, custom trailers can be used to communicate things not directly part of
+the data, such as server utilization and query cost. Trailers are sent only by
+the server.
+
+### For more details, please see the following gRFCs
+proposal: G1 true binary metadata
+proposal: L7 go metadata api
+proposal: L48 node metadata options
+proposal: L42 python metadata flags
+proposal: L11 ruby interceptors
+
+### Language Support
+LanguageExamplesNotes
+JavaJava Header
+Java Error Handling
+GoGo Metadata
+Go Metadata InterceptorGo Documentation
+C++C++ Metadata
+NodeNode Metadata
+PythonPython Metadata
+RubyExample upcoming
+Last modified November 12, 2024: Embed YouTube videos in different webpages (#1380) (196f408)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 6 Performance Best Practices
+URL: https://grpc.io/docs/guides/performance/
+
+Docs
+Guides
+Performance Best Practices
+
+# Performance Best Practices
+A user guide of both general and language-specific best practices to improve performance.
+ContentsGeneral
+C++
+Java
+Python
+
+# Performance Best Practices
+A user guide of both general and language-specific best practices to improve performance.
+
+### General
+Always re-use stubs and channels when possible.
+
+Use keepalive pings to keep HTTP/2 connections alive during periods of
+inactivity to allow initial RPCs to be made quickly without a delay (i.e.
+C++ channel arg GRPC_ARG_KEEPALIVE_TIME_MS).
+
+Use streaming RPCs when handling
+a long-lived logical flow of data from the client-to-server,
+server-to-client, or in both directions. Streams can avoid continuous RPC initiation,
+which includes connection load balancing at the client-side, starting a new
+HTTP/2 request at the transport layer, and invoking a user-defined method
+handler on the server side.
+Streams, however, cannot be load balanced once they have started and can be hard
+to debug for stream failures. They also might increase performance at a small scale
+but can reduce scalability due to load balancing and complexity, so they should
+only be used when they provide substantial performance or simplicity benefit to
+application logic. Use streams to optimize the application, not gRPC.
+Side note: This does not apply to Python (see Python section for
+details).
+
+(Special topic) Each gRPC channel uses 0 or more HTTP/2 connections and each connection
+usually has a limit on the number of concurrent streams. When the number of
+active RPCs on the connection reaches this limit, additional RPCs are queued
+in the client and must wait for active RPCs to finish before they are sent.
+Applications with high load or long-lived streaming RPCs might see
+performance issues because of this queueing. There are two possible
+solutions:
+Create a separate channel for each area of high load in the
+application.
+
+Use a pool of gRPC channels to distribute RPCs over
+multiple connections (channels must have different channel args to
+prevent re-use so define a use-specific channel arg such as channel
+number).
+
+Side note: The gRPC team has plans to add a feature to fix these
+performance issues (see grpc/grpc#21386
+for more info), so any solution involving creating multiple channels
+is a temporary workaround that should eventually not be needed.
+
+### C++
+Do not use Sync API for performance sensitive servers. If performance
+and/or resource consumption are not concerns, use the Sync API as it is the
+simplest to implement for low-QPS services.
+
+Favor callback API over other APIs for most RPCs, given that the
+application can avoid all blocking operations or blocking operations can be
+moved to a separate thread. The callback API is easier to use than the
+completion-queue async API but is currently slower for truly high-QPS workloads.
+
+If having to use the async completion-queue API, the best scalability
+trade-off is having numcpu’s threads. The ideal number of completion queues
+in relation to the number of threads can change over time (as gRPC C++ evolves),
+but as of gRPC 1.41 (Sept 2021), using 2 threads per completion queue seems
+to give the best performance.
+
+For the async completion-queue API, make sure to register enough server
+requests for the desired level of concurrency to avoid the server
+continuously getting stuck in a slow path that results in essentially serial
+request processing.
+
+(Special topic)
+gRPC::GenericStub
+can be useful in certain cases when there is high contention / CPU time
+spent on proto serialization. This class allows the application to directly
+send raw gRPC::ByteBuffer as data rather than serializing from some
+proto. This can also be helpful if the same data is being sent multiple
+times, with one explicit proto-to-ByteBuffer serialization followed by
+multiple ByteBuffer sends.
+
+### Java
+Use non-blocking stubs to parallelize RPCs.
+
+Provide a custom executor that limits the number of threads, based on your workload (cached (default), fixed, forkjoin, etc).
+
+### Python
+Streaming RPCs create extra threads for receiving and possibly sending the
+messages, which makes streaming RPCs much slower than unary RPCs in
+gRPC Python, unlike the other languages supported by gRPC.
+
+Using asyncio could improve performance.
+
+Using the future API in the sync stack results in the creation of an extra
+thread. Avoid the future API if possible.
+
+(Experimental) An experimental single-threaded unary-stream
+implementation is available via the
+SingleThreadedUnaryStream channel option,
+which can save up to 7% latency per message.
+
+Last modified November 12, 2024: Embed YouTube videos in different webpages (#1380) (196f408)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 7 Error handling
+URL: https://grpc.io/docs/guides/error/
+
+Docs
+Guides
+Error handling
+
+# Error handling
+How gRPC deals with errors, and gRPC error codes.
+ContentsStandard error model
+Richer error model
+Error status codesGeneral errors
+Network failures
+Protocol errors
+
+Language Support
+
+# Error handling
+How gRPC deals with errors, and gRPC error codes.
+
+### Standard error model
+As you’ll have seen in our concepts document and examples, when a gRPC call
+completes successfully the server returns an OK status to the client
+(depending on the language the OK status may or may not be directly used in
+your code). But what happens if the call isn’t successful?
+If an error occurs, gRPC returns one of its error status codes instead, with an
+optional string error message that provides further details about what happened.
+Error information is available to gRPC clients in all supported languages.
+
+### Richer error model
+The error model described above is the official gRPC error model,
+is supported by all gRPC client/server libraries, and is independent of
+the gRPC data format (whether protocol buffers or something else). You
+may have noticed that it’s quite limited and doesn’t include the
+ability to communicate error details.
+If you’re using protocol buffers as your data format, however, you may
+wish to consider using the richer error model developed and used
+by Google as described
+here. This
+model enables servers to return and clients to consume additional
+error details expressed as one or more protobuf messages. It further
+specifies a standard set of error message
+types
+to cover the most common needs (such as invalid parameters, quota
+violations, and stack traces). The protobuf binary encoding of this
+extra error information is provided as trailing metadata in the
+response.
+This richer error model is already supported in the C++, Go, Java,
+Python, and Ruby libraries, and at least the grpc-web and Node.js
+libraries have open issues requesting it. Other language libraries may
+add support in the future if there’s demand, so check their github
+repos if interested. Note however that the grpc-core library written
+in C will not likely ever support it since it is purposely data format
+agnostic.
+You could use a similar approach (put error details in trailing
+response metadata) if you’re not using protocol buffers, but you’d
+likely need to find or develop library support for accessing this data
+in order to make practical use of it in your APIs.
+There are important considerations to be aware of when deciding whether to
+use such an extended error model, however, including:
+Library implementations of the extended error model may not be consistent
+across languages in terms of requirements for and expectations of the error
+details payload
+Existing proxies, loggers, and other standard HTTP request
+processors don’t have visibility into the error details and thus
+wouldn’t be able to leverage them for monitoring or other purposes
+Additional error detail in the trailers interferes with head-of-line
+blocking, and will decrease HTTP/2 header compression efficiency due to
+more frequent cache misses
+Larger error detail payloads may run into protocol limits (like
+max headers size), effectively losing the original error
+
+### Error status codes
+Errors are raised by gRPC under various circumstances, from network failures to
+unauthenticated connections, each of which is associated with a particular
+status code. The following error status codes are supported in all gRPC
+languages.
+General errors
+CaseStatus code
+Client application cancelled the requestGRPC_STATUS_CANCELLED
+Deadline expired before server returned statusGRPC_STATUS_DEADLINE_EXCEEDED
+Method not found on serverGRPC_STATUS_UNIMPLEMENTED
+Server shutting downGRPC_STATUS_UNAVAILABLE
+Server threw an exception (or did something other than returning a status code to terminate the RPC)GRPC_STATUS_UNKNOWN
+Network failures
+CaseStatus code
+No data transmitted before deadline expires. Also applies to cases where some data is transmitted and no other failures are detected before the deadline expiresGRPC_STATUS_DEADLINE_EXCEEDED
+Some data transmitted (for example, the request metadata has been written to the TCP connection) before the connection breaksGRPC_STATUS_UNAVAILABLE
+Protocol errors
+CaseStatus code
+Could not decompress but compression algorithm supportedGRPC_STATUS_INTERNAL
+Compression mechanism used by client not supported by the serverGRPC_STATUS_UNIMPLEMENTED
+Flow-control resource limits reachedGRPC_STATUS_RESOURCE_EXHAUSTED
+Flow-control protocol violationGRPC_STATUS_INTERNAL
+Error parsing returned statusGRPC_STATUS_UNKNOWN
+Unauthenticated: credentials failed to get metadataGRPC_STATUS_UNAUTHENTICATED
+Invalid host set in authority metadataGRPC_STATUS_UNAUTHENTICATED
+Error parsing response protocol bufferGRPC_STATUS_INTERNAL
+Error parsing request protocol bufferGRPC_STATUS_INTERNAL
+
+### Language Support
+Examples code is available for multiple languages on how to deal with standard
+errors as well as with the richer error details.
+LanguageExample
+C++C++ error handling example
+C++ error details example
+GoGo error handling example
+Go error details example
+JavaJava error handling example
+Java error details example
+NodeNode error handling example
+PythonPython error details example
+The grpc-errors repo also contains additional error handling examples.
+Last modified September 22, 2025: Fix: Typos in docs and blogs (#1465) (2282058)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 8 Authentication
+URL: https://grpc.io/docs/guides/auth/
+
+Docs
+Guides
+Authentication
+
+# Authentication
+An overview of gRPC authentication, including built-in auth mechanisms, and how to plug in your own authentication systems.
+ContentsOverview
+Supported auth mechanisms
+Authentication APICredential types
+Using client-side SSL/TLS
+Using OAuth token-based authentication
+Using Google token-based authentication
+Extending gRPC to support other authentication mechanisms
+
+Language guides and examples
+Language guides and examples for OAuth token-based authentication
+Additional ExamplesRubyBase case - no encryption or authentication
+With server authentication SSL/TLS
+Authenticate with Google
+
+Node.jsBase case - No encryption/authentication
+With server authentication SSL/TLS
+Authenticate with Google
+Authenticate with Google using OAuth2 token (legacy approach)
+With server authentication SSL/TLS and a custom header with token
+
+PHPBase case - No encryption/authorization
+With server authentication SSL/TLS
+Authenticate with Google
+Authenticate with Google using OAuth2 token (legacy approach)
+
+DartBase case - no encryption or authentication
+With server authentication SSL/TLS
+Authenticate with Google
+Authenticate a single RPC call
+
+# Authentication
+An overview of gRPC authentication, including built-in auth mechanisms, and how to plug in your own authentication systems.
+
+### Overview
+gRPC is designed to work with a variety of authentication mechanisms, making it
+easy to safely use gRPC to talk to other systems. You can use our supported
+mechanisms - SSL/TLS with or without Google token-based authentication - or you
+can plug in your own authentication system by extending our provided code.
+gRPC also provides a simple authentication API that lets you provide all the
+necessary authentication information as Credentials when creating a channel or
+making a call.
+
+### Supported auth mechanisms
+The following authentication mechanisms are built-in to gRPC:
+SSL/TLS: gRPC has SSL/TLS integration and promotes the use of SSL/TLS
+to authenticate the server, and to encrypt all the data exchanged between
+the client and the server. Optional mechanisms are available for clients to
+provide certificates for mutual authentication.
+ALTS: gRPC supports
+ALTS
+as a transport security mechanism, if the application is running on
+Compute Engine or
+Google Kubernetes Engine (GKE).
+For details, see one of the following
+language-specific pages:
+ALTS in C++,
+ALTS in Go,
+ALTS in Java,
+ALTS in Python.
+Token-based authentication with Google: gRPC provides a generic
+mechanism (described below) to attach metadata based credentials to requests
+and responses. Additional support for acquiring access tokens
+(typically OAuth2 tokens) while accessing Google APIs through gRPC is
+provided for certain auth flows: you can see how this works in our code
+examples below. In general this mechanism must be used as well as SSL/TLS
+on the channel - Google will not allow connections without SSL/TLS, and
+most gRPC language implementations will not let you send credentials on an
+unencrypted channel.
+Warning
+Google credentials should only be used to connect to Google services. Sending
+a Google issued OAuth2 token to a non-Google service could result in this
+token being stolen and used to impersonate the client to Google services.
+
+### Authentication API
+gRPC provides a simple authentication API based around the unified concept of
+Credentials objects, which can be used when creating an entire gRPC channel or
+an individual call.
+Credential types
+Credentials can be of two types:
+Channel credentials, which are attached to a Channel, such as SSL
+credentials.
+Call credentials, which are attached to a call (or ClientContext in
+C++).
+You can also combine these in a CompositeChannelCredentials, allowing you to
+specify, for example, SSL details for the channel along with call credentials
+for each call made on the channel. A CompositeChannelCredentials associates a
+ChannelCredentials and a CallCredentials to create a new
+ChannelCredentials. The result will send the authentication data associated
+with the composed CallCredentials with every call made on the channel.
+For example, you could create a ChannelCredentials from an SslCredentials
+and an AccessTokenCredentials. The result when applied to a Channel would
+send the appropriate access token for each call on this channel.
+Individual CallCredentials can also be composed using
+CompositeCallCredentials. The resulting CallCredentials when used in a call
+will trigger the sending of the authentication data associated with the two
+CallCredentials.
+Using client-side SSL/TLS
+Now let’s look at how Credentials work with one of our supported auth
+mechanisms. This is the simplest authentication scenario, where a client just
+wants to authenticate the server and encrypt all data. The example is in C++,
+but the API is similar for all languages: you can see how to enable SSL/TLS in
+more languages in our Examples section below.
+// Create a default SSL ChannelCredentials object.
+auto channel_creds = grpc::SslCredentials(grpc::SslCredentialsOptions());
+// Create a channel using the credentials created in the previous step.
+auto channel = grpc::CreateChannel(server_name, channel_creds);
+// Create a stub on the channel.
+std::unique_ptr<Greeter::Stub> stub(Greeter::NewStub(channel));
+// Make actual RPC calls on the stub.
+grpc::Status s = stub->sayHello(&context, *request, response);
+
+For advanced use cases such as modifying the root CA or using client certs,
+the corresponding options can be set in the SslCredentialsOptions parameter
+passed to the factory method.
+Note
+Non-POSIX-compliant systems (such as Windows) need to specify the root
+certificates in SslCredentialsOptions, since the defaults are only
+configured for POSIX filesystems.
+Using OAuth token-based authentication
+OAuth 2.0 Protocol is the industry-standard protocol for authorization. It enables
+websites or applications to obtain limited access to user accounts using OAuth tokens.
+gRPC offers a set of simple APIs to integrate OAuth 2.0 into applications, streamlining authentication.
+At a high level, using OAuth token-based authentication includes 3 steps:
+Get or generate an OAuth token on client side.You can generate Google-specific tokens following instructions below.
+
+Create credentials with the OAuth token.OAuth token is always part of per-call credentials, you can also attach the per-call credentials
+to some channel credentials.
+The token will be sent to server, normally as part of HTTP Authorization header.
+
+Server side verifies the token.In most implementations, the validation is done using a server side interceptor.
+
+For details of how to use OAuth token in different languages, please refer to our examples below.
+Using Google token-based authentication
+gRPC applications can use a simple API to create a credential that works for
+authentication with Google in various deployment scenarios. Again, our example
+is in C++ but you can find examples in other languages in our Examples section.
+auto creds = grpc::GoogleDefaultCredentials();
+// Create a channel, stub and make RPC calls (same as in the previous example)
+auto channel = grpc::CreateChannel(server_name, creds);
+std::unique_ptr<Greeter::Stub> stub(Greeter::NewStub(channel));
+grpc::Status s = stub->sayHello(&context, *request, response);
+
+This channel credentials object works for applications using Service Accounts as
+well as for applications running in Google Compute Engine
+(GCE). In the former case, the service
+account’s private keys are loaded from the file named in the environment
+variable GOOGLE_APPLICATION_CREDENTIALS. The keys are used to generate bearer
+tokens that are attached to each outgoing RPC on the corresponding channel.
+For applications running in GCE, a default service account and corresponding
+OAuth2 scopes can be configured during VM setup. At run-time, this credential
+handles communication with the authentication systems to obtain OAuth2 access
+tokens and attaches them to each outgoing RPC on the corresponding channel.
+Extending gRPC to support other authentication mechanisms
+The Credentials plugin API allows developers to plug in their own type of
+credentials. This consists of:
+The MetadataCredentialsPlugin abstract class, which contains the pure virtual
+GetMetadata method that needs to be implemented by a sub-class created by
+the developer.
+The MetadataCredentialsFromPlugin function, which creates a CallCredentials
+from the MetadataCredentialsPlugin.
+Here is example of a simple credentials plugin which sets an authentication
+ticket in a custom header.
+class MyCustomAuthenticator : public grpc::MetadataCredentialsPlugin {
+ public:
+ MyCustomAuthenticator(const grpc::string& ticket) : ticket_(ticket) {}
+
+ grpc::Status GetMetadata(
+ grpc::string_ref service_url, grpc::string_ref method_name,
+ const grpc::AuthContext& channel_auth_context,
+ std::multimap<grpc::string, grpc::string>* metadata) override {
+ metadata->insert(std::make_pair("x-custom-auth-ticket", ticket_));
+ return grpc::Status::OK;
+ }
+
+ private:
+ grpc::string ticket_;
+};
+
+auto call_creds = grpc::MetadataCredentialsFromPlugin(
+ std::unique_ptr<grpc::MetadataCredentialsPlugin>(
+ new MyCustomAuthenticator("super-secret-ticket")));
+
+A deeper integration can be achieved by plugging in a gRPC credentials
+implementation at the core level. gRPC internals also allow switching out
+SSL/TLS with other encryption mechanisms.
+
+### Language guides and examples
+These authentication mechanisms will be available in all gRPC’s supported
+languages. The following table links to examples demonstrating authentication
+and authorization in various languages.
+LanguageExampleDocumentation
+C++N/AN/A
+GoGo ExampleGo Documentation
+JavaJava Example TLS (Java Example ATLS)Java Documentation
+PythonPython ExamplePython Documentation
+
+### Language guides and examples for OAuth token-based authentication
+The following table links to examples demonstrating OAuth token-based
+authentication and authorization in various languages.
+LanguageExampleDocumentation
+C++N/AN/A
+GoGo OAuth ExampleGo OAuth Documentation
+JavaJava OAuth ExampleJava OAuth Documentation
+PythonPython OAuth ExamplePython OAuth Documentation
+
+### Additional Examples
+The following sections demonstrate how authentication and authorization features
+described above appear in other languages not listed above.
+Ruby
+Base case - no encryption or authentication
+
+stub = Helloworld::Greeter::Stub.new('localhost:50051', :this_channel_is_insecure)
+...
+
+With server authentication SSL/TLS
+creds = GRPC::Core::ChannelCredentials.new(load_certs) # load_certs typically loads a CA roots file
+stub = Helloworld::Greeter::Stub.new('myservice.example.com', creds)
+
+Authenticate with Google
+require 'googleauth' # from http://www.rubydoc.info/gems/googleauth/0.1.0
+...
+ssl_creds = GRPC::Core::ChannelCredentials.new(load_certs) # load_certs typically loads a CA roots file
+authentication = Google::Auth.get_application_default()
+call_creds = GRPC::Core::CallCredentials.new(authentication.updater_proc)
+combined_creds = ssl_creds.compose(call_creds)
+stub = Helloworld::Greeter::Stub.new('greeter.googleapis.com', combined_creds)
+
+Node.js
+Base case - No encryption/authentication
+var stub = new helloworld.Greeter('localhost:50051', grpc.credentials.createInsecure());
+
+With server authentication SSL/TLS
+const root_cert = fs.readFileSync('path/to/root-cert');
+const ssl_creds = grpc.credentials.createSsl(root_cert);
+const stub = new helloworld.Greeter('myservice.example.com', ssl_creds);
+
+Authenticate with Google
+// Authenticating with Google
+var GoogleAuth = require('google-auth-library'); // from https://www.npmjs.com/package/google-auth-library
+...
+var ssl_creds = grpc.credentials.createSsl(root_certs);
+(new GoogleAuth()).getApplicationDefault(function(err, auth) {
+ var call_creds = grpc.credentials.createFromGoogleCredential(auth);
+ var combined_creds = grpc.credentials.combineChannelCredentials(ssl_creds, call_creds);
+ var stub = new helloworld.Greeter('greeter.googleapis.com', combined_credentials);
+});
+
+Authenticate with Google using OAuth2 token (legacy approach)
+var GoogleAuth = require('google-auth-library'); // from https://www.npmjs.com/package/google-auth-library
+...
+var ssl_creds = grpc.Credentials.createSsl(root_certs); // load_certs typically loads a CA roots file
+var scope = 'https://www.googleapis.com/auth/grpc-testing';
+(new GoogleAuth()).getApplicationDefault(function(err, auth) {
+ if (auth.createScopeRequired()) {
+ auth = auth.createScoped(scope);
+ }
+ var call_creds = grpc.credentials.createFromGoogleCredential(auth);
+ var combined_creds = grpc.credentials.combineChannelCredentials(ssl_creds, call_creds);
+ var stub = new helloworld.Greeter('greeter.googleapis.com', combined_credentials);
+});
+
+With server authentication SSL/TLS and a custom header with token
+const rootCert = fs.readFileSync('path/to/root-cert');
+const channelCreds = grpc.credentials.createSsl(rootCert);
+const metaCallback = (_params, callback) => {
+ const meta = new grpc.Metadata();
+ meta.add('custom-auth-header', 'token');
+ callback(null, meta);
+}
+const callCreds = grpc.credentials.createFromMetadataGenerator(metaCallback);
+const combCreds = grpc.credentials.combineChannelCredentials(channelCreds, callCreds);
+const stub = new helloworld.Greeter('myservice.example.com', combCreds);
+
+PHP
+Base case - No encryption/authorization
+$client = new helloworld\GreeterClient('localhost:50051', [
+ 'credentials' => Grpc\ChannelCredentials::createInsecure(),
+]);
+
+With server authentication SSL/TLS
+$client = new helloworld\GreeterClient('myservice.example.com', [
+ 'credentials' => Grpc\ChannelCredentials::createSsl(file_get_contents('roots.pem')),
+]);
+
+Authenticate with Google
+function updateAuthMetadataCallback($context)
+{
+ $auth_credentials = ApplicationDefaultCredentials::getCredentials();
+ return $auth_credentials->updateMetadata($metadata = [], $context->service_url);
+}
+$channel_credentials = Grpc\ChannelCredentials::createComposite(
+ Grpc\ChannelCredentials::createSsl(file_get_contents('roots.pem')),
+ Grpc\CallCredentials::createFromPlugin('updateAuthMetadataCallback')
+);
+$opts = [
+ 'credentials' => $channel_credentials
+];
+$client = new helloworld\GreeterClient('greeter.googleapis.com', $opts);
+
+Authenticate with Google using OAuth2 token (legacy approach)
+// the environment variable "GOOGLE_APPLICATION_CREDENTIALS" needs to be set
+$scope = "https://www.googleapis.com/auth/grpc-testing";
+$auth = Google\Auth\ApplicationDefaultCredentials::getCredentials($scope);
+$opts = [
+ 'credentials' => Grpc\Credentials::createSsl(file_get_contents('roots.pem'));
+ 'update_metadata' => $auth->getUpdateMetadataFunc(),
+];
+$client = new helloworld\GreeterClient('greeter.googleapis.com', $opts);
+
+Dart
+Base case - no encryption or authentication
+final channel = new ClientChannel('localhost',
+ port: 50051,
+ options: const ChannelOptions(
+ credentials: const ChannelCredentials.insecure()));
+final stub = new GreeterClient(channel);
+
+With server authentication SSL/TLS
+// Load a custom roots file.
+final trustedRoot = new File('roots.pem').readAsBytesSync();
+final channelCredentials =
+ new ChannelCredentials.secure(certificates: trustedRoot);
+final channelOptions = new ChannelOptions(credentials: channelCredentials);
+final channel = new ClientChannel('myservice.example.com',
+ options: channelOptions);
+final client = new GreeterClient(channel);
+
+Authenticate with Google
+// Uses publicly trusted roots by default.
+final channel = new ClientChannel('greeter.googleapis.com');
+final serviceAccountJson =
+ new File('service-account.json').readAsStringSync();
+final credentials = new JwtServiceAccountAuthenticator(serviceAccountJson);
+final client =
+ new GreeterClient(channel, options: credentials.toCallOptions);
+
+Authenticate a single RPC call
+// Uses publicly trusted roots by default.
+final channel = new ClientChannel('greeter.googleapis.com');
+final client = new GreeterClient(channel);
+...
+final serviceAccountJson =
+ new File('service-account.json').readAsStringSync();
+final credentials = new JwtServiceAccountAuthenticator(serviceAccountJson);
+final response =
+ await client.sayHello(request, options: credentials.toCallOptions);
+
+Last modified January 12, 2024: Add OAuth token-based authentication to guide (#1245) (d90b5f9)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 9 Cancellation
+URL: https://grpc.io/docs/guides/cancellation/
+
+Docs
+Guides
+Cancellation
+
+# Cancellation
+Explains how and when to cancel RPCs.
+ContentsOverview
+Cancelling an RPC Call on the Client Side
+Language Support
+
+# Cancellation
+Explains how and when to cancel RPCs.
+
+### Overview
+When a gRPC client is no longer interested in the result of an RPC call, it may
+cancel to signal this discontinuation of interest to the server.
+Deadline expiration and I/O errors
+also trigger cancellation. When an RPC is cancelled, the server should stop
+any ongoing computation and end its side of the stream. Often, servers are also
+clients to upstream servers, so that cancellation operation should ideally
+propagate to all ongoing computation in the system that was initiated due to
+the original client RPC call.
+A client may cancel an RPC for several reasons. The data it requested may have
+been made irrelevant or the author of the client may want to be a good citizen
+of the server and conserve compute resources.
+sequenceDiagram
+ Client ->> Server 1: Cancel
+ Server 1 ->> Server 2: Cancel
+
+### Cancelling an RPC Call on the Client Side
+A client cancels an RPC call by calling a method on the call object or, in some
+languages, on the accompanying context object. While gRPC clients do not
+provide additional details to the server about the reason for the cancellation,
+the cancel API call takes a string describing the reason, which will result in
+a client-side exception and/or log containing the provided reason. When a
+server is notified of the cancellation of an RPC, the application-provided
+server handler may be busy processing the request. The gRPC library in general
+does not have a mechanism to interrupt the application-provided server handler,
+so the server handler must coordinate with the gRPC library to ensure that
+local processing of the request ceases. Therefore, if an RPC is long-lived,
+its server handler must periodically check if the RPC it is servicing has been
+cancelled and if it has, cease processing. Some languages will also
+support automatic cancellation of anyoutgoing RPCs, while in others, the author
+of the server handler is responsible for this.
+flowchart LR
+ subgraph Client
+ end
+ subgraph Server1
+ direction TB
+ cancelled{cancelled?} -->|false| perform("perform some work")
+ perform --> cancelled
+ cancelled -->|true| cleanup("cancel upstream RPCs")
+ cleanup --> exit("exit RPC handler")
+ end
+ subgraph Server2
+ end
+
+ Client -->|CANCEL| Server1
+ Server1 -->|CANCEL| Server2
+
+### Language Support
+LanguageExampleNotes
+JavaExampleAutomatically cancels outgoing RPCs
+GoExampleAutomatically cancels outgoing RPCs
+C++ExampleAutomatically cancels outgoing RPCs
+PythonExample
+Last modified February 29, 2024: Use absolute paths instead of absolute URLs (#1268) (4f733b4)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue
+
+
+# 10 Keepalive
+URL: https://grpc.io/docs/guides/keepalive/
+
+Docs
+Guides
+Keepalive
+
+# Keepalive
+How to use HTTP/2 PING-based keepalives in gRPC.
+ContentsOverview
+Background
+How configuring keepalive affects a call
+Common situations where keepalives can be useful
+Keepalive configuration specification
+TCP User Timeout
+Language guides and examples
+Additional Resources
+
+# Keepalive
+How to use HTTP/2 PING-based keepalives in gRPC.
+
+### Overview
+HTTP/2 PING-based keepalives are a way to keep an HTTP/2 connection alive even when there is no data being transferred. This is done by periodically sending a PING frame to the other end of the connection. HTTP/2 keepalives can improve performance and reliability of HTTP/2 connections, but it is important to configure the keepalive interval carefully.
+Note
+There is a related but separate concern called [Health Checking]. Health checking allows a server to signal whether a service is healthy while keepalive is only about the connection.
+
+### Background
+TCP keepalive is a well-known method of maintaining connections and detecting broken connections. When TCP keepalive was enabled, either side of the connection can send redundant packets. Once ACKed by the other side, the connection will be considered as good. If no ACK is received after repeated attempts, the connection is deemed broken.
+Unlike TCP keepalive, gRPC uses HTTP/2 which provides a mandatory PING frame which can be used to estimate round-trip time, bandwidth-delay product, or test the connection. The interval and retry in TCP keepalive don’t quite apply to PING because the transport is reliable, so they’re replaced with timeout (equivalent to interval * retry) in gRPC PING-based keepalive implementation.
+Note
+It’s not required for service owners to support keepalive. Client authors must coordinate with service owners for whether a particular client-side setting is acceptable. Service owners decide what they are willing to support, including whether they are willing to receive keepalives at all (If the service does not support keepalive, the first few keepalive pings will be ignored, and the server will eventually send a GOAWAY message with debug data equal to the ASCII code for too_many_pings).
+
+### How configuring keepalive affects a call
+Keepalive is less likely to be triggered for unary RPCs with quick replies. Keepalive is primarily triggered when there is a long-lived RPC, which will fail if the keepalive check fails and the connection is closed.
+For streaming RPCs, if the connection is closed, any in-progress RPCs will fail. If a call is streaming data, the stream will also be closed and any data that has not yet been sent will be lost.
+Warning
+To avoid DDoSing, it’s important to take caution when setting the keepalive configurations. Thus, it is recommended to avoid enabling keepalive without calls and for clients to avoid configuring their keepalive much below one minute.
+
+### Common situations where keepalives can be useful
+gRPC HTTP/2 keepalives can be useful in a variety of situations, including but not limited to:
+When sending data over a long-lived connection which might be considered as idle by proxy or load balancers.
+When the network is less reliable (For example, mobile applications).
+When using a connection after a long period of inactivity.
+
+### Keepalive configuration specification
+OptionsAvailabilityDescriptionClient DefaultServer Default
+KEEPALIVE_TIMEClient and ServerThe interval in milliseconds between PING frames.INT_MAX (Disabled)7200000 (2 hours)
+KEEPALIVE_TIMEOUTClient and ServerThe timeout in milliseconds for a PING frame to be acknowledged. If sender does not receive an acknowledgment within this time, it will close the connection.20000 (20 seconds)20000 (20 seconds)
+KEEPALIVE_WITHOUT_CALLSClientIs it permissible to send keepalive pings from the client without any outstanding streams.0 (false)N/A
+PERMIT_KEEPALIVE_WITHOUT_CALLSServerIs it permissible to send keepalive pings from the client without any outstanding streams.N/A0 (false)
+PERMIT_KEEPALIVE_TIMEServerMinimum allowed time between a server receiving successive ping frames without sending any data/header frame.N/A300000 (5 minutes)
+MAX_CONNECTION_IDLEServerMaximum time that a channel may have no outstanding rpcs, after which the server will close the connection.N/AINT_MAX (Infinite)
+MAX_CONNECTION_AGEServerMaximum time that a channel may exist.N/AINT_MAX (Infinite)
+MAX_CONNECTION_AGE_GRACEServerGrace period after the channel reaches its max age.N/AINT_MAX (Infinite)
+Note
+Some languages may provide additional options, please refer to language examples and additional resource for more details.
+
+### TCP User Timeout
+Linux provides a TCP_USER_TIMEOUT socket option that fails a connection when
+any sent packet fails to receive a TCP acknowledgement before the timeout.
+gRPC implementations may enable TCP_USER_TIMEOUT (or equivalent on another
+platform) automatically when keepalive is enabled, and use the same
+KEEPALIVE_TIMEOUT for TCP_USER_TIMEOUT. This has the advantage of monitoring the
+connection more often, with no additional networking cost nor configuration.
+If a TCP load balancer is used, then TCP_USER_TIMEOUT will only monitor the
+connection between gRPC and the load balancer. The regular keepalive PINGs,
+however, are propagated through TCP load balancers, so they can detect broken
+connections “hidden” by the TCP load balancer from TCP_USER_TIMEOUT.
+
+### Language guides and examples
+LanguageExampleDocumentation
+C++C++ ExampleC++ Documentation
+GoGo ExampleGo Documentation
+JavaJava ExampleJava Documentation
+PythonPython ExamplePython Documentation
+
+### Additional Resources
+gRFC for Client-side Keepalive
+gRFC for Server-side Connection Management
+gRFC for TCP User Timeout
+Using gRPC for Long-lived and Streaming RPCs
+Last modified November 10, 2025: guides/keepalive: Mention TCP_USER_TIMEOUT from gRFC A18 (#1477) (fa42595)
+
+ View page source
+ Edit this page
+ Create child page
+ Create documentation issue
+ Create project issue

@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:grpc-docs",
+  "title": "gRPC Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "grpc_q01",
+      "doc_id": "url:grpc-docs",
+      "question": "How does gRPC let a client call a remote server method?",
+      "answer_reference": "A client can directly call a method on a server on a different machine as if it were a local object, simplifying distributed apps and services.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Overview",
+          "quote": "In gRPC, a client application can directly call a method on a server application on a different machine as if it were a local object, making it easier for you to create distributed applications and services.",
+          "chunk_ids": [
+            "url:grpc-docs::c0009"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q02",
+      "doc_id": "url:grpc-docs",
+      "question": "What serialization mechanism does gRPC use by default?",
+      "answer_reference": "Protocol Buffers by default; other formats such as JSON are also possible.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Working with Protocol Buffers",
+          "quote": "By default, gRPC uses Protocol Buffers, Google’s mature open source mechanism for serializing structured data (although it can be used with other data formats such as JSON).",
+          "chunk_ids": [
+            "url:grpc-docs::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q03",
+      "doc_id": "url:grpc-docs",
+      "question": "What is a unary RPC in gRPC?",
+      "answer_reference": "The client sends a single request and gets a single response, like a normal function call; unary is one of four service method kinds.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Service definition",
+          "quote": "gRPC lets you define four kinds of service method: Unary RPCs where the client sends a single request to the server and gets a single response back, just like a normal function call.",
+          "chunk_ids": [
+            "url:grpc-docs::c0023"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q04",
+      "doc_id": "url:grpc-docs",
+      "question": "How do server streaming RPCs deliver messages, and what ordering guarantee applies?",
+      "answer_reference": "Client sends one request and reads a stream of messages until done; gRPC guarantees ordering within an individual RPC call.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Service definition",
+          "quote": "Server streaming RPCs where the client sends a request to the server and gets a stream to read a sequence of messages back. The client reads from the returned stream until there are no more messages. gRPC guarantees message ordering within an individual RPC call.",
+          "chunk_ids": [
+            "url:grpc-docs::c0024"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q05",
+      "doc_id": "url:grpc-docs",
+      "question": "How do bidirectional streaming RPCs behave regarding stream independence?",
+      "answer_reference": "Both sides send message sequences on a read-write stream; the two streams operate independently so reads/writes can happen in any order.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Service definition",
+          "quote": "Bidirectional streaming RPCs where both sides send a sequence of messages using a read-write stream. The two streams operate independently, so clients and servers can read and write in whatever order they like",
+          "chunk_ids": [
+            "url:grpc-docs::c0025"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0025"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q06",
+      "doc_id": "url:grpc-docs",
+      "question": "What status does gRPC use when a client-specified wait deadline is exceeded?",
+      "answer_reference": "The RPC is terminated with DEADLINE_EXCEEDED.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Deadlines/Timeouts",
+          "quote": "gRPC allows clients to specify how long they are willing to wait for an RPC to complete before the RPC is terminated with a DEADLINE_EXCEEDED error.",
+          "chunk_ids": [
+            "url:grpc-docs::c0032"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0032"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q07",
+      "doc_id": "url:grpc-docs",
+      "question": "Why should gRPC clients always set a realistic deadline?",
+      "answer_reference": "By default gRPC sets no deadline, so a client can wait forever; explicit realistic deadlines avoid that.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Deadlines on the Client",
+          "quote": "By default, gRPC does not set a deadline which means it is possible for a client to end up waiting for a response effectively forever. To avoid this you should always explicitly set a realistic deadline in your clients.",
+          "chunk_ids": [
+            "url:grpc-docs::c0048"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0048"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q08",
+      "doc_id": "url:grpc-docs",
+      "question": "How is gRPC metadata implemented, and what key prefix is reserved?",
+      "answer_reference": "Implemented as HTTP/2 headers; keys are case-insensitive ASCII and must not start with grpc-.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Overview",
+          "quote": "gRPC metadata is implemented using HTTP/2 headers. The keys are ASCII strings, while the values can be either ASCII strings or binary data. The keys are case insensitive and must not start with the prefix grpc-, which is reserved for gRPC itself.",
+          "chunk_ids": [
+            "url:grpc-docs::c0060"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0060"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q09",
+      "doc_id": "url:grpc-docs",
+      "question": "What general performance practice do the docs recommend for stubs and channels?",
+      "answer_reference": "Always re-use stubs and channels when possible.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "General",
+          "quote": "Always re-use stubs and channels when possible.",
+          "chunk_ids": [
+            "url:grpc-docs::c0070"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0070"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q10",
+      "doc_id": "url:grpc-docs",
+      "question": "What does gRPC return to the client when a call is not successful?",
+      "answer_reference": "One of its error status codes, optionally with a string error message giving further details.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Standard error model",
+          "quote": "If an error occurs, gRPC returns one of its error status codes instead, with an optional string error message that provides further details about what happened.",
+          "chunk_ids": [
+            "url:grpc-docs::c0087"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0087"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q11",
+      "doc_id": "url:grpc-docs",
+      "question": "What does gRPC’s built-in SSL/TLS support provide?",
+      "answer_reference": "Authenticates the server and encrypts all exchanged data; clients can optionally provide certificates for mutual authentication.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Supported auth mechanisms",
+          "quote": "SSL/TLS: gRPC has SSL/TLS integration and promotes the use of SSL/TLS to authenticate the server, and to encrypt all the data exchanged between the client and the server. Optional mechanisms are available for clients to provide certificates for mutual authentication.",
+          "chunk_ids": [
+            "url:grpc-docs::c0103"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0103"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q12",
+      "doc_id": "url:grpc-docs",
+      "question": "When may a gRPC client cancel an RPC, and what else also triggers cancellation?",
+      "answer_reference": "When the client is no longer interested in the result; deadline expiration and I/O errors also trigger cancellation.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "Overview",
+          "quote": "When a gRPC client is no longer interested in the result of an RPC call, it may cancel to signal this discontinuation of interest to the server. Deadline expiration and I/O errors also trigger cancellation.",
+          "chunk_ids": [
+            "url:grpc-docs::c0131"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0131"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q13",
+      "doc_id": "url:grpc-docs",
+      "question": "How do HTTP/2 PING-based keepalives work in gRPC?",
+      "answer_reference": "They keep an HTTP/2 connection alive with no data transfer by periodically sending a PING frame to the peer.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "Overview",
+          "quote": "HTTP/2 PING-based keepalives are a way to keep an HTTP/2 connection alive even when there is no data being transferred. This is done by periodically sending a PING frame to the other end of the connection.",
+          "chunk_ids": [
+            "url:grpc-docs::c0140"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0140"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "grpc_q14",
+      "doc_id": "url:grpc-docs",
+      "question": "What is a gRPC deadline, and what status does the client get if the server exceeds it?",
+      "answer_reference": "A deadline is a point in time past which the client will not wait; if the server exceeds it the client fails the RPC with DEADLINE_EXCEEDED.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Overview",
+          "quote": "A deadline is used to specify a point in time past which a client is unwilling to wait for a response from a server.",
+          "chunk_ids": [
+            "url:grpc-docs::c0047"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "Deadlines on the Client",
+          "quote": "If a server has gone past the deadline when processing a request, the client will give up and fail the RPC with the DEADLINE_EXCEEDED status.",
+          "chunk_ids": [
+            "url:grpc-docs::c0048"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:grpc-docs::c0047",
+        "url:grpc-docs::c0048"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    }
+  ]
+}
