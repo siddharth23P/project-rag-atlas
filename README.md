@@ -385,3 +385,10 @@ python -m scripts.ingest_oa_pdf --slug dynamo-sosp07
 python -m scripts.validate_eval --doc-id url:dynamo-sosp07
 python -m scripts.index_doc --doc-id url:dynamo-sosp07 --from-lock --batch
 python -m scripts.run_eval --doc-id url:dynamo-sosp07 --batch
+
+# spanner-osdi12 (Batch 7D OA PDF):
+python -m scripts.ingest_oa_pdf --slug spanner-osdi12
+python -m scripts.validate_eval --doc-id url:spanner-osdi12
+python -m scripts.index_doc --doc-id url:spanner-osdi12 --from-lock --batch
+python -m scripts.run_eval --doc-id url:spanner-osdi12 --batch
+

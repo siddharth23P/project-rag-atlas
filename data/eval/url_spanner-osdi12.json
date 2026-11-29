@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:spanner-osdi12",
+  "title": "Spanner: Google's Globally-Distributed Database",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "span_q01",
+      "doc_id": "url:spanner-osdi12",
+      "question": "What is Spanner?",
+      "answer_reference": "Google's scalable, multi-version, globally-distributed, synchronously-replicated database.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Spanner is Google’s scalable, multi-version, globally-\ndistributed, and synchronously-replicated database. It is\nthe ﬁrst system to distribute data at global scale and sup-\nport externally-consistent distributed transactions. This\npaper describes how Spanner is structured, its feature set,\nthe rationale underlying various design decisions, and a\nnovel time API that exposes clock uncertainty.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q01b",
+      "doc_id": "url:spanner-osdi12",
+      "question": "Where was Spanner designed, built, and deployed?",
+      "answer_reference": "At Google.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Spanner is a scalable, globally-distributed database de-\nsigned, built, and deployed at Google. At the high-\nest level of abstraction, it is a database that shards data\nacross many sets of Paxos [21] state machines in data-\ncenters spread all over the world. Replication is used for\nglobal availability and geographic locality; clients auto-\nmatically failover between replicas.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q02",
+      "doc_id": "url:spanner-osdi12",
+      "question": "What novel API does Spanner introduce for time?",
+      "answer_reference": "A time API that exposes clock uncertainty (TrueTime).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "novel time API that exposes clock uncertainty. This API\nand its implementation are critical to supporting exter-\nnal consistency and a variety of powerful features: non-\nblocking reads in the past, lock-free read-only transac-\ntions, and atomic schema changes, across all of Spanner.\n1 Introduction\nSpanner is a scalable, globally-distributed database de-\nsigned, built, and deployed at Google.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0093"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0093"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q03",
+      "doc_id": "url:spanner-osdi12",
+      "question": "What transaction property does Spanner claim as a first at global scale?",
+      "answer_reference": "Externally-consistent distributed transactions.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "ﬁrst system to distribute data at global scale and sup-\nport externally-consistent distributed transactions. This\npaper describes how Spanner is structured, its feature set,\nthe rationale underlying various design decisions, and a\nnovel time API that exposes clock uncertainty.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q04",
+      "doc_id": "url:spanner-osdi12",
+      "question": "How does Spanner shard data at a high level?",
+      "answer_reference": "Across many sets of Paxos state machines in datacenters worldwide.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "shards data\nacross many sets of Paxos [21] state machines in data-\ncenters spread all over the world. Replication is used for\nglobal availability and geographic locality; clients auto-\nmatically failover between replicas.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0002"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q05",
+      "doc_id": "url:spanner-osdi12",
+      "question": "What is replication used for?",
+      "answer_reference": "Global availability and geographic locality.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Replication is used for\nglobal availability and geographic locality; clients auto-\nmatically failover between replicas. Spanner automati-\ncally reshards data across machines as the amount of data\nor the number of servers changes, and it automatically\nmigrates data across machines (even across datacenters)\nto balance load and in response to failures.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q06",
+      "doc_id": "url:spanner-osdi12",
+      "question": "Name a feature enabled by Spanner's time API.",
+      "answer_reference": "Non-blocking reads in the past (also lock-free RO txns / atomic schema changes).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "non-\nblocking reads in the past, lock-free read-only transac-\ntions, and atomic schema changes, across all of Spanner.\n1 Introduction\nSpanner is a scalable, globally-distributed database de-\nsigned, built, and deployed at Google. At the high-\nest level of abstraction, it is a database that shards data\nacross many sets of Paxos [21] state machines in data-\ncenters spread all over the world.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0094"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0094"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q07",
+      "doc_id": "url:spanner-osdi12",
+      "question": "What does TrueTime expose?",
+      "answer_reference": "Clock uncertainty.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "TrueTime",
+          "quote": "TrueTime\nAPI and its implementation. The API directly exposes\nclock uncertainty, and the guarantees on Spanner’s times-\ntamps depend on the bounds that the implementation pro-\nvides. If the uncertainty is large, Spanner slows down to\nwait out that uncertainty. Google’s cluster-management\nsoftware provides an implementation of the TrueTime\nAPI.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0095"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0095"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q08",
+      "doc_id": "url:spanner-osdi12",
+      "question": "What is a directory in Spanner?",
+      "answer_reference": "The unit of data placement; data in a directory shares replication configuration.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Data model",
+          "quote": "A directory is the unit of data placement. All data in\na directory has the same replication conﬁguration. When\ndata is moved between Paxos groups, it is moved direc-\ntory by directory, as shown in Figure 3.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q09",
+      "doc_id": "url:spanner-osdi12",
+      "question": "What externally consistent property is mentioned for reads/writes?",
+      "answer_reference": "Externally consistent reads and writes, and globally-consistent reads across the database at a timestamp.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "provides externally consistent [16] reads and writes, and\nglobally-consistent reads across the database at a time-\nstamp. These features enable Spanner to support con-\nsistent backups, consistent MapReduce executions [12],\nand atomic schema updates, all at global scale, and even\nin the presence of ongoing transactions.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0006"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q10",
+      "doc_id": "url:spanner-osdi12",
+      "question": "Why is the time API critical?",
+      "answer_reference": "Supporting external consistency and powerful features across Spanner.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This API\nand its implementation are critical to supporting exter-\nnal consistency and a variety of powerful features: non-\nblocking reads in the past, lock-free read-only transac-\ntions, and atomic schema changes, across all of Spanner.\n1 Introduction\nSpanner is a scalable, globally-distributed database de-\nsigned, built, and deployed at Google.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0093"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0093"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "span_q11_mh",
+      "doc_id": "url:spanner-osdi12",
+      "question": "Across Spanner's abstract and TrueTime, what global transaction property and exposed clock property work together?",
+      "answer_reference": "Externally-consistent distributed transactions together with an API that exposes clock uncertainty.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "ﬁrst system to distribute data at global scale and sup-\nport externally-consistent distributed transactions. This\npaper describes how Spanner is structured, its feature set,\nthe rationale underlying various design decisions, and a\nnovel time API that exposes clock uncertainty.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0001"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "TrueTime",
+          "quote": "TrueTime\nAPI and its implementation. The API directly exposes\nclock uncertainty, and the guarantees on Spanner’s times-\ntamps depend on the bounds that the implementation pro-\nvides. If the uncertainty is large, Spanner slows down to\nwait out that uncertainty. Google’s cluster-management\nsoftware provides an implementation of the TrueTime\nAPI.",
+          "chunk_ids": [
+            "url:spanner-osdi12::c0095"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:spanner-osdi12::c0001",
+        "url:spanner-osdi12::c0095"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    }
+  ]
+}

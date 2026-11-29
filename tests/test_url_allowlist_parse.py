@@ -309,15 +309,17 @@ def test_paxos_pdf_host_allowlisted() -> None:
     assert host_allowed("https://lamport.azurewebsites.net/pubs/paxos-simple.pdf")
     assert host_allowed("https://foo.azurewebsites.net/x.pdf")
     assert not host_allowed("https://evil.example/paxos.pdf")
-<<<<<<< HEAD
 def test_raft_pdf_host_allowlisted() -> None:
     assert host_allowed("https://raft.github.io/raft.pdf")
     assert host_allowed("https://pages.github.io/x.pdf")
     assert not host_allowed("https://evil.example/raft.pdf")
-=======
 def test_dynamo_pdf_host_allowlisted() -> None:
     assert host_allowed("https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf")
     assert host_allowed("https://cdn.allthingsdistributed.com/x.pdf")
     assert not host_allowed("https://evil.example/dynamo.pdf")
->>>>>>> 91b14f9 (feat(wave-e): Dynamo SOSP07 OA PDF Steps 1–3 (Batch 7D))
+def test_spanner_pdf_host_allowlisted() -> None:
+    assert host_allowed("https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf")
+    assert host_allowed("https://research.google.com/archive/spanner-osdi2012.pdf")
+    assert not host_allowed("https://evil.example/spanner.pdf")
+
 

@@ -1,0 +1,8 @@
+{
+  "doc_id": "url:spanner-osdi12",
+  "blocked": true,
+  "metrics": null,
+  "blocker": "OpenAI billing hard limit",
+  "lock_chunks": 96,
+  "batch": true
+}

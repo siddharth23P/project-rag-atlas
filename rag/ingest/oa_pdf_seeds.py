@@ -52,8 +52,6 @@ ORCA_OSDI22 = OaPdfSeedSpec(
     published_date=date(2022, 7, 11),
 )
 
-
-# ACM SIGACT News 2001 — Lamport's accessible Paxos exposition (OA author PDF).
 PAXOS_SIMPLE = OaPdfSeedSpec(
     slug="paxos-simple",
     title="Paxos Made Simple",
@@ -71,11 +69,6 @@ PAXOS_SIMPLE = OaPdfSeedSpec(
     published_date=date(2001, 11, 1),
 )
 
-
-<<<<<<< HEAD
-
-
-# USENIX ATC 2014 extended version — Raft consensus (author PDF at raft.github.io).
 RAFT_CONSENSUS = OaPdfSeedSpec(
     slug="raft-consensus",
     title="In Search of an Understandable Consensus Algorithm (Extended Version)",
@@ -92,12 +85,6 @@ RAFT_CONSENSUS = OaPdfSeedSpec(
     published_date=date(2014, 5, 20),
 )
 
-OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
-    ORCA_OSDI22.slug: ORCA_OSDI22,
-    PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
-    RAFT_CONSENSUS.slug: RAFT_CONSENSUS,
-=======
-# Amazon SOSP 2007 — Dynamo eventually-consistent KV (author OA PDF).
 DYNAMO_SOSP07 = OaPdfSeedSpec(
     slug="dynamo-sosp07",
     title="Dynamo: Amazon's Highly Available Key-value Store",
@@ -118,18 +105,34 @@ DYNAMO_SOSP07 = OaPdfSeedSpec(
     published_date=date(2007, 10, 14),
 )
 
-OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
-    ORCA_OSDI22.slug: ORCA_OSDI22,
-    DYNAMO_SOSP07.slug: DYNAMO_SOSP07,
-}
-
-
+SPANNER_OSDI12 = OaPdfSeedSpec(
+    slug="spanner-osdi12",
+    title="Spanner: Google's Globally-Distributed Database",
+    pdf_url="https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf",
+    source_url="https://research.google.com/archive/spanner-osdi2012.pdf",
+    authors=(
+        "James C. Corbett", "Jeffrey Dean", "Michael Epstein", "Andrew Fikes",
+        "Christopher Frost", "JJ Furman", "Sanjay Ghemawat", "Andrey Gubarev",
+        "Christopher Heiser", "Peter Hochschild", "Wilson Hsieh", "Sebastian Kanthak",
+        "Eugene Kogan", "Hongyi Li", "Alexander Lloyd", "Sergey Melnik",
+        "David Mwaura", "David Nagle", "Sean Quinlan", "Rajiv Rao", "Lindsay Rolig",
+        "Yasushi Saito", "Michal Szymaniak", "Christopher Taylor", "Ruth Wang", "Dale Woodford",
+    ),
+    abstract=(
+        "Spanner is Google's scalable, multi-version, globally-distributed, and "
+        "synchronously-replicated database. It provides external consistency via TrueTime."
+    ),
+    topics=("distributed", "databases"),
+    paper_type=PaperType.systems,
+    published_date=date(2012, 10, 1),
+)
 
 OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     ORCA_OSDI22.slug: ORCA_OSDI22,
     PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
+    RAFT_CONSENSUS.slug: RAFT_CONSENSUS,
     DYNAMO_SOSP07.slug: DYNAMO_SOSP07,
->>>>>>> 91b14f9 (feat(wave-e): Dynamo SOSP07 OA PDF Steps 1–3 (Batch 7D))
+    SPANNER_OSDI12.slug: SPANNER_OSDI12,
 }
 
 
