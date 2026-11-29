@@ -678,7 +678,7 @@
       "primary_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf",
       "bucket": "distributed_systems",
       "priority": 21,
-      "status": "in_progress",
+      "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Spanner OSDI12 OA PDF"
     }
