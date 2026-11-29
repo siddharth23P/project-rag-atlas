@@ -169,6 +169,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".rfc-editor.org"):
         return True
+    if host.endswith(".owasp.org"):
+        return True
     return False
 
 
