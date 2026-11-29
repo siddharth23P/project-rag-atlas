@@ -607,6 +607,8 @@ USE_THE_INDEX_LUKE = UrlSeedSpec(
         "indexes, and reading EXPLAIN plans."
     ),
     authors=("Markus Winand",),
+)
+
 # Primary: https://man7.org/linux/man-pages/ (+ kernel.org admin-guide seeds)
 # Wave E Batch 6C — man-pages + kernel docs only; never expand via link crawl.
 LINUX_MAN7_KERNEL = UrlSeedSpec(
