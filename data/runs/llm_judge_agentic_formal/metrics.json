@@ -1,0 +1,36 @@
+{
+  "doc_id": "arxiv:2306.05685",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
+  "n_questions": 12,
+  "collection_points": 122,
+  "run_id": "20261129T053922Z_arxiv_2306.05685_agentic_v1_c1000_o0_std",
+  "blocked": false,
+  "batch": true,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.25,
+      "precision_at_k": 0.083,
+      "mrr": 0.139
+    },
+    "k5": {
+      "recall_at_k": 0.417,
+      "precision_at_k": 0.083,
+      "mrr": 0.181
+    },
+    "k10": {
+      "recall_at_k": 0.708,
+      "precision_at_k": 0.075,
+      "mrr": 0.226
+    }
+  },
+  "ragas": {
+    "context_recall": 1.0,
+    "context_precision": 0.754,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.73,
+    "judge": "gpt-4.1-mini",
+    "n_scored": 12,
+    "n_errors": 6
+  }
+}

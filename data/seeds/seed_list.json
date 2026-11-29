@@ -332,6 +332,15 @@
       "priority": 22,
       "status": "done",
       "notes": "Wave E Batch 4A — Ragas paper (distinct from url:ragas-docs)"
+    },
+    {
+      "doc_id": "arxiv:2306.05685",
+      "arxiv_id": "2306.05685",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "bucket": "eval_harnesses",
+      "priority": 23,
+      "status": "done",
+      "notes": "Wave E Batch 4A — LLM-as-Judge"
     }
   ],
   "docs": [
