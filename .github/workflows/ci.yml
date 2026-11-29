@@ -93,3 +93,4 @@ jobs:
           python -m scripts.validate_eval --doc-id arxiv:2310.08560
           python -m scripts.validate_eval --doc-id url:paxos-simple
           python -m scripts.validate_eval --doc-id url:grpc-docs
+          python -m scripts.validate_eval --doc-id url:sre-book

@@ -32,6 +32,49 @@ _PG_CONTENT_RE = re.compile(
 )
 _MAIN_RE = re.compile(r"<main[^>]*>([\s\S]*?)</main>", re.I)
 _ARTICLE_RE = re.compile(r"<article[^>]*>([\s\S]*?)</article>", re.I)
+# Google SRE Book (and similar): chapter body lives in #content / data-type=chapter.
+_CONTENT_ID_OPEN_RE = re.compile(r'<div[^>]*\bid=["\']content["\'][^>]*>', re.I)
+_CHAPTER_SECTION_OPEN_RE = re.compile(
+    r'<section[^>]*data-type=["\']chapter["\'][^>]*>',
+    re.I,
+)
+_TAG_TOKEN_RE = re.compile(r"</?([a-zA-Z0-9]+)(?:\s[^>]*)?>", re.I)
+
+
+def _balanced_inner(html: str, open_match: re.Match[str], tag: str) -> str | None:
+    """Return inner HTML for a start tag, respecting nested same-tag elements."""
+    start = open_match.end()
+    depth = 1
+    for token in _TAG_TOKEN_RE.finditer(html, start):
+        name = token.group(1).lower()
+        if name != tag.lower():
+            continue
+        raw = token.group(0)
+        if raw.startswith("</"):
+            depth -= 1
+            if depth == 0:
+                return html[start : token.start()]
+        elif raw.endswith("/>"):
+            continue
+        else:
+            depth += 1
+    return None
+
+
+def _prefer_sre_or_content_body(html: str) -> str | None:
+    """Prefer #content or section[data-type=chapter] over <main> (avoids TOC nav)."""
+    content_open = _CONTENT_ID_OPEN_RE.search(html)
+    if content_open:
+        inner = _balanced_inner(html, content_open, "div")
+        if inner and len(inner.strip()) > 200:
+            return inner
+    chapter_open = _CHAPTER_SECTION_OPEN_RE.search(html)
+    if chapter_open:
+        inner = _balanced_inner(html, chapter_open, "section")
+        if inner and len(inner.strip()) > 200:
+            return inner
+    return None
+
 
 
 def page_count(pdf_path: Path) -> int:
@@ -72,12 +115,16 @@ def html_to_text(html: str) -> str:
             if pg:
                 body = pg.group(1)
             else:
-                main_match = _MAIN_RE.search(html)
-                if main_match:
-                    body = main_match.group(1)
+                preferred = _prefer_sre_or_content_body(html)
+                if preferred is not None:
+                    body = preferred
                 else:
-                    art = _ARTICLE_RE.search(html)
-                    body = art.group(1) if art else html
+                    main_match = _MAIN_RE.search(html)
+                    if main_match:
+                        body = main_match.group(1)
+                    else:
+                        art = _ARTICLE_RE.search(html)
+                        body = art.group(1) if art else html
 
     body = _SCRIPT_RE.sub("", body)
     body = _STYLE_RE.sub("", body)

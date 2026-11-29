@@ -952,7 +952,7 @@ GRPC_DOCS = UrlSeedSpec(
 )
 
 URL_SEEDS: dict[str, UrlSeedSpec] = {
-    PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
+PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
     LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
     RAGAS_DOCS.slug: RAGAS_DOCS,
@@ -969,4 +969,32 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
     POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
     GRPC_DOCS.slug: GRPC_DOCS,
+    SRE_BOOK.slug: SRE_BOOK,
 }
+
+SRE_BOOK = UrlSeedSpec(
+    slug="sre-book",
+    title="Google SRE Book (selected chapters)",
+    source_url="https://sre.google/sre-book/table-of-contents/",
+    seed_urls=(
+        "https://sre.google/sre-book/introduction/",
+        "https://sre.google/sre-book/embracing-risk/",
+        "https://sre.google/sre-book/service-level-objectives/",
+        "https://sre.google/sre-book/eliminating-toil/",
+        "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "https://sre.google/sre-book/practical-alerting/",
+        "https://sre.google/sre-book/postmortem-culture/",
+        "https://sre.google/sre-book/managing-incidents/",
+        "https://sre.google/sre-book/emergency-response/",
+    ),
+    topics=("systems",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Selected free chapters from Site Reliability Engineering (O'Reilly / Google): "
+        "introduction, embracing risk, SLOs, eliminating toil, monitoring distributed "
+        "systems, practical alerting, postmortem culture, managing incidents, and "
+        "emergency response."
+    ),
+    authors=("Betsy Beyer", "Chris Jones", "Jennifer Petoff", "Niall Richard Murphy", "Google SRE"),
+)
+

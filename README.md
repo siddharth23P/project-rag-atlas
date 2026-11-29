@@ -138,6 +138,12 @@ python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.index_doc --doc-id url:docker-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:docker-docs --batch
 
+# Google SRE Book selected chapters (Batch 6B):
+python -m scripts.ingest_url --slug sre-book
+python -m scripts.validate_eval --doc-id url:sre-book
+python -m scripts.index_doc --doc-id url:sre-book --from-lock --batch
+python -m scripts.run_eval --doc-id url:sre-book --batch
+
 # Kubernetes Concepts (Batch 6A; bounded seeds, no crawl):
 python -m scripts.ingest_url --slug kubernetes-docs
 python -m scripts.validate_eval --doc-id url:kubernetes-docs
@@ -155,6 +161,12 @@ python -m scripts.ingest_url --slug grpc-docs
 python -m scripts.validate_eval --doc-id url:grpc-docs
 python -m scripts.index_doc --doc-id url:grpc-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:grpc-docs --batch
+
+# Google SRE Book (Batch 6B):
+python -m scripts.ingest_url --slug sre-book
+python -m scripts.validate_eval --doc-id url:sre-book
+python -m scripts.index_doc --doc-id url:sre-book --from-lock --batch
+python -m scripts.run_eval --doc-id url:sre-book --batch
 
 # Reflexion (Batch 4B agents):
 python -m rag.ingest --arxiv-id 2303.11366 --topics agents,llm --paper-type method

@@ -63,6 +63,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 6B — gRPC official docs
         "grpc.io",
         "www.grpc.io",
+        # Wave E Batch 6B — Google SRE Book
+        "sre.google",
+        "www.sre.google",
     }
 )
 
@@ -118,6 +121,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".grpc.io"):
         return True
+    if host.endswith(".sre.google") or host == "sre.google":
+        return True
     return False
 
 
@@ -157,5 +162,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".postgresql.org"):
         return True
     if host.endswith(".grpc.io"):
+        return True
+    if host.endswith(".sre.google") or host == "sre.google":
         return True
     return False
