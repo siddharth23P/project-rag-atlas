@@ -648,6 +648,17 @@
       "status": "done",
       "seed_pages": 9,
       "notes": "Bounded free OA chapters from sre.google only; no whole-book TOC crawl"
+    },
+    {
+      "doc_id": "url:raft-consensus",
+      "source": "url",
+      "title": "In Search of an Understandable Consensus Algorithm (Extended Version)",
+      "primary_url": "https://raft.github.io/raft.pdf",
+      "bucket": "distributed_systems",
+      "priority": 19,
+      "status": "done",
+      "seed_pages": 1,
+      "notes": "Wave E Batch 7D; Raft OA PDF (raft.github.io); formal @k live R@5=0.833"
     }
   ]
 }

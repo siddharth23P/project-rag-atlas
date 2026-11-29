@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:raft-consensus",
+  "title": "In Search of an Understandable Consensus Algorithm (Extended Version)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "raft_q01",
+      "doc_id": "url:raft-consensus",
+      "question": "What is Raft according to the abstract?",
+      "answer_reference": "A consensus algorithm for managing a replicated log, equivalent to (multi-)Paxos but structured for understandability.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Raft is a consensus algorithm for managing a replicated\nlog. It produces a result equivalent to (multi-)Paxos, and\nit is as efﬁcient as Paxos, but its structure is different\nfrom Paxos; this makes Raft more understandable than\nPaxos and also provides a better foundation for build-\ning practical systems.",
+          "chunk_ids": [
+            "url:raft-consensus::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q02",
+      "doc_id": "url:raft-consensus",
+      "question": "Which consensus elements does Raft separate for understandability?",
+      "answer_reference": "Leader election, log replication, and safety.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "In order to enhance understandabil-\nity, Raft separates the key elements of consensus, such as\nleader election, log replication, and safety, and it enforces\na stronger degree of coherency to reduce the number of\nstates that must be considered.",
+          "chunk_ids": [
+            "url:raft-consensus::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q03",
+      "doc_id": "url:raft-consensus",
+      "question": "What do consensus algorithms allow a collection of machines to do?",
+      "answer_reference": "Work as a coherent group that can survive the failures of some of its members.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Consensus algorithms allow a collection of machines\nto work as a coherent group that can survive the fail-\nures of some of its members.",
+          "chunk_ids": [
+            "url:raft-consensus::c0112"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0112"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q04",
+      "doc_id": "url:raft-consensus",
+      "question": "What three states can a Raft server be in?",
+      "answer_reference": "Leader, follower, or candidate.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Raft basics",
+          "quote": "At any given time each server is in one of three states:\nleader, follower, or candidate.",
+          "chunk_ids": [
+            "url:raft-consensus::c0022"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q05",
+      "doc_id": "url:raft-consensus",
+      "question": "How does Raft divide time?",
+      "answer_reference": "Into terms of arbitrary length, numbered with consecutive integers.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Raft basics",
+          "quote": "Raft divides time into terms of arbitrary length, as\nshown in Figure 5. Terms are numbered with consecutive\nintegers.",
+          "chunk_ids": [
+            "url:raft-consensus::c0023"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q06",
+      "doc_id": "url:raft-consensus",
+      "question": "What two basic RPC types does Raft require?",
+      "answer_reference": "RequestVote (elections) and AppendEntries (log replication / heartbeat).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Raft basics",
+          "quote": "RequestVote RPCs are initiated by\ncandidates during elections (Section 5.2), and Append-\nEntries RPCs are initiated by leaders to replicate log en-\ntries and to provide a form of heartbeat (Section 5.3).",
+          "chunk_ids": [
+            "url:raft-consensus::c0113"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0113"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q07",
+      "doc_id": "url:raft-consensus",
+      "question": "How do leaders maintain authority over followers?",
+      "answer_reference": "By sending periodic heartbeats (AppendEntries RPCs with no log entries).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Leader election",
+          "quote": "Leaders send periodic\nheartbeats (AppendEntries RPCs that carry no log entries)\nto all followers in order to maintain their authority.",
+          "chunk_ids": [
+            "url:raft-consensus::c0026"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0026"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q08",
+      "doc_id": "url:raft-consensus",
+      "question": "What triggers leader election in Raft?",
+      "answer_reference": "A heartbeat / election-timeout mechanism; servers start as followers.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Leader election",
+          "quote": "Raft uses a heartbeat mechanism to trigger leader elec-\ntion. When servers start up, they begin as followers.",
+          "chunk_ids": [
+            "url:raft-consensus::c0114"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0114"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q09",
+      "doc_id": "url:raft-consensus",
+      "question": "How does a follower begin an election?",
+      "answer_reference": "It increments its current term, becomes a candidate, votes for itself, and issues RequestVote RPCs in parallel.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Leader election",
+          "quote": "To begin an election, a follower increments its current\nterm and transitions to candidate state. It then votes for\nitself and issues RequestVote RPCs in parallel to each of\nthe other servers in the cluster.",
+          "chunk_ids": [
+            "url:raft-consensus::c0027"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q10",
+      "doc_id": "url:raft-consensus",
+      "question": "When does a candidate win an election?",
+      "answer_reference": "If it receives votes from a majority of the servers in the full cluster for the same term.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Leader election",
+          "quote": "A candidate wins an election if it receives votes from\na majority of the servers in the full cluster for the same\nterm.",
+          "chunk_ids": [
+            "url:raft-consensus::c0028"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q11",
+      "doc_id": "url:raft-consensus",
+      "question": "What membership-change approach does Raft use?",
+      "answer_reference": "A joint consensus approach where majorities of two configurations overlap during transitions.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Raft’s mechanism for\nchanging the set of servers in the cluster uses a new\njoint consensus approach where the majorities of\ntwo different conﬁgurations overlap during transi-\ntions.",
+          "chunk_ids": [
+            "url:raft-consensus::c0115"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0115"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "raft_q12_mh",
+      "doc_id": "url:raft-consensus",
+      "question": "Across Raft's structure and elections, which separated consensus elements and majority-vote rule elect a leader?",
+      "answer_reference": "Raft separates leader election, log replication, and safety; a candidate wins by majority votes in a term.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "In order to enhance understandabil-\nity, Raft separates the key elements of consensus, such as\nleader election, log replication, and safety, and it enforces\na stronger degree of coherency to reduce the number of\nstates that must be considered.",
+          "chunk_ids": [
+            "url:raft-consensus::c0001"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Leader election",
+          "quote": "A candidate wins an election if it receives votes from\na majority of the servers in the full cluster for the same\nterm.",
+          "chunk_ids": [
+            "url:raft-consensus::c0028"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:raft-consensus::c0001",
+        "url:raft-consensus::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:10:00Z",
+      "notes": null
+    }
+  ]
+}

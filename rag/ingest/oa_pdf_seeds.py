@@ -72,9 +72,29 @@ PAXOS_SIMPLE = OaPdfSeedSpec(
 )
 
 
+
+
+# USENIX ATC 2014 extended version — Raft consensus (author PDF at raft.github.io).
+RAFT_CONSENSUS = OaPdfSeedSpec(
+    slug="raft-consensus",
+    title="In Search of an Understandable Consensus Algorithm (Extended Version)",
+    pdf_url="https://raft.github.io/raft.pdf",
+    source_url="https://raft.github.io/raft.pdf",
+    authors=("Diego Ongaro", "John Ousterhout"),
+    abstract=(
+        "Raft is a consensus algorithm for managing a replicated log. It is designed to be "
+        "easy to understand, decomposing consensus into leader election, log replication, "
+        "and safety, with strong leader leadership and membership changes."
+    ),
+    topics=("distributed",),
+    paper_type=PaperType.systems,
+    published_date=date(2014, 5, 20),
+)
+
 OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     ORCA_OSDI22.slug: ORCA_OSDI22,
     PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
+    RAFT_CONSENSUS.slug: RAFT_CONSENSUS,
 }
 
 

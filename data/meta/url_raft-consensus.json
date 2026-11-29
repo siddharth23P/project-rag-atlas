@@ -1,0 +1,27 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:raft-consensus",
+  "title": "In Search of an Understandable Consensus Algorithm (Extended Version)",
+  "authors": [
+    "Diego Ongaro",
+    "John Ousterhout"
+  ],
+  "published_date": "2014-05-20",
+  "source": "url",
+  "source_url": "https://raft.github.io/raft.pdf",
+  "abstract": "Raft is a consensus algorithm for managing a replicated log. It is designed to be easy to understand, decomposing consensus into leader election, log replication, and safety, with strong leader leadership and membership changes.",
+  "topics": [
+    "distributed"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 18,
+  "pdf_sha256": "5a5c679b6a7c88007faeff8c3eef19a77e9e5caa8bd7390922584fe8ecf0ce1f",
+  "ingested_at": "2026-11-29T03:03:01.242450Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "related_papers"
+  ]
+}
