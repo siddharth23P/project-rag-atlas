@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker Engine+Compose (url:docker-docs) done; Batch 6A Redis docs (url:redis-docs) done; Batch 6A Kubernetes Concepts (url:kubernetes-docs) done; Batch 6A PostgreSQL docs (url:postgresql-docs) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker Engine+Compose (url:docker-docs) done; Batch 6A Redis docs (url:redis-docs) done; Batch 6A Kubernetes Concepts (url:kubernetes-docs) done; Batch 6A PostgreSQL docs (url:postgresql-docs) done; Batch 7C AWQ (arxiv:2306.00978) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -152,6 +152,14 @@
       "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
       "bucket": "serving_systems",
       "priority": 19,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2306.00978",
+      "arxiv_id": "2306.00978",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "bucket": "quantization",
+      "priority": 20,
       "status": "done"
     }
   ],
