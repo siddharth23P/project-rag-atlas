@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2303.11366",
+  "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "refl_q01",
+      "doc_id": "arxiv:2303.11366",
+      "question": "How does Reflexion reinforce language agents according to the abstract?",
+      "answer_reference": "Through linguistic feedback rather than updating weights.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose Reflexion, a\nnovel framework to reinforce language agents not by updating weights, but in-\nstead through linguistic feedback.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0073"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0073"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q02",
+      "doc_id": "arxiv:2303.11366",
+      "question": "What HumanEval pass@1 accuracy does Reflexion report versus GPT-4 in the abstract?",
+      "answer_reference": "91% for Reflexion vs 80% for GPT-4.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Reflexion achieves a\n91% pass@1 accuracy on the HumanEval coding benchmark, surpassing the previ-\nous state-of-the-art GPT-4 that achieves 80%.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0074"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0074"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q03",
+      "doc_id": "arxiv:2303.11366",
+      "question": "What do Reflexion agents do with task feedback signals and reflective text?",
+      "answer_reference": "They verbally reflect on feedback and store reflective text in an episodic memory buffer for later trials.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Concretely, Reflexion agents verbally reflect\non task feedback signals, then maintain their own reflective text in an episodic\nmemory buffer to induce better decision-making in subsequent trials.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0074"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0074"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q04",
+      "doc_id": "arxiv:2303.11366",
+      "question": "How does Reflexion convert environment feedback into something usable by the LLM agent?",
+      "answer_reference": "It turns binary or scalar feedback into a textual summary added as context for the next episode.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Reflexion converts binary or scalar feedback from the\nenvironment into verbal feedback in the form of a textual summary, which is then added as additional\ncontext for the LLM agent in the next episode.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0004"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q05",
+      "doc_id": "arxiv:2303.11366",
+      "question": "By how much do Reflexion agents improve on AlfWorld, HotPotQA, and HumanEval over strong baselines?",
+      "answer_reference": "Absolute +22% AlfWorld (12 steps), +20% HotPotQA, up to +11% HumanEval.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Reflexion agents improve on decision-making\nAlfWorld [24] tasks over strong baseline approaches by an absolute 22% in 12 iterative learning\nsteps, and on reasoning questions in HotPotQA [28] by 20%, and Python programming tasks on\nHumanEval [6] by as much as 11%.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0007"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q06",
+      "doc_id": "arxiv:2303.11366",
+      "question": "What three distinct models comprise the modular Reflexion formulation?",
+      "answer_reference": "Actor (Ma), Evaluator (Me), and Self-Reflection (Msr).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Reflexion: reinforcement via verbal reflection",
+          "quote": "utilizing three distinct models: an Actor, denoted as\nMa, which generates text and actions; an Evaluator model, represented by Me, that scores the outputs\nproduced by Ma; and a Self-Reflection model, denoted as Msr , which generates verbal reinforcement\ncues to assist the Actor in self-improvement.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0075"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0075"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q07",
+      "doc_id": "arxiv:2303.11366",
+      "question": "In the RL setup, what serves as short-term versus long-term memory?",
+      "answer_reference": "Trajectory history is short-term; Self-Reflection outputs are long-term memory.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3 Reflexion: reinforcement via verbal reflection",
+          "quote": "In the RL setup, the trajectory history serves as the short-term\nmemory while outputs from the Self-Reflection model are stored in long-term memory.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0017"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0017"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q08",
+      "doc_id": "arxiv:2303.11366",
+      "question": "How is the memory buffer mem bounded in practice?",
+      "answer_reference": "By a max number of stored experiences Ω, usually 1–3, for LLM context limits.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3 Reflexion: reinforcement via verbal reflection",
+          "quote": "In practice, we bound mem\nby a maximum number of stored experiences, Ω (usually set to 1-3) to adhere to max context LLM\nlimitations.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0019"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0019"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q09",
+      "doc_id": "arxiv:2303.11366",
+      "question": "How many AlfWorld tasks does ReAct + Reflexion complete out of 134 with the heuristic?",
+      "answer_reference": "130 out of 134 tasks.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1 Sequential decision making: ALFWorld",
+          "quote": "Results ReAct + Reflexion significantly outperforms ReAct by completing 130 out of 134 tasks\nusing the simple heuristic to detect hallucinations and inefficient planning.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0024"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q10",
+      "doc_id": "arxiv:2303.11366",
+      "question": "How many recent self-reflections does the AlfWorld agent keep in memory?",
+      "answer_reference": "The last 3 self-reflections (experiences).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1 Sequential decision making: ALFWorld",
+          "quote": "To avoid very long prompt windows that may exceed the maximum limit, we truncate the\nagent’s memory to the last 3 self-reflections (experiences).",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0022"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q11",
+      "doc_id": "arxiv:2303.11366",
+      "question": "Until when may a Reflexion HotPotQA agent retry a failed task?",
+      "answer_reference": "Until it produces 3 consecutive failed attempts on that task.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.2 Reasoning: HotpotQA",
+          "quote": "we allowed the agent to gather experience and retry on failed tasks until it produced 3 consecutive\nfailed attempts on the particular task.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0076"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0076"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q12",
+      "doc_id": "arxiv:2303.11366",
+      "question": "By how much does Reflexion improve CoT (GT) accuracy when the agent still misses 39% of questions?",
+      "answer_reference": "It improves accuracy by 14% without access to the ground-truth answer.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.2 Reasoning: HotpotQA",
+          "quote": "Still, the CoT (GT) agent is unable to\ncorrectly infer the correct answer for 39% of the questions, but Reflexion helps the agent to correct\nits mistakes without access to the ground truth answer to improve its accuracy by 14%.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0077"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0077"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q13",
+      "doc_id": "arxiv:2303.11366",
+      "question": "What absolute boost does self-reflection give over episodic-memory-only learning on HotPotQA CoT (GT)?",
+      "answer_reference": "An 8% absolute boost.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4.2 Reasoning: HotpotQA",
+          "quote": "4 shows that self-reflection improves learning by an 8% absolute boost over\nthe episodic memory learning advantage.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0078"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0078"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q14",
+      "doc_id": "arxiv:2303.11366",
+      "question": "What maximum number of generated unit tests n does the programming agent sample?",
+      "answer_reference": "A maximum of 6 unit tests.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4.3 Programming",
+          "quote": "We set n to a maximum of 6 unit tests.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0028"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "refl_q15",
+      "doc_id": "arxiv:2303.11366",
+      "question": "How does Reflexion’s modular Actor/Evaluator/Self-Reflection design relate to its reported AlfWorld completion rate with ReAct?",
+      "answer_reference": "Three-model verbal RL (Actor/Evaluator/Self-Reflection) yields ReAct+Reflexion completing 130/134 AlfWorld tasks via heuristic self-evaluation.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Reflexion: reinforcement via verbal reflection",
+          "quote": "utilizing three distinct models: an Actor, denoted as\nMa, which generates text and actions; an Evaluator model, represented by Me, that scores the outputs\nproduced by Ma; and a Self-Reflection model, denoted as Msr , which generates verbal reinforcement\ncues to assist the Actor in self-improvement.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0075"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "4.1 Sequential decision making: ALFWorld",
+          "quote": "Results ReAct + Reflexion significantly outperforms ReAct by completing 130 out of 134 tasks\nusing the simple heuristic to detect hallucinations and inefficient planning.",
+          "chunk_ids": [
+            "arxiv:2303.11366::c0024"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2303.11366::c0075",
+        "arxiv:2303.11366::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
