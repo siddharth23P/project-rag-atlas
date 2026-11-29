@@ -1,0 +1,52 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:spanner-osdi12",
+  "title": "Spanner: Google's Globally-Distributed Database",
+  "authors": [
+    "James C. Corbett",
+    "Jeffrey Dean",
+    "Michael Epstein",
+    "Andrew Fikes",
+    "Christopher Frost",
+    "JJ Furman",
+    "Sanjay Ghemawat",
+    "Andrey Gubarev",
+    "Christopher Heiser",
+    "Peter Hochschild",
+    "Wilson Hsieh",
+    "Sebastian Kanthak",
+    "Eugene Kogan",
+    "Hongyi Li",
+    "Alexander Lloyd",
+    "Sergey Melnik",
+    "David Mwaura",
+    "David Nagle",
+    "Sean Quinlan",
+    "Rajiv Rao",
+    "Lindsay Rolig",
+    "Yasushi Saito",
+    "Michal Szymaniak",
+    "Christopher Taylor",
+    "Ruth Wang",
+    "Dale Woodford"
+  ],
+  "published_date": "2012-10-01",
+  "source": "url",
+  "source_url": "https://research.google.com/archive/spanner-osdi2012.pdf",
+  "abstract": "Spanner is Google's scalable, multi-version, globally-distributed, and synchronously-replicated database. It provides external consistency via TrueTime.",
+  "topics": [
+    "databases",
+    "distributed"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 14,
+  "pdf_sha256": "8cf30f4b379da5873dc9f7d82595d5cdc402083091cfff0e7beb00fd84473ea5",
+  "ingested_at": "2026-11-29T03:09:25.807879Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "related_papers"
+  ]
+}

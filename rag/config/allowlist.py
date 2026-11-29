@@ -16,16 +16,16 @@ ALLOWED_PDF_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 7B — USENIX OA PDFs (e.g. OSDI Orca)
         "www.usenix.org",
         "usenix.org",
+        "www.research.google.com",
+        "research.google.com",
+        "static.googleusercontent.com",
         # Wave E Batch 7D — Paxos Made Simple (Lamport)
         "lamport.azurewebsites.net",
-<<<<<<< HEAD
         # Wave E Batch 7D — Raft (Ongaro/Ousterhout)
         "raft.github.io",
-=======
         # Wave E Batch 7D — Dynamo (Amazon SOSP OA)
         "www.allthingsdistributed.com",
         "allthingsdistributed.com",
->>>>>>> 91b14f9 (feat(wave-e): Dynamo SOSP07 OA PDF Steps 1–3 (Batch 7D))
     }
 )
 
@@ -131,11 +131,11 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".azurewebsites.net"):
         return True
-<<<<<<< HEAD
     if host.endswith(".github.io"):
-=======
+        return True
+    if host.endswith(".github.io"):
+        return True
     if host.endswith(".allthingsdistributed.com"):
->>>>>>> 91b14f9 (feat(wave-e): Dynamo SOSP07 OA PDF Steps 1–3 (Batch 7D))
         return True
     # Allow pydantic.dev docs CDN / subdomains
     if host.endswith(".pydantic.dev"):

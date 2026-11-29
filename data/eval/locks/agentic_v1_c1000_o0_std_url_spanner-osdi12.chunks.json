@@ -1,0 +1,1730 @@
+[
+  {
+    "chunk_id": "url:spanner-osdi12::c0000",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nSpanner: Google’s Globally-Distributed Database\nJames C. Corbett, Jeffrey Dean, Michael Epstein, Andrew Fikes, Christopher Frost, JJ Furman,\nSanjay Ghemawat, Andrey Gubarev, Christopher Heiser, Peter Hochschild, Wilson Hsieh,\nSebastian Kanthak, Eugene Kogan, Hongyi Li, Alexander Lloyd, Sergey Melnik, David Mwaura,\nDavid Nagle, Sean Quinlan, Rajesh Rao, Lindsay Rolig, Yasushi Saito, Michal Szymaniak,\nChristopher Taylor, Ruth Wang, Dale Woodford\nGoogle, Inc.",
+    "section_path": "Preamble",
+    "token_estimate": 138,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0001",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 1,
+    "text": "[Section: Abstract]\nSpanner is Google’s scalable, multi-version, globally-\ndistributed, and synchronously-replicated database. It is\nthe ﬁrst system to distribute data at global scale and sup-\nport externally-consistent distributed transactions. This\npaper describes how Spanner is structured, its feature set,\nthe rationale underlying various design decisions, and a\nnovel time API that exposes clock uncertainty. This API\nand its implementation are critical to supporting exter-\nnal consistency and a variety of powerful features: non-\nblocking reads in the past, lock-free read-only transac-\ntions, and atomic schema changes, across all of Spanner.",
+    "section_path": "Abstract",
+    "token_estimate": 134,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0002",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 2,
+    "text": "[Section: 1 Introduction]\nSpanner is a scalable, globally-distributed database de-\nsigned, built, and deployed at Google. At the high-\nest level of abstraction, it is a database that shards data\nacross many sets of Paxos [21] state machines in data-\ncenters spread all over the world. Replication is used for\nglobal availability and geographic locality; clients auto-\nmatically failover between replicas. Spanner automati-\ncally reshards data across machines as the amount of data\nor the number of servers changes, and it automatically\nmigrates data across machines (even across datacenters)\nto balance load and in response to failures. Spanner is\ndesigned to scale up to millions of machines across hun-\ndreds of datacenters and trillions of database rows.\nApplications can use Spanner for high availability,\neven in the face of wide-area natural disasters, by repli-\ncating their data within or even across continents. Our\ninitial customer was F1 [35], a rewrite of Google’s ad-",
+    "section_path": "1 Introduction",
+    "token_estimate": 217,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0003",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 3,
+    "text": "[Section: 1 Introduction]\nvertising backend. F1 uses ﬁve replicas spread across\nthe United States. Most other applications will probably\nreplicate their data across 3 to 5 datacenters in one ge-\nographic region, but with relatively independent failure\nmodes. That is, most applications will choose lower la-\ntency over higher availability, as long as they can survive\n1 or 2 datacenter failures.\nSpanner’s main focus is managing cross-datacenter\nreplicated data, but we have also spent a great deal of\ntime in designing and implementing important database\nfeatures on top of our distributed-systems infrastructure.\nEven though many projects happily use Bigtable [9], we\nhave also consistently received complaints from users\nthat Bigtable can be difﬁcult to use for some kinds of ap-\nplications: those that have complex, evolving schemas,\nor those that want strong consistency in the presence of\nwide-area replication. (Similar claims have been made\nby other authors [37].) Many applications at Google",
+    "section_path": "1 Introduction",
+    "token_estimate": 213,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0004",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 4,
+    "text": "[Section: 1 Introduction]\nhave chosen to use Megastore [5] because of its semi-\nrelational data model and support for synchronous repli-\ncation, despite its relatively poor write throughput. As a\nconsequence, Spanner has evolved from a Bigtable-like\nversioned key-value store into a temporal multi-version\ndatabase. Data is stored in schematized semi-relational\ntables; data is versioned, and each version is automati-\ncally timestamped with its commit time; old versions of\ndata are subject to conﬁgurable garbage-collection poli-\ncies; and applications can read data at old timestamps.\nSpanner supports general-purpose transactions, and pro-\nvides a SQL-based query language.\nAs a globally-distributed database, Spanner provides\nseveral interesting features. First, the replication con-\nﬁgurations for data can be dynamically controlled at a\nﬁne grain by applications. Applications can specify con-\nstraints to control which datacenters contain which data,\nhow far data is from its users (to control read latency),",
+    "section_path": "1 Introduction",
+    "token_estimate": 221,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0005",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 5,
+    "text": "[Section: 1 Introduction]\nhow far replicas are from each other (to control write la-\ntency), and how many replicas are maintained (to con-\ntrol durability, availability, and read performance). Data\ncan also be dynamically and transparently moved be-\ntween datacenters by the system to balance resource us-\nage across datacenters. Second, Spanner has two features\nthat are difﬁcult to implement in a distributed database: it\nPublished in the Proceedings of OSDI 2012 1",
+    "section_path": "1 Introduction",
+    "token_estimate": 107,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0006",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 6,
+    "text": "[Section: 1 Introduction]\nprovides externally consistent [16] reads and writes, and\nglobally-consistent reads across the database at a time-\nstamp. These features enable Spanner to support con-\nsistent backups, consistent MapReduce executions [12],\nand atomic schema updates, all at global scale, and even\nin the presence of ongoing transactions.\nThese features are enabled by the fact that Spanner as-\nsigns globally-meaningful commit timestamps to trans-\nactions, even though transactions may be distributed.\nThe timestamps reﬂect serialization order. In addition,\nthe serialization order satisﬁes external consistency (or\nequivalently, linearizability [20]): if a transaction T1\ncommits before another transaction T2 starts, then T1’s\ncommit timestamp is smaller than T2’s. Spanner is the\nﬁrst system to provide such guarantees at global scale.\nThe key enabler of these properties is a new TrueTime\nAPI and its implementation. The API directly exposes\nclock uncertainty, and the guarantees on Spanner’s times-",
+    "section_path": "1 Introduction",
+    "token_estimate": 223,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0007",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 7,
+    "text": "[Section: 1 Introduction]\ntamps depend on the bounds that the implementation pro-\nvides. If the uncertainty is large, Spanner slows down to\nwait out that uncertainty. Google’s cluster-management\nsoftware provides an implementation of the TrueTime\nAPI. This implementation keeps uncertainty small (gen-\nerally less than 10ms) by using multiple modern clock\nreferences (GPS and atomic clocks).\nSection 2 describes the structure of Spanner’s imple-\nmentation, its feature set, and the engineering decisions\nthat went into their design. Section 3 describes our new\nTrueTime API and sketches its implementation. Sec-\ntion 4 describes how Spanner uses TrueTime to imple-\nment externally-consistent distributed transactions, lock-\nfree read-only transactions, and atomic schema updates.\nSection 5 provides some benchmarks on Spanner’s per-\nformance and TrueTime behavior, and discusses the ex-\nperiences of F1. Sections 6, 7, and 8 describe related and\nfuture work, and summarize our conclusions.",
+    "section_path": "1 Introduction",
+    "token_estimate": 212,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0008",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 8,
+    "text": "[Section: 2 Implementation]\nThis section describes the structure of and rationale un-\nderlying Spanner’s implementation. It then describes the\ndirectory abstraction, which is used to manage replica-\ntion and locality, and is the unit of data movement. Fi-\nnally, it describes our data model, why Spanner looks\nlike a relational database instead of a key-value store, and\nhow applications can control data locality.\nA Spanner deployment is called a universe. Given\nthat Spanner manages data globally, there will be only\na handful of running universes. We currently run a\ntest/playground universe, a development/production uni-\nverse, and a production-only universe.\nSpanner is organized as a set of zones, where each\nzone is the rough analog of a deployment of Bigtable\nFigure 1: Spanner server organization.\nservers [9]. Zones are the unit of administrative deploy-\nment. The set of zones is also the set of locations across\nwhich data can be replicated. Zones can be added to or",
+    "section_path": "2 Implementation",
+    "token_estimate": 213,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0009",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 9,
+    "text": "[Section: 2 Implementation]\nremoved from a running system as new datacenters are\nbrought into service and old ones are turned off, respec-\ntively. Zones are also the unit of physical isolation: there\nmay be one or more zones in a datacenter, for example,\nif different applications’ data must be partitioned across\ndifferent sets of servers in the same datacenter.\nFigure 1 illustrates the servers in a Spanner universe.\nA zone has one zonemaster and between one hundred\nand several thousand spanservers. The former assigns\ndata to spanservers; the latter serve data to clients. The\nper-zone location proxies are used by clients to locate\nthe spanservers assigned to serve their data. The uni-\nverse master and the placement driver are currently sin-\ngletons. The universe master is primarily a console that\ndisplays status information about all the zones for inter-\nactive debugging. The placement driver handles auto-\nmated movement of data across zones on the timescale\nof minutes. The placement driver periodically commu-",
+    "section_path": "2 Implementation",
+    "token_estimate": 217,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0010",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 10,
+    "text": "[Section: 2 Implementation]\nnicates with the spanservers to ﬁnd data that needs to be\nmoved, either to meet updated replication constraints or\nto balance load. For space reasons, we will only describe\nthe spanserver in any detail.",
+    "section_path": "2 Implementation",
+    "token_estimate": 53,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0011",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 11,
+    "text": "[Section: 2.1 Spanserver Software Stack]\nThis section focuses on the spanserver implementation\nto illustrate how replication and distributed transactions\nhave been layered onto our Bigtable-based implementa-\ntion. The software stack is shown in Figure 2. At the\nbottom, each spanserver is responsible for between 100\nand 1000 instances of a data structure called a tablet. A\ntablet is similar to Bigtable’s tablet abstraction, in that it\nimplements a bag of the following mappings:\n(key:string, timestamp:int64) → string\nUnlike Bigtable, Spanner assigns timestamps to data,\nwhich is an important way in which Spanner is more\nlike a multi-version database than a key-value store. A\nPublished in the Proceedings of OSDI 2012 2",
+    "section_path": "2.1 Spanserver Software Stack",
+    "token_estimate": 163,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0012",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 12,
+    "text": "[Section: 2.1 Spanserver Software Stack]\nFigure 2: Spanserver software stack.\ntablet’s state is stored in set of B-tree-like ﬁles and a\nwrite-ahead log, all on a distributed ﬁle system called\nColossus (the successor to the Google File System [15]).\nTo support replication, each spanserver implements a\nsingle Paxos state machine on top of each tablet. (An\nearly Spanner incarnation supported multiple Paxos state\nmachines per tablet, which allowed for more ﬂexible\nreplication conﬁgurations. The complexity of that de-\nsign led us to abandon it.) Each state machine stores\nits metadata and log in its corresponding tablet. Our\nPaxos implementation supports long-lived leaders with\ntime-based leader leases, whose length defaults to 10\nseconds. The current Spanner implementation logs ev-\nery Paxos write twice: once in the tablet’s log, and once\nin the Paxos log. This choice was made out of expedi-\nency, and we are likely to remedy this eventually. Our\nimplementation of Paxos is pipelined, so as to improve",
+    "section_path": "2.1 Spanserver Software Stack",
+    "token_estimate": 243,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0013",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 13,
+    "text": "[Section: 2.1 Spanserver Software Stack]\nSpanner’s throughput in the presence of WAN latencies;\nbut writes are applied by Paxos in order (a fact on which\nwe will depend in Section 4).\nThe Paxos state machines are used to implement a\nconsistently replicated bag of mappings. The key-value\nmapping state of each replica is stored in its correspond-\ning tablet. Writes must initiate the Paxos protocol at the\nleader; reads access state directly from the underlying\ntablet at any replica that is sufﬁciently up-to-date. The\nset of replicas is collectively a Paxos group.\nAt every replica that is a leader, each spanserver im-\nplements a lock table to implement concurrency control.\nThe lock table contains the state for two-phase lock-\ning: it maps ranges of keys to lock states. (Note that\nhaving a long-lived Paxos leader is critical to efﬁciently\nmanaging the lock table.) In both Bigtable and Span-\nner, we designed for long-lived transactions (for exam-\nple, for report generation, which might take on the order",
+    "section_path": "2.1 Spanserver Software Stack",
+    "token_estimate": 233,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0014",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 14,
+    "text": "[Section: 2.1 Spanserver Software Stack]\nof minutes), which perform poorly under optimistic con-\ncurrency control in the presence of conﬂicts. Operations\nFigure 3: Directories are the unit of data movement between\nPaxos groups.\nthat require synchronization, such as transactional reads,\nacquire locks in the lock table; other operations bypass\nthe lock table.\nAt every replica that is a leader, each spanserver also\nimplements a transaction manager to support distributed\ntransactions. The transaction manager is used to imple-\nment a participant leader; the other replicas in the group\nwill be referred to as participant slaves. If a transac-\ntion involves only one Paxos group (as is the case for\nmost transactions), it can bypass the transaction manager,\nsince the lock table and Paxos together provide transac-\ntionality. If a transaction involves more than one Paxos\ngroup, those groups’ leaders coordinate to perform two-\nphase commit. One of the participant groups is chosen as",
+    "section_path": "2.1 Spanserver Software Stack",
+    "token_estimate": 210,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0015",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 15,
+    "text": "[Section: 2.1 Spanserver Software Stack]\nthe coordinator: the participant leader of that group will\nbe referred to as the coordinator leader, and the slaves of\nthat group as coordinator slaves. The state of each trans-\naction manager is stored in the underlying Paxos group\n(and therefore is replicated).",
+    "section_path": "2.1 Spanserver Software Stack",
+    "token_estimate": 65,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0016",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 16,
+    "text": "[Section: 2.2 Directories and Placement]\nOn top of the bag of key-value mappings, the Spanner\nimplementation supports a bucketing abstraction called a\ndirectory, which is a set of contiguous keys that share a\ncommon preﬁx. (The choice of the term directory is a\nhistorical accident; a better term might be bucket.) We\nwill explain the source of that preﬁx in Section 2.3. Sup-\nporting directories allows applications to control the lo-\ncality of their data by choosing keys carefully.\nA directory is the unit of data placement. All data in\na directory has the same replication conﬁguration. When\ndata is moved between Paxos groups, it is moved direc-\ntory by directory, as shown in Figure 3. Spanner might\nmove a directory to shed load from a Paxos group; to put\ndirectories that are frequently accessed together into the\nsame group; or to move a directory into a group that is\ncloser to its accessors. Directories can be moved while\nclient operations are ongoing. One could expect that a\n50MB directory can be moved in a few seconds.",
+    "section_path": "2.2 Directories and Placement",
+    "token_estimate": 247,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0017",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 17,
+    "text": "[Section: 2.2 Directories and Placement]\nThe fact that a Paxos group may contain multiple di-\nrectories implies that a Spanner tablet is different from\nPublished in the Proceedings of OSDI 2012 3",
+    "section_path": "2.2 Directories and Placement",
+    "token_estimate": 48,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0018",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 18,
+    "text": "[Section: 2.2 Directories and Placement]\na Bigtable tablet: the former is not necessarily a single\nlexicographically contiguous partition of the row space.\nInstead, a Spanner tablet is a container that may encap-\nsulate multiple partitions of the row space. We made this\ndecision so that it would be possible to colocate multiple\ndirectories that are frequently accessed together.\nMovedir is the background task used to move direc-\ntories between Paxos groups [14]. Movedir is also used\nto add or remove replicas to Paxos groups [25], be-\ncause Spanner does not yet support in-Paxos conﬁgura-\ntion changes. Movedir is not implemented as a single\ntransaction, so as to avoid blocking ongoing reads and\nwrites on a bulky data move. Instead, movedir registers\nthe fact that it is starting to move data and moves the data\nin the background. When it has moved all but a nominal\namount of the data, it uses a transaction to atomically\nmove that nominal amount and update the metadata for\nthe two Paxos groups.",
+    "section_path": "2.2 Directories and Placement",
+    "token_estimate": 231,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0019",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 19,
+    "text": "[Section: 2.2 Directories and Placement]\nA directory is also the smallest unit whose geographic-\nreplication properties (or placement, for short) can\nbe speciﬁed by an application. The design of our\nplacement-speciﬁcation language separates responsibil-\nities for managing replication conﬁgurations. Adminis-\ntrators control two dimensions: the number and types of\nreplicas, and the geographic placement of those replicas.\nThey create a menu of named options in these two di-\nmensions (e.g., North America, replicated 5 ways with\n1 witness). An application controls how data is repli-\ncated, by tagging each database and/or individual direc-\ntories with a combination of those options. For example,\nan application might store each end-user’s data in its own\ndirectory, which would enable user A’s data to have three\nreplicas in Europe, and user B’s data to have ﬁve replicas\nin North America.\nFor expository clarity we have over-simpliﬁed. In fact,\nSpanner will shard a directory into multiple fragments",
+    "section_path": "2.2 Directories and Placement",
+    "token_estimate": 233,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0020",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 20,
+    "text": "[Section: 2.2 Directories and Placement]\nif it grows too large. Fragments may be served from\ndifferent Paxos groups (and therefore different servers).\nMovedir actually moves fragments, and not whole direc-\ntories, between groups.",
+    "section_path": "2.2 Directories and Placement",
+    "token_estimate": 53,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0021",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 21,
+    "text": "[Section: 2.3 Data Model]\nSpanner exposes the following set of data features\nto applications: a data model based on schematized\nsemi-relational tables, a query language, and general-\npurpose transactions. The move towards support-\ning these features was driven by many factors. The\nneed to support schematized semi-relational tables and\nsynchronous replication is supported by the popular-\nity of Megastore [5]. At least 300 applications within\nGoogle use Megastore (despite its relatively low per-\nformance) because its data model is simpler to man-\nage than Bigtable’s, and because of its support for syn-\nchronous replication across datacenters. (Bigtable only\nsupports eventually-consistent replication across data-\ncenters.) Examples of well-known Google applications\nthat use Megastore are Gmail, Picasa, Calendar, Android\nMarket, and AppEngine. The need to support a SQL-\nlike query language in Spanner was also clear, given\nthe popularity of Dremel [28] as an interactive data-",
+    "section_path": "2.3 Data Model",
+    "token_estimate": 221,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0022",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 22,
+    "text": "[Section: 2.3 Data Model]\nanalysis tool. Finally, the lack of cross-row transactions\nin Bigtable led to frequent complaints; Percolator [32]\nwas in part built to address this failing. Some authors\nhave claimed that general two-phase commit is too ex-\npensive to support, because of the performance or avail-\nability problems that it brings [9, 10, 19]. We believe it\nis better to have application programmers deal with per-\nformance problems due to overuse of transactions as bot-\ntlenecks arise, rather than always coding around the lack\nof transactions. Running two-phase commit over Paxos\nmitigates the availability problems.\nThe application data model is layered on top of the\ndirectory-bucketed key-value mappings supported by the\nimplementation. An application creates one or more\ndatabases in a universe. Each database can contain an\nunlimited number of schematized tables. Tables look\nlike relational-database tables, with rows, columns, and\nversioned values. We will not go into detail about the",
+    "section_path": "2.3 Data Model",
+    "token_estimate": 221,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0023",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 23,
+    "text": "[Section: 2.3 Data Model]\nquery language for Spanner. It looks like SQL with some\nextensions to support protocol-buffer-valued ﬁelds.\nSpanner’s data model is not purely relational, in that\nrows must have names. More precisely, every table is re-\nquired to have an ordered set of one or more primary-key\ncolumns. This requirement is where Spanner still looks\nlike a key-value store: the primary keys form the name\nfor a row, and each table deﬁnes a mapping from the\nprimary-key columns to the non-primary-key columns.\nA row has existence only if some value (even if it is\nNULL) is deﬁned for the row’s keys. Imposing this struc-\nture is useful because it lets applications control data lo-\ncality through their choices of keys.\nFigure 4 contains an example Spanner schema for stor-\ning photo metadata on a per-user, per-album basis. The\nschema language is similar to Megastore’s, with the ad-\nditional requirement that every Spanner database must\nbe partitioned by clients into one or more hierarchies",
+    "section_path": "2.3 Data Model",
+    "token_estimate": 239,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0024",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 24,
+    "text": "[Section: 2.3 Data Model]\nof tables. Client applications declare the hierarchies in\ndatabase schemas via the INTERLEAVE IN declara-\ntions. The table at the top of a hierarchy is a directory\ntable. Each row in a directory table with key K, together\nwith all of the rows in descendant tables that start with K\nin lexicographic order, forms a directory. ON DELETE\nCASCADE says that deleting a row in the directory table\ndeletes any associated child rows. The ﬁgure also illus-\ntrates the interleaved layout for the example database: for\nPublished in the Proceedings of OSDI 2012 4",
+    "section_path": "2.3 Data Model",
+    "token_estimate": 140,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0025",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 25,
+    "text": "[Section: 2.3 Data Model]\nCREATE TABLE Users {\nuid INT64 NOT NULL, email STRING\n} PRIMARY KEY (uid), DIRECTORY;\nCREATE TABLE Albums {\nuid INT64 NOT NULL, aid INT64 NOT NULL,\nname STRING\n} PRIMARY KEY (uid, aid),\nINTERLEAVE IN PARENT Users ON DELETE CASCADE;\nFigure 4: Example Spanner schema for photo metadata, and\nthe interleaving implied by INTERLEAVE IN.\nexample, Albums(2,1) represents the row from the\nAlbums table for user id 2, album id 1. This\ninterleaving of tables to form directories is signiﬁcant\nbecause it allows clients to describe the locality relation-\nships that exist between multiple tables, which is nec-\nessary for good performance in a sharded, distributed\ndatabase. Without it, Spanner would not know the most\nimportant locality relationships.",
+    "section_path": "2.3 Data Model",
+    "token_estimate": 188,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0026",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 26,
+    "text": "[Section: 3 TrueTime]\nMethod Returns\nTT.now() TTinterval: [earliest, latest]\nTT.after(t) true if t has deﬁnitely passed\nTT.before(t) true if t has deﬁnitely not arrived\nTable 1: TrueTime API. The argument t is of type TTstamp.\nThis section describes the TrueTime API and sketches\nits implementation. We leave most of the details for an-\nother paper: our goal is to demonstrate the power of\nhaving such an API. Table 1 lists the methods of the\nAPI. TrueTime explicitly represents time as a TTinterval,\nwhich is an interval with bounded time uncertainty (un-\nlike standard time interfaces that give clients no notion\nof uncertainty). The endpoints of a TTinterval are of\ntype TTstamp. The TT.now() method returns a TTinterval\nthat is guaranteed to contain the absolute time during\nwhich TT.now() was invoked. The time epoch is anal-\nogous to UNIX time with leap-second smearing. De-\nﬁne the instantaneous error bound as ϵ, which is half of\nthe interval’s width, and the average error bound as ϵ.",
+    "section_path": "3 TrueTime",
+    "token_estimate": 244,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0027",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 27,
+    "text": "[Section: 3 TrueTime]\nThe TT.after() and TT.before() methods are convenience\nwrappers around TT.now().\nDenote the absolute time of an event e by the func-\ntion tabs(e). In more formal terms, TrueTime guaran-\ntees that for an invocation tt = TT.now(), tt.earliest ≤\ntabs(enow) ≤ tt.latest, where enow is the invocation event.\nThe underlying time references used by TrueTime\nare GPS and atomic clocks. TrueTime uses two forms\nof time reference because they have different failure\nmodes. GPS reference-source vulnerabilities include an-\ntenna and receiver failures, local radio interference, cor-\nrelated failures (e.g., design faults such as incorrect leap-\nsecond handling and spooﬁng), and GPS system outages.\nAtomic clocks can fail in ways uncorrelated to GPS and\neach other, and over long periods of time can drift signif-\nicantly due to frequency error.\nTrueTime is implemented by a set of time master ma-\nchines per datacenter and a timeslave daemon per ma-\nchine. The majority of masters have GPS receivers with",
+    "section_path": "3 TrueTime",
+    "token_estimate": 234,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0028",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 28,
+    "text": "[Section: 3 TrueTime]\ndedicated antennas; these masters are separated physi-\ncally to reduce the effects of antenna failures, radio in-\nterference, and spooﬁng. The remaining masters (which\nwe refer to as Armageddon masters) are equipped with\natomic clocks. An atomic clock is not that expensive:\nthe cost of an Armageddon master is of the same order\nas that of a GPS master. All masters’ time references\nare regularly compared against each other. Each mas-\nter also cross-checks the rate at which its reference ad-\nvances time against its own local clock, and evicts itself\nif there is substantial divergence. Between synchroniza-\ntions, Armageddon masters advertise a slowly increasing\ntime uncertainty that is derived from conservatively ap-\nplied worst-case clock drift. GPS masters advertise un-\ncertainty that is typically close to zero.\nEvery daemon polls a variety of masters [29] to re-\nduce vulnerability to errors from any one master. Some\nare GPS masters chosen from nearby datacenters; the",
+    "section_path": "3 TrueTime",
+    "token_estimate": 222,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0029",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 29,
+    "text": "[Section: 3 TrueTime]\nrest are GPS masters from farther datacenters, as well\nas some Armageddon masters. Daemons apply a variant\nof Marzullo’s algorithm [27] to detect and reject liars,\nand synchronize the local machine clocks to the non-\nliars. To protect against broken local clocks, machines\nthat exhibit frequency excursions larger than the worst-\ncase bound derived from component speciﬁcations and\noperating environment are evicted.\nBetween synchronizations, a daemon advertises a\nslowly increasing time uncertainty. ϵ is derived from\nconservatively applied worst-case local clock drift. ϵ also\ndepends on time-master uncertainty and communication\ndelay to the time masters. In our production environ-\nment, ϵ is typically a sawtooth function of time, varying\nfrom about 1 to 7 ms over each poll interval. ϵ is there-\nfore 4 ms most of the time. The daemon’s poll interval is\ncurrently 30 seconds, and the current applied drift rate is\nset at 200 microseconds/second, which together account",
+    "section_path": "3 TrueTime",
+    "token_estimate": 230,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0030",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 30,
+    "text": "[Section: 3 TrueTime]\nPublished in the Proceedings of OSDI 2012 5",
+    "section_path": "3 TrueTime",
+    "token_estimate": 20,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0031",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 31,
+    "text": "[Section: 3 TrueTime]\nTimestamp Concurrency\nOperation Discussion Control Replica Required\nRead-Write Transaction § 4.1.2 pessimistic leader\nRead-Only Transaction § 4.1.4 lock-free leader for timestamp; any for read, subject to § 4.1.3\nSnapshot Read, client-provided timestamp — lock-free any, subject to § 4.1.3\nSnapshot Read, client-provided bound § 4.1.3 lock-free any, subject to § 4.1.3\nTable 2: Types of reads and writes in Spanner, and how they compare.\nfor the sawtooth bounds from 0 to 6 ms. The remain-\ning 1 ms comes from the communication delay to the\ntime masters. Excursions from this sawtooth are possi-\nble in the presence of failures. For example, occasional\ntime-master unavailability can cause datacenter-wide in-\ncreases in ϵ. Similarly, overloaded machines and network\nlinks can result in occasional localized ϵ spikes.",
+    "section_path": "3 TrueTime",
+    "token_estimate": 221,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0032",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 32,
+    "text": "[Section: 4 Concurrency Control]\nThis section describes how TrueTime is used to guaran-\ntee the correctness properties around concurrency con-\ntrol, and how those properties are used to implement\nfeatures such as externally consistent transactions, lock-\nfree read-only transactions, and non-blocking reads in\nthe past. These features enable, for example, the guar-\nantee that a whole-database audit read at a timestamp t\nwill see exactly the effects of every transaction that has\ncommitted as of t.\nGoing forward, it will be important to distinguish\nwrites as seen by Paxos (which we will refer to as Paxos\nwrites unless the context is clear) from Spanner client\nwrites. For example, two-phase commit generates a\nPaxos write for the prepare phase that has no correspond-\ning Spanner client write.",
+    "section_path": "4 Concurrency Control",
+    "token_estimate": 171,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0033",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 33,
+    "text": "[Section: 4.1 Timestamp Management]\nTable 2 lists the types of operations that Spanner sup-\nports. The Spanner implementation supports read-\nwrite transactions, read-only transactions (predeclared\nsnapshot-isolation transactions), and snapshot reads.\nStandalone writes are implemented as read-write trans-\nactions; non-snapshot standalone reads are implemented\nas read-only transactions. Both are internally retried\n(clients need not write their own retry loops).\nA read-only transaction is a kind of transaction that\nhas the performance beneﬁts of snapshot isolation [6].\nA read-only transaction must be predeclared as not hav-\ning any writes; it is not simply a read-write transaction\nwithout any writes. Reads in a read-only transaction ex-\necute at a system-chosen timestamp without locking, so\nthat incoming writes are not blocked. The execution of\nthe reads in a read-only transaction can proceed on any\nreplica that is sufﬁciently up-to-date (Section 4.1.3).\nA snapshot read is a read in the past that executes with-",
+    "section_path": "4.1 Timestamp Management",
+    "token_estimate": 224,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0034",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 34,
+    "text": "[Section: 4.1 Timestamp Management]\nout locking. A client can either specify a timestamp for a\nsnapshot read, or provide an upper bound on the desired\ntimestamp’s staleness and let Spanner choose a time-\nstamp. In either case, the execution of a snapshot read\nproceeds at any replica that is sufﬁciently up-to-date.\nFor both read-only transactions and snapshot reads,\ncommit is inevitable once a timestamp has been cho-\nsen, unless the data at that timestamp has been garbage-\ncollected. As a result, clients can avoid buffering results\ninside a retry loop. When a server fails, clients can inter-\nnally continue the query on a different server by repeat-\ning the timestamp and the current read position.",
+    "section_path": "4.1 Timestamp Management",
+    "token_estimate": 156,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0035",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 35,
+    "text": "[Section: 4.1.1 Paxos Leader Leases]\nSpanner’s Paxos implementation uses timed leases to\nmake leadership long-lived (10 seconds by default). A\npotential leader sends requests for timed lease votes;\nupon receiving a quorum of lease votes the leader knows\nit has a lease. A replica extends its lease vote implicitly\non a successful write, and the leader requests lease-vote\nextensions if they are near expiration. Deﬁne a leader’s\nlease interval as starting when it discovers it has a quo-\nrum of lease votes, and as ending when it no longer has\na quorum of lease votes (because some have expired).\nSpanner depends on the following disjointness invariant:\nfor each Paxos group, each Paxos leader’s lease interval\nis disjoint from every other leader’s. Appendix A de-\nscribes how this invariant is enforced.\nThe Spanner implementation permits a Paxos leader\nto abdicate by releasing its slaves from their lease votes.\nTo preserve the disjointness invariant, Spanner constrains\nwhen abdication is permissible. Deﬁne smax to be the",
+    "section_path": "4.1.1 Paxos Leader Leases",
+    "token_estimate": 233,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0036",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 36,
+    "text": "[Section: 4.1.1 Paxos Leader Leases]\nmaximum timestamp used by a leader. Subsequent sec-\ntions will describe when smax is advanced. Before abdi-\ncating, a leader must wait until TT.after(smax) is true.",
+    "section_path": "4.1.1 Paxos Leader Leases",
+    "token_estimate": 56,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0037",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 37,
+    "text": "[Section: 4.1.2 Assigning Timestamps to RW Transactions]\nTransactional reads and writes use two-phase locking.\nAs a result, they can be assigned timestamps at any time\nPublished in the Proceedings of OSDI 2012 6",
+    "section_path": "4.1.2 Assigning Timestamps to RW Transactions",
+    "token_estimate": 51,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0038",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 38,
+    "text": "[Section: 4.1.2 Assigning Timestamps to RW Transactions]\nwhen all locks have been acquired, but before any locks\nhave been released. For a given transaction, Spanner as-\nsigns it the timestamp that Paxos assigns to the Paxos\nwrite that represents the transaction commit.\nSpanner depends on the following monotonicity in-\nvariant: within each Paxos group, Spanner assigns times-\ntamps to Paxos writes in monotonically increasing or-\nder, even across leaders. A single leader replica can triv-\nially assign timestamps in monotonically increasing or-\nder. This invariant is enforced across leaders by making\nuse of the disjointness invariant: a leader must only as-\nsign timestamps within the interval of its leader lease.\nNote that whenever a timestamp s is assigned, smax is\nadvanced to s to preserve disjointness.\nSpanner also enforces the following external-\nconsistency invariant: if the start of a transaction T2\noccurs after the commit of a transaction T1, then the\ncommit timestamp of T2 must be greater than the",
+    "section_path": "4.1.2 Assigning Timestamps to RW Transactions",
+    "token_estimate": 225,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0039",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 39,
+    "text": "[Section: 4.1.2 Assigning Timestamps to RW Transactions]\ncommit timestamp of T1. Deﬁne the start and commit\nevents for a transaction Ti by estart i and ecommit i ; and\nthe commit timestamp of a transaction Ti by si. The\ninvariant becomes tabs(ecommit 1 ) <tabs(estart 2 ) ⇒s1 <s2.\nThe protocol for executing transactions and assigning\ntimestamps obeys two rules, which together guarantee\nthis invariant, as shown below. Deﬁne the arrival event\nof the commit request at the coordinator leader for a\nwrite Ti to be eserver i .\nStart The coordinator leader for a write Ti assigns\na commit timestamp si no less than the value of\nTT.now().latest, computed after eserver i . Note that the\nparticipant leaders do not matter here; Section 4.2.1 de-\nscribes how they are involved in the implementation of\nthe next rule.\nCommit Wait The coordinator leader ensures that\nclients cannot see any data committed by Ti until\nTT.after(si) is true. Commit wait ensures that si is\nless than the absolute commit time of Ti, or si <",
+    "section_path": "4.1.2 Assigning Timestamps to RW Transactions",
+    "token_estimate": 247,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0040",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 40,
+    "text": "[Section: 4.1.2 Assigning Timestamps to RW Transactions]\ntabs(ecommit i ). The implementation of commit wait is de-\nscribed in Section 4.2.1. Proof:\ns1 <tabs(ecommit 1 ) (commit wait)\ntabs(ecommit 1 ) <tabs(estart 2 ) (assumption)\ntabs(estart 2 ) ≤tabs(eserver 2 ) (causality)\ntabs(eserver 2 ) ≤s2 (start)\ns1 <s2 (transitivity)",
+    "section_path": "4.1.2 Assigning Timestamps to RW Transactions",
+    "token_estimate": 114,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0041",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 41,
+    "text": "[Section: 4.1.3 Serving Reads at a Timestamp]\nThe monotonicity invariant described in Section 4.1.2 al-\nlows Spanner to correctly determine whether a replica’s\nstate is sufﬁciently up-to-date to satisfy a read. Every\nreplica tracks a value called safe time tsafe which is the\nmaximum timestamp at which a replica is up-to-date. A\nreplica can satisfy a read at a timestamp t if t<= tsafe.\nDeﬁne tsafe = min(tPaxos safe ,tTM safe), where each Paxos\nstate machine has a safe time tPaxos safe and each transac-\ntion manager has a safe time tTM safe. tPaxos safe is simpler: it\nis the timestamp of the highest-applied Paxos write. Be-\ncause timestamps increase monotonically and writes are\napplied in order, writes will no longer occur at or below\ntPaxos safe with respect to Paxos.\ntTM safe is ∞ at a replica if there are zero prepared (but\nnot committed) transactions—that is, transactions in be-\ntween the two phases of two-phase commit. (For a par-\nticipant slave, tTM safe actually refers to the replica’s leader’s",
+    "section_path": "4.1.3 Serving Reads at a Timestamp",
+    "token_estimate": 269,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0042",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 42,
+    "text": "[Section: 4.1.3 Serving Reads at a Timestamp]\ntransaction manager, whose state the slave can infer\nthrough metadata passed on Paxos writes.) If there are\nany such transactions, then the state affected by those\ntransactions is indeterminate: a participant replica does\nnot know yet whether such transactions will commit. As\nwe discuss in Section 4.2.1, the commit protocol ensures\nthat every participant knows a lower bound on a pre-\npared transaction’s timestamp. Every participant leader\n(for a group g) for a transaction Ti assigns a prepare\ntimestamp sprepare i,g to its prepare record. The coordinator\nleader ensures that the transaction’s commit timestamp\nsi >= sprepare i,g over all participant groups g. Therefore,\nfor every replica in a group g, over all transactions Ti pre-\npared at g, tTM safe = mini(sprepare i,g ) − 1 over all transactions\nprepared at g.",
+    "section_path": "4.1.3 Serving Reads at a Timestamp",
+    "token_estimate": 193,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0043",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 43,
+    "text": "[Section: 4.1.4 Assigning Timestamps to RO Transactions]\nA read-only transaction executes in two phases: assign\na timestamp sread [8], and then execute the transaction’s\nreads as snapshot reads at sread. The snapshot reads can\nexecute at any replicas that are sufﬁciently up-to-date.\nThe simple assignment of sread = TT.now().latest, at\nany time after a transaction starts, preserves external con-\nsistency by an argument analogous to that presented for\nwrites in Section 4.1.2. However, such a timestamp may\nrequire the execution of the data reads at sread to block\nif tsafe has not advanced sufﬁciently. (In addition, note\nthat choosing a value of sread may also advance smax to\npreserve disjointness.) To reduce the chances of block-\ning, Spanner should assign the oldest timestamp that pre-\nserves external consistency. Section 4.2.2 explains how\nsuch a timestamp can be chosen.",
+    "section_path": "4.1.4 Assigning Timestamps to RO Transactions",
+    "token_estimate": 213,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0044",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 44,
+    "text": "[Section: 4.2 Details]\nThis section explains some of the practical details of\nread-write transactions and read-only transactions elided\nearlier, as well as the implementation of a special trans-\naction type used to implement atomic schema changes.\nPublished in the Proceedings of OSDI 2012 7\n\nIt then describes some reﬁnements of the basic schemes\nas described.",
+    "section_path": "4.2 Details",
+    "token_estimate": 81,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0045",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 45,
+    "text": "[Section: 4.2.1 Read-Write Transactions]\nLike Bigtable, writes that occur in a transaction are\nbuffered at the client until commit. As a result, reads\nin a transaction do not see the effects of the transaction’s\nwrites. This design works well in Spanner because a read\nreturns the timestamps of any data read, and uncommit-\nted writes have not yet been assigned timestamps.\nReads within read-write transactions use wound-\nwait [33] to avoid deadlocks. The client issues reads\nto the leader replica of the appropriate group, which\nacquires read locks and then reads the most recent\ndata. While a client transaction remains open, it sends\nkeepalive messages to prevent participant leaders from\ntiming out its transaction. When a client has completed\nall reads and buffered all writes, it begins two-phase\ncommit. The client chooses a coordinator group and\nsends a commit message to each participant’s leader with\nthe identity of the coordinator and any buffered writes.\nHaving the client drive two-phase commit avoids send-",
+    "section_path": "4.2.1 Read-Write Transactions",
+    "token_estimate": 218,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0046",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 46,
+    "text": "[Section: 4.2.1 Read-Write Transactions]\ning data twice across wide-area links.\nA non-coordinator-participant leader ﬁrst acquires\nwrite locks. It then chooses a prepare timestamp that\nmust be larger than any timestamps it has assigned to pre-\nvious transactions (to preserve monotonicity), and logs a\nprepare record through Paxos. Each participant then no-\ntiﬁes the coordinator of its prepare timestamp.\nThe coordinator leader also ﬁrst acquires write locks,\nbut skips the prepare phase. It chooses a timestamp for\nthe entire transaction after hearing from all other partici-\npant leaders. The commit timestamp s must be greater or\nequal to all prepare timestamps (to satisfy the constraints\ndiscussed in Section 4.1.3), greater than TT.now().latest\nat the time the coordinator received its commit message,\nand greater than any timestamps the leader has assigned\nto previous transactions (again, to preserve monotonic-\nity). The coordinator leader then logs a commit record\nthrough Paxos (or an abort if it timed out while waiting",
+    "section_path": "4.2.1 Read-Write Transactions",
+    "token_estimate": 225,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0047",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 47,
+    "text": "[Section: 4.2.1 Read-Write Transactions]\non the other participants).\nBefore allowing any coordinator replica to apply\nthe commit record, the coordinator leader waits until\nTT.after(s), so as to obey the commit-wait rule described\nin Section 4.1.2. Because the coordinator leader chose s\nbased on TT.now().latest, and now waits until that time-\nstamp is guaranteed to be in the past, the expected wait\nis at least 2 ∗ϵ. This wait is typically overlapped with\nPaxos communication. After commit wait, the coordi-\nnator sends the commit timestamp to the client and all\nother participant leaders. Each participant leader logs the\ntransaction’s outcome through Paxos. All participants\napply at the same timestamp and then release locks.",
+    "section_path": "4.2.1 Read-Write Transactions",
+    "token_estimate": 168,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0048",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 48,
+    "text": "[Section: 4.2.2 Read-Only Transactions]\nAssigning a timestamp requires a negotiation phase be-\ntween all of the Paxos groups that are involved in the\nreads. As a result, Spanner requires a scope expression\nfor every read-only transaction, which is an expression\nthat summarizes the keys that will be read by the entire\ntransaction. Spanner automatically infers the scope for\nstandalone queries.\nIf the scope’s values are served by a single Paxos\ngroup, then the client issues the read-only transaction to\nthat group’s leader. (The current Spanner implementa-\ntion only chooses a timestamp for a read-only transac-\ntion at a Paxos leader.) That leader assigns sread and ex-\necutes the read. For a single-site read, Spanner gener-\nally does better than TT.now().latest. Deﬁne LastTS() to\nbe the timestamp of the last committed write at a Paxos\ngroup. If there are no prepared transactions, the assign-\nment sread = LastTS() trivially satisﬁes external consis-\ntency: the transaction will see the result of the last write,",
+    "section_path": "4.2.2 Read-Only Transactions",
+    "token_estimate": 244,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0049",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 49,
+    "text": "[Section: 4.2.2 Read-Only Transactions]\nand therefore be ordered after it.\nIf the scope’s values are served by multiple Paxos\ngroups, there are several options. The most complicated\noption is to do a round of communication with all of\nthe groups’s leaders to negotiate sread based on LastTS().\nSpanner currently implements a simpler choice. The\nclient avoids a negotiation round, and just has its reads\nexecute at sread = TT.now().latest (which may wait for\nsafe time to advance). All reads in the transaction can be\nsent to replicas that are sufﬁciently up-to-date.",
+    "section_path": "4.2.2 Read-Only Transactions",
+    "token_estimate": 133,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0050",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 50,
+    "text": "[Section: 4.2.3 Schema-Change Transactions]\nTrueTime enables Spanner to support atomic schema\nchanges. It would be infeasible to use a standard transac-\ntion, because the number of participants (the number of\ngroups in a database) could be in the millions. Bigtable\nsupports atomic schema changes in one datacenter, but\nits schema changes block all operations.\nA Spanner schema-change transaction is a generally\nnon-blocking variant of a standard transaction. First, it\nis explicitly assigned a timestamp in the future, which\nis registered in the prepare phase. As a result, schema\nchanges across thousands of servers can complete with\nminimal disruption to other concurrent activity. Sec-\nond, reads and writes, which implicitly depend on the\nschema, synchronize with any registered schema-change\ntimestamp at time t: they may proceed if their times-\ntamps precede t, but they must block behind the schema-\nchange transaction if their timestamps are after t. With-\nout TrueTime, deﬁning the schema change to happen at t\nwould be meaningless.",
+    "section_path": "4.2.3 Schema-Change Transactions",
+    "token_estimate": 225,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0051",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 51,
+    "text": "[Section: 4.2.3 Schema-Change Transactions]\nPublished in the Proceedings of OSDI 2012 8",
+    "section_path": "4.2.3 Schema-Change Transactions",
+    "token_estimate": 26,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0052",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 52,
+    "text": "[Section: 4.2.3 Schema-Change Transactions]\nlatency (ms) throughput (Kops/sec)\nreplicas write read-only transaction snapshot read write read-only transaction snapshot read\n1D 9.4±.6 — — 4.0±.3 — —\n1 14.4±1.0 1.4±.1 1.3±.1 4.1±.05 10.9±.4 13.5±.1\n3 13.9±.6 1.3±.1 1.2±.1 2.2±.5 13.8±3.2 38.5±.3\n5 14.4±.4 1.4±.05 1.3±.04 2.8±.3 25.3±5.2 50.0±1.1\nTable 3: Operation microbenchmarks. Mean and standard deviation over 10 runs. 1D means one replica with commit wait disabled.",
+    "section_path": "4.2.3 Schema-Change Transactions",
+    "token_estimate": 226,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0053",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 53,
+    "text": "[Section: 4.2.4 Reﬁnements]\ntTM safe as deﬁned above has a weakness, in that a single\nprepared transaction prevents tsafe from advancing. As\na result, no reads can occur at later timestamps, even\nif the reads do not conﬂict with the transaction. Such\nfalse conﬂicts can be removed by augmenting tTM safe with\na ﬁne-grained mapping from key ranges to prepared-\ntransaction timestamps. This information can be stored\nin the lock table, which already maps key ranges to\nlock metadata. When a read arrives, it only needs to be\nchecked against the ﬁne-grained safe time for key ranges\nwith which the read conﬂicts.\nLastTS() as deﬁned above has a similar weakness: if\na transaction has just committed, a non-conﬂicting read-\nonly transaction must still be assigned sread so as to fol-\nlow that transaction. As a result, the execution of the read\ncould be delayed. This weakness can be remedied sim-\nilarly by augmenting LastTS() with a ﬁne-grained map-\nping from key ranges to commit timestamps in the lock",
+    "section_path": "4.2.4 Reﬁnements",
+    "token_estimate": 259,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0054",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 54,
+    "text": "[Section: 4.2.4 Reﬁnements]\ntable. (We have not yet implemented this optimization.)\nWhen a read-only transaction arrives, its timestamp can\nbe assigned by taking the maximum value of LastTS()\nfor the key ranges with which the transaction conﬂicts,\nunless there is a conﬂicting prepared transaction (which\ncan be determined from ﬁne-grained safe time).\ntPaxos safe as deﬁned above has a weakness in that it cannot\nadvance in the absence of Paxos writes. That is, a snap-\nshot read at t cannot execute at Paxos groups whose last\nwrite happened before t. Spanner addresses this problem\nby taking advantage of the disjointness of leader-lease\nintervals. Each Paxos leader advances tPaxos safe by keeping\na threshold above which future writes’ timestamps will\noccur: it maintains a mapping MinNextTS(n) from Paxos\nsequence number n to the minimum timestamp that may\nbe assigned to Paxos sequence number n + 1. A replica\ncan advance tPaxos safe to MinNextTS(n) − 1 when it has ap-\nplied through n.",
+    "section_path": "4.2.4 Reﬁnements",
+    "token_estimate": 251,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0055",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 55,
+    "text": "[Section: 4.2.4 Reﬁnements]\nA single leader can enforce its MinNextTS()\npromises easily. Because the timestamps promised\nby MinNextTS() lie within a leader’s lease, the disjoint-\nness invariant enforces MinNextTS() promises across\nleaders. If a leader wishes to advance MinNextTS()\nbeyond the end of its leader lease, it must ﬁrst extend its\nlease. Note that smax is always advanced to the highest\nvalue in MinNextTS() to preserve disjointness.\nA leader by default advances MinNextTS() values ev-\nery 8 seconds. Thus, in the absence of prepared trans-\nactions, healthy slaves in an idle Paxos group can serve\nreads at timestamps greater than 8 seconds old in the\nworst case. A leader may also advance MinNextTS() val-\nues on demand from slaves.",
+    "section_path": "4.2.4 Reﬁnements",
+    "token_estimate": 185,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0056",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 56,
+    "text": "[Section: 5 Evaluation]\nWe ﬁrst measure Spanner’s performance with respect to\nreplication, transactions, and availability. We then pro-\nvide some data on TrueTime behavior, and a case study\nof our ﬁrst client, F1.",
+    "section_path": "5 Evaluation",
+    "token_estimate": 55,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0057",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 57,
+    "text": "[Section: 5.1 Microbenchmarks]\nTable 3 presents some microbenchmarks for Spanner.\nThese measurements were taken on timeshared ma-\nchines: each spanserver ran on scheduling units of 4GB\nRAM and 4 cores (AMD Barcelona 2200MHz). Clients\nwere run on separate machines. Each zone contained one\nspanserver. Clients and zones were placed in a set of dat-\nacenters with network distance of less than 1ms. (Such a\nlayout should be commonplace: most applications do not\nneed to distribute all of their data worldwide.) The test\ndatabase was created with 50 Paxos groups with 2500 di-\nrectories. Operations were standalone reads and writes of\n4KB. All reads were served out of memory after a com-\npaction, so that we are only measuring the overhead of\nSpanner’s call stack. In addition, one unmeasured round\nof reads was done ﬁrst to warm any location caches.\nFor the latency experiments, clients issued sufﬁciently\nfew operations so as to avoid queuing at the servers.\nFrom the 1-replica experiments, commit wait is about",
+    "section_path": "5.1 Microbenchmarks",
+    "token_estimate": 246,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0058",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 58,
+    "text": "[Section: 5.1 Microbenchmarks]\n5ms, and Paxos latency is about 9ms. As the number\nof replicas increases, the latency stays roughly constant\nwith less standard deviation because Paxos executes in\nparallel at a group’s replicas. As the number of replicas\nincreases, the latency to achieve a quorum becomes less\nsensitive to slowness at one slave replica.\nFor the throughput experiments, clients issued sufﬁ-\nciently many operations so as to saturate the servers’\nPublished in the Proceedings of OSDI 2012 9",
+    "section_path": "5.1 Microbenchmarks",
+    "token_estimate": 121,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0059",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 59,
+    "text": "[Section: 5.1 Microbenchmarks]\nlatency (ms)\nparticipants mean 99th percentile\n1 17.0 ±1.4 75.0 ±34.9\n2 24.5 ±2.5 87.6 ±35.9\n5 31.5 ±6.2 104.5 ±52.2\n10 30.0 ±3.7 95.6 ±25.4\n25 35.5 ±5.6 100.4 ±42.7\n50 42.7 ±4.1 93.7 ±22.9\n100 71.4 ±7.6 131.2 ±17.6\n200 150.5 ±11.0 320.3 ±35.1\nTable 4: Two-phase commit scalability. Mean and standard\ndeviations over 10 runs.\nCPUs. Snapshot reads can execute at any up-to-date\nreplicas, so their throughput increases almost linearly\nwith the number of replicas. Single-read read-only trans-\nactions only execute at leaders because timestamp as-\nsignment must happen at leaders. Read-only-transaction\nthroughput increases with the number of replicas because\nthe number of effective spanservers increases: in the\nexperimental setup, the number of spanservers equaled\nthe number of replicas, and leaders were randomly dis-\ntributed among the zones. Write throughput beneﬁts\nfrom the same experimental artifact (which explains the\nincrease in throughput from 3 to 5 replicas), but that ben-",
+    "section_path": "5.1 Microbenchmarks",
+    "token_estimate": 325,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0060",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 60,
+    "text": "[Section: 5.1 Microbenchmarks]\neﬁt is outweighed by the linear increase in the amount of\nwork performed per write, as the number of replicas in-\ncreases.\nTable 4 demonstrates that two-phase commit can scale\nto a reasonable number of participants: it summarizes\na set of experiments run across 3 zones, each with 25\nspanservers. Scaling up to 50 participants is reasonable\nin both mean and 99th-percentile, and latencies start to\nrise noticeably at 100 participants.",
+    "section_path": "5.1 Microbenchmarks",
+    "token_estimate": 114,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0061",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 61,
+    "text": "[Section: 5.2 Availability]\nFigure 5 illustrates the availability beneﬁts of running\nSpanner in multiple datacenters. It shows the results of\nthree experiments on throughput in the presence of dat-\nacenter failure, all of which are overlaid onto the same\ntime scale. The test universe consisted of 5 zones Zi,\neach of which had 25 spanservers. The test database was\nsharded into 1250 Paxos groups, and 100 test clients con-\nstantly issued non-snapshot reads at an aggregrate rate\nof 50K reads/second. All of the leaders were explic-\nitly placed in Z1. Five seconds into each test, all of\nthe servers in one zone were killed: non-leader kills Z2;\nleader-hard kills Z1; leader-soft kills Z1, but it gives no-\ntiﬁcations to all of the servers that they should handoff\nleadership ﬁrst.\nKilling Z2 has no effect on read throughput. Killing\nZ1 while giving the leaders time to handoff leadership to\n0 5 10 15 20\nTime in seconds\n200K\n400K\n600K\n800K\n1M\n1.2M\n1.4MCumulative reads completed\nnon-leader\nleader-soft\nleader-hard",
+    "section_path": "5.2 Availability",
+    "token_estimate": 283,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0062",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 62,
+    "text": "[Section: 5.2 Availability]\nFigure 5: Effect of killing servers on throughput.\na different zone has a minor effect: the throughput drop\nis not visible in the graph, but is around 3-4%. On the\nother hand, killing Z1 with no warning has a severe ef-\nfect: the rate of completion drops almost to 0. As leaders\nget re-elected, though, the throughput of the system rises\nto approximately 100K reads/second because of two ar-\ntifacts of our experiment: there is extra capacity in the\nsystem, and operations are queued while the leader is un-\navailable. As a result, the throughput of the system rises\nbefore leveling off again at its steady-state rate.\nWe can also see the effect of the fact that Paxos leader\nleases are set to 10 seconds. When we kill the zone,\nthe leader-lease expiration times for the groups should\nbe evenly distributed over the next 10 seconds. Soon af-\nter each lease from a dead leader expires, a new leader is\nelected. Approximately 10 seconds after the kill time, all",
+    "section_path": "5.2 Availability",
+    "token_estimate": 232,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0063",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 63,
+    "text": "[Section: 5.2 Availability]\nof the groups have leaders and throughput has recovered.\nShorter lease times would reduce the effect of server\ndeaths on availability, but would require greater amounts\nof lease-renewal network trafﬁc. We are in the process of\ndesigning and implementing a mechanism that will cause\nslaves to release Paxos leader leases upon leader failure.",
+    "section_path": "5.2 Availability",
+    "token_estimate": 81,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0064",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 64,
+    "text": "[Section: 5.3 TrueTime]\nTwo questions must be answered with respect to True-\nTime: is ϵ truly a bound on clock uncertainty, and how\nbad does ϵ get? For the former, the most serious prob-\nlem would be if a local clock’s drift were greater than\n200us/sec: that would break assumptions made by True-\nTime. Our machine statistics show that bad CPUs are 6\ntimes more likely than bad clocks. That is, clock issues\nare extremely infrequent, relative to much more serious\nhardware problems. As a result, we believe that True-\nTime’s implementation is as trustworthy as any other\npiece of software upon which Spanner depends.\nFigure 6 presents TrueTime data taken at several thou-\nsand spanserver machines across datacenters up to 2200\nPublished in the Proceedings of OSDI 2012 10",
+    "section_path": "5.3 TrueTime",
+    "token_estimate": 180,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0065",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 65,
+    "text": "[Section: 5.3 TrueTime]\nMar 29 Mar 30 Mar 31 Apr 1\nDate\n2\n4\n6\n8\n10\nEpsilon (ms)\n99.9\n99\n90\n6AM 8AM 10AM 12PM\nDate (April 13)\n1\n2\n3\n4\n5\n6\nFigure 6: Distribution of TrueTime ϵ values, sampled right\nafter timeslave daemon polls the time masters. 90th, 99th, and\n99.9th percentiles are graphed.\nkm apart. It plots the 90th, 99th, and 99.9th percentiles\nof ϵ, sampled at timeslave daemons immediately after\npolling the time masters. This sampling elides the saw-\ntooth in ϵ due to local-clock uncertainty, and therefore\nmeasures time-master uncertainty (which is generally 0)\nplus communication delay to the time masters.\nThe data shows that these two factors in determining\nthe base value of ϵ are generally not a problem. How-\never, there can be signiﬁcant tail-latency issues that cause\nhigher values of ϵ. The reduction in tail latencies begin-\nning on March 30 were due to networking improvements\nthat reduced transient network-link congestion. The in-\ncrease in ϵ on April 13, approximately one hour in dura-",
+    "section_path": "5.3 TrueTime",
+    "token_estimate": 299,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0066",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 66,
+    "text": "[Section: 5.3 TrueTime]\ntion, resulted from the shutdown of 2 time masters at a\ndatacenter for routine maintenance. We continue to in-\nvestigate and remove causes of TrueTime spikes.",
+    "section_path": "5.3 TrueTime",
+    "token_estimate": 45,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0067",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 67,
+    "text": "[Section: 5.4 F1]\nSpanner started being experimentally evaluated under\nproduction workloads in early 2011, as part of a rewrite\nof Google’s advertising backend called F1 [35]. This\nbackend was originally based on a MySQL database that\nwas manually sharded many ways. The uncompressed\ndataset is tens of terabytes, which is small compared to\nmany NoSQL instances, but was large enough to cause\ndifﬁculties with sharded MySQL. The MySQL sharding\nscheme assigned each customer and all related data to a\nﬁxed shard. This layout enabled the use of indexes and\ncomplex query processing on a per-customer basis, but\nrequired some knowledge of the sharding in application\nbusiness logic. Resharding this revenue-critical database\nas it grew in the number of customers and their data was\nextremely costly. The last resharding took over two years\nof intense effort, and involved coordination and testing\nacross dozens of teams to minimize risk. This operation\nwas too complex to do regularly: as a result, the team had",
+    "section_path": "5.4 F1",
+    "token_estimate": 229,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0068",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 68,
+    "text": "[Section: 5.4 F1]\nto limit growth on the MySQL database by storing some",
+    "section_path": "5.4 F1",
+    "token_estimate": 20,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0069",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 69,
+    "text": "[Section: fragments # directories]\n1 >100M\n2–4 341\n5–9 5336\n10–14 232\n15–99 34\n100–500 7\nTable 5: Distribution of directory-fragment counts in F1.\ndata in external Bigtables, which compromised transac-\ntional behavior and the ability to query across all data.\nThe F1 team chose to use Spanner for several rea-\nsons. First, Spanner removes the need to manually re-\nshard. Second, Spanner provides synchronous replica-\ntion and automatic failover. With MySQL master-slave\nreplication, failover was difﬁcult, and risked data loss\nand downtime. Third, F1 requires strong transactional\nsemantics, which made using other NoSQL systems im-\npractical. Application semantics requires transactions\nacross arbitrary data, and consistent reads. The F1 team\nalso needed secondary indexes on their data (since Span-\nner does not yet provide automatic support for secondary\nindexes), and was able to implement their own consistent\nglobal indexes using Spanner transactions.\nAll application writes are now by default sent through",
+    "section_path": "fragments # directories",
+    "token_estimate": 241,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0070",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 70,
+    "text": "[Section: fragments # directories]\nF1 to Spanner, instead of the MySQL-based application\nstack. F1 has 2 replicas on the west coast of the US, and\n3 on the east coast. This choice of replica sites was made\nto cope with outages due to potential major natural disas-\nters, and also the choice of their frontend sites. Anecdo-\ntally, Spanner’s automatic failover has been nearly invisi-\nble to them. Although there have been unplanned cluster\nfailures in the last few months, the most that the F1 team\nhas had to do is update their database’s schema to tell\nSpanner where to preferentially place Paxos leaders, so\nas to keep them close to where their frontends moved.\nSpanner’s timestamp semantics made it efﬁcient for\nF1 to maintain in-memory data structures computed from\nthe database state. F1 maintains a logical history log of\nall changes, which is written into Spanner itself as part\nof every transaction. F1 takes full snapshots of data at a\ntimestamp to initialize its data structures, and then reads",
+    "section_path": "fragments # directories",
+    "token_estimate": 235,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0071",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 71,
+    "text": "[Section: fragments # directories]\nincremental changes to update them.\nTable 5 illustrates the distribution of the number of\nfragments per directory in F1. Each directory typically\ncorresponds to a customer in the application stack above\nF1. The vast majority of directories (and therefore cus-\ntomers) consist of only 1 fragment, which means that\nreads and writes to those customers’ data are guaranteed\nto occur on only a single server. The directories with\nmore than 100 fragments are all tables that contain F1\nsecondary indexes: writes to more than a few fragments\nPublished in the Proceedings of OSDI 2012 11",
+    "section_path": "fragments # directories",
+    "token_estimate": 135,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0072",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 72,
+    "text": "[Section: fragments # directories]\nlatency (ms)\noperation mean std dev count\nall reads 8.7 376.4 21.5B\nsingle-site commit 72.3 112.8 31.2M\nmulti-site commit 103.0 52.2 32.1M\nTable 6: F1-perceived operation latencies measured over the\ncourse of 24 hours.\nof such tables are extremely uncommon. The F1 team\nhas only seen such behavior when they do untuned bulk\ndata loads as transactions.\nTable 6 presents Spanner operation latencies as mea-\nsured from F1 servers. Replicas in the east-coast data\ncenters are given higher priority in choosing Paxos lead-\ners. The data in the table is measured from F1 servers\nin those data centers. The large standard deviation in\nwrite latencies is caused by a pretty fat tail due to lock\nconﬂicts. The even larger standard deviation in read la-\ntencies is partially due to the fact that Paxos leaders are\nspread across two data centers, only one of which has\nmachines with SSDs. In addition, the measurement in-\ncludes every read in the system from two datacenters:",
+    "section_path": "fragments # directories",
+    "token_estimate": 262,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0073",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 73,
+    "text": "[Section: fragments # directories]\nthe mean and standard deviation of the bytes read were\nroughly 1.6KB and 119KB, respectively.",
+    "section_path": "fragments # directories",
+    "token_estimate": 32,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0074",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 74,
+    "text": "[Section: 6 Related Work]\nConsistent replication across datacenters as a storage\nservice has been provided by Megastore [5] and Dy-\nnamoDB [3]. DynamoDB presents a key-value interface,\nand only replicates within a region. Spanner follows\nMegastore in providing a semi-relational data model,\nand even a similar schema language. Megastore does\nnot achieve high performance. It is layered on top of\nBigtable, which imposes high communication costs. It\nalso does not support long-lived leaders: multiple repli-\ncas may initiate writes. All writes from different repli-\ncas necessarily conﬂict in the Paxos protocol, even if\nthey do not logically conﬂict: throughput collapses on\na Paxos group at several writes per second. Spanner pro-\nvides higher performance, general-purpose transactions,\nand external consistency.\nPavlo et al. [31] have compared the performance of\ndatabases and MapReduce [12]. They point to several\nother efforts that have been made to explore database",
+    "section_path": "6 Related Work",
+    "token_estimate": 222,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0075",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 75,
+    "text": "[Section: 6 Related Work]\nfunctionality layered on distributed key-value stores [1,\n4, 7, 41] as evidence that the two worlds are converging.\nWe agree with the conclusion, but demonstrate that in-\ntegrating multiple layers has its advantages: integrating\nconcurrency control with replication reduces the cost of\ncommit wait in Spanner, for example.\nThe notion of layering transactions on top of a repli-\ncated store dates at least as far back as Gifford’s disser-\ntation [16]. Scatter [17] is a recent DHT-based key-value\nstore that layers transactions on top of consistent repli-\ncation. Spanner focuses on providing a higher-level in-\nterface than Scatter does. Gray and Lamport [18] de-\nscribe a non-blocking commit protocol based on Paxos.\nTheir protocol incurs more messaging costs than two-\nphase commit, which would aggravate the cost of com-\nmit over widely distributed groups. Walter [36] provides\na variant of snapshot isolation that works within, but not\nacross datacenters. In contrast, our read-only transac-",
+    "section_path": "6 Related Work",
+    "token_estimate": 235,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0076",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 76,
+    "text": "[Section: 6 Related Work]\ntions provide a more natural semantics, because we sup-\nport external consistency over all operations.\nThere has been a spate of recent work on reducing\nor eliminating locking overheads. Calvin [40] elimi-\nnates concurrency control: it pre-assigns timestamps and\nthen executes the transactions in timestamp order. H-\nStore [39] and Granola [11] each supported their own\nclassiﬁcation of transaction types, some of which could\navoid locking. None of these systems provides external\nconsistency. Spanner addresses the contention issue by\nproviding support for snapshot isolation.\nVoltDB [42] is a sharded in-memory database that\nsupports master-slave replication over the wide area for\ndisaster recovery, but not more general replication con-\nﬁgurations. It is an example of what has been called\nNewSQL, which is a marketplace push to support scal-\nable SQL [38]. A number of commercial databases im-\nplement reads in the past, such as MarkLogic [26] and",
+    "section_path": "6 Related Work",
+    "token_estimate": 222,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0077",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 77,
+    "text": "[Section: 6 Related Work]\nOracle’s Total Recall [30]. Lomet and Li [24] describe an\nimplementation strategy for such a temporal database.\nFarsite derived bounds on clock uncertainty (much\nlooser than TrueTime’s) relative to a trusted clock refer-\nence [13]: server leases in Farsite were maintained in the\nsame way that Spanner maintains Paxos leases. Loosely\nsynchronized clocks have been used for concurrency-\ncontrol purposes in prior work [2, 23]. We have shown\nthat TrueTime lets one reason about global time across\nsets of Paxos state machines.",
+    "section_path": "6 Related Work",
+    "token_estimate": 129,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0078",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 78,
+    "text": "[Section: 7 Future Work]\nWe have spent most of the last year working with the\nF1 team to transition Google’s advertising backend from\nMySQL to Spanner. We are actively improving its mon-\nitoring and support tools, as well as tuning its perfor-\nmance. In addition, we have been working on improving\nthe functionality and performance of our backup/restore\nsystem. We are currently implementing the Spanner\nschema language, automatic maintenance of secondary\nindices, and automatic load-based resharding. Longer\nterm, there are a couple of features that we plan to in-\nPublished in the Proceedings of OSDI 2012 12",
+    "section_path": "7 Future Work",
+    "token_estimate": 135,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0079",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 79,
+    "text": "[Section: 7 Future Work]\nvestigate. Optimistically doing reads in parallel may be\na valuable strategy to pursue, but initial experiments have\nindicated that the right implementation is non-trivial. In\naddition, we plan to eventually support direct changes of\nPaxos conﬁgurations [22, 34].\nGiven that we expect many applications to replicate\ntheir data across datacenters that are relatively close to\neach other, TrueTime ϵ may noticeably affect perfor-\nmance. We see no insurmountable obstacle to reduc-\ning ϵ below 1ms. Time-master-query intervals can be\nreduced, and better clock crystals are relatively cheap.\nTime-master query latency could be reduced with im-\nproved networking technology, or possibly even avoided\nthrough alternate time-distribution technology.\nFinally, there are obvious areas for improvement. Al-\nthough Spanner is scalable in the number of nodes, the\nnode-local data structures have relatively poor perfor-\nmance on complex SQL queries, because they were de-",
+    "section_path": "7 Future Work",
+    "token_estimate": 214,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0080",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 80,
+    "text": "[Section: 7 Future Work]\nsigned for simple key-value accesses. Algorithms and\ndata structures from DB literature could improve single-\nnode performance a great deal. Second, moving data au-\ntomatically between datacenters in response to changes\nin client load has long been a goal of ours, but to make\nthat goal effective, we would also need the ability to\nmove client-application processes between datacenters in\nan automated, coordinated fashion. Moving processes\nraises the even more difﬁcult problem of managing re-\nsource acquisition and allocation between datacenters.",
+    "section_path": "7 Future Work",
+    "token_estimate": 115,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0081",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 81,
+    "text": "[Section: 8 Conclusions]\nTo summarize, Spanner combines and extends on ideas\nfrom two research communities: from the database com-\nmunity, a familiar, easy-to-use, semi-relational interface,\ntransactions, and an SQL-based query language; from\nthe systems community, scalability, automatic sharding,\nfault tolerance, consistent replication, external consis-\ntency, and wide-area distribution. Since Spanner’s in-\nception, we have taken more than 5 years to iterate to the\ncurrent design and implementation. Part of this long it-\neration phase was due to a slow realization that Spanner\nshould do more than tackle the problem of a globally-\nreplicated namespace, and should also focus on database\nfeatures that Bigtable was missing.\nOne aspect of our design stands out: the linchpin of\nSpanner’s feature set is TrueTime. We have shown that\nreifying clock uncertainty in the time API makes it possi-\nble to build distributed systems with much stronger time\nsemantics. In addition, as the underlying system en-",
+    "section_path": "8 Conclusions",
+    "token_estimate": 219,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0082",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 82,
+    "text": "[Section: 8 Conclusions]\nforces tighter bounds on clock uncertainty, the overhead\nof the stronger semantics decreases. As a community, we\nshould no longer depend on loosely synchronized clocks\nand weak time APIs in designing distributed algorithms.",
+    "section_path": "8 Conclusions",
+    "token_estimate": 48,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0083",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 83,
+    "text": "[Section: Acknowledgements]\nMany people have helped to improve this paper: our\nshepherd Jon Howell, who went above and beyond\nhis responsibilities; the anonymous referees; and many\nGooglers: Atul Adya, Fay Chang, Frank Dabek, Sean\nDorward, Bob Gruber, David Held, Nick Kline, Alex\nThomson, and Joel Wein. Our management has been\nvery supportive of both our work and of publishing this\npaper: Aristotle Balogh, Bill Coughran, Urs H¨olzle,\nDoron Meyer, Cos Nicolaou, Kathy Polizzi, Sridhar Ra-\nmaswany, and Shivakumar Venkataraman.\nWe have built upon the work of the Bigtable and\nMegastore teams. The F1 team, and Jeff Shute in particu-\nlar, worked closely with us in developing our data model\nand helped immensely in tracking down performance and\ncorrectness bugs. The Platforms team, and Luiz Barroso\nand Bob Felderman in particular, helped to make True-\nTime happen. Finally, a lot of Googlers used to be on our\nteam: Ken Ashcraft, Paul Cychosz, Krzysztof Ostrowski,\nAmir Voskoboynik, Matthew Weaver, Theo Vassilakis,",
+    "section_path": "Acknowledgements",
+    "token_estimate": 282,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0084",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 84,
+    "text": "[Section: Acknowledgements]\nand Eric Veach; or have joined our team recently: Nathan\nBales, Adam Beberg, Vadim Borisov, Ken Chen, Brian\nCooper, Cian Cullinan, Robert-Jan Huijsman, Milind\nJoshi, Andrey Khorlin, Dawid Kuroczko, Laramie Leav-\nitt, Eric Li, Mike Mammarella, Sunil Mushran, Simon\nNielsen, Ovidiu Platon, Ananth Shrinivas, Vadim Su-\nvorov, and Marcel van der Holst.",
+    "section_path": "Acknowledgements",
+    "token_estimate": 125,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0085",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 85,
+    "text": "[Section: References]\n[1] Azza Abouzeid et al. “HadoopDB: an architectural hybrid of\nMapReduce and DBMS technologies for analytical workloads”.\nProc. of VLDB. 2009, pp. 922–933.\n[2] A. Adya et al. “Efﬁcient optimistic concurrency control using\nloosely synchronized clocks”. Proc. of SIGMOD. 1995, pp. 23–\n34.\n[3] Amazon. Amazon DynamoDB. 2012.\n[4] Michael Armbrust et al. “PIQL: Success-Tolerant Query Pro-\ncessing in the Cloud”. Proc. of VLDB. 2011, pp. 181–192.\n[5] Jason Baker et al. “Megastore: Providing Scalable, Highly\nAvailable Storage for Interactive Services”. Proc. of CIDR.\n2011, pp. 223–234.\n[6] Hal Berenson et al. “A critique of ANSI SQL isolation levels”.\nProc. of SIGMOD. 1995, pp. 1–10.\n[7] Matthias Brantner et al. “Building a database on S3”. Proc. of\nSIGMOD. 2008, pp. 251–264.\n[8] A. Chan and R. Gray. “Implementing Distributed Read-Only\nTransactions”. IEEE TOSE SE-11.2 (Feb. 1985), pp. 205–212.\n[9] Fay Chang et al. “Bigtable: A Distributed Storage System for",
+    "section_path": "References",
+    "token_estimate": 330,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0086",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 86,
+    "text": "[Section: References]\nStructured Data”. ACM TOCS 26.2 (June 2008), 4:1–4:26.\n[10] Brian F. Cooper et al. “PNUTS: Yahoo!’s hosted data serving\nplatform”. Proc. of VLDB. 2008, pp. 1277–1288.\n[11] James Cowling and Barbara Liskov. “Granola: Low-Overhead\nDistributed Transaction Coordination”. Proc. of USENIX ATC.\n2012, pp. 223–236.\nPublished in the Proceedings of OSDI 2012 13",
+    "section_path": "References",
+    "token_estimate": 131,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0087",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 87,
+    "text": "[Section: References]\n[12] Jeffrey Dean and Sanjay Ghemawat. “MapReduce: a ﬂexible\ndata processing tool”. CACM 53.1 (Jan. 2010), pp. 72–77.\n[13] John Douceur and Jon Howell. Scalable Byzantine-Fault-\nQuantifying Clock Synchronization. Tech. rep. MSR-TR-2003-\n67. MS Research, 2003.\n[14] John R. Douceur and Jon Howell. “Distributed directory service\nin the Farsite ﬁle system”. Proc. of OSDI. 2006, pp. 321–334.\n[15] Sanjay Ghemawat, Howard Gobioff, and Shun-Tak Leung. “The\nGoogle ﬁle system”. Proc. of SOSP. Dec. 2003, pp. 29–43.\n[16] David K. Gifford. Information Storage in a Decentralized Com-\nputer System. Tech. rep. CSL-81-8. PhD dissertation. Xerox\nPARC, July 1982.\n[17] Lisa Glendenning et al. “Scalable consistency in Scatter”. Proc.\nof SOSP. 2011.\n[18] Jim Gray and Leslie Lamport. “Consensus on transaction com-\nmit”. ACM TODS 31.1 (Mar. 2006), pp. 133–160.\n[19] Pat Helland. “Life beyond Distributed Transactions: an Apos-\ntate’s Opinion”. Proc. of CIDR. 2007, pp. 132–141.",
+    "section_path": "References",
+    "token_estimate": 349,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0088",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 88,
+    "text": "[Section: References]\n[20] Maurice P. Herlihy and Jeannette M. Wing. “Linearizability: a\ncorrectness condition for concurrent objects”. ACM TOPLAS\n12.3 (July 1990), pp. 463–492.\n[21] Leslie Lamport. “The part-time parliament”. ACM TOCS 16.2\n(May 1998), pp. 133–169.\n[22] Leslie Lamport, Dahlia Malkhi, and Lidong Zhou. “Reconﬁgur-\ning a state machine”. SIGACT News 41.1 (Mar. 2010), pp. 63–\n73.\n[23] Barbara Liskov. “Practical uses of synchronized clocks in dis-\ntributed systems”. Distrib. Comput. 6.4 (July 1993), pp. 211–\n219.\n[24] David B. Lomet and Feifei Li. “Improving Transaction-Time\nDBMS Performance and Functionality”. Proc. of ICDE (2009),\npp. 581–591.\n[25] Jacob R. Lorch et al. “The SMART way to migrate replicated\nstateful services”. Proc. of EuroSys. 2006, pp. 103–115.\n[26] MarkLogic. MarkLogic 5 Product Documentation. 2012.\n[27] Keith Marzullo and Susan Owicki. “Maintaining the time in a\ndistributed system”. Proc. of PODC. 1983, pp. 295–305.",
+    "section_path": "References",
+    "token_estimate": 328,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0089",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 89,
+    "text": "[Section: References]\n[28] Sergey Melnik et al. “Dremel: Interactive Analysis of Web-\nScale Datasets”. Proc. of VLDB. 2010, pp. 330–339.\n[29] D.L. Mills. Time synchronization in DCNET hosts. Internet\nProject Report IEN–173. COMSAT Laboratories, Feb. 1981.\n[30] Oracle. Oracle Total Recall. 2012.\n[31] Andrew Pavlo et al. “A comparison of approaches to large-scale\ndata analysis”. Proc. of SIGMOD. 2009, pp. 165–178.\n[32] Daniel Peng and Frank Dabek. “Large-scale incremental pro-\ncessing using distributed transactions and notiﬁcations”. Proc.\nof OSDI. 2010, pp. 1–15.\n[33] Daniel J. Rosenkrantz, Richard E. Stearns, and Philip M. Lewis\nII. “System level concurrency control for distributed database\nsystems”. ACM TODS 3.2 (June 1978), pp. 178–198.\n[34] Alexander Shraer et al. “Dynamic Reconﬁguration of Pri-\nmary/Backup Clusters”. Proc. of USENIX ATC. 2012, pp. 425–\n438.\n[35] Jeff Shute et al. “F1 — The Fault-Tolerant Distributed RDBMS\nSupporting Google’s Ad Business”. Proc. of SIGMOD. May\n2012, pp. 777–778.",
+    "section_path": "References",
+    "token_estimate": 328,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0090",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 90,
+    "text": "[Section: References]\n[36] Yair Sovran et al. “Transactional storage for geo-replicated sys-\ntems”. Proc. of SOSP. 2011, pp. 385–400.\n[37] Michael Stonebraker. Why Enterprises Are Uninterested in\nNoSQL. 2010.\n[38] Michael Stonebraker. Six SQL Urban Myths. 2010.\n[39] Michael Stonebraker et al. “The end of an architectural era: (it’s\ntime for a complete rewrite)”. Proc. of VLDB. 2007, pp. 1150–\n1160.\n[40] Alexander Thomson et al. “Calvin: Fast Distributed Transac-\ntions for Partitioned Database Systems”. Proc. of SIGMOD.\n2012, pp. 1–12.\n[41] Ashish Thusoo et al. “Hive — A Petabyte Scale Data Ware-\nhouse Using Hadoop”. Proc. of ICDE. 2010, pp. 996–1005.\n[42] VoltDB. VoltDB Resources. 2012.\nA Paxos Leader-Lease Management\nThe simplest means to ensure the disjointness of Paxos-\nleader-lease intervals would be for a leader to issue a syn-\nchronous Paxos write of the lease interval, whenever it\nwould be extended. A subsequent leader would read the\ninterval and wait until that interval has passed.",
+    "section_path": "References",
+    "token_estimate": 299,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0091",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 91,
+    "text": "[Section: References]\nTrueTime can be used to ensure disjointness without\nthese extra log writes. The potential ith leader keeps a\nlower bound on the start of a lease vote from replica r as\nvleader i,r = TT.now().earliest, computed before esend i,r (de-\nﬁned as when the lease request is sent by the leader).\nEach replica r grants a lease at lease egrant i,r , which hap-\npens after ereceive i,r (when the replica receives a lease re-\nquest); the lease ends at tend i,r = TT.now().latest + 10,\ncomputed after ereceive i,r . A replica r obeys the single-\nvote rule: it will not grant another lease vote until\nTT.after(tend i,r ) is true. To enforce this rule across different\nincarnations of r, Spanner logs a lease vote at the grant-\ning replica before granting the lease; this log write can\nbe piggybacked upon existing Paxos-protocol log writes.\nWhen the ith leader receives a quorum of votes\n(event equorum i ), it computes its lease interval as\nleasei = [TT.now().latest, minr (vleader i,r ) + 10]. The",
+    "section_path": "References",
+    "token_estimate": 257,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0092",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 92,
+    "text": "[Section: References]\nlease is deemed to have expired at the leader when\nTT.before(minr (vleader i,r ) + 10) is false. To prove disjoint-\nness, we make use of the fact that the ith and (i + 1)th\nleaders must have one replica in common in their quo-\nrums. Call that replica r0. Proof:\nleasei.end = minr (vleader i,r ) + 10 (by deﬁnition)\nminr (vleader i,r ) + 10 ≤vleader i,r0 + 10 (min)\nvleader i,r0 + 10 ≤tabs(esend i,r0) + 10 (by deﬁnition)\ntabs(esend i,r0) + 10 ≤tabs(ereceive i,r0 ) + 10 (causality)\ntabs(ereceive i,r0 ) + 10 ≤tend i,r0 (by deﬁnition)\ntend i,r0 <tabs(egrant i+1,r0) (single-vote)\ntabs(egrant i+1,r0) ≤tabs(equorum i+1 ) (causality)\ntabs(equorum i+1 ) ≤ leasei+1.start (by deﬁnition)\nPublished in the Proceedings of OSDI 2012 14",
+    "section_path": "References",
+    "token_estimate": 283,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0093",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 93,
+    "text": "[Section: Abstract]\nian Kanthak, Eugene Kogan, Hongyi Li, Alexander Lloyd, Sergey Melnik, David Mwaura,\nDavid Nagle, Sean Quinlan, Rajesh Rao, Lindsay Rolig, Yasushi Saito, Michal Szymaniak,\nChristopher Taylor, Ruth Wang, Dale Woodford\nGoogle, Inc.\nAbstract\nSpanner is Google’s scalable, multi-version, globally-\ndistributed, and synchronously-replicated database. It is\nthe ﬁrst system to distribute data at global scale and sup-\nport externally-consistent distributed transactions. This\npaper describes how Spanner is structured, its feature set,\nthe rationale underlying various design decisions, and a\nnovel time API that exposes clock uncertainty. This API\nand its implementation are critical to supporting exter-\nnal consistency and a variety of powerful features: non-\nblocking reads in the past, lock-free read-only transac-\ntions, and atomic schema changes, across all of Spanner.\n1 Introduction\nSpanner is a scalable, globally-distributed database de-\nsigned, built, and deployed at Google.",
+    "section_path": "Abstract",
+    "token_estimate": 229,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0094",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 94,
+    "text": "[Section: Abstract]\nmaniak,\nChristopher Taylor, Ruth Wang, Dale Woodford\nGoogle, Inc.\nAbstract\nSpanner is Google’s scalable, multi-version, globally-\ndistributed, and synchronously-replicated database. It is\nthe ﬁrst system to distribute data at global scale and sup-\nport externally-consistent distributed transactions. This\npaper describes how Spanner is structured, its feature set,\nthe rationale underlying various design decisions, and a\nnovel time API that exposes clock uncertainty. This API\nand its implementation are critical to supporting exter-\nnal consistency and a variety of powerful features: non-\nblocking reads in the past, lock-free read-only transac-\ntions, and atomic schema changes, across all of Spanner.\n1 Introduction\nSpanner is a scalable, globally-distributed database de-\nsigned, built, and deployed at Google. At the high-\nest level of abstraction, it is a database that shards data\nacross many sets of Paxos [21] state machines in data-\ncenters spread all over the world.",
+    "section_path": "Abstract",
+    "token_estimate": 216,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:spanner-osdi12::c0095",
+    "doc_id": "url:spanner-osdi12",
+    "ordinal": 95,
+    "text": "[Section: TrueTime]\nc schema updates, all at global scale, and even\nin the presence of ongoing transactions.\nThese features are enabled by the fact that Spanner as-\nsigns globally-meaningful commit timestamps to trans-\nactions, even though transactions may be distributed.\nThe timestamps reﬂect serialization order. In addition,\nthe serialization order satisﬁes external consistency (or\nequivalently, linearizability [20]): if a transaction T1\ncommits before another transaction T2 starts, then T1’s\ncommit timestamp is smaller than T2’s. Spanner is the\nﬁrst system to provide such guarantees at global scale.\nThe key enabler of these properties is a new TrueTime\nAPI and its implementation. The API directly exposes\nclock uncertainty, and the guarantees on Spanner’s times-\ntamps depend on the bounds that the implementation pro-\nvides. If the uncertainty is large, Spanner slows down to\nwait out that uncertainty. Google’s cluster-management\nsoftware provides an implementation of the TrueTime\nAPI.",
+    "section_path": "TrueTime",
+    "token_estimate": 220,
+    "title": "Spanner: Google's Globally-Distributed Database",
+    "topics": [
+      "databases",
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-10-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

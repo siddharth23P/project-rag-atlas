@@ -1,0 +1,23 @@
+{
+  "doc_id": "url:spanner-osdi12",
+  "arxiv_id": null,
+  "pdf_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf",
+  "pdf_path": "data/raw/url_spanner-osdi12.pdf",
+  "pdf_sha256": "8cf30f4b379da5873dc9f7d82595d5cdc402083091cfff0e7beb00fd84473ea5",
+  "byte_size": 446673,
+  "fetched_at": "2026-11-29T03:09:25.808193Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=14",
+    "no_crawl",
+    "batch_7d",
+    "spanner"
+  ],
+  "seed_urls": [
+    "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf"
+  ]
+}

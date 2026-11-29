@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C IETF TCP/HTTP/TLS (url:ietf-tcp-http-tls) done; Batch 6D (url:owasp-top-ten) queued; Batch 6D (url:prometheus-otel) done; Batch 6D (url:python-concurrency) done; Batch 6D (url:actions-pytest) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C IETF TCP/HTTP/TLS (url:ietf-tcp-http-tls) done; Batch 6D (url:owasp-top-ten) queued; Batch 6D (url:prometheus-otel) done; Batch 6D (url:python-concurrency) done; Batch 6D (url:actions-pytest) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -177,7 +177,7 @@
       "bucket": "eval_harnesses",
       "priority": 21,
       "status": "done",
-      "notes": "Wave E Batch 4A \u2014 HELM"
+      "notes": "Wave E Batch 4A — HELM"
     },
     {
       "doc_id": "arxiv:2009.03300",
@@ -186,7 +186,7 @@
       "bucket": "eval_harnesses",
       "priority": 22,
       "status": "done",
-      "notes": "Wave E Batch 4A \u2014 MMLU"
+      "notes": "Wave E Batch 4A — MMLU"
     },
     {
       "doc_id": "arxiv:2212.10496",
@@ -331,7 +331,7 @@
       "bucket": "eval_harnesses",
       "priority": 22,
       "status": "done",
-      "notes": "Wave E Batch 4A \u2014 Ragas paper (distinct from url:ragas-docs)"
+      "notes": "Wave E Batch 4A — Ragas paper (distinct from url:ragas-docs)"
     },
     {
       "doc_id": "arxiv:2306.05685",
@@ -340,7 +340,7 @@
       "bucket": "eval_harnesses",
       "priority": 23,
       "status": "done",
-      "notes": "Wave E Batch 4A \u2014 LLM-as-Judge"
+      "notes": "Wave E Batch 4A — LLM-as-Judge"
     }
   ],
   "docs": [
@@ -526,7 +526,7 @@
       "priority": 17,
       "status": "done",
       "seed_pages": 10,
-      "notes": "Wave E Batch 6A \u2014 isolation/MVCC/locks, indexes/EXPLAIN, WAL, performance (no crawl)"
+      "notes": "Wave E Batch 6A — isolation/MVCC/locks, indexes/EXPLAIN, WAL, performance (no crawl)"
     },
     {
       "doc_id": "url:owasp-top-ten",
@@ -537,7 +537,7 @@
       "priority": 18,
       "status": "queued",
       "seed_pages": 10,
-      "notes": "Wave E Batch 6D \u2014 Top Ten 2021 + Auth/CSRF cheat sheets (no crawl). Formal @k landed (R@5=0.900); metrics in data/runs/owasp_agentic_formal/."
+      "notes": "Wave E Batch 6D — Top Ten 2021 + Auth/CSRF cheat sheets (no crawl). Formal @k landed (R@5=0.900); metrics in data/runs/owasp_agentic_formal/."
     },
     {
       "doc_id": "url:paxos-simple",
@@ -559,7 +559,7 @@
       "priority": 18,
       "status": "done",
       "seed_pages": 9,
-      "notes": "Wave E Batch 6D \u2014 asyncio/threading/futures/multiprocessing (no crawl)"
+      "notes": "Wave E Batch 6D — asyncio/threading/futures/multiprocessing (no crawl)"
     },
     {
       "doc_id": "url:actions-pytest",
@@ -570,7 +570,7 @@
       "priority": 19,
       "status": "done",
       "seed_pages": 10,
-      "notes": "Wave E Batch 6D \u2014 Actions workflows/jobs/triggers/security + pytest fixtures/parametrize/assert (no crawl)"
+      "notes": "Wave E Batch 6D — Actions workflows/jobs/triggers/security + pytest fixtures/parametrize/assert (no crawl)"
     },
     {
       "doc_id": "url:grpc-docs",
@@ -614,7 +614,7 @@
       "priority": 19,
       "status": "done",
       "seed_pages": 10,
-      "notes": "Wave E Batch 6D \u2014 Prometheus overview/data model/types/PromQL/exposition + OTel primer/traces/metrics/Python (no crawl)"
+      "notes": "Wave E Batch 6D — Prometheus overview/data model/types/PromQL/exposition + OTel primer/traces/metrics/Python (no crawl)"
     },
     {
       "doc_id": "url:websocket-docs",
@@ -670,6 +670,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Dynamo SOSP07 OA PDF; formal @k live R@5=0.458"
+    },
+    {
+      "doc_id": "url:spanner-osdi12",
+      "source": "url",
+      "title": "Spanner: Google's Globally-Distributed Database",
+      "primary_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf",
+      "bucket": "distributed_systems",
+      "priority": 21,
+      "status": "done",
+      "seed_pages": 1,
+      "notes": "Wave E Batch 7D; Spanner OSDI12 OA PDF"
     }
   ]
 }
