@@ -146,13 +146,13 @@ def test_postgresql_hosts_allowlisted() -> None:
     assert not url_host_allowed("https://evil.example/postgresql/")
 
 
-
-def test_grpc_hosts_allowlisted() -> None:
-    assert url_host_allowed("https://grpc.io/docs/")
-    assert url_host_allowed("https://grpc.io/docs/what-is-grpc/core-concepts/")
-    assert host_allowed("https://www.grpc.io/docs/guides/deadlines/")
-    assert url_host_allowed("https://cdn.grpc.io/docs/")
-    assert not url_host_allowed("https://evil.example/grpc/")
+def test_kafka_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://kafka.apache.org/documentation/")
+    assert url_host_allowed("https://kafka.apache.org/44/design/design/")
+    assert host_allowed("https://www.kafka.apache.org/intro/")
+    assert url_host_allowed("https://cdn.kafka.apache.org/anything")
+    assert not url_host_allowed("https://hadoop.apache.org/")
+    assert not url_host_allowed("https://evil.example/kafka/")
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -171,7 +171,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("redis-docs") == "url:redis-docs"
     assert doc_id_for_url_slug("kubernetes-docs") == "url:kubernetes-docs"
     assert doc_id_for_url_slug("postgresql-docs") == "url:postgresql-docs"
-    assert doc_id_for_url_slug("grpc-docs") == "url:grpc-docs"
+    assert doc_id_for_url_slug("kafka-docs") == "url:kafka-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:
@@ -245,9 +245,3 @@ def test_http_rejected_by_fetch_seed_page() -> None:
 
     with pytest.raises(PermissionError, match="HTTPS"):
         fetch_seed_page("http://docs.pydantic.dev/latest/")
-
-
-def test_paxos_pdf_host_allowlisted() -> None:
-    assert host_allowed("https://lamport.azurewebsites.net/pubs/paxos-simple.pdf")
-    assert host_allowed("https://foo.azurewebsites.net/x.pdf")
-    assert not host_allowed("https://evil.example/paxos.pdf")

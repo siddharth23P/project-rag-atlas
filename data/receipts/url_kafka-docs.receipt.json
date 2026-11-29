@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:kafka-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://kafka.apache.org/documentation/",
+  "pdf_path": "data/raw/url_kafka-docs.txt",
+  "pdf_sha256": "f2576df27cb7b35cc79b9e999a436405e0ae8a011222892ba9f32a2b259eb67e",
+  "byte_size": 182931,
+  "fetched_at": "2026-11-29T02:43:21.680432Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://kafka.apache.org/44/getting-started/introduction/",
+    "https://kafka.apache.org/44/getting-started/uses/",
+    "https://kafka.apache.org/44/getting-started/quickstart/",
+    "https://kafka.apache.org/44/design/design/",
+    "https://kafka.apache.org/44/implementation/log/",
+    "https://kafka.apache.org/44/implementation/messages/",
+    "https://kafka.apache.org/44/implementation/message-format/",
+    "https://kafka.apache.org/44/implementation/distribution/",
+    "https://kafka.apache.org/44/operations/basic-kafka-operations/",
+    "https://kafka.apache.org/44/configuration/topic-configs/"
+  ]
+}

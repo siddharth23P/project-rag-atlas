@@ -66,6 +66,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 6B — Google SRE Book
         "sre.google",
         "www.sre.google",
+        # Wave E Batch 6B — Apache Kafka docs
+        "kafka.apache.org",
+        "www.kafka.apache.org",
     }
 )
 
@@ -123,6 +126,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".sre.google") or host == "sre.google":
         return True
+    if host == "kafka.apache.org" or host.endswith(".kafka.apache.org"):
+        return True
     return False
 
 
@@ -164,5 +169,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".grpc.io"):
         return True
     if host.endswith(".sre.google") or host == "sre.google":
+        return True
+    if host == "kafka.apache.org" or host.endswith(".kafka.apache.org"):
         return True
     return False

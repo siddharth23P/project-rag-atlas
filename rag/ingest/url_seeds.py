@@ -951,27 +951,6 @@ GRPC_DOCS = UrlSeedSpec(
     authors=("gRPC Authors", "CNCF"),
 )
 
-URL_SEEDS: dict[str, UrlSeedSpec] = {
-PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
-    LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
-    LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
-    RAGAS_DOCS.slug: RAGAS_DOCS,
-    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
-    QDRANT_DOCS.slug: QDRANT_DOCS,
-    FASTAPI_DOCS.slug: FASTAPI_DOCS,
-    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
-    VLLM_DOCS.slug: VLLM_DOCS,
-    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
-    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
-    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
-    DOCKER_DOCS.slug: DOCKER_DOCS,
-    REDIS_DOCS.slug: REDIS_DOCS,
-    KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
-    POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
-    GRPC_DOCS.slug: GRPC_DOCS,
-    SRE_BOOK.slug: SRE_BOOK,
-}
-
 SRE_BOOK = UrlSeedSpec(
     slug="sre-book",
     title="Google SRE Book (selected chapters)",
@@ -998,3 +977,68 @@ SRE_BOOK = UrlSeedSpec(
     authors=("Betsy Beyer", "Chris Jones", "Jennifer Petoff", "Niall Richard Murphy", "Google SRE"),
 )
 
+KAFKA_DOCS = UrlSeedSpec(
+    slug="kafka-docs",
+    title="Apache Kafka Documentation (official)",
+    source_url="https://kafka.apache.org/documentation/",
+    seed_urls=(
+        "https://kafka.apache.org/44/getting-started/introduction/",
+        "https://kafka.apache.org/44/getting-started/uses/",
+        "https://kafka.apache.org/44/getting-started/quickstart/",
+        "https://kafka.apache.org/44/design/design/",
+        "https://kafka.apache.org/44/implementation/log/",
+        "https://kafka.apache.org/44/implementation/messages/",
+        "https://kafka.apache.org/44/implementation/message-format/",
+        "https://kafka.apache.org/44/implementation/distribution/",
+        "https://kafka.apache.org/44/operations/basic-kafka-operations/",
+        "https://kafka.apache.org/44/configuration/topic-configs/",
+    ),
+    topics=("memory",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Apache Kafka documentation seed: introduction and use cases, "
+        "quickstart, design (topics/partitions/producers/consumers/replication/"
+        "log compaction), log and message implementation, basic operations, and "
+        "topic configuration."
+    ),
+    authors=("Apache Software Foundation", "Apache Kafka"),
+)
+
+
+URL_SEEDS: dict[str, UrlSeedSpec] = {
+    PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
+    LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
+    LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
+    RAGAS_DOCS.slug: RAGAS_DOCS,
+    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
+    QDRANT_DOCS.slug: QDRANT_DOCS,
+    FASTAPI_DOCS.slug: FASTAPI_DOCS,
+    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
+    VLLM_DOCS.slug: VLLM_DOCS,
+    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
+    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
+    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
+    DOCKER_DOCS.slug: DOCKER_DOCS,
+    REDIS_DOCS.slug: REDIS_DOCS,
+    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
+    QDRANT_DOCS.slug: QDRANT_DOCS,
+    FASTAPI_DOCS.slug: FASTAPI_DOCS,
+    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
+    VLLM_DOCS.slug: VLLM_DOCS,
+    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
+    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
+    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
+    KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
+    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
+    QDRANT_DOCS.slug: QDRANT_DOCS,
+    FASTAPI_DOCS.slug: FASTAPI_DOCS,
+    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
+    VLLM_DOCS.slug: VLLM_DOCS,
+    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
+    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
+    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
+    POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
+    GRPC_DOCS.slug: GRPC_DOCS,
+    SRE_BOOK.slug: SRE_BOOK,
+    KAFKA_DOCS.slug: KAFKA_DOCS,
+}
