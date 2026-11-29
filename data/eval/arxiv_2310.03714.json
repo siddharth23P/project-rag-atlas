@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2310.03714",
+  "title": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "dspy_q01",
+      "doc_id": "arxiv:2310.03714",
+      "question": "How does DSPy abstract LM pipelines?",
+      "answer_reference": "As text transformation graphs: imperative computation graphs where LMs are invoked through declarative modules.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we intro-\nduce DSPy, a programming model that abstracts LM pipelines as text transforma-\ntion graphs, i.e. imperative computation graphs where LMs are invoked through\ndeclarative modules",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0131"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0131"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q02",
+      "doc_id": "arxiv:2310.03714",
+      "question": "What does it mean that DSPy modules are parameterized?",
+      "answer_reference": "They can learn—by creating and collecting demonstrations—how to apply compositions of prompting, finetuning, augmentation, and reasoning techniques.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "DSPy modules are parameterized, meaning they can learn\n(by creating and collecting demonstrations) how to apply compositions of prompt-\ning, finetuning, augmentation, and reasoning techniques",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0132"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q03",
+      "doc_id": "arxiv:2310.03714",
+      "question": "What is the role of the DSPy compiler?",
+      "answer_reference": "It optimizes any DSPy pipeline to maximize a given metric.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We design a compiler\nthat will optimize any DSPy pipeline to maximize a given metric",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q04",
+      "doc_id": "arxiv:2310.03714",
+      "question": "How are existing LM pipelines typically implemented, according to the abstract?",
+      "answer_reference": "Using hard-coded prompt templates—lengthy strings discovered via trial and error.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "hard-coded\n“prompt templates”, i.e. lengthy strings discovered via trial and error",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q05",
+      "doc_id": "arxiv:2310.03714",
+      "question": "What is a DSPy signature?",
+      "answer_reference": "A natural-language typed declaration of a function: a short declarative spec of what a text transformation needs to do.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Natural Language Signatures",
+          "quote": "A DSPy signature is natural-language typed declaration of a function: a short declarative\nspec that tells DSPy what a text transformation needs to do",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0015"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q06",
+      "doc_id": "arxiv:2310.03714",
+      "question": "What is the core DSPy module for working with signatures?",
+      "answer_reference": "Predict.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.2 Parameterized & Templated Modules",
+          "quote": "The core module for working with signatures in DSPy is Predict",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0019"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0019"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q07",
+      "doc_id": "arxiv:2310.03714",
+      "question": "Which sophisticated built-in modules does DSPy include beyond Predict?",
+      "answer_reference": "ChainOfThought, ProgramOfThought, MultiChainComparison, and ReAct.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.2 Parameterized & Templated Modules",
+          "quote": "DSPy includes a number of more sophis-\nticated modules like ChainOfThought, ProgramOfThought, MultiChainComparison, and ReAct",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0133"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0133"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q08",
+      "doc_id": "arxiv:2310.03714",
+      "question": "What is a teleprompter in DSPy?",
+      "answer_reference": "An optimizer that takes the program, a training set, and a metric and returns a new optimized program.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.3 Teleprompters",
+          "quote": "When compiling a DSPy program, we generally invoke a teleprompter, which is an optimizer that\ntakes the program, a training set, and a metric—and returns a new optimized program",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0027"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q09",
+      "doc_id": "arxiv:2310.03714",
+      "question": "How does DSPy expose retrieval models as tools?",
+      "answer_reference": "Through a dspy.Retrieve module.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.2 Tools",
+          "quote": "We support re-\ntrieval models through a dspy.Retrieve module",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0134"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0134"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q10",
+      "doc_id": "arxiv:2310.03714",
+      "question": "How many stages do typical DSPy teleprompters go through?",
+      "answer_reference": "Three stages (candidate generation, parameter optimization, higher-order program optimization).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4 The DSPy Compiler",
+          "quote": "typical\nteleprompters go through three stages",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0032"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0032"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q11",
+      "doc_id": "arxiv:2310.03714",
+      "question": "According to Table 1’s caption, what accuracy range do compiled DSPy modules reach versus string prompts?",
+      "answer_reference": "They improve different LMs from 4–20% accuracy to 49–88% accuracy.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Table 1",
+          "quote": "Compiling the correct modules, instead\nof string prompts, improves different LMs from 4–20% accuracy to 49–88% accuracy",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0135"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0135"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q12",
+      "doc_id": "arxiv:2310.03714",
+      "question": "What HotPotQA answer EM and passage accuracy does the compiled T5-Large (770M) multihop program score on the dev set?",
+      "answer_reference": "39.3% answer EM and 46.0% passage accuracy, using 200 labeled and 800 unlabeled inputs.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "7 Case Study: Complex Question Answering",
+          "quote": "This program scores 39.3% answer\nEM and 46.0% passage accuracy on the dev set, using only 200 labeled inputs and 800 unlabeled",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0055"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0055"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q13",
+      "doc_id": "arxiv:2310.03714",
+      "question": "What HotPotQA finding do the authors emphasize about llama2-13b-chat after compiling?",
+      "answer_reference": "Compiling programs can make llama2-13b-chat competitive with GPT-3.5.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "7 Case Study: Complex Question Answering",
+          "quote": "we can make llama2-13b-chat compet-\nitive with GPT-3.5 by simply compiling our programs",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0136"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0136"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q14",
+      "doc_id": "arxiv:2310.03714",
+      "question": "How does the conclusion summarize what DSPy is?",
+      "answer_reference": "A new programming model for designing AI systems using pipelines of pretrained LMs and other tools.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "8 Conclusion",
+          "quote": "This paper introduced DSPy, a new programming model for designing AI systems using pipelines\nof pretrained LMs and other tools",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0060"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0060"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dspy_q15",
+      "doc_id": "arxiv:2310.03714",
+      "question": "How do the abstract’s few-shot self-bootstrap gains for GPT-3.5 and llama2-13b-chat relate to Table 1’s claimed accuracy lift from compiling modules instead of string prompts?",
+      "answer_reference": "Abstract: self-bootstrapped pipelines beat standard few-shot prompting by generally over 25% (GPT-3.5) and 65% (llama2-13b-chat). Table 1: compiling the right modules lifts LMs from 4–20% to 49–88% accuracy.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Within minutes\nof compiling, a few lines of DSPy allow GPT-3.5 and llama2-13b-chat to self-\nbootstrap pipelines that outperform standard few-shot prompting (generally by\nover 25% and 65%, respectively)",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0137"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "Table 1",
+          "quote": "Compiling the correct modules, instead\nof string prompts, improves different LMs from 4–20% accuracy to 49–88% accuracy",
+          "chunk_ids": [
+            "arxiv:2310.03714::c0135"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.03714::c0137",
+        "arxiv:2310.03714::c0135"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": "Multi-hop: Abstract self-bootstrap few-shot gains + Table 1 module-vs-string accuracy range."
+    }
+  ]
+}

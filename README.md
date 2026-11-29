@@ -165,6 +165,11 @@ python -m rag.ingest --arxiv-id 2203.02155 --topics llm --paper-type method
 python -m scripts.validate_eval --doc-id arxiv:2203.02155
 python -m scripts.index_doc --doc-id arxiv:2203.02155 --from-lock --batch
 python -m scripts.run_eval --doc-id arxiv:2203.02155 --batch
+# DSPy (Batch 4C arXiv):
+python -m rag.ingest --arxiv-id 2310.03714 --topics llm,agents --paper-type method
+python -m scripts.validate_eval --doc-id arxiv:2310.03714
+python -m scripts.index_doc --doc-id arxiv:2310.03714 --from-lock --batch
+python -m scripts.run_eval --doc-id arxiv:2310.03714 --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.
