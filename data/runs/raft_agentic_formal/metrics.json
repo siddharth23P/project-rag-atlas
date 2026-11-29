@@ -3,14 +3,34 @@
   "chunk_strategy_id": "agentic_v1_c1000_o0_std",
   "embed_model": "text-embedding-3-small",
   "n_questions": 12,
-  "collection_points": null,
-  "run_id": null,
-  "blocked": true,
+  "collection_points": 116,
+  "run_id": "20261129T042103Z_url_raft-consensus_agentic_v1_c1000_o0_std",
+  "blocked": false,
   "batch": true,
-  "blocker": "OpenAI billing hard limit \u2014 cannot Batch-embed/index or run_eval; resume --from-lock --batch when credits return (no --force).",
-  "metrics": null,
-  "aggregate_atk": null,
-  "ragas": null,
-  "lock_chunks": 116,
-  "notes": "Steps 1\u20133 complete; formal @k deferred honestly (agents.md: no fake scores)."
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.667,
+      "precision_at_k": 0.222,
+      "mrr": 0.583
+    },
+    "k5": {
+      "recall_at_k": 0.833,
+      "precision_at_k": 0.167,
+      "mrr": 0.621
+    },
+    "k10": {
+      "recall_at_k": 0.958,
+      "precision_at_k": 0.1,
+      "mrr": 0.642
+    }
+  },
+  "ragas": {
+    "context_recall": 0.958,
+    "context_precision": 0.808,
+    "faithfulness": 0.976,
+    "answer_relevancy": 0.85,
+    "judge": "gpt-4.1-mini",
+    "n_scored": 12,
+    "n_errors": 6
+  }
 }
