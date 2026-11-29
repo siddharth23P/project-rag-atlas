@@ -237,4 +237,6 @@ def url_host_allowed(url: str) -> bool:
         return True
     if host.endswith(".opentelemetry.io"):
         return True
+    if host.endswith(".python.org"):
+        return True
     return False
