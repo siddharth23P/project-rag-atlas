@@ -4,7 +4,7 @@
   "title": "Holistic Evaluation of Language Models",
   "chunk_strategy_id": "agentic_v1_c1000_o0_std",
   "human_approved": true,
-  "notes": "PDF-verified; agentic remap used recursive fallback under OpenAI 429/billing hard limit (llm_ok=10, llm_fallback=156). Formal @k blocked until credits.",
+  "notes": "PDF-verified; agentic remap used recursive fallback under prior OpenAI 429 (llm_ok=10, llm_fallback=156). Formal @k live.",
   "questions": [
     {
       "question_id": "helm_q01",

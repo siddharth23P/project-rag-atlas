@@ -3,11 +3,35 @@
   "chunk_strategy_id": "agentic_v1_c1000_o0_std",
   "embed_model": "text-embedding-3-small",
   "n_questions": 14,
-  "collection_points": null,
-  "run_id": null,
-  "blocked": true,
+  "collection_points": 823,
+  "run_id": "20261129T042147Z_arxiv_2211.09110_agentic_v1_c1000_o0_std",
+  "blocked": false,
   "batch": true,
-  "aggregate_atk": null,
-  "ragas": null,
-  "block_reason": "OpenAI billing hard limit / no credits remaining during --from-lock --batch embed"
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.036,
+      "precision_at_k": 0.024,
+      "mrr": 0.071
+    },
+    "k5": {
+      "recall_at_k": 0.143,
+      "precision_at_k": 0.043,
+      "mrr": 0.089
+    },
+    "k10": {
+      "recall_at_k": 0.357,
+      "precision_at_k": 0.043,
+      "mrr": 0.123
+    }
+  },
+  "ragas": {
+    "context_recall": 1.0,
+    "context_precision": 0.721,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.831,
+    "judge": "gpt-4.1-mini",
+    "n_scored": 14,
+    "n_errors": 7
+  },
+  "note": "coverage-heavy gold on 162p paper; compare within-doc not to Attention"
 }
