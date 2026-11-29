@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2001.08361",
+  "title": "Scaling Laws for Neural Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "sl_q01",
+      "doc_id": "arxiv:2001.08361",
+      "question": "According to the abstract, how does cross-entropy loss scale with model size, dataset size, and training compute?",
+      "answer_reference": "As a power-law with each factor; some trends span more than seven orders of magnitude.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We study empirical scaling laws for language model performance on the cross-entropy loss.\nThe loss scales as a power-law with model size, dataset size, and the amount of compute\nused for training, with some trends spanning more than seven orders of magnitude.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q02",
+      "doc_id": "arxiv:2001.08361",
+      "question": "What does the abstract say optimally compute-efficient training looks like regarding model size, data, and convergence?",
+      "answer_reference": "Train very large models on relatively modest data and stop significantly before convergence, because larger models are more sample-efficient.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Larger models are signiﬁcantly more sample-\nefﬁcient, such that optimally compute-efﬁcient training involves training very large models\non a relatively modest amount of data and stopping signiﬁcantly before convergence.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0125"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0125"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q03",
+      "doc_id": "arxiv:2001.08361",
+      "question": "Which three scale factors does performance depend most strongly on, and how strongly does architecture shape matter?",
+      "answer_reference": "N (non-embedding parameters), D (dataset size), and C (compute); shape (depth vs width) matters very weakly within limits.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1.1 Summary",
+          "quote": "Performance depends most\nstrongly on scale, which consists of three factors: the number of model parameters N (excluding embed-\ndings), the size of the dataset D, and the amount of compute C used for training. Within reasonable limits,\nperformance depends very weakly on other architectural hyperparameters such as depth vs. width.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0126"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0126"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q04",
+      "doc_id": "arxiv:2001.08361",
+      "question": "What power-law relationship do the authors report for performance vs N, D, and C when not bottlenecked?",
+      "answer_reference": "Power-law with each of N, D, C spanning more than six orders of magnitude when not bottlenecked by the other two.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1.1 Summary",
+          "quote": "Performance has a power-law relationship with each of the three scale factors\nN,D,C when not bottlenecked by the other two, with trends spanning more than six orders of magnitude",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q05",
+      "doc_id": "arxiv:2001.08361",
+      "question": "How does the overfitting penalty scale with the N/D ratio according to the summary?",
+      "answer_reference": "Penalty depends on N^0.74/D; scaling model size 8× only needs ~5× more data to avoid the penalty.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1.1 Summary",
+          "quote": "The\nperformance penalty depends predictably on the ratio N0.74/D, meaning that every time we increase the\nmodel size 8x, we only need to increase the data by roughly 5x to avoid a penalty.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q06",
+      "doc_id": "arxiv:2001.08361",
+      "question": "Under a fixed compute budget with no other restrictions, how should one train for optimal performance?",
+      "answer_reference": "Train very large models and stop significantly short of convergence.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1.1 Summary",
+          "quote": "When working within a ﬁxed compute budget C but without any other restric-\ntions on the model size N or available data D, we attain optimal performance by training very large models\nand stopping signiﬁcantly short of convergence",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0127"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0127"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q07",
+      "doc_id": "arxiv:2001.08361",
+      "question": "How slowly do data requirements grow with compute for maximally compute-efficient training?",
+      "answer_reference": "D ∼ C^0.27 — data grows very slowly with training compute.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1.1 Summary",
+          "quote": "with data requirements growing very slowly as D∼C0.27 with training compute.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q08",
+      "doc_id": "arxiv:2001.08361",
+      "question": "What is the fitted power-law L(N) for parameter-limited models trained to convergence on large datasets?",
+      "answer_reference": "L(N)=(Nc/N)^αN with αN≈0.076 and Nc≈8.8×10^13 non-embedding parameters.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "1.2 Summary of Scaling Laws",
+          "quote": "L(N ) = (Nc/N )αN ; αN ∼ 0.076, Nc ∼ 8.8 × 1013 (non-embedding parameters)",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0013"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q09",
+      "doc_id": "arxiv:2001.08361",
+      "question": "What is the fitted power-law L(D) for large models trained with a limited dataset and early stopping?",
+      "answer_reference": "L(D)=(Dc/D)^αD with αD≈0.095 and Dc≈5.4×10^13 tokens.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "1.2 Summary of Scaling Laws",
+          "quote": "L(D) = (Dc/D)αD ; αD ∼ 0.095, Dc ∼ 5.4 × 1013 (tokens)",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0013"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q10",
+      "doc_id": "arxiv:2001.08361",
+      "question": "How do the authors define model size N for Transformers?",
+      "answer_reference": "Number of non-embedding parameters (excluding vocabulary and positional embeddings).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "2.1 Parameter and Compute Scaling of Transformers",
+          "quote": "We use N to denote the model size, which we deﬁne as the number of non-embedding parameters",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0021"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q11",
+      "doc_id": "arxiv:2001.08361",
+      "question": "What default optimizer, step count, and batch size do they use unless otherwise noted?",
+      "answer_reference": "Adam for a fixed 2.5×10^5 steps with batch size 512 sequences of 1024 tokens.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "2.2 Training Procedures",
+          "quote": "Unless otherwise noted, we train models with the Adam optimizer [KB14] for a ﬁxed 2.5 × 105 steps with\na batch size of 512 sequences of 1024 tokens.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0024"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q12",
+      "doc_id": "arxiv:2001.08361",
+      "question": "What ranges of model size and dataset size did they vary when characterizing scaling?",
+      "answer_reference": "Model size 768 to 1.5B non-embedding parameters; dataset size 22M to 23B tokens.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3 Empirical Results and Basic Power Laws",
+          "quote": "Model size (ranging in size from 768 to 1.5 billion non-embedding parameters)\n• Dataset size (ranging from 22 million to 23 billion tokens)",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0026"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0026"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q13",
+      "doc_id": "arxiv:2001.08361",
+      "question": "How weakly does Transformer performance depend on shape parameters at fixed non-embedding N?",
+      "answer_reference": "Very weakly on nlayer, nheads, and dff when total non-embedding parameter count N is held fixed.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3.1 Approximate Transformer Shape and Hyperparameter Independence",
+          "quote": "Transformer performance depends very weakly on the shape parameters nlayer,nheads, and dﬀ when we hold\nthe total non-embedding parameter count N ﬁxed.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sl_q14",
+      "doc_id": "arxiv:2001.08361",
+      "question": "How does optimal model size N scale with compute-efficient budget Cmin, and what allocation strategy follows?",
+      "answer_reference": "N(Cmin)∝(Cmin)^0.73; predominantly grow model size N and batch via Bcrit, with negligible increase in serial steps.",
+      "relevant_anchors": [
+        {
+          "page": 16,
+          "section": "6.1 Optimal Performance and Allocations",
+          "quote": "can be ﬁt very well with a power-law\nN (Cmin) ∝ (Cmin)0.73.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0060"
+          ]
+        },
+        {
+          "page": 16,
+          "section": "6.1 Optimal Performance and Allocations",
+          "quote": "Thus we conclude that as we scale up language modeling with an optimal allocation of computation, we\nshould predominantly increase the model size N, while simultaneously scaling up the batch size via B ∝\nBcrit with negligible increase in the number of serial steps.",
+          "chunk_ids": [
+            "arxiv:2001.08361::c0061"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2001.08361::c0060",
+        "arxiv:2001.08361::c0061"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
