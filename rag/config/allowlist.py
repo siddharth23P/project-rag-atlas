@@ -163,7 +163,6 @@ def host_allowed(url: str) -> bool:
     if host.endswith(".kernel.org"):
         return True
     if host.endswith(".rfc-editor.org"):
-    if host.endswith(".owasp.org"):
         return True
     return False
 
@@ -222,6 +221,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".man7.org"):
         return True
     if host.endswith(".kernel.org"):
+        return True
     if host.endswith(".owasp.org"):
         return True
     return False
