@@ -25,6 +25,7 @@ data/eval/arxiv_2310.10383.json   # LLM Privacy survey (Wave E Batch 7A)
 data/eval/arxiv_2205.14135.json   # FlashAttention (Wave E Batch 7B)
 data/eval/arxiv_2401.10774.json   # Medusa (Wave E Batch 5B)
 data/eval/arxiv_2307.02483.json   # Jailbroken (Wave E Batch 7A)
+data/eval/arxiv_2303.18223.json   # LLM survey Zhao et al. (Wave E Batch 4D)
 
 data/eval/arxiv_2309.06180.json   # vLLM / PagedAttention (Wave E Batch 5A)
 data/eval/arxiv_1910.02054.json   # ZeRO (Wave E Batch 7C)
