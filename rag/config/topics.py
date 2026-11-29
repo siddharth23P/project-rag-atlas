@@ -31,6 +31,8 @@ TOPICS: frozenset[str] = frozenset(
         "distributed",
         # Wave E Batch 6B — RPC / networking
         "networking",
+        # Wave E Batch 6D — OWASP Top Ten / cheat sheets
+        "security",
     }
 )
 

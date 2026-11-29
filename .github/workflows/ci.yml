@@ -99,3 +99,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:use-the-index-luke
           python -m scripts.validate_eval --doc-id url:linux-man7-kernel
           python -m scripts.validate_eval --doc-id url:ietf-tcp-http-tls
+          python -m scripts.validate_eval --doc-id url:owasp-top-ten

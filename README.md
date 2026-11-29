@@ -228,6 +228,11 @@ python -m scripts.ingest_url --slug ietf-tcp-http-tls
 python -m scripts.validate_eval --doc-id url:ietf-tcp-http-tls
 python -m scripts.index_doc --doc-id url:ietf-tcp-http-tls --from-lock --batch
 python -m scripts.run_eval --doc-id url:ietf-tcp-http-tls --batch
+# OWASP Top Ten + Cheat Sheets (Batch 6D; bounded seeds, no crawl):
+python -m scripts.ingest_url --slug owasp-top-ten
+python -m scripts.validate_eval --doc-id url:owasp-top-ten
+python -m scripts.index_doc --doc-id url:owasp-top-ten --from-lock --batch
+python -m scripts.run_eval --doc-id url:owasp-top-ten --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.

@@ -658,6 +658,34 @@ LINUX_MAN7_KERNEL = UrlSeedSpec(
         "plus cgroup-v2, memory-management concepts, and CFS scheduler design."
     ),
     authors=("Linux man-pages project", "Linux kernel documentation"),
+# Primary: https://owasp.org/www-project-top-ten/
+# Top Ten 2021 cluster + auth/CSRF cheat sheets — never expand via crawl.
+# Redirects to top10.owasp.org / projects/top-ten are OK (hosts allowlisted).
+OWASP_TOP_TEN = UrlSeedSpec(
+    slug="owasp-top-ten",
+    title="OWASP Top Ten + Cheat Sheets (official)",
+    source_url="https://owasp.org/www-project-top-ten/",
+    seed_urls=(
+        "https://owasp.org/www-project-top-ten/",
+        "https://owasp.org/Top10/2021/",
+        "https://owasp.org/Top10/2021/A01_2021-Broken_Access_Control/",
+        "https://owasp.org/Top10/2021/A02_2021-Cryptographic_Failures/",
+        "https://owasp.org/Top10/2021/A03_2021-Injection/",
+        "https://owasp.org/Top10/2021/A04_2021-Insecure_Design/",
+        "https://owasp.org/Top10/2021/A05_2021-Security_Misconfiguration/",
+        "https://owasp.org/Top10/2021/A07_2021-Identification_and_Authentication_Failures/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    ),
+    topics=("security",),
+    paper_type=PaperType.survey,
+    abstract=(
+        "Official OWASP Top Ten project overview and 2021 category pages "
+        "(broken access control, cryptographic failures, injection, insecure "
+        "design, security misconfiguration, identification and authentication "
+        "failures) plus Authentication and CSRF Prevention cheat sheets."
+    ),
+    authors=("OWASP Foundation",),
 )
 
 URL_SEEDS: dict[str, UrlSeedSpec] = {
@@ -700,4 +728,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     USE_THE_INDEX_LUKE.slug: USE_THE_INDEX_LUKE,
     LINUX_MAN7_KERNEL.slug: LINUX_MAN7_KERNEL,
     IETF_TCP_HTTP_TLS.slug: IETF_TCP_HTTP_TLS,
+    OWASP_TOP_TEN.slug: OWASP_TOP_TEN,
 }

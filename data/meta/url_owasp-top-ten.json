@@ -1,0 +1,24 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:owasp-top-ten",
+  "title": "OWASP Top Ten + Cheat Sheets (official)",
+  "authors": [
+    "OWASP Foundation"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://owasp.org/www-project-top-ten/",
+  "abstract": "Official OWASP Top Ten project overview and 2021 category pages (broken access control, cryptographic failures, injection, insecure design, security misconfiguration, identification and authentication failures) plus Authentication and CSRF Prevention cheat sheets.",
+  "topics": [
+    "security"
+  ],
+  "paper_type": "survey",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "de7bf61dcd9b8c6a0f56d5ae6605f2ead11b9ee28b9b609a9935a9e9f4f7f989",
+  "ingested_at": "2026-11-29T02:50:28.170534Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

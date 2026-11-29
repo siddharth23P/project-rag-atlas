@@ -86,6 +86,11 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 6C — IETF RFC Editor
         "www.rfc-editor.org",
         "rfc-editor.org",
+        # Wave E Batch 6D — OWASP Top Ten + Cheat Sheets
+        "owasp.org",
+        "www.owasp.org",
+        "top10.owasp.org",
+        "cheatsheetseries.owasp.org",
     }
 )
 
@@ -216,5 +221,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".man7.org"):
         return True
     if host.endswith(".kernel.org"):
+        return True
+    if host.endswith(".owasp.org"):
         return True
     return False

@@ -1,0 +1,2442 @@
+# 1 OWASP Top 10
+URL: https://owasp.org/www-project-top-ten/
+
+OWASP Top 10 | OWASP Foundation
+OWASP FoundationHomeProjectsChaptersEventsMeetingsNewsAbout
+Sign inDonate
+
+# OWASP Top 10
+The OWASP Top 10 is the reference standard for the most critical web application security risks. Adopting the OWASP Top 10 is perhaps the most effective first step towards changing your software development culture focused on producing secure code.
+View on GitHubDocumentation
+
+About the OWASP Top 10Translation EffortsSponsorsData 2025
+
+## About OWASP Top 10
+
+The most current released version is the OWASP Top 10 2025.
+Previous versions are available at OWASP Top 10 2021 and OWASP Top 10 2017 (PDF). Older versions are available in the GitHub repo.
+The OWASP Top 10 is a standard awareness document for developers and web application security. It represents a broad consensus about the most critical security risks to web applications.
+Globally recognized by developers as the first step towards more secure coding.
+Companies should adopt this document and start the process of ensuring that their web applications minimize these risks. Using the OWASP Top 10 is perhaps the most effective first step towards changing the software development culture within your organization into one that produces more secure code.
+
+### Social
+• Link
+
+### Project Resources
+Documentation
+GitHub
+Making of OWASP Top 10
+Previous Version (2021)
+Previous Version (2017)
+OWASP Top 10 2017 PDF
+
+### Project Leaders
+Brian Glas
+Email
+
+Neil Smithline
+Email
+
+Tanya Janca
+Email
+
+Torsten Gigler
+Email
+
+Andrew van der Stock
+Project Leader
+Email
+
+### Project Information
+🚩Flagship Project
+Classification
+📖Documentation
+
+Language
+HTML
+
+Latest Version
+2025
+
+Contributors
+199
+
+GitHub Stars
+6624
+
+Downloads
+0
+
+Corporate Supporters
+Become a Corporate SupporterMeet our Corporate SupportersSupporter Job Postings
+
+OWASP is a nonprofit foundation improving software security through open-source projects, global communities, and education. All resources are free and open to everyone.
+
+Quick Links
+AwardsChaptersCommunityContactCorporate SupportersEventsNewsOWASP CommunityProjectsSecurityStaffOWASP Merch
+
+Legal & Governance
+About OWASPBoardBoard EUFinance (all documents)Finance & GovernancePoliciesImpact Report 2025Strategic Plan 2026
+
+Socials
+BlueskyGitHubLinkedInMastodonSlackXYouTube
+
+Make a DonationJoin NowJoin Slack
+
+OWASP, the OWASP logo, and Global AppSec are registered trademarks and AppSec Days, AppSec California, AppSec Cali, SnowFROC, OWASP Boston Application Security Conference, and LASCON are trademarks of the OWASP Foundation, Inc.
+© 2026, OWASP Foundation Inc. All rights reserved.
+
+
+# 2 OWASP Top 10:2021
+URL: https://owasp.org/Top10/2021/
+
+# OWASP Top 10:2021
+
+Welcome to the OWASP Top 10:2021 documentation.
+
+The OWASP Top 10 is a standard awareness document for developers and web application security. It represents a broad consensus about the most critical security risks to web applications.
+
+## Getting Started
+
+Start with the Introduction to learn about the OWASP Top 10:2021.
+
+## Navigation
+
+Use the navigation menu on the left to explore:
+- Introduction
+- Notice
+- How to use the OWASP Top 10 as a standard
+- How to start an AppSec program with the OWASP Top 10
+- About OWASP
+
+### The Top 10:2021 List
+
+A01 Broken Access Control
+
+A02 Cryptographic Failures
+
+A03 Injection
+
+A04 Insecure Design
+
+A05 Security Misconfiguration
+
+A06 Vulnerable and Outdated Components
+
+A07 Identification and Authentication Failures
+
+A08 Software and Data Integrity Failures
+
+A09 Security Logging and Monitoring Failures
+
+A10 Server Side Request Forgery (SSRF)
+
+Looking for the 2025 Release Candidate? Visit https://owasp.org/Top10/2025/
+
+
+# 3 A01 Broken Access Control - OWASP Top 10:2021
+URL: https://owasp.org/Top10/2021/A01_2021-Broken_Access_Control/
+
+# A01:2021 – Broken Access Control 
+
+## Factors
+
+CWEs Mapped
+Max Incidence Rate
+Avg Incidence Rate
+Avg Weighted Exploit
+Avg Weighted Impact
+Max Coverage
+Avg Coverage
+Total Occurrences
+Total CVEs
+
+34
+55.97%
+3.81%
+6.92
+5.93
+94.55%
+47.72%
+318,487
+19,013
+
+## Overview
+
+Moving up from the fifth position, 94% of applications were tested for
+some form of broken access control with the average incidence rate of 3.81%, and has the most occurrences in the contributed dataset with over 318k. Notable Common Weakness Enumerations (CWEs) included are CWE-200: Exposure of Sensitive Information to an Unauthorized Actor, CWE-201:
+Insertion of Sensitive Information Into Sent Data, and CWE-352:
+Cross-Site Request Forgery.
+
+## Description
+
+Access control enforces policy such that users cannot act outside of
+their intended permissions. Failures typically lead to unauthorized
+information disclosure, modification, or destruction of all data or
+performing a business function outside the user's limits. Common access
+control vulnerabilities include:
+
+Violation of the principle of least privilege or deny by default,
+ where access should only be granted for particular capabilities,
+ roles, or users, but is available to anyone.
+
+Bypassing access control checks by modifying the URL (parameter
+ tampering or force browsing), internal application state, or the
+ HTML page, or by using an attack tool modifying API requests.
+
+Permitting viewing or editing someone else's account, by providing
+ its unique identifier (insecure direct object references)
+
+Accessing API with missing access controls for POST, PUT and DELETE.
+
+Elevation of privilege. Acting as a user without being logged in or
+ acting as an admin when logged in as a user.
+
+Metadata manipulation, such as replaying or tampering with a JSON
+ Web Token (JWT) access control token, or a cookie or hidden field
+ manipulated to elevate privileges or abusing JWT invalidation.
+
+CORS misconfiguration allows API access from unauthorized/untrusted
+ origins.
+
+Force browsing to authenticated pages as an unauthenticated user or
+ to privileged pages as a standard user.
+
+## How to Prevent
+
+Access control is only effective in trusted server-side code or
+server-less API, where the attacker cannot modify the access control
+check or metadata.
+
+Except for public resources, deny by default.
+
+Implement access control mechanisms once and re-use them throughout
+ the application, including minimizing Cross-Origin Resource Sharing (CORS) usage.
+
+Model access controls should enforce record ownership rather than
+ accepting that the user can create, read, update, or delete any
+ record.
+
+Unique application business limit requirements should be enforced by
+ domain models.
+
+Disable web server directory listing and ensure file metadata (e.g.,
+ .git) and backup files are not present within web roots.
+
+Log access control failures, alert admins when appropriate (e.g.,
+ repeated failures).
+
+Rate limit API and controller access to minimize the harm from
+ automated attack tooling.
+
+Stateful session identifiers should be invalidated on the server after logout.
+ Stateless JWT tokens should rather be short-lived so that the window of 
+ opportunity for an attacker is minimized. For longer lived JWTs it's highly recommended to
+ follow the OAuth standards to revoke access.
+
+Developers and QA staff should include functional access control unit
+and integration tests.
+
+## Example Attack Scenarios
+
+Scenario #1: The application uses unverified data in a SQL call that
+is accessing account information:
+
+ pstmt.setString(1, request.getParameter("acct"));
+ ResultSet results = pstmt.executeQuery( );
+
+An attacker simply modifies the browser's 'acct' parameter to send
+whatever account number they want. If not correctly verified, the
+attacker can access any user's account.
+
+ https://example.com/app/accountInfo?acct=notmyacct
+
+Scenario #2: An attacker simply force browses to target URLs. Admin
+rights are required for access to the admin page.
+
+ https://example.com/app/getappInfo
+ https://example.com/app/admin_getappInfo
+
+If an unauthenticated user can access either page, it's a flaw. If a
+non-admin can access the admin page, this is a flaw.
+
+## References
+
+OWASP Proactive Controls: Enforce Access
+ Controls
+
+OWASP Application Security Verification Standard: V4 Access
+ Control
+
+OWASP Testing Guide: Authorization
+ Testing
+
+OWASP Cheat Sheet: Authorization
+
+PortSwigger: Exploiting CORS
+ misconfiguration
+
+OAuth: Revoking Access
+
+## List of Mapped CWEs
+
+CWE-22 Improper Limitation of a Pathname to a Restricted Directory
+('Path Traversal')
+
+CWE-23 Relative Path Traversal
+
+CWE-35 Path Traversal: '.../...//'
+
+CWE-59 Improper Link Resolution Before File Access ('Link Following')
+
+CWE-200 Exposure of Sensitive Information to an Unauthorized Actor
+
+CWE-201 Exposure of Sensitive Information Through Sent Data
+
+CWE-219 Storage of File with Sensitive Data Under Web Root
+
+CWE-264 Permissions, Privileges, and Access Controls (should no longer be used)
+
+CWE-275 Permission Issues
+
+CWE-276 Incorrect Default Permissions
+
+CWE-284 Improper Access Control
+
+CWE-285 Improper Authorization
+
+CWE-352 Cross-Site Request Forgery (CSRF)
+
+CWE-359 Exposure of Private Personal Information to an Unauthorized Actor
+
+CWE-377 Insecure Temporary File
+
+CWE-402 Transmission of Private Resources into a New Sphere ('Resource Leak')
+
+CWE-425 Direct Request ('Forced Browsing')
+
+CWE-441 Unintended Proxy or Intermediary ('Confused Deputy')
+
+CWE-497 Exposure of Sensitive System Information to an Unauthorized Control Sphere
+
+CWE-538 Insertion of Sensitive Information into Externally-Accessible File or Directory
+
+CWE-540 Inclusion of Sensitive Information in Source Code
+
+CWE-548 Exposure of Information Through Directory Listing
+
+CWE-552 Files or Directories Accessible to External Parties
+
+CWE-566 Authorization Bypass Through User-Controlled SQL Primary Key
+
+CWE-601 URL Redirection to Untrusted Site ('Open Redirect')
+
+CWE-639 Authorization Bypass Through User-Controlled Key
+
+CWE-651 Exposure of WSDL File Containing Sensitive Information
+
+CWE-668 Exposure of Resource to Wrong Sphere
+
+CWE-706 Use of Incorrectly-Resolved Name or Reference
+
+CWE-862 Missing Authorization
+
+CWE-863 Incorrect Authorization
+
+CWE-913 Improper Control of Dynamically-Managed Code Resources
+
+CWE-922 Insecure Storage of Sensitive Information
+
+CWE-1275 Sensitive Cookie with Improper SameSite Attribute
+
+
+# 4 A02 Cryptographic Failures - OWASP Top 10:2021
+URL: https://owasp.org/Top10/2021/A02_2021-Cryptographic_Failures/
+
+# A02:2021 – Cryptographic Failures 
+
+## Factors
+
+CWEs Mapped
+Max Incidence Rate
+Avg Incidence Rate
+Avg Weighted Exploit
+Avg Weighted Impact
+Max Coverage
+Avg Coverage
+Total Occurrences
+Total CVEs
+
+29
+46.44%
+4.49%
+7.29
+6.81
+79.33%
+34.85%
+233,788
+3,075
+
+## Overview
+
+Shifting up one position to #2, previously known as Sensitive Data
+Exposure, which is more of a broad symptom rather than a root cause,
+the focus is on failures related to cryptography (or lack thereof).
+Which often lead to exposure of sensitive data. Notable Common Weakness Enumerations (CWEs) included
+are CWE-259: Use of Hard-coded Password, CWE-327: Broken or Risky
+Crypto Algorithm, and CWE-331 Insufficient Entropy.
+
+## Description
+
+The first thing is to determine the protection needs of data in transit
+and at rest. For example, passwords, credit card numbers, health
+records, personal information, and business secrets require extra
+protection, mainly if that data falls under privacy laws, e.g., EU's
+General Data Protection Regulation (GDPR), or regulations, e.g.,
+financial data protection such as PCI Data Security Standard (PCI DSS).
+For all such data:
+
+Is any data transmitted in clear text? This concerns protocols such
+ as HTTP, SMTP, FTP also using TLS upgrades like STARTTLS. External 
+ internet traffic is hazardous. Verify all internal traffic, e.g., 
+ between load balancers, web servers, or back-end systems.
+
+Are any old or weak cryptographic algorithms or protocols used either 
+ by default or in older code?
+
+Are default crypto keys in use, weak crypto keys generated or
+ re-used, or is proper key management or rotation missing?
+ Are crypto keys checked into source code repositories?
+
+Is encryption not enforced, e.g., are any HTTP headers (browser)
+ security directives or headers missing?
+
+Is the received server certificate and the trust chain properly validated? 
+
+Are initialization vectors ignored, reused, or not generated
+ sufficiently secure for the cryptographic mode of operation?
+ Is an insecure mode of operation such as ECB in use? Is encryption
+ used when authenticated encryption is more appropriate?
+
+Are passwords being used as cryptographic keys in absence of a
+ password base key derivation function?
+
+Is randomness used for cryptographic purposes that was not designed
+ to meet cryptographic requirements? Even if the correct function is
+ chosen, does it need to be seeded by the developer, and if not, has
+ the developer over-written the strong seeding functionality built into
+ it with a seed that lacks sufficient entropy/unpredictability?
+
+Are deprecated hash functions such as MD5 or SHA1 in use, or are
+ non-cryptographic hash functions used when cryptographic hash functions
+ are needed?
+
+Are deprecated cryptographic padding methods such as PKCS number 1 v1.5
+ in use?
+
+Are cryptographic error messages or side channel information
+ exploitable, for example in the form of padding oracle attacks?
+
+See ASVS Crypto (V7), Data Protection (V9), and SSL/TLS (V10)
+
+## How to Prevent
+
+Do the following, at a minimum, and consult the references:
+
+Classify data processed, stored, or transmitted by an application.
+ Identify which data is sensitive according to privacy laws,
+ regulatory requirements, or business needs.
+
+Don't store sensitive data unnecessarily. Discard it as soon as
+ possible or use PCI DSS compliant tokenization or even truncation.
+ Data that is not retained cannot be stolen.
+
+Make sure to encrypt all sensitive data at rest.
+
+Ensure up-to-date and strong standard algorithms, protocols, and
+ keys are in place; use proper key management.
+
+Encrypt all data in transit with secure protocols such as TLS with
+ forward secrecy (FS) ciphers, cipher prioritization by the
+ server, and secure parameters. Enforce encryption using directives
+ like HTTP Strict Transport Security (HSTS).
+
+Disable caching for response that contain sensitive data.
+
+Apply required security controls as per the data classification.
+
+Do not use legacy protocols such as FTP and SMTP for transporting
+ sensitive data.
+
+Store passwords using strong adaptive and salted hashing functions
+ with a work factor (delay factor), such as Argon2, scrypt, bcrypt or
+ PBKDF2.
+
+Initialization vectors must be chosen appropriate for the mode of
+ operation. For many modes, this means using a CSPRNG (cryptographically
+ secure pseudo random number generator). For modes that require a
+ nonce, then the initialization vector (IV) does not need a CSPRNG. In all cases, the IV
+ should never be used twice for a fixed key.
+
+Always use authenticated encryption instead of just encryption.
+
+Keys should be generated cryptographically randomly and stored in
+ memory as byte arrays. If a password is used, then it must be converted
+ to a key via an appropriate password base key derivation function.
+
+Ensure that cryptographic randomness is used where appropriate, and
+ that it has not been seeded in a predictable way or with low entropy.
+ Most modern APIs do not require the developer to seed the CSPRNG to
+ get security.
+
+Avoid deprecated cryptographic functions and padding schemes, such as
+ MD5, SHA1, PKCS number 1 v1.5.
+
+Verify independently the effectiveness of configuration and
+ settings.
+
+## Example Attack Scenarios
+
+Scenario #1: An application encrypts credit card numbers in a
+database using automatic database encryption. However, this data is
+automatically decrypted when retrieved, allowing a SQL injection flaw to
+retrieve credit card numbers in clear text.
+
+Scenario #2: A site doesn't use or enforce TLS for all pages or
+supports weak encryption. An attacker monitors network traffic (e.g., at
+an insecure wireless network), downgrades connections from HTTPS to
+HTTP, intercepts requests, and steals the user's session cookie. The
+attacker then replays this cookie and hijacks the user's (authenticated)
+session, accessing or modifying the user's private data. Instead of the
+above they could alter all transported data, e.g., the recipient of a
+money transfer.
+
+Scenario #3: The password database uses unsalted or simple hashes to
+store everyone's passwords. A file upload flaw allows an attacker to
+retrieve the password database. All the unsalted hashes can be exposed
+with a rainbow table of pre-calculated hashes. Hashes generated by
+simple or fast hash functions may be cracked by GPUs, even if they were
+salted.
+
+## References
+
+OWASP Proactive Controls: Protect Data Everywhere
+
+OWASP Application Security Verification Standard (V7, 9, 10)
+
+OWASP Cheat Sheet: Transport Layer Protection
+
+OWASP Cheat Sheet: User Privacy Protection
+
+OWASP Cheat Sheet: Password Storage
+
+OWASP Cheat Sheet: Cryptographic Storage
+
+OWASP Cheat Sheet: HSTS
+
+OWASP Testing Guide: Testing for weak cryptography
+
+## List of Mapped CWEs
+
+CWE-259 Use of Hard-coded Password
+
+CWE-261 Weak Encoding for Password
+
+CWE-296 Improper Following of a Certificate's Chain of Trust
+
+CWE-310 Cryptographic Issues
+
+CWE-319 Cleartext Transmission of Sensitive Information
+
+CWE-321 Use of Hard-coded Cryptographic Key
+
+CWE-322 Key Exchange without Entity Authentication
+
+CWE-323 Reusing a Nonce, Key Pair in Encryption
+
+CWE-324 Use of a Key Past its Expiration Date
+
+CWE-325 Missing Required Cryptographic Step
+
+CWE-326 Inadequate Encryption Strength
+
+CWE-327 Use of a Broken or Risky Cryptographic Algorithm
+
+CWE-328 Reversible One-Way Hash
+
+CWE-329 Not Using a Random IV with CBC Mode
+
+CWE-330 Use of Insufficiently Random Values
+
+CWE-331 Insufficient Entropy
+
+CWE-335 Incorrect Usage of Seeds in Pseudo-Random Number Generator(PRNG)
+
+CWE-336 Same Seed in Pseudo-Random Number Generator (PRNG)
+
+CWE-337 Predictable Seed in Pseudo-Random Number Generator (PRNG)
+
+CWE-338 Use of Cryptographically Weak Pseudo-Random Number Generator(PRNG)
+
+CWE-340 Generation of Predictable Numbers or Identifiers
+
+CWE-347 Improper Verification of Cryptographic Signature
+
+CWE-523 Unprotected Transport of Credentials
+
+CWE-720 OWASP Top Ten 2007 Category A9 - Insecure Communications
+
+CWE-757 Selection of Less-Secure Algorithm During Negotiation('Algorithm Downgrade')
+
+CWE-759 Use of a One-Way Hash without a Salt
+
+CWE-760 Use of a One-Way Hash with a Predictable Salt
+
+CWE-780 Use of RSA Algorithm without OAEP
+
+CWE-818 Insufficient Transport Layer Protection
+
+CWE-916 Use of Password Hash With Insufficient Computational Effort
+
+
+# 5 A03 Injection - OWASP Top 10:2021
+URL: https://owasp.org/Top10/2021/A03_2021-Injection/
+
+# A03:2021 – Injection 
+
+## Factors
+
+CWEs Mapped
+Max Incidence Rate
+Avg Incidence Rate
+Avg Weighted Exploit
+Avg Weighted Impact
+Max Coverage
+Avg Coverage
+Total Occurrences
+Total CVEs
+
+33
+19.09%
+3.37%
+7.25
+7.15
+94.04%
+47.90%
+274,228
+32,078
+
+## Overview
+
+Injection slides down to the third position. 94% of the applications
+were tested for some form of injection with a max incidence rate of 19%, an average incidence rate of 3%, and 274k occurrences. Notable Common Weakness Enumerations (CWEs) included are
+CWE-79: Cross-site Scripting, CWE-89: SQL Injection, and CWE-73:
+External Control of File Name or Path.
+
+## Description
+
+An application is vulnerable to attack when:
+
+User-supplied data is not validated, filtered, or sanitized by the
+ application.
+
+Dynamic queries or non-parameterized calls without context-aware
+ escaping are used directly in the interpreter.
+
+Hostile data is used within object-relational mapping (ORM) search
+ parameters to extract additional, sensitive records.
+
+Hostile data is directly used or concatenated. The SQL or command
+ contains the structure and malicious data in dynamic queries,
+ commands, or stored procedures.
+
+Some of the more common injections are SQL, NoSQL, OS command, Object
+Relational Mapping (ORM), LDAP, and Expression Language (EL) or Object
+Graph Navigation Library (OGNL) injection. The concept is identical
+among all interpreters. Source code review is the best method of
+detecting if applications are vulnerable to injections. Automated
+testing of all parameters, headers, URL, cookies, JSON, SOAP, and XML
+data inputs is strongly encouraged. Organizations can include
+static (SAST), dynamic (DAST), and interactive (IAST) application security testing tools into the CI/CD
+pipeline to identify introduced injection flaws before production
+deployment.
+
+## How to Prevent
+
+Preventing injection requires keeping data separate from commands and queries:
+
+The preferred option is to use a safe API, which avoids using the
+ interpreter entirely, provides a parameterized interface, or
+ migrates to Object Relational Mapping Tools (ORMs).
+
+ Note: Even when parameterized, stored procedures can still introduce
+ SQL injection if PL/SQL or T-SQL concatenates queries and data or
+ executes hostile data with EXECUTE IMMEDIATE or exec().
+
+Use positive server-side input validation. This is
+ not a complete defense as many applications require special
+ characters, such as text areas or APIs for mobile applications.
+
+For any residual dynamic queries, escape special characters using
+ the specific escape syntax for that interpreter.
+
+ Note: SQL structures such as table names, column names, and so on
+ cannot be escaped, and thus user-supplied structure names are
+ dangerous. This is a common issue in report-writing software.
+
+## Example Attack Scenarios
+
+Scenario #1: An application uses untrusted data in the construction
+of the following vulnerable SQL call:
+
+String query = "SELECT \* FROM accounts WHERE custID='" + request.getParameter("id") + "'";
+
+Scenario #2: Similarly, an application’s blind trust in frameworks
+may result in queries that are still vulnerable, (e.g., Hibernate Query
+Language (HQL)):
+
+ Query HQLQuery = session.createQuery("FROM accounts WHERE custID='" + request.getParameter("id") + "'");
+
+In both cases, the attacker modifies the ‘id’ parameter value in their
+browser to send: ' UNION SLEEP(10);--. For example:
+
+ http://example.com/app/accountView?id=' UNION SELECT SLEEP(10);--
+
+This changes the meaning of both queries to return all the records from
+the accounts table. More dangerous attacks could modify or delete data
+or even invoke stored procedures.
+
+## References
+
+OWASP Proactive Controls: Secure Database Access
+
+OWASP ASVS: V5 Input Validation and Encoding
+
+OWASP Testing Guide: SQL Injection, Command Injection,
+ and ORM Injection
+
+OWASP Cheat Sheet: Injection Prevention
+
+OWASP Cheat Sheet: SQL Injection Prevention
+
+OWASP Cheat Sheet: Injection Prevention in Java
+
+OWASP Cheat Sheet: Query Parameterization
+
+OWASP Automated Threats to Web Applications – OAT-014
+
+PortSwigger: Server-side template injection
+
+## List of Mapped CWEs
+
+CWE-20 Improper Input Validation
+
+CWE-74 Improper Neutralization of Special Elements in Output Used by a
+Downstream Component ('Injection')
+
+CWE-75 Failure to Sanitize Special Elements into a Different Plane
+(Special Element Injection)
+
+CWE-77 Improper Neutralization of Special Elements used in a Command
+('Command Injection')
+
+CWE-78 Improper Neutralization of Special Elements used in an OS Command
+('OS Command Injection')
+
+CWE-79 Improper Neutralization of Input During Web Page Generation
+('Cross-site Scripting')
+
+CWE-80 Improper Neutralization of Script-Related HTML Tags in a Web Page
+(Basic XSS)
+
+CWE-83 Improper Neutralization of Script in Attributes in a Web Page
+
+CWE-87 Improper Neutralization of Alternate XSS Syntax
+
+CWE-88 Improper Neutralization of Argument Delimiters in a Command ('Argument Injection')
+
+CWE-89 Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+
+CWE-90 Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection')
+
+CWE-91 XML Injection (aka Blind XPath Injection)
+
+CWE-93 Improper Neutralization of CRLF Sequences ('CRLF Injection')
+
+CWE-94 Improper Control of Generation of Code ('Code Injection')
+
+CWE-95 Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')
+
+CWE-96 Improper Neutralization of Directives in Statically Saved Code ('Static Code Injection')
+
+CWE-97 Improper Neutralization of Server-Side Includes (SSI) Within a Web Page
+
+CWE-98 Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion')
+
+CWE-99 Improper Control of Resource Identifiers ('Resource Injection')
+
+CWE-100 Deprecated: Was catch-all for input validation issues
+
+CWE-113 Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Response Splitting')
+
+CWE-116 Improper Encoding or Escaping of Output
+
+CWE-138 Improper Neutralization of Special Elements
+
+CWE-184 Incomplete List of Disallowed Inputs
+
+CWE-470 Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')
+
+CWE-471 Modification of Assumed-Immutable Data (MAID)
+
+CWE-564 SQL Injection: Hibernate
+
+CWE-610 Externally Controlled Reference to a Resource in Another Sphere
+
+CWE-643 Improper Neutralization of Data within XPath Expressions ('XPath Injection')
+
+CWE-644 Improper Neutralization of HTTP Headers for Scripting Syntax
+
+CWE-652 Improper Neutralization of Data within XQuery Expressions ('XQuery Injection')
+
+CWE-917 Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection')
+
+
+# 6 A04 Insecure Design - OWASP Top 10:2021
+URL: https://owasp.org/Top10/2021/A04_2021-Insecure_Design/
+
+# A04:2021 – Insecure Design 
+
+## Factors
+
+CWEs Mapped
+Max Incidence Rate
+Avg Incidence Rate
+Avg Weighted Exploit
+Avg Weighted Impact
+Max Coverage
+Avg Coverage
+Total Occurrences
+Total CVEs
+
+40
+24.19%
+3.00%
+6.46
+6.78
+77.25%
+42.51%
+262,407
+2,691
+
+## Overview
+
+A new category for 2021 focuses on risks related to design and architectural flaws, with a call for more use of threat modeling, secure design patterns, and reference architectures. As a community we need to move beyond "shift-left" in the coding space to pre-code activities that are critical for the principles of Secure by Design. Notable Common Weakness Enumerations (CWEs) include CWE-209: Generation of Error Message Containing Sensitive Information, CWE-256: Unprotected Storage of Credentials, CWE-501: Trust Boundary Violation, and CWE-522: Insufficiently Protected Credentials.
+
+## Description
+
+Insecure design is a broad category representing different weaknesses, expressed as “missing or ineffective control design.” Insecure design is not the source for all other Top 10 risk categories. There is a difference between insecure design and insecure implementation. We differentiate between design flaws and implementation defects for a reason, they have different root causes and remediation. A secure design can still have implementation defects leading to vulnerabilities that may be exploited. An insecure design cannot be fixed by a perfect implementation as by definition, needed security controls were never created to defend against specific attacks. One of the factors that contribute to insecure design is the lack of business risk profiling inherent in the software or system being developed, and thus the failure to determine what level of security design is required.
+
+### Requirements and Resource Management
+
+Collect and negotiate the business requirements for an application with the business, including the protection requirements concerning confidentiality, integrity, availability, and authenticity of all data assets and the expected business logic. Take into account how exposed your application will be and if you need segregation of tenants (additionally to access control). Compile the technical requirements, including functional and non-functional security requirements. Plan and negotiate the budget covering all design, build, testing, and operation, including security activities.
+
+### Secure Design
+
+Secure design is a culture and methodology that constantly evaluates threats and ensures that code is robustly designed and tested to prevent known attack methods. Threat modeling should be integrated into refinement sessions (or similar activities); look for changes in data flows and access control or other security controls. In the user story development determine the correct flow and failure states, ensure they are well understood and agreed upon by responsible and impacted parties. Analyze assumptions and conditions for expected and failure flows, ensure they are still accurate and desirable. Determine how to validate the assumptions and enforce conditions needed for proper behaviors. Ensure the results are documented in the user story. Learn from mistakes and offer positive incentives to promote improvements. Secure design is neither an add-on nor a tool that you can add to software.
+
+### Secure Development Lifecycle
+
+Secure software requires a secure development lifecycle, some form of secure design pattern, paved road methodology, secured component library, tooling, and threat modeling. Reach out for your security specialists at the beginning of a software project throughout the whole project and maintenance of your software. Consider leveraging the OWASP Software Assurance Maturity Model (SAMM) to help structure your secure software development efforts.
+
+## How to Prevent
+
+Establish and use a secure development lifecycle with AppSec
+ professionals to help evaluate and design security and
+ privacy-related controls
+
+Establish and use a library of secure design patterns or paved road
+ ready to use components
+
+Use threat modeling for critical authentication, access control,
+ business logic, and key flows
+
+Integrate security language and controls into user stories
+
+Integrate plausibility checks at each tier of your application
+ (from frontend to backend)
+
+Write unit and integration tests to validate that all critical flows 
+ are resistant to the threat model. Compile use-cases and misuse-cases
+ for each tier of your application.
+
+Segregate tier layers on the system and network layers depending on the
+ exposure and protection needs
+
+Segregate tenants robustly by design throughout all tiers
+
+Limit resource consumption by user or service
+
+## Example Attack Scenarios
+
+Scenario #1: A credential recovery workflow might include “questions
+and answers,” which is prohibited by NIST 800-63b, the OWASP ASVS, and
+the OWASP Top 10. Questions and answers cannot be trusted as evidence of
+identity as more than one person can know the answers, which is why they
+are prohibited. Such code should be removed and replaced with a more
+secure design.
+
+Scenario #2: A cinema chain allows group booking discounts and has a
+maximum of fifteen attendees before requiring a deposit. Attackers could
+threat model this flow and test if they could book six hundred seats and
+all cinemas at once in a few requests, causing a massive loss of income.
+
+Scenario #3: A retail chain’s e-commerce website does not have
+protection against bots run by scalpers buying high-end video cards to
+resell auction websites. This creates terrible publicity for the video
+card makers and retail chain owners and enduring bad blood with
+enthusiasts who cannot obtain these cards at any price. Careful anti-bot
+design and domain logic rules, such as purchases made within a few
+seconds of availability, might identify inauthentic purchases and
+rejected such transactions.
+
+## References
+
+OWASP Cheat Sheet: Secure Design Principles
+
+OWASP SAMM: Design:Security Architecture
+
+OWASP SAMM: Design:Threat Assessment 
+
+NIST – Guidelines on Minimum Standards for Developer Verification of Software
+
+The Threat Modeling Manifesto
+
+Awesome Threat Modeling
+
+## List of Mapped CWEs
+
+CWE-73 External Control of File Name or Path
+
+CWE-183 Permissive List of Allowed Inputs
+
+CWE-209 Generation of Error Message Containing Sensitive Information
+
+CWE-213 Exposure of Sensitive Information Due to Incompatible Policies
+
+CWE-235 Improper Handling of Extra Parameters
+
+CWE-256 Unprotected Storage of Credentials
+
+CWE-257 Storing Passwords in a Recoverable Format
+
+CWE-266 Incorrect Privilege Assignment
+
+CWE-269 Improper Privilege Management
+
+CWE-280 Improper Handling of Insufficient Permissions or Privileges
+
+CWE-311 Missing Encryption of Sensitive Data
+
+CWE-312 Cleartext Storage of Sensitive Information
+
+CWE-313 Cleartext Storage in a File or on Disk
+
+CWE-316 Cleartext Storage of Sensitive Information in Memory
+
+CWE-419 Unprotected Primary Channel
+
+CWE-430 Deployment of Wrong Handler
+
+CWE-434 Unrestricted Upload of File with Dangerous Type
+
+CWE-444 Inconsistent Interpretation of HTTP Requests ('HTTP Request Smuggling')
+
+CWE-451 User Interface (UI) Misrepresentation of Critical Information
+
+CWE-472 External Control of Assumed-Immutable Web Parameter
+
+CWE-501 Trust Boundary Violation
+
+CWE-522 Insufficiently Protected Credentials
+
+CWE-525 Use of Web Browser Cache Containing Sensitive Information
+
+CWE-539 Use of Persistent Cookies Containing Sensitive Information
+
+CWE-579 J2EE Bad Practices: Non-serializable Object Stored in Session
+
+CWE-598 Use of GET Request Method With Sensitive Query Strings
+
+CWE-602 Client-Side Enforcement of Server-Side Security
+
+CWE-642 External Control of Critical State Data
+
+CWE-646 Reliance on File Name or Extension of Externally-Supplied File
+
+CWE-650 Trusting HTTP Permission Methods on the Server Side
+
+CWE-653 Insufficient Compartmentalization
+
+CWE-656 Reliance on Security Through Obscurity
+
+CWE-657 Violation of Secure Design Principles
+
+CWE-799 Improper Control of Interaction Frequency
+
+CWE-807 Reliance on Untrusted Inputs in a Security Decision
+
+CWE-840 Business Logic Errors
+
+CWE-841 Improper Enforcement of Behavioral Workflow
+
+CWE-927 Use of Implicit Intent for Sensitive Communication
+
+CWE-1021 Improper Restriction of Rendered UI Layers or Frames
+
+CWE-1173 Improper Use of Validation Framework
+
+
+# 7 A05 Security Misconfiguration - OWASP Top 10:2021
+URL: https://owasp.org/Top10/2021/A05_2021-Security_Misconfiguration/
+
+# A05:2021 – Security Misconfiguration 
+
+## Factors
+
+CWEs Mapped
+Max Incidence Rate
+Avg Incidence Rate
+Avg Weighted Exploit
+Avg Weighted Impact
+Max Coverage
+Avg Coverage
+Total Occurrences
+Total CVEs
+
+20
+19.84%
+4.51%
+8.12
+6.56
+89.58%
+44.84%
+208,387
+789
+
+## Overview
+
+Moving up from #6 in the previous edition, 90% of applications were
+tested for some form of misconfiguration, with an average incidence rate of 4.51%, and over 208k occurrences of a Common Weakness Enumeration (CWE) in this risk category. With more shifts into highly configurable software, it's not surprising to see this category move up.
+Notable CWEs included are CWE-16 Configuration and CWE-611 Improper
+Restriction of XML External Entity Reference.
+
+## Description
+
+The application might be vulnerable if the application is:
+
+Missing appropriate security hardening across any part of the
+ application stack or improperly configured permissions on cloud
+ services.
+
+Unnecessary features are enabled or installed (e.g., unnecessary
+ ports, services, pages, accounts, or privileges).
+
+Default accounts and their passwords are still enabled and
+ unchanged.
+
+Error handling reveals stack traces or other overly informative
+ error messages to users.
+
+For upgraded systems, the latest security features are disabled or
+ not configured securely.
+
+The security settings in the application servers, application
+ frameworks (e.g., Struts, Spring, ASP.NET), libraries, databases,
+ etc., are not set to secure values.
+
+The server does not send security headers or directives, or they are
+ not set to secure values.
+
+The software is out of date or vulnerable (see A06:2021-Vulnerable
+ and Outdated Components).
+
+Without a concerted, repeatable application security configuration
+process, systems are at a higher risk.
+
+## How to Prevent
+
+Secure installation processes should be implemented, including:
+
+A repeatable hardening process makes it fast and easy to deploy
+ another environment that is appropriately locked down. Development,
+ QA, and production environments should all be configured
+ identically, with different credentials used in each environment.
+ This process should be automated to minimize the effort required to
+ set up a new secure environment.
+
+A minimal platform without any unnecessary features, components,
+ documentation, and samples. Remove or do not install unused features
+ and frameworks.
+
+A task to review and update the configurations appropriate to all
+ security notes, updates, and patches as part of the patch management
+ process (see A06:2021-Vulnerable
+ and Outdated Components). Review
+ cloud storage permissions (e.g., S3 bucket permissions).
+
+A segmented application architecture provides effective and secure
+ separation between components or tenants, with segmentation,
+ containerization, or cloud security groups (ACLs).
+
+Sending security directives to clients, e.g., Security Headers.
+
+An automated process to verify the effectiveness of the
+ configurations and settings in all environments.
+
+## Example Attack Scenarios
+
+Scenario #1: The application server comes with sample applications
+not removed from the production server. These sample applications have
+known security flaws attackers use to compromise the server. Suppose one
+of these applications is the admin console, and default accounts weren't
+changed. In that case, the attacker logs in with default passwords and
+takes over.
+
+Scenario #2: Directory listing is not disabled on the server. An
+attacker discovers they can simply list directories. The attacker finds
+and downloads the compiled Java classes, which they decompile and
+reverse engineer to view the code. The attacker then finds a severe
+access control flaw in the application.
+
+Scenario #3: The application server's configuration allows detailed
+error messages, e.g., stack traces, to be returned to users. This
+potentially exposes sensitive information or underlying flaws such as
+component versions that are known to be vulnerable.
+
+Scenario #4: A cloud service provider (CSP) has default sharing
+permissions open to the Internet by other CSP users. This allows
+sensitive data stored within cloud storage to be accessed.
+
+## References
+
+OWASP Testing Guide: Configuration
+ Management
+
+OWASP Testing Guide: Testing for Error Codes
+
+Application Security Verification Standard V14 Configuration
+
+NIST Guide to General Server
+ Hardening
+
+CIS Security Configuration
+ Guides/Benchmarks
+
+Amazon S3 Bucket Discovery and
+ Enumeration
+
+## List of Mapped CWEs
+
+CWE-2 7PK - Environment
+
+CWE-11 ASP.NET Misconfiguration: Creating Debug Binary
+
+CWE-13 ASP.NET Misconfiguration: Password in Configuration File
+
+CWE-15 External Control of System or Configuration Setting
+
+CWE-16 Configuration
+
+CWE-260 Password in Configuration File
+
+CWE-315 Cleartext Storage of Sensitive Information in a Cookie
+
+CWE-520 .NET Misconfiguration: Use of Impersonation
+
+CWE-526 Exposure of Sensitive Information Through Environmental Variables
+
+CWE-537 Java Runtime Error Message Containing Sensitive Information
+
+CWE-541 Inclusion of Sensitive Information in an Include File
+
+CWE-547 Use of Hard-coded, Security-relevant Constants
+
+CWE-611 Improper Restriction of XML External Entity Reference
+
+CWE-614 Sensitive Cookie in HTTPS Session Without 'Secure' Attribute
+
+CWE-756 Missing Custom Error Page
+
+CWE-776 Improper Restriction of Recursive Entity References in DTDs ('XML Entity Expansion')
+
+CWE-942 Permissive Cross-domain Policy with Untrusted Domains
+
+CWE-1004 Sensitive Cookie Without 'HttpOnly' Flag
+
+CWE-1032 OWASP Top Ten 2017 Category A6 - Security Misconfiguration
+
+CWE-1174 ASP.NET Misconfiguration: Improper Model Validation
+
+
+# 8 A07 Identification and Authentication Failures - OWASP Top 10:2021
+URL: https://owasp.org/Top10/2021/A07_2021-Identification_and_Authentication_Failures/
+
+# A07:2021 – Identification and Authentication Failures 
+
+## Factors
+
+CWEs Mapped
+Max Incidence Rate
+Avg Incidence Rate
+Avg Weighted Exploit
+Avg Weighted Impact
+Max Coverage
+Avg Coverage
+Total Occurrences
+Total CVEs
+
+22
+14.84%
+2.55%
+7.40
+6.50
+79.51%
+45.72%
+132,195
+3,897
+
+## Overview
+
+Previously known as Broken Authentication, this category slid down
+from the second position and now includes Common Weakness 
+Enumerations (CWEs) related to identification
+failures. Notable CWEs included are CWE-297: Improper Validation of
+Certificate with Host Mismatch, CWE-287: Improper Authentication, and
+CWE-384: Session Fixation.
+
+## Description
+
+Confirmation of the user's identity, authentication, and session
+management is critical to protect against authentication-related
+attacks. There may be authentication weaknesses if the application:
+
+Permits automated attacks such as credential stuffing, where the
+ attacker has a list of valid usernames and passwords.
+
+Permits brute force or other automated attacks.
+
+Permits default, weak, or well-known passwords, such as "Password1"
+ or "admin/admin".
+
+Uses weak or ineffective credential recovery and forgot-password
+ processes, such as "knowledge-based answers," which cannot be made
+ safe.
+
+Uses plain text, encrypted, or weakly hashed passwords data stores (see
+ A02:2021-Cryptographic Failures).
+
+Has missing or ineffective multi-factor authentication.
+
+Exposes session identifier in the URL.
+
+Reuse session identifier after successful login.
+
+Does not correctly invalidate Session IDs. User sessions or
+ authentication tokens (mainly single sign-on (SSO) tokens) aren't
+ properly invalidated during logout or a period of inactivity.
+
+## How to Prevent
+
+Where possible, implement multi-factor authentication to prevent
+ automated credential stuffing, brute force, and stolen credential
+ reuse attacks.
+
+Do not ship or deploy with any default credentials, particularly for
+ admin users.
+
+Implement weak password checks, such as testing new or changed
+ passwords against the top 10,000 worst passwords list.
+
+Align password length, complexity, and rotation policies with
+ National Institute of Standards and Technology (NIST)
+ 800-63b's guidelines in section 5.1.1 for Memorized Secrets or other
+ modern, evidence-based password policies.
+
+Ensure registration, credential recovery, and API pathways are
+ hardened against account enumeration attacks by using the same
+ messages for all outcomes.
+
+Limit or increasingly delay failed login attempts, but be careful not to create a denial of service scenario. Log all failures
+ and alert administrators when credential stuffing, brute force, or
+ other attacks are detected.
+
+Use a server-side, secure, built-in session manager that generates a
+ new random session ID with high entropy after login. Session identifier
+ should not be in the URL, be securely stored, and invalidated after
+ logout, idle, and absolute timeouts.
+
+## Example Attack Scenarios
+
+Scenario #1: Credential stuffing, the use of lists of known
+passwords, is a common attack. Suppose an application does not implement
+automated threat or credential stuffing protection. In that case, the
+application can be used as a password oracle to determine if the
+credentials are valid.
+
+Scenario #2: Most authentication attacks occur due to the continued
+use of passwords as a sole factor. Once considered best practices,
+password rotation and complexity requirements encourage users to use
+and reuse weak passwords. Organizations are recommended to stop these
+practices per NIST 800-63 and use multi-factor authentication.
+
+Scenario #3: Application session timeouts aren't set correctly. A
+user uses a public computer to access an application. Instead of
+selecting "logout," the user simply closes the browser tab and walks
+away. An attacker uses the same browser an hour later, and the user is
+still authenticated.
+
+## References
+
+OWASP Proactive Controls: Implement Digital Identity
+
+OWASP Application Security Verification Standard: V2 authentication
+
+OWASP Application Security Verification Standard: V3 Session Management
+
+OWASP Testing Guide: Identity, Authentication
+
+OWASP Cheat Sheet: Authentication
+
+OWASP Cheat Sheet: Credential Stuffing
+
+OWASP Cheat Sheet: Forgot Password
+
+OWASP Cheat Sheet: Session Management
+
+OWASP Automated Threats Handbook
+
+NIST 800-63b: 5.1.1 Memorized Secrets
+
+## List of Mapped CWEs
+
+CWE-255 Credentials Management Errors
+
+CWE-259 Use of Hard-coded Password
+
+CWE-287 Improper Authentication
+
+CWE-288 Authentication Bypass Using an Alternate Path or Channel
+
+CWE-290 Authentication Bypass by Spoofing
+
+CWE-294 Authentication Bypass by Capture-replay
+
+CWE-295 Improper Certificate Validation
+
+CWE-297 Improper Validation of Certificate with Host Mismatch
+
+CWE-300 Channel Accessible by Non-Endpoint
+
+CWE-302 Authentication Bypass by Assumed-Immutable Data
+
+CWE-304 Missing Critical Step in Authentication
+
+CWE-306 Missing Authentication for Critical Function
+
+CWE-307 Improper Restriction of Excessive Authentication Attempts
+
+CWE-346 Origin Validation Error
+
+CWE-384 Session Fixation
+
+CWE-521 Weak Password Requirements
+
+CWE-613 Insufficient Session Expiration
+
+CWE-620 Unverified Password Change
+
+CWE-640 Weak Password Recovery Mechanism for Forgotten Password
+
+CWE-798 Use of Hard-coded Credentials
+
+CWE-940 Improper Verification of Source of a Communication Channel
+
+CWE-1216 Lockout Mechanism Errors
+
+
+# 9 Authentication - OWASP Cheat Sheet Series
+URL: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+
+# Authentication Cheat Sheet¶
+
+## Introduction¶
+
+Authentication (AuthN) is the process of verifying that an individual, entity, or website is who or what it claims to be by determining the validity of one or more authenticators (like passwords, fingerprints, or security tokens) that are used to back up this claim.
+
+Digital Identity is the unique representation of a subject engaged in an online transaction. A digital identity is always unique in the context of a digital service but does not necessarily need to be traceable back to a specific real-life subject.
+
+Identity Proofing establishes that a subject is actually who they claim to be. This concept is related to KYC concepts and it aims to bind a digital identity with a real person.
+
+Session Management is a process by which a server maintains the state of an entity interacting with it. This is required for a server to remember how to react to subsequent requests throughout a transaction. Sessions are maintained on the server by a session identifier which can be passed back and forth between the client and server when transmitting and receiving requests. Sessions should be unique per user and computationally very difficult to predict. The Session Management Cheat Sheet contains further guidance on the best practices in this area.
+
+## Authentication General Guidelines¶
+
+### User IDs¶
+
+The primary function of a User ID is to uniquely identify a user within a system. Ideally, User IDs should be randomly generated to prevent the creation of predictable or sequential IDs, which could pose a security risk, especially in systems where User IDs might be exposed or inferred from external sources.
+
+### Usernames¶
+
+Usernames are easy-to-remember identifiers chosen by the user and used for identifying themselves when logging into a system or service. The terms User ID and username might be used interchangeably if the username chosen by the user also serves as their unique identifier within the system.
+
+Users should be permitted to use their email address as a username, provided the email is verified during sign-up. Additionally, they should have the option to choose a username other than an email address. For information on validating email addresses, please visit the input validation cheat sheet email discussion.
+
+### Authentication Solution and Sensitive Accounts¶
+
+Do NOT allow login with sensitive accounts (i.e. accounts that can be used internally within the solution such as to a backend / middleware / database) to any front-end user interface
+
+Do NOT use the same authentication solution (e.g. IDP / AD) used internally for unsecured access (e.g., public access / DMZ)
+
+### Implement Proper Password Strength Controls¶
+
+A key concern when using passwords for authentication is password strength. A "strong" password policy makes it difficult or even improbable for one to guess the password through either manual or automated means. The following characteristics define a strong password:
+
+Password Length
+Minimum length for passwords should be enforced by the application.
+If MFA is enabled passwords shorter than 8 characters are considered to be weak (NIST SP800-63B).
+
+If MFA is not enabled passwords shorter than 15 characters are considered to be weak (NIST SP800-63B).
+
+Maximum password length should be at least 64 characters to allow passphrases (NIST SP800-63B). Note that certain implementations of hashing algorithms may cause long password denial of service.
+
+Longer passphrases are effective because they raise the number of guesses an attacker's dictionary or wordlist has to cover, not because of a precise entropy value: NIST notes that "estimating entropy for user-chosen passwords is challenging" and recommends length and blocklist checks (see below) over composition or entropy math (NIST SP800-63B, Strength of Passwords). Entropy estimates rely on assumptions about the search space and should be treated as illustrative rather than as absolute measures of password strength.
+
+Attackers commonly use password guessing techniques that leverage common-password dictionaries and password lists, and may use previously compromised credentials in credential stuffing attacks. These behaviors are reflected in MITRE ATT&CK T1110 – Brute Force, including Password Guessing, Password Spraying, and Credential Stuffing. Screening passwords against blocklists helps prevent users from selecting passwords that are commonly used or already known to attackers, as recommended by NIST SP 800-63B – Passwords.
+
+Do not silently truncate passwords. The Password Storage Cheat Sheet provides further guidance on how to handle passwords that are longer than the maximum length.
+
+Allow usage of all characters including unicode and whitespace. There should be no password composition rules limiting the type of characters permitted. There should be no requirement for upper or lower case or numbers or special characters.
+
+Ensure credential rotation when a password leak occurs, at the time of compromise identification or when authenticator technology changes. Avoid requiring periodic password changes; instead, encourage users to pick strong passwords and enable Multifactor Authentication Cheat Sheet (MFA). According to NIST guidelines, verifiers should not mandate arbitrary password changes (e.g., periodically).
+
+Include a password strength meter to help users create a more complex password
+zxcvbn-ts library can be used for this purpose.
+
+Other language implementations of zxcvbn listed here; however check the age and maturity of each example before use.
+
+Block common and previously breached passwords
+Pwned Passwords is a service where passwords can be checked against previously breached passwords. Details on the API are here.
+
+Alternatively, you can download the Pwned Passwords database using this mechanism to host it yourself.
+
+Other top password lists are available but there is no guarantee as to how updated they are:
+Various password lists hosted by SecLists from Daniel Miessler.
+
+For more detailed information check¶
+
+ASVS v5.0 Password Security Requirements
+
+Passwords Evolved: Authentication Guidance for the Modern Era
+
+### Implement Secure Password Recovery Mechanism¶
+
+It is common for an application to have a mechanism that provides a means for a user to gain access to their account in the event they forget their password. Please see Forgot Password Cheat Sheet for details on this feature.
+
+### Store Passwords in a Secure Fashion¶
+
+It is critical for an application to store a password using the right cryptographic technique. Please see Password Storage Cheat Sheet for details on this feature.
+
+### Compare Password Hashes Using Safe Functions¶
+
+Where possible, the user-supplied password should be compared to the stored password hash using a secure password comparison function provided by the language or framework, such as the password_verify() function in PHP. Where this is not possible, ensure that the comparison function:
+
+Has a maximum input length, to protect against denial of service attacks with very long inputs.
+
+Explicitly sets the type of both variables, to protect against type confusion attacks such as Magic Hashes in PHP.
+
+Returns in constant time, to protect against timing attacks.
+
+### Change Password Feature¶
+
+When developing a change password feature, ensure to have:
+
+The user is authenticated with an active session.
+
+Current password verification. This is to ensure that it's the legitimate user who is changing the password. Consider this abuse case: a user logs in on a public computer and forgets to log out. Another person could then use that active session. If we don't verify the current password, this other person may be able to change the password.
+
+### Transmit Passwords Only Over TLS or Other Strong Transport¶
+
+See: Transport Layer Security Cheat Sheet
+
+The login page and all subsequent authenticated pages must be exclusively accessed over TLS or other strong transport. Failure to utilize TLS or other strong transport for the login page allows an attacker to modify the login form action, causing the user's credentials to be posted to an arbitrary location. Failure to utilize TLS or other strong transport for authenticated pages after login enables an attacker to view the unencrypted session ID and compromise the user's authenticated session.
+
+### Require Re-authentication for Sensitive Features¶
+
+In order to mitigate CSRF and session hijacking, it's important to require the current credentials for an account before updating sensitive account information such as the user's password or email address -- or before sensitive transactions, such as shipping a purchase to a new address. Without this countermeasure, an attacker may be able to execute sensitive transactions through a CSRF or XSS attack without needing to know the user's current credentials. Additionally, an attacker may get temporary physical access to a user's browser or steal their session ID to take over the user's session.
+
+### Re-authentication After Risk Events¶
+
+Overview:
+Re-authentication is critical when an account has experienced high-risk activity such as account recovery, password resets, or suspicious behavior patterns. This section outlines when and how to trigger re-authentication to protect users and prevent unauthorized access. For further details, see the Require Re-authentication for Sensitive Features section.
+
+When to Trigger Re-authentication¶
+
+Suspicious Account Activity
+ When unusual login patterns, IP address changes, or device enrollments occur
+
+Account Recovery
+ After users reset their passwords or change sensitive account details
+
+Critical Actions
+ For high-risk actions like changing payment details or adding new trusted devices
+
+Re-authentication Mechanisms¶
+
+Adaptive Authentication
+ Use risk-based authentication models that adapt to the user's behavior and context
+
+Multi-Factor Authentication (MFA)
+ Require an additional layer of verification for sensitive actions or events
+
+Bound Authenticators
+ Require an authenticator already bound to the account, such as the current password or a passkey. Do not substitute security questions, which are excluded by ASVS 6.4.2.
+
+Implementation Recommendations¶
+
+Minimize User Friction
+ Ensure that re-authentication does not disrupt the user experience unnecessarily
+
+Context-Aware Decisions
+ Make re-authentication decisions based on context (e.g., geolocation, device type, prior patterns)
+
+Secure Session Management
+ Invalidate sessions after re-authentication and rotate tokens—see the OWASP Session Management Cheat Sheet
+
+### Consider Strong Transaction Authentication¶
+
+Some applications should use a second factor to check whether a user may perform sensitive operations. For more information, see the Transaction Authorization Cheat Sheet.
+
+TLS Client Authentication¶
+
+TLS Client Authentication, also known as two-way TLS authentication, consists of both browser and server sending their respective TLS certificates during the TLS handshake process. Just as you can validate the authenticity of a server by using the certificate and asking a verifiably-valid Certificate Authority (CA) if the certificate is valid, the server can authenticate the user by receiving a certificate from the client and validating against a third-party CA or its own CA. To do this, the server must provide the user with a certificate generated specifically for him, assigning values to the subject so that these can be used to determine what user the certificate should validate. The user installs the certificate on a browser and now uses it for the website.
+
+This approach is appropriate when:
+
+It is acceptable (or even preferred) that the user has access to the website only from a single computer/browser.
+
+The user is not easily scared by the process of installing TLS certificates on their browser, or there will be someone, probably from IT support, who will do this for the user.
+
+The website requires an extra step of security.
+
+It is also a good thing to use when the website is for an intranet of a company or organization.
+
+It is generally not a good idea to use this method for widely and publicly available websites that will have an average user. For example, it wouldn't be a good idea to implement this for a website like Facebook. While this technique can prevent the user from having to type a password (thus protecting against an average keylogger from stealing it), it is still considered a good idea to consider using both a password and TLS client authentication combined.
+
+Additionally, if the client is behind an enterprise proxy that performs SSL/TLS decryption, this will break certificate authentication unless the site is allowed on the proxy.
+
+For more information, see: Client-authenticated TLS handshake
+
+### Authentication and Error Messages¶
+
+Incorrectly implemented error messages in the case of authentication functionality can be used for the purposes of user ID and password enumeration. An application should respond (both HTTP and HTML) in a generic manner.
+
+Authentication Responses¶
+
+Using any of the authentication mechanisms (login, password reset, or password recovery), an application must respond with a generic error message regardless of whether:
+
+The user ID or password was incorrect.
+
+The account does not exist.
+
+The account is locked or disabled.
+
+The account registration feature should also be taken into consideration, and the same approach of a generic error message can be applied regarding the case in which the user exists.
+
+The objective is to prevent the creation of a discrepancy factor, allowing an attacker to mount a user enumeration action against the application.
+
+It is interesting to note that the business logic itself can bring a discrepancy factor related to the processing time taken. Indeed, depending on the implementation, the processing time can be significantly different according to the case (success vs failure) allowing an attacker to mount a time-based attack (delta of some seconds for example).
+
+Example using pseudo-code for a login feature:
+
+First implementation using the "quick exit" approach
+
+IF USER_EXISTS(username) THEN
+ password_hash=HASH(password)
+ IS_VALID=LOOKUP_CREDENTIALS_IN_STORE(username, password_hash)
+ IF NOT IS_VALID THEN
+ RETURN Error("Invalid Username or Password!")
+ ENDIF
+ELSE
+ RETURN Error("Invalid Username or Password!")
+ENDIF
+
+It can be clearly seen that if the user doesn't exist, the application will directly throw an error. Otherwise, when the user exists and the password doesn't, it is apparent that there will be more processing before the application errors out. In return, the response time will be different for the same error, allowing the attacker to differentiate between a wrong username and a wrong password.
+
+Second implementation without relying on the "quick exit" approach:
+
+password_hash=HASH(password)
+IS_VALID=LOOKUP_CREDENTIALS_IN_STORE(username, password_hash)
+IF NOT IS_VALID THEN
+ RETURN Error("Invalid Username or Password!")
+ENDIF
+
+This code will go through the same process no matter what the user or the password is, allowing the application to return in approximately the same response time.
+
+The problem with returning a generic error message for the user is a User Experience (UX) matter. A legitimate user might feel confused with the generic messages, thus making it hard for them to use the application, and might after several retries, leave the application because of its complexity. The decision to return a generic error message can be determined based on the criticality of the application and its data. For example, for critical applications, the team can decide that under the failure scenario, a user will always be redirected to the support page and a generic error message will be returned.
+
+Regarding the user enumeration itself, protection against brute-force attacks is also effective because it prevents an attacker from applying the enumeration at scale. Usage of CAPTCHA can be applied to a feature for which a generic error message cannot be returned because the user experience must be preserved.
+
+Incorrect and correct response examples¶
+
+Login¶
+
+Incorrect response examples:
+
+"Login for User foo: invalid password."
+
+"Login failed, invalid user ID."
+
+"Login failed; account disabled."
+
+"Login failed; this user is not active."
+
+Correct response example:
+
+"Login failed; Invalid user ID or password."
+
+Password recovery¶
+
+Incorrect response examples:
+
+"We just sent you a password reset link."
+
+"This email address doesn't exist in our database."
+
+Correct response example:
+
+"If that email address is in our database, we will send you an email to reset your password."
+
+Account creation¶
+
+Incorrect response examples:
+
+"This user ID is already in use."
+
+"Welcome! You have signed up successfully."
+
+Correct response example:
+
+"A link to activate your account has been emailed to the address provided."
+
+Error Codes and URLs¶
+
+The application may return a different HTTP Error code depending on the authentication attempt response. It may respond with a 200 for a positive result and a 403 for a negative result. Even though a generic error page is shown to a user, the HTTP response code may differ which can leak information about whether the account is valid or not.
+
+Error disclosure can also be used as a discrepancy factor, consult the error handling cheat sheet regarding the global handling of different errors in an application.
+
+### Protect Against Automated Attacks¶
+
+There are a number of different types of automated attacks that attackers can use to try and compromise user accounts. The most common types are listed below:
+
+Attack Type
+Description
+
+Brute Force
+Testing multiple passwords from a dictionary or other source against a single account.
+
+Credential Stuffing
+Testing username/password pairs obtained from the breach of another site.
+
+Password Spraying
+Testing a single weak password against a large number of different accounts.
+
+Different protection mechanisms can be implemented to protect against these attacks. In many cases, these defenses do not provide complete protection, but when a number of them are implemented in a defense-in-depth approach, a reasonable level of protection can be achieved.
+
+The following sections will focus primarily on preventing brute-force attacks, although these controls can also be effective against other types of attacks. For further guidance on defending against credential stuffing and password spraying, see the Credential Stuffing Cheat Sheet.
+
+Multi-Factor Authentication¶
+
+Multi-factor authentication (MFA) is by far the best defense against the majority of password-related attacks, including brute-force attacks, with analysis by Microsoft suggesting that it would have stopped 99.9% of account compromises. As such, it should be implemented wherever possible; however, depending on the audience of the application, it may not be practical or feasible to enforce the use of MFA.
+
+The Multifactor Authentication Cheat Sheet contains further guidance on implementing MFA.
+
+Login Throttling¶
+
+Login Throttling is a security mechanism used to prevent an attacker from making too many attempts at guessing a password through normal interactive means, it includes the following controls:
+
+Maximum number of attempts.
+
+Account Lockout¶
+
+The most common protection against these attacks is to implement account lockout, which prevents any more login attempts for a period after a certain number of failed logins.
+
+The counter of failed logins should be associated with the account itself, rather than the source IP address, in order to prevent an attacker from making login attempts from a large number of different IP addresses. There are a number of different factors that should be considered when implementing an account lockout policy in order to find a balance between security and usability:
+
+The number of failed attempts before the account is locked out (lockout threshold).
+
+The time period that these attempts must occur within (observation window).
+
+How long the account is locked out for (lockout duration).
+
+Rather than implementing a fixed lockout duration (e.g., ten minutes), some applications use an exponential lockout, where the lockout duration starts as a very short period (e.g., one second), but doubles after each failed login attempt.
+
+Amount of time to delay after each account lockout (max 2-3, after that permanent account lockout).
+
+When designing an account lockout system, care must be taken to prevent it from being used to cause a denial of service by locking out other users' accounts. One way this could be performed is to allow the use of the forgotten password functionality to log in, even if the account is locked out.
+
+CAPTCHA¶
+
+The use of an effective CAPTCHA can help to prevent automated login attempts against accounts. However, many CAPTCHA implementations have weaknesses that allow them to be solved using automated techniques or can be outsourced to services that can solve them. As such, the use of CAPTCHA should be viewed as a defense-in-depth control to make brute-force attacks more time-consuming and expensive, rather than as a preventative.
+
+It may be more user-friendly to only require a CAPTCHA be solved after a small number of failed login attempts, rather than requiring it from the very first login.
+
+Security Questions and Memorable Words¶
+
+Do not use security questions for authentication or re-authentication; ASVS 6.4.2 excludes knowledge-based authentication. When verifying a password or memorable word, request and verify the full secret rather than selected characters, as required by NIST SP 800-63B-4. See the Choosing and Using Security Questions Cheat Sheet for guidance limited to legacy systems.
+
+## Logging and Monitoring¶
+
+Enable logging and monitoring of authentication functions to detect attacks/failures on a real-time basis
+
+Ensure that all failures are logged and reviewed
+
+Ensure that all password failures are logged and reviewed
+
+Ensure that all account lockouts are logged and reviewed
+
+## Use of authentication protocols that require no password¶
+
+While authentication through a combination of username, password, and multi-factor authentication is considered generally secure, there are use cases where it isn't considered the best option or even safe. Examples of this are third-party applications that desire to connect to the web application, either from a mobile device, another website, desktop, or other situations. When this happens, it is NOT considered safe to allow the third-party application to store the user/password combo, since then it extends the attack surface into their hands, where it isn't in your control. For this and other use cases, there are several authentication protocols that can protect you from exposing your users' data to attackers.
+
+### OAuth 2.0 and 2.1¶
+
+OAuth is an authorization framework for delegated access to APIs. See also: OAuth 2.0 Cheat Sheet.
+
+Note: OAuth 2.1 is an active IETF Working Group draft that consolidates OAuth 2.0 and widely adopted best practices and is intended to replace RFC 6749/6750; guidance in this cheat sheet applies to both OAuth 2.0 and OAuth 2.1. Because Internet-Drafts are revisioned, use the unversioned OAuth 2.1 Datatracker page for the current draft. See also oauth.net/2.1.
+
+### OpenID Connect (OIDC)¶
+
+OpenID Connect 1.0 (OIDC) is an identity layer on top of OAuth. It defines how a client (relying party) verifies the end user's identity using an ID Token (a signed JWT) and how to obtain user claims in an interoperable way. Use OIDC for authentication/SSO; use OAuth for authorization to APIs.
+
+OIDC implementation guidance¶
+
+Validate ID Tokens on the relying party: issuer (iss), audience (aud), signature (per provider JWKs), expiration (exp).
+
+Prefer well-maintained libraries/SDKs and provider discovery/JWKS endpoints.
+
+Use the UserInfo endpoint when additional claims beyond the ID Token are required.
+
+Avoid confusion: OpenID 2.0 ("OpenID") was a separate, legacy authentication protocol that has been superseded by OpenID Connect and is considered obsolete. New systems should not implement OpenID 2.0. References: OpenID Foundation — obsolete OpenID 2.0 libraries, OpenID 2.0 → OIDC migration
+
+Secure Federated Account Linking¶
+
+When linking an OIDC identity to an existing application account:
+
+Identify the federated identity using the combination of iss (issuer) and sub (subject), not sub alone. See OIDC claim stability and uniqueness.
+
+Do not automatically link accounts solely because their email, preferred_username, or other profile attributes match. These claims are not guaranteed to be unique or stable, as explained in OIDC Core Section 5.7.
+
+Require an authenticated session with the existing application account before adding or removing linked identities, as described in NIST SP 800-63C-4, Section 3.8.1. Apply the guidance in Require Re-authentication for Sensitive Features before changing account links.
+
+Authenticate the identity being added and validate the resulting ID Token before saving the link. Bind the authentication response to the user's linking session using the protections described in the OAuth 2.0 Cheat Sheet.
+
+After unlinking, disallow access to the application account through the removed identity. See NIST SP 800-63C-4, Section 3.8.1.
+
+Notify the user when an identity is added, or when an identity is removed without terminating the application account, as described in NIST SP 800-63C-4, Section 3.8.
+
+### SAML¶
+
+Security Assertion Markup Language (SAML) is often considered to compete with OpenId. The most recommended version is 2.0 since it is very feature-complete and provides strong security. Like OpenId, SAML uses identity providers, but unlike OpenId, it is XML-based and provides more flexibility. SAML is based on browser redirects which send XML data. Furthermore, SAML isn't only initiated by a service provider; it can also be initiated from the identity provider. This allows the user to navigate through different portals while still being authenticated without having to do anything, making the process transparent.
+
+While OpenId has taken most of the consumer market, SAML is often the choice for enterprise applications because there are few OpenId identity providers which are considered enterprise-class (meaning that the way they validate the user identity doesn't have high standards required for enterprise identity). It is more common to see SAML being used inside of intranet websites, sometimes even using a server from the intranet as the identity provider.
+
+In the past few years, applications like SAP ERP and SharePoint (SharePoint by using Active Directory Federation Services 2.0) have decided to use SAML 2.0 authentication as an often preferred method for single sign-on implementations whenever enterprise federation is required for web services and web applications.
+
+See also: SAML Security Cheat Sheet
+
+### FIDO¶
+
+The Fast Identity Online (FIDO) Alliance has created two protocols to facilitate online authentication: the Universal Authentication Framework (UAF) protocol and the Universal Second Factor (U2F) protocol. While UAF focuses on passwordless authentication, U2F allows the addition of a second factor to existing password-based authentication. Both protocols are based on a public key cryptography challenge-response model.
+
+UAF takes advantage of existing security technologies present on devices for authentication including fingerprint sensors, cameras (face biometrics), microphones (voice biometrics), Trusted Execution Environments (TEEs), Secure Elements (SEs), and others. The protocol is designed to plug these device capabilities into a common authentication framework. UAF works with both native applications and web applications.
+
+U2F augments password-based authentication using a hardware token (typically USB) that stores cryptographic authentication keys and uses them for signing. The user can use the same token as a second factor for multiple applications. U2F works with web applications. It provides protection against phishing by using the URL of the website to look up the stored authentication key.
+
+FIDO2: FIDO2 combines WebAuthn with the Client-to-Authenticator Protocols (CTAP). U2F is now named CTAP1; UAF is a separate protocol. WebAuthn credentials form the foundation of modern Passkeys technology. Passkeys enable users to securely log in using local user verification (such as biometrics or device PINs), often with credential synchronization across devices.
+
+Hardware-backed Key Storage¶
+
+For many authenticators, including common platform passkeys, the private key is generated and stored by the operating system's secure key manager. Depending on the platform and authenticator, keys may be protected using hardware-backed components such as the Trusted Platform Module (TPM) on Windows, Secure Enclave on Apple devices, or the Android Keystore/StrongBox on Android, or by other software-based mechanisms.
+
+In typical implementations, the private key is intended to be non-exportable and bound to the authenticator, and the platform security module signs a server challenge using this key. However, some authenticators support credential synchronization or backup that may involve export or server-side storage, and not all implementations are hardware-backed. Relying parties should not assume that keys are hardware-backed and non-exportable unless this is verified (for example, via authenticator properties or attestation).
+
+## Password Managers¶
+
+Password managers are programs, browser plugins, or web services that automate the management of a large quantity of different credentials. Most password managers have functionality to allow users to easily use them on websites, either:
+(a) by pasting the passwords into the login form
+-- or --
+(b) by simulating the user typing them in.
+
+Web applications should not make the job of password managers more difficult than necessary by observing the following recommendations:
+
+Use standard HTML forms for username and password input with appropriate type attributes.
+
+Avoid plugin-based login pages (such as Flash or Silverlight).
+
+Implement a reasonable maximum password length, at least 64 characters, as discussed in the Implement Proper Password Strength Controls section.
+
+Allow any printable characters to be used in passwords.
+
+Allow users to paste into the username, password, and MFA fields.
+
+Allow users to navigate between the username and password field with a single press of the Tab key.
+
+## Changing A User's Registered Email Address¶
+
+User email addresses often change. The following process is recommended to handle such situations in a system:
+
+Note: The process is less stringent with Multifactor Authentication, as proof-of-identity is stronger than relying solely on a password.
+
+### Recommended Process If the User HAS Multifactor Authentication Enabled¶
+
+Confirm the validity of the user's authentication cookie/token. If not valid, display a login screen.
+
+Describe the process for changing the registered email address to the user.
+
+Ask the user to submit a proposed new email address, ensuring it complies with system rules.
+
+Request the use of Multifactor Authentication for identity verification.
+
+Store the proposed new email address as a pending change.
+
+Create and store two time-limited nonces for (a) system administrators' notification, and (b) user confirmation.
+
+Send two email messages with links that include those nonces:
+
+A notification-only email message to the current address, alerting the user to the impending change and providing a link to report unexpected activity.
+
+A confirmation-required email message to the proposed new address, instructing the user to confirm the change and providing a link for unexpected situations.
+
+Handle responses from the links accordingly.
+
+### Recommended Process If the User DOES NOT HAVE Multifactor Authentication Enabled¶
+
+Confirm the validity of the user's authentication cookie/token. If not valid, display a login screen.
+
+Describe the process for changing the registered email address to the user.
+
+Ask the user to submit a proposed new email address, ensuring it complies with system rules.
+
+Request the user's current password for identity verification.
+
+Store the proposed new email address as a pending change.
+
+Create and store three time-limited nonces for system administrators' notification, user confirmation, and an additional step for password reliance.
+
+Send two email messages with links to those nonces:
+
+A confirmation-required email message to the current address, instructing the user to confirm the change and providing a link for an unexpected situation.
+
+A separate confirmation-required email message to the proposed new address, instructing the user to confirm the change and providing a link for unexpected situations.
+
+Handle responses from the links accordingly.
+
+### Notes on the Above Processes¶
+
+It's worth noting that Google adopts a different approach with accounts secured only by a password -- where the current email address receives a notification-only email. This method carries risks and requires user vigilance.
+
+Regular social engineering training is crucial. System administrators and help desk staff should be trained to follow the prescribed process and recognize and respond to social engineering attacks. Refer to CISA's "Avoiding Social Engineering and Phishing Attacks" for guidance.
+
+## Adaptive or Risk Based Authentication¶
+
+A feature of more advanced applications is the ability to require different authentication stages depending on various environmental and contextual attributes (including but not limited to, the sensitivity of the data for which access is being requested, time of day, user location, IP address, or device fingerprint).
+
+For example, an application may require MFA for the first login from a particular device but not for subsequent logins from that device. Alternatively, a single sign-on solution may authenticate the user and allow them to remain logged in for a day but require a reauthentication if they try to access their profile page.
+
+Use device fingerprints, IP addresses, and remembered-device cookies as risk signals, not as substitutes for authentication. NIST session guidance distinguishes an authenticated session secret from device and browser characteristics used for monitoring. Require authentication or a valid authenticated session before exposing private account data. For example, a banking application may allow balance viewing within an authenticated session and require stronger or fresher authentication for transaction details or money movement.
+
+Questions that should be considered when implementing a mechanism like this include:
+
+Are the policies being put in place in line with any corporate policies and especially any regulatory policy?
+
+Which user‑ or device‑attributes (IP, geolocation, device fingerprint, time‑of‑day, behavioral biometrics, etc.) will we monitor at session start?
+
+Which of those signals need to be refreshed during an active session, and at what cadence?
+
+How will we ensure each signal’s accuracy and handle missing or low‑confidence data?
+
+What scoring model (weights, thresholds, ML, rule‑based, hybrid) will convert raw signals into a risk tier?
+
+Where will the model run (edge, API gateway, central service), and what is our latency budget?
+
+What action maps to each risk tier (allow, CAPTCHA, step‑up MFA, block, revoke session)?
+
+What user‑facing messages and error codes will accompany each action?
+
+At which exact code or platform layers will we invoke the risk engine (login controller, middleware, API gateway, service mesh)?
+
+How do we propagate decisions consistently across web, mobile, and API clients?
+
+How do we mutate, extend, or revoke tokens/cookies when a mid‑session risk check escalates?
+
+How do we synchronize state across multiple concurrent devices or browser tabs?
+
+What monitoring and alerting will be in place for potentially suspicious activity, including how the user is notified.
+
+## References¶
+
+NIST SP 800-63B-4: Password Verifiers
+
+OWASP Application Security Verification Standard (ASVS): V6 Authentication
+
+OpenID Connect Core 1.0: ID Token Validation
+
+
+# 10 Cross-Site Request Forgery Prevention - OWASP Cheat Sheet Series
+URL: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+
+# Cross-Site Request Forgery Prevention Cheat Sheet¶
+
+## Introduction¶
+
+A Cross-Site Request Forgery (CSRF) attack occurs when a malicious web site, email, blog, instant message, or program tricks an authenticated user's web browser into performing an unwanted action on a trusted site. If a target user is authenticated to the site, unprotected target sites cannot distinguish between legitimate authorized requests and forged authenticated requests.
+
+Since browser requests automatically include all cookies including session cookies, this attack works unless proper authorization is used, which means that the target site's challenge-response mechanism does not verify the identity and authority of the requester. In effect, CSRF attacks make a target system perform attacker-specified functions via the victim's browser without the victim's knowledge (normally until after the unauthorized actions have been committed).
+
+However, successful CSRF attacks can only exploit the capabilities exposed by the vulnerable application and the user's privileges. Depending on the user's credentials, the attacker can transfer funds, change a password, make an unauthorized purchase, elevate privileges for a target account, or take any action that the user is permitted to do.
+
+In short, the following principles should be followed to defend against CSRF:
+
+IMPORTANT: Remember that Cross-Site Scripting (XSS) can defeat all CSRF mitigation techniques! While Cross-Site Scripting (XSS) vulnerabilities can bypass CSRF protections, CSRF tokens are still essential for web applications that rely on cookies for authentication. Consider the client and authentication method to determine the best approach for CSRF protection in your application.
+
+See the OWASP XSS Prevention Cheat Sheet for detailed guidance on how to prevent XSS flaws.
+
+First, check if your framework has built-in CSRF protection and use it
+
+If the framework does not have built-in CSRF protection, add CSRF tokens to all state-changing requests (requests that cause actions on the site) and validate them on the backend.
+
+If your software targets only modern browsers, you may rely on Fetch Metadata headers together with the fallback options described below to block cross-site state-changing requests.
+
+Stateful software should use the synchronizer token pattern
+
+Stateless software should use double submit cookies
+
+If an API-driven site can't use <form> tags, consider using custom request headers
+
+Implement at least one mitigation from Defense in Depth Mitigations section
+
+SameSite Cookie Attribute can be used for session cookies but be careful to NOT set a cookie specifically for a domain. This action introduces a security vulnerability because all subdomains of that domain will share the cookie, and this is particularly an issue if a subdomain has a CNAME to domains not in your control.
+
+Consider implementing user interaction based protection for highly sensitive operations
+
+Consider verifying the origin with standard headers
+
+Do not use GET requests for state changing operations.
+
+If for any reason you do it, protect those resources against CSRF
+
+### Built-In Or Existing CSRF Implementations¶
+
+Before building a custom token or Fetch-Metadata implementation, check whether your framework or platform already provides CSRF protection you can use. Built-in defenses are generally preferable because they’re maintained by the framework authors and reduce the risk of subtle implementation mistakes. For example:
+
+.NET can use built-in protection to add tokens to CSRF vulnerable resources. If you choose to use this protection, .NET makes you responsible for proper configuration (such as key management and token management).
+
+Starting from 1.25, Go developers can rely on the built-in CrossOriginProtection type. It implements a Fetch-Metadata-based CSRF defense (including validation of Sec-Fetch-Site and related headers) directly in the standard library.
+
+## Token-Based Mitigation¶
+
+The synchronizer token pattern is one of the most popular and recommended methods to mitigate CSRF.
+
+### Synchronizer Token Pattern¶
+
+CSRF tokens should be generated on the server-side and they should be generated only once per user session or each request. Because the time range for an attacker to exploit the stolen tokens is minimal for per-request tokens, they are more secure than per-session tokens. However, using per-request tokens may result in usability concerns.
+
+For example, the "Back" button browser capability can be hindered by a per-request token as the previous page may contain a token that is no longer valid. In this case, interaction with a previous page will result in a CSRF false positive security event on the server-side. If per-session token implementations occur after the initial generation of a token, the value is stored in the session and is used for each subsequent request until the session expires.
+
+When a client issues a request, the server-side component must verify the existence and validity of the token in that request and compare it to the token found in the user session. The request should be rejected if that token was not found within the request or the value provided does not match the value within the user session. Additional actions such as logging the event as a potential CSRF attack in progress should also be considered.
+
+CSRF tokens should be:
+
+Unique per user session.
+
+Secret
+
+Unpredictable (large random value generated by a secure method).
+
+CSRF tokens prevent CSRF because without a CSRF token, an attacker cannot create valid requests to the backend server.
+
+Transmitting CSRF Tokens in Synchronized Patterns¶
+
+The CSRF token can be transmitted to the client as part of a response payload, such as a HTML or JSON response, then it can be transmitted back to the server as a hidden field on a form submission or via an AJAX request as a custom header value or part of a JSON payload. A CSRF token should not be transmitted in a cookie for synchronized patterns. A CSRF token must not be leaked in the server logs or in the URL. GET requests can potentially leak CSRF tokens at several locations, such as the browser history, log files, network utilities that log the first line of a HTTP request, and Referer headers if the protected site links to an external site.
+
+For example:
+
+<form action="/transfer.do" method="post">
+<input type="hidden" name="CSRFToken" value="OWY4NmQwODE4ODRjN2Q2NTlhMmZlYWEwYzU1YWQwMTVhM2JmNGYxYjJiMGI4MjJjZDE1ZDZMGYwMGEwOA==">
+[...]
+</form>
+
+Since requests with custom headers are automatically subject to the same-origin policy, it is more secure to insert the CSRF token in a custom HTTP request header via JavaScript than adding a CSRF token in the hidden field form parameter.
+
+### ALTERNATIVE: Using A Double-Submit Cookie Pattern¶
+
+If maintaining the state for CSRF token on the server is problematic, you can use an alternative technique known as the Double Submit Cookie pattern. This technique is easy to implement and is stateless. There are different ways to implement this technique, where the naive pattern is the most commonly used variation.
+
+Signed Double-Submit Cookie (RECOMMENDED)¶
+
+The most secure implementation of the Double Submit Cookie pattern is the Signed Double-Submit Cookie, which explicitly ties tokens to the user's authenticated session (e.g., session ID). Simply signing tokens without session binding provides minimal protection and remains vulnerable to cookie injection attacks. Always bind the CSRF token explicitly to session-specific data.
+
+If the token contains sensitive information (like session IDs or claims), always use Hash-based Message Authentication (HMAC) with a server-side secret key. This prevents token forgery while ensuring integrity. HMAC is preferred over simple hashing in all cases as it protects against various cryptographic attacks. For scenarios requiring confidentiality of token contents, use authenticated encryption instead.
+
+Employing HMAC CSRF Tokens¶
+
+To generate HMAC CSRF tokens (with a session-dependent user value), the system must have:
+
+A session-dependent value that changes with each login session. This value should only be valid for the entirety of the users authenticated session. Avoid using static values like the user's email or ID, as they are not secure (1 | 2 | 3). It's worth noting that updating the CSRF token too frequently, such as for each request, is a misconception that assumes it adds substantial security while actually harming the user experience (1). For example, you could choose one, or a combination, of the following session-dependent values:
+The server-side session ID (e.g. PHP or ASP.NET). This value should never leave the server or be in plain text in the CSRF Token.
+
+A random value (e.g. UUID) within a JWT that changes every time a JWT is created.
+
+A secret cryptographic key Not to be confused with the random value from the naive implementation. This value is used to generate the HMAC hash. Ideally, store this key as discussed in the Cryptographic Storage page.
+
+A random value for anti-collision purposes. Generate a random value (preferably cryptographically random) to ensure that consecutive calls within the same second do not produce the same hash (1).
+
+Should Timestamps be Included in CSRF Tokens for Expiration?
+
+It's a common misconception to include timestamps as a value to specify the CSRF token expiration time. A CSRF Token is not an access token. They are used to verify the authenticity of requests throughout a session, using session information. A new session should generate a new token (1).
+
+HMAC CSRF Token Generation and Validation¶
+
+Compute HMAC-SHA-256 over an unambiguous encoding of the session-dependent value and random value described above, such as length-prefixed fields. Include the HMAC and random value in the token, and set the token cookie with the Secure attribute.
+
+For each protected request, read the token from a submitted header or form field, never from the cookie alone. Reject requests with missing tokens or tokens with an invalid component count, encoding, or length. Recompute the HMAC using the same encoding, the current session-dependent value, and the random value from the submitted token. Compare the submitted and expected HMACs in the same representation using a constant-time comparison function, and reject mismatches.
+
+### Naive Double-Submit Cookie Pattern (DISCOURAGED)¶
+
+[!WARNING]
+The Naive Double-Submit Cookie pattern is bypassable by an attacker who can write cookies on the target domain (e.g., via a vulnerable sibling subdomain, DNS takeover, or plaintext-HTTP cookie injection on a non-__Host- cookie). For new code, use the Signed Double-Submit Cookie pattern above. The naive pattern is documented for reference only.
+
+The Naive Double-Submit Cookie method is a scalable and easy-to-implement technique which uses a cryptographically strong random value as a cookie and as a request parameter (even before user authentication). Then the server verifies if the cookie value and request value match.
+
+The site must require that every transaction request from the user includes this random value as a custom request header or form parameter ONLY. Cookie validation is INSECURE.
+
+Why? Browsers auto-send cookies on cross-site requests. Attackers can trigger this automatically. Security requires explicit client submission (header/param) proving user intent.
+
+If the value matches at server side, the server accepts it as a legitimate request and if they don't, it rejects the request.
+
+Since an attacker is unable to access the cookie value during a cross-site request, they cannot include a matching value in the hidden form value or as a request parameter/header.
+
+Though the Naive Double-Submit Cookie method is simple and scalable, it remains vulnerable to cookie injection attacks, especially when attackers control subdomains or network environments allowing them to plant or overwrite cookies. For instance, an attacker-controlled subdomain (e.g., via DNS takeover) could inject a matching cookie and thus forge a valid request token. This resource details these vulnerabilities. Therefore, always prefer the Signed Double-Submit Cookie pattern with session-bound HMAC tokens to mitigate these threats.
+
+## Fetch Metadata headers¶
+
+Fetch Metadata request headers provide extra information about the context from which an HTTP request was made. Servers can use these headers — most importantly Sec-Fetch-Site — as a lightweight and reliable method to block obvious cross-site requests. See the Fetch Metadata specification for details.
+
+Because some legacy browsers do not send Sec-Fetch-* headers, a fallback to standard origin verification headers is a mandatory requirement for any Fetch Metadata implementation. Sec-Fetch-* is supported in all major browsers since March 2023.
+
+The Fetch Metadata request headers are:
+
+Sec-Fetch-Site — the primary signal for CSRF protection. It indicates the relationship between the request initiator’s origin and its target's origin: same-origin, same-site, cross-site, or none.
+
+Sec-Fetch-Mode, Sec-Fetch-Dest, Sec-Fetch-User — additional headers that provide context about the request (such as the request mode, destination type, or whether it was triggered by a user navigation). More details are available in the MDN documentation.
+
+If any of the headers above contain values not listed in the specification, in order to support forward-compatibility, servers should ignore those headers.
+
+### Ease of use¶
+
+Unlike synchronizer tokens or double-submit patterns — which require additional client/server coordination and are difficult to implement correctly — Fetch Metadata checks are much more straightforward. They typically require only a small amount of server-side logic (inspect Sec-Fetch-Site, optionally refine with Sec-Fetch-Mode/Sec-Fetch-Dest) and no client changes. That simplicity reduces complexity, making the approach attractive for many applications.
+
+### Browser compatibility¶
+
+Fetch Metadata request headers are supported in all modern browsers on both desktop and mobile (Chrome, Edge, Firefox, Safari 16.4+, and even in webviews on both iOS and Android), with over 98% global coverage. For compatibility detail, see the browser support table.
+
+For the rare cases of outdated or embedded browsers that lack Sec-Fetch-* support, a fallback to standard origin verification should provide the required coverage. If this is acceptable for your project, consider prompting users to update their browsers, as they are running on outdated and potentially insecure versions.
+
+### How to treat Fetch Metadata headers on the server-side¶
+
+Sec-Fetch-Site is the most useful Fetch Metadata header for blocking CSRF-like cross-origin requests and should be the primary signal in a Fetch-Metadata-based policy. Use other Fetch Metadata headers (Sec-Fetch-Mode, Sec-Fetch-Dest, Sec-Fetch-User) to further refine or tailor policies to your application's needs (for example, allowing top-level navigation requests or permitting specific Dest values for resource endpoints).
+Policy (high level)
+
+If Sec-Fetch-Site is present
+
+1.1. Treat cross-site as untrusted for state-changing actions. By default, reject non-safe methods (POST / PUT / PATCH / DELETE) when Sec-Fetch-Site: cross-site.
+
+const SAFE_METHODS = new Set(['GET','HEAD','OPTIONS']);
+const site = req.get('Sec-Fetch-Site'); // e.g. 'cross-site','same-site','same-origin','none'
+
+if (site === 'cross-site' && !SAFE_METHODS.has(req.method)) {
+ return false; // forbid this request
+}
+
+1.2 If your application relies on safe HTTP methods (GET, HEAD, or OPTIONS) for state‑changing actions, you should explicitly reflect that in your policy – e.g., by requiring a Fetch‑Metadata header review for requests to those endpoints. This can be enforced with a policy rule like:
+
+const SAFE_METHODS = new Set(['GET','HEAD','OPTIONS']);
+const SENSITIVE_ENDPOINTS = new Set([
+ '/user/profile',
+ '/account/details',
+]);
+
+const site = req.get('Sec-Fetch-Site');
+const path = req.path;
+
+// Block if cross-site + unsafe method OR cross-site + sensitive endpoint
+if (site === 'cross-site' && (!SAFE_METHODS.has(req.method) || SENSITIVE_ENDPOINTS.has(path))) {
+ return false; // forbid this request
+}
+
+1.3. Allow same-origin. Treat same-site as allowed only if your threat model trusts sibling subdomains; otherwise handle same-site conservatively (for example, require additional validation).
+
+const trustSameSite = false; // set true only if you trust sibling subdomains
+
+if (site === 'same-origin') {
+ return true;
+} else if (site === 'same-site') {
+ // handle same-site separately so the subcondition is clearly scoped to same-site
+ if (!trustSameSite && !SAFE_METHODS.has(req.method)) {
+ return false; // treat same-site as untrusted for state-changing methods
+ }
+ return true;
+}
+
+1.4. Allow none for user-driven top-level navigations (bookmarks, typed URLs, explicit form submits) where appropriate.
+
+If Sec-Fetch-* headers are absent: choose a fallback based on risk and compatibility requirements:
+ 2.1. Fail-safe (recommended for sensitive endpoints): treat absence as unknown and block the request.
+ 2.2. Fail-open (compatibility-first): fallback to (standard origin verification, CSRF tokens, and/or require additional validation).
+
+Additional options
+
+3.1 To ensure that your site can still be linked from other sites, you have to allow simple (HTTP GET) top-level navigation.
+
+if (req.get('Sec-Fetch-Mode') === 'navigate' &&
+ req.method === 'GET' &&
+ req.get('Sec-Fetch-Dest') !== 'object' &&
+ req.get('Sec-Fetch-Dest') !== 'embed') {
+ return true; // Allow this request
+}
+
+3.2 Whitelist explicit cross-origin flows. If certain endpoints intentionally accept cross-origin requests (CORS JSON APIs, third-party integrations, webhooks), explicitly exempt those endpoints from the global Sec-Fetch deny policy and secure them with proper CORS configuration, authentication, and logging.
+
+### Requirements¶
+
+Your application must be served over trustworthy URLs. Fetch Metadata request headers are only sent to potentially trustworthy URLs. In practice, this includes https, wss, file, and localhost (including 127.0.0.0/8 and ::1/128). See the W3C Secure Contexts spec for full details.
+
+HTTPS must be enforced across the entire application. This ensures consistent inclusion of Fetch Metadata headers. Enabling HTTP Strict Transport Security (HSTS) helps achieve this by automatically upgrading all HTTP requests to HTTPS.
+
+Safe HTTP methods should not be used for state-changing requests.
+
+### Concerns¶
+
+Prerender/prefetch and other speculative navigation may send Sec-Fetch-* values that don’t match the final navigation, and browser-initiated flows (e.g., PaymentRequest) could generate requests without predictable fetch-metadata headers. These behaviors are still being refined, so header propagation isn’t fully stable across all navigation types.
+
+Intermediaries (proxies, gateways, load balancers) may remove or modify Origin and Sec-* headers — whether due to privacy filters, network optimizations, or simple misconfiguration — which can break fetch-metadata-based protections. This kind of header stripping is problematic, but common.
+
+### Rollout & testing recommendations¶
+
+Include an appropriate Vary header, in order to ensure that caches handle the response appropriately. For example, Vary: Sec-Fetch-Site, Origin. See more Fetch Metadata specification.
+Note that the Vary header does not impact CSRF defenses in any way. It is a response header, so it is applied after the server has already made its allow/deny decision based on CSRF protections. Its purpose is operational rather than defensive.
+
+If the server responds differently based on HTTP headers (e.g., Sec-Fetch-Site, Origin), caches must vary on those headers. Without this, CDNs or proxies may reuse a response generated for a different context, causing broken behavior or contributing to cache-poisoning scenarios. Adding the appropriate Vary header ensures caches keep these responses separate.
+
+Start in “log only” mode. Record requests that would be blocked and review for false positives before enforcing. This is the safest way to discover legitimate flows that need whitelisting.
+
+Monitor UA coverage. Track which user agents include Sec-Fetch-* and which don’t; ensure your fallback logic covers missing-header cases. Use metrics to decide when to enforce stricter policies.
+
+Document exceptions. Keep an explicit list of endpoints whitelisted for cross-origin access.
+
+## Disallowing simple requests¶
+
+When a <form> tag is used to submit data, it sends a "simple" request that browsers do not designate as "to be preflighted". These "simple" requests introduce risk of CSRF because browsers permit them to be sent to any origin. If your application uses <form> tags to submit data anywhere in your client, you will still need to protect them with alternate approaches described in this document such as tokens.
+
+Caveat:
+Should a browser bug allow custom HTTP headers, or not enforce preflight on non-simple content types, it could compromise your security. Although unlikely, it is prudent to consider this in your threat model. Implementing CSRF tokens adds additional layer of defense and gives developers more control over security of the application.
+
+### Disallowing simple content types¶
+
+For a request to be deemed simple, it must have one of the following content types - application/x-www-form-urlencoded, multipart/form-data or text/plain. Many modern web applications use JSON APIs so would naturally require CORS, however they may accept text/plain which would be vulnerable to CSRF. Therefore a simple mitigation is for the server or API to disallow these simple content types.
+
+### Employing Custom Request Headers for AJAX/API¶
+
+Both the synchronizer token and the double-submit cookie are used to prevent forgery of form data, but they can be tricky to implement and degrade usability. Many modern web applications do not use <form> tags to submit data. A user-friendly defense that is particularly well suited for AJAX or API endpoints is the use of a custom request header. No token is needed for this approach.
+
+In this pattern, the client appends a custom header to requests that require CSRF protection. The header can be any arbitrary key-value pair, as long as it does not conflict with existing headers.
+
+X-CSRF-Token: RANDOM-TOKEN-VALUE
+
+Many popular frameworks use standardized header names for CSRF protection:
+
+X-CSRF-Token - Ruby on Rails, Laravel, Django
+
+X-XSRF-Token - AngularJS
+
+CSRF-Token - Express.js (csurf middleware)
+
+X-CSRFToken - Django
+
+While any arbitrary header name will work, using one of these standard names can improve compatibility with existing tools and developer expectations.
+
+When handling the request, the API checks for the existence of this header. If the header does not exist, the backend rejects the request as potential forgery. This approach has several advantages:
+
+UI changes are not required
+
+no server state is introduced to track tokens
+
+This defense relies on the CORS preflight mechanism which sends an OPTIONS request to verify CORS compliance with the destination server. All modern browsers designate requests with custom headers as "to be preflighted". When the API verifies that the custom header is there, you know that the request must have been preflighted if it came from a browser.
+
+Custom Headers and CORS¶
+
+Cookies are not set on cross-origin requests (CORS) by default. To enable cookies on an API, you will set Access-Control-Allow-Credentials=true. The browser will reject any response that includes Access-Control-Allow-Origin=* if credentials are allowed. To allow CORS requests, but protect against CSRF, you need to make sure the server only allows a few select origins that you definitively control via the Access-Control-Allow-Origin header. Any cross-origin request from an allowed domain will be able to set custom headers.
+
+As an example, you might configure your backend to allow CORS with cookies from http://www.yoursite.com and http://mobile.yoursite.com, so that the only possible preflight responses are:
+
+Access-Control-Allow-Origin=http://mobile.yoursite.com
+Access-Control-Allow-Credentials=true
+
+or
+
+Access-Control-Allow-Origin=http://www.yoursite.com
+Access-Control-Allow-Credentials=true
+
+A less secure configuration would be to configure your backend server to allow CORS from all subdomains of your site using a regular expression. If an attacker is able to take over a subdomain (not uncommon with cloud services) your CORS configuration would allow them to bypass the same origin policy and forge a request with your custom header.
+
+## Dealing with Client-Side CSRF Attacks (IMPORTANT)¶
+
+Client-side CSRF is a new variant of CSRF attacks where the attacker tricks the client-side JavaScript code to send a forged HTTP request to a vulnerable target site by manipulating the program's input parameters. Client-side CSRF originates when the JavaScript program uses attacker-controlled inputs, such as the URL, for the generation of asynchronous HTTP requests.
+
+Note: These variants of CSRF are particularly important as they can bypass some of the common anti-CSRF countermeasures like token-based mitigations and SameSite cookies. For example, when synchronizer tokens or custom HTTP request headers are used, the JavaScript program will include them in the asynchronous requests. Also, web browsers will include cookies in same-site request contexts initiated by JavaScript programs, circumventing the SameSite cookie policies.
+
+Client-Side vs. Classical CSRF: In the classical CSRF model, the server-side program is the most vulnerable component, because it cannot distinguish whether the incoming authenticated request was performed intentionally, also known as the confused deputy problem. In the client-side CSR model, the most vulnerable component is the client-side JavaScript program because an attacker can use it to generate arbitrary asynchronous requests by manipulating the request endpoint and/or its parameters. Client-side CSRF is due to an input validation problem and it reintroduces the confused deputy flaw, that is, the server-side won't, again, be able to distinguish if the request was performed intentionally or not.
+
+For more information about client-side CSRF vulnerabilities, see Sections 2 and 5 of this paper, the CSRF chapter of the SameSite wiki, and this post by the Meta Bug Bounty Program.
+
+### Client-side CSRF Example¶
+
+The following code snippet demonstrates a simple example of a client-side CSRF vulnerability.
+
+<script type="text/javascript">
+ const csrf_token = document.querySelector("meta[name='csrf-token']").getAttribute("content");
+
+ const ajaxLoad = () => {
+ // process the URL hash fragment
+ const hashFragment = window.location.hash.slice(1);
+
+ // hash fragment should be of the format: /^(get|post);(.*)$/
+ // e.g., https://site.com/index/#post;/profile
+ if (hashFragment.length > 0 && hashFragment.includes(';')) {
+ const params = hashFragment.match(/^(get|post);(.*)$/);
+
+ if (params && params.length) {
+ const requestMethod = params[1];
+ const requestEndpoint = params[2];
+
+ fetch(requestEndpoint, {
+ method: requestMethod,
+ headers: {
+ 'X-CSRF-Token': csrf_token,
+ // [...]
+ },
+ // [...]
+ })
+ .then(response => { /* [...] */ })
+ .catch(error => console.error('Request failed:', error));
+ }
+ }
+ };
+
+ // trigger the async request on page load - better practice is to use event listeners
+ window.addEventListener('DOMContentLoaded', ajaxLoad);
+</script>
+
+Vulnerability: In this snippet, the program invokes a function ajaxLoad() upon the page load, which is responsible for loading various webpage elements. The function reads the value of the URL hash fragment (line 4), and extracts two pieces of information from it (i.e., request method and endpoint) to generate an asynchronous HTTP request (lines 11-13). The vulnerability occurs in lines 15-22, when the JavaScript program uses URL fragments to obtain the server-side endpoint for the asynchronous HTTP request (line 15) and the request method. However, both inputs can be controlled by web attackers, who can pick the value of their choosing, and craft a malicious URL containing the attack payload.
+
+Attack: Usually, attackers share a malicious URL with the victim (through elements such as spear-phishing emails) and because the malicious URL appears to be from an honest, reputable (but vulnerable) website, the user often clicks on it. Alternatively, the attackers can create an attack page to abuse browser APIs (e.g., the window.open() API) and trick the vulnerable JavaScript of the target page to send the HTTP request, which closely resembles the attack model of the classical CSRF attacks.
+
+For more examples of client-side CSRF, see this post by the Meta Bug Bounty Program and this USENIX Security paper.
+
+### Client-side CSRF Mitigation Techniques¶
+
+Independent Requests: Client-side CSRF can be prevented when asynchronous requests cannot be generated via attacker controllable inputs, such as the URL, window name, document referrer, and postMessages, to name only a few examples.
+
+Input Validation: Achieving complete isolation between inputs and request parameters may not always be possible depending on the context and functionality. In these cases, input validation checks has to be implemented. These checks should strictly assess the format and choice of the values of the request parameters and decide whether they can only be used in non-state-changing operations (e.g., only allow GET requests and endpoints starting with a predefined prefix).
+
+Predefined Request Data: Another mitigation technique is to store a list of predefined, safe request data in the JavaScript code (e.g., combinations of endpoints, request methods and other parameters that are safe to be replayed). The program can then use a switch parameter in the URL fragment to decide which entry of the list should each JavaScript function use.
+
+## Defense In Depth Techniques¶
+
+### SameSite (Cookie Attribute)¶
+
+SameSite is a cookie attribute that controls whether browsers send cookies with cross-site requests. It is defined in RFC6265bis and takes one of three values:
+
+Strict prevents cookies from being sent with cross-site requests, including top-level navigations from external links. This can disrupt legitimate navigation into an application.
+
+Lax sends cookies on cross-site top-level navigations that use safe HTTP methods, such as following a link, and withholds them from other cross-site requests. This balances security and usability.
+
+None permits cookies in cross-site contexts and requires the Secure attribute.
+
+Example:
+
+Set-Cookie: JSESSIONID=xxxxx; SameSite=Strict; Secure
+Set-Cookie: JSESSIONID=xxxxx; SameSite=Lax; Secure
+
+Limitations of SameSite¶
+
+SameSite is useful as a defense-in-depth control but it does not replace a proper CSRF defense in most deployments. Treat the following as known gaps when reasoning about how much protection it actually provides:
+
+Lax only blocks unsafe methods. The default Lax behavior still allows the cookie on top-level navigations that use safe methods (GET, HEAD, OPTIONS, TRACE). If any state-changing operation in the application is reachable via a GET request, SameSite=Lax will not stop it. This is the single most common way SameSite-based defenses fail in practice. Review every GET endpoint and ensure that none of them mutate server-side state.
+
+SameSite is scoped to the registrable domain, not the origin. A cookie set on app.example.com with any SameSite value is still considered "same-site" when the request originates from anything.example.com. If your application shares a registrable domain with content you do not fully control (multi-tenant SaaS on a shared parent domain, subdomain-hosted user content, legacy subdomains, an acquired product running on the same parent domain, third-party services on subdomains), a vulnerability or malicious actor on any of those sibling hosts can issue requests that the browser will treat as same-site. This also amplifies the impact of subdomain takeovers: an attacker who claims a dangling subdomain can issue requests that your SameSite-protected cookies will accompany.
+
+Top-level navigation and window-opening tricks. An attacker who can get a victim to perform a top-level navigation or open a new window targeting your site (including through prerendering hints, window.open, or clicking a crafted link) can generate a request the browser treats as same-site. SameSite=Strict blocks most of these at the cost of breaking legitimate cross-site links into the app.
+
+Browser defaults and support vary. Chromium-based browsers treat cookies without a SameSite attribute as Lax, but Firefox and Safari do not, and older or embedded clients may ignore the attribute entirely. Browsers that default to Lax may also send these cookies on cross-site top-level POST requests for about two minutes after they are set. Always set SameSite explicitly, and do not assume every user gets its protection.
+
+Client-side CSRF is unaffected. SameSite operates on cross-site requests. It does not protect against client-side CSRF (see the earlier section on Dealing with Client-Side CSRF Attacks) where malicious input causes same-origin JavaScript in your own application to issue a state-changing request.
+
+When SameSite May Be Sufficient On Its Own¶
+
+In narrow deployments SameSite alone can provide a reasonable CSRF defense, provided every one of the following holds:
+
+The application does not share a registrable domain with any host, subdomain, or service you do not fully control.
+
+No GET (or other safe-method) endpoint in the application performs a state-changing action. All state changes require POST, PUT, PATCH, or DELETE.
+
+The session cookie is set with SameSite=Strict, or SameSite=Lax combined with the __Host- prefix and a strict audit of every GET handler.
+
+Origin or Referer verification (see below) is in place for defense in depth on state-changing endpoints.
+
+You are comfortable excluding users whose browsers do not enforce SameSite, or you accept the residual risk that those users face.
+
+For any application that does not meet all of the above, SameSite should be treated as a defense-in-depth layer and combined with a CSRF token or a double-submit pattern rather than relied on alone.
+
+### Using Standard Headers to Verify Origin¶
+
+There are two steps to this mitigation method, both of which examine an HTTP request header value:
+
+Determine the origin that the request is coming from (source origin). Can be done via Origin or Referer headers.
+
+Determining the origin that the request is going to (target origin).
+
+At server-side, we verify if both of them match. If they do, we accept the request as legitimate (meaning it's the same origin request) and if they don't, we discard the request (meaning that the request originated from cross-domain). Reliability on these headers comes from the fact that they cannot be altered programmatically as they fall under forbidden headers list, meaning that only the browser can set them.
+
+Identifying Source Origin (via Origin/Referer Header)¶
+
+Checking the Origin Header¶
+
+If the Origin header is present, verify that its value matches the target origin. HTTPS alone does not guarantee that the header is present; the Fetch Standard conditions its inclusion on the request context and method.
+
+Checking the Referer Header if Origin Header Is Not Present¶
+
+If the Origin header is not present, verify that the hostname in the Referer header matches the target origin. This method of CSRF mitigation is also commonly used with unauthenticated requests, such as requests made prior to establishing a session state, which is required to keep track of a synchronization token.
+
+In both cases, make sure the target origin check is strong. For example, if your site is example.org make sure example.org.attacker.com does not pass your origin check (i.e, match through the trailing / after the origin to make sure you are matching against the entire origin).
+
+If neither header establishes a trusted source origin, reject the protected state-changing request unless another configured CSRF defense, such as a valid CSRF token, succeeds. Missing headers and Origin: null are not evidence of a same-origin request.
+
+Identifying the Target Origin¶
+
+Generally, it's not always easy to determine the target origin. You are not always able to simply grab the target origin (i.e., its hostname and port #) from the URL in the request, because the application server is frequently sitting behind one or more proxies. This means that the original URL can be different from the URL the app server actually receives. However, if your application server is directly accessed by its users, then using the origin in the URL is fine and you're all set.
+
+If you are behind a proxy, there are a number of options to consider.
+
+Configure your application to simply know its target origin: Since it is your application, you can find its target origin and set that value in some server configuration entry. This would be the most secure approach as its defined server side, so it is a trusted value. However, this might be problematic to maintain if your application is deployed in many places, e.g., dev, test, QA, production, and possibly multiple production instances. Setting the correct value for each of these situations might be difficult, but if you can do it via some central configuration and provide your instances the ability to grab the value from it, that's great! (Note: Make sure the centralized configuration store is maintained securely because major part of your CSRF defense depends on it.)
+
+Use the Host header value: If you want your application to find its own target so it doesn't have to be configured for each deployed instance, we recommend using the Host family of headers. The Host header is meant to contain the target origin of the request. But, if your app server is sitting behind a proxy, the Host header value is most likely changed by the proxy to the target origin of the URL behind the proxy, which is different than the original URL. This modified Host header origin won't match the source origin in the original Origin or Referer headers.
+
+Use the X-Forwarded-Host header value only from trusted proxies: A reverse proxy can preserve the original host in this header. Configure the application to trust only known proxy connections, and ensure the trusted proxy removes or overwrites client-supplied forwarded headers, as described in the Express proxy guidance. Do not trust the header merely because it is present. Validate this configuration on every ingress path, including any direct access to the application server.
+
+A target origin derived from proxy headers is trustworthy only when these proxy requirements are met; source-origin validation still requires the Origin or Referer header. Though these headers are included the majority of the time, there are few use cases where they are not included (most of them are for legitimate reasons to safeguard users privacy/to tune to browsers ecosystem).
+
+Cases where source-origin information is unavailable:
+
+Cross-origin redirects can produce Origin: null.
+
+Opaque origins, including sandboxed iframes without allow-same-origin, can also produce Origin: null. An attacker can create such a context, so do not allowlist the literal null value.
+
+Header inclusion depends on request context and method. For example, cross-origin GET or HEAD requests in no-cors mode can omit Origin. Keep safe methods free of state changes.
+
+Referer header is no exception. There are multiple use cases where referrer header is omitted as well (1, 2, 3, 4 and 5). Load balancers, proxies and embedded network devices are also well known to strip the referrer header due to privacy reasons in logging them.
+
+Review legitimate requests that lack usable origin information and provide an explicit fallback, such as server-validated CSRF tokens. Do not bypass CSRF validation merely to preserve compatibility with missing or null source origins.
+
+Using Cookies with Host Prefixes to Identify Origins¶
+
+While the SameSite and Secure attributes mentioned earlier restrict the sending of already set cookies
+and HttpOnly restricts the reading of a set cookie,
+an attacker may still try to inject or overwrite otherwise secured cookies
+(cf. session fixation attacks).
+Using Cookie Prefixes for cookies with CSRF tokens extends security protections against this kind of attacks as well.
+If cookies have __Host- prefixes e.g. Set-Cookie: __Host-token=RANDOM; path=/; Secure then each cookie:
+
+Cannot be (over)written from another subdomain and
+
+cannot have a Domain attribute.
+
+Must have the path of /.
+
+Must be marked as Secure (i.e, cannot be sent over unencrypted HTTP).
+
+In addition to the __Host- prefix, the weaker __Secure- prefix is also supported by browser vendors.
+It relaxes the restrictions on domain overwrites, i.e., they
+
+Can have Domain attributes and
+
+can be overwritten by subdomains.
+
+Can have a Path other than /.
+
+This relaxed variant can be used as an alternative to the "domain locked" __Host- prefix,
+if authenticated users would need to visit different (sub-)domains.
+In all other cases, using the __Host- prefix in addition to the SameSite attribute is recommended.
+
+Cookie prefixes are supported by all major browsers.
+
+See the Mozilla Developer Network and IETF Draft for further information about cookie prefixes.
+
+### User Interaction-Based CSRF Defense¶
+
+While all the techniques referenced here do not require any user interaction, sometimes it's easier or more appropriate to involve the user in the transaction to prevent unauthorized operations (forged via CSRF or otherwise). The following are some examples of techniques that can act as strong CSRF defense when implemented correctly.
+
+Re-Authentication mechanisms
+
+One-time Tokens
+
+Do NOT use CAPTCHA because it is specifically designed to protect against bots. It is possible, and still valid in some implementations of CAPTCHA, to obtain proof of human interaction/presence from a different user session. Although this makes the CSRF exploit more complex, it does not protect against it.
+
+While these are very strong CSRF defenses, it can create a significant impact on the user experience. As such, they would generally only be used for security critical operations (such as password changes, money transfers, etc.), alongside the other defenses discussed in this cheat sheet.
+
+## Possible CSRF Vulnerabilities in Login Forms¶
+
+Most developers tend to ignore CSRF vulnerabilities on login forms as they assume that CSRF would not be applicable on login forms because user is not authenticated at that stage, however this assumption is not always true. CSRF vulnerabilities can still occur on login forms where the user is not authenticated, but the impact and risk is different.
+
+For example, if an attacker uses CSRF to assume an authenticated identity of a target victim on a shopping website using the attacker's account, and the victim then enters their credit card information, an attacker may be able to purchase items using the victim's stored card details. For more information about login CSRF and other risks, see section 3 of this paper.
+
+Login CSRF can be mitigated by creating pre-sessions (sessions before a user is authenticated) and including tokens in login form. You can use any of the techniques mentioned above to generate tokens. Remember that pre-sessions cannot be transitioned to real sessions once the user is authenticated - the session should be destroyed and a new one should be made to avoid session fixation attacks. This technique is described in Robust Defenses for Cross-Site Request Forgery section 4.1. Login CSRF can also be mitigated by including a custom request headers in AJAX request as described above.
+
+## JavaScript: Automatically Including CSRF Tokens as an AJAX Request Header¶
+
+JavaScript clients can send CSRF tokens in a custom request header on protected state-changing requests. Prefer maintained framework or HTTP client integrations where available. Do not add CSRF tokens through global header defaults or by globally overriding XMLHttpRequest.prototype.open, because unrelated requests could receive the token.
+
+Client-side CSRF handling does not replace server-side token validation. Keep GET, HEAD, and OPTIONS free of state changes, and validate tokens on every protected state-changing request.
+
+For the synchronizer token pattern, the server can include the token in the page, such as in a <meta> element, for the client to read when constructing protected requests. Use your template's attribute encoder when rendering the value. Do not put tokens in URLs or logs.
+
+For a cookie-to-header integration, configure the server to issue and validate the token according to the Signed Double-Submit Cookie pattern. The token cookie must be readable by the client, while the authentication cookie should remain HttpOnly.
+
+Restrict token attachment to explicitly trusted application endpoints. Validate the resolved request URL, not just the HTTP method or a presumed baseURL. Cross-origin API integrations require an explicit list of trusted destinations and a matching server-side CSRF policy. CORS preflight does not keep a manually attached token secret from a destination that allows the request.
+
+Use the official documentation for client-specific behavior and configuration:
+
+Angular HttpClient XSRF protection
+
+Axios request configuration
+
+Other JavaScript clients, including fetch, XMLHttpRequest, and jQuery, should follow the same trusted-destination restrictions and server-side validation requirements.
+
+## References¶
+
+W3C: Fetch Metadata Request Headers
+
+Barth, Jackson, and Mitchell: Robust Defenses for Cross-Site Request Forgery
+
+OWASP WSTG: Testing for Cross-Site Request Forgery
