@@ -19,7 +19,7 @@
   "page_count": 5,
   "pdf_sha256": "c91961bf8010dc40c84098c345eb705f8709a3b7d65850615555c23a5b5edf67",
   "ingested_at": "2026-11-29T02:42:19.177887Z",
-  "chunk_strategy_id": "",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
   "human_locked": false,
   "needs_human_edit": []
 }
