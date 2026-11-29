@@ -711,7 +711,7 @@
       "primary_url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
       "bucket": "distributed_systems",
       "priority": 24,
-      "status": "in_progress",
+      "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Abadi PACELC IEEE Computer OA PDF"
     }
