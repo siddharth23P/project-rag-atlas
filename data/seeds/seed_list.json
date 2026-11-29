@@ -6,6 +6,7 @@
   "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C Use The Index, Luke (url:use-the-index-luke) done.",
   "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C Linux man-pages+kernel (url:linux-man7-kernel) pending.",
   "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C Linux man-pages+kernel (url:linux-man7-kernel) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C IETF TCP/HTTP/TLS (url:ietf-tcp-http-tls) pending.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -594,6 +595,15 @@
       "status": "done",
       "seed_pages": 10,
       "notes": "Wave E Batch 6C; man7 + docs.kernel.org bounded seeds"
+      "doc_id": "url:ietf-tcp-http-tls",
+      "source": "url",
+      "title": "IETF TCP / HTTP / TLS RFCs (bounded)",
+      "primary_url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "bucket": "backend_networking",
+      "priority": 19,
+      "status": "pending",
+      "seed_pages": 5,
+      "notes": "Wave E Batch 6C; RFC 9293/9110/9112/9113/8446 bounded seeds"
     }
   ]
 }

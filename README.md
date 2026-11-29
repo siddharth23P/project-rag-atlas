@@ -223,6 +223,11 @@ python -m scripts.ingest_url --slug linux-man7-kernel
 python -m scripts.validate_eval --doc-id url:linux-man7-kernel
 python -m scripts.index_doc --doc-id url:linux-man7-kernel --from-lock --batch
 python -m scripts.run_eval --doc-id url:linux-man7-kernel --batch
+# IETF TCP / HTTP / TLS RFCs (Batch 6C):
+python -m scripts.ingest_url --slug ietf-tcp-http-tls
+python -m scripts.validate_eval --doc-id url:ietf-tcp-http-tls
+python -m scripts.index_doc --doc-id url:ietf-tcp-http-tls --from-lock --batch
+python -m scripts.run_eval --doc-id url:ietf-tcp-http-tls --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.

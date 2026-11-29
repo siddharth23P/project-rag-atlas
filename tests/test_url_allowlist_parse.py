@@ -163,6 +163,12 @@ def test_use_the_index_luke_hosts_allowlisted() -> None:
     assert host_allowed("https://www.use-the-index-luke.com/sql/join/hash-join")
     assert url_host_allowed("https://cdn.use-the-index-luke.com/anything")
     assert not url_host_allowed("https://evil.example/use-the-index-luke/")
+def test_ietf_rfc_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://www.rfc-editor.org/rfc/rfc9293.html")
+    assert url_host_allowed("https://rfc-editor.org/rfc/rfc9110.html")
+    assert host_allowed("https://www.rfc-editor.org/rfc/rfc8446.html")
+    assert url_host_allowed("https://www.rfc-editor.org/rfc/rfc9113.html")
+    assert not url_host_allowed("https://evil.example/rfc-editor/")
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -183,6 +189,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("postgresql-docs") == "url:postgresql-docs"
     assert doc_id_for_url_slug("websocket-docs") == "url:websocket-docs"
     assert doc_id_for_url_slug("use-the-index-luke") == "url:use-the-index-luke"
+    assert doc_id_for_url_slug("ietf-tcp-http-tls") == "url:ietf-tcp-http-tls"
 
 
 def test_html_to_text_starlight_snippet() -> None:
