@@ -117,6 +117,7 @@ python -m scripts.validate_eval --doc-id arxiv:2302.13971
 python -m scripts.validate_eval --doc-id arxiv:2303.11366
 python -m scripts.validate_eval --doc-id url:postgresql-docs
 python -m scripts.validate_eval --doc-id arxiv:2303.18223
+python -m scripts.validate_eval --doc-id arxiv:2305.16291
 python -m scripts.validate_eval --doc-id url:paxos-simple
 ```
 

@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2305.16291",
+  "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span. Live agentic LLM split (llm_ok=31, llm_fallback=0); 2 coverage carves; formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "voyager_q01",
+      "doc_id": "arxiv:2305.16291",
+      "question": "According to the abstract, what is Voyager and where does it operate?",
+      "answer_reference": "The first LLM-powered embodied lifelong learning agent in Minecraft that explores, acquires skills, and makes discoveries without human intervention.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We introduce VOYAGER, the first LLM-powered embodied lifelong learning agent\nin Minecraft that continuously explores the world, acquires diverse skills, and\nmakes novel discoveries without human intervention.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q02",
+      "doc_id": "arxiv:2305.16291",
+      "question": "What three key components does Voyager consist of?",
+      "answer_reference": "An automatic curriculum for exploration, an ever-growing skill library of executable code, and an iterative prompting mechanism with environment feedback, execution errors, and self-verification.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "VOYAGER consists of three\nkey components: 1) an automatic curriculum that maximizes exploration, 2) an\never-growing skill library of executable code for storing and retrieving complex\nbehaviors, and 3) a new iterative prompting mechanism that incorporates environ-\nment feedback, execution errors, and self-verification for program improvement.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0164"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0164"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q03",
+      "doc_id": "arxiv:2305.16291",
+      "question": "How does Voyager interact with GPT-4, and what does that bypass?",
+      "answer_reference": "Via blackbox queries, which bypasses the need for model parameter fine-tuning.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "VOYAGER interacts with GPT-4 via blackbox queries, which bypasses the need for\nmodel parameter fine-tuning.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0001"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q04",
+      "doc_id": "arxiv:2305.16291",
+      "question": "What empirical gains versus prior SOTA does the abstract report for unique items, travel distance, and tech-tree speed?",
+      "answer_reference": "3.3\u00d7 more unique items, 2.3\u00d7 longer distances, and up to 15.3\u00d7 faster unlocking of key tech tree milestones.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "It obtains 3.3\u00d7 more unique items, travels 2.3\u00d7 longer\ndistances, and unlocks key tech tree milestones up to 15.3\u00d7 faster than prior SOTA.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q05",
+      "doc_id": "arxiv:2305.16291",
+      "question": "Why does Voyager use code as the action space instead of low-level motor commands?",
+      "answer_reference": "Programs can naturally represent temporally extended and compositional actions essential for long-horizon Minecraft tasks.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We opt to use code as the action space instead of low-level\nmotor commands because programs can naturally represent temporally extended and compositional\nactions [16, 22], which are essential for many long-horizon tasks in Minecraft.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0006"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q06",
+      "doc_id": "arxiv:2305.16291",
+      "question": "What overarching goal drives Voyager\u2019s automatic curriculum, and how is that approach characterized?",
+      "answer_reference": "GPT-4 generates the curriculum toward \u201cdiscovering as many diverse things as possible,\u201d framed as in-context novelty search.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The curriculum\nis generated by GPT-4 based on the overarching goal of \u201cdiscovering as many diverse things as\npossible\u201d. This approach can be perceived as an in-context form of novelty search [39, 40].",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0007"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q07",
+      "doc_id": "arxiv:2305.16291",
+      "question": "How are skill-library programs indexed for future retrieval?",
+      "answer_reference": "Each program is indexed by the embedding of its description and retrieved in similar future situations.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "Each program is indexed by the embedding of its description, which can be retrieved in similar\nsituations in the future.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0009"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q08",
+      "doc_id": "arxiv:2305.16291",
+      "question": "What three steps does the iterative prompting mechanism perform?",
+      "answer_reference": "Execute for observations/errors, feed feedback into GPT-4 for refinement, repeat until self-verification confirms completion.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "we propose an iterative prompting mechanism that: (1) executes the generated\nprogram to obtain observations from the Minecraft simulation (such as inventory listing and nearby\ncreatures) and error trace from the code interpreter (if any); (2) incorporates the feedback into GPT-4\u2019s\nprompt for another round of code refinement; and (3) repeats the process until a self-verification\nmodule confirms the task completion",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0010"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q09",
+      "doc_id": "arxiv:2305.16291",
+      "question": "How does the automatic curriculum use GPT-4\u2019s knowledge for open-ended exploration?",
+      "answer_reference": "It prompts GPT-4 to provide a steady stream of new tasks or challenges using internet-scale knowledge.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.1 Automatic Curriculum",
+          "quote": "Our automatic curriculum capitalizes on the internet-scale knowledge\ncontained within GPT-4 by prompting it to provide a steady stream of new tasks or challenges.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0013"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q10",
+      "doc_id": "arxiv:2305.16291",
+      "question": "In the skill library vector database, what are the key and value?",
+      "answer_reference": "Key is the embedding of the program description (from GPT-3.5); value is the program itself.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "2.2 Skill Library",
+          "quote": "The key is the embedding vector\nof the program description (generated by GPT-3.5), while the value is the program itself.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0014"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q11",
+      "doc_id": "arxiv:2305.16291",
+      "question": "How is self-verification implemented in the iterative prompting mechanism?",
+      "answer_reference": "Another GPT-4 agent acts as a critic given Voyager\u2019s state and the task, judging whether the program succeeds.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "2.3 Iterative Prompting Mechanism",
+          "quote": "we instantiate another GPT-4\nagent for self-verification. By providing VOYAGER\u2019s current state and the task to GPT-4,\nwe ask it to act as a critic [47\u201349] and inform us whether the program achieves the task.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0165"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0165"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q12",
+      "doc_id": "arxiv:2305.16291",
+      "question": "What happens if Voyager gets stuck after four rounds of code generation?",
+      "answer_reference": "It queries the curriculum for another task.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "2.3 Iterative Prompting Mechanism",
+          "quote": "If the agent gets stuck after 4 rounds of code generation, then\nwe query the curriculum for another task.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0022"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q13",
+      "doc_id": "arxiv:2305.16291",
+      "question": "How many unique items does Voyager discover within 160 prompting iterations in the exploration evaluation?",
+      "answer_reference": "63 unique items within 160 prompting iterations (3.3\u00d7 vs counterparts).",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.3 Evaluation Results",
+          "quote": "VOYAGER\u2019s superiority is evident in its ability to consistently make new strides, discovering 63\nunique items within 160 prompting iterations, 3.3\u00d7 many novel items compared to its counterparts.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0031"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "voyager_q14",
+      "doc_id": "arxiv:2305.16291",
+      "question": "How do Voyager\u2019s abstract SOTA claims relate to its measured tech-tree unlock speedups?",
+      "answer_reference": "Abstract claims up to 15.3\u00d7 faster tech-tree milestones; results show wooden/stone/iron unlocks 15.3\u00d7/8.5\u00d7/6.4\u00d7 faster and diamond unlock only by Voyager.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "It obtains 3.3\u00d7 more unique items, travels 2.3\u00d7 longer\ndistances, and unlocks key tech tree milestones up to 15.3\u00d7 faster than prior SOTA.",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0002"
+          ]
+        },
+        {
+          "page": 7,
+          "section": "3.3 Evaluation Results",
+          "quote": "VOYAGER unlocks the wooden level 15.3\u00d7 faster (in terms of the prompting iterations), the stone\nlevel 8.5\u00d7 faster, the iron level 6.4\u00d7 faster, and VOYAGER is the only one to unlock the diamond level\nof the tech tree (Fig. 2 and Table. 1).",
+          "chunk_ids": [
+            "arxiv:2305.16291::c0032"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2305.16291::c0002",
+        "arxiv:2305.16291::c0032"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
