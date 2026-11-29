@@ -344,6 +344,9 @@ data/runs/**
 # Wave E Batch 4A HELM formal @k
 !data/runs/helm_agentic_formal/
 !data/runs/helm_agentic_formal/**
+# Wave E Reflexion formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/reflexion_agentic_formal/
+!data/runs/reflexion_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

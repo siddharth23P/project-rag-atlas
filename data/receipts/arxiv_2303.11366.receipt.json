@@ -1,0 +1,17 @@
+{
+  "doc_id": "arxiv:2303.11366",
+  "arxiv_id": "2303.11366",
+  "pdf_url": "https://arxiv.org/pdf/2303.11366v4",
+  "pdf_path": "/agent/repos/project-rag-atlas-reflexion/data/raw/arxiv_2303.11366.pdf",
+  "pdf_sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+  "byte_size": 591097,
+  "fetched_at": "2026-11-29T02:41:12.424563Z",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [
+    "validated_magic",
+    "size_ok",
+    "pages=19"
+  ],
+  "seed_urls": []
+}
