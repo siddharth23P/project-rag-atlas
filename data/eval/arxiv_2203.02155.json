@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2203.02155",
+  "title": "Training language models to follow instructions with human feedback",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). No coverage carves — all gold quotes hit natural agentic windows after minimal rematch.",
+  "questions": [
+    {
+      "question_id": "instructgpt_q01",
+      "doc_id": "arxiv:2203.02155",
+      "question": "According to the abstract, does making language models bigger inherently make them better at following a user's intent, and what failure modes are cited?",
+      "answer_reference": "No — larger LMs can still be untruthful, toxic, or unhelpful; they are not aligned with their users.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Making language models bigger does not inherently make them better at following\na user’s intent. For example, large language models can generate outputs that\nare untruthful, toxic, or simply not helpful to the user. In other words, these\nmodels are not aligned with their users.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q02",
+      "doc_id": "arxiv:2203.02155",
+      "question": "What do the authors name the models trained with supervised demonstrations plus RLHF, and how does the 1.3B InstructGPT compare to 175B GPT-3 in human preference on their prompt distribution?",
+      "answer_reference": "InstructGPT; the 1.3B InstructGPT is preferred to 175B GPT-3 despite 100× fewer parameters.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "outputs from the 1.3B parameter InstructGPT model are\npreferred to outputs from the 175B GPT-3, despite having 100x fewer parameters.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q03",
+      "doc_id": "arxiv:2203.02155",
+      "question": "Using Askell et al.'s language, what three properties do the authors want language models to have?",
+      "answer_reference": "Helpful, honest, and harmless.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "we want language models to be helpful (they should\nhelp the user solve their task), honest (they shouldn’t fabricate information or mislead the user), and\nharmless (they should not cause physical, psychological, or social harm to people or the environment).",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0004"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q04",
+      "doc_id": "arxiv:2203.02155",
+      "question": "How large was the contractor labeling team, and how were contractors selected?",
+      "answer_reference": "About 40 contractors, hired based on screening-test performance.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We ﬁrst hire a team of 40 contractors to label\nour data, based on their performance on a screening test (see Section 3.4 and Appendix B.1 for more\ndetails).",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0005"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q05",
+      "doc_id": "arxiv:2203.02155",
+      "question": "What are the three steps of the InstructGPT training method illustrated in Figure 2?",
+      "answer_reference": "(1) supervised fine-tuning (SFT), (2) reward model (RM) training, and (3) reinforcement learning via PPO on the reward model.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "three steps of our method: (1) supervised ﬁne-tuning (SFT), (2)\nreward model (RM) training, and (3) reinforcement learning via proximal policy optimization (PPO)\non this reward model.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0008"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q06",
+      "doc_id": "arxiv:2203.02155",
+      "question": "On the authors' test set, how often are 175B InstructGPT outputs preferred to vanilla and few-shot 175B GPT-3?",
+      "answer_reference": "Preferred 85±3% of the time vs GPT-3, and 71±4% vs few-shot GPT-3.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "Outputs from our 175B\nInstructGPT are preferred to 175B GPT-3 outputs 85 ± 3% of the time, and preferred 71 ± 4% of the\ntime to few-shot 175B GPT-3.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q07",
+      "doc_id": "arxiv:2203.02155",
+      "question": "On TruthfulQA, how do InstructGPT answers compare to GPT-3 in truthfulness and informativeness?",
+      "answer_reference": "InstructGPT generates truthful and informative answers about twice as often as GPT-3.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "On the TruthfulQA\nbenchmark, InstructGPT generates truthful and informative answers about twice as often as GPT-3.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q08",
+      "doc_id": "arxiv:2203.02155",
+      "question": "On closed-domain API tasks, what hallucination rates are reported for InstructGPT versus GPT-3?",
+      "answer_reference": "About 21% for InstructGPT vs 41% for GPT-3 (roughly half as often).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "InstructGPT models make up information not present in the input about half as often as GPT-3 (a\n21% vs. 41% hallucination rate, respectively).",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q09",
+      "doc_id": "arxiv:2203.02155",
+      "question": "When prompted to be respectful, how does InstructGPT toxicity compare to GPT-3?",
+      "answer_reference": "InstructGPT generates about 25% fewer toxic outputs than GPT-3 when prompted to be respectful.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "InstructGPT models generate about 25% fewer toxic outputs than GPT-3\nwhen prompted to be respectful.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q10",
+      "doc_id": "arxiv:2203.02155",
+      "question": "In Step 1 of the method, what data do labelers provide and how is the pretrained GPT-3 model updated?",
+      "answer_reference": "Labelers provide demonstrations of desired behavior; GPT-3 is fine-tuned on that data with supervised learning.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3 Methods",
+          "quote": "Step 1: Collect demonstration data, and train a supervised policy.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0027"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q11",
+      "doc_id": "arxiv:2203.02155",
+      "question": "In Step 2, what comparison data is collected and what does the reward model learn to predict?",
+      "answer_reference": "Labelers indicate which model output they prefer for a given input; the RM is trained to predict the human-preferred output.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3 Methods",
+          "quote": "Step 2: Collect comparison data, and train a reward model.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0027"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q12",
+      "doc_id": "arxiv:2203.02155",
+      "question": "How many training prompts are in the SFT, RM, and PPO datasets respectively?",
+      "answer_reference": "About 13k (API + labeler-written) for SFT, 33k (API + labeler-written) for RM, and 31k (API only) for PPO.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.2 Dataset details",
+          "quote": "The SFT dataset contains about 13k training\nprompts (from the API and labeler-written), the RM dataset has 33k training prompts (from the API\nand labeler-written), and the PPO dataset has 31k training prompts (only from the API).",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0031"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q13",
+      "doc_id": "arxiv:2203.02155",
+      "question": "What training schedule details are given for supervised fine-tuning of GPT-3 on labeler demonstrations?",
+      "answer_reference": "16 epochs, cosine learning-rate decay, residual dropout 0.2.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3.3 Models",
+          "quote": "Supervised ﬁne-tuning (SFT). We ﬁne-tune GPT-3 on our labeler demonstrations using supervised\nlearning. We trained for 16 epochs, using a cosine learning rate decay, and residual dropout of 0.2.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0038"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q14",
+      "doc_id": "arxiv:2203.02155",
+      "question": "How is the reward model initialized, what does it take as input, and what does it output?",
+      "answer_reference": "Starts from the SFT model with the final unembedding layer removed; takes a prompt and response; outputs a scalar reward.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3.3 Models",
+          "quote": "Reward modeling (RM). Starting from the SFT model with the ﬁnal unembedding layer removed,\nwe trained a model to take in a prompt and response, and output a scalar reward.",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0039"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "instructgpt_q15",
+      "doc_id": "arxiv:2203.02155",
+      "question": "How does Step 3 optimize the policy with PPO, and why is a per-token KL penalty from the SFT model added?",
+      "answer_reference": "RM output is a scalar reward optimized with PPO; the KL penalty mitigates over-optimization of the reward model.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3 Methods",
+          "quote": "Step 3: Optimize a policy against the reward model using PPO. We use the output of the\nRM as a scalar reward. We ﬁne-tune the supervised policy to optimize this reward using the PPO\nalgorithm (Schulman et al., 2017).",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0028"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "3.3 Models",
+          "quote": "In addition, we add a per-token KL penalty from the SFT model at each token",
+          "chunk_ids": [
+            "arxiv:2203.02155::c0044"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2203.02155::c0028",
+        "arxiv:2203.02155::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": "Multi-hop: Step 3 PPO (p6) + KL penalty (p9)."
+    }
+  ]
+}
