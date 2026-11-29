@@ -609,6 +609,29 @@ USE_THE_INDEX_LUKE = UrlSeedSpec(
     authors=("Markus Winand",),
 )
 
+# Primary: https://www.rfc-editor.org/rfc/rfc9293.html (TCP) + HTTP/TLS RFCs
+# Wave E Batch 6C — bounded IETF RFC HTML pages only; never expand via crawl.
+IETF_TCP_HTTP_TLS = UrlSeedSpec(
+    slug="ietf-tcp-http-tls",
+    title="IETF TCP / HTTP / TLS RFCs (bounded)",
+    source_url="https://www.rfc-editor.org/rfc/rfc9293.html",
+    seed_urls=(
+        "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "https://www.rfc-editor.org/rfc/rfc9112.html",
+        "https://www.rfc-editor.org/rfc/rfc9113.html",
+        "https://www.rfc-editor.org/rfc/rfc8446.html",
+    ),
+    topics=("networking",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Bounded IETF RFC Editor HTML seeds for TCP (RFC 9293), HTTP Semantics "
+        "(RFC 9110), HTTP/1.1 (RFC 9112), HTTP/2 (RFC 9113), and TLS 1.3 "
+        "(RFC 8446)."
+    ),
+    authors=("IETF", "RFC Editor"),
+)
+
 # Primary: https://man7.org/linux/man-pages/ (+ kernel.org admin-guide seeds)
 # Wave E Batch 6C — man-pages + kernel docs only; never expand via link crawl.
 LINUX_MAN7_KERNEL = UrlSeedSpec(
@@ -676,4 +699,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     WEBSOCKET_DOCS.slug: WEBSOCKET_DOCS,
     USE_THE_INDEX_LUKE.slug: USE_THE_INDEX_LUKE,
     LINUX_MAN7_KERNEL.slug: LINUX_MAN7_KERNEL,
+    IETF_TCP_HTTP_TLS.slug: IETF_TCP_HTTP_TLS,
 }

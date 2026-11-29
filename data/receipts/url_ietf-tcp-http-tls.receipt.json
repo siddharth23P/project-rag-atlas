@@ -1,0 +1,24 @@
+{
+  "doc_id": "url:ietf-tcp-http-tls",
+  "arxiv_id": null,
+  "pdf_url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+  "pdf_path": "data/raw/url_ietf-tcp-http-tls.txt",
+  "pdf_sha256": "c91961bf8010dc40c84098c345eb705f8709a3b7d65850615555c23a5b5edf67",
+  "byte_size": 1252197,
+  "fetched_at": "2026-11-29T02:42:20.135364Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=5",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "https://www.rfc-editor.org/rfc/rfc9112.html",
+    "https://www.rfc-editor.org/rfc/rfc9113.html",
+    "https://www.rfc-editor.org/rfc/rfc8446.html"
+  ]
+}

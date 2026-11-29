@@ -83,6 +83,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "man7.org",
         "www.man7.org",
         "docs.kernel.org",
+        # Wave E Batch 6C — IETF RFC Editor
+        "www.rfc-editor.org",
+        "rfc-editor.org",
     }
 )
 
@@ -154,6 +157,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".kernel.org"):
         return True
+    if host.endswith(".rfc-editor.org"):
+        return True
     return False
 
 
@@ -205,6 +210,8 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".nginx.org"):
         return True
     if host.endswith(".use-the-index-luke.com") or host == "use-the-index-luke.com":
+        return True
+    if host.endswith(".rfc-editor.org"):
         return True
     if host.endswith(".man7.org"):
         return True
