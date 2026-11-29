@@ -686,6 +686,33 @@ OWASP_TOP_TEN = UrlSeedSpec(
         "failures) plus Authentication and CSRF Prevention cheat sheets."
     ),
     authors=("OWASP Foundation",),
+# Primary entry: https://prometheus.io/docs/introduction/overview/
+# Prometheus core concepts + OpenTelemetry signals — never expand via crawl.
+PROMETHEUS_OTEL_DOCS = UrlSeedSpec(
+    slug="prometheus-otel",
+    title="Prometheus + OpenTelemetry Documentation (official)",
+    source_url="https://prometheus.io/docs/introduction/overview/",
+    seed_urls=(
+        "https://prometheus.io/docs/introduction/overview/",
+        "https://prometheus.io/docs/concepts/data_model/",
+        "https://prometheus.io/docs/concepts/metric_types/",
+        "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+        "https://prometheus.io/docs/instrumenting/exposition_formats/",
+        "https://opentelemetry.io/docs/",
+        "https://opentelemetry.io/docs/concepts/observability-primer/",
+        "https://opentelemetry.io/docs/concepts/signals/traces/",
+        "https://opentelemetry.io/docs/concepts/signals/metrics/",
+        "https://opentelemetry.io/docs/languages/python/",
+    ),
+    topics=("observability",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Prometheus and OpenTelemetry documentation seed: Prometheus "
+        "overview, data model, metric types, PromQL basics, exposition formats, "
+        "plus OpenTelemetry overview, observability primer, traces, metrics, "
+        "and Python instrumentation."
+    ),
+    authors=("Prometheus Authors", "OpenTelemetry Authors"),
 )
 
 URL_SEEDS: dict[str, UrlSeedSpec] = {
@@ -729,4 +756,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     LINUX_MAN7_KERNEL.slug: LINUX_MAN7_KERNEL,
     IETF_TCP_HTTP_TLS.slug: IETF_TCP_HTTP_TLS,
     OWASP_TOP_TEN.slug: OWASP_TOP_TEN,
+    PROMETHEUS_OTEL_DOCS.slug: PROMETHEUS_OTEL_DOCS,
 }

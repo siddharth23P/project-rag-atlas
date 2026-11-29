@@ -1,0 +1,42 @@
+{
+  "doc_id": "url:prometheus-otel",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "run_id": "20261129T030455Z_url_prometheus-otel_agentic_v1_c1000_o0_std",
+  "n_questions_used": 15,
+  "skipped_unapproved": 0,
+  "collection_points": 246,
+  "lock_chunks": 246,
+  "coverage_carves": 1,
+  "approved": "15/15",
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.7,
+      "precision_at_k": 0.24444444444444444,
+      "mrr": 0.5222222222222223
+    },
+    "k5": {
+      "recall_at_k": 0.8,
+      "precision_at_k": 0.17333333333333334,
+      "mrr": 0.538888888888889
+    },
+    "k10": {
+      "recall_at_k": 0.9,
+      "precision_at_k": 0.1,
+      "mrr": 0.5611111111111111
+    }
+  },
+  "ragas": {
+    "enabled": true,
+    "blocked": null,
+    "judge_model": "gpt-4.1-mini",
+    "mean_context_recall": 1.0,
+    "mean_context_precision": null,
+    "mean_faithfulness": null,
+    "mean_answer_relevancy": null,
+    "n_scored": 4,
+    "n_errors": 15,
+    "n_questions": 15
+  },
+  "source_artifact": "data/runs/url_prometheus-otel/20261129T030455Z_url_prometheus-otel_agentic_v1_c1000_o0_std.json",
+  "notes": "Formal @k from index_doc --from-lock --batch + run_eval --batch. RAGAS secondary incomplete due to OpenAI rate-limit/credits (n_scored=4, n_errors=15); @k metrics complete."
+}

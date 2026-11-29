@@ -233,6 +233,12 @@ python -m scripts.ingest_url --slug owasp-top-ten
 python -m scripts.validate_eval --doc-id url:owasp-top-ten
 python -m scripts.index_doc --doc-id url:owasp-top-ten --from-lock --batch
 python -m scripts.run_eval --doc-id url:owasp-top-ten --batch
+# Prometheus + OpenTelemetry (Batch 6D; bounded seeds, no crawl):
+python -m scripts.ingest_url --slug prometheus-otel
+python -m scripts.validate_eval --doc-id url:prometheus-otel
+python -m scripts.index_doc --doc-id url:prometheus-otel --from-lock --batch
+python -m scripts.run_eval --doc-id url:prometheus-otel --batch
+
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.
