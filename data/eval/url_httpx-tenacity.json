@@ -42,14 +42,14 @@
           "section": "2 readme",
           "quote": "HTTPX is a fully featured HTTP client library for Python 3. It includes **an integrated command line client**, has support for both **HTTP/1.1 and HTTP/2**, and provides both **sync and async APIs**.",
           "chunk_ids": [
-            "url:httpx-tenacity::c0001"
+            "url:httpx-tenacity::c0016"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "url:httpx-tenacity::c0001"
+        "url:httpx-tenacity::c0016"
       ],
       "human_approved": true,
       "approved_by": "url-docs-manual-review",

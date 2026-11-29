@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "SmoothQuant smooths the activation outliers by offline migrating the quantization difficulty from activations to weights with a mathemati- cally equivalent transformation.",
           "chunk_ids": [
-            "arxiv:2211.10438::c0087"
+            "arxiv:2211.10438::c0088"
           ]
         }
       ],
       "question_type": "method",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2211.10438::c0087"
+        "arxiv:2211.10438::c0088"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -192,14 +192,14 @@
           "section": "1 Introduction",
           "quote": "SmoothQuant proposes a mathematically equivalent per-channel scaling transformation that significantly smooths the magnitude across the channels, making the model quantization-friendly.",
           "chunk_ids": [
-            "arxiv:2211.10438::c0007"
+            "arxiv:2211.10438::c0089"
           ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2211.10438::c0007"
+        "arxiv:2211.10438::c0089"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -217,14 +217,14 @@
           "section": "1 Introduction",
           "quote": "We inte- grate SmoothQuant into FasterTransformer, the state-of-the- art transformer serving framework, achieving up to 1.56× speedup and halving the memory usage compared with FP16.",
           "chunk_ids": [
-            "arxiv:2211.10438::c0089"
+            "arxiv:2211.10438::c0092"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2211.10438::c0089"
+        "arxiv:2211.10438::c0092"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

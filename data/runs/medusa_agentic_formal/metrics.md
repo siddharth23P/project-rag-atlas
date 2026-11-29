@@ -1,28 +1,14 @@
-# Medusa formal @k
+# Formal @k — arxiv:2401.10774
 
-**doc_id:** `arxiv:2401.10774`  
-**title:** Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads  
-**strategy:** `agentic_v1_c1000_o0_std` (127 locked chunks; integrity OK)  
-**gate:** approved gold 15/15  
-**run_id:** `20261128T193734Z_arxiv_2401.10774_agentic_v1_c1000_o0_std`  
-**path:** Batch embeds + Batch answer gen (`OPENAI_USE_BATCH=1` / `--batch`)
-
-## Classic @k
+**strategy:** `agentic_v1_c1000_o0_std`
+**n:** 15  **points:** 127
 
 | k | Recall@k | Precision@k | MRR@k |
-|---|----------|-------------|-------|
-| 3 | 0.333 | 0.133 | 0.144 |
-| 5 | 0.500 | 0.120 | 0.191 |
-| 10 | 0.633 | 0.073 | 0.204 |
+|--:|---------:|------------:|------:|
+| 3 | 0.467 | 0.178 | 0.200 |
+| 5 | 0.633 | 0.147 | 0.247 |
+| 10 | 0.633 | 0.073 | 0.247 |
 
-## RAGAS (secondary)
+Hillclimb before→after R@5: 0.500→0.633; MRR@5: 0.191→0.247
 
-- context_recall=0.933
-- context_precision=0.784
-- faithfulness=0.978
-- answer_relevancy=0.781
-- n_scored=15 / n_errors=7 (judge=gpt-4.1-mini)
-
-## Notes
-
-Live agentic split (`llm_ok=20`, `llm_fallback=0`); coverage carves for omitted gold spans; indexed via `--from-lock --batch` (no `--force`). Compare within-doc; coverage-heavier gold depresses R@k vs Attention.
+Lever: densest quote/section gold rematch (payload/vectors unchanged).

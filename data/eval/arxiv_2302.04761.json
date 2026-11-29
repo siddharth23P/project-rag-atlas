@@ -242,14 +242,14 @@
           "section": "1 Introduction",
           "quote": "Toolformer, which is based\non a pretrained GPT-J model (Wang and Komat-\nsuzaki, 2021) with 6.7B parameters",
           "chunk_ids": [
-            "arxiv:2302.04761::c0116"
+            "arxiv:2302.04761::c0109"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2302.04761::c0116"
+        "arxiv:2302.04761::c0109"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -292,14 +292,14 @@
           "section": "4.2.1 LAMA",
           "quote": "improving upon the\nbest baseline by 11.7, 5.2 and 18.6 points, respec-\ntively.",
           "chunk_ids": [
-            "arxiv:2302.04761::c0113"
+            "arxiv:2302.04761::c0114"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2302.04761::c0113"
+        "arxiv:2302.04761::c0114"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

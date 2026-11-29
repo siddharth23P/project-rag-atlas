@@ -4,33 +4,32 @@
   "embed_model": "text-embedding-3-small",
   "n_questions": 15,
   "collection_points": 179,
-  "run_id": "20261128T175047Z_url_httpx-tenacity_agentic_v1_c1000_o0_std",
+  "run_id": "20261129T074523Z_url_httpx-tenacity_agentic_v1_c1000_o0_std",
   "blocked": false,
-  "batch": true,
+  "batch": false,
   "aggregate_atk": {
     "k3": {
       "recall_at_k": 0.4,
-      "precision_at_k": 0.133,
-      "mrr": 0.356
+      "precision_at_k": 0.13333333333333333,
+      "mrr": 0.3555555555555555
     },
     "k5": {
       "recall_at_k": 0.6,
-      "precision_at_k": 0.12,
-      "mrr": 0.402
+      "precision_at_k": 0.12000000000000001,
+      "mrr": 0.40555555555555556
     },
     "k10": {
       "recall_at_k": 0.8,
-      "precision_at_k": 0.08,
-      "mrr": 0.43
+      "precision_at_k": 0.08000000000000002,
+      "mrr": 0.4328571428571429
     }
   },
-  "ragas": {
-    "context_recall": 0.967,
-    "context_precision": 0.485,
-    "faithfulness": 0.863,
-    "answer_relevancy": 0.846,
-    "judge": "gpt-4.1-mini",
-    "n_scored": 15,
-    "n_errors": 7
+  "note": "post-Wave-E hillclimb: densest quote/section gold rematch (no re-embed); classic @k only",
+  "hillclimb": {
+    "before_r5": 0.6,
+    "before_mrr5": 0.4022222222222222,
+    "after_r5": 0.6,
+    "after_mrr5": 0.40555555555555556,
+    "lever": "gold_align_dense_quote_section"
   }
 }

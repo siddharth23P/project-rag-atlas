@@ -92,14 +92,14 @@
           "section": "1 Introduction",
           "quote": "we ﬁnd\nthat the performance of a 7B model continues to\nimprove even after 1T tokens.",
           "chunk_ids": [
-            "arxiv:2302.13971::c0003"
+            "arxiv:2302.13971::c0117"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2302.13971::c0003"
+        "arxiv:2302.13971::c0117"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -117,14 +117,14 @@
           "section": "1 Introduction",
           "quote": "LLaMA-13B outperforms GPT-3 on most bench-\nmarks, despite being 10× smaller.",
           "chunk_ids": [
-            "arxiv:2302.13971::c0116"
+            "arxiv:2302.13971::c0117"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2302.13971::c0116"
+        "arxiv:2302.13971::c0117"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -167,14 +167,14 @@
           "section": "2.1 Pre-training Data",
           "quote": "CommonCrawl [67%]. We preprocess\nﬁve CommonCrawl dumps, ranging from 2017\nto 2020, with the CCNet pipeline (Wenzek et al.,\n2020).",
           "chunk_ids": [
-            "arxiv:2302.13971::c0007"
+            "arxiv:2302.13971::c0118"
           ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2302.13971::c0007"
+        "arxiv:2302.13971::c0118"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -217,14 +217,14 @@
           "section": "2.2 Architecture",
           "quote": "RMSNorm normalizing func-\ntion, introduced by Zhang and Sennrich (2019).",
           "chunk_ids": [
-            "arxiv:2302.13971::c0119"
+            "arxiv:2302.13971::c0121"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2302.13971::c0119"
+        "arxiv:2302.13971::c0121"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

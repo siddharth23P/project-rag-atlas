@@ -267,14 +267,14 @@
           "section": "k-bit QLORA matches 16-bit full finetuning and 16-bit LoRA performance",
           "quote": "we see that NF4 with double quantization fully recovers the 16-bit LoRA MMLU performance. In addition, we also note that QLORA with FP4 lags behind the 16-bit brain float LoRA baseline by about 1 percentage point.",
           "chunk_ids": [
-            "arxiv:2305.14314::c0035"
+            "arxiv:2305.14314::c0131"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2305.14314::c0035"
+        "arxiv:2305.14314::c0131"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

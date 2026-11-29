@@ -17,14 +17,14 @@
           "section": "Abstract",
           "quote": "We introduce Ragas (Retrieval Augmented Generation Assessment), a framework for reference-free evaluation of Retrieval Aug- mented Generation (RAG) pipelines.",
           "chunk_ids": [
-            "arxiv:2309.15217::c0047"
+            "arxiv:2309.15217::c0048"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2309.15217::c0047"
+        "arxiv:2309.15217::c0048"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natu- ral language layer between a user and textual databases,",
           "chunk_ids": [
-            "arxiv:2309.15217::c0047"
+            "arxiv:2309.15217::c0048"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2309.15217::c0047"
+        "arxiv:2309.15217::c0048"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",

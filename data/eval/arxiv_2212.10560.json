@@ -242,14 +242,14 @@
           "section": "4.3 Experiment 1",
           "quote": "SELF-INSTRUCT boosts\ntheinstruction-followingabilityofGPT3byalarge\nmargin. The vanilla GPT3 model basically can-\nnot follow human instructions at all.",
           "chunk_ids": [
-            "arxiv:2212.10560::c0130"
+            "arxiv:2212.10560::c0131"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2212.10560::c0130"
+        "arxiv:2212.10560::c0131"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

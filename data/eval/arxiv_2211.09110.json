@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "First, we taxonomize the vast space of potential scenarios (i.e. use cases) and met- rics (i.e. desiderata) that are of interest for LMs.",
           "chunk_ids": [
-            "arxiv:2211.09110::c0817"
+            "arxiv:2211.09110::c0818"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2211.09110::c0817"
+        "arxiv:2211.09110::c0818"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -67,14 +67,14 @@
           "section": "Abstract",
           "quote": "noting what’s missing or underrepresented (e.g. question answering for neglected English dialects, metrics for trustworthiness).",
           "chunk_ids": [
-            "arxiv:2211.09110::c0002"
+            "arxiv:2211.09110::c0818"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2211.09110::c0002"
+        "arxiv:2211.09110::c0818"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -92,14 +92,14 @@
           "section": "Abstract",
           "quote": "Second, we adopt a multi-metric approach: We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency) for each of 16 core scenarios to the extent possible (87.5% of the time), en- suring that metrics beyond accuracy don’t fall to the wayside, and that trade-offs across models and metrics are clearly exposed.",
           "chunk_ids": [
-            "arxiv:2211.09110::c0818"
+            "arxiv:2211.09110::c0822"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2211.09110::c0818"
+        "arxiv:2211.09110::c0822"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -142,14 +142,14 @@
           "section": "Abstract",
           "quote": "Third, we conduct a large-scale evaluation of 30 prominent language models (spanning open, limited-access, and closed models) on all 42 sce- narios, including 21 scenarios that were not previously used in mainstream LM evaluation.",
           "chunk_ids": [
-            "arxiv:2211.09110::c0819"
+            "arxiv:2211.09110::c0822"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2211.09110::c0819"
+        "arxiv:2211.09110::c0822"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -192,14 +192,14 @@
           "section": "Abstract",
           "quote": "https://crfm.stanford.edu/helm/v0",
           "chunk_ids": [
-            "arxiv:2211.09110::c0034"
+            "arxiv:2211.09110::c0059"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2211.09110::c0034"
+        "arxiv:2211.09110::c0059"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -351,7 +351,7 @@
           "section": "Abstract",
           "quote": "Second, we adopt a multi-metric approach: We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency) for each of 16 core scenarios to the extent possible (87.5% of the time), en- suring that metrics beyond accuracy don’t fall to the wayside, and that trade-offs across models and metrics are clearly exposed.",
           "chunk_ids": [
-            "arxiv:2211.09110::c0818"
+            "arxiv:2211.09110::c0822"
           ]
         },
         {
@@ -366,7 +366,7 @@
       "question_type": "multi_hop_within_doc",
       "difficulty": "hard",
       "relevant_chunk_ids": [
-        "arxiv:2211.09110::c0818",
+        "arxiv:2211.09110::c0822",
         "arxiv:2211.09110::c0003"
       ],
       "human_approved": true,

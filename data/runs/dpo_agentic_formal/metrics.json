@@ -1,35 +1,35 @@
 {
   "doc_id": "arxiv:2305.18290",
-  "strategy": "agentic_v1_c1000_o0_std",
-  "run_id": "20261129T025350Z_arxiv_2305.18290_agentic_v1_c1000_o0_std",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
   "n_questions": 15,
-  "lock_chunks": 138,
-  "path": "batch",
+  "collection_points": 138,
+  "run_id": "20261129T074420Z_arxiv_2305.18290_agentic_v1_c1000_o0_std",
+  "blocked": false,
+  "batch": false,
   "aggregate_atk": {
     "k3": {
       "recall_at_k": 0.43333333333333335,
       "precision_at_k": 0.15555555555555553,
-      "mrr": 0.3
+      "mrr": 0.3888888888888889
     },
     "k5": {
       "recall_at_k": 0.5,
       "precision_at_k": 0.10666666666666667,
-      "mrr": 0.31666666666666665
+      "mrr": 0.40555555555555556
     },
     "k10": {
       "recall_at_k": 0.5666666666666667,
       "precision_at_k": 0.060000000000000005,
-      "mrr": 0.32619047619047614
+      "mrr": 0.4150793650793651
     }
   },
-  "ragas": {
-    "context_recall": 1.0,
-    "context_precision": 0.7426006655619227,
-    "faithfulness": 0.9345238095238095,
-    "answer_relevancy": 0.7405280297234335,
-    "n_scored": 15,
-    "n_errors": 7,
-    "judge": "gpt-4.1-mini"
-  },
-  "source_artifact": "data/runs/arxiv_2305.18290/20261129T025350Z_arxiv_2305.18290_agentic_v1_c1000_o0_std.json"
+  "note": "post-Wave-E hillclimb: densest quote/section gold rematch (no re-embed); classic @k only",
+  "hillclimb": {
+    "before_r5": 0.5,
+    "before_mrr5": 0.31666666666666665,
+    "after_r5": 0.5,
+    "after_mrr5": 0.40555555555555556,
+    "lever": "gold_align_dense_quote_section"
+  }
 }

@@ -4,34 +4,32 @@
   "embed_model": "text-embedding-3-small",
   "n_questions": 14,
   "collection_points": 823,
-  "run_id": "20261129T042147Z_arxiv_2211.09110_agentic_v1_c1000_o0_std",
+  "run_id": "20261129T074344Z_arxiv_2211.09110_agentic_v1_c1000_o0_std",
   "blocked": false,
-  "batch": true,
+  "batch": false,
   "aggregate_atk": {
     "k3": {
-      "recall_at_k": 0.036,
-      "precision_at_k": 0.024,
-      "mrr": 0.071
+      "recall_at_k": 0.10714285714285714,
+      "precision_at_k": 0.047619047619047616,
+      "mrr": 0.14285714285714285
     },
     "k5": {
-      "recall_at_k": 0.143,
-      "precision_at_k": 0.043,
-      "mrr": 0.089
+      "recall_at_k": 0.2857142857142857,
+      "precision_at_k": 0.07142857142857142,
+      "mrr": 0.17500000000000002
     },
     "k10": {
-      "recall_at_k": 0.357,
-      "precision_at_k": 0.043,
-      "mrr": 0.123
+      "recall_at_k": 0.5714285714285714,
+      "precision_at_k": 0.0642857142857143,
+      "mrr": 0.21921768707482991
     }
   },
-  "ragas": {
-    "context_recall": 1.0,
-    "context_precision": 0.721,
-    "faithfulness": 1.0,
-    "answer_relevancy": 0.831,
-    "judge": "gpt-4.1-mini",
-    "n_scored": 14,
-    "n_errors": 7
-  },
-  "note": "coverage-heavy gold on 162p paper; compare within-doc not to Attention"
+  "note": "post-Wave-E hillclimb: densest quote/section gold rematch (no re-embed); classic @k only",
+  "hillclimb": {
+    "before_r5": 0.14285714285714285,
+    "before_mrr5": 0.08928571428571429,
+    "after_r5": 0.2857142857142857,
+    "after_mrr5": 0.17500000000000002,
+    "lever": "gold_align_dense_quote_section"
+  }
 }

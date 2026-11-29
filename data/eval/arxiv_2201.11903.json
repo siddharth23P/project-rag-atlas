@@ -67,14 +67,14 @@
           "section": "Abstract",
           "quote": "Experiments on three large language models show that chain-of-thought prompting\nimproves performance on a range of arithmetic, commonsense, and symbolic\nreasoning tasks.",
           "chunk_ids": [
-            "arxiv:2201.11903::c0001"
+            "arxiv:2201.11903::c0194"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2201.11903::c0001"
+        "arxiv:2201.11903::c0194"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

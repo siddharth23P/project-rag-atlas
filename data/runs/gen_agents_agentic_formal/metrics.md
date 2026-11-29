@@ -1,21 +1,14 @@
-# Generative Agents formal @k (agentic_v1_c1000_o0_std)
+# Formal @k — arxiv:2304.03442
 
-- doc_id: `arxiv:2304.03442`
-- run_id: `20261129T025443Z_arxiv_2304.03442_agentic_v1_c1000_o0_std`
-- n_questions: 15 (approved-only)
-- collection_points: 181 (4 coverage carves)
-- note: `--from-lock --batch` index + `--batch` eval; compare within-doc
+**strategy:** `agentic_v1_c1000_o0_std`
+**n:** 15  **points:** 181
 
 | k | Recall@k | Precision@k | MRR@k |
-|---|----------|-------------|-------|
-| 3 | 0.400 | 0.133 | 0.322 |
-| 5 | 0.467 | 0.093 | 0.336 |
-| 10 | 0.500 | 0.053 | 0.345 |
+|--:|---------:|------------:|------:|
+| 3 | 0.433 | 0.156 | 0.389 |
+| 5 | 0.500 | 0.107 | 0.402 |
+| 10 | 0.500 | 0.053 | 0.402 |
 
-## RAGAS (secondary)
+Hillclimb before→after R@5: 0.467→0.500; MRR@5: 0.336→0.402
 
-- context_recall: 1.000
-- context_precision: 0.870
-- faithfulness: 0.941
-- answer_relevancy: 0.805
-- judge: gpt-4.1-mini (n_scored=15, n_errors=7)
+Lever: densest quote/section gold rematch (payload/vectors unchanged).

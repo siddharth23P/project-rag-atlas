@@ -17,14 +17,14 @@
           "section": "Abstract",
           "quote": "we propose iteration-level scheduling, a new\nscheduling mechanism that schedules execution at the gran-\nularity of iteration (instead of request) where the scheduler\ninvokes the execution engine to run only a single iteration of\nthe model on the batch.",
           "chunk_ids": [
-            "url:orca-osdi22::c0123"
+            "url:orca-osdi22::c0124"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "url:orca-osdi22::c0123"
+        "url:orca-osdi22::c0124"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "we suggest selective batching, which applies batching\nonly to a selected set of operations.",
           "chunk_ids": [
-            "url:orca-osdi22::c0002"
+            "url:orca-osdi22::c0124"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "url:orca-osdi22::c0002"
+        "url:orca-osdi22::c0124"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -67,14 +67,14 @@
           "section": "Abstract",
           "quote": "ORCA can signiﬁcantly out-\nperform NVIDIA FasterTransformer in terms of both latency\nand throughput: 36.9× throughput improvement at the same\nlevel of latency.",
           "chunk_ids": [
-            "url:orca-osdi22::c0124"
+            "url:orca-osdi22::c0125"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "url:orca-osdi22::c0124"
+        "url:orca-osdi22::c0125"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -342,7 +342,7 @@
           "section": "Abstract",
           "quote": "we propose iteration-level scheduling, a new\nscheduling mechanism that schedules execution at the gran-\nularity of iteration (instead of request) where the scheduler\ninvokes the execution engine to run only a single iteration of\nthe model on the batch.",
           "chunk_ids": [
-            "url:orca-osdi22::c0123"
+            "url:orca-osdi22::c0124"
           ]
         },
         {
@@ -350,15 +350,15 @@
           "section": "Abstract",
           "quote": "ORCA can signiﬁcantly out-\nperform NVIDIA FasterTransformer in terms of both latency\nand throughput: 36.9× throughput improvement at the same\nlevel of latency.",
           "chunk_ids": [
-            "url:orca-osdi22::c0124"
+            "url:orca-osdi22::c0125"
           ]
         }
       ],
       "question_type": "multi_hop_within_doc",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "url:orca-osdi22::c0123",
-        "url:orca-osdi22::c0124"
+        "url:orca-osdi22::c0124",
+        "url:orca-osdi22::c0125"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
