@@ -1,0 +1,41 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2309.15217",
+  "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+  "authors": [
+    "Shahul Es",
+    "Jithin James",
+    "Luis Espinosa-Anke",
+    "Steven Schockaert"
+  ],
+  "published_date": "2023-09-26",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2309.15217v2",
+  "abstract": "We introduce Ragas (Retrieval Augmented Generation Assessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations. Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself. With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions \\textit{without having to rely on ground truth human annotations}. We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.",
+  "topics": [
+    "databases",
+    "eval",
+    "llm",
+    "rag"
+  ],
+  "paper_type": "eval",
+  "related_papers": [
+    {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "Evaluating Large Language Models Trained on Code",
+      "doc_id": null,
+      "relation": "extends"
+    }
+  ],
+  "language": "en",
+  "page_count": 8,
+  "pdf_sha256": "6c24762a3f277fd120ed1adf34b01420ecf92f18ff6d1b5435fa0a09cb804ecb",
+  "ingested_at": "2026-11-29T04:28:53.710685Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}
