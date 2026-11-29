@@ -1,0 +1,403 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2203.15556",
+  "title": "Training Compute-Optimal Large Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "ch_q01",
+      "doc_id": "arxiv:2203.15556",
+      "question": "According to the abstract, what research question do the authors investigate about transformer LMs?",
+      "answer_reference": "The optimal model size and number of tokens under a given compute budget.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We investigate the optimal model size and number of tokens for training a transformer language model\nunder a given compute budget.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q02",
+      "doc_id": "arxiv:2203.15556",
+      "question": "For compute-optimal training, how should model size and training tokens scale when model size doubles?",
+      "answer_reference": "Training tokens should also be doubled — scale equally.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we ﬁnd that for compute-optimal training, the model size and\nthe number of training tokens should be scaled equally: for every doubling of model size the number\nof training tokens should also be doubled.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q03",
+      "doc_id": "arxiv:2203.15556",
+      "question": "How does Chinchilla’s size and data compare to Gopher under the same compute budget?",
+      "answer_reference": "70B parameters and 4× more data than Gopher’s setup.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and\n4× more more data.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q04",
+      "doc_id": "arxiv:2203.15556",
+      "question": "What MMLU average accuracy does the abstract report for Chinchilla?",
+      "answer_reference": "67.5% SOTA average, >7% improvement over Gopher.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Chinchilla reaches a state-of-the-art average accuracy of\n67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q05",
+      "doc_id": "arxiv:2203.15556",
+      "question": "How do the authors’ token-vs-params scaling recommendations differ from Kaplan et al. (2020) for a 10× compute increase?",
+      "answer_reference": "Kaplan: ~5.5× model / 1.8× tokens; authors: scale model size and tokens equally.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "Whilst we reach the same conclusion, we estimate that large models should be\ntrained for many more training tokens than recommended by the authors. Speciﬁcally, given a 10×\nincrease computational budget, they suggests that the size of the model should increase 5𝑌5× while\nthe number of training tokens should only increase 1.8×. Instead, we ﬁnd that model size and the\nnumber of training tokens should be scaled in equal proportions.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0144"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0144"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q06",
+      "doc_id": "arxiv:2203.15556",
+      "question": "What central FLOPs trade-off question does the paper revisit?",
+      "answer_reference": "Given a fixed FLOPs budget, how to trade off model size vs number of training tokens.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "In this work, we revisit the question: Given a ﬁxed FLOPs budget,1 how should one trade-oﬀ model\nsize and the number of training tokens?",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q07",
+      "doc_id": "arxiv:2203.15556",
+      "question": "For Gopher’s compute budget, what size and token counts do the authors predict and then verify with Chinchilla?",
+      "answer_reference": "4× smaller model trained on 4× more tokens; verified with a 70B model on 1.4T tokens.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Based on our estimated compute-optimal frontier, we predict that for the compute budget used\nto train Gopher, an optimal model should be 4 times smaller, while being training on 4 times more\ntokens. We verify this by training a morecompute-optimal 70B model, calledChinchilla, on 1.4 trillion\ntokens.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q08",
+      "doc_id": "arxiv:2203.15556",
+      "question": "According to Table 1, what are Chinchilla’s parameter count and training token count?",
+      "answer_reference": "70 billion parameters and 1.4 trillion tokens.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Table 1",
+          "quote": "Chinchilla 70 Billion 1.4 Trillion",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0012"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0012"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q09",
+      "doc_id": "arxiv:2203.15556",
+      "question": "What do all three estimation approaches predict about scaling parameters vs training tokens with more compute?",
+      "answer_reference": "Increase parameter count and training tokens equally (Table 2 proportions), unlike prior work.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Estimating the optimal parameter/training tokens allocation",
+          "quote": "parameter count and number of training tokens should be increased equally with more compute3—\nwith proportions reported in Table 2. This is in clear contrast to previous work on this topic and\nwarrants further investigation.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0145"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0145"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q10",
+      "doc_id": "arxiv:2203.15556",
+      "question": "What Approach-1 exponents a and b does the paper report for N_opt ∝ C^a and D_opt ∝ C^b?",
+      "answer_reference": "a = 0.50 and b = 0.50 (Table 2).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.1 Approach 1",
+          "quote": "ﬁnd that 𝑎 = 0𝑌50 and 𝑏 = 0𝑌50—as summarized in Table 2.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0146"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0146"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q11",
+      "doc_id": "arxiv:2203.15556",
+      "question": "What IsoFLOP (Approach 2) exponents a and b are reported in Table 2?",
+      "answer_reference": "a = 0.49 and b = 0.51.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.2 Approach 2",
+          "quote": "𝑎 = 0𝑌49 and 𝑏 = 0𝑌51—as summarized in Table 2.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0031"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q12",
+      "doc_id": "arxiv:2203.15556",
+      "question": "How do Kaplan et al. (2020) Table-2 exponents compare to Approach 1’s a and b for N_opt and D_opt?",
+      "answer_reference": "Kaplan a=0.73, b=0.27; Approach 1 finds a=0.50 and b=0.50 (equal scaling).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.1 Approach 1",
+          "quote": "ﬁnd that 𝑎 = 0𝑌50 and 𝑏 = 0𝑌50—as summarized in Table 2.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0146"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "Table 2",
+          "quote": "Kaplan et al. (2020) 0.73 0.27",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0038"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0146",
+        "arxiv:2203.15556::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q13",
+      "doc_id": "arxiv:2203.15556",
+      "question": "How does Chinchilla relate to Gopher in training FLOPs, and what 5-shot MMLU accuracy does it reach?",
+      "answer_reference": "Same FLOPs as Gopher; Chinchilla reaches 67.6% 5-shot MMLU (+7.6% over Gopher).",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "4 Chinchilla",
+          "quote": "Both Chinchilla and Gopher have been trained for the same number of FLOPs but diﬀer in the\nsize of the model and the number of training tokens.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0042"
+          ]
+        },
+        {
+          "page": 11,
+          "section": "4.2.2 MMLU",
+          "quote": "Chinchilla signiﬁcantly outperforms Gopher despite being much smaller, with an average accuracy of\n67.6%(improvinguponGopherby7.6%).",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0147"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0042",
+        "arxiv:2203.15556::c0147"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q14",
+      "doc_id": "arxiv:2203.15556",
+      "question": "What 5-shot MMLU average accuracy does Section 4.2.2 report for Chinchilla vs Gopher?",
+      "answer_reference": "67.6% for Chinchilla, improving on Gopher by 7.6%.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "4.2.2 MMLU",
+          "quote": "Chinchilla signiﬁcantly outperforms Gopher despite being much smaller, with an average accuracy of\n67.6%(improvinguponGopherby7.6%).",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0147"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0147"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ch_q15",
+      "doc_id": "arxiv:2203.15556",
+      "question": "What BIG-bench average accuracy improvement does Chinchilla show over Gopher?",
+      "answer_reference": "+10.7% absolute, reaching 65.1% vs 54.4% for Gopher.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "4.2.4 BIG-bench",
+          "quote": "We ﬁnd that Chinchilla improves the average performance\nby 10.7%, reaching an accuracy of 65.1% versus 54.4% for Gopher.",
+          "chunk_ids": [
+            "arxiv:2203.15556::c0053"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2203.15556::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
