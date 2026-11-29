@@ -607,6 +607,8 @@ USE_THE_INDEX_LUKE = UrlSeedSpec(
         "indexes, and reading EXPLAIN plans."
     ),
     authors=("Markus Winand",),
+)
+
 # Primary: https://www.rfc-editor.org/rfc/rfc9293.html (TCP) + HTTP/TLS RFCs
 # Wave E Batch 6C — bounded IETF RFC HTML pages only; never expand via crawl.
 IETF_TCP_HTTP_TLS = UrlSeedSpec(
