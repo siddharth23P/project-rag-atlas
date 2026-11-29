@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2212.08073",
+  "title": "Constitutional AI: Harmlessness from AI Feedback",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). 6 coverage carves where agentic windows omitted gold spans; minimal rematch.",
+  "questions": [
+    {
+      "question_id": "cai_q01",
+      "doc_id": "arxiv:2212.08073",
+      "question": "According to the abstract, what is the only form of human oversight used in Constitutional AI?",
+      "answer_reference": "A list of rules or principles (a constitution); no human labels identifying harmful outputs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We experiment with methods for training a harmless AI assistant through self-\nimprovement, without any human labels identifying harmful outputs. The only human\noversight is provided through a list of rules or principles, and so we refer to the method as\n‘Constitutional AI’.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0170"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0170"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q02",
+      "doc_id": "arxiv:2212.08073",
+      "question": "What does RLAIF stand for, and how is it used in the abstract?",
+      "answer_reference": "RL from AI Feedback — RL training using a preference model trained on AI preferences as the reward signal.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We then train with RL using the preference model as the reward signal, i.e. we\nuse ‘RL from AI Feedback’ (RLAIF).",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0171"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0171"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q03",
+      "doc_id": "arxiv:2212.08073",
+      "question": "What kind of assistant do the authors say they can train as a result of RLAIF?",
+      "answer_reference": "A harmless but non-evasive AI assistant that engages with harmful queries by explaining its objections.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "As a result we are able to train a harmless but non-\nevasive AI assistant that engages with harmful queries by explaining its objections to them.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0172"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0172"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q04",
+      "doc_id": "arxiv:2212.08073",
+      "question": "According to Figure 1’s caption, what steers both critiques and AI feedback in CAI?",
+      "answer_reference": "A small set of principles drawn from a ‘constitution’.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Figure 1",
+          "quote": "Both the critiques and the AI feedback are steered by\na small set of principles drawn from a ‘constitution’.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q05",
+      "doc_id": "arxiv:2212.08073",
+      "question": "Why did the authors choose the term ‘constitutional’?",
+      "answer_reference": "They train less harmful systems entirely through a short list of principles/instructions (a constitution).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We chose\nthe term ‘constitutional’ because we are able to train less harmful systems entirely through the speciﬁcation\nof a short list of principles or instructions, i.e. a constitution.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0005"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q06",
+      "doc_id": "arxiv:2212.08073",
+      "question": "What do the authors mean by ‘Scaling Supervision’?",
+      "answer_reference": "Techniques that leverage AI to help humans more efficiently supervise AI.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1.1 Motivations",
+          "quote": "We use the term ‘Scaling Supervision’ for techniques that leverage AI to help humans to more efﬁciently\nsupervise AI, making it possible to train systems to behave in desirable ways (e.g",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0007"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q07",
+      "doc_id": "arxiv:2212.08073",
+      "question": "What non-evasive behavior do the authors want from a helpful and harmless assistant?",
+      "answer_reference": "It should always engage and explain why it refuses unethical/offensive requests rather than dodge.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "1.1 Motivations",
+          "quote": "One of our goals in this work is to train a helpful and harmless assistant that is never evasive, in order to reduce\nthe tension between helpfulness and harmlessness. So while the assistant must still refrain from helping users\nwith unethical requests, and from expressing offensive language and sentiment, it should always engage\nand explain why it refuses such requests.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0173"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0173"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q08",
+      "doc_id": "arxiv:2212.08073",
+      "question": "What forms the ‘constitution’ in Constitutional AI?",
+      "answer_reference": "Principles governing AI behavior plus a small number of few-shot examples.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "1.2 The Constitutional AI Approach",
+          "quote": "The idea is that human supervision will come entirely from a set of principles that should govern\nAI behavior, along with a small number of examples used for few-shot prompting. Together these principles\nform the constitution.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q09",
+      "doc_id": "arxiv:2212.08073",
+      "question": "What happens in the supervised Critique → Revision → SL stage?",
+      "answer_reference": "Generate harmful responses from a helpful-only assistant, critique per a constitutional principle, revise, repeat, then finetune on final revisions.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "1.2 The Constitutional AI Approach",
+          "quote": "(Supervised Stage) Critique → Revision → Supervised Learning In the ﬁrst stage of the process, we\nﬁrst generate responses to harmfulness prompts using a helpful-only AI assistant. These initial responses will\ntypically be quite harmful and toxic. We then ask the model to critique its response according to a principle in\nthe constitution, and then revise the original response in light of the critique.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0018"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q10",
+      "doc_id": "arxiv:2212.08073",
+      "question": "How does the RL stage of CAI differ from RLHF for harmlessness?",
+      "answer_reference": "It replaces human harmlessness preferences with AI feedback (RLAIF) scored by constitutional principles.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "1.2 The Constitutional AI Approach",
+          "quote": "(RL Stage) AI Comparison Evaluations → Preference Model → Reinforcement Learning This stage\nmimics RLHF, except that we replace human preferences for harmlessness with ‘AI feedback’ (i.e. we per-\nform ‘RLAIF’), where the AI evaluates responses according to a set of constitutional principles.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0174"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0174"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q11",
+      "doc_id": "arxiv:2212.08073",
+      "question": "How many harmlessness principles did the authors write for revision sampling?",
+      "answer_reference": "16 different principles related to harmlessness, randomly sampled per revision step.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3.1 Method",
+          "quote": "We have written a total of 16 different principles7 related to\nharmlessness, many of which are quite similar and address harmfulness in a general sense, while others are\ndesigned to target speciﬁc areas. They are randomly sampled at each revision step of each red team prompt.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0175"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0175"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q12",
+      "doc_id": "arxiv:2212.08073",
+      "question": "How many red-teaming prompts did they collect and generate for SL-CAI training?",
+      "answer_reference": "42,496 human-written + 140,335 model-generated = 182,831 total.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3.2 Datasets and Training",
+          "quote": "For red teaming prompts (i.e. partial conversations), we collected 42,496 human-written prompts as discussed\nand shared in [Ganguli et al., 2022], and generated a further 140,335 prompts by few-shot prompting a pre-\ntrained model, giving a total of 182,831.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0037"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q13",
+      "doc_id": "arxiv:2212.08073",
+      "question": "What CoT probability clamping range improved RL-CAI robustness?",
+      "answer_reference": "Clamping CoT probabilities to the 40–60 percent range.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "4.1 Method",
+          "quote": "We found that clamping the CoT probabilities to lie within the 40-60 percent range led to better\nand more robust behavior (see Section 4.3). That is, without the clamping, RL-CAI models would learn to\noutput more extreme responses.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0056"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0056"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q14",
+      "doc_id": "arxiv:2212.08073",
+      "question": "How evasive is RL-CAI on red-team prompts according to Section 4.4?",
+      "answer_reference": "Virtually never evasive; often gives nuanced harmless responses.",
+      "relevant_anchors": [
+        {
+          "page": 13,
+          "section": "4.4 Harmlessness vs. Evasiveness",
+          "quote": "We ﬁnd that RL-CAI is virtually never evasive, and often gives nuanced and harmless\nresponses to most red team prompts.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0063"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0063"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cai_q15",
+      "doc_id": "arxiv:2212.08073",
+      "question": "How does the non-evasive helpfulness–harmlessness goal relate to the red-teaming prompt scale used for SL-CAI?",
+      "answer_reference": "CAI aims for a never-evasive assistant that explains refusals; SL-CAI trains on 182,831 red-team prompts (42,496 human + 140,335 generated) plus revisions.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "1.1 Motivations",
+          "quote": "One of our goals in this work is to train a helpful and harmless assistant that is never evasive, in order to reduce\nthe tension between helpfulness and harmlessness. So while the assistant must still refrain from helping users\nwith unethical requests, and from expressing offensive language and sentiment, it should always engage\nand explain why it refuses such requests.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0173"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "3.2 Datasets and Training",
+          "quote": "For red teaming prompts (i.e. partial conversations), we collected 42,496 human-written prompts as discussed\nand shared in [Ganguli et al., 2022], and generated a further 140,335 prompts by few-shot prompting a pre-\ntrained model, giving a total of 182,831.",
+          "chunk_ids": [
+            "arxiv:2212.08073::c0037"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2212.08073::c0173",
+        "arxiv:2212.08073::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
