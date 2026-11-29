@@ -923,7 +923,6 @@ POSTGRESQL_DOCS = UrlSeedSpec(
     authors=("The PostgreSQL Global Development Group",),
 )
 
-<<<<<<< HEAD
 # Primary: https://grpc.io/docs/
 # Wave E Batch 6B — concept + core guides only; never expand via link crawl.
 GRPC_DOCS = UrlSeedSpec(
@@ -950,10 +949,29 @@ GRPC_DOCS = UrlSeedSpec(
         "error handling, authentication, cancellation, and keepalive."
     ),
     authors=("gRPC Authors", "CNCF"),
-=======
+)
 
-# Primary: https://sre.google/sre-book/table-of-contents/
-# Wave E Batch 6B — bounded free OA chapters only; never crawl the whole TOC.
+URL_SEEDS: dict[str, UrlSeedSpec] = {
+PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
+    LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
+    LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
+    RAGAS_DOCS.slug: RAGAS_DOCS,
+    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
+    QDRANT_DOCS.slug: QDRANT_DOCS,
+    FASTAPI_DOCS.slug: FASTAPI_DOCS,
+    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
+    VLLM_DOCS.slug: VLLM_DOCS,
+    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
+    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
+    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
+    DOCKER_DOCS.slug: DOCKER_DOCS,
+    REDIS_DOCS.slug: REDIS_DOCS,
+    KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
+    POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
+    GRPC_DOCS.slug: GRPC_DOCS,
+    SRE_BOOK.slug: SRE_BOOK,
+}
+
 SRE_BOOK = UrlSeedSpec(
     slug="sre-book",
     title="Google SRE Book (selected chapters)",
@@ -978,29 +996,5 @@ SRE_BOOK = UrlSeedSpec(
         "emergency response."
     ),
     authors=("Betsy Beyer", "Chris Jones", "Jennifer Petoff", "Niall Richard Murphy", "Google SRE"),
->>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
 )
 
-URL_SEEDS: dict[str, UrlSeedSpec] = {
-    PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
-    LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
-    LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
-    RAGAS_DOCS.slug: RAGAS_DOCS,
-    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
-    QDRANT_DOCS.slug: QDRANT_DOCS,
-    FASTAPI_DOCS.slug: FASTAPI_DOCS,
-    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
-    VLLM_DOCS.slug: VLLM_DOCS,
-    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
-    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
-    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
-    DOCKER_DOCS.slug: DOCKER_DOCS,
-    REDIS_DOCS.slug: REDIS_DOCS,
-    KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
-    POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
-<<<<<<< HEAD
-    GRPC_DOCS.slug: GRPC_DOCS,
-=======
-    SRE_BOOK.slug: SRE_BOOK,
->>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
-}

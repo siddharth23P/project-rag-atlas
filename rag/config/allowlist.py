@@ -60,15 +60,12 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 6A — PostgreSQL docs
         "www.postgresql.org",
         "postgresql.org",
-<<<<<<< HEAD
         # Wave E Batch 6B — gRPC official docs
         "grpc.io",
         "www.grpc.io",
-=======
-        # Wave E Batch 6B — Google SRE Book free chapters
+        # Wave E Batch 6B — Google SRE Book
         "sre.google",
         "www.sre.google",
->>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
     }
 )
 
@@ -122,11 +119,9 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".postgresql.org"):
         return True
-<<<<<<< HEAD
     if host.endswith(".grpc.io"):
-=======
+        return True
     if host.endswith(".sre.google") or host == "sre.google":
->>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
         return True
     return False
 
@@ -166,10 +161,8 @@ def url_host_allowed(url: str) -> bool:
         return True
     if host.endswith(".postgresql.org"):
         return True
-<<<<<<< HEAD
     if host.endswith(".grpc.io"):
-=======
+        return True
     if host.endswith(".sre.google") or host == "sre.google":
->>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
         return True
     return False
