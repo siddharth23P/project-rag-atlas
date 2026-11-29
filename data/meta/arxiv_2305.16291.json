@@ -1,0 +1,46 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2305.16291",
+  "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+  "authors": [
+    "Guanzhi Wang",
+    "Yuqi Xie",
+    "Yunfan Jiang",
+    "Ajay Mandlekar",
+    "Chaowei Xiao",
+    "Yuke Zhu",
+    "Linxi Fan",
+    "Anima Anandkumar"
+  ],
+  "published_date": "2023-05-25",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2305.16291v2",
+  "abstract": "We introduce Voyager, the first LLM-powered embodied lifelong learning agent in Minecraft that continuously explores the world, acquires diverse skills, and makes novel discoveries without human intervention. Voyager consists of three key components: 1) an automatic curriculum that maximizes exploration, 2) an ever-growing skill library of executable code for storing and retrieving complex behaviors, and 3) a new iterative prompting mechanism that incorporates environment feedback, execution errors, and self-verification for program improvement. Voyager interacts with GPT-4 via blackbox queries, which bypasses the need for model parameter fine-tuning. The skills developed by Voyager are temporally extended, interpretable, and compositional, which compounds the agent's abilities rapidly and alleviates catastrophic forgetting. Empirically, Voyager shows strong in-context lifelong learning capability and exhibits exceptional proficiency in playing Minecraft. It obtains 3.3x more unique items, travels 2.3x longer distances, and unlocks key tech tree milestones up to 15.3x faster than prior SOTA. Voyager is able to utilize the learned skill library in a new Minecraft world to solve novel tasks from scratch, while other techniques struggle to generalize. We open-source our full codebase and prompts at https://voyager.minedojo.org/.",
+  "topics": [
+    "agents",
+    "llm",
+    "tool-use"
+  ],
+  "paper_type": "systems",
+  "related_papers": [
+    {
+      "title": "SayCan: Grounding Language in Robotic Affordances",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+      "doc_id": null,
+      "relation": "prerequisite"
+    }
+  ],
+  "language": "en",
+  "page_count": 42,
+  "pdf_sha256": "769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+  "ingested_at": "2026-11-29T02:40:04.354283Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "llm_draft_review"
+  ]
+}
