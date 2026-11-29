@@ -1,0 +1,344 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2309.15217",
+  "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "ragas_p_q01",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What is Ragas?",
+      "answer_reference": "A framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We introduce Ragas (Retrieval Augmented Generation Assessment), a framework for reference-free evaluation of Retrieval Aug- mented Generation (RAG) pipelines.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0047"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0047"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q02",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What modules compose a RAG system according to the paper?",
+      "answer_reference": "A retrieval module and an LLM-based generation module that provide LLMs with knowledge from a reference textual database.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natu- ral language layer between a user and textual databases,",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0047"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0047"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q03",
+      "doc_id": "arxiv:2309.15217",
+      "question": "Why is evaluating RAG architectures challenging?",
+      "answer_reference": "Several dimensions matter: retrieval of relevant focused passages, the LLM’s faithful use of those passages, and generation quality.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Evaluating RAG architectures is, however, chal- lenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the genera- tion itself.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0048"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0048"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q04",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What does Ragas provide for evaluation?",
+      "answer_reference": "A suite of metrics to evaluate those dimensions without relying on ground-truth human annotations.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions without having to rely on ground truth human annotations.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0003"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q05",
+      "doc_id": "arxiv:2309.15217",
+      "question": "Why do the authors argue such a framework matters?",
+      "answer_reference": "It can crucially contribute to faster evaluation cycles of RAG architectures amid fast LLM adoption.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We posit that such a framework can crucially contribute to faster evaluation cycles of RAG architectures, which is especially important given the fast adoption of LLMs.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q06",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What is faithfulness in Ragas?",
+      "answer_reference": "The idea that the answer should be grounded in the given context (to avoid hallucinations).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Metrics",
+          "quote": "Faithfulness refers to the idea that the an- swer should be grounded in the given context.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0049"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0049"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q07",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What does answer relevance penalise?",
+      "answer_reference": "Incomplete answers or answers with redundant information (it does not take factuality into account).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Metrics",
+          "quote": "answer relevance does not take into account fac- tuality, but penalises cases where the answer is incomplete or where it contains redundant informa- tion.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0050"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q08",
+      "doc_id": "arxiv:2309.15217",
+      "question": "How is Answer Relevancy described?",
+      "answer_reference": "It measures how directly a response addresses and is appropriate for a given question, penalizing redundant or incomplete answers.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Metrics",
+          "quote": "Answer Relevancy measures the degree to which a response directly addresses and is appropriate for a given question.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0028"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q09",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What is context relevance?",
+      "answer_reference": "Retrieved context should be focused, with as little irrelevant information as possible.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Metrics",
+          "quote": "Context Relevance refers to the idea that the retrieved context should be focused, containing as little irrelevant informa- tion as possible.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0051"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0051"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q10",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What need do the conclusions highlight?",
+      "answer_reference": "Automated reference-free evaluation of RAG systems.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Conclusions",
+          "quote": "Conclusions We have highlighted the need for automated reference-free evaluation of RAG systems.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q11",
+      "doc_id": "arxiv:2309.15217",
+      "question": "Which three assessment dimensions do the authors emphasize in conclusions?",
+      "answer_reference": "Faithfulness, answer relevance, and context relevance.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Conclusions",
+          "quote": "faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the ques- tion) and context relevance (i.e. is the retrieved context sufficiently focused).",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q12",
+      "doc_id": "arxiv:2309.15217",
+      "question": "What dataset do the authors introduce to support the framework?",
+      "answer_reference": "WikiEval, a dataset with human judgements.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Conclusions",
+          "quote": "we have introduced WikiEval, a dataset which human judgements of these three different aspects. Finally, we have also described Ragas, our implementation of the three considered quality aspects. This",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ragas_p_q13_mh",
+      "doc_id": "arxiv:2309.15217",
+      "question": "Across abstract and conclusions, how do Ragas metrics relate to reference-free RAG evaluation?",
+      "answer_reference": "Ragas offers reference-free metrics for RAG dimensions; conclusions stress assessing faithfulness, answer relevance, and context relevance without ground-truth dependence.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "With Ragas, we put forward a suite of metrics which can be used to evaluate these different dimensions without having to rely on ground truth human annotations.",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0003"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Conclusions",
+          "quote": "faithfulness (i.e. is the answer grounded in the retrieved context), answer relevance (i.e. does the answer address the ques- tion) and context relevance (i.e. is the retrieved context sufficiently focused).",
+          "chunk_ids": [
+            "arxiv:2309.15217::c0030"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2309.15217::c0003",
+        "arxiv:2309.15217::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:35:00Z",
+      "notes": null
+    }
+  ]
+}

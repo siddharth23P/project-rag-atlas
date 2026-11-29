@@ -46,6 +46,7 @@ data/raw/**
 !data/raw/arxiv_2306.00978.pdf
 !data/raw/arxiv_1910.02054.pdf
 !data/raw/arxiv_2203.15556.pdf
+!data/raw/arxiv_2309.15217.pdf
 !data/raw/arxiv_2001.08361.pdf
 !data/raw/arxiv_2009.03300.pdf
 !data/raw/arxiv_2009.03300.pdf
@@ -103,6 +104,7 @@ data/meta/**
 !data/meta/arxiv_2306.00978.json
 !data/meta/arxiv_1910.02054.json
 !data/meta/arxiv_2203.15556.json
+!data/meta/arxiv_2309.15217.json
 !data/meta/arxiv_2001.08361.json
 !data/meta/arxiv_2009.03300.json
 !data/meta/arxiv_2212.10496.json
@@ -159,6 +161,7 @@ data/eval/**
 !data/eval/arxiv_2306.00978.json
 !data/eval/arxiv_1910.02054.json
 !data/eval/arxiv_2203.15556.json
+!data/eval/arxiv_2309.15217.json
 !data/eval/arxiv_2001.08361.json
 !data/eval/arxiv_2009.03300.json
 !data/eval/arxiv_2212.10496.json
@@ -305,6 +308,8 @@ data/runs/**
 # Wave E Chinchilla formal @k run (Batch 7C; stable alias)
 !data/runs/chinchilla_agentic_formal/
 !data/runs/chinchilla_agentic_formal/**
+!data/runs/ragas_paper_agentic_formal/
+!data/runs/ragas_paper_agentic_formal/**
 # Wave E LLaMA formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/llama_agentic_formal/
 !data/runs/llama_agentic_formal/**
