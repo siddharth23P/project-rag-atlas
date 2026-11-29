@@ -56,6 +56,7 @@ data/raw/**
 !data/raw/url_langsmith-docs.txt
 !data/raw/url_pydantic-ai-docs.txt
 !data/raw/url_orca-osdi22.pdf
+!data/raw/url_paxos-simple.pdf
 !data/raw/url_docker-docs.txt
 !data/raw/url_redis-docs.txt
 !data/raw/url_kubernetes-docs.txt
@@ -95,6 +96,7 @@ data/meta/**
 !data/meta/url_langsmith-docs.json
 !data/meta/url_pydantic-ai-docs.json
 !data/meta/url_orca-osdi22.json
+!data/meta/url_paxos-simple.json
 !data/meta/url_docker-docs.json
 !data/meta/url_redis-docs.json
 !data/meta/url_kubernetes-docs.json
@@ -135,6 +137,7 @@ data/eval/**
 !data/eval/url_langsmith-docs.json
 !data/eval/url_pydantic-ai-docs.json
 !data/eval/url_orca-osdi22.json
+!data/eval/url_paxos-simple.json
 !data/eval/url_docker-docs.json
 !data/eval/url_redis-docs.json
 !data/eval/url_kubernetes-docs.json
@@ -219,6 +222,8 @@ data/runs/**
 # Wave E Orca OSDI22 formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/orca_agentic_formal/
 !data/runs/orca_agentic_formal/**
+!data/runs/paxos_agentic_formal/
+!data/runs/paxos_agentic_formal/**
 # Wave E Redis docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/redis_agentic_formal/
 !data/runs/redis_agentic_formal/**

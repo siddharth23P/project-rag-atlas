@@ -143,6 +143,12 @@ python -m scripts.ingest_url --slug kubernetes-docs
 python -m scripts.validate_eval --doc-id url:kubernetes-docs
 python -m scripts.index_doc --doc-id url:kubernetes-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:kubernetes-docs --batch
+
+# Paxos Made Simple (Batch 7D OA PDF):
+python -m scripts.ingest_oa_pdf --slug paxos-simple
+python -m scripts.validate_eval --doc-id url:paxos-simple
+python -m scripts.index_doc --doc-id url:paxos-simple --from-lock --batch
+python -m scripts.run_eval --doc-id url:paxos-simple --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.

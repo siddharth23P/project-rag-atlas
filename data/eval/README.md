@@ -40,6 +40,7 @@ data/eval/url_httpx-tenacity.json   # httpx + tenacity (Batch 3D, source=url)
 data/eval/url_langsmith-docs.json   # LangSmith docs (Batch 3D, source=url)
 data/eval/url_pydantic-ai-docs.json # Pydantic AI docs (Batch 3D, source=url)
 data/eval/url_orca-osdi22.json      # Orca OSDI22 OA PDF (Batch 7B, source=url)
+data/eval/url_paxos-simple.json     # Paxos Made Simple OA PDF (Batch 7D, source=url)
 data/eval/url_docker-docs.json      # Docker Engine+Compose docs (Batch 6A, source=url)
 data/eval/url_redis-docs.json       # Redis docs (Batch 6A, source=url)
 ```
@@ -85,6 +86,7 @@ python -m scripts.validate_eval --doc-id url:orca-osdi22
 python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.validate_eval --doc-id url:redis-docs
 python -m scripts.validate_eval --doc-id url:postgresql-docs
+python -m scripts.validate_eval --doc-id url:paxos-simple
 ```
 
 Schema-only:

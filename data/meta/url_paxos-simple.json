@@ -1,0 +1,26 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:paxos-simple",
+  "title": "Paxos Made Simple",
+  "authors": [
+    "Leslie Lamport"
+  ],
+  "published_date": "2001-11-01",
+  "source": "url",
+  "source_url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+  "abstract": "The Paxos algorithm, when presented in plain English, is very simple. This note explains the consensus algorithm and the distributed state-machine replication approach built on it, including proposers, acceptors, learners, prepare/accept phases, and how safety and progress interact.",
+  "topics": [
+    "distributed"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 14,
+  "pdf_sha256": "c83b5141257730d6fd20097ef17ebd02a02dfcb1809bad5873b7739659bb3f2b",
+  "ingested_at": "2026-11-29T02:49:01.950750Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "related_papers"
+  ]
+}

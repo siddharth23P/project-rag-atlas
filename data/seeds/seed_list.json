@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker Engine+Compose (url:docker-docs) done; Batch 6A Redis docs (url:redis-docs) done; Batch 6A Kubernetes Concepts (url:kubernetes-docs) done; Batch 6A PostgreSQL docs (url:postgresql-docs) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -328,6 +328,17 @@
       "status": "done",
       "seed_pages": 10,
       "notes": "Wave E Batch 6A — isolation/MVCC/locks, indexes/EXPLAIN, WAL, performance (no crawl)"
+    },
+    {
+      "doc_id": "url:paxos-simple",
+      "source": "url",
+      "title": "Paxos Made Simple",
+      "primary_url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+      "bucket": "distributed_systems",
+      "priority": 18,
+      "status": "done",
+      "seed_pages": 1,
+      "notes": "Wave E Batch 7D; Lamport OA PDF"
     }
   ]
 }
