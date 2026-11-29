@@ -74,6 +74,9 @@ data/raw/**
 !data/raw/url_pydantic-ai-docs.txt
 !data/raw/url_orca-osdi22.pdf
 !data/raw/url_paxos-simple.pdf
+!data/eval/url_raft-consensus.json
+!data/meta/url_raft-consensus.json
+!data/raw/url_raft-consensus.pdf
 !data/raw/url_docker-docs.txt
 !data/raw/url_redis-docs.txt
 !data/raw/arxiv_2302.13971.pdf
@@ -310,6 +313,8 @@ data/runs/**
 !data/runs/orca_agentic_formal/**
 !data/runs/paxos_agentic_formal/
 !data/runs/paxos_agentic_formal/**
+!data/runs/raft_agentic_formal/
+!data/runs/raft_agentic_formal/**
 # Wave E Redis docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/redis_agentic_formal/
 !data/runs/redis_agentic_formal/**

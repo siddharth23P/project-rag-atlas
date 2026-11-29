@@ -373,3 +373,9 @@ Declared in `pyproject.toml`. Core: `langchain`, `langchain-text-splitters`, `la
 - First paper: *Attention Is All You Need* (`arxiv:1706.03762`)
 - Observability: **Langfuse local Docker only** (not LangSmith)
 - Collection: single dense `research_chunks_v1`; hybrid later
+
+# Raft consensus (Batch 7D OA PDF):
+python -m scripts.ingest_oa_pdf --slug raft-consensus
+python -m scripts.validate_eval --doc-id url:raft-consensus
+python -m scripts.index_doc --doc-id url:raft-consensus --from-lock --batch
+python -m scripts.run_eval --doc-id url:raft-consensus --batch

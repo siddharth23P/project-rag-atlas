@@ -1,0 +1,23 @@
+{
+  "doc_id": "url:raft-consensus",
+  "arxiv_id": null,
+  "pdf_url": "https://raft.github.io/raft.pdf",
+  "pdf_path": "data/raw/url_raft-consensus.pdf",
+  "pdf_sha256": "5a5c679b6a7c88007faeff8c3eef19a77e9e5caa8bd7390922584fe8ecf0ce1f",
+  "byte_size": 567533,
+  "fetched_at": "2026-11-29T03:03:01.242795Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=18",
+    "no_crawl",
+    "batch_7d",
+    "raft"
+  ],
+  "seed_urls": [
+    "https://raft.github.io/raft.pdf"
+  ]
+}

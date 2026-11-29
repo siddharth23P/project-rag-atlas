@@ -137,6 +137,7 @@ python -m scripts.validate_eval --doc-id arxiv:2310.06770
 python -m scripts.validate_eval --doc-id arxiv:2310.08560
 python -m scripts.validate_eval --doc-id url:use-the-index-luke
 python -m scripts.validate_eval --doc-id url:paxos-simple
+python -m scripts.validate_eval --doc-id url:raft-consensus
 python -m scripts.validate_eval --doc-id url:grpc-docs
 python -m scripts.validate_eval --doc-id url:sre-book
 python -m scripts.validate_eval --doc-id url:kubernetes-docs

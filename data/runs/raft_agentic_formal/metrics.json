@@ -1,0 +1,16 @@
+{
+  "doc_id": "url:raft-consensus",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
+  "n_questions": 12,
+  "collection_points": null,
+  "run_id": null,
+  "blocked": true,
+  "batch": true,
+  "blocker": "OpenAI billing hard limit \u2014 cannot Batch-embed/index or run_eval; resume --from-lock --batch when credits return (no --force).",
+  "metrics": null,
+  "aggregate_atk": null,
+  "ragas": null,
+  "lock_chunks": 116,
+  "notes": "Steps 1\u20133 complete; formal @k deferred honestly (agents.md: no fake scores)."
+}

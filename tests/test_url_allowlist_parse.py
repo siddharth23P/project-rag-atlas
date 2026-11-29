@@ -309,3 +309,8 @@ def test_paxos_pdf_host_allowlisted() -> None:
     assert host_allowed("https://lamport.azurewebsites.net/pubs/paxos-simple.pdf")
     assert host_allowed("https://foo.azurewebsites.net/x.pdf")
     assert not host_allowed("https://evil.example/paxos.pdf")
+def test_raft_pdf_host_allowlisted() -> None:
+    assert host_allowed("https://raft.github.io/raft.pdf")
+    assert host_allowed("https://pages.github.io/x.pdf")
+    assert not host_allowed("https://evil.example/raft.pdf")
+
