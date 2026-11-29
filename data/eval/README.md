@@ -52,6 +52,7 @@ data/eval/url_pydantic-ai-docs.json # Pydantic AI docs (Batch 3D, source=url)
 data/eval/url_orca-osdi22.json      # Orca OSDI22 OA PDF (Batch 7B, source=url)
 data/eval/url_paxos-simple.json     # Paxos Made Simple OA PDF (Batch 7D, source=url)
 data/eval/url_docker-docs.json      # Docker Engine+Compose docs (Batch 6A, source=url)
+data/eval/url_sre-book.json         # Google SRE Book chapters (Batch 6B, source=url)
 data/eval/url_redis-docs.json       # Redis docs (Batch 6A, source=url)
 data/eval/arxiv_2302.13971.json   # LLaMA (Wave E Batch 4D)
 data/eval/url_kubernetes-docs.json # Kubernetes Concepts (Batch 6A, source=url)
@@ -113,6 +114,7 @@ python -m scripts.validate_eval --doc-id arxiv:2302.13971
 python -m scripts.validate_eval --doc-id url:postgresql-docs
 python -m scripts.validate_eval --doc-id arxiv:2303.18223
 python -m scripts.validate_eval --doc-id url:paxos-simple
+python -m scripts.validate_eval --doc-id url:sre-book
 ```
 
 Schema-only:

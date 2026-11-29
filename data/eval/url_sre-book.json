@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:sre-book",
+  "title": "Google SRE Book (selected chapters)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "sre_q01",
+      "doc_id": "url:sre-book",
+      "question": "What traditional SRE saying opens the Introduction chapter?",
+      "answer_reference": "Hope is not a strategy.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Google SRE - Introduction",
+          "quote": "Hope is not a strategy.",
+          "chunk_ids": [
+            "url:sre-book::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q02",
+      "doc_id": "url:sre-book",
+      "question": "How does the book describe SRE relative to traditional operations work?",
+      "answer_reference": "SRE does historically operational work using engineers with software expertise who design and implement automation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Google’s Approach to Service Management: Site Reliability Engineering",
+          "quote": "SRE is fundamentally doing work that has historically been done by an operations team, but using engineers with software expertise, and banking on the fact that these engineers are inherently both predisposed to, and have the ability to, design and implement automation",
+          "chunk_ids": [
+            "url:sre-book::c0011"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q03",
+      "doc_id": "url:sre-book",
+      "question": "What fraction of an SRE’s time should stay below toil, and what should the rest focus on?",
+      "answer_reference": "Keep toil below 50%; at least 50% should be engineering project work that reduces future toil or adds service features.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Tenets of SRE",
+          "quote": "an advertised goal of keeping operational work (i.e., toil) below 50% of each SRE’s time. At least 50% of each SRE’s time should be spent on engineering project work that will either reduce future toil or add service features.",
+          "chunk_ids": [
+            "url:sre-book::c0146"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0146"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q04",
+      "doc_id": "url:sre-book",
+      "question": "What conflict does an error budget resolve between development and SRE?",
+      "answer_reference": "It resolves the structural conflict of incentives; SREs and product developers aim to spend the error budget for maximum feature velocity rather than chasing zero outages.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Embracing Risk",
+          "quote": "The use of an error budget resolves the structural conflict of incentives between development and SRE. SRE’s goal is no longer \"zero outages\"; rather, SREs and product developers aim to spend the error budget getting maximum feature velocity.",
+          "chunk_ids": [
+            "url:sre-book::c0027"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q05",
+      "doc_id": "url:sre-book",
+      "question": "What is an SLI according to the Service Level Objectives chapter?",
+      "answer_reference": "A carefully defined quantitative measure of some aspect of the level of service that is provided.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Service Level Objectives",
+          "quote": "An SLI is a service level indicator—a carefully defined quantitative measure of some aspect of the level of service that is provided.",
+          "chunk_ids": [
+            "url:sre-book::c0097"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0097"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q06",
+      "doc_id": "url:sre-book",
+      "question": "What is an SLO, and how is it typically structured relative to an SLI?",
+      "answer_reference": "A target value or range for a service level measured by an SLI, structured as SLI ≤ target or lower ≤ SLI ≤ upper.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Service Level Objectives › Objectives",
+          "quote": "An SLO is a service level objective: a target value or range of values for a service level that is measured by an SLI. A natural structure for SLOs is thus SLI ≤ target, or lower bound ≤ SLI ≤ upper bound.",
+          "chunk_ids": [
+            "url:sre-book::c0100"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0100"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q07",
+      "doc_id": "url:sre-book",
+      "question": "How does the book define toil?",
+      "answer_reference": "Work tied to running a production service that tends to be manual, repetitive, automatable, tactical, devoid of enduring value, and that scales linearly as a service grows.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Eliminating Toil",
+          "quote": "Toil is the kind of work tied to running a production service that tends to be manual, repetitive, automatable, tactical, devoid of enduring value, and that scales linearly as a service grows.",
+          "chunk_ids": [
+            "url:sre-book::c0143"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0143"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q08",
+      "doc_id": "url:sre-book",
+      "question": "What are the four golden signals of monitoring?",
+      "answer_reference": "Latency, traffic, errors, and saturation.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Monitoring Distributed Systems › The Four Golden Signals",
+          "quote": "The four golden signals of monitoring are latency, traffic, errors, and saturation. If you can only measure four metrics of your user-facing system, focus on these four.",
+          "chunk_ids": [
+            "url:sre-book::c0180"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0180"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q09",
+      "doc_id": "url:sre-book",
+      "question": "How does the monitoring chapter contrast black-box and white-box monitoring?",
+      "answer_reference": "Black-box is symptom-oriented and represents active problems now; white-box depends on internals (contrasted after stating heavy white-box with modest black-box use).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Monitoring Distributed Systems › Black-Box Versus White-Box",
+          "quote": "We combine heavy use of white-box monitoring with modest but critical uses of black-box monitoring. The simplest way to think about black-box monitoring versus white-box monitoring is that black-box monitoring is symptom-oriented and represents active—not predicted—problems: \"The system isn’t working correctly, right now.\"",
+          "chunk_ids": [
+            "url:sre-book::c0176"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0176"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q10",
+      "doc_id": "url:sre-book",
+      "question": "What traditional SRE blessing opens the Practical Alerting chapter?",
+      "answer_reference": "May the queries flow, and the pager stay silent.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Practical Alerting from Time-Series Data",
+          "quote": "May the queries flow, and the pager stay silent.",
+          "chunk_ids": [
+            "url:sre-book::c0213"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0213"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q11",
+      "doc_id": "url:sre-book",
+      "question": "What must a postmortem focus on to be truly blameless?",
+      "answer_reference": "Identifying contributing causes without indicting any individual or team for bad or inappropriate behavior.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Postmortem Culture: Learning from Failure",
+          "quote": "For a postmortem to be truly blameless, it must focus on identifying the contributing causes of the incident without indicting any individual or team for bad or inappropriate behavior.",
+          "chunk_ids": [
+            "url:sre-book::c0276"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0276"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q12",
+      "doc_id": "url:sre-book",
+      "question": "What does the incident commander hold and do during incident response?",
+      "answer_reference": "Holds the high-level state about the incident and structures the response task force, assigning responsibilities by need and priority.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Managing Incidents › Recursive Separation of Responsibilities",
+          "quote": "The incident commander holds the high-level state about the incident. They structure the incident response task force, assigning responsibilities according to need and priority.",
+          "chunk_ids": [
+            "url:sre-book::c0307"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0307"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q13",
+      "doc_id": "url:sre-book",
+      "question": "Why prefer declaring an incident early?",
+      "answer_reference": "Better to declare early, find a simple fix, and close out than to spin up the framework hours into a burgeoning problem.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Managing Incidents › When to Declare an Incident",
+          "quote": "It is better to declare an incident early and then find a simple fix and close out the incident than to have to spin up the incident management framework hours into a burgeoning problem.",
+          "chunk_ids": [
+            "url:sre-book::c0322"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0322"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q14",
+      "doc_id": "url:sre-book",
+      "question": "What metric best evaluates emergency response effectiveness?",
+      "answer_reference": "How quickly the response team restores health — MTTR.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 Emergency Response / Intro tenets (Emergency Response)",
+          "quote": "The most relevant metric in evaluating the effectiveness of emergency response is how quickly the response team can bring the system back to health—that is, the MTTR.",
+          "chunk_ids": [
+            "url:sre-book::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "sre_q15",
+      "doc_id": "url:sre-book",
+      "question": "How do SLOs and the 50% toil cap jointly shape SRE engineering priorities?",
+      "answer_reference": "SLOs set quantitative service targets via SLIs; the 50% toil cap forces remaining time into engineering that improves reliability/performance (often helping meet SLOs) rather than pure ops grind.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Service Level Objectives",
+          "quote": "An SLO is a service level objective: a target value or range of values for a service level that is measured by an SLI. A natural structure for SLOs is thus SLI ≤ target, or lower bound ≤ SLI ≤ upper bound.",
+          "chunk_ids": [
+            "url:sre-book::c0100"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "1 Tenets of SRE",
+          "quote": "an advertised goal of keeping operational work (i.e., toil) below 50% of each SRE’s time. At least 50% of each SRE’s time should be spent on engineering project work that will either reduce future toil or add service features.",
+          "chunk_ids": [
+            "url:sre-book::c0146"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:sre-book::c0100",
+        "url:sre-book::c0146"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": "Multi-hop across Intro tenets (toil cap) and SLO chapter."
+    }
+  ]
+}

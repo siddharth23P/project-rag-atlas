@@ -138,6 +138,12 @@ python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.index_doc --doc-id url:docker-docs --from-lock --batch
 python -m scripts.run_eval --doc-id url:docker-docs --batch
 
+# Google SRE Book selected chapters (Batch 6B):
+python -m scripts.ingest_url --slug sre-book
+python -m scripts.validate_eval --doc-id url:sre-book
+python -m scripts.index_doc --doc-id url:sre-book --from-lock --batch
+python -m scripts.run_eval --doc-id url:sre-book --batch
+
 # Kubernetes Concepts (Batch 6A; bounded seeds, no crawl):
 python -m scripts.ingest_url --slug kubernetes-docs
 python -m scripts.validate_eval --doc-id url:kubernetes-docs

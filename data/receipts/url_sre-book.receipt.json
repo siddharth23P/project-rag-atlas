@@ -1,0 +1,28 @@
+{
+  "doc_id": "url:sre-book",
+  "arxiv_id": null,
+  "pdf_url": "https://sre.google/sre-book/table-of-contents/",
+  "pdf_path": "data/raw/url_sre-book.txt",
+  "pdf_sha256": "cbd15c04a8a8b68645c8b8943c77ecd44238e15a704243085d2c2fb5bd175939",
+  "byte_size": 204555,
+  "fetched_at": "2026-11-29T02:42:37.225445Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=9",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://sre.google/sre-book/introduction/",
+    "https://sre.google/sre-book/embracing-risk/",
+    "https://sre.google/sre-book/service-level-objectives/",
+    "https://sre.google/sre-book/eliminating-toil/",
+    "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "https://sre.google/sre-book/practical-alerting/",
+    "https://sre.google/sre-book/postmortem-culture/",
+    "https://sre.google/sre-book/managing-incidents/",
+    "https://sre.google/sre-book/emergency-response/"
+  ]
+}
