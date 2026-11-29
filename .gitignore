@@ -254,6 +254,13 @@ data/runs/**
 !data/runs/chunk_ablation_summary.json
 !data/runs/chunk_ablation_table.md
 !data/runs/bert_eval_summary.md
+# Small-set retrieval upgrade (E1–E2both finished artifacts)
+!data/runs/retrieval-upgrade-smallset/
+!data/runs/retrieval-upgrade-smallset/*.summary.json
+!data/runs/retrieval-upgrade-smallset/e1k30.jsonl
+!data/runs/retrieval-upgrade-smallset/e1k50.jsonl
+!data/runs/retrieval-upgrade-smallset/e2.jsonl
+!data/runs/retrieval-upgrade-smallset/e2both.jsonl
 # Wave E LoRA formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/lora_agentic_formal/
 !data/runs/lora_agentic_formal/**

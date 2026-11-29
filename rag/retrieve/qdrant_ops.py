@@ -25,6 +25,7 @@ PAYLOAD_INDEXES: list[tuple[str, qm.PayloadSchemaType]] = [
 ]
 
 VECTOR_NAME = "dense"
+SPARSE_VECTOR_NAME = "lexical"
 
 
 def normalize_qdrant_url(url: str) -> str:
@@ -240,6 +241,93 @@ def search_chunks(
         limit=k,
         with_payload=True,
         search_params=qm.SearchParams(exact=exact) if exact else None,
+    )
+    return [
+        _hit_dict(hit.id, float(hit.score or 0.0), dict(hit.payload or {}))
+        for hit in results.points
+    ]
+
+
+def ensure_sparse_sidecar(
+    client: QdrantClient | None = None,
+    *,
+    collection: str | None = None,
+    sparse_name: str | None = None,
+) -> str:
+    """Ensure C2 sparse-only sidecar collection exists (idempotent).
+
+    Qdrant 1.13 cannot add sparse vectors to an existing dense-only collection,
+    so lexical sparse lives in ``retrieve_sparse_collection`` (default
+    ``research_chunks_v1_lexical``) with matching point ids + filter payload.
+    """
+    from rag.retrieve.sparse_specials import SPARSE_VECTOR_NAME as DEFAULT_SPARSE
+
+    settings = get_settings()
+    client = client or get_qdrant_client()
+    collection = collection or settings.retrieve_sparse_collection
+    sparse_name = sparse_name or settings.retrieve_sparse_name or DEFAULT_SPARSE
+    existing = {c.name for c in client.get_collections().collections}
+    if collection in existing:
+        info = client.get_collection(collection)
+        sparse = {}
+        if info.config and info.config.params:
+            sparse = dict(getattr(info.config.params, "sparse_vectors", None) or {})
+        if sparse_name in sparse:
+            created = _ensure_payload_indexes(client, collection)
+            if created:
+                return f"exists:{collection}+indexes:{','.join(created)}"
+            return f"exists:{collection}"
+        # Rare: wrong schema — recreate empty (caller should re-backfill).
+        client.delete_collection(collection)
+
+    client.create_collection(
+        collection_name=collection,
+        vectors_config={},
+        sparse_vectors_config={sparse_name: qm.SparseVectorParams()},
+    )
+    _ensure_payload_indexes(client, collection)
+    return f"created:{collection}"
+
+
+# Back-compat alias used by earlier E2 drafts.
+ensure_sparse_vector = ensure_sparse_sidecar
+
+
+def search_sparse_specials(
+    query_sparse: qm.SparseVector,
+    *,
+    k: int = 30,
+    doc_id: str | None = None,
+    topics: list[str] | None = None,
+    paper_type: str | None = None,
+    chunk_strategy_id: str | None = None,
+    embed_model: str | None = None,
+    client: QdrantClient | None = None,
+    collection: str | None = None,
+    sparse_name: str | None = None,
+) -> list[dict[str, Any]]:
+    """C2 sparse search on sidecar specials-only collection (same filters as dense)."""
+    from rag.retrieve.sparse_specials import SPARSE_VECTOR_NAME as DEFAULT_SPARSE
+
+    settings = get_settings()
+    client = client or get_qdrant_client()
+    collection = collection or settings.retrieve_sparse_collection
+    sparse_name = sparse_name or settings.retrieve_sparse_name or DEFAULT_SPARSE
+    ensure_sparse_sidecar(client, collection=collection, sparse_name=sparse_name)
+    qfilter = build_filter(
+        doc_id=doc_id,
+        topics=topics,
+        paper_type=paper_type,
+        chunk_strategy_id=chunk_strategy_id,
+        embed_model=embed_model,
+    )
+    results = client.query_points(
+        collection_name=collection,
+        query=query_sparse,
+        using=sparse_name,
+        query_filter=qfilter,
+        limit=k,
+        with_payload=True,
     )
     return [
         _hit_dict(hit.id, float(hit.score or 0.0), dict(hit.payload or {}))

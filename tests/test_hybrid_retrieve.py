@@ -95,3 +95,32 @@ def test_hybrid_rerank_called_when_enabled(monkeypatch: pytest.MonkeyPatch) -> N
     hits = search_mod.retrieve("AWQ quantization", k=2, mode="hybrid", rerank=True)
     assert seen.get("n") == 2
     assert [h["chunk_id"] for h in hits] == ["b", "a"]
+
+
+def test_hybrid_sparse_branch_when_enabled(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(search_mod, "embed_query", lambda q: [0.1])
+    monkeypatch.setattr(
+        search_mod,
+        "search_chunks",
+        lambda *a, **k: [_hit("d1", 0.9)],
+    )
+    monkeypatch.setattr(
+        search_mod,
+        "search_lexical_special_tokens",
+        lambda *a, **k: (_ for _ in ()).throw(AssertionError("c1 should be off")),
+    )
+    monkeypatch.setattr(
+        search_mod,
+        "search_sparse_specials",
+        lambda *a, **k: [_hit("s1", 1.0)],
+    )
+    monkeypatch.setattr(search_mod, "rerank_hits", lambda query, hits, **kw: hits)
+    hits = search_mod.retrieve(
+        "StreamingLLM AWQ",
+        k=2,
+        mode="hybrid",
+        rerank=False,
+        use_sparse=True,
+        use_c1_lex=False,
+    )
+    assert {h["chunk_id"] for h in hits} == {"d1", "s1"}

@@ -46,6 +46,20 @@ class Settings(BaseSettings):
     retrieve_rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     # Lexical scroll safety cap (doc-scoped formal eval is well under this)
     retrieve_lex_scroll_limit: int = Field(default=2000, ge=1)
+    # E2: C2 specials-only sparse (sidecar collection — Qdrant 1.13 cannot add
+    # sparse vectors to an existing dense-only collection in place).
+    # Env: RETRIEVE_SPARSE=0|1, RETRIEVE_C1_LEX=0|1 (payload MatchAny branch)
+    retrieve_sparse: bool = False
+    retrieve_sparse_name: str = "lexical"
+    retrieve_sparse_collection: str = "research_chunks_v1_lexical"
+    retrieve_c1_lex: bool = True
+    # E3: LLM multi-query rewrite → RRF into CE (query-time; off by default)
+    # Env: RETRIEVE_QUERY_REWRITE=0|1, RETRIEVE_QUERY_REWRITE_N=2
+    retrieve_query_rewrite: bool = False
+    retrieve_query_rewrite_n: int = Field(default=2, ge=0, le=5)
+    # E4: prepend payload chunk_context into CE passage (no dense re-embed)
+    # Env: RETRIEVE_CE_CHUNK_CONTEXT=0|1
+    retrieve_ce_chunk_context: bool = False
 
     # Langfuse
     langfuse_host: str = "http://localhost:3000"
