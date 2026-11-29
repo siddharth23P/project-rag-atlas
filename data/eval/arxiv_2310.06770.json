@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2310.06770",
+  "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Recursive fallback agentic split (OpenAI billing hard-limit during remap); 1 coverage carve (swe_q12); formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "swe_q01",
+      "doc_id": "arxiv:2310.06770",
+      "question": "How many software engineering problems does SWE-bench include, and from how many Python repositories?",
+      "answer_reference": "2,294 problems drawn from real GitHub issues/PRs across 12 popular Python repositories.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we in-\ntroduce SWE-bench, an evaluation framework consisting of 2,294 software engi-\nneering problems drawn from real GitHub issues and corresponding pull requests\nacross 12 popular Python repositories",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0000"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q02",
+      "doc_id": "arxiv:2310.06770",
+      "question": "What resolve rate does the abstract report for Claude 2 on SWE-bench?",
+      "answer_reference": "Claude 2 solves a mere 1.96% of the issues.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "The best-performing model, Claude 2, is able to solve a mere\n1.96% of the issues",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q03",
+      "doc_id": "arxiv:2310.06770",
+      "question": "How does SWE-bench represent model edits to the codebase?",
+      "answer_reference": "As patch files specifying which lines to modify to resolve the issue.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Task Formulation",
+          "quote": "we represent edits as\npatch files, which specify which lines in the codebase to modify in order to resolve the issue",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0011"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q04",
+      "doc_id": "arxiv:2310.06770",
+      "question": "What two attributes must a merged PR satisfy under Stage II attribute-based filtering?",
+      "answer_reference": "It must resolve a GitHub issue and make changes to the repository's test files.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1 Benchmark Construction",
+          "quote": "Stage II: Attribute-based filtering. We create candidate tasks by selecting the merged PRs that (1)\nresolve a GitHub issue and (2) make changes to the test files of the repository, which indicates that\nthe user likely contributed tests to check whether the issue has been resolved",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0009"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q05",
+      "doc_id": "arxiv:2310.06770",
+      "question": "What is a fail-to-pass test in Stage III execution-based filtering?",
+      "answer_reference": "A test whose status changes from fail to pass after the PR's non-test content is applied.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1 Benchmark Construction",
+          "quote": "Stage III: Execution-based filtering. For each candidate task, we apply the PR’s test content, and\nlog the associated test results before and after the PR’s other content is applied. We filter out task\ninstances without at least one test where its status changes from a fail to pass (henceforth referred\nto as fail-to-pass test).",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0009"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q06",
+      "doc_id": "arxiv:2310.06770",
+      "question": "After filtering ~90,000 PRs, how many task instances remain in SWE-bench?",
+      "answer_reference": "2,294 task instances.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.1 Benchmark Construction",
+          "quote": "Through these stages of filtering, the original 90,000 PRs are filtered down to the 2,294 task in-\nstances which comprise SWE-bench",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q07",
+      "doc_id": "arxiv:2310.06770",
+      "question": "When is a proposed solution considered to have resolved an issue?",
+      "answer_reference": "When the patch applies successfully and all associated unit/system tests pass.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Task Formulation",
+          "quote": "If the patch applies successfully and all of these tests pass we consider the proposed\nsolution to have successfully resolved the issue",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0011"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q08",
+      "doc_id": "arxiv:2310.06770",
+      "question": "What does SWE-bench-train contain?",
+      "answer_reference": "19,000 non-testing task instances derived from 37 repositories.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "In addition to SWE-bench our contributions include the release of a training dataset, SWE-bench-\ntrain, which is essential for advancing open model development in this challenging domain. This\ndataset comprises a collection of 19,000 non-testing task instances derived from 37 repositories",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0005"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q09",
+      "doc_id": "arxiv:2310.06770",
+      "question": "Why do the authors choose BM25 rather than dense retrieval for baseline context selection?",
+      "answer_reference": "Dense retrieval is ill-suited due to very long keys/queries and retrieving code with natural-language queries.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4.1 Retrieval-Based Approach",
+          "quote": "Dense retrieval methods are ill-suited to our setting due to very long key and\nquery lengths, and especially the unusual setting of retrieving code documents with natural language\nqueries. Therefore, we choose to use BM25 retrieval",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0022"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q10",
+      "doc_id": "arxiv:2310.06770",
+      "question": "What files does the “oracle” retrieval setting provide as context?",
+      "answer_reference": "The files edited by the reference patch that solved the issue on GitHub.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1 Retrieval-Based Approach",
+          "quote": "“Oracle” retrieval. For analysis purposes we also consider a setting where we “retrieve” the files\nedited by the reference patch that solved the issue on GitHub. This “oracle” setting is less realistic,\nsince an engineer working on addressing an issue may not know a priori which files need to be\nmodified. In addition, this setting is also not necessarily comprehensive since edited files alone may\nnot include all the required context to understand exactly how software will behave when interacting\nwith unseen parts of the code",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0023"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q11",
+      "doc_id": "arxiv:2310.06770",
+      "question": "With BM25 retrieval, what resolve rate does Claude 2 achieve in the results section?",
+      "answer_reference": "1.96% of issues resolved (best among evaluated models in that setting).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "5 Results",
+          "quote": "The best performing model, Claude 2, is only able to resolve 1.96% of the issues.",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0028"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q12",
+      "doc_id": "arxiv:2310.06770",
+      "question": "How does Claude 2’s performance change as total context length increases?",
+      "answer_reference": "Performance drops considerably as total context length increases.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "5 Results",
+          "quote": "Difficulty correlates with context length. Chat models may be pre-trained on long sequences of\ncode but are typically asked to generate shorter coder snippets with limited context provided to\nframe the question. As shown in Figure 5, we see that as total context length increases, Claude 2’s\nperformance drops considerably",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0209"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0209"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q13",
+      "doc_id": "arxiv:2310.06770",
+      "question": "Compared with gold patches, what do LM-generated patches tend to look like?",
+      "answer_reference": "Shorter/simpler: less than half the length of gold patches and rarely edit more than one file.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "5 Results",
+          "quote": "Language models tend to generate shorter, simpler edits. Model generated patch files tend to\nadd and remove fewer lines than their respective gold patch. As shown in Table 8, compared to an\naverage gold patch, model generated patch files that apply correctly are less than half the total length\n(74.5 versus 30.1 lines) of gold edit patch files, and rarely edit more than a single file.",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0036"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q14",
+      "doc_id": "arxiv:2310.06770",
+      "question": "What future methodological directions do the authors encourage beyond their simple baselines?",
+      "answer_reference": "Different methods such as agent-based approaches and tool-augmented LMs; also expanding beyond Python.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "7 Discussion",
+          "quote": "SWE-bench task instances are all in Python; we hope to apply\nSWE-bench’s task instance collection procedure to expand its coverage to more programming lan-\nguages and domains. Second, our experiments aim to establish a baseline of the simplest and most\nstraight-forward approaches for this task; we do not intend to constrain future methodologies to the\nsame type of approach and encourage future work to investigate different methods (e.g., agent-based\napproaches, tool augmented LMs)",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0052"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0052"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "swe_q15",
+      "doc_id": "arxiv:2310.06770",
+      "question": "How does SWE-bench’s task scale compare to HumanEval-style coding benchmarks, and what training resource accompanies the test set?",
+      "answer_reference": "HumanEval is mostly short self-contained problems, while SWE-bench needs multi-file repo edits; training release SWE-bench-train has 19k instances from 37 repos.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "existing coding benchmarks, such as HumanEval (Chen\net al., 2021), mostly involve self-contained problems that can be solved in a few lines of code",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0004"
+          ]
+        },
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "This\ndataset comprises a collection of 19,000 non-testing task instances derived from 37 repositories",
+          "chunk_ids": [
+            "arxiv:2310.06770::c0005"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.06770::c0004",
+        "arxiv:2310.06770::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
