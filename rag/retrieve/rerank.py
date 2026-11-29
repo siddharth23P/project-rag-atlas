@@ -31,10 +31,15 @@ def _load_cross_encoder(model_name: str) -> CrossEncoderLike:
     return model
 
 
-def passage_text(hit: dict[str, Any]) -> str:
+def passage_text(hit: dict[str, Any], *, use_chunk_context: bool = False) -> str:
     payload = hit.get("payload") or {}
     text = payload.get("text") or hit.get("text_preview") or ""
-    return str(text)
+    text = str(text)
+    if use_chunk_context:
+        ctx = str(payload.get("chunk_context") or "").strip()
+        if ctx:
+            return f"{ctx}\n\n{text}"
+    return text
 
 
 def rerank_hits(
@@ -44,12 +49,15 @@ def rerank_hits(
     model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2",
     top_k: int | None = None,
     model: CrossEncoderLike | None = None,
+    use_chunk_context: bool = False,
 ) -> list[dict[str, Any]]:
     """Score (query, passage) pairs; return hits sorted by CE score descending."""
     if not hits:
         return []
     ce = model or _load_cross_encoder(model_name)
-    pairs = [(query, passage_text(h)) for h in hits]
+    pairs = [
+        (query, passage_text(h, use_chunk_context=use_chunk_context)) for h in hits
+    ]
     raw = ce.predict(pairs)
     scores = [float(s) for s in list(raw)]
     ranked = sorted(
