@@ -56,6 +56,8 @@ data/eval/url_redis-docs.json       # Redis docs (Batch 6A, source=url)
 data/eval/arxiv_2302.13971.json   # LLaMA (Wave E Batch 4D)
 data/eval/url_kubernetes-docs.json # Kubernetes Concepts (Batch 6A, source=url)
 data/eval/url_postgresql-docs.json  # PostgreSQL docs (Batch 6A, source=url)
+data/eval/url_kubernetes-docs.json  # Kubernetes Concepts (Batch 6A, source=url)
+data/eval/url_kafka-docs.json       # Apache Kafka docs (Batch 6B, source=url)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -110,9 +112,11 @@ python -m scripts.validate_eval --doc-id url:orca-osdi22
 python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.validate_eval --doc-id url:redis-docs
 python -m scripts.validate_eval --doc-id arxiv:2302.13971
+python -m scripts.validate_eval --doc-id url:kubernetes-docs
 python -m scripts.validate_eval --doc-id url:postgresql-docs
 python -m scripts.validate_eval --doc-id arxiv:2303.18223
 python -m scripts.validate_eval --doc-id url:paxos-simple
+python -m scripts.validate_eval --doc-id url:kafka-docs
 ```
 
 Schema-only:

@@ -923,6 +923,35 @@ POSTGRESQL_DOCS = UrlSeedSpec(
     authors=("The PostgreSQL Global Development Group",),
 )
 
+# Primary: https://kafka.apache.org/documentation/ (JS redirect stub — do not fetch).
+# Wave E Batch 6B — bounded AK 4.4 HTML concept pages; never crawl documentation/.
+KAFKA_DOCS = UrlSeedSpec(
+    slug="kafka-docs",
+    title="Apache Kafka Documentation (official)",
+    source_url="https://kafka.apache.org/documentation/",
+    seed_urls=(
+        "https://kafka.apache.org/44/getting-started/introduction/",
+        "https://kafka.apache.org/44/getting-started/uses/",
+        "https://kafka.apache.org/44/getting-started/quickstart/",
+        "https://kafka.apache.org/44/design/design/",
+        "https://kafka.apache.org/44/implementation/log/",
+        "https://kafka.apache.org/44/implementation/messages/",
+        "https://kafka.apache.org/44/implementation/message-format/",
+        "https://kafka.apache.org/44/implementation/distribution/",
+        "https://kafka.apache.org/44/operations/basic-kafka-operations/",
+        "https://kafka.apache.org/44/configuration/topic-configs/",
+    ),
+    topics=("memory",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Apache Kafka documentation seed: introduction and use cases, "
+        "quickstart, design (topics/partitions/producers/consumers/replication/"
+        "log compaction), log and message implementation, basic operations, and "
+        "topic configuration."
+    ),
+    authors=("Apache Software Foundation", "Apache Kafka"),
+)
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -940,4 +969,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     REDIS_DOCS.slug: REDIS_DOCS,
     KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
     POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
+    KAFKA_DOCS.slug: KAFKA_DOCS,
 }

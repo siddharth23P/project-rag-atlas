@@ -146,6 +146,15 @@ def test_postgresql_hosts_allowlisted() -> None:
     assert not url_host_allowed("https://evil.example/postgresql/")
 
 
+def test_kafka_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://kafka.apache.org/documentation/")
+    assert url_host_allowed("https://kafka.apache.org/44/design/design/")
+    assert host_allowed("https://www.kafka.apache.org/intro/")
+    assert url_host_allowed("https://cdn.kafka.apache.org/anything")
+    assert not url_host_allowed("https://hadoop.apache.org/")
+    assert not url_host_allowed("https://evil.example/kafka/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -162,6 +171,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("redis-docs") == "url:redis-docs"
     assert doc_id_for_url_slug("kubernetes-docs") == "url:kubernetes-docs"
     assert doc_id_for_url_slug("postgresql-docs") == "url:postgresql-docs"
+    assert doc_id_for_url_slug("kafka-docs") == "url:kafka-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:

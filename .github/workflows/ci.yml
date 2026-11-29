@@ -81,3 +81,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:postgresql-docs
           python -m scripts.validate_eval --doc-id arxiv:2303.18223
           python -m scripts.validate_eval --doc-id url:paxos-simple
+          python -m scripts.validate_eval --doc-id url:kafka-docs
