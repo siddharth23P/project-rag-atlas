@@ -1,0 +1,45 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2303.17580",
+  "title": "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
+  "authors": [
+    "Yongliang Shen",
+    "Kaitao Song",
+    "Xu Tan",
+    "Dongsheng Li",
+    "Weiming Lu",
+    "Yueting Zhuang"
+  ],
+  "published_date": "2023-03-30",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2303.17580v4",
+  "abstract": "Solving complicated AI tasks with different domains and modalities is a key step toward artificial general intelligence. While there are numerous AI models available for various domains and modalities, they cannot handle complicated AI tasks autonomously. Considering large language models (LLMs) have exhibited exceptional abilities in language understanding, generation, interaction, and reasoning, we advocate that LLMs could act as a controller to manage existing AI models to solve complicated AI tasks, with language serving as a generic interface to empower this. Based on this philosophy, we present HuggingGPT, an LLM-powered agent that leverages LLMs (e.g., ChatGPT) to connect various AI models in machine learning communities (e.g., Hugging Face) to solve AI tasks. Specifically, we use ChatGPT to conduct task planning when receiving a user request, select models according to their function descriptions available in Hugging Face, execute each subtask with the selected AI model, and summarize the response according to the execution results. By leveraging the strong language capability of ChatGPT and abundant AI models in Hugging Face, HuggingGPT can tackle a wide range of sophisticated AI tasks spanning different modalities and domains and achieve impressive results in language, vision, speech, and other challenging tasks, which paves a new way towards the realization of artificial general intelligence.",
+  "topics": [
+    "agents",
+    "llm",
+    "tool-use",
+    "transformers"
+  ],
+  "paper_type": "systems",
+  "related_papers": [
+    {
+      "title": "Language Models are Few-Shot Learners",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "Plug and Play Language Models: A Simple Approach to Controlled Text Generation",
+      "doc_id": null,
+      "relation": "extends"
+    }
+  ],
+  "language": "en",
+  "page_count": 27,
+  "pdf_sha256": "5add5f7ff9041299c305769d49615e1ac2de2229e17c46e0811d1a60f94d6e3b",
+  "ingested_at": "2026-11-29T02:40:39.158059Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "llm_draft_review"
+  ]
+}

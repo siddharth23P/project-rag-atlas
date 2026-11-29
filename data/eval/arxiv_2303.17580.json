@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2303.17580",
+  "title": "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). 2 coverage carves (hgpt_q01, hgpt_q08); formal @k via --from-lock --batch.",
+  "questions": [
+    {
+      "question_id": "hgpt_q01",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What is HuggingGPT according to the abstract?",
+      "answer_reference": "An LLM-powered agent that uses LLMs (e.g., ChatGPT) to connect AI models in ML communities (e.g., Hugging Face) to solve AI tasks.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Based on this philosophy, we present HuggingGPT, an LLM-powered\nagent that leverages LLMs (e.g., ChatGPT) to connect various AI models in ma-\nchine learning communities (e.g., Hugging Face) to solve AI tasks.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0137"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0137"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q02",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What four ChatGPT steps does the abstract describe for HuggingGPT?",
+      "answer_reference": "Task planning, model selection from Hugging Face descriptions, subtask execution with the selected model, and summarizing the response from execution results.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we use ChatGPT to conduct task planning when receiving a user request, select\nmodels according to their function descriptions available in Hugging Face, execute\neach subtask with the selected AI model, and summarize the response according to\nthe execution results.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q03",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What concept do the authors introduce for LLMs collaborating with AI models?",
+      "answer_reference": "Language as a generic interface for LLMs to collaborate with AI models.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Language as a generic interface for LLMs to collaborate with\nAI models",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0005"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q04",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What are the four stages in the HuggingGPT workflow overview?",
+      "answer_reference": "Task planning, model selection, task execution on hybrid endpoints, and response generation.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Figure 2",
+          "quote": "the workflow of HuggingGPT consists of four stages: 1) Task\nplanning: LLM parses the user request into a task list and determines the execution order and\nresource dependencies among tasks; 2) Model selection: LLM assigns appropriate models to tasks\nbased on the description of expert models on Hugging Face; 3) Task execution: Expert models on\nhybrid endpoints execute the assigned tasks; 4) Response generation: LLM integrates the inference\nresults of experts and generates a summary of workflow logs to respond to the user.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0013"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q05",
+      "doc_id": "arxiv:2303.17580",
+      "question": "How does HuggingGPT relate to Toolformer in related work?",
+      "answer_reference": "Toolformer pioneered external API tags in text sequences so LLMs can access external tools.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "2 Related Works",
+          "quote": "Toolformer [24] is the pioneering\nwork to introduce external API tags within text sequences, facilitating the ability of LLMs to access\nexternal tools.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0018"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q06",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What contribution do the authors claim from integrating Hugging Face with ChatGPT?",
+      "answer_reference": "HuggingGPT can tackle generalized AI tasks covering multiple modalities and domains.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "1 Introduction",
+          "quote": "By integrating the Hugging Face hub with numerous task-specific models around ChatGPT,\nHuggingGPT is able to tackle generalized AI tasks covering multiple modalities and domains.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0014"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q07",
+      "doc_id": "arxiv:2303.17580",
+      "question": "Which four slots does the task parsing template use?",
+      "answer_reference": "task, id, dep, and args — for task name, unique identifier, dependencies, and arguments.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.1 Task Planning",
+          "quote": "the task parsing template comprises four\nslots (\"task\", \"id\", \"dep\", and \"args\") to represent the task name, unique identifier, dependencies\nand arguments.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0028"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q08",
+      "doc_id": "arxiv:2303.17580",
+      "question": "How does HuggingGPT choose candidate models when context length is limited?",
+      "answer_reference": "Filter by task type, rank by Hugging Face downloads, then take the top-K as candidates.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.2 Model Selection",
+          "quote": "Among these selected models, we rank them based on the number of downloads 2 on Hugging\nFace and then select the top-K models as the candidates.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0138"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0138"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q09",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What does response generation integrate from prior stages?",
+      "answer_reference": "All information from task planning, model selection, and task execution into a concise summary.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "3.4 Response Generation",
+          "quote": "HuggingGPT integrates all the information from the previous three stages (task\nplanning, model selection, and task execution) into a concise summary in this stage",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0036"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q10",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What decoding temperature do the authors set for more stable LLM outputs?",
+      "answer_reference": "0.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4.1 Settings",
+          "quote": "To\nenable more stable outputs of LLM, we set the decoding temperature to 0.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0038"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0038"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q11",
+      "doc_id": "arxiv:2303.17580",
+      "question": "How is the GPT-4 Score defined for graph-task planning evaluation?",
+      "answer_reference": "GPT-4 acts as a critic of planning correctness; accuracy from that judgment is the GPT-4 Score.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4.3 Quantitative Evaluation",
+          "quote": "following Vicuna [36], we\nemployed GPT-4 as a critic to evaluate the correctness of the planning. The accuracy is obtained by\nevaluating the judgment of GPT-4, referred to as the GPT-4 Score.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0042"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0042"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q12",
+      "doc_id": "arxiv:2303.17580",
+      "question": "How many diverse requests were collected for the human evaluation?",
+      "answer_reference": "130 diverse requests covering task planning, model selection, and response generation.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "4.5 Human Evaluation",
+          "quote": "We collected 130 diverse requests to evaluate the performance of HuggingGPT at\nvarious stages, including task planning, model selection, and final response generation.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0053"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q13",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What human-evaluation finding do the authors report about GPT-3.5 versus Alpaca-13b and Vicuna-13b?",
+      "answer_reference": "GPT-3.5 significantly outperforms those open-source LLMs across stages from task planning to response generation.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "4.5 Human Evaluation",
+          "quote": "GPT-3.5 can significantly outperform open-source LLMs like\nAlpaca-13b and Vicuna-13b by a large margin across different stages, from task planning to response\ngeneration stages.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0053"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q14",
+      "doc_id": "arxiv:2303.17580",
+      "question": "What efficiency limitation do the authors highlight for HuggingGPT?",
+      "answer_reference": "Multiple LLM interactions across the workflow increase time cost for generating the response.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "5 Limitations",
+          "quote": "HuggingGPT requires multiple interactions with\nLLMs throughout the whole workflow and thus brings increasing time costs for generating the\nresponse",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0054"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0054"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hgpt_q15",
+      "doc_id": "arxiv:2303.17580",
+      "question": "How do the four HuggingGPT workflow stages and the controller principle in the conclusion relate?",
+      "answer_reference": "The four stages (planning, model selection, execution, response) operationalize the principle that an LLM is a controller managing Hugging Face expert models for user requests.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Figure 2",
+          "quote": "the workflow of HuggingGPT consists of four stages: 1) Task\nplanning: LLM parses the user request into a task list and determines the execution order and\nresource dependencies among tasks; 2) Model selection: LLM assigns appropriate models to tasks\nbased on the description of expert models on Hugging Face; 3) Task execution: Expert models on\nhybrid endpoints execute the assigned tasks; 4) Response generation: LLM integrates the inference\nresults of experts and generates a summary of workflow logs to respond to the user.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0013"
+          ]
+        },
+        {
+          "page": 10,
+          "section": "6 Conclusion",
+          "quote": "The principle of our system is that an LLM can be viewed\nas a controller to manage AI models, and can utilize models from ML communities like Hugging\nFace to automatically solve different requests of users.",
+          "chunk_ids": [
+            "arxiv:2303.17580::c0056"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2303.17580::c0013",
+        "arxiv:2303.17580::c0056"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
