@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2303.18223",
+  "title": "A Survey of Large Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "llmsurv_q01",
+      "doc_id": "arxiv:2303.18223",
+      "question": "Which four major aspects of LLMs does this survey focus on?",
+      "answer_reference": "Pre-training, adaptation tuning, utilization, and capacity evaluation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we focus on four major aspects of LLMs, namely pre-training, adaptation tuning, utilization, and capacity evaluation.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q02",
+      "doc_id": "arxiv:2303.18223",
+      "question": "How does the survey typically define large language models (LLMs)?",
+      "answer_reference": "Transformer language models with hundreds of billions (or more) of parameters trained on massive text data (e.g., GPT-3, PaLM, Galactica, LLaMA).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1 Background for LLMs",
+          "quote": "Typically, large language models (LLMs) refer to Transformer\nlanguage models that contain hundreds of billions (or\nmore) of parameters4, which are trained on massive text\ndata [32], such as GPT-3 [55], PaLM [56], Galactica [35],\nand LLaMA [57].",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0027"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q03",
+      "doc_id": "arxiv:2303.18223",
+      "question": "What architecture do current LLMs mainly build upon according to the scaling-laws discussion?",
+      "answer_reference": "The Transformer architecture with stacked multi-head attention layers in a very deep network.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1 Background for LLMs",
+          "quote": "Formulation of Scaling Laws for LLMs. Currently, LLMs\nare mainly built upon the Transformer architecture [22],\nwhere multi-head attention layers are stacked in a very\ndeep neural network.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0028"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q04",
+      "doc_id": "arxiv:2303.18223",
+      "question": "How are emergent abilities of LLMs formally defined in the cited literature?",
+      "answer_reference": "Abilities that are not present in small models but arise in large models.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Emergent Abilities of LLMs",
+          "quote": "emergent\nabilities of LLMs are formally defined as “the abilities that\nare not present in small models but arise in large models”",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0037"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q05",
+      "doc_id": "arxiv:2303.18223",
+      "question": "What notable performance pattern accompanies emergent abilities when scale reaches a certain level?",
+      "answer_reference": "Performance rises significantly above random.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Emergent Abilities of LLMs",
+          "quote": "performance rises significantly above random when the\nscale reaches a certain level.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0037"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q06",
+      "doc_id": "arxiv:2303.18223",
+      "question": "What is instruction tuning, and what does it enable on unseen tasks?",
+      "answer_reference": "Fine-tuning on multi-task datasets formatted via natural language descriptions; LLMs can follow task instructions for new tasks without explicit examples.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Instruction Tuning",
+          "quote": "multi-task datasets formatted via natural language descrip-\ntions (called instruction tuning), LLMs are shown to perform\nwell on unseen tasks that are also described in the form\nof instructions [28, 66, 67].",
+          "chunk_ids": [
+            "arxiv:2303.18223::c1124"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c1124"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q07",
+      "doc_id": "arxiv:2303.18223",
+      "question": "How does chain-of-thought (CoT) prompting help LLMs solve multi-step reasoning tasks?",
+      "answer_reference": "By using prompts that involve intermediate reasoning steps for deriving the final answer.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Chain-of-Thought",
+          "quote": "with the chain-of-thought (CoT) prompting\nstrategy [33], LLMs can solve such tasks by utilizing the\nprompting mechanism that involves intermediate reasoning\nsteps for deriving the final answer.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0041"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0041"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q08",
+      "doc_id": "arxiv:2303.18223",
+      "question": "Which alignment technique does the survey highlight as widely used in powerful LLMs such as ChatGPT?",
+      "answer_reference": "Reinforcement learning from human feedback (RLHF).",
+      "relevant_anchors": [
+        {
+          "page": 30,
+          "section": "RLHF",
+          "quote": "reinforcement learning from human feedback (RLHF),\nwhich has been widely used in the recent powerful LLMs\nsuch as ChatGPT.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0315"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0315"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q09",
+      "doc_id": "arxiv:2303.18223",
+      "question": "What is prompt engineering according to the survey?",
+      "answer_reference": "The process of manually creating a suitable prompt; a well-designed prompt helps elicit LLM abilities for specific tasks.",
+      "relevant_anchors": [
+        {
+          "page": 40,
+          "section": "Prompt Creation",
+          "quote": "The process of manually creating a suitable prompt is also\ncalled prompt engineering [445, 446]. A well-designed prompt\nis very helpful to elicit the abilities of LLMs for accomplish-\ning specific tasks.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c1125"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c1125"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q10",
+      "doc_id": "arxiv:2303.18223",
+      "question": "What possible issues of LLMs does the survey list alongside hallucinations?",
+      "answer_reference": "Privacy and overreliance.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "GPT-4",
+          "quote": "possible issues of LLMs, such as hallucinations, privacy\nand overreliance.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0074"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0074"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q11",
+      "doc_id": "arxiv:2303.18223",
+      "question": "What constraint does LoRA impose when adapting dense layers?",
+      "answer_reference": "A low-rank constraint for approximating the update matrix at each dense layer to reduce trainable parameters.",
+      "relevant_anchors": [
+        {
+          "page": 35,
+          "section": "Low-Rank Adaptation (LoRA)",
+          "quote": "Low-Rank Adaptation (LoRA). LoRA [149] imposes the\nlow-rank constraint for approximating the update matrix at\neach dense layer, so as to reduce the trainable parameters\nfor adapting to downstream tasks.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0369"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0369"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q12",
+      "doc_id": "arxiv:2303.18223",
+      "question": "What does an in-context learning (ICL) prompt consist of?",
+      "answer_reference": "A formatted natural language prompt with the task description and/or a few task examples as demonstrations.",
+      "relevant_anchors": [
+        {
+          "page": 45,
+          "section": "6.2.1 ICL Formulation",
+          "quote": "ICL uses a formatted natural language\nprompt, consisting of the task description and/or a few task\nexamples as demonstrations.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0425"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0425"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q13",
+      "doc_id": "arxiv:2303.18223",
+      "question": "Why is data cleaning crucial after collecting a pre-training corpus?",
+      "answer_reference": "To enhance the quality of the raw corpus as much as possible.",
+      "relevant_anchors": [
+        {
+          "page": 18,
+          "section": "Data cleaning",
+          "quote": "Data cleaning. After data collection, it is crucial to clean\nthe raw corpus to enhance its quality as possible.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0173"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0173"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q14",
+      "doc_id": "arxiv:2303.18223",
+      "question": "How do retrieval-augmented LLM approaches use a knowledge graph when it contains huge fact records?",
+      "answer_reference": "They use a retrieval model to obtain a relatively small subgraph from the KG, then leverage it to enrich relevant knowledge for the LLM.",
+      "relevant_anchors": [
+        {
+          "page": 70,
+          "section": "Retrieval-Augmented LLM",
+          "quote": "Retrieval-Augmented LLM. Due to the huge amount of\nfact records in a KG, existing work typically adopts a\nretrieval model to first obtain a relatively small subgraph\nfrom KG, and then leverages it to enhance LLMs by en-\nriching the relevant knowledge.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c1126"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c1126"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llmsurv_q15",
+      "doc_id": "arxiv:2303.18223",
+      "question": "How does the survey connect emergent abilities with chain-of-thought prompting as utilization techniques for large models?",
+      "answer_reference": "Emergent abilities arise only at large scale; CoT prompting then elicits multi-step reasoning by intermediate steps — both characterize large-model capabilities beyond prior PLMs.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Emergent Abilities of LLMs",
+          "quote": "emergent\nabilities of LLMs are formally defined as “the abilities that\nare not present in small models but arise in large models”",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0037"
+          ]
+        },
+        {
+          "page": 4,
+          "section": "Chain-of-Thought",
+          "quote": "with the chain-of-thought (CoT) prompting\nstrategy [33], LLMs can solve such tasks by utilizing the\nprompting mechanism that involves intermediate reasoning\nsteps for deriving the final answer.",
+          "chunk_ids": [
+            "arxiv:2303.18223::c0041"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2303.18223::c0037",
+        "arxiv:2303.18223::c0041"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": "Multi-hop: emergent-ability definition + CoT prompting mechanism."
+    }
+  ]
+}
