@@ -91,6 +91,8 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "www.owasp.org",
         "top10.owasp.org",
         "cheatsheetseries.owasp.org",
+        # Wave E Batch 6D — Python stdlib concurrency docs
+        "docs.python.org",
         # Wave E Batch 6D — Prometheus + OpenTelemetry
         "prometheus.io",
         "www.prometheus.io",
@@ -234,5 +236,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".prometheus.io"):
         return True
     if host.endswith(".opentelemetry.io"):
+        return True
+    if host.endswith(".python.org"):
         return True
     return False

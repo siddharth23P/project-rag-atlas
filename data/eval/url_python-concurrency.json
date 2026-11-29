@@ -1,0 +1,403 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:python-concurrency",
+  "title": "Python asyncio + threading Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "pyconc_q01",
+      "doc_id": "url:python-concurrency",
+      "question": "How do the Python docs define asyncio?",
+      "answer_reference": "A library to write concurrent code using the async/await syntax.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "asyncio — Asynchronous I/O",
+          "quote": "asyncio is a library to write concurrent code using\nthe async/await syntax.",
+          "chunk_ids": [
+            "url:python-concurrency::c0003"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q02",
+      "doc_id": "url:python-concurrency",
+      "question": "What high-level APIs does asyncio provide according to the overview?",
+      "answer_reference": "APIs to run coroutines concurrently, perform network IO and IPC, control subprocesses, distribute tasks via queues, and synchronize concurrent code.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "asyncio — Asynchronous I/O",
+          "quote": "asyncio provides a set of high-level APIs to:\n\nrun Python coroutines concurrently and\nhave full control over their execution;",
+          "chunk_ids": [
+            "url:python-concurrency::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q03",
+      "doc_id": "url:python-concurrency",
+      "question": "What is the preferred way of writing asyncio applications?",
+      "answer_reference": "Coroutines declared with the async/await syntax.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Coroutines and Tasks",
+          "quote": "Coroutines declared with the async/await syntax is the\npreferred way of writing asyncio applications.",
+          "chunk_ids": [
+            "url:python-concurrency::c0014"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q04",
+      "doc_id": "url:python-concurrency",
+      "question": "What are asyncio Tasks used for?",
+      "answer_reference": "To schedule coroutines concurrently.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Coroutines and Tasks",
+          "quote": "Tasks are used to schedule coroutines concurrently.",
+          "chunk_ids": [
+            "url:python-concurrency::c0020"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0020"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q05",
+      "doc_id": "url:python-concurrency",
+      "question": "What happens when a coroutine is wrapped into a Task with asyncio.create_task()?",
+      "answer_reference": "The coroutine is automatically scheduled to run soon.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Coroutines and Tasks",
+          "quote": "When a coroutine is wrapped into a Task with functions like\nasyncio.create_task() the coroutine is automatically\nscheduled to run soon:",
+          "chunk_ids": [
+            "url:python-concurrency::c0020"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0020"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q06",
+      "doc_id": "url:python-concurrency",
+      "question": "What does asyncio.run do?",
+      "answer_reference": "It executes a coroutine (or any awaitable) in an asyncio event loop and returns the result.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Runners",
+          "quote": "asyncio.run(coro, *, debug=None, loop_factory=None)¶\nExecute coro in an asyncio event loop and return the result.",
+          "chunk_ids": [
+            "url:python-concurrency::c0098"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0098"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q07",
+      "doc_id": "url:python-concurrency",
+      "question": "What is asyncio.Runner?",
+      "answer_reference": "A context manager that simplifies multiple async function calls in the same context.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Runner context manager",
+          "quote": "class asyncio.Runner(*, debug=None, loop_factory=None)¶\nA context manager that simplifies multiple async function calls in the same\ncontext.",
+          "chunk_ids": [
+            "url:python-concurrency::c0100"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0100"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q08",
+      "doc_id": "url:python-concurrency",
+      "question": "What does asyncio.Lock implement, and is it thread-safe?",
+      "answer_reference": "A mutex lock for asyncio tasks; it is not thread-safe.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Synchronization Primitives",
+          "quote": "asyncio.Lock¶\nImplements a mutex lock for asyncio tasks. Not thread-safe.",
+          "chunk_ids": [
+            "url:python-concurrency::c0112"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0112"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q09",
+      "doc_id": "url:python-concurrency",
+      "question": "How do the docs describe asyncio.Semaphore?",
+      "answer_reference": "A Semaphore object that is not thread-safe.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Semaphore",
+          "quote": "class asyncio.Semaphore(value=1)¶\nA Semaphore object. Not thread-safe.",
+          "chunk_ids": [
+            "url:python-concurrency::c0125"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0125"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q10",
+      "doc_id": "url:python-concurrency",
+      "question": "What kind of queue is asyncio.Queue?",
+      "answer_reference": "A first in, first out (FIFO) queue.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Queues",
+          "quote": "asyncio.Queue(maxsize=0)¶\nA first in, first out (FIFO) queue.",
+          "chunk_ids": [
+            "url:python-concurrency::c0144"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0144"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q11",
+      "doc_id": "url:python-concurrency",
+      "question": "What is the role of the event loop in an asyncio application?",
+      "answer_reference": "It is the core of every asyncio application; event loops run asynchronous tasks and callbacks, perform network IO, and run subprocesses.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Event Loop",
+          "quote": "The event loop is the core of every asyncio application.\nEvent loops run asynchronous tasks and callbacks, perform network\nIO operations, and run subprocesses.",
+          "chunk_ids": [
+            "url:python-concurrency::c0168"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0168"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q12",
+      "doc_id": "url:python-concurrency",
+      "question": "What does the threading module construct its higher-level interfaces on top of?",
+      "answer_reference": "The lower-level _thread module.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "threading — Thread-based parallelism",
+          "quote": "This module constructs higher-level threading interfaces on top of the lower\nlevel _thread module.",
+          "chunk_ids": [
+            "url:python-concurrency::c0266"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0266"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q13",
+      "doc_id": "url:python-concurrency",
+      "question": "What is the significance of a daemon thread according to the threading docs?",
+      "answer_reference": "The entire Python program exits when only daemon threads are left.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Thread Objects",
+          "quote": "A thread can be flagged as a “daemon thread”. The significance of this flag is\nthat the entire Python program exits when only daemon threads are left.",
+          "chunk_ids": [
+            "url:python-concurrency::c0287"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0287"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q14",
+      "doc_id": "url:python-concurrency",
+      "question": "How does asyncio's create_task scheduling relate to threading's daemon-thread exit rule?",
+      "answer_reference": "asyncio.create_task automatically schedules a wrapped coroutine to run soon, while a daemon thread means the program exits when only daemon threads remain.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Coroutines and Tasks",
+          "quote": "When a coroutine is wrapped into a Task with functions like\nasyncio.create_task() the coroutine is automatically\nscheduled to run soon:",
+          "chunk_ids": [
+            "url:python-concurrency::c0020"
+          ]
+        },
+        {
+          "page": 7,
+          "section": "Thread Objects",
+          "quote": "A thread can be flagged as a “daemon thread”. The significance of this flag is\nthat the entire Python program exits when only daemon threads are left.",
+          "chunk_ids": [
+            "url:python-concurrency::c0287"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0020",
+        "url:python-concurrency::c0287"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pyconc_q15",
+      "doc_id": "url:python-concurrency",
+      "question": "How do concurrent.futures executors and multiprocessing differ in achieving concurrency according to the docs?",
+      "answer_reference": "concurrent.futures provides a high-level interface for asynchronously executing callables (threads or processes), while multiprocessing spawns processes with a threading-like API to side-step the GIL.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "concurrent.futures — Launching parallel tasks",
+          "quote": "The concurrent.futures module provides a high-level interface for\nasynchronously executing callables.",
+          "chunk_ids": [
+            "url:python-concurrency::c0344"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "multiprocessing — Process-based parallelism",
+          "quote": "multiprocessing is a package that supports spawning processes using an\nAPI similar to the threading module. The multiprocessing package\noffers both local and remote concurrency, effectively side-stepping the\nGlobal Interpreter Lock by using\nsubprocesses instead of threads.",
+          "chunk_ids": [
+            "url:python-concurrency::c0389"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:python-concurrency::c0344",
+        "url:python-concurrency::c0389"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:30:00Z",
+      "notes": null
+    }
+  ]
+}

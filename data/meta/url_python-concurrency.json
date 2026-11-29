@@ -1,0 +1,24 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:python-concurrency",
+  "title": "Python asyncio + threading Documentation (official)",
+  "authors": [
+    "Python Software Foundation"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://docs.python.org/3/library/asyncio.html",
+  "abstract": "Official Python library documentation for concurrency: asyncio overview, tasks/coroutines, runners, sync primitives, queues, event loop; threading; concurrent.futures; and multiprocessing.",
+  "topics": [
+    "concurrency"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 9,
+  "pdf_sha256": "dafb5da9ef4f7bb4210fb544e4b6fff5c92a288ed88a94a09569a291ea182ee2",
+  "ingested_at": "2026-11-29T02:51:15.889104Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

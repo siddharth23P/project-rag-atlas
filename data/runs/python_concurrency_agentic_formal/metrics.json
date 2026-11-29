@@ -1,0 +1,39 @@
+{
+  "doc_id": "url:python-concurrency",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
+  "n_questions": 15,
+  "collection_points": 551,
+  "run_id": "20261129T042358Z_url_python-concurrency_agentic_v1_c1000_o0_std",
+  "blocked": false,
+  "batch": true,
+  "coverage_carves": 0,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.433,
+      "precision_at_k": 0.156,
+      "mrr": 0.389
+    },
+    "k5": {
+      "recall_at_k": 0.567,
+      "precision_at_k": 0.12,
+      "mrr": 0.419
+    },
+    "k10": {
+      "recall_at_k": 0.7,
+      "precision_at_k": 0.073,
+      "mrr": 0.436
+    }
+  },
+  "ragas": {
+    "context_recall": 0.933,
+    "context_precision": 0.565,
+    "faithfulness": 0.972,
+    "answer_relevancy": 0.891,
+    "judge": "gpt-4.1-mini",
+    "n_scored": 15,
+    "n_errors": 7
+  },
+  "source_artifact": "data/runs/url_python-concurrency/20261129T042358Z_url_python-concurrency_agentic_v1_c1000_o0_std.json",
+  "notes": "Wave E Batch 6D \u2014 agentic lock (551 chunks, llm_ok=0 forced under prior 429 / earlier live llm_ok=8, 0 carves); from-lock --batch index (+551); formal @k + RAGAS. Qdrant via sci-preceding-dinner-helena (packard tunnel dead)."
+}

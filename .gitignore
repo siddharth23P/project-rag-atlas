@@ -89,6 +89,7 @@ data/raw/**
 !data/raw/url_ietf-tcp-http-tls.txt
 !data/raw/url_owasp-top-ten.txt
 !data/raw/url_prometheus-otel.txt
+!data/raw/url_python-concurrency.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -155,6 +156,7 @@ data/meta/**
 !data/meta/url_ietf-tcp-http-tls.json
 !data/meta/url_owasp-top-ten.json
 !data/meta/url_prometheus-otel.json
+!data/meta/url_python-concurrency.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -222,6 +224,7 @@ data/eval/**
 !data/eval/url_ietf-tcp-http-tls.json
 !data/eval/url_owasp-top-ten.json
 !data/eval/url_prometheus-otel.json
+!data/eval/url_python-concurrency.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -429,6 +432,8 @@ data/runs/**
 # Wave E Prometheus+OpenTelemetry docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/prometheus_otel_agentic_formal/
 !data/runs/prometheus_otel_agentic_formal/**
+!data/runs/python_concurrency_agentic_formal/
+!data/runs/python_concurrency_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

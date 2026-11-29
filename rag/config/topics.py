@@ -36,6 +36,8 @@ TOPICS: frozenset[str] = frozenset(
         # Wave E Batch 6D — Prometheus + OpenTelemetry
         "observability",
 
+        # Wave E Batch 6D — Python concurrency stdlib
+        "concurrency",
     }
 )
 

@@ -1,0 +1,28 @@
+{
+  "doc_id": "url:python-concurrency",
+  "arxiv_id": null,
+  "pdf_url": "https://docs.python.org/3/library/asyncio.html",
+  "pdf_path": "data/raw/url_python-concurrency.txt",
+  "pdf_sha256": "dafb5da9ef4f7bb4210fb544e4b6fff5c92a288ed88a94a09569a291ea182ee2",
+  "byte_size": 335487,
+  "fetched_at": "2026-11-29T02:51:17.030851Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=9",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://docs.python.org/3/library/asyncio.html",
+    "https://docs.python.org/3/library/asyncio-task.html",
+    "https://docs.python.org/3/library/asyncio-runner.html",
+    "https://docs.python.org/3/library/asyncio-sync.html",
+    "https://docs.python.org/3/library/asyncio-queue.html",
+    "https://docs.python.org/3/library/asyncio-eventloop.html",
+    "https://docs.python.org/3/library/threading.html",
+    "https://docs.python.org/3/library/concurrent.futures.html",
+    "https://docs.python.org/3/library/multiprocessing.html"
+  ]
+}
