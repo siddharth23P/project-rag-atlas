@@ -131,6 +131,10 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".azurewebsites.net"):
         return True
+    if host.endswith(".google.com"):
+        return True
+    if host.endswith(".googleusercontent.com"):
+        return True
     if host.endswith(".github.io"):
         return True
     if host.endswith(".github.io"):

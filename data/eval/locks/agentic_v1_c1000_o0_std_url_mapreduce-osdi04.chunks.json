@@ -1,0 +1,1362 @@
+[
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0000",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nMapReduce: Simpli\u0002ed Data Processing on Large Clusters\nJeffrey Dean and Sanjay Ghemawat\njeff@google.com, sanjay@google.com\nGoogle, Inc.",
+    "section_path": "Preamble",
+    "token_estimate": 47,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0001",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 1,
+    "text": "[Section: Abstract]\nMapReduce is a programming model and an associ-\nated implementation for processing and generating large\ndata sets. Users specify a map function that processes a\nkey/value pair to generate a set of intermediate key/value\npairs, and a reduce function that merges all intermediate\nvalues associated with the same intermediate key. Many\nreal world tasks are expressible in this model, as shown\nin the paper.\nPrograms written in this functional style are automati-\ncally parallelized and executed on a large cluster of com-\nmodity machines. The run-time system takes care of the\ndetails of partitioning the input data, scheduling the pro-\ngram’s execution across a set of machines, handling ma-\nchine failures, and managing the required inter-machine\ncommunication. This allows programmers without any\nexperience with parallel and distributed systems to eas-\nily utilize the resources of a large distributed system.\nOur implementation of MapReduce runs on a large",
+    "section_path": "Abstract",
+    "token_estimate": 191,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0002",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 2,
+    "text": "[Section: Abstract]\ncluster of commodity machines and is highly scalable:\na typical MapReduce computation processes many ter-\nabytes of data on thousands of machines. Programmers\n\u0002nd the system easy to use: hundreds of MapReduce pro-\ngrams have been implemented and upwards of one thou-\nsand MapReduce jobs are executed on Google’s clusters\nevery day.",
+    "section_path": "Abstract",
+    "token_estimate": 72,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0003",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 3,
+    "text": "[Section: 1 Introduction]\nOver the past \u0002ve years, the authors and many others at\nGoogle have implemented hundreds of special-purpose\ncomputations that process large amounts of raw data,\nsuch as crawled documents, web request logs, etc., to\ncompute various kinds of derived data, such as inverted\nindices, various representations of the graph structure\nof web documents, summaries of the number of pages\ncrawled per host, the set of most frequent queries in a\ngiven day, etc. Most such computations are conceptu-\nally straightforward. However, the input data is usually\nlarge and the computations have to be distributed across\nhundreds or thousands of machines in order to \u0002nish in\na reasonable amount of time. The issues of how to par-\nallelize the computation, distribute the data, and handle\nfailures conspire to obscure the original simple compu-\ntation with large amounts of complex code to deal with\nthese issues.\nAs a reaction to this complexity, we designed a new",
+    "section_path": "1 Introduction",
+    "token_estimate": 209,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0004",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 4,
+    "text": "[Section: 1 Introduction]\nabstraction that allows us to express the simple computa-\ntions we were trying to perform but hides the messy de-\ntails of parallelization, fault-tolerance, data distribution\nand load balancing in a library. Our abstraction is in-\nspired by the map and reduce primitives present in Lisp\nand many other functional languages. We realized that\nmost of our computations involved applying a map op-\neration to each logical record in our input in order to\ncompute a set of intermediate key/value pairs, and then\napplying a reduce operation to all the values that shared\nthe same key, in order to combine the derived data ap-\npropriately. Our use of a functional model with user-\nspeci\u0002ed map and reduce operations allows us to paral-\nlelize large computations easily and to use re-execution\nas the primary mechanism for fault tolerance.\nThe major contributions of this work are a simple and\npowerful interface that enables automatic parallelization\nand distribution of large-scale computations, combined",
+    "section_path": "1 Introduction",
+    "token_estimate": 216,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0005",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 5,
+    "text": "[Section: 1 Introduction]\nwith an implementation of this interface that achieves\nhigh performance on large clusters of commodity PCs.\nSection 2 describes the basic programming model and\ngives several examples. Section 3 describes an imple-\nmentation of the MapReduce interface tailored towards\nour cluster-based computing environment. Section 4 de-\nscribes several re\u0002nements of the programming model\nthat we have found useful. Section 5 has performance\nmeasurements of our implementation for a variety of\ntasks. Section 6 explores the use of MapReduce within\nGoogle including our experiences in using it as the basis\nTo appear in OSDI 2004 1",
+    "section_path": "1 Introduction",
+    "token_estimate": 136,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0006",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 6,
+    "text": "[Section: 1 Introduction]\nfor a rewrite of our production indexing system. Sec-\ntion 7 discusses related and future work.",
+    "section_path": "1 Introduction",
+    "token_estimate": 27,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0007",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 7,
+    "text": "[Section: 2 Programming Model]\nThe computation takes a set of input key/value pairs, and\nproduces a set of output key/value pairs. The user of\nthe MapReduce library expresses the computation as two\nfunctions: Map and Reduce.\nMap, written by the user, takes an input pair and pro-\nduces a set of intermediate key/value pairs. The MapRe-\nduce library groups together all intermediate values asso-\nciated with the same intermediate key I and passes them\nto the Reduce function.\nThe Reduce function, also written by the user, accepts\nan intermediate key I and a set of values for that key. It\nmerges together these values to form a possibly smaller\nset of values. Typically just zero or one output value is\nproduced per Reduce invocation. The intermediate val-\nues are supplied to the user’s reduce function via an iter-\nator. This allows us to handle lists of values that are too\nlarge to \u0002t in memory.",
+    "section_path": "2 Programming Model",
+    "token_estimate": 202,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0008",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 8,
+    "text": "[Section: 2.1 Example]\nConsider the problem of counting the number of oc-\ncurrences of each word in a large collection of docu-\nments. The user would write code similar to the follow-\ning pseudo-code:\nmap(String key, String value):\n// key: document name\n// value: document contents\nfor each word w in value:\nEmitIntermediate(w, \"1\");\nreduce(String key, Iterator values):\n// key: a word\n// values: a list of counts\nint result = 0;\nfor each v in values:\nresult += ParseInt(v);\nEmit(AsString(result));\nThe map function emits each word plus an associated\ncount of occurrences (just ‘1’ in this simple example).\nThe reduce function sums together all counts emitted\nfor a particular word.\nIn addition, the user writes code to \u0002ll in a mapreduce\nspeci\u0002cation object with the names of the input and out-\nput \u0002les, and optional tuning parameters. The user then\ninvokes the MapReduce function, passing it the speci\u0002-\ncation object. The user’s code is linked together with the\nMapReduce library (implemented in C++). Appendix A",
+    "section_path": "2.1 Example",
+    "token_estimate": 246,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0009",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 9,
+    "text": "[Section: 2.1 Example]\ncontains the full program text for this example.",
+    "section_path": "2.1 Example",
+    "token_estimate": 18,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0010",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 10,
+    "text": "[Section: 2.2 Types]\nEven though the previous pseudo-code is written in terms\nof string inputs and outputs, conceptually the map and\nreduce functions supplied by the user have associated\ntypes:\nmap (k1,v1) ! list(k2,v2)\nreduce (k2,list(v2)) ! list(v2)\nI.e., the input keys and values are drawn from a different\ndomain than the output keys and values. Furthermore,\nthe intermediate keys and values are from the same do-\nmain as the output keys and values.\nOur C++ implementation passes strings to and from\nthe user-de\u0002ned functions and leaves it to the user code\nto convert between strings and appropriate types.",
+    "section_path": "2.2 Types",
+    "token_estimate": 145,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0011",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 11,
+    "text": "[Section: 2.3 More Examples]\nHere are a few simple examples of interesting programs\nthat can be easily expressed as MapReduce computa-\ntions.\nDistributed Grep: The map function emits a line if it\nmatches a supplied pattern. The reduce function is an\nidentity function that just copies the supplied intermedi-\nate data to the output.\nCount of URL Access Frequency: The map func-\ntion processes logs of web page requests and outputs\nhURL; 1i. The reduce function adds together all values\nfor the same URL and emits a hURL; total counti\npair.\nReverse Web-Link Graph: The map function outputs\nhtarget; sourcei pairs for each link to a target\nURL found in a page named source. The reduce\nfunction concatenates the list of all source URLs as-\nsociated with a given target URL and emits the pair:\nhtarget; list(source)i\nTerm-Vector per Host: A term vector summarizes the\nmost important words that occur in a document or a set\nof documents as a list of hword; f requencyi pairs. The\nmap function emits a hhostname; term vectori",
+    "section_path": "2.3 More Examples",
+    "token_estimate": 242,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0012",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 12,
+    "text": "[Section: 2.3 More Examples]\npair for each input document (where the hostname is\nextracted from the URL of the document). The re-\nduce function is passed all per-document term vectors\nfor a given host. It adds these term vectors together,\nthrowing away infrequent terms, and then emits a \u0002nal\nhhostname; term vectori pair.\nTo appear in OSDI 2004 2",
+    "section_path": "2.3 More Examples",
+    "token_estimate": 88,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0013",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 13,
+    "text": "[Section: 2.3 More Examples]\nUser\nProgram\nMaster\n(1) fork\nworker\n(1) fork\nworker\n(1) fork\n(2)\nassign\nmap\n(2)\nassign\nreduce\nsplit 0\nsplit 1\nsplit 2\nsplit 3\nsplit 4\n  \noutput\nfile 0\n    (6) write\nworker\n(3) read\nworker\n  \n(4) local write\n  \nMap\nphase\nIntermediate files\n(on local disks)\nworker output file 1\nInput\nfiles\n(5) remote read\nReduce\nphase\nOutput\nfiles\nFigure 1: Execution overview\nInverted Index: The map function parses each docu-\nment, and emits a sequence of hword; document IDi\npairs. The reduce function accepts all pairs for a given\nword, sorts the corresponding document IDs and emits a\nhword; list(document ID)i pair. The set of all output\npairs forms a simple inverted index. It is easy to augment\nthis computation to keep track of word positions.\nDistributed Sort: The map function extracts the key\nfrom each record, and emits a hkey; recordi pair. The\nreduce function emits all pairs unchanged. This compu-\ntation depends on the partitioning facilities described in",
+    "section_path": "2.3 More Examples",
+    "token_estimate": 272,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0014",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 14,
+    "text": "[Section: 2.3 More Examples]\nSection 4.1 and the ordering properties described in Sec-\ntion 4.2.",
+    "section_path": "2.3 More Examples",
+    "token_estimate": 29,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0015",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 15,
+    "text": "[Section: 3 Implementation]\nMany different implementations of the MapReduce in-\nterface are possible. The right choice depends on the\nenvironment. For example, one implementation may be\nsuitable for a small shared-memory machine, another for\na large NUMA multi-processor, and yet another for an\neven larger collection of networked machines.\nThis section describes an implementation targeted\nto the computing environment in wide use at Google:\nlarge clusters of commodity PCs connected together with\nswitched Ethernet [4]. In our environment:\n(1) Machines are typically dual-processor x86 processors\nrunning Linux, with 2-4 GB of memory per machine.\n(2) Commodity networking hardware is used  typically\neither 100 megabits/second or 1 gigabit/second at the\nmachine level, but averaging considerably less in over-\nall bisection bandwidth.\n(3) A cluster consists of hundreds or thousands of ma-\nchines, and therefore machine failures are common.\n(4) Storage is provided by inexpensive IDE disks at-",
+    "section_path": "3 Implementation",
+    "token_estimate": 217,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0016",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 16,
+    "text": "[Section: 3 Implementation]\ntached directly to individual machines. A distributed \u0002le\nsystem [8] developed in-house is used to manage the data\nstored on these disks. The \u0002le system uses replication to\nprovide availability and reliability on top of unreliable\nhardware.\n(5) Users submit jobs to a scheduling system. Each job\nconsists of a set of tasks, and is mapped by the scheduler\nto a set of available machines within a cluster.",
+    "section_path": "3 Implementation",
+    "token_estimate": 98,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0017",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 17,
+    "text": "[Section: 3.1 Execution Overview]\nThe Map invocations are distributed across multiple\nmachines by automatically partitioning the input data\nTo appear in OSDI 2004 3",
+    "section_path": "3.1 Execution Overview",
+    "token_estimate": 39,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0018",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 18,
+    "text": "[Section: 3.1 Execution Overview]\ninto a set of M splits. The input splits can be pro-\ncessed in parallel by different machines. Reduce invoca-\ntions are distributed by partitioning the intermediate key\nspace into R pieces using a partitioning function (e.g.,\nhash(key) mod R). The number of partitions (R) and\nthe partitioning function are speci\u0002ed by the user.\nFigure 1 shows the overall \u0003ow of a MapReduce op-\neration in our implementation. When the user program\ncalls the MapReduce function, the following sequence\nof actions occurs (the numbered labels in Figure 1 corre-\nspond to the numbers in the list below):\n1. The MapReduce library in the user program \u0002rst\nsplits the input \u0002les into M pieces of typically 16\nmegabytes to 64 megabytes (MB) per piece (con-\ntrollable by the user via an optional parameter). It\nthen starts up many copies of the program on a clus-\nter of machines.\n2. One of the copies of the program is special  the\nmaster. The rest are workers that are assigned work",
+    "section_path": "3.1 Execution Overview",
+    "token_estimate": 244,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0019",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 19,
+    "text": "[Section: 3.1 Execution Overview]\nby the master. There are M map tasks and R reduce\ntasks to assign. The master picks idle workers and\nassigns each one a map task or a reduce task.\n3. A worker who is assigned a map task reads the\ncontents of the corresponding input split. It parses\nkey/value pairs out of the input data and passes each\npair to the user-de\u0002ned Map function. The interme-\ndiate key/value pairs produced by the Map function\nare buffered in memory.\n4. Periodically, the buffered pairs are written to local\ndisk, partitioned into R regions by the partitioning\nfunction. The locations of these buffered pairs on\nthe local disk are passed back to the master, who\nis responsible for forwarding these locations to the\nreduce workers.\n5. When a reduce worker is noti\u0002ed by the master\nabout these locations, it uses remote procedure calls\nto read the buffered data from the local disks of the\nmap workers. When a reduce worker has read all in-\ntermediate data, it sorts it by the intermediate keys",
+    "section_path": "3.1 Execution Overview",
+    "token_estimate": 230,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0020",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 20,
+    "text": "[Section: 3.1 Execution Overview]\nso that all occurrences of the same key are grouped\ntogether. The sorting is needed because typically\nmany different keys map to the same reduce task. If\nthe amount of intermediate data is too large to \u0002t in\nmemory, an external sort is used.\n6. The reduce worker iterates over the sorted interme-\ndiate data and for each unique intermediate key en-\ncountered, it passes the key and the corresponding\nset of intermediate values to the user’s Reduce func-\ntion. The output of the Reduce function is appended\nto a \u0002nal output \u0002le for this reduce partition.\n7. When all map tasks and reduce tasks have been\ncompleted, the master wakes up the user program.\nAt this point, the MapReduce call in the user pro-\ngram returns back to the user code.\nAfter successful completion, the output of the mapre-\nduce execution is available in the R output \u0002les (one per\nreduce task, with \u0002le names as speci\u0002ed by the user).\nTypically, users do not need to combine these R output",
+    "section_path": "3.1 Execution Overview",
+    "token_estimate": 234,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0021",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 21,
+    "text": "[Section: 3.1 Execution Overview]\n\u0002les into one \u0002le  they often pass these \u0002les as input to\nanother MapReduce call, or use them from another dis-\ntributed application that is able to deal with input that is\npartitioned into multiple \u0002les.",
+    "section_path": "3.1 Execution Overview",
+    "token_estimate": 63,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0022",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 22,
+    "text": "[Section: 3.2 Master Data Structures]\nThe master keeps several data structures. For each map\ntask and reduce task, it stores the state (idle, in-progress,\nor completed), and the identity of the worker machine\n(for non-idle tasks).\nThe master is the conduit through which the location\nof intermediate \u0002le regions is propagated from map tasks\nto reduce tasks. Therefore, for each completed map task,\nthe master stores the locations and sizes of the R inter-\nmediate \u0002le regions produced by the map task. Updates\nto this location and size information are received as map\ntasks are completed. The information is pushed incre-\nmentally to workers that have in-progress reduce tasks.",
+    "section_path": "3.2 Master Data Structures",
+    "token_estimate": 145,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0023",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 23,
+    "text": "[Section: 3.3 Fault Tolerance]\nSince the MapReduce library is designed to help process\nvery large amounts of data using hundreds or thousands\nof machines, the library must tolerate machine failures\ngracefully.\nWorker Failure\nThe master pings every worker periodically. If no re-\nsponse is received from a worker in a certain amount of\ntime, the master marks the worker as failed. Any map\ntasks completed by the worker are reset back to their ini-\ntial idle state, and therefore become eligible for schedul-\ning on other workers. Similarly, any map task or reduce\ntask in progress on a failed worker is also reset to idle\nand becomes eligible for rescheduling.\nCompleted map tasks are re-executed on a failure be-\ncause their output is stored on the local disk(s) of the\nfailed machine and is therefore inaccessible. Completed\nreduce tasks do not need to be re-executed since their\noutput is stored in a global \u0002le system.\nWhen a map task is executed \u0002rst by worker A and\nthen later executed by worker B (because A failed), all",
+    "section_path": "3.3 Fault Tolerance",
+    "token_estimate": 230,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0024",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 24,
+    "text": "[Section: 3.3 Fault Tolerance]\nTo appear in OSDI 2004 4",
+    "section_path": "3.3 Fault Tolerance",
+    "token_estimate": 21,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0025",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 25,
+    "text": "[Section: 3.3 Fault Tolerance]\nworkers executing reduce tasks are noti\u0002ed of the re-\nexecution. Any reduce task that has not already read the\ndata from worker A will read the data from worker B.\nMapReduce is resilient to large-scale worker failures.\nFor example, during one MapReduce operation, network\nmaintenance on a running cluster was causing groups of\n80 machines at a time to become unreachable for sev-\neral minutes. The MapReduce master simply re-executed\nthe work done by the unreachable worker machines, and\ncontinued to make forward progress, eventually complet-\ning the MapReduce operation.\nMaster Failure\nIt is easy to make the master write periodic checkpoints\nof the master data structures described above. If the mas-\nter task dies, a new copy can be started from the last\ncheckpointed state. However, given that there is only a\nsingle master, its failure is unlikely; therefore our cur-\nrent implementation aborts the MapReduce computation\nif the master fails. Clients can check for this condition",
+    "section_path": "3.3 Fault Tolerance",
+    "token_estimate": 214,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0026",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 26,
+    "text": "[Section: 3.3 Fault Tolerance]\nand retry the MapReduce operation if they desire.\nSemantics in the Presence of Failures\nWhen the user-supplied map and reduce operators are de-\nterministic functions of their input values, our distributed\nimplementation produces the same output as would have\nbeen produced by a non-faulting sequential execution of\nthe entire program.\nWe rely on atomic commits of map and reduce task\noutputs to achieve this property. Each in-progress task\nwrites its output to private temporary \u0002les. A reduce task\nproduces one such \u0002le, and a map task produces R such\n\u0002les (one per reduce task). When a map task completes,\nthe worker sends a message to the master and includes\nthe names of the R temporary \u0002les in the message. If\nthe master receives a completion message for an already\ncompleted map task, it ignores the message. Otherwise,\nit records the names of R \u0002les in a master data structure.\nWhen a reduce task completes, the reduce worker\natomically renames its temporary output \u0002le to the \u0002nal",
+    "section_path": "3.3 Fault Tolerance",
+    "token_estimate": 231,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0027",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 27,
+    "text": "[Section: 3.3 Fault Tolerance]\noutput \u0002le. If the same reduce task is executed on multi-\nple machines, multiple rename calls will be executed for\nthe same \u0002nal output \u0002le. We rely on the atomic rename\noperation provided by the underlying \u0002le system to guar-\nantee that the \u0002nal \u0002le system state contains just the data\nproduced by one execution of the reduce task.\nThe vast majority of our map and reduce operators are\ndeterministic, and the fact that our semantics are equiv-\nalent to a sequential execution in this case makes it very\neasy for programmers to reason about their program’s be-\nhavior. When the map and/or reduce operators are non-\ndeterministic, we provide weaker but still reasonable se-\nmantics. In the presence of non-deterministic operators,\nthe output of a particular reduce task R1 is equivalent to\nthe output for R1 produced by a sequential execution of\nthe non-deterministic program. However, the output for\na different reduce task R2 may correspond to the output",
+    "section_path": "3.3 Fault Tolerance",
+    "token_estimate": 226,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0028",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 28,
+    "text": "[Section: 3.3 Fault Tolerance]\nfor R2 produced by a different sequential execution of\nthe non-deterministic program.\nConsider map task M and reduce tasks R1 and R2.\nLet e(Ri) be the execution of Ri that committed (there\nis exactly one such execution). The weaker semantics\narise because e(R1) may have read the output produced\nby one execution of M and e(R2) may have read the\noutput produced by a different execution of M .",
+    "section_path": "3.3 Fault Tolerance",
+    "token_estimate": 105,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0029",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 29,
+    "text": "[Section: 3.4 Locality]\nNetwork bandwidth is a relatively scarce resource in our\ncomputing environment. We conserve network band-\nwidth by taking advantage of the fact that the input data\n(managed by GFS [8]) is stored on the local disks of the\nmachines that make up our cluster. GFS divides each\n\u0002le into 64 MB blocks, and stores several copies of each\nblock (typically 3 copies) on different machines. The\nMapReduce master takes the location information of the\ninput \u0002les into account and attempts to schedule a map\ntask on a machine that contains a replica of the corre-\nsponding input data. Failing that, it attempts to schedule\na map task near a replica of that task’s input data (e.g., on\na worker machine that is on the same network switch as\nthe machine containing the data). When running large\nMapReduce operations on a signi\u0002cant fraction of the\nworkers in a cluster, most input data is read locally and\nconsumes no network bandwidth.",
+    "section_path": "3.4 Locality",
+    "token_estimate": 221,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0030",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 30,
+    "text": "[Section: 3.5 Task Granularity]\nWe subdivide the map phase into M pieces and the re-\nduce phase into R pieces, as described above. Ideally, M\nand R should be much larger than the number of worker\nmachines. Having each worker perform many different\ntasks improves dynamic load balancing, and also speeds\nup recovery when a worker fails: the many map tasks\nit has completed can be spread out across all the other\nworker machines.\nThere are practical bounds on how large M and R can\nbe in our implementation, since the master must make\nO(M + R) scheduling decisions and keeps O(M \u0003 R)\nstate in memory as described above. (The constant fac-\ntors for memory usage are small however: the O(M \u0003 R)\npiece of the state consists of approximately one byte of\ndata per map task/reduce task pair.)\nTo appear in OSDI 2004 5",
+    "section_path": "3.5 Task Granularity",
+    "token_estimate": 192,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0031",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 31,
+    "text": "[Section: 3.5 Task Granularity]\nFurthermore, R is often constrained by users because\nthe output of each reduce task ends up in a separate out-\nput \u0002le. In practice, we tend to choose M so that each\nindividual task is roughly 16 MB to 64 MB of input data\n(so that the locality optimization described above is most\neffective), and we make R a small multiple of the num-\nber of worker machines we expect to use. We often per-\nform MapReduce computations with M = 200; 000 and\nR = 5; 000, using 2,000 worker machines.",
+    "section_path": "3.5 Task Granularity",
+    "token_estimate": 132,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0032",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 32,
+    "text": "[Section: 3.6 Backup Tasks]\nOne of the common causes that lengthens the total time\ntaken for a MapReduce operation is a straggler: a ma-\nchine that takes an unusually long time to complete one\nof the last few map or reduce tasks in the computation.\nStragglers can arise for a whole host of reasons. For ex-\nample, a machine with a bad disk may experience fre-\nquent correctable errors that slow its read performance\nfrom 30 MB/s to 1 MB/s. The cluster scheduling sys-\ntem may have scheduled other tasks on the machine,\ncausing it to execute the MapReduce code more slowly\ndue to competition for CPU, memory, local disk, or net-\nwork bandwidth. A recent problem we experienced was\na bug in machine initialization code that caused proces-\nsor caches to be disabled: computations on affected ma-\nchines slowed down by over a factor of one hundred.\nWe have a general mechanism to alleviate the prob-\nlem of stragglers. When a MapReduce operation is close\nto completion, the master schedules backup executions",
+    "section_path": "3.6 Backup Tasks",
+    "token_estimate": 231,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0033",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 33,
+    "text": "[Section: 3.6 Backup Tasks]\nof the remaining in-progress tasks. The task is marked\nas completed whenever either the primary or the backup\nexecution completes. We have tuned this mechanism so\nthat it typically increases the computational resources\nused by the operation by no more than a few percent.\nWe have found that this signi\u0002cantly reduces the time\nto complete large MapReduce operations. As an exam-\nple, the sort program described in Section 5.3 takes 44%\nlonger to complete when the backup task mechanism is\ndisabled.\n4 Re\u0002nements\nAlthough the basic functionality provided by simply\nwriting Map and Reduce functions is suf\u0002cient for most\nneeds, we have found a few extensions useful. These are\ndescribed in this section.",
+    "section_path": "3.6 Backup Tasks",
+    "token_estimate": 161,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0034",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 34,
+    "text": "[Section: 4.1 Partitioning Function]\nThe users of MapReduce specify the number of reduce\ntasks/output \u0002les that they desire (R). Data gets parti-\ntioned across these tasks using a partitioning function on\nthe intermediate key. A default partitioning function is\nprovided that uses hashing (e.g. hash(key) mod R).\nThis tends to result in fairly well-balanced partitions. In\nsome cases, however, it is useful to partition data by\nsome other function of the key. For example, sometimes\nthe output keys are URLs, and we want all entries for a\nsingle host to end up in the same output \u0002le. To support\nsituations like this, the user of the MapReduce library\ncan provide a special partitioning function. For example,\nusing hash(Hostname(urlkey)) mod R as the par-\ntitioning function causes all URLs from the same host to\nend up in the same output \u0002le.",
+    "section_path": "4.1 Partitioning Function",
+    "token_estimate": 211,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0035",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 35,
+    "text": "[Section: 4.2 Ordering Guarantees]\nWe guarantee that within a given partition, the interme-\ndiate key/value pairs are processed in increasing key or-\nder. This ordering guarantee makes it easy to generate\na sorted output \u0002le per partition, which is useful when\nthe output \u0002le format needs to support ef\u0002cient random\naccess lookups by key, or users of the output \u0002nd it con-\nvenient to have the data sorted.",
+    "section_path": "4.2 Ordering Guarantees",
+    "token_estimate": 99,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0036",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 36,
+    "text": "[Section: 4.3 Combiner Function]\nIn some cases, there is signi\u0002cant repetition in the inter-\nmediate keys produced by each map task, and the user-\nspeci\u0002ed Reduce function is commutative and associa-\ntive. A good example of this is the word counting exam-\nple in Section 2.1. Since word frequencies tend to follow\na Zipf distribution, each map task will produce hundreds\nor thousands of records of the form <the, 1>. All of\nthese counts will be sent over the network to a single re-\nduce task and then added together by the Reduce function\nto produce one number. We allow the user to specify an\noptional Combiner function that does partial merging of\nthis data before it is sent over the network.\nThe Combiner function is executed on each machine\nthat performs a map task. Typically the same code is used\nto implement both the combiner and the reduce func-\ntions. The only difference between a reduce function and\na combiner function is how the MapReduce library han-\ndles the output of the function. The output of a reduce",
+    "section_path": "4.3 Combiner Function",
+    "token_estimate": 240,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0037",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 37,
+    "text": "[Section: 4.3 Combiner Function]\nfunction is written to the \u0002nal output \u0002le. The output of\na combiner function is written to an intermediate \u0002le that\nwill be sent to a reduce task.\nPartial combining signi\u0002cantly speeds up certain\nclasses of MapReduce operations. Appendix A contains\nan example that uses a combiner.",
+    "section_path": "4.3 Combiner Function",
+    "token_estimate": 80,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0038",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 38,
+    "text": "[Section: 4.4 Input and Output Types]\nThe MapReduce library provides support for reading in-\nput data in several different formats. For example, text\nTo appear in OSDI 2004 6",
+    "section_path": "4.4 Input and Output Types",
+    "token_estimate": 48,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0039",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 39,
+    "text": "[Section: 4.4 Input and Output Types]\nmode input treats each line as a key/value pair: the key\nis the offset in the \u0002le and the value is the contents of\nthe line. Another common supported format stores a\nsequence of key/value pairs sorted by key. Each input\ntype implementation knows how to split itself into mean-\ningful ranges for processing as separate map tasks (e.g.\ntext mode’s range splitting ensures that range splits oc-\ncur only at line boundaries). Users can add support for a\nnew input type by providing an implementation of a sim-\nple reader interface, though most users just use one of a\nsmall number of prede\u0002ned input types.\nA reader does not necessarily need to provide data\nread from a \u0002le. For example, it is easy to de\u0002ne a reader\nthat reads records from a database, or from data struc-\ntures mapped in memory.\nIn a similar fashion, we support a set of output types\nfor producing data in different formats and it is easy for\nuser code to add support for new output types.",
+    "section_path": "4.4 Input and Output Types",
+    "token_estimate": 228,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0040",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 40,
+    "text": "[Section: 4.5 Side-effects]\nIn some cases, users of MapReduce have found it con-\nvenient to produce auxiliary \u0002les as additional outputs\nfrom their map and/or reduce operators. We rely on the\napplication writer to make such side-effects atomic and\nidempotent. Typically the application writes to a tempo-\nrary \u0002le and atomically renames this \u0002le once it has been\nfully generated.\nWe do not provide support for atomic two-phase com-\nmits of multiple output \u0002les produced by a single task.\nTherefore, tasks that produce multiple output \u0002les with\ncross-\u0002le consistency requirements should be determin-\nistic. This restriction has never been an issue in practice.",
+    "section_path": "4.5 Side-effects",
+    "token_estimate": 148,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0041",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 41,
+    "text": "[Section: 4.6 Skipping Bad Records]\nSometimes there are bugs in user code that cause the Map\nor Reduce functions to crash deterministically on certain\nrecords. Such bugs prevent a MapReduce operation from\ncompleting. The usual course of action is to \u0002x the bug,\nbut sometimes this is not feasible; perhaps the bug is in\na third-party library for which source code is unavail-\nable. Also, sometimes it is acceptable to ignore a few\nrecords, for example when doing statistical analysis on\na large data set. We provide an optional mode of execu-\ntion where the MapReduce library detects which records\ncause deterministic crashes and skips these records in or-\nder to make forward progress.\nEach worker process installs a signal handler that\ncatches segmentation violations and bus errors. Before\ninvoking a user Map or Reduce operation, the MapRe-\nduce library stores the sequence number of the argument\nin a global variable. If the user code generates a signal,\nthe signal handler sends a last gasp UDP packet that",
+    "section_path": "4.6 Skipping Bad Records",
+    "token_estimate": 219,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0042",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 42,
+    "text": "[Section: 4.6 Skipping Bad Records]\ncontains the sequence number to the MapReduce mas-\nter. When the master has seen more than one failure on\na particular record, it indicates that the record should be\nskipped when it issues the next re-execution of the corre-\nsponding Map or Reduce task.",
+    "section_path": "4.6 Skipping Bad Records",
+    "token_estimate": 68,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0043",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 43,
+    "text": "[Section: 4.7 Local Execution]\nDebugging problems in Map or Reduce functions can be\ntricky, since the actual computation happens in a dis-\ntributed system, often on several thousand machines,\nwith work assignment decisions made dynamically by\nthe master. To help facilitate debugging, pro\u0002ling, and\nsmall-scale testing, we have developed an alternative im-\nplementation of the MapReduce library that sequentially\nexecutes all of the work for a MapReduce operation on\nthe local machine. Controls are provided to the user so\nthat the computation can be limited to particular map\ntasks. Users invoke their program with a special \u0003ag and\ncan then easily use any debugging or testing tools they\n\u0002nd useful (e.g. gdb).",
+    "section_path": "4.7 Local Execution",
+    "token_estimate": 154,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0044",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 44,
+    "text": "[Section: 4.8 Status Information]\nThe master runs an internal HTTP server and exports\na set of status pages for human consumption. The sta-\ntus pages show the progress of the computation, such as\nhow many tasks have been completed, how many are in\nprogress, bytes of input, bytes of intermediate data, bytes\nof output, processing rates, etc. The pages also contain\nlinks to the standard error and standard output \u0002les gen-\nerated by each task. The user can use this data to pre-\ndict how long the computation will take, and whether or\nnot more resources should be added to the computation.\nThese pages can also be used to \u0002gure out when the com-\nputation is much slower than expected.\nIn addition, the top-level status page shows which\nworkers have failed, and which map and reduce tasks\nthey were processing when they failed. This informa-\ntion is useful when attempting to diagnose bugs in the\nuser code.",
+    "section_path": "4.8 Status Information",
+    "token_estimate": 203,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0045",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 45,
+    "text": "[Section: 4.9 Counters]\nThe MapReduce library provides a counter facility to\ncount occurrences of various events. For example, user\ncode may want to count total number of words processed\nor the number of German documents indexed, etc.\nTo use this facility, user code creates a named counter\nobject and then increments the counter appropriately in\nthe Map and/or Reduce function. For example:\nTo appear in OSDI 2004 7",
+    "section_path": "4.9 Counters",
+    "token_estimate": 93,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0046",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 46,
+    "text": "[Section: 4.9 Counters]\nCounter* uppercase;\nuppercase = GetCounter(\"uppercase\");\nmap(String name, String contents):\nfor each word w in contents:\nif (IsCapitalized(w)):\nuppercase->Increment();\nEmitIntermediate(w, \"1\");\nThe counter values from individual worker machines\nare periodically propagated to the master (piggybacked\non the ping response). The master aggregates the counter\nvalues from successful map and reduce tasks and returns\nthem to the user code when the MapReduce operation\nis completed. The current counter values are also dis-\nplayed on the master status page so that a human can\nwatch the progress of the live computation. When aggre-\ngating counter values, the master eliminates the effects of\nduplicate executions of the same map or reduce task to\navoid double counting. (Duplicate executions can arise\nfrom our use of backup tasks and from re-execution of\ntasks due to failures.)\nSome counter values are automatically maintained\nby the MapReduce library, such as the number of in-",
+    "section_path": "4.9 Counters",
+    "token_estimate": 212,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0047",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 47,
+    "text": "[Section: 4.9 Counters]\nput key/value pairs processed and the number of output\nkey/value pairs produced.\nUsers have found the counter facility useful for san-\nity checking the behavior of MapReduce operations. For\nexample, in some MapReduce operations, the user code\nmay want to ensure that the number of output pairs\nproduced exactly equals the number of input pairs pro-\ncessed, or that the fraction of German documents pro-\ncessed is within some tolerable fraction of the total num-\nber of documents processed.",
+    "section_path": "4.9 Counters",
+    "token_estimate": 111,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0048",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 48,
+    "text": "[Section: 5 Performance]\nIn this section we measure the performance of MapRe-\nduce on two computations running on a large cluster of\nmachines. One computation searches through approxi-\nmately one terabyte of data looking for a particular pat-\ntern. The other computation sorts approximately one ter-\nabyte of data.\nThese two programs are representative of a large sub-\nset of the real programs written by users of MapReduce \none class of programs shuf\u0003es data from one representa-\ntion to another, and another class extracts a small amount\nof interesting data from a large data set.\n5.1 Cluster Con\u0002guration\nAll of the programs were executed on a cluster that\nconsisted of approximately 1800 machines. Each ma-\nchine had two 2GHz Intel Xeon processors with Hyper-\nThreading enabled, 4GB of memory, two 160GB IDE\n20 40 60 80 100\nSeconds\n0\n10000\n20000\n30000Input (MB/s)\nFigure 2: Data transfer rate over time\ndisks, and a gigabit Ethernet link. The machines were\narranged in a two-level tree-shaped switched network",
+    "section_path": "5 Performance",
+    "token_estimate": 246,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0049",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 49,
+    "text": "[Section: 5 Performance]\nwith approximately 100-200 Gbps of aggregate band-\nwidth available at the root. All of the machines were\nin the same hosting facility and therefore the round-trip\ntime between any pair of machines was less than a mil-\nlisecond.\nOut of the 4GB of memory, approximately 1-1.5GB\nwas reserved by other tasks running on the cluster. The\nprograms were executed on a weekend afternoon, when\nthe CPUs, disks, and network were mostly idle.",
+    "section_path": "5 Performance",
+    "token_estimate": 109,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0050",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 50,
+    "text": "[Section: 5.2 Grep]\nThe grep program scans through 1010 100-byte records,\nsearching for a relatively rare three-character pattern (the\npattern occurs in 92,337 records). The input is split into\napproximately 64MB pieces (M = 15000), and the en-\ntire output is placed in one \u0002le (R = 1).\nFigure 2 shows the progress of the computation over\ntime. The Y-axis shows the rate at which the input data is\nscanned. The rate gradually picks up as more machines\nare assigned to this MapReduce computation, and peaks\nat over 30 GB/s when 1764 workers have been assigned.\nAs the map tasks \u0002nish, the rate starts dropping and hits\nzero about 80 seconds into the computation. The entire\ncomputation takes approximately 150 seconds from start\nto \u0002nish. This includes about a minute of startup over-\nhead. The overhead is due to the propagation of the pro-\ngram to all worker machines, and delays interacting with\nGFS to open the set of 1000 input \u0002les and to get the\ninformation needed for the locality optimization.",
+    "section_path": "5.2 Grep",
+    "token_estimate": 247,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0051",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 51,
+    "text": "[Section: 5.3 Sort]\nThe sort program sorts 1010 100-byte records (approxi-\nmately 1 terabyte of data). This program is modeled after\nthe TeraSort benchmark [10].\nThe sorting program consists of less than 50 lines of\nuser code. A three-line Map function extracts a 10-byte\nsorting key from a text line and emits the key and the\nTo appear in OSDI 2004 8",
+    "section_path": "5.3 Sort",
+    "token_estimate": 96,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0052",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 52,
+    "text": "[Section: 5.3 Sort]\n500 1000\n0\n5000\n10000\n15000\n20000Input (MB/s)\n500 1000\n0\n5000\n10000\n15000\n20000Shuffle (MB/s)\n500 1000\nSeconds\n0\n5000\n10000\n15000\n20000Output (MB/s)\nDone\n(a) Normal execution\n500 1000\n0\n5000\n10000\n15000\n20000Input (MB/s)\n500 1000\n0\n5000\n10000\n15000\n20000Shuffle (MB/s)\n500 1000\nSeconds\n0\n5000\n10000\n15000\n20000Output (MB/s)\nDone\n(b) No backup tasks\n500 1000\n0\n5000\n10000\n15000\n20000Input (MB/s)\n500 1000\n0\n5000\n10000\n15000\n20000Shuffle (MB/s)\n500 1000\nSeconds\n0\n5000\n10000\n15000\n20000Output (MB/s)\nDone\n(c) 200 tasks killed\nFigure 3: Data transfer rates over time for different executions of the sort program\noriginal text line as the intermediate key/value pair. We\nused a built-in Identity function as the Reduce operator.\nThis functions passes the intermediate key/value pair un-\nchanged as the output key/value pair. The \u0002nal sorted\noutput is written to a set of 2-way replicated GFS \u0002les\n(i.e., 2 terabytes are written as the output of the program).",
+    "section_path": "5.3 Sort",
+    "token_estimate": 346,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0053",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 53,
+    "text": "[Section: 5.3 Sort]\nAs before, the input data is split into 64MB pieces\n(M = 15000). We partition the sorted output into 4000\n\u0002les (R = 4000). The partitioning function uses the ini-\ntial bytes of the key to segregate it into one of R pieces.\nOur partitioning function for this benchmark has built-\nin knowledge of the distribution of keys. In a general\nsorting program, we would add a pre-pass MapReduce\noperation that would collect a sample of the keys and\nuse the distribution of the sampled keys to compute split-\npoints for the \u0002nal sorting pass.\nFigure 3 (a) shows the progress of a normal execution\nof the sort program. The top-left graph shows the rate\nat which input is read. The rate peaks at about 13 GB/s\nand dies off fairly quickly since all map tasks \u0002nish be-\nfore 200 seconds have elapsed. Note that the input rate\nis less than for grep. This is because the sort map tasks\nspend about half their time and I/O bandwidth writing in-\ntermediate output to their local disks. The corresponding",
+    "section_path": "5.3 Sort",
+    "token_estimate": 244,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0054",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 54,
+    "text": "[Section: 5.3 Sort]\nintermediate output for grep had negligible size.\nThe middle-left graph shows the rate at which data\nis sent over the network from the map tasks to the re-\nduce tasks. This shuf\u0003ing starts as soon as the \u0002rst\nmap task completes. The \u0002rst hump in the graph is for\nthe \u0002rst batch of approximately 1700 reduce tasks (the\nentire MapReduce was assigned about 1700 machines,\nand each machine executes at most one reduce task at a\ntime). Roughly 300 seconds into the computation, some\nof these \u0002rst batch of reduce tasks \u0002nish and we start\nshuf\u0003ing data for the remaining reduce tasks. All of the\nshuf\u0003ing is done about 600 seconds into the computation.\nThe bottom-left graph shows the rate at which sorted\ndata is written to the \u0002nal output \u0002les by the reduce tasks.\nThere is a delay between the end of the \u0002rst shuf\u0003ing pe-\nriod and the start of the writing period because the ma-\nchines are busy sorting the intermediate data. The writes\ncontinue at a rate of about 2-4 GB/s for a while. All of",
+    "section_path": "5.3 Sort",
+    "token_estimate": 261,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0055",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 55,
+    "text": "[Section: 5.3 Sort]\nthe writes \u0002nish about 850 seconds into the computation.\nIncluding startup overhead, the entire computation takes\n891 seconds. This is similar to the current best reported\nresult of 1057 seconds for the TeraSort benchmark [18].\nA few things to note: the input rate is higher than the\nshuf\u0003e rate and the output rate because of our locality\noptimization  most data is read from a local disk and\nbypasses our relatively bandwidth constrained network.\nThe shuf\u0003e rate is higher than the output rate because\nthe output phase writes two copies of the sorted data (we\nmake two replicas of the output for reliability and avail-\nability reasons). We write two replicas because that is\nthe mechanism for reliability and availability provided\nby our underlying \u0002le system. Network bandwidth re-\nquirements for writing data would be reduced if the un-\nderlying \u0002le system used erasure coding [14] rather than\nreplication.\nTo appear in OSDI 2004 9",
+    "section_path": "5.3 Sort",
+    "token_estimate": 219,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0056",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 56,
+    "text": "[Section: 5.4 Effect of Backup Tasks]\nIn Figure 3 (b), we show an execution of the sort pro-\ngram with backup tasks disabled. The execution \u0003ow is\nsimilar to that shown in Figure 3 (a), except that there is\na very long tail where hardly any write activity occurs.\nAfter 960 seconds, all except 5 of the reduce tasks are\ncompleted. However these last few stragglers don’t \u0002n-\nish until 300 seconds later. The entire computation takes\n1283 seconds, an increase of 44% in elapsed time.",
+    "section_path": "5.4 Effect of Backup Tasks",
+    "token_estimate": 125,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0057",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 57,
+    "text": "[Section: 5.5 Machine Failures]\nIn Figure 3 (c), we show an execution of the sort program\nwhere we intentionally killed 200 out of 1746 worker\nprocesses several minutes into the computation. The\nunderlying cluster scheduler immediately restarted new\nworker processes on these machines (since only the pro-\ncesses were killed, the machines were still functioning\nproperly).\nThe worker deaths show up as a negative input rate\nsince some previously completed map work disappears\n(since the corresponding map workers were killed) and\nneeds to be redone. The re-execution of this map work\nhappens relatively quickly. The entire computation \u0002n-\nishes in 933 seconds including startup overhead (just an\nincrease of 5% over the normal execution time).",
+    "section_path": "5.5 Machine Failures",
+    "token_estimate": 164,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0058",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 58,
+    "text": "[Section: 6 Experience]\nWe wrote the \u0002rst version of the MapReduce library in\nFebruary of 2003, and made signi\u0002cant enhancements to\nit in August of 2003, including the locality optimization,\ndynamic load balancing of task execution across worker\nmachines, etc. Since that time, we have been pleasantly\nsurprised at how broadly applicable the MapReduce li-\nbrary has been for the kinds of problems we work on.\nIt has been used across a wide range of domains within\nGoogle, including:\n\u000f large-scale machine learning problems,\n\u000f clustering problems for the Google News and\nFroogle products,\n\u000f extraction of data used to produce reports of popular\nqueries (e.g. Google Zeitgeist),\n\u000f extraction of properties of web pages for new exper-\niments and products (e.g. extraction of geographi-\ncal locations from a large corpus of web pages for\nlocalized search), and\n\u000f large-scale graph computations.\n2003/03\n2003/06\n2003/09\n2003/12\n2004/03\n2004/06\n2004/090\n200\n400\n600\n800\n1000\nNumber of instances in source tree",
+    "section_path": "6 Experience",
+    "token_estimate": 252,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0059",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 59,
+    "text": "[Section: 6 Experience]\nFigure 4: MapReduce instances over time\nNumber of jobs 29,423\nAverage job completion time 634 secs\nMachine days used 79,186 days\nInput data read 3,288 TB\nIntermediate data produced 758 TB\nOutput data written 193 TB\nAverage worker machines per job 157\nAverage worker deaths per job 1.2\nAverage map tasks per job 3,351\nAverage reduce tasks per job 55\nUnique map implementations 395\nUnique reduce implementations 269\nUnique map/reduce combinations 426\nTable 1: MapReduce jobs run in August 2004\nFigure 4 shows the signi\u0002cant growth in the number of\nseparate MapReduce programs checked into our primary\nsource code management system over time, from 0 in\nearly 2003 to almost 900 separate instances as of late\nSeptember 2004. MapReduce has been so successful be-\ncause it makes it possible to write a simple program and\nrun it ef\u0002ciently on a thousand machines in the course\nof half an hour, greatly speeding up the development and\nprototyping cycle. Furthermore, it allows programmers",
+    "section_path": "6 Experience",
+    "token_estimate": 246,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0060",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 60,
+    "text": "[Section: 6 Experience]\nwho have no experience with distributed and/or parallel\nsystems to exploit large amounts of resources easily.\nAt the end of each job, the MapReduce library logs\nstatistics about the computational resources used by the\njob. In Table 1, we show some statistics for a subset of\nMapReduce jobs run at Google in August 2004.",
+    "section_path": "6 Experience",
+    "token_estimate": 76,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0061",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 61,
+    "text": "[Section: 6.1 Large-Scale Indexing]\nOne of our most signi\u0002cant uses of MapReduce to date\nhas been a complete rewrite of the production index-\nTo appear in OSDI 2004 10",
+    "section_path": "6.1 Large-Scale Indexing",
+    "token_estimate": 48,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0062",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 62,
+    "text": "[Section: 6.1 Large-Scale Indexing]\ning system that produces the data structures used for the\nGoogle web search service. The indexing system takes\nas input a large set of documents that have been retrieved\nby our crawling system, stored as a set of GFS \u0002les. The\nraw contents for these documents are more than 20 ter-\nabytes of data. The indexing process runs as a sequence\nof \u0002ve to ten MapReduce operations. Using MapReduce\n(instead of the ad-hoc distributed passes in the prior ver-\nsion of the indexing system) has provided several bene-\n\u0002ts:\n\u000f The indexing code is simpler, smaller, and easier to\nunderstand, because the code that deals with fault\ntolerance, distribution and parallelization is hidden\nwithin the MapReduce library. For example, the\nsize of one phase of the computation dropped from\napproximately 3800 lines of C++ code to approx-\nimately 700 lines when expressed using MapRe-\nduce.\n\u000f The performance of the MapReduce library is good\nenough that we can keep conceptually unrelated",
+    "section_path": "6.1 Large-Scale Indexing",
+    "token_estimate": 231,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0063",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 63,
+    "text": "[Section: 6.1 Large-Scale Indexing]\ncomputations separate, instead of mixing them to-\ngether to avoid extra passes over the data. This\nmakes it easy to change the indexing process. For\nexample, one change that took a few months to\nmake in our old indexing system took only a few\ndays to implement in the new system.\n\u000f The indexing process has become much easier to\noperate, because most of the problems caused by\nmachine failures, slow machines, and networking\nhiccups are dealt with automatically by the MapRe-\nduce library without operator intervention. Further-\nmore, it is easy to improve the performance of the\nindexing process by adding new machines to the in-\ndexing cluster.",
+    "section_path": "6.1 Large-Scale Indexing",
+    "token_estimate": 151,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0064",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 64,
+    "text": "[Section: 7 Related Work]\nMany systems have provided restricted programming\nmodels and used the restrictions to parallelize the com-\nputation automatically. For example, an associative func-\ntion can be computed over all pre\u0002xes of an N element\narray in log N time on N processors using parallel pre\u0002x\ncomputations [6, 9, 13]. MapReduce can be considered\na simpli\u0002cation and distillation of some of these models\nbased on our experience with large real-world compu-\ntations. More signi\u0002cantly, we provide a fault-tolerant\nimplementation that scales to thousands of processors.\nIn contrast, most of the parallel processing systems have\nonly been implemented on smaller scales and leave the\ndetails of handling machine failures to the programmer.\nBulk Synchronous Programming [17] and some MPI\nprimitives [11] provide higher-level abstractions that\nmake it easier for programmers to write parallel pro-\ngrams. A key difference between these systems and\nMapReduce is that MapReduce exploits a restricted pro-",
+    "section_path": "7 Related Work",
+    "token_estimate": 216,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0065",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 65,
+    "text": "[Section: 7 Related Work]\ngramming model to parallelize the user program auto-\nmatically and to provide transparent fault-tolerance.\nOur locality optimization draws its inspiration from\ntechniques such as active disks [12, 15], where compu-\ntation is pushed into processing elements that are close\nto local disks, to reduce the amount of data sent across\nI/O subsystems or the network. We run on commodity\nprocessors to which a small number of disks are directly\nconnected instead of running directly on disk controller\nprocessors, but the general approach is similar.\nOur backup task mechanism is similar to the eager\nscheduling mechanism employed in the Charlotte Sys-\ntem [3]. One of the shortcomings of simple eager\nscheduling is that if a given task causes repeated failures,\nthe entire computation fails to complete. We \u0002x some in-\nstances of this problem with our mechanism for skipping\nbad records.\nThe MapReduce implementation relies on an in-house\ncluster management system that is responsible for dis-",
+    "section_path": "7 Related Work",
+    "token_estimate": 208,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0066",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 66,
+    "text": "[Section: 7 Related Work]\ntributing and running user tasks on a large collection of\nshared machines. Though not the focus of this paper, the\ncluster management system is similar in spirit to other\nsystems such as Condor [16].\nThe sorting facility that is a part of the MapReduce\nlibrary is similar in operation to NOW-Sort [1]. Source\nmachines (map workers) partition the data to be sorted\nand send it to one of R reduce workers. Each reduce\nworker sorts its data locally (in memory if possible). Of\ncourse NOW-Sort does not have the user-de\u0002nable Map\nand Reduce functions that make our library widely appli-\ncable.\nRiver [2] provides a programming model where pro-\ncesses communicate with each other by sending data\nover distributed queues. Like MapReduce, the River\nsystem tries to provide good average case performance\neven in the presence of non-uniformities introduced by\nheterogeneous hardware or system perturbations. River\nachieves this by careful scheduling of disk and network",
+    "section_path": "7 Related Work",
+    "token_estimate": 219,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0067",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 67,
+    "text": "[Section: 7 Related Work]\ntransfers to achieve balanced completion times. MapRe-\nduce has a different approach. By restricting the pro-\ngramming model, the MapReduce framework is able\nto partition the problem into a large number of \u0002ne-\ngrained tasks. These tasks are dynamically scheduled\non available workers so that faster workers process more\ntasks. The restricted programming model also allows\nus to schedule redundant executions of tasks near the\nend of the job which greatly reduces completion time in\nthe presence of non-uniformities (such as slow or stuck\nworkers).\nBAD-FS [5] has a very different programming model\nfrom MapReduce, and unlike MapReduce, is targeted to\nTo appear in OSDI 2004 11",
+    "section_path": "7 Related Work",
+    "token_estimate": 156,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0068",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 68,
+    "text": "[Section: 7 Related Work]\nthe execution of jobs across a wide-area network. How-\never, there are two fundamental similarities. (1) Both\nsystems use redundant execution to recover from data\nloss caused by failures. (2) Both use locality-aware\nscheduling to reduce the amount of data sent across con-\ngested network links.\nTACC [7] is a system designed to simplify con-\nstruction of highly-available networked services. Like\nMapReduce, it relies on re-execution as a mechanism for\nimplementing fault-tolerance.",
+    "section_path": "7 Related Work",
+    "token_estimate": 115,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0069",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 69,
+    "text": "[Section: 8 Conclusions]\nThe MapReduce programming model has been success-\nfully used at Google for many different purposes. We\nattribute this success to several reasons. First, the model\nis easy to use, even for programmers without experience\nwith parallel and distributed systems, since it hides the\ndetails of parallelization, fault-tolerance, locality opti-\nmization, and load balancing. Second, a large variety\nof problems are easily expressible as MapReduce com-\nputations. For example, MapReduce is used for the gen-\neration of data for Google’s production web search ser-\nvice, for sorting, for data mining, for machine learning,\nand many other systems. Third, we have developed an\nimplementation of MapReduce that scales to large clus-\nters of machines comprising thousands of machines. The\nimplementation makes ef\u0002cient use of these machine re-\nsources and therefore is suitable for use on many of the\nlarge computational problems encountered at Google.\nWe have learned several things from this work. First,",
+    "section_path": "8 Conclusions",
+    "token_estimate": 211,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0070",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 70,
+    "text": "[Section: 8 Conclusions]\nrestricting the programming model makes it easy to par-\nallelize and distribute computations and to make such\ncomputations fault-tolerant. Second, network bandwidth\nis a scarce resource. A number of optimizations in our\nsystem are therefore targeted at reducing the amount of\ndata sent across the network: the locality optimization al-\nlows us to read data from local disks, and writing a single\ncopy of the intermediate data to local disk saves network\nbandwidth. Third, redundant execution can be used to\nreduce the impact of slow machines, and to handle ma-\nchine failures and data loss.",
+    "section_path": "8 Conclusions",
+    "token_estimate": 130,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0071",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 71,
+    "text": "[Section: Acknowledgements]\nJosh Levenberg has been instrumental in revising and\nextending the user-level MapReduce API with a num-\nber of new features based on his experience with using\nMapReduce and other people’s suggestions for enhance-\nments. MapReduce reads its input from and writes its\noutput to the Google File System [8]. We would like to\nthank Mohit Aron, Howard Gobioff, Markus Gutschke,\nDavid Kramer, Shun-Tak Leung, and Josh Redstone for\ntheir work in developing GFS. We would also like to\nthank Percy Liang and Olcan Sercinoglu for their work\nin developing the cluster management system used by\nMapReduce. Mike Burrows, Wilson Hsieh, Josh Leven-\nberg, Sharon Perl, Rob Pike, and Debby Wallach pro-\nvided helpful comments on earlier drafts of this pa-\nper. The anonymous OSDI reviewers, and our shepherd,\nEric Brewer, provided many useful suggestions of areas\nwhere the paper could be improved. Finally, we thank all\nthe users of MapReduce within Google’s engineering or-",
+    "section_path": "Acknowledgements",
+    "token_estimate": 236,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0072",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 72,
+    "text": "[Section: Acknowledgements]\nganization for providing helpful feedback, suggestions,\nand bug reports.",
+    "section_path": "Acknowledgements",
+    "token_estimate": 20,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0073",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 73,
+    "text": "[Section: References]\n[1] Andrea C. Arpaci-Dusseau, Remzi H. Arpaci-Dusseau,\nDavid E. Culler, Joseph M. Hellerstein, and David A. Pat-\nterson. High-performance sorting on networks of work-\nstations. In Proceedings of the 1997 ACM SIGMOD In-\nternational Conference on Management of Data, Tucson,\nArizona, May 1997.\n[2] Remzi H. Arpaci-Dusseau, Eric Anderson, Noah\nTreuhaft, David E. Culler, Joseph M. Hellerstein, David\nPatterson, and Kathy Yelick. Cluster I/O with River:\nMaking the fast case common. In Proceedings of the Sixth\nWorkshop on Input/Output in Parallel and Distributed\nSystems (IOPADS ’99), pages 1022, Atlanta, Georgia,\nMay 1999.\n[3] Arash Baratloo, Mehmet Karaul, Zvi Kedem, and Peter\nWyckoff. Charlotte: Metacomputing on the web. In Pro-\nceedings of the 9th International Conference on Parallel\nand Distributed Computing Systems, 1996.\n[4] Luiz A. Barroso, Jeffrey Dean, and Urs H¤olzle. Web\nsearch for a planet: The Google cluster architecture. IEEE\nMicro, 23(2):2228, April 2003.",
+    "section_path": "References",
+    "token_estimate": 305,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0074",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 74,
+    "text": "[Section: References]\n[5] John Bent, Douglas Thain, Andrea C.Arpaci-Dusseau,\nRemzi H. Arpaci-Dusseau, and Miron Livny. Explicit\ncontrol in a batch-aware distributed \u0002le system. In Pro-\nceedings of the 1st USENIX Symposium on Networked\nSystems Design and Implementation NSDI, March 2004.\n[6] Guy E. Blelloch. Scans as primitive parallel operations.\nIEEE Transactions on Computers, C-38(11), November\n1989.\n[7] Armando Fox, Steven D. Gribble, Yatin Chawathe,\nEric A. Brewer, and Paul Gauthier. Cluster-based scal-\nable network services. In Proceedings of the 16th ACM\nSymposium on Operating System Principles, pages 78\n91, Saint-Malo, France, 1997.\n[8] Sanjay Ghemawat, Howard Gobioff, and Shun-Tak Le-\nung. The Google \u0002le system. In 19th Symposium on Op-\nerating Systems Principles, pages 2943, Lake George,\nNew York, 2003.\nTo appear in OSDI 2004 12",
+    "section_path": "References",
+    "token_estimate": 263,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0075",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 75,
+    "text": "[Section: References]\n[9] S. Gorlatch. Systematic ef\u0002cient parallelization of scan\nand other list homomorphisms. In L. Bouge, P. Fraigni-\naud, A. Mignotte, and Y. Robert, editors, Euro-Par’96.\nParallel Processing, Lecture Notes in Computer Science\n1124, pages 401408. Springer-Verlag, 1996.\n[10] Jim Gray. Sort benchmark home page.\nhttp://research.microsoft.com/barc/SortBenchmark/.\n[11] William Gropp, Ewing Lusk, and Anthony Skjellum.\nUsing MPI: Portable Parallel Programming with the\nMessage-Passing Interface. MIT Press, Cambridge, MA,\n1999.\n[12] L. Huston, R. Sukthankar, R. Wickremesinghe, M. Satya-\nnarayanan, G. R. Ganger, E. Riedel, and A. Ailamaki. Di-\namond: A storage architecture for early discard in inter-\nactive search. In Proceedings of the 2004 USENIX File\nand Storage Technologies FAST Conference, April 2004.\n[13] Richard E. Ladner and Michael J. Fischer. Parallel pre\u0002x\ncomputation. Journal of the ACM, 27(4):831838, 1980.\n[14] Michael O. Rabin. Ef\u0002cient dispersal of information for",
+    "section_path": "References",
+    "token_estimate": 308,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0076",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 76,
+    "text": "[Section: References]\nsecurity, load balancing and fault tolerance. Journal of\nthe ACM, 36(2):335348, 1989.\n[15] Erik Riedel, Christos Faloutsos, Garth A. Gibson, and\nDavid Nagle. Active disks for large-scale data process-\ning. IEEE Computer, pages 6874, June 2001.\n[16] Douglas Thain, Todd Tannenbaum, and Miron Livny.\nDistributed computing in practice: The Condor experi-\nence. Concurrency and Computation: Practice and Ex-\nperience, 2004.\n[17] L. G. Valiant. A bridging model for parallel computation.\nCommunications of the ACM, 33(8):103111, 1997.\n[18] Jim Wyllie. Spsort: How to sort a terabyte quickly.\nhttp://alme1.almaden.ibm.com/cs/spsort.pdf.\nA Word Frequency\nThis section contains a program that counts the number\nof occurrences of each unique word in a set of input \u0002les\nspeci\u0002ed on the command line.\n#include \"mapreduce/mapreduce.h\"\n// User’s map function\nclass WordCounter : public Mapper {\npublic:\nvirtual void Map(const MapInput& input) {\nconst string& text = input.value();\nconst int n = text.size();",
+    "section_path": "References",
+    "token_estimate": 292,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0077",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 77,
+    "text": "[Section: References]\nfor (int i = 0; i < n; ) {\n// Skip past leading whitespace\nwhile ((i < n) && isspace(text[i]))\ni++;\n// Find word end\nint start = i;\nwhile ((i < n) && !isspace(text[i]))\ni++;\nif (start < i)\nEmit(text.substr(start,i-start),\"1\");\n}\n}\n};\nREGISTER_MAPPER(WordCounter);\n// User’s reduce function\nclass Adder : public Reducer {\nvirtual void Reduce(ReduceInput* input) {\n// Iterate over all entries with the\n// same key and add the values\nint64 value = 0;\nwhile (!input->done()) {\nvalue += StringToInt(input->value());\ninput->NextValue();\n}\n// Emit sum for input->key()\nEmit(IntToString(value));\n}\n};\nREGISTER_REDUCER(Adder);\nint main(int argc, char** argv) {\nParseCommandLineFlags(argc, argv);\nMapReduceSpecification spec;\n// Store list of input files into \"spec\"\nfor (int i = 1; i < argc; i++) {\nMapReduceInput* input = spec.add_input();\ninput->set_format(\"text\");\ninput->set_filepattern(argv[i]);\ninput->set_mapper_class(\"WordCounter\");\n}\n// Specify the output files:\n// /gfs/test/freq-00000-of-00100",
+    "section_path": "References",
+    "token_estimate": 284,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0078",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 78,
+    "text": "[Section: References]\n// /gfs/test/freq-00001-of-00100\n// ...\nMapReduceOutput* out = spec.output();\nout->set_filebase(\"/gfs/test/freq\");\nout->set_num_tasks(100);\nout->set_format(\"text\");\nout->set_reducer_class(\"Adder\");\n// Optional: do partial sums within map\n// tasks to save network bandwidth\nout->set_combiner_class(\"Adder\");\n// Tuning parameters: use at most 2000\n// machines and 100 MB of memory per task\nspec.set_machines(2000);\nspec.set_map_megabytes(100);\nspec.set_reduce_megabytes(100);\n// Now run it\nMapReduceResult result;\nif (!MapReduce(spec, &result)) abort();\n// Done: ’result’ structure contains info\n// about counters, time taken, number of\n// machines used, etc.\nreturn 0;\n}\nTo appear in OSDI 2004 13",
+    "section_path": "References",
+    "token_estimate": 205,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:mapreduce-osdi04::c0079",
+    "doc_id": "url:mapreduce-osdi04",
+    "ordinal": 79,
+    "text": "[Section: Combiner Function]\nthe user-\nspeci\u0002ed Reduce function is commutative and associa-\ntive. A good example of this is the word counting exam-\nple in Section 2.1. Since word frequencies tend to follow\na Zipf distribution, each map task will produce hundreds\nor thousands of records of the form <the, 1>. All of\nthese counts will be sent over the network to a single re-\nduce task and then added together by the Reduce function\nto produce one number. We allow the user to specify an\noptional Combiner function that does partial merging of\nthis data before it is sent over the network.\nThe Combiner function is executed on each machine\nthat performs a map task. Typically the same code is used\nto implement both the combiner and the reduce func-\ntions. The only difference between a reduce function and\na combiner function is how the MapReduce library han-\ndles the output of the function. The output of a reduce\nfunction is written to the \u0002nal output \u0002le. The output of\na combiner function is wr",
+    "section_path": "Combiner Function",
+    "token_estimate": 236,
+    "title": "MapReduce: Simplified Data Processing on Large Clusters",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2004-12-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

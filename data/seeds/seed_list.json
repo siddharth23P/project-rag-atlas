@@ -681,6 +681,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Spanner OSDI12 OA PDF"
+    },
+    {
+      "doc_id": "url:mapreduce-osdi04",
+      "source": "url",
+      "title": "MapReduce: Simplified Data Processing on Large Clusters",
+      "primary_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+      "bucket": "distributed_systems",
+      "priority": 22,
+      "status": "done",
+      "seed_pages": 1,
+      "notes": "Wave E Batch 7D; MapReduce OSDI04 OA PDF"
     }
   ]
 }

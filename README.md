@@ -392,3 +392,9 @@ python -m scripts.validate_eval --doc-id url:spanner-osdi12
 python -m scripts.index_doc --doc-id url:spanner-osdi12 --from-lock --batch
 python -m scripts.run_eval --doc-id url:spanner-osdi12 --batch
 
+# mapreduce-osdi04 (Batch 7D OA PDF):
+python -m scripts.ingest_oa_pdf --slug mapreduce-osdi04
+python -m scripts.validate_eval --doc-id url:mapreduce-osdi04
+python -m scripts.index_doc --doc-id url:mapreduce-osdi04 --from-lock --batch
+python -m scripts.run_eval --doc-id url:mapreduce-osdi04 --batch
+

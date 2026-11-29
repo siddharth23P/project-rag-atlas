@@ -321,5 +321,10 @@ def test_spanner_pdf_host_allowlisted() -> None:
     assert host_allowed("https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf")
     assert host_allowed("https://research.google.com/archive/spanner-osdi2012.pdf")
     assert not host_allowed("https://evil.example/spanner.pdf")
+def test_mapreduce_pdf_host_allowlisted() -> None:
+    assert host_allowed("https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf")
+    assert host_allowed("https://research.google.com/archive/mapreduce-osdi04.pdf")
+    assert not host_allowed("https://evil.example/mapreduce.pdf")
+
 
 

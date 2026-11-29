@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:mapreduce-osdi04",
+  "title": "MapReduce: Simplified Data Processing on Large Clusters",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "mr_q01",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "What is MapReduce?",
+      "answer_reference": "A programming model and associated implementation for processing and generating large data sets.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "MapReduce is a programming model and an associ-\nated implementation for processing and generating large\ndata sets. Users specify a map function that processes a\nkey/value pair to generate a set of intermediate key/value\npairs, and a reduce function that merges",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q02",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "What two functions do users specify in MapReduce?",
+      "answer_reference": "A map function that processes a key/value pair into intermediate key/value pairs, and a reduce function that merges values for the same intermediate key.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Users specify a map function that processes a\nkey/value pair to generate a set of intermediate key/value\npairs, and a reduce function that merges all intermediate\nvalues associated with the same intermediate key. Many\nre",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q03",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "What does the run-time system handle for MapReduce programs?",
+      "answer_reference": "Partitioning input data, scheduling across machines, handling machine failures, and managing inter-machine communication.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Programs written in this functional style are automati-\ncally parallelized and executed on a large cluster of com-\nmodity machines. The run-time system takes care of the\ndetails of partitioning the input data, scheduling the pro-\ngram’s execution across a set of machines, handlin",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q04",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "At what scale does a typical MapReduce computation run?",
+      "answer_reference": "Many terabytes of data on thousands of machines.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "a typical MapReduce computation processes many ter-\nabytes of data on thousands of machines. Programmers\n\u0002nd the system easy to use: hundreds of MapReduce pro-\ngrams have been implemented and upwards ",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q05",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "What does the user-written Map function produce?",
+      "answer_reference": "A set of intermediate key/value pairs from an input pair.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Programming Model",
+          "quote": "Map, written by the user, takes an input pair and pro-\nduces a set of intermediate key/value pairs. The MapRe-\nduce library groups together all intermediate values asso-\nciated with the same intermediate key I and passes them\nto the Reduce function.\nThe Reduce",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0007"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q06",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "What does the user-written Reduce function accept and produce?",
+      "answer_reference": "An intermediate key and a set of values for that key; it merges them into a possibly smaller set of values.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Programming Model",
+          "quote": "The Reduce function, also written by the user, accepts\nan intermediate key I and a set of values for that key. It\nmerges together these values to form a possibly smaller\nset of values. Typically just zero or one output value is\nproduced per Reduce invocation. ",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0007"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q07",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "What canonical example illustrates MapReduce in the paper?",
+      "answer_reference": "Counting the number of occurrences of each word in a large collection of documents.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Example",
+          "quote": "Consider the problem of counting the number of oc-\ncurrences of each word in a large collection of docu-\nments. The user would write code similar to the follow-\ning pseudo-code:\nma",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q08",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "In the word-count example, what does the map function emit?",
+      "answer_reference": "Each word plus an associated count of occurrences (just '1' in the simple example).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Example",
+          "quote": "The map function emits each word plus an associated\ncount of occurrences (just ‘1’ in this simple example).\nThe reduce function sums together all counts emitted",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q09",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "How does MapReduce handle worker failure?",
+      "answer_reference": "The master detects worker failures via missed pings and re-executes completed and in-progress map tasks on failed workers.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Worker Failure",
+          "quote": "Worker Failure\nThe master pings every worker periodically. If no re-\nsponse is received from a worker in a certain amount of\ntime, the master marks the worker as failed. Any map\ntasks completed by the worker are reset back to their ini-\ntial idle state, and therefore become eligible for schedul-\ning on other workers. S",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0023"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q10",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "How is master failure handled?",
+      "answer_reference": "The master can write periodic checkpoints; if it dies, a new copy can start from the last checkpointed state (though master failure is rare).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Master Failure",
+          "quote": "Master Failure\nIt is easy to make the master write periodic checkpoints\nof the master data structures described above. If the mas-\nter task dies, a new copy can be started from the last\ncheckpointed state. However, given that there is only a\nsingle master, its",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0025"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0025"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q11_mh",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "Across the abstract and programming model, what map and reduce responsibilities define MapReduce?",
+      "answer_reference": "Map produces intermediate key/value pairs; Reduce merges all intermediate values for the same key.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "MapReduce is a programming model and an associ-\nated implementation for processing and generating large\ndata sets. Users specify a map function that processes a\nkey/value pair to g",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0001"
+          ]
+        },
+        {
+          "page": 2,
+          "section": "Programming Model",
+          "quote": "The Reduce function, also written by the user, accepts\nan intermediate key I and a set of values for that key. It\nmerges together these values to form a possibly smaller\nset of val",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0007"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0001",
+        "url:mapreduce-osdi04::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mr_q12",
+      "doc_id": "url:mapreduce-osdi04",
+      "question": "How does a combiner differ from a reduce function in MapReduce?",
+      "answer_reference": "Only in how the library handles output: reduce output is written to final output files; combiner output is written to an intermediate file for a reduce task.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Combiner Function",
+          "quote": "combiner and the reduce func-\ntions. The only difference between a reduce function and\na combiner function is how the MapReduce library han-\ndles the output of the function. The output of a reduce\nfunction is written to the \u0002nal output \u0002le. The output of\na combiner function is wr",
+          "chunk_ids": [
+            "url:mapreduce-osdi04::c0079"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:mapreduce-osdi04::c0079"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:30:00Z",
+      "notes": null
+    }
+  ]
+}

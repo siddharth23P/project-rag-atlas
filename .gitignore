@@ -80,6 +80,9 @@ data/raw/**
 !data/eval/url_dynamo-sosp07.json
 !data/meta/url_dynamo-sosp07.json
 !data/raw/url_dynamo-sosp07.pdf
+!data/eval/url_mapreduce-osdi04.json
+!data/meta/url_mapreduce-osdi04.json
+!data/raw/url_mapreduce-osdi04.pdf
 !data/eval/url_spanner-osdi12.json
 !data/meta/url_spanner-osdi12.json
 !data/raw/url_spanner-osdi12.pdf
@@ -321,6 +324,8 @@ data/runs/**
 !data/runs/paxos_agentic_formal/**
 !data/runs/raft_agentic_formal/
 !data/runs/raft_agentic_formal/**
+!data/runs/mapreduce_agentic_formal/
+!data/runs/mapreduce_agentic_formal/**
 !data/runs/spanner_agentic_formal/
 !data/runs/spanner_agentic_formal/**
 !data/runs/dynamo_agentic_formal/
