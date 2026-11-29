@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:1910.02054",
+  "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span; minimal rematch dropped redundant coverage where a natural chunk full-matches.",
+  "questions": [
+    {
+      "question_id": "zero_q01",
+      "doc_id": "arxiv:1910.02054",
+      "question": "What is ZeRO according to the abstract?",
+      "answer_reference": "Zero Redundancy Optimizer (ZeRO), a solution that optimizes memory to improve training speed and increase the model size that can be efficiently trained.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We develop a novel solution, Zero Redundancy\nOptimizer (ZeRO), to optimize memory, vastly improving training speed while increasing the\nmodel size that can be e\ufb03ciently trained.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q02",
+      "doc_id": "arxiv:1910.02054",
+      "question": "What scale of model size does the paper's memory and communication analysis say ZeRO can reach on today's hardware?",
+      "answer_reference": "Beyond 1 Trillion parameters using today's hardware.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Our analysis on memory requirements and communication volume\ndemonstrates: ZeRO has the potential to scale beyond 1 Trillion parameters using today\u2019s\nhardware.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q03",
+      "doc_id": "arxiv:1910.02054",
+      "question": "What throughput and scale did the ZeRO evaluation achieve for 100B+ models?",
+      "answer_reference": "Over 100B parameters with super-linear speedup on 400 GPUs at 15 Petaflops throughput.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We implement and evaluate ZeRO: it trains large models of over 100B parameter with\nsuper-linear speedup on 400 GPUs, achieving throughput of 15 Peta\ufb02ops.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q04",
+      "doc_id": "arxiv:1910.02054",
+      "question": "Up to what model size can ZeRO train without model parallelism, and which published models does that exceed?",
+      "answer_reference": "Up to 13B parameters, larger than Megatron GPT 8.3B and T5 11B, without requiring model parallelism.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "ZeRO can train large models of up to 13B parameters (e.g., larger than\nMegatron GPT 8.3B and T5 11B) without requiring model parallelism which is harder for\nscientists to apply.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q05",
+      "doc_id": "arxiv:1910.02054",
+      "question": "Why does basic data parallelism fail for large models on 32 GB GPUs?",
+      "answer_reference": "DP does not reduce memory per device and runs out of memory for models with more than 1.4B parameters on 32 GB GPUs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Extended Introduction",
+          "quote": "Basic data parallelism (DP) does not reduce memory per device, and runs out of mem-\nory for models with more than 1.4B parameters on current generation of GPUs with 32 GB\nmemory.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0100"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0100"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q06",
+      "doc_id": "arxiv:1910.02054",
+      "question": "How does the paper classify training memory into model states versus residual states?",
+      "answer_reference": "Model states are optimizer states (e.g. Adam momentum/variances), gradients, and parameters; residual states are activations, temporary buffers, and fragmented memory.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Extended Introduction",
+          "quote": "1) For large models,\nthe majority of the memory is occupied by model states which include the optimizer states\n(such as momentum and variances in Adam [6]), gradients, and parameters. 2) The remaining\nmemory is consumed by activation, temporary bu\ufb00ers and unusable fragmented memory, which\nwe refer to collectively as residual states.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0006"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q07",
+      "doc_id": "arxiv:1910.02054",
+      "question": "What are the three cumulative ZeRO-DP optimization stages and their memory reductions?",
+      "answer_reference": "Pos (optimizer-state partitioning): 4\u00d7; Pos+g (add gradient partitioning): 8\u00d7; Pos+g+p (add parameter partitioning): linear in DP degree Nd (e.g. 64\u00d7 at Nd=64).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Extended Introduction",
+          "quote": "1) Optimizer State Partitioning (Pos): 4x memory reduction, same communication volume\nas DP;\n2) Add Gradient Partitioning (Pos+g ): 8x memory reduction, same communication volume\nas DP;\n3) Add Parameter Partitioning (Pos+g+p): Memory reduction is linear with DP degree Nd.\nFor example, splitting across 64 GPUs (Nd = 64) will yield a 64x memory reduction.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0009"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q08",
+      "doc_id": "arxiv:1910.02054",
+      "question": "With all three ZeRO-DP stages enabled, how many NVIDIA GPUs does the paper say are needed to train a trillion-parameter model?",
+      "answer_reference": "1024 NVIDIA GPUs.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Extended Introduction",
+          "quote": "With all three stages enabled, ZeRO can train a trillion-parameter model\non just 1024 NVIDIA GPUs.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q09",
+      "doc_id": "arxiv:1910.02054",
+      "question": "What residual-memory subsystem does ZeRO introduce, and what three factors does it target?",
+      "answer_reference": "ZeRO-R optimizes residual memory from activations, temporary buffers, and unusable memory fragments.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "1 Extended Introduction",
+          "quote": "We develop ZeRO-R\nto optimize the residual memory consumed by these three factors respectively.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0010"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q10",
+      "doc_id": "arxiv:1910.02054",
+      "question": "For mixed-precision Adam, how much total model-state memory (in terms of \u03a8) does a \u03a8-parameter model require, and what does that imply for GPT-2 1.5B?",
+      "answer_reference": "16\u03a8 bytes (2\u03a8+2\u03a8+K\u03a8 with K=12); GPT-2 1.5B needs at least 24 GB versus ~3 GB for fp16 parameters alone.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "3.1 Model State Memory",
+          "quote": "Mixed-precision Adam has K = 12. In total, this results in 2\u03a8 + 2\u03a8 + K\u03a8 = 16\u03a8 bytes\nof memory requirement. For a model such as GPT-2 with 1.5 Billion parameters, this leads to\na memory requirement of at least 24 GB, which is signi\ufb01cantly higher than the meager 3 GB\nof memory required to hold the f p16 parameters alone.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0031"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q11",
+      "doc_id": "arxiv:1910.02054",
+      "question": "How does Pos (optimizer state partitioning) reduce per-device model-state memory when Nd is large?",
+      "answer_reference": "From 16\u03a8 bytes (4\u03a8+12\u03a8) down to about 4\u03a8 bytes, a 4\u00d7 reduction, by storing only 1/Nd of the optimizer states per process.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "5.1 Pos : Optimizer State Partitioning",
+          "quote": "Furthermore, when Nd is large, the memory requirement\non model states reduces from 4\u03a8 + 12\u03a8 = 16\u03a8 bytes to 4\u03a8 + 12\u03a8 Nd \u2248 4\u03a8 bytes, leading to a 4x reduction.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0044"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q12",
+      "doc_id": "arxiv:1910.02054",
+      "question": "What communication volume overhead does Pp (parameter partitioning) add relative to baseline DP, and what memory scaling does it enable?",
+      "answer_reference": "About 1.5\u00d7 communication volume versus baseline DP, while enabling memory reduction proportional to Nd.",
+      "relevant_anchors": [
+        {
+          "page": 11,
+          "section": "5.3 Pp: Parameter Partitioning",
+          "quote": "we show that this approach only increases the total communication volume of a baseline\nDP system to 1.5x, while enabling memory reduction proportional to Nd.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0048"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0048"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q13",
+      "doc_id": "arxiv:1910.02054",
+      "question": "What is ZeRO-100B, what subset of optimizations does it include, and what model sizes does it train?",
+      "answer_reference": "Implementation of Pos+g (ZeRO-DP) plus ZeRO-R; efficiently trains up to 170B parameters and powers Turing-NLG.",
+      "relevant_anchors": [
+        {
+          "page": 16,
+          "section": "10 Implementation and Evaluation",
+          "quote": "We implement and evaluate a subset of optimizations in ZeRO\u2014 Pos+g in ZeRO-DP\nplus ZeRO-R \u2014 that allows us to achieve this goal. We will refer to this implementation as\nZeRO-100B. Our results show that ZeRO-100B can e\ufb03ciently train models with up to 170B\nparameters, 8x bigger than SOTA, up to 10x faster and with improved usability.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0071"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0071"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zero_q14",
+      "doc_id": "arxiv:1910.02054",
+      "question": "How do ZeRO-DP's Pos/Pos+g stages compare to Pos+g+p in communication volume versus the memory scaling they unlock toward trillion-parameter models?",
+      "answer_reference": "Pos and Pg add no extra communication while enabling up to 8\u00d7 memory reduction; adding Pp costs at most 1.5\u00d7 communication but shrinks memory by Nd, so at Nd=1024 Pos+g+p can train 1T-parameter models.",
+      "relevant_anchors": [
+        {
+          "page": 13,
+          "section": "7 Communication Analysis of ZeRO-DP",
+          "quote": "ZeRO-DP incurs no additional communication using Pos and Pg , while en-\nabling up to 8x memory reduction, ii) ZeRO-DP incurs a maximum of 1.5x communication\nwhen using Pp in addition to Pos and Pg , while further reducing the memory footprint by Nd\ntimes.",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0056"
+          ]
+        },
+        {
+          "page": 11,
+          "section": "5.4 Implication on Model Size",
+          "quote": "When Nd = 1024, ZeRO with all of its optimizations enabled (Pos+g+p)\ncould train models with 1 Trillion parameters! Or potentially, models with Arbitrary size!",
+          "chunk_ids": [
+            "arxiv:1910.02054::c0049"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:1910.02054::c0056",
+        "arxiv:1910.02054::c0049"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
