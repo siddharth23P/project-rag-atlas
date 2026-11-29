@@ -1,0 +1,344 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2212.10496",
+  "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "hyde_q01",
+      "doc_id": "arxiv:2212.10496",
+      "question": "What does the acronym HyDE stand for in this paper?",
+      "answer_reference": "Hypothetical Document Embeddings.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Instead, we pro-\npose to pivot through Hypothetical Document\nEmbeddings (HyDE).",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0062"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0062"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q02",
+      "doc_id": "arxiv:2212.10496",
+      "question": "After generating a hypothetical document, what kind of encoder does HyDE use and what does it produce?",
+      "answer_reference": "An unsupervised contrastively learned encoder (e.g. Contriever) encodes the hypothetical document into an embedding vector.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Then, an un-\nsupervised contrastively learned encoder (e.g.\nContriever) encodes the document into an\nembedding vector.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0063"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0063"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q03",
+      "doc_id": "arxiv:2212.10496",
+      "question": "How does the second HyDE step relate the generated document to the real corpus?",
+      "answer_reference": "It grounds the generated document to the actual corpus; the encoder’s dense bottleneck filters out incorrect details.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This second step\nground the generated document to the actual\ncorpus, with the encoder’s dense bottleneck\nﬁltering out the incorrect details.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0064"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0064"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q04",
+      "doc_id": "arxiv:2212.10496",
+      "question": "Into which two tasks does HyDE decompose dense retrieval?",
+      "answer_reference": "A generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "With these ingredients, we propose to\npivot through Hypothetical Document\nEmbeddings (HyDE), and decompose dense\nretrieval into two tasks, a generative task per-\nformed by an instruction-following language\nmodel and a document-document similarity task\nperformed by a contrastive encoder (Figure 1).",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0065"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0065"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q05",
+      "doc_id": "arxiv:2212.10496",
+      "question": "What instruction does HyDE give the generative model for producing a hypothetical document?",
+      "answer_reference": "It instructs the model to \"write a document that answers the question\".",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "First, we feed the query to the generative model\nand instruct it to \"write a document that answers\nthe question\", i.e. a hypothetical document.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0007"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q06",
+      "doc_id": "arxiv:2212.10496",
+      "question": "What role does the encoder’s dense bottleneck play for hallucinated details in HyDE?",
+      "answer_reference": "It acts as a lossy compressor that filters hallucinated details out of the embedding.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "we expect the encoder’s dense bottleneck\nto serve a lossy compressor, where the extra\n(hallucinated) details are ﬁltered out from the\nembedding.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0007"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q07",
+      "doc_id": "arxiv:2212.10496",
+      "question": "Does HyDE explicitly model query-document similarity scores?",
+      "answer_reference": "No — with HyDE factorization, query-document similarity is neither explicitly modeled nor computed; retrieval is cast into NLU and NLG tasks.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "with HyDE factorization,\nthe query-document similarity score is no longer\nexplicitly modeled nor computed. Instead, the\nretrieval task is cast into two NLU and NLG tasks.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q08",
+      "doc_id": "arxiv:2212.10496",
+      "question": "How do standard dense retrieval models measure similarity between a query and a document?",
+      "answer_reference": "They map query and document with encoders into vectors and use the inner product as the similarity measurement.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.1 Preliminaries",
+          "quote": "Dense retrieval models similarity between query\nand document with inner product similarity. Given\na query q and document d, it uses two encoder\nfunction encq and encd to map them into d dimen-\nsion vectors vq, vd, whose inner product is used\nas similarity measurement.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0016"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q09",
+      "doc_id": "arxiv:2212.10496",
+      "question": "How does HyDE circumvent the zero-shot learning problem of fitting query and document encoders into one relevance space?",
+      "answer_reference": "By searching in a document-only embedding space that captures document-document similarity via unsupervised contrastive learning.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3.2 HyDE",
+          "quote": "HyDE circumvents the aforementioned learning\nproblem by performing search in document-\nonly embedding space that captures document-\ndocument similarity.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0066"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0066"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q10",
+      "doc_id": "arxiv:2212.10496",
+      "question": "Which backbone models are used to implement HyDE in the paper’s experiments?",
+      "answer_reference": "InstructGPT (text-davinci-003) and Contriever models.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4.1 Setup",
+          "quote": "We implement HyDE using\nInstructGPT, a GPT-3 model from the instruct\nseries (text-davinci-003; Ouyang et al. (2022))\nand Contriever models (Izacard et al., 2021).",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0021"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q11",
+      "doc_id": "arxiv:2212.10496",
+      "question": "Which English web-search and low-resource evaluation collections does the paper use?",
+      "answer_reference": "TREC DL19/DL20 based on MS-MARCO, plus six low-resource BEIR datasets.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4.1 Setup",
+          "quote": "We consider web search query sets\nTREC DL19 (Craswell et al., 2020a) and\nDL20 (Craswell et al., 2020b); they are based on\nthe MS-MARCO dataset (Bajaj et al., 2016). We\nalso use a diverse collection of 6 low-resource\ndatasets from the BEIR dataset (Thakur et al.,\n2021).",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0021"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q12",
+      "doc_id": "arxiv:2212.10496",
+      "question": "How does HyDE compare to BM25 and to ContrieverFT on TREC DL19?",
+      "answer_reference": "HyDE outperforms BM25 by large margins even when unsupervised Contriever underperforms BM25; on DL19 it shows comparable map and ndcg@10 to ContrieverFT with the best recall@1k.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.2 Web Search",
+          "quote": "While\nunsupervised Contriever can underperform the\nclassical BM25 approach, HyDE outperforms BM25\nby large margins.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0025"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "4.2 Web Search",
+          "quote": "On TREC DL19, HyDE shows comparable\nmap and ndcg@10 to ContrieverFT and best re-\ncall@1k.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0067"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0025",
+        "arxiv:2212.10496::c0067"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "hyde_q13",
+      "doc_id": "arxiv:2212.10496",
+      "question": "What new paradigm of LLM–retriever interaction does the paper claim to introduce?",
+      "answer_reference": "Relevance modeling and instruction understanding can be delegated to a powerful LLM interacting with a dense encoder/retriever, removing the need for relevance labels.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "6 Conclusion",
+          "quote": "Concretely in this paper, we introduce a new\nparadigm of interactions between LLM and dense\nencoder/retriever. We demonstrate (part of) rel-\nevance modeling and instruction understanding\ncan be delegated to the more powerful and ﬂex-\nible LLM.",
+          "chunk_ids": [
+            "arxiv:2212.10496::c0068"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10496::c0068"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}
