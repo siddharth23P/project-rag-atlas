@@ -1,0 +1,377 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2201.11903",
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "cot_q01",
+      "doc_id": "arxiv:2201.11903",
+      "question": "What is a chain of thought according to the abstract?",
+      "answer_reference": "A series of intermediate reasoning steps that significantly improves complex reasoning in large language models.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We explore how generating a chain of thought—a series of intermediate reasoning\nsteps—signiﬁcantly improves the ability of large language models to perform\ncomplex reasoning.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q02",
+      "doc_id": "arxiv:2201.11903",
+      "question": "How does chain-of-thought prompting elicit reasoning abilities according to the abstract?",
+      "answer_reference": "By providing a few chain-of-thought demonstrations as exemplars in prompting, so reasoning emerges naturally in sufficiently large LMs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "In particular, we show how such reasoning abilities emerge\nnaturally in sufﬁciently large language models via a simple method called chain-of-\nthought prompting, where a few chain of thought demonstrations are provided as\nexemplars in prompting.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0194"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0194"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q03",
+      "doc_id": "arxiv:2201.11903",
+      "question": "On which categories of reasoning tasks does chain-of-thought prompting improve performance in the abstract experiments?",
+      "answer_reference": "Arithmetic, commonsense, and symbolic reasoning tasks.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Experiments on three large language models show that chain-of-thought prompting\nimproves performance on a range of arithmetic, commonsense, and symbolic\nreasoning tasks.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q04",
+      "doc_id": "arxiv:2201.11903",
+      "question": "What GSM8K result does the abstract report for PaLM 540B with chain-of-thought prompting?",
+      "answer_reference": "With eight CoT exemplars, PaLM 540B achieves SOTA on GSM8K, surpassing finetuned GPT-3 with a verifier.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "For instance, prompting a\nPaLM 540B with just eight chain-of-thought exemplars achieves state-of-the-art\naccuracy on the GSM8K benchmark of math word problems, surpassing even\nﬁnetuned GPT-3 with a veriﬁer.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q05",
+      "doc_id": "arxiv:2201.11903",
+      "question": "What prompt triple format defines chain-of-thought prompting in the introduction?",
+      "answer_reference": "⟨input, chain of thought, output⟩, where a chain of thought is intermediate natural-language reasoning steps leading to the final output.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Speciﬁcally, we explore the ability of language models to perform few-shot prompting for reasoning\ntasks, given a prompt that consists of triples: ⟨input, chain of thought, output⟩. A chain of thought is\na series of intermediate natural language reasoning steps that lead to the ﬁnal output, and we refer to\nthis approach as chain-of-thought prompting.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0007"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q06",
+      "doc_id": "arxiv:2201.11903",
+      "question": "What is the first attractive property of chain-of-thought prompting for multi-step problems?",
+      "answer_reference": "It lets models decompose multi-step problems into intermediate steps so more computation can go to harder problems.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Chain-of-Thought Prompting",
+          "quote": "1. First, chain of thought, in principle, allows models to decompose multi-step problems into\nintermediate steps, which means that additional computation can be allocated to problems\nthat require more reasoning steps.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0011"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q07",
+      "doc_id": "arxiv:2201.11903",
+      "question": "How can chain-of-thought reasoning be elicited in large off-the-shelf language models?",
+      "answer_reference": "By including chain-of-thought sequences in the few-shot prompting exemplars.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Chain-of-Thought Prompting",
+          "quote": "4. Finally, chain-of-thought reasoning can be readily elicited in sufﬁciently large off-the-shelf\nlanguage models simply by including examples of chain of thought sequences into the\nexemplars of few-shot prompting.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0195"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0195"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q08",
+      "doc_id": "arxiv:2201.11903",
+      "question": "What is the standard prompting baseline used for comparison?",
+      "answer_reference": "Standard few-shot prompting (Brown et al., 2020) with in-context input–output exemplars before the test example.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Arithmetic Reasoning",
+          "quote": "For the baseline, we consider standard few-shot prompting, popularized by\nBrown et al. (2020), in which a language model is given in-context exemplars of input–output pairs\nbefore outputting a prediction for a test-time example.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0015"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q09",
+      "doc_id": "arxiv:2201.11903",
+      "question": "How many few-shot chain-of-thought exemplars did the authors manually compose for prompting?",
+      "answer_reference": "Eight few-shot exemplars with chains of thought.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Arithmetic Reasoning",
+          "quote": "As most\nof the datasets only have an evaluation split, we manually composed a set of eight few-shot exemplars\nwith chains of thought for prompting",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0016"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0016"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q10",
+      "doc_id": "arxiv:2201.11903",
+      "question": "Which three model families and parameter sizes are listed as the primary language models evaluated?",
+      "answer_reference": "GPT-3 InstructGPT variants up to 175B, LaMDA up to 137B, and PaLM at 8B/62B/540B.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Experimental Setup",
+          "quote": "The ﬁrst is GPT-3 (Brown et al.,\n2020), for which we use text-ada-001, text-babbage-001, text-curie-001, and text-davinci-002, which\npresumably correspond to InstructGPT models of 350M, 1.3B, 6.7B, and 175B parameters (Ouyang\net al., 2022).The second is LaMDA (Thoppilan et al., 2022), which has models of 422M, 2B, 8B,\n68B, and 137B parameters. The third is PaLM, which has models of 8B, 62B, and 540B parameters.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0196"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0196"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q11",
+      "doc_id": "arxiv:2201.11903",
+      "question": "At what model scale does chain-of-thought prompting become an emergent ability according to Figure 4 discussion?",
+      "answer_reference": "It does not help small models and only yields gains around ∼100B parameters.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.2 Results",
+          "quote": "First, Figure 4 shows that chain-of-thought prompting is an\nemergent ability of model scale (Wei et al., 2022b). That is, chain-of-thought prompting does not\npositively impact performance for small models, and only yields performance gains when used with\nmodels of ∼100B parameters.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0022"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q12",
+      "doc_id": "arxiv:2201.11903",
+      "question": "What is the equation-only ablation and how does it perform on GSM8K?",
+      "answer_reference": "The model outputs only a mathematical equation before the answer; on GSM8K it does not help much because the semantics are too hard to translate into an equation without natural-language CoT steps.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.3 Ablation Study",
+          "quote": "Equation only. One reason for why chain-of-thought prompting might help is that it produces the\nmathematical equation to be evaluated, and so we test a variation where the model is prompted\nto output only a mathematical equation before giving the answer.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0028"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "3.3 Ablation Study",
+          "quote": "Figure 5 shows that equation\nonly prompting does not help much for GSM8K, which implies that the semantics of the questions\nin GSM8K are too challenging to directly translate into an equation without the natural language\nreasoning steps in chain of thought.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0028"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q13",
+      "doc_id": "arxiv:2201.11903",
+      "question": "What do the authors conclude about chain-of-thought reasoning and model scale?",
+      "answer_reference": "CoT reasoning is an emergent property of model scale that lets sufficiently large LMs solve reasoning tasks with otherwise flat scaling curves.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "8 Conclusions",
+          "quote": "We have explored chain-of-thought prompting as a simple and broadly applicable method for enhanc-\ning reasoning in language models. Through experiments on arithmetic, symbolic, and commonsense\nreasoning, we ﬁnd that chain-of-thought reasoning is an emergent property of model scale that allows\nsufﬁciently large language models to perform reasoning tasks that otherwise have ﬂat scaling curves.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0050"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cot_q14",
+      "doc_id": "arxiv:2201.11903",
+      "question": "How does the abstract's PaLM 540B GSM8K claim relate to the conclusion that CoT reasoning is an emergent property of scale?",
+      "answer_reference": "PaLM 540B with eight CoT exemplars reaches SOTA on GSM8K over finetuned GPT-3+verifier, consistent with CoT being an emergent property that unlocks reasoning at large scale.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "For instance, prompting a\nPaLM 540B with just eight chain-of-thought exemplars achieves state-of-the-art\naccuracy on the GSM8K benchmark of math word problems, surpassing even\nﬁnetuned GPT-3 with a veriﬁer.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0001"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "8 Conclusions",
+          "quote": "We have explored chain-of-thought prompting as a simple and broadly applicable method for enhanc-\ning reasoning in language models. Through experiments on arithmetic, symbolic, and commonsense\nreasoning, we ﬁnd that chain-of-thought reasoning is an emergent property of model scale that allows\nsufﬁciently large language models to perform reasoning tasks that otherwise have ﬂat scaling curves.",
+          "chunk_ids": [
+            "arxiv:2201.11903::c0050"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2201.11903::c0001",
+        "arxiv:2201.11903::c0050"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}

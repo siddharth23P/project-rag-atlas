@@ -362,6 +362,9 @@ data/runs/**
 # Wave E Generative Agents formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/gen_agents_agentic_formal/
 !data/runs/gen_agents_agentic_formal/**
+# Wave E Chain-of-Thought formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/cot_agentic_formal/
+!data/runs/cot_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**
