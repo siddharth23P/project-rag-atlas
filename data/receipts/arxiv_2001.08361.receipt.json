@@ -1,0 +1,17 @@
+{
+  "doc_id": "arxiv:2001.08361",
+  "arxiv_id": "2001.08361",
+  "pdf_url": "https://arxiv.org/pdf/2001.08361v1",
+  "pdf_path": "/agent/repos/project-rag-atlas/data/raw/arxiv_2001.08361.pdf",
+  "pdf_sha256": "a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+  "byte_size": 2493004,
+  "fetched_at": "2026-11-29T02:39:33.613331Z",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [
+    "validated_magic",
+    "size_ok",
+    "pages=30"
+  ],
+  "seed_urls": []
+}
