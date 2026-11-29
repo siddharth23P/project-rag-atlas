@@ -181,6 +181,15 @@ def test_owasp_hosts_allowlisted() -> None:
     assert host_allowed("https://docs.owasp.org/anything")
     assert not url_host_allowed("https://evil.example/owasp/")
     assert not url_host_allowed("https://evil.owasp.org.evil.example/")
+def test_prometheus_otel_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://prometheus.io/docs/introduction/overview/")
+    assert url_host_allowed("https://www.prometheus.io/docs/concepts/data_model/")
+    assert host_allowed("https://opentelemetry.io/docs/")
+    assert url_host_allowed("https://www.opentelemetry.io/docs/concepts/signals/traces/")
+    assert url_host_allowed("https://docs.prometheus.io/anything")
+    assert url_host_allowed("https://docs.opentelemetry.io/anything")
+    assert not url_host_allowed("https://evil.example/prometheus/")
+    assert not url_host_allowed("https://evil.prometheus.io.evil.example/")
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -203,6 +212,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("use-the-index-luke") == "url:use-the-index-luke"
     assert doc_id_for_url_slug("ietf-tcp-http-tls") == "url:ietf-tcp-http-tls"
     assert doc_id_for_url_slug("owasp-top-ten") == "url:owasp-top-ten"
+    assert doc_id_for_url_slug("prometheus-otel") == "url:prometheus-otel"
 
 
 def test_html_to_text_starlight_snippet() -> None:

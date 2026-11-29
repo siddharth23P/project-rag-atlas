@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:prometheus-otel",
+  "title": "Prometheus + OpenTelemetry Documentation (official)",
+  "authors": [
+    "Prometheus Authors",
+    "OpenTelemetry Authors"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://prometheus.io/docs/introduction/overview/",
+  "abstract": "Official Prometheus and OpenTelemetry documentation seed: Prometheus overview, data model, metric types, PromQL basics, exposition formats, plus OpenTelemetry overview, observability primer, traces, metrics, and Python instrumentation.",
+  "topics": [
+    "observability"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "6b7ed1056fce53fc5fb11c93dec1a48f0e5ea3320a8c751308f92b722be50d86",
+  "ingested_at": "2026-11-29T02:50:41.120684Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

@@ -1,0 +1,403 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:prometheus-otel",
+  "title": "Prometheus + OpenTelemetry Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "o11y_q01",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do the Prometheus docs describe what Prometheus is?",
+      "answer_reference": "An open-source systems monitoring and alerting toolkit originally built at SoundCloud.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Overview",
+          "quote": "Prometheus  is an open-source systems\nmonitoring and alerting toolkit originally built at\nSoundCloud .",
+          "chunk_ids": [
+            "url:prometheus-otel::c0245"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0245"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q02",
+      "doc_id": "url:prometheus-otel",
+      "question": "How does Prometheus collect time series according to the overview?",
+      "answer_reference": "Via a pull model over HTTP.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Overview",
+          "quote": "time series collection happens via a pull model over HTTP",
+          "chunk_ids": [
+            "url:prometheus-otel::c0000"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q03",
+      "doc_id": "url:prometheus-otel",
+      "question": "When is Prometheus not a good choice according to the overview?",
+      "answer_reference": "When you need 100% accuracy such as for per-request billing, because collected data may not be detailed and complete enough.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Overview",
+          "quote": "If you need 100%\naccuracy, such as for per-request billing, Prometheus is not a good choice, as\nthe collected data will likely not be detailed and complete enough.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q04",
+      "doc_id": "url:prometheus-otel",
+      "question": "How is every Prometheus time series uniquely identified?",
+      "answer_reference": "By its metric name and optional key-value pairs called labels.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Data model",
+          "quote": "Every time series is uniquely identified by its metric name and optional key-value pairs called labels.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0015"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q05",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do the OpenTelemetry metrics docs define a metric?",
+      "answer_reference": "A measurement of a service captured at runtime.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 Metrics",
+          "quote": "A metric is a measurement of a service captured at runtime.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0206"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0206"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q06",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do the Prometheus docs define a counter?",
+      "answer_reference": "A cumulative metric representing a single monotonically increasing counter whose value can only increase or be reset to zero on restart.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Metric types",
+          "quote": "A counter is a cumulative metric that represents a single monotonically\nincreasing counter  whose\nvalue can only increase or be reset to zero on restart.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0021"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q07",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do the Prometheus docs define a gauge?",
+      "answer_reference": "A metric that represents a single numerical value that can arbitrarily go up and down.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Metric types",
+          "quote": "A gauge is a metric that represents a single numerical value that can\narbitrarily go up and down.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0022"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q08",
+      "doc_id": "url:prometheus-otel",
+      "question": "How does a Prometheus histogram record observations?",
+      "answer_reference": "By counting them in configurable buckets (usually for request durations or response sizes).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Metric types",
+          "quote": "A histogram records observations (usually things like request durations or\nresponse sizes) by counting them in configurable buckets.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q09",
+      "doc_id": "url:prometheus-otel",
+      "question": "What is PromQL according to the querying basics docs?",
+      "answer_reference": "A functional query language that lets users select and aggregate time series data in real time.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Querying basics",
+          "quote": "Prometheus provides a functional query language called PromQL (Prometheus Query\nLanguage) that lets the user select and aggregate time series data in real\ntime.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0040"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q10",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do you install the OpenTelemetry Python API and SDK packages?",
+      "answer_reference": "Via pip: pip install opentelemetry-api and pip install opentelemetry-sdk.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "10 Python",
+          "quote": "pip install opentelemetry-api\npip install opentelemetry-sdk",
+          "chunk_ids": [
+            "url:prometheus-otel::c0230"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0230"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q11",
+      "doc_id": "url:prometheus-otel",
+      "question": "What exposition format must Prometheus metrics use by default as of Prometheus 2.0?",
+      "answer_reference": "A text format by default (protobuf may be used via HTTP negotiation).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Exposition formats",
+          "quote": "As of Prometheus version 2.0, all processes that expose metrics to Prometheus must use\na text format, by default.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0095"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0095"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q12",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do the OpenTelemetry docs define OpenTelemetry (OTel)?",
+      "answer_reference": "A vendor-neutral open source Observability framework for instrumenting, generating, collecting, and exporting telemetry such as traces, metrics, and logs.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Documentation",
+          "quote": "OpenTelemetry, also known as OTel, is a vendor-neutral open source\nObservability framework\nfor instrumenting, generating, collecting, and exporting telemetry data such as\ntraces, metrics, and\nlogs.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0135"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0135"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q13",
+      "doc_id": "url:prometheus-otel",
+      "question": "What is a span in OpenTelemetry traces?",
+      "answer_reference": "A unit of work or operation; spans are the building blocks of traces.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Traces",
+          "quote": "A span represents a unit of work or operation. Spans are the building blocks\nof Traces.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0179"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0179"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q14",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do Prometheus counters and OpenTelemetry Counter instruments both describe accumulating values?",
+      "answer_reference": "Prometheus counters are monotonically increasing cumulative metrics; OpenTelemetry Counters accumulate over time like an odometer that only goes up.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Metric types",
+          "quote": "A counter is a cumulative metric that represents a single monotonically\nincreasing counter  whose\nvalue can only increase or be reset to zero on restart.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0021"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "9 Metrics",
+          "quote": "Counter: A value that accumulates over time – you can think of this like\nan odometer on a car; it only ever goes up.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0211"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0021",
+        "url:prometheus-otel::c0211"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "o11y_q15",
+      "doc_id": "url:prometheus-otel",
+      "question": "How do Prometheus PromQL and OpenTelemetry context propagation each enable working with telemetry across time series or distributed spans?",
+      "answer_reference": "PromQL selects and aggregates time series in real time; context propagation correlates spans into traces across where spans are generated.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Querying basics",
+          "quote": "Prometheus provides a functional query language called PromQL (Prometheus Query\nLanguage) that lets the user select and aggregate time series data in real\ntime.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0040"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "8 Traces",
+          "quote": "Context Propagation is the core concept that enables Distributed Tracing.",
+          "chunk_ids": [
+            "url:prometheus-otel::c0178"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:prometheus-otel::c0040",
+        "url:prometheus-otel::c0178"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    }
+  ]
+}

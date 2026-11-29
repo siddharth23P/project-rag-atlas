@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:prometheus-otel",
+  "arxiv_id": null,
+  "pdf_url": "https://prometheus.io/docs/introduction/overview/",
+  "pdf_path": "data/raw/url_prometheus-otel.txt",
+  "pdf_sha256": "6b7ed1056fce53fc5fb11c93dec1a48f0e5ea3320a8c751308f92b722be50d86",
+  "byte_size": 95509,
+  "fetched_at": "2026-11-29T02:50:42.089772Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://prometheus.io/docs/introduction/overview/",
+    "https://prometheus.io/docs/concepts/data_model/",
+    "https://prometheus.io/docs/concepts/metric_types/",
+    "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+    "https://prometheus.io/docs/instrumenting/exposition_formats/",
+    "https://opentelemetry.io/docs/",
+    "https://opentelemetry.io/docs/concepts/observability-primer/",
+    "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "https://opentelemetry.io/docs/concepts/signals/metrics/",
+    "https://opentelemetry.io/docs/languages/python/"
+  ]
+}
