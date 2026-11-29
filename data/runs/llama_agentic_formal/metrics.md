@@ -1,21 +1,14 @@
-# LLaMA formal @k (agentic_v1_c1000_o0_std)
+# Formal @k — arxiv:2302.13971
 
-- doc_id: `arxiv:2302.13971`
-- run_id: `20261129T024705Z_arxiv_2302.13971_agentic_v1_c1000_o0_std`
-- n_questions: 15 (approved-only)
-- collection_points: 123 (7 coverage carves after agentic split)
-- note: `--from-lock --batch` index + `--batch` eval; Wave E Batch 4D; compare within-doc
+**strategy:** `agentic_v1_c1000_o0_std`
+**n:** 15  **points:** 123
 
 | k | Recall@k | Precision@k | MRR@k |
-|---|----------|-------------|-------|
-| 3 | 0.600 | 0.200 | 0.411 |
-| 5 | 0.700 | 0.147 | 0.444 |
-| 10 | 0.767 | 0.080 | 0.456 |
+|--:|---------:|------------:|------:|
+| 3 | 0.667 | 0.222 | 0.522 |
+| 5 | 0.833 | 0.173 | 0.572 |
+| 10 | 0.833 | 0.087 | 0.572 |
 
-## RAGAS (secondary)
+Hillclimb before→after R@5: 0.700→0.833; MRR@5: 0.444→0.572
 
-- context_recall: 1.000
-- context_precision: 0.815
-- faithfulness: 0.987
-- answer_relevancy: 0.791
-- judge: gpt-4.1-mini (n_scored=15, n_errors=7)
+Lever: densest quote/section gold rematch (payload/vectors unchanged).

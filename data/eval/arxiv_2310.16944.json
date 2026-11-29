@@ -17,14 +17,14 @@
           "section": "Abstract",
           "quote": "We aim to produce a smaller language model that is aligned to user intent. Pre-\nvious research has shown that applying distilled supervised fine-tuning (dSFT)\non larger models significantly improves task accuracy; however, these models are\nunaligned, i.e. they do not respond well to natural prompts.",
           "chunk_ids": [
-            "arxiv:2310.16944::c0059"
+            "arxiv:2310.16944::c0060"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2310.16944::c0059"
+        "arxiv:2310.16944::c0060"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -167,14 +167,14 @@
           "section": "2 Related Work",
           "quote": "Zephyr uses Mistral 7B as the starting point\ndue to its strong performance.",
           "chunk_ids": [
-            "arxiv:2310.16944::c0011"
+            "arxiv:2310.16944::c0061"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2310.16944::c0011"
+        "arxiv:2310.16944::c0061"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

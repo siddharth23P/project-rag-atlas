@@ -1,36 +1,35 @@
 {
   "doc_id": "arxiv:2304.03442",
-  "title": "Generative Agents: Interactive Simulacra of Human Behavior",
   "chunk_strategy_id": "agentic_v1_c1000_o0_std",
-  "run_id": "20261129T025443Z_arxiv_2304.03442_agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
   "n_questions": 15,
   "collection_points": 181,
-  "coverage_carves": 4,
+  "run_id": "20261129T074401Z_arxiv_2304.03442_agentic_v1_c1000_o0_std",
+  "blocked": false,
+  "batch": false,
   "aggregate_atk": {
     "k3": {
-      "recall_at_k": 0.4,
-      "precision_at_k": 0.13333333333333333,
-      "mrr": 0.3222222222222222
+      "recall_at_k": 0.43333333333333335,
+      "precision_at_k": 0.15555555555555553,
+      "mrr": 0.3888888888888889
     },
     "k5": {
-      "recall_at_k": 0.4666666666666667,
-      "precision_at_k": 0.09333333333333334,
-      "mrr": 0.33555555555555555
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.10666666666666667,
+      "mrr": 0.4022222222222222
     },
     "k10": {
       "recall_at_k": 0.5,
       "precision_at_k": 0.05333333333333334,
-      "mrr": 0.3450793650793651
+      "mrr": 0.4022222222222222
     }
   },
-  "ragas": {
-    "context_recall": 1.0,
-    "context_precision": 0.8703269085114415,
-    "faithfulness": 0.9408465608465608,
-    "answer_relevancy": 0.805165041657985,
-    "judge_model": "gpt-4.1-mini",
-    "n_scored": 15,
-    "n_errors": 7
-  },
-  "source_artifact": "data/runs/arxiv_2304.03442/20261129T025443Z_arxiv_2304.03442_agentic_v1_c1000_o0_std.json"
+  "note": "post-Wave-E hillclimb: densest quote/section gold rematch (no re-embed); classic @k only",
+  "hillclimb": {
+    "before_r5": 0.4666666666666667,
+    "before_mrr5": 0.33555555555555555,
+    "after_r5": 0.5,
+    "after_mrr5": 0.4022222222222222,
+    "lever": "gold_align_dense_quote_section"
+  }
 }

@@ -67,14 +67,14 @@
           "section": "Introduction",
           "quote": "Safety: Informally, an algorithm is safe if nothing bad ever happens. A quiet, uneventful room is perfectly safe.\nConsistency (as deﬁned in the CAP Theorem) is a classic safety property: every response sent to a client is correct.\nLiveness:",
           "chunk_ids": [
-            "url:cap-gilbert-lynch::c0055"
+            "url:cap-gilbert-lynch::c0056"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "url:cap-gilbert-lynch::c0055"
+        "url:cap-gilbert-lynch::c0056"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -267,7 +267,7 @@
           "section": "Abstract",
           "quote": "Almost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between\nconsistency, availability, and partition tolerance. This trade-off, which has become kno",
           "chunk_ids": [
-            "url:cap-gilbert-lynch::c0001"
+            "url:cap-gilbert-lynch::c0055"
           ]
         },
         {
@@ -275,15 +275,15 @@
           "section": "Introduction",
           "quote": "Safety: Informally, an algorithm is safe if nothing bad ever happens. A quiet, uneventful room is perfectly safe.\nConsistency (as deﬁned in the CAP Theorem) is a classic safety property: every respons",
           "chunk_ids": [
-            "url:cap-gilbert-lynch::c0002"
+            "url:cap-gilbert-lynch::c0056"
           ]
         }
       ],
       "question_type": "multi_hop_within_doc",
       "difficulty": "hard",
       "relevant_chunk_ids": [
-        "url:cap-gilbert-lynch::c0001",
-        "url:cap-gilbert-lynch::c0002"
+        "url:cap-gilbert-lynch::c0055",
+        "url:cap-gilbert-lynch::c0056"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",

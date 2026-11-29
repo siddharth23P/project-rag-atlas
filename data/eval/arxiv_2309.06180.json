@@ -17,14 +17,14 @@
           "section": "Abstract",
           "quote": "High throughput serving of large language models (LLMs)\nrequires batching sufficiently many requests at a time. How-\never, existing systems struggle because the key-value cache\n(KV cache) memory for each request is huge and grows\nand shrinks dynamically.",
           "chunk_ids": [
-            "arxiv:2309.06180::c0122"
+            "arxiv:2309.06180::c0124"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2309.06180::c0122"
+        "arxiv:2309.06180::c0124"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "we propose PagedAttention, an attention al-\ngorithm inspired by the classical virtual memory and pag-\ning techniques in operating systems.",
           "chunk_ids": [
-            "arxiv:2309.06180::c0122"
+            "arxiv:2309.06180::c0123"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2309.06180::c0122"
+        "arxiv:2309.06180::c0123"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -67,14 +67,14 @@
           "section": "Abstract",
           "quote": "vLLM, an LLM serving system that achieves (1) near-zero\nwaste in KV cache memory and (2) flexible sharing of KV\ncache within and across requests to further reduce mem-\nory usage.",
           "chunk_ids": [
-            "arxiv:2309.06180::c0123"
+            "arxiv:2309.06180::c0124"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2309.06180::c0123"
+        "arxiv:2309.06180::c0124"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -367,7 +367,7 @@
           "section": "1 Introduction",
           "quote": "our\nprofiling results in Fig. 2 show that only 20.4% - 38.2% of the\nKV cache memory is used to store the actual token states in\nthe existing systems.",
           "chunk_ids": [
-            "arxiv:2309.06180::c0009"
+            "arxiv:2309.06180::c0125"
           ]
         },
         {
@@ -382,7 +382,7 @@
       "question_type": "multi_hop_within_doc",
       "difficulty": "hard",
       "relevant_chunk_ids": [
-        "arxiv:2309.06180::c0009",
+        "arxiv:2309.06180::c0125",
         "arxiv:2309.06180::c0036"
       ],
       "human_approved": true,

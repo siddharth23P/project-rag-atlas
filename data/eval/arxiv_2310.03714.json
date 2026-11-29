@@ -17,14 +17,14 @@
           "section": "Abstract",
           "quote": "we intro-\nduce DSPy, a programming model that abstracts LM pipelines as text transforma-\ntion graphs, i.e. imperative computation graphs where LMs are invoked through\ndeclarative modules",
           "chunk_ids": [
-            "arxiv:2310.03714::c0131"
+            "arxiv:2310.03714::c0137"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2310.03714::c0131"
+        "arxiv:2310.03714::c0137"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "DSPy modules are parameterized, meaning they can learn\n(by creating and collecting demonstrations) how to apply compositions of prompt-\ning, finetuning, augmentation, and reasoning techniques",
           "chunk_ids": [
-            "arxiv:2310.03714::c0132"
+            "arxiv:2310.03714::c0137"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2310.03714::c0132"
+        "arxiv:2310.03714::c0137"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -67,14 +67,14 @@
           "section": "Abstract",
           "quote": "We design a compiler\nthat will optimize any DSPy pipeline to maximize a given metric",
           "chunk_ids": [
-            "arxiv:2310.03714::c0001"
+            "arxiv:2310.03714::c0137"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2310.03714::c0001"
+        "arxiv:2310.03714::c0137"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -92,14 +92,14 @@
           "section": "Abstract",
           "quote": "hard-coded\n“prompt templates”, i.e. lengthy strings discovered via trial and error",
           "chunk_ids": [
-            "arxiv:2310.03714::c0001"
+            "arxiv:2310.03714::c0131"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2310.03714::c0001"
+        "arxiv:2310.03714::c0131"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

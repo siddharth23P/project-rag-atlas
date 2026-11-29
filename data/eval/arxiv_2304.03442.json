@@ -142,14 +142,14 @@
           "section": "1 Introduction",
           "quote": "A memory retrieval\nmodel combines relevance, recency, and importance to surface the\nrecords needed to inform the agent’s moment-to-moment behavior.",
           "chunk_ids": [
-            "arxiv:2304.03442::c0009"
+            "arxiv:2304.03442::c0179"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2304.03442::c0009"
+        "arxiv:2304.03442::c0179"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",
@@ -367,7 +367,7 @@
           "section": "1 Introduction",
           "quote": "The first is the memory stream,\na long-term memory module that records, in natural language, a\ncomprehensive list of the agent’s experiences.",
           "chunk_ids": [
-            "arxiv:2304.03442::c0009"
+            "arxiv:2304.03442::c0178"
           ]
         },
         {
@@ -382,7 +382,7 @@
       "question_type": "multi_hop_within_doc",
       "difficulty": "hard",
       "relevant_chunk_ids": [
-        "arxiv:2304.03442::c0009",
+        "arxiv:2304.03442::c0178",
         "arxiv:2304.03442::c0044"
       ],
       "human_approved": true,

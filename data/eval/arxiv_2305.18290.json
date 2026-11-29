@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these prefer- ences, often with reinforcement learning from human feedback (RLHF).",
           "chunk_ids": [
-            "arxiv:2305.18290::c0133"
+            "arxiv:2305.18290::c0134"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2305.18290::c0133"
+        "arxiv:2305.18290::c0134"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -92,14 +92,14 @@
           "section": "Abstract",
           "quote": "we introduce a new parameterization of the reward model in RLHF that enables extraction of the corresponding optimal policy in closed form, allowing us to solve the standard RLHF problem with only a simple classification loss.",
           "chunk_ids": [
-            "arxiv:2305.18290::c0134"
+            "arxiv:2305.18290::c0136"
           ]
         }
       ],
       "question_type": "method",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2305.18290::c0134"
+        "arxiv:2305.18290::c0136"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",

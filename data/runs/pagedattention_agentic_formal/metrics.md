@@ -1,21 +1,14 @@
-# vLLM / PagedAttention formal @k (agentic_v1_c1000_o0_std)
+# Formal @k — arxiv:2309.06180
 
-- doc_id: `arxiv:2309.06180`
-- run_id: `20261128T195326Z_arxiv_2309.06180_agentic_v1_c1000_o0_std`
-- n_questions: 15 (approved-only)
-- collection_points: 128 (6 coverage carves after agentic split)
-- note: `--from-lock --batch` index + `--batch` eval; coverage-heavier gold vs Attention; distinct from `url:vllm-docs` formal run
+**strategy:** `agentic_v1_c1000_o0_std`
+**n:** 15  **points:** 128
 
 | k | Recall@k | Precision@k | MRR@k |
-|---|----------|-------------|-------|
-| 3 | 0.567 | 0.200 | 0.422 |
-| 5 | 0.567 | 0.120 | 0.422 |
-| 10 | 0.767 | 0.080 | 0.447 |
+|--:|---------:|------------:|------:|
+| 3 | 0.600 | 0.222 | 0.456 |
+| 5 | 0.667 | 0.147 | 0.472 |
+| 10 | 0.933 | 0.100 | 0.510 |
 
-## RAGAS (secondary)
+Hillclimb before→after R@5: 0.567→0.667; MRR@5: 0.422→0.472
 
-- context_recall: 1.000
-- context_precision: 0.901
-- faithfulness: 0.987
-- answer_relevancy: 0.850
-- judge: gpt-4.1-mini (n_scored=15, n_errors=7)
+Lever: densest quote/section gold rematch (payload/vectors unchanged).

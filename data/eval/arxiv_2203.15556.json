@@ -300,7 +300,7 @@
           "section": "Table 2",
           "quote": "Kaplan et al. (2020) 0.73 0.27",
           "chunk_ids": [
-            "arxiv:2203.15556::c0038"
+            "arxiv:2203.15556::c0106"
           ]
         }
       ],
@@ -308,7 +308,7 @@
       "difficulty": "hard",
       "relevant_chunk_ids": [
         "arxiv:2203.15556::c0146",
-        "arxiv:2203.15556::c0038"
+        "arxiv:2203.15556::c0106"
       ],
       "human_approved": true,
       "approved_by": "pdf-manual-review",

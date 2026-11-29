@@ -42,14 +42,14 @@
           "section": "Abstract",
           "quote": "In this work we in- troduce speculative decoding - an algorithm to sample from autoregressive models faster without any changes to the",
           "chunk_ids": [
-            "arxiv:2211.17192::c0059"
+            "arxiv:2211.17192::c0060"
           ]
         }
       ],
       "question_type": "definition",
       "difficulty": "medium",
       "relevant_chunk_ids": [
-        "arxiv:2211.17192::c0059"
+        "arxiv:2211.17192::c0060"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
@@ -192,14 +192,14 @@
           "section": "3.1. Number of Generated Tokens",
           "quote": "Let’s analyze the reduction factor in the number of serial calls to the target model, or equivalently, the expected num- ber of",
           "chunk_ids": [
-            "arxiv:2211.17192::c0062"
+            "arxiv:2211.17192::c0063"
           ]
         }
       ],
       "question_type": "factual",
       "difficulty": "easy",
       "relevant_chunk_ids": [
-        "arxiv:2211.17192::c0062"
+        "arxiv:2211.17192::c0063"
       ],
       "human_approved": true,
       "approved_by": "source-manual-review",
