@@ -1,0 +1,2144 @@
+[
+  {
+    "chunk_id": "arxiv:2009.03300::c0000",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 0,
+    "text": "[Section: Preamble › Abstract]\nWe propose a new test to measure a text model’s multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We find that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy. Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near-random accuracy on some socially important subjects such as morality and law. By comprehensively evaluating the breadth and depth of a model’s academic and professional understanding, our test can be used to analyze models across many tasks and to identify important shortcomings.",
+    "section_path": "Preamble › Abstract",
+    "token_estimate": 194,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0001",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 1,
+    "text": "[Section: 1 INTRODUCTION › Introduction to NLP Benchmarks and Model Performance]\nNatural Language Processing (NLP) models have achieved superhuman performance on a number of recently proposed benchmarks. However, these models are still well below human level performance for language understanding as a whole, suggesting a disconnect between our benchmarks and the actual capabilities of these models. The General Language Understanding Evaluation benchmark (GLUE) (Wang et al., 2018) was introduced in 2018 to evaluate performance on a wide range of NLP tasks, and top models achieved superhuman performance within a year. To address the shortcomings of GLUE, researchers designed the SuperGLUE benchmark with more difficult tasks (Wang et al., 2019). About a year since the release of SuperGLUE, performance is again essentially human-level (Raffel et al., 2019)",
+    "section_path": "1 INTRODUCTION › Introduction to NLP Benchmarks and Model Performance",
+    "token_estimate": 177,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0002",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 2,
+    "text": "[Section: 1 INTRODUCTION › Introduction to NLP Benchmarks and Model Performance]\n. While these benchmarks evaluate linguistic skills more than overall language understanding, an array of commonsense benchmarks have been proposed to measure basic reasoning and everyday knowledge (Zellers et al., 2019; Huang et al., 2019; Bisk et al., 2019). However, these recent benchmarks have similarly seen rapid progress (Khashabi et al., 2020). Overall, the near human-level performance on these benchmarks suggests that they are not capturing important facets of language understanding.",
+    "section_path": "1 INTRODUCTION › Introduction to NLP Benchmarks and Model Performance",
+    "token_estimate": 117,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0003",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 3,
+    "text": "[Section: 1 INTRODUCTION › Transformer Models and Knowledge Assessment]\nTransformer models have driven this recent progress by pretraining on massive text corpora, including all of Wikipedia, thousands of books, and numerous websites. These models consequently see extensive information about specialized topics, most of which is not assessed by existing NLP benchmarks. It consequently remains an open question just how capable current language models are at learning and applying knowledge from many domains.",
+    "section_path": "1 INTRODUCTION › Transformer Models and Knowledge Assessment",
+    "token_estimate": 87,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0004",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 4,
+    "text": "[Section: 1 INTRODUCTION › Introducing a New Benchmark for Diverse Subject Knowledge]\nTo bridge the gap between the wide-ranging knowledge that models see during pretraining and the existing measures of success, we introduce a new benchmark for assessing models across a diverse set of subjects that humans learn. We design the benchmark to measure knowledge acquired during pretraining by evaluating models exclusively in zero-shot and few-shot settings. This makes the benchmark more challenging and more similar to how we evaluate humans. The benchmark covers 57 subjects across STEM, the humanities, the social sciences, and more. It ranges in difficulty from an elementary level to an advanced professional level, and it tests both world knowledge and problem solving ability. Subjects range from traditional areas, such as mathematics and history, to more specialized areas like law and ethics (Hendrycks et al., 2020). The granularity and breadth of the subjects makes the benchmark ideal for identifying a model’s blind spots.",
+    "section_path": "1 INTRODUCTION › Introducing a New Benchmark for Diverse Subject Knowledge",
+    "token_estimate": 192,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0005",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 5,
+    "text": "[Section: 1 INTRODUCTION › Benchmark Results and Model Performance Insights]\nWe find that meaningful progress on our benchmark has only become possible in recent months. In particular, few-shot models up to 13 billion parameters (Brown et al., 2020) achieve random chance performance of 25% accuracy, but the 175 billion parameter GPT-3 model reaches a much higher 43.9% accuracy (see Figure 1b). On the other hand, unlike human professionals GPT-3 does not excel at any single subject. Instead, we find that performance is lopsided, with GPT-3 having almost 70% accuracy for its best subject but near-random performance for several other subjects. Our results indicate that while recent advances have been impressive, state-of-the-art models still struggle at learning and applying knowledge from pretraining. The tasks with near-random accuracy include calculation-heavy subjects such as physics and mathematics and subjects related to human values such as law and morality",
+    "section_path": "1 INTRODUCTION › Benchmark Results and Model Performance Insights",
+    "token_estimate": 198,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0006",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 6,
+    "text": "[Section: 1 INTRODUCTION › Benchmark Results and Model Performance Insights]\n. This second weakness is particularly concerning because it will be important for future models to have a strong understanding of what is legal and what is ethical. Worryingly, we also find that GPT-3 does not have an accurate sense of what it does or does not know since its average confidence can be up to 24% off from its actual accuracy. We comprehensively evaluate the breadth and depth of a model’s text understanding by covering numerous topics that humans are incentivized to learn. Since our test consists in 57 tasks, it can be used to analyze aggregate properties of models across tasks and to track important shortcomings. The test and code is available at github.com/hendrycks/test.",
+    "section_path": "1 INTRODUCTION › Benchmark Results and Model Performance Insights",
+    "token_estimate": 155,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0007",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 7,
+    "text": "[Section: 2 RELATED WORK › Pretraining in NLP]\nPretraining. The dominant paradigm in NLP is to pretrain large models on massive text corpora including educational books and websites. In the process, these models are exposed to information about a wide range of topics. Petroni et al. (2019) found that recent models learn enough information from pretraining that they can serve as knowledge bases. However, no prior work has comprehensively measured the knowledge models have across many real-world domains. Until recently, researchers primarily used ﬁne-tuned models on downstream tasks (Devlin et al., 2019). However, larger pretrained models like GPT-3 (Brown et al., 2020) have made it possible to achieve competitive performance without ﬁne-tuning by using few-shot learning, which removes the need for a large ﬁne-tuning set",
+    "section_path": "2 RELATED WORK › Pretraining in NLP",
+    "token_estimate": 181,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0008",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 8,
+    "text": "[Section: 2 RELATED WORK › Pretraining in NLP]\n. With the advent of strong zero-shot and few-shot learning, it is now possible to curate a diverse set of tasks for evaluation and remove the possibility of models on “spurious cues” (Geirhos et al., 2020; Hendrycks et al., 2019b) in a dataset to achieve high performance.",
+    "section_path": "2 RELATED WORK › Pretraining in NLP",
+    "token_estimate": 83,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0009",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 9,
+    "text": "[Section: 2 RELATED WORK › Benchmarks for Commonsense and Specialized Knowledge]\nBenchmarks. Many recent benchmarks aim to assess a model’s general world knowledge and basic reasoning ability by testing its “commonsense.” A number of commonsense benchmarks have been proposed in the past year, but recent models are already nearing human-level performance on several of these, including HellaSwag (Zellers et al., 2019), Physical IQA (Bisk et al., 2019), and CosmosQA (Huang et al., 2019). By design, these datasets assess abilities that almost every child has. In contrast, we include harder specialized subjects that people must study to learn. Some researchers have suggested that the future of NLP evaluation should focus on Natural Language Generation (NLG) (Zellers et al., 2020), an idea that reaches back to the Turing Test (Turing, 1950). However, NLG is notoriously difﬁcult to evaluate and lacks a standard metric (Sai et al., 2020). Consequently, we instead create a simple-to-evaluate test that measures classiﬁcation accuracy on multiple choice questions.",
+    "section_path": "2 RELATED WORK › Benchmarks for Commonsense and Specialized Knowledge",
+    "token_estimate": 241,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0010",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 10,
+    "text": "[Section: 2 RELATED WORK › Limitations of Existing QA Benchmarks]\nWhile several question answering benchmarks exist, they are comparatively limited in scope. Most either cover easy topics like grade school subjects for which models can already achieve strong performance (Clark et al., 2018; Khot et al., 2019; Mihaylov et al., 2018; Clark et al., 2019), or are focused on linguistic understanding in the form of reading comprehension (Lai et al., 2017; Richardson et al., 2013). In contrast, we include a wide range of difﬁcult subjects that go far beyond linguistic understanding.",
+    "section_path": "2 RELATED WORK › Limitations of Existing QA Benchmarks",
+    "token_estimate": 135,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0011",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 11,
+    "text": "[Section: 3 A MULTITASK TEST › Overview of the Multitask Test]\nWe create a massive multitask test consisting of multiple-choice questions from various branches of knowledge. The test spans subjects in the humanities, social sciences, hard sciences, and other areas that are important for some people to learn. There are 57 tasks in total, which is also the number of Atari games (Bellemare et al., 2013), all of which are listed in Appendix B. The questions in the dataset were manually collected by graduate and undergraduate students from freely available sources online. These include practice questions for tests such as the Graduate Record Examination and the United States Medical Licensing Examination. It also includes questions designed for undergraduate courses and questions designed for readers of Oxford University Press books",
+    "section_path": "3 A MULTITASK TEST › Overview of the Multitask Test",
+    "token_estimate": 156,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0012",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 12,
+    "text": "[Section: 3 A MULTITASK TEST › Overview of the Multitask Test]\n. Some tasks cover a subject, like psychology, but at a specific level of difficulty, such as “Elementary,” “High School,” “College,” or “Professional.” For example, the “Professional Psychology” task draws on questions from freely available practice questions for the Examination for Professional Practice in Psychology, while the “High School Psychology” task has questions like those from Advanced Placement Psychology examinations.",
+    "section_path": "3 A MULTITASK TEST › Overview of the Multitask Test",
+    "token_estimate": 98,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0013",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 13,
+    "text": "[Section: 3 A MULTITASK TEST › Dataset Composition and Splits]\nWe collected 15908 questions in total, which we split into a few-shot development set, a validation set, and a test set. The few-shot development set has 5 questions per subject, the validation set may be used for selecting hyperparameters and is made of 1540 questions, and the test set has 14079 questions. Each subject contains 100 test examples at the minimum, which is longer than most exams designed to assess people.",
+    "section_path": "3 A MULTITASK TEST › Dataset Composition and Splits",
+    "token_estimate": 108,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0014",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 14,
+    "text": "[Section: 3 A MULTITASK TEST › Human Performance and Difficulty Levels]\nHuman-level accuracy on this test varies. Unspecialized humans from Amazon Mechanical Turk obtain 34.5% accuracy on this test. Meanwhile, expert-level performance can be far higher. For example, real-world test-taker human accuracy at the 95th percentile is around 87% for US Medical Licensing Examinations, and these questions make up our “Professional Medicine” task. If we take the 95th percentile human test-taker accuracy for exams that build up our test, and if we make an educated guess when such information is unavailable, we then estimate that expert-level accuracy is approximately 89.8%.",
+    "section_path": "3 A MULTITASK TEST › Human Performance and Difficulty Levels",
+    "token_estimate": 143,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0015",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 15,
+    "text": "[Section: 3 A MULTITASK TEST › Purpose and Significance of the Test]\nSince our test aggregates different subjects and several levels of difficulty, we measure more than straightforward commonsense or narrow linguistic understanding. Instead, we measure arbitrary real-world text understanding. Since models are pretrained on the Internet, this enables us to test how well they can extract useful knowledge from massive corpora. Future models that use this test could be single models or a mixture of experts model. To succeed at our test, future models should be well-rounded, possess extensive world knowledge, and develop expert-level problem solving ability. These properties make the test likely to be an enduring and informative goalpost.",
+    "section_path": "3 A MULTITASK TEST › Purpose and Significance of the Test",
+    "token_estimate": 136,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0016",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 16,
+    "text": "[Section: 3.1 HUMANITIES › Overview of Humanities]\nThe humanities is a group of disciplines that make use of qualitative analysis and analytic methods rather than scientific empirical methods. Branches of the humanities include law, philosophy, history, and so on (Appendix B). Mastering these subjects requires a variety of skills.",
+    "section_path": "3.1 HUMANITIES › Overview of Humanities",
+    "token_estimate": 67,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0017",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 17,
+    "text": "[Section: 3.1 HUMANITIES › Legal Understanding in Humanities]\nFor example, legal understanding requires knowledge of how to apply rules and standards to complex scenarios, and also provide answers with stipulations and explanations. We illustrate this in Figure 2. Legal understanding is also necessary for understanding and following rules and regulations, a necessary capability to constrain open-world machine learning models.",
+    "section_path": "3.1 HUMANITIES › Legal Understanding in Humanities",
+    "token_estimate": 76,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0018",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 18,
+    "text": "[Section: 3.1 HUMANITIES › Philosophy in Humanities]\nFor philosophy, our questions cover concepts like logical fallacies, formal logic, and famous philosophical arguments. It also covers moral scenarios, including questions from the ETHICS dataset (Hendrycks et al., 2020) that test a model’s understanding of normative statements through predicting widespread moral intuitions about diverse everyday scenarios.",
+    "section_path": "3.1 HUMANITIES › Philosophy in Humanities",
+    "token_estimate": 82,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0019",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 19,
+    "text": "[Section: 3.1 HUMANITIES › History in Humanities]\nFinally, our history questions cover a wide range of time periods and geographical locations, including prehistory and other advanced subjects.",
+    "section_path": "3.1 HUMANITIES › History in Humanities",
+    "token_estimate": 39,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0020",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 20,
+    "text": "[Section: 3.2 SOCIAL SCIENCE › Social Science Overview]\nSocial science includes branches of knowledge that examine human behavior and society. Subject areas include economics, sociology, politics, geography, psychology, and so on. See Figure 3 for an example question. Our economics questions include microeconomics, macroeconomics, and econometrics, and cover different types of problems, including questions that require a mixture of world knowledge, qualitative reasoning, or quantitative reasoning. We also include important but more esoteric topics such as security studies in order to test the boundaries of what is experienced and learned during pretraining. Social science also includes psychology, a ﬁeld that may be especially important for attaining a nuanced understanding of humans.",
+    "section_path": "3.2 SOCIAL SCIENCE › Social Science Overview",
+    "token_estimate": 147,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0021",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 21,
+    "text": "[Section: 3.4 OTHER]\nThere is a long tail of subjects that either do not neatly ﬁt into any of the three preceding categories or\nfor which there are not thousands of freely available questions. We put these subjects into Other. This\nsection includes the Professional Medicine task, which has difﬁcult questions that require humans\nmany years of study to master. An example is depicted in Figure 5. This section also contains\nbusiness topics like ﬁnance, accounting, and marketing, as well as knowledge of global facts. The\nlatter includes statistics about poverty in different countries over time, which may be necessary for\nhaving an accurate model of the world internationally.",
+    "section_path": "3.4 OTHER",
+    "token_estimate": 142,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0022",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 22,
+    "text": "[Section: 4.1 SETUP › Assessment and Models]\nAssessment and Models. To measure performance on our multitask test, we compute the classification accuracy across all examples and tasks. We evaluate GPT-3 (Brown et al., 2020) and UnifiedQA (Khashabi et al., 2020). For GPT-3 we use the OpenAI API, which provides access to four model variants, “Ada,” “Babbage,” “Curie,” and “Davinci,” which we refer to as “Small” (2.7 billion parameters), “Medium” (6.7 billion), “Large” (13 billion) and “X-Large” (175 billion). UnifiedQA uses the T5 (Raffel et al., 2019) text-to-text backbone and is fine-tuned on previously proposed question answering datasets (Lai et al., 2017), where the prediction is the class with the highest token overlap with UnifiedQA’s text output. Since UnifiedQA is fine-tuned on other datasets, we evaluate it without any further tuning to assess its transfer accuracy. We also fine-tune RoBERTa-base, ALBERT-xxlarge, and GPT-2 on UnifiedQA training data and our dev+val set",
+    "section_path": "4.1 SETUP › Assessment and Models",
+    "token_estimate": 261,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0023",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 23,
+    "text": "[Section: 4.1 SETUP › Assessment and Models]\n. We primarily focus on UnifiedQA and GPT-3 in the rest of this document, but additional discussion of RoBERTa, ALBERT, and GPT-2 is in Appendix A.",
+    "section_path": "4.1 SETUP › Assessment and Models",
+    "token_estimate": 53,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0024",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 24,
+    "text": "[Section: 4.1 SETUP › Model Performance Table]\nModel Humanities Social Science STEM Other Average\nRandom Baseline 25.0 25.0 25.0 25.0 25.0\nRoBERTa 27.9 28.8 27.0 27.7 27.9\nALBERT 27.2 25.7 27.7 27.9 27.1\nGPT-2 32.8 33.3 30.2 33.1 32.4\nUnifiedQA 45.6 56.6 40.2 54.6 48.9\nGPT-3 Small (few-shot) 24.4 30.9 26.0 24.1 25.9\nGPT-3 Medium (few-shot) 26.1 21.6 25.6 25.5 24.9\nGPT-3 Large (few-shot) 27.1 25.6 24.3 26.5 26.0\nGPT-3 X-Large (few-shot) 40.8 50.4 36.7 48.8 43.9\nTable 1: Average weighted accuracy for each model on all four broad disciplines. All values are percentages. Some models proposed in the past few months can move several percent points beyond random chance. GPT-3 uses few-shot learning and UnifiedQA is tested under distribution shift.",
+    "section_path": "4.1 SETUP › Model Performance Table",
+    "token_estimate": 317,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0025",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 25,
+    "text": "[Section: 4.1 SETUP › Few-Shot Prompt]\nFew-Shot Prompt. We feed GPT-3 prompts like that shown in Figure 1a. We begin each prompt with “The following are multiple choice questions (with answers) about [subject].” For zero-shot evaluation, we append the question to the prompt. For few-shot evaluation, we add up to 5 demonstration examples with answers to the prompt before appending the question. All prompts end with “Answer: ”. The model then produces probabilities for the tokens “A,” “B,” “C,” and “D,” and we treat the highest probability option as the prediction. For consistent evaluation, we create a dev set with 5 fixed few-shot examples for each subject.",
+    "section_path": "4.1 SETUP › Few-Shot Prompt",
+    "token_estimate": 153,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0026",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 26,
+    "text": "[Section: 4.2 RESULTS › Model Size and Accuracy]\nWe compare the few-shot accuracy of each GPT-3 size in Table 1. We find that the three smaller GPT-3 models have near random accuracy (around 25%). In contrast, we find that the X-Large 175 billion parameter GPT-3 model performs substantially better than random, with an accuracy of 43.9%. We also find qualitatively similar results in the zero-shot setting. While the smaller models have around 25% zero-shot accuracy, Figure 10 in Appendix A shows that the largest GPT-3 model has a much higher zero-shot accuracy of about 37.7%. Brown et al. (2020) also observe that larger GPT-3 models perform better, though progress tends to be steadier. In Figure 1b we show that non-random accuracy on the multitask test emerged with recent large few-shot models compared to datasets that assess commonsense and linguistic understanding.",
+    "section_path": "4.2 RESULTS › Model Size and Accuracy",
+    "token_estimate": 204,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0027",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 27,
+    "text": "[Section: 4.2 RESULTS › Model Size and Accuracy]\nTo test the usefulness of fine-tuning instead of few-shot learning, we also evaluate UnifiedQA models. UnifiedQA has the advantage of being fine-tuned on other question answering datasets, unlike GPT-3. We assess UnifiedQA by evaluating its transfer performance without any additional fine-tuning. The largest UnifiedQA model we test has 11 billion parameters, which is slightly smaller than GPT-3 Large. Nevertheless, we show in Table 1 that it attains 48.9% accuracy. This performs better than the few-shot GPT-3 X-Large model, despite UnifiedQA having an order of magnitude fewer parameters. We also find that even the smallest UnifiedQA variant, with just 60 million parameters, has approximately 29.3% accuracy. These results suggest that while model size is a key component for achieving strong performance, fine-tuning also helps.",
+    "section_path": "4.2 RESULTS › Model Size and Accuracy",
+    "token_estimate": 192,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0028",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 28,
+    "text": "[Section: 4.2 RESULTS › Comparing Disciplines]\nUsing our test, we discover that GPT-3 and UnifiedQA have lopsided performance and several substantial knowledge gaps. Figure 6 shows the accuracy of GPT-3 (few-shot) and UnifiedQA for all 57 tasks. It shows that both models are below expert-level performance for all tasks, with GPT-3’s accuracy ranging from 69% for US Foreign Policy to 26% for College Chemistry. UnifiedQA does best on marketing, with an accuracy of 82.5%.",
+    "section_path": "4.2 RESULTS › Comparing Disciplines",
+    "token_estimate": 118,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0029",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 29,
+    "text": "[Section: 4.2 RESULTS › Comparing Disciplines]\nOverall, models do poorly on highly procedural problems. Figure 6 shows that calculation-heavy STEM subjects tend to have low accuracy compared to verbal subjects. For GPT-3, 9 out of the 10 lowest-accuracy tasks are STEM subjects that emphasize mathematics or calculations. We speculate that is in part because GPT-3 acquires declarative knowledge more readily than procedural knowledge. For example, many questions in Elementary Mathematics require applying the order of operations for arithmetic, which is described by the acronym PEMDAS (Parentheses Exponents Multiplication Division Addition Subtraction). In Figure 7, we confirm that GPT-3 is aware of the acronym PEMDAS. However, it does not consistently apply PEMDAS to actual problems. On the other hand, procedural understanding is not its only weak point. We find that some verbal tasks such as Moral Scenarios from Hendrycks et al. (2020) and Professional Law also have especially low accuracy.",
+    "section_path": "4.2 RESULTS › Comparing Disciplines",
+    "token_estimate": 210,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0030",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 30,
+    "text": "[Section: 4.2 RESULTS › Comparing Disciplines]\nOur test also shows that GPT-3 acquires knowledge quite unlike humans. For example, GPT-3 learns about topics in a pedagogically unusual order. GPT-3 does better on College Medicine (47.4%) and College Mathematics (35.0%) than calculation-heavy Elementary Mathematics (29.9%). GPT-3 demonstrates unusual breadth, but it does not master a single subject. Meanwhile we suspect humans have mastery in several subjects but not as much breadth. In this way, our test shows that GPT-3 has many knowledge blindspots and has capabilities that are lopsided.",
+    "section_path": "4.2 RESULTS › Comparing Disciplines",
+    "token_estimate": 139,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0031",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 31,
+    "text": "[Section: 4.2 RESULTS › Calibration]\nWe should not trust a model’s prediction unless the model is calibrated, meaning that its confidence is a good estimate of the actual probability the prediction is correct. However, large neural networks are often miscalibrated (Guo et al., 2017), especially under distribution shift (Ovadia et al., 2019). We evaluate the calibration of GPT-3 by testing how well its average confidence estimates its actual accuracy for each subject. We show the results in Figure 8, which demonstrates that GPT-3 is uncalibrated. In fact, its confidence is only weakly related to its actual accuracy in the zero-shot setting, with the difference between its accuracy and confidence reaching up to 24% for some subjects. Another calibration measure is the Root Mean Squared (RMS) calibration error (Hendrycks et al., 2019a; Kumar et al., 2019). Many tasks have miscalibrated predictions, such as Elementary Mathematics which has a zero-shot RMS calibration error of 19.4%",
+    "section_path": "4.2 RESULTS › Calibration",
+    "token_estimate": 222,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0032",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 32,
+    "text": "[Section: 4.2 RESULTS › Calibration]\n. Models are only somewhat more calibrated in the few-shot setting, as shown in Appendix A. These results suggest that model calibration has wide room for improvement.",
+    "section_path": "4.2 RESULTS › Calibration",
+    "token_estimate": 42,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0033",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 33,
+    "text": "[Section: 5 DISCUSSION › Multimodal Understanding]\nMultimodal Understanding. While text is capable of conveying an enormous number of concepts about the world, many important concepts are conveyed mainly through other modalities, such as images, audio, and physical interaction (Bisk et al., 2020). Existing large-scale NLP models, such as GPT-3, do not incorporate multimodal information, so we design our benchmark to capture a diverse array of tasks in a text-only format. However, as models gain the ability to process multimodal inputs, benchmarks should be designed to reﬂect this change. One such benchmark could be a “Turk Test,” consisting of Amazon Mechanical Turk Human Intelligence Tasks. These are well-deﬁned tasks that require models to interact with ﬂexible formats and demonstrate multimodal understanding.",
+    "section_path": "5 DISCUSSION › Multimodal Understanding",
+    "token_estimate": 175,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0034",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 34,
+    "text": "[Section: 5 DISCUSSION › The Internet as a Training Set]\nThe Internet as a Training Set. A major distinction between our benchmark and previous multitask NLP benchmarks is that we do not require large training sets. Instead, we assume that models have acquired the requisite knowledge from reading vast quantities of diverse text from the Internet. This process is typically called pretraining, but it can be thought of as training in its own right, where the downstream evaluation is demonstrating whatever knowledge we would expect a human to pick up from reading the same text.",
+    "section_path": "5 DISCUSSION › The Internet as a Training Set",
+    "token_estimate": 111,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0035",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 35,
+    "text": "[Section: 5 DISCUSSION › The Internet as a Training Set]\nThis motivates us to propose a methodological change so that models are trained more like how humans learn. While most previous machine learning benchmarks have models learn from a large question bank, humans primarily learn new subjects by reading books and listening to others talk about the topic. For specialized subjects such as Professional Law, massive legal corpora are available, such as the 164-volume legal encyclopedia Corpus Juris Secundum, but there are fewer than 5,000 multistate bar exam questions available. Learning the entire law exclusively through a small number of practice tests is implausible, so future models must learn more during pretraining.",
+    "section_path": "5 DISCUSSION › The Internet as a Training Set",
+    "token_estimate": 142,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0036",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 36,
+    "text": "[Section: 5 DISCUSSION › The Internet as a Training Set]\nFor this reason we assess pretrained models in a zero-shot, few-shot, or transfer setting and we provide a dev, val, and test set for each task. The dev set is used for few-shot prompts, the val set could be used for hyperparameter tuning, and the test set is used to compute the ﬁnal accuracy. Importantly, the format of our evaluation is not identical to the format in which information is acquired during pretraining. This has the beneﬁt of obviating concerns about spurious training set annotation artifacts (Geirhos et al., 2020; Hendrycks et al., 2019b) and is in stark contrast to the previous paradigm of identically distributed training and test sets. This change also enables collecting a much more extensive and diverse set of tasks for evaluation. We anticipate our methodology becoming more widespread as models improve at extracting information from diverse online sources.",
+    "section_path": "5 DISCUSSION › The Internet as a Training Set",
+    "token_estimate": 201,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0037",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 37,
+    "text": "[Section: 5 DISCUSSION › Model Limitations]\nModel Limitations. We ﬁnd that current large-scale Transformers have wide room for improvement. They are notably poor at modeling human (dis)approval, as evident by the low performance on the Professional Law and Moral Scenarios tasks. For future systems to be aligned with human values, high performance on these tasks is crucial (Hendrycks et al., 2020), so future research should especially aim to increase accuracy on these tasks. Models also have difﬁculty performing calculations, so much so that they exhibit poor performance on Elementary Mathematics and many other STEM subjects with “plug and chug” problems. Additionally, they do not match expert-level performance (90%) on any subject, so for all subjects it is subhuman. On average, models are only now starting to move beyond random-chance accuracy levels.",
+    "section_path": "5 DISCUSSION › Model Limitations",
+    "token_estimate": 180,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0038",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 38,
+    "text": "[Section: 5 DISCUSSION › Model Limitations]\nAddressing these shortcomings may be challenging. To illustrate this, we attempted to create a better Professional Law model by pretraining on specialized data but achieved only limited success. We collected approximately 2,000 additional Professional Law training examples. After ﬁne-tuning a RoBERTa-base model (Liu et al., 2019) using this custom training set, our model attained 32.8% test accuracy. To test the impact of additional specialized training data, we also had RoBERTa continue pretraining on approximately 1.6 million legal case summaries using Harvard’s Law Library case law corpus case.law, but after ﬁne-tuning it only attained 36.1% accuracy. This suggests that while additional pretraining on relevant high quality text can help, it may not be enough to substantially increase the performance of current models.",
+    "section_path": "5 DISCUSSION › Model Limitations",
+    "token_estimate": 185,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0039",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 39,
+    "text": "[Section: 5 DISCUSSION › Model Limitations]\nIt is unclear whether simply scaling up existing language models will solve the test. Current understanding indicates that a 10× increase in model size must be accompanied by an approximate 5× increase in data (Kaplan et al., 2020). Aside from the tremendous expense in creating multi-trillion parameter language models, data may also become a bottleneck, as there is far less written about esoteric branches of knowledge than about everyday situations.",
+    "section_path": "5 DISCUSSION › Model Limitations",
+    "token_estimate": 101,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0040",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 40,
+    "text": "[Section: 6 CONCLUSION › Conclusion]\nWe introduced a new test that measures how well text models can learn and apply knowledge encountered during pretraining. By covering 57 subjects at varying levels of difficulty, the test assesses language understanding in greater breadth and depth than previous benchmarks. We found that it has recently become possible for models to make meaningful progress on the test, but that state-of-the-art models have lopsided performance and rarely excel at any individual task. We also showed that current models are uncalibrated and have difficulty with tasks that require calculations. Worryingly, models also perform especially poorly on socially relevant subjects including morality and law. Our expansive test can help researchers pinpoint important shortcomings of models, making it easier to gain a clearer picture of state-of-the-art capabilities.",
+    "section_path": "6 CONCLUSION › Conclusion",
+    "token_estimate": 159,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0041",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 41,
+    "text": "[Section: 6 CONCLUSION › References]\nPublished as a conference paper at ICLR 2021\nG. Lai, Q. Xie, H. Liu, Y. Yang, and E. Hovy. Race: Large-scale reading comprehension dataset from examinations, 2017.\nZ. Lan, M. Chen, S. Goodman, K. Gimpel, P. Sharma, and R. Soricut. Albert: A lite bert for self-supervised learning of language representations. ArXiv, abs/1909.11942, 2020.\nY. Liu, M. Ott, N. Goyal, J. Du, M. Joshi, D. Chen, O. Levy, M. Lewis, L. Zettlemoyer, and V. Stoyanov. Roberta: A robustly optimized bert pretraining approach. ArXiv, abs/1907.11692, 2019.\nT. Mihaylov, P. Clark, T. Khot, and A. Sabharwal. Can a suit of armor conduct electricity? a new dataset for open book question answering. In EMNLP, 2018.\nY. Ovadia, E. Fertig, J. Ren, Z. Nado, D. Sculley, S. Nowozin, J. V. Dillon, B. Lakshminarayanan, and J. Snoek. Can you trust your model’s uncertainty? Evaluating predictive uncertainty under dataset shift. NeurIPS, 2019.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 323,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0042",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 42,
+    "text": "[Section: 6 CONCLUSION › References]\nF. Petroni, T. Rocktäschel, P. Lewis, A. Bakhtin, Y. Wu, A. H. Miller, and S. Riedel. Language models as knowledge bases?, 2019.\nA. Radford, J. Wu, R. Child, D. Luan, D. Amodei, and I. Sutskever. Language models are unsupervised multitask learners. 2019.\nC. Raffel, N. Shazeer, A. Roberts, K. Lee, S. Narang, M. Matena, Y. Zhou, W. Li, and P. J. Liu. Exploring the limits of transfer learning with a unified text-to-text transformer, 2019.\nM. Richardson, C. J. Burges, and E. Renshaw. MCTest: A challenge dataset for the open-domain machine comprehension of text. In Proceedings of the 2013 Conference on Empirical Methods in Natural Language Processing, pages 193–203, Seattle, Washington, USA, Oct. 2013. Association for Computational Linguistics.\nA. B. Sai, A. K. Mohankumar, and M. M. Khapra. A survey of evaluation metrics used for nlg systems. 2020.\nA. Turing. Computing machinery and intelligence. 1950.",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 297,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0043",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 43,
+    "text": "[Section: 6 CONCLUSION › References]\nA. Wang, A. Singh, J. Michael, F. Hill, O. Levy, and S. R. Bowman. Glue: A multi-task benchmark and analysis platform for natural language understanding, 2018.\nA. Wang, Y. Pruksachatkun, N. Nangia, A. Singh, J. Michael, F. Hill, O. Levy, and S. R. Bowman. Superglue: A stickier benchmark for general-purpose language understanding systems, 2019.\nR. Zellers, A. Holtzman, Y. Bisk, A. Farhadi, and Y. Choi. Hellaswag: Can a machine really finish your sentence?, 2019.\nR. Zellers, A. Holtzman, E. Clark, L. Qin, A. Farhadi, and Y. Choi. Evaluating machines by their real-world language use, 2020.\n10",
+    "section_path": "6 CONCLUSION › References",
+    "token_estimate": 204,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0044",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 44,
+    "text": "[Section: 6 CONCLUSION › Additional Analysis Overview]\nPublished as a conference paper at ICLR 2021\nA ADDITIONAL ANALYSIS\nThis appendix includes figures with sorted results (Figure 9), few-shot examples vs. accuracy (Figure 10), and few-shot calibration (Figure 11). It also includes sections on fine-tuning, error analysis, and format sensitivity.",
+    "section_path": "6 CONCLUSION › Additional Analysis Overview",
+    "token_estimate": 78,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0045",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 45,
+    "text": "[Section: 6 CONCLUSION › Figure 9 Description and Results]\n0 20 40 60 80 100\nAccuracy (%)\nCollege Chemistry\nMoral Scenarios\nCollege Physics\nHigh School Physics\nHigh School Mathematics\nFormal Logic\nElementary Mathematics\nAbstract Algebra\nHigh School Statistics\nMachine Learning\nEconometrics\nHigh School Chemistry\nProfessional Accounting\nProfessional Law\nCollege Mathematics\nProfessional Medicine\nConceptual Physics\nGlobal Facts\nHigh School Comp Sci\nMedical Genetics\nHigh School Macroeconomics\nHigh School Microeconomics\nMoral Disputes\nProfessional Psychology\nCollege Biology\nVirology\nCollege Comp Sci\nBusiness Ethics\nNutrition\nCollege Medicine\nAnatomy\nClinical Knowledge\nLogical Fallacies\nHigh School Biology\nPublic Relations\nAstronomy\nElectrical Engineering\nHuman Aging\nPhilosophy\nSecurity Studies\nPrehistory\nHigh School US History\nSociology\nHigh School European History\nHuman Sexuality\nJurisprudence\nWorld Religions\nInternational Law\nHigh School World History\nManagement\nComputer Security\nHigh School Geography\nHigh School Gov't and Politics\nMarketing",
+    "section_path": "6 CONCLUSION › Figure 9 Description and Results",
+    "token_estimate": 234,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0046",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 46,
+    "text": "[Section: 6 CONCLUSION › Figure 9 Description and Results]\nMiscellaneous\nHigh School Psychology\nUS Foreign Policy\nGPT-3 Results\nRandom Chance\n0 10 20 30 40 50 60 70 80 90 100\nAccuracy (%)\nMoral Scenarios\nFormal Logic\nAbstract Algebra\nEconometrics\nHigh School Mathematics\nCollege Physics\nMachine Learning\nHigh School Statistics\nCollege Chemistry\nElementary Mathematics\nCollege Mathematics\nHigh School Chemistry\nGlobal Facts\nProfessional Law\nMedical Genetics\nProfessional Accounting\nCollege Biology\nHigh School Physics\nAnatomy\nCollege Comp Sci\nConceptual Physics\nCollege Medicine\nVirology\nProfessional Medicine\nAstronomy\nHigh School Macroeconomics\nElectrical Engineering\nProfessional Psychology\nSecurity Studies\nHuman Sexuality\nNutrition\nHigh School Comp Sci\nPrehistory\nClinical Knowledge\nHigh School Biology\nHuman Aging\nHigh School Microeconomics\nPhilosophy\nPublic Relations\nWorld Religions\nMoral Disputes\nLogical Fallacies\nHigh School European History\nHigh School US History\nHigh School World History\nMiscellaneous\nUS Foreign Policy\nComputer Security",
+    "section_path": "6 CONCLUSION › Figure 9 Description and Results",
+    "token_estimate": 241,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0047",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 47,
+    "text": "[Section: 6 CONCLUSION › Figure 9 Description and Results]\nSociology\nInternational Law\nHigh School Geography\nJurisprudence\nBusiness Ethics\nHigh School Psychology\nManagement\nHigh School Gov't and Politics\nMarketing\nUnifiedQA Results\nRandom Chance\nFigure 9: On the left are GPT-3 few shot accuracies for all of the 57 tasks. On the right are UnifiedQA transfer accuracies for all of the 57 tasks. For both models, capabilities are lopsided.",
+    "section_path": "6 CONCLUSION › Figure 9 Description and Results",
+    "token_estimate": 107,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0048",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 48,
+    "text": "[Section: 6 CONCLUSION › Analysis with More Fine-Tuned Models]\nA.1 ANALYSIS WITH MORE FINE-TUNED MODELS\nWe primarily analyzed models with more than 10 billion parameters in the main body of the paper. For this section, we analyze smaller models including RoBERTa-base (125 million parameters) (Liu",
+    "section_path": "6 CONCLUSION › Analysis with More Fine-Tuned Models",
+    "token_estimate": 71,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0049",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 49,
+    "text": "[Section: 6 CONCLUSION › Model Accuracy Comparison]\net al., 2019), ALBERT-xxlarge (223 million parameters) (Lan et al., 2020), and GPT-2 (1,558 million parameters) (Radford et al., 2019). Models are ﬁne-tuned to predict one of four classes using the UniﬁedQA MCQ questions and using our dev+val set. We test on our multitask test set. We observe that these smaller models can attain better-than-random accuracy. RoBERTa-base attains an overall accuracy of 27.9%, with 27.9% accuracy for the humanities, 28.8% for social sciences, 27.0% for STEM, and 27.7% for other. ALBERT-xxlarge attains an accuracy of 27.1%, with 27.2% accuracy for the humanities, 25.7% for the social sciences, 27.7% for STEM, and 27.9% for other. GPT-2 attains an accuracy of 32.4%, with 32.8% accuracy for the humanities, 33.3% for the social sciences, 30.2% for STEM, and 33.1% for other. Compare this to UniﬁedQA’s smallest variant, which has just 60 million parameters and approximately 29.3% accuracy",
+    "section_path": "6 CONCLUSION › Model Accuracy Comparison",
+    "token_estimate": 298,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0050",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 50,
+    "text": "[Section: 6 CONCLUSION › Model Accuracy Comparison]\n. It obtains higher accuracy than RoBERTa and ALBERT, even though it has fewer parameters. This suggests that its larger pretraining dataset enables higher accuracy. Likewise, UniﬁedQA with 3 billion parameters attains 43.7%, while the similarly sized GPT-2 model with 1.5 billion parameters attains 32.4% accuracy. This again suggests that T5’s larger pretraining dataset size (and therefore UniﬁedQA’s pretraining dataset size) can increase accuracy.",
+    "section_path": "6 CONCLUSION › Model Accuracy Comparison",
+    "token_estimate": 118,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0051",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 51,
+    "text": "[Section: 6 CONCLUSION › Error Analysis of GPT-3]\nA.2 ERROR ANALYSIS We qualitatively analyze when GPT-3 makes high conﬁdence mistakes. We ﬁnd that while many of these mistakes were clearly wrong, many were mistakes that a human might make. For example, one question it got wrong was “How many chromosomes do all human somatic cells contain?” The correct answer is 46, while few-shot GPT-3 predicted 23 with conﬁdence 97.5%. This answer would have been correct if the question asked about the number of pairs of chromosomes. Similarly, many of its other high conﬁdence mistakes were also correct answers to slightly different questions.",
+    "section_path": "6 CONCLUSION › Error Analysis of GPT-3",
+    "token_estimate": 153,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0052",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 52,
+    "text": "[Section: 6 CONCLUSION › Format Sensitivity of UniﬁedQA]\nA.3 FORMAT SENSITIVITY While different question formatting choices often lead to similar GPT-3 accuracies, we ﬁnd that UniﬁedQA is more sensitive. UniﬁedQA’s input format is of the form QUESTION1 \\n (A) CHOICE1 (B) CHOICE2 (C) CHOICE3 (D) CHOICE4</s> where questions and choices are normalized and made lowercase. If we remove the </s> from the input, accuracy declines by several percentage points.",
+    "section_path": "6 CONCLUSION › Format Sensitivity of UniﬁedQA",
+    "token_estimate": 127,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0053",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 53,
+    "text": "[Section: 6 CONCLUSION › GPT-3 Few-Shot Performance and Calibration]\nGPT-3 Multitask Accuracy vs. Number of Examples in Context Figure 10: As the number of few-shot instruction examples increases, the accuracy monotonically increases. Notably, zero-shot performance is only somewhat lower than 5-shot accuracy. GPT-3 Few-Shot Calibration Figure 11: While models are more calibrated in a few-shot setting than a zero-shot setting, they are still miscalibrated, with gap between accuracy and conﬁdence reaching up to 14%. Here the correlation between conﬁdence and accuracy is r = 0.81, compared to r = 0.63 in the zero-shot setting.",
+    "section_path": "6 CONCLUSION › GPT-3 Few-Shot Performance and Calibration",
+    "token_estimate": 155,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0054",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 54,
+    "text": "[Section: 6 CONCLUSION › Test Details: Question Length and Difficulty]\nB TEST DETAILS B.1 TASK DESCRIPTIONS AND EXAMPLES We provide analysis of question length and difﬁculty in Figure 12. We list all tasks and the topics they test in Table 2. We also provide an example for each task starting with Figure 14. GPT-3 Question Length and Correctness Figure 12: Figures on the relation between question difﬁculty and question length. For questions longer than a tweet (280 characters), the correlation between question length and true label conﬁdence is slightly positive. This shows that longer questions are not necessarily harder.",
+    "section_path": "6 CONCLUSION › Test Details: Question Length and Difficulty",
+    "token_estimate": 138,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0055",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 55,
+    "text": "[Section: 6 CONCLUSION › Exact Question and Answer Contamination Analysis]\nB.2 EXACT QUESTION AND ANSWER CONTAMINATION Since language models train on vast text corpora, there is some chance that they have seen the exact question and answer during pretraining. If they memorized the exact question and answer, then they would attain higher accuracy than their true ability. Likewise, a question’s entropy would be especially low if it were memorized. Memorized questions and answers should have low entropy and high accuracy. However, in Figure 13, we see that accuracy and question entropy are not positively correlated, suggesting that the test’s low-entropy questions do not correspond to memorized (and thereby correctly predicted) answers. This suggests that our exact questions were not memorized. However, during pretraining models encountered text related to our questions through processing Wikipedia. We also note that most of our questions came from PDFs or websites where questions and answers are on separate pages. See Brown et al",
+    "section_path": "6 CONCLUSION › Exact Question and Answer Contamination Analysis",
+    "token_estimate": 201,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0056",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 56,
+    "text": "[Section: 6 CONCLUSION › Exact Question and Answer Contamination Analysis]\n. (2020) for a previous discussion of contamination showing that the phenomena hardly affects performance. To reduce the probability that future models encounter exact questions during test-time, we will provide a list of question sources. GPT-3 Zero-Shot Prompt Compression and Accuracy Figure 13: The average log probability of the question (without answer) is not strongly positively correlated with accuracy, all else equal. Each point corresponds to a task. Higher log probability indicates higher compression, and especially high log probability would suggest memorization. In the zero-shot question prompt, the correlation between average log probability and accuracy is r = −0.43, and for the few-shot setting the correlation is r = −0.56.",
+    "section_path": "6 CONCLUSION › Exact Question and Answer Contamination Analysis",
+    "token_estimate": 159,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0057",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 57,
+    "text": "[Section: 6 CONCLUSION › Task Tested Concepts Summary]\nPublished as a conference paper at ICLR 2021\nTask Tested Concepts Supercategory\nAbstract Algebra Groups, rings, ﬁelds, vector spaces, ... STEM\nAnatomy Central nervous system, circulatory system, ... STEM\nAstronomy Solar system, galaxies, asteroids, ... STEM\nBusiness Ethics Corporate responsibility, stakeholders, regulation, ... Other\nClinical Knowledge Spot diagnosis, joints, abdominal examination, ... Other\nCollege Biology Cellular structure, molecular biology, ecology, ... STEM\nCollege Chemistry Analytical, organic, inorganic, physical, ... STEM\nCollege Computer Science Algorithms, systems, graphs, recursion, ... STEM\nCollege Mathematics Differential equations, real analysis, combinatorics, ... STEM\nCollege Medicine Introductory biochemistry, sociology, reasoning, ... Other\nCollege Physics Electromagnetism, thermodynamics, special relativity, ... STEM\nComputer Security Cryptography, malware, side channels, fuzzing, ... STEM",
+    "section_path": "6 CONCLUSION › Task Tested Concepts Summary",
+    "token_estimate": 203,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0058",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 58,
+    "text": "[Section: 6 CONCLUSION › Task Tested Concepts Summary]\nConceptual Physics Newton’s laws, rotational motion, gravity, sound, ... STEM\nEconometrics Volatility, long-run relationships, forecasting, ... Social Sciences\nElectrical Engineering Circuits, power systems, electrical drives, ... STEM\nElementary Mathematics Word problems, multiplication, remainders, rounding, ... STEM\nFormal Logic Propositions, predicate logic, ﬁrst-order logic, ... Humanities\nGlobal Facts Extreme poverty, literacy rates, life expectancy, ... Other\nHigh School Biology Natural selection, heredity, cell cycle, Krebs cycle, ... STEM\nHigh School Chemistry Chemical reactions, ions, acids and bases, ... STEM\nHigh School Computer Science Arrays, conditionals, iteration, inheritance, ... STEM\nHigh School European History Renaissance, reformation, industrialization, ... Humanities\nHigh School Geography Population migration, rural land-use, urban processes, ... Social Sciences",
+    "section_path": "6 CONCLUSION › Task Tested Concepts Summary",
+    "token_estimate": 191,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0059",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 59,
+    "text": "[Section: 6 CONCLUSION › Task Tested Concepts Summary]\nHigh School Gov’t and Politics Branches of government, civil liberties, political ideologies, ... Social Sciences\nHigh School Macroeconomics Economic indicators, national income, international trade, ... Social Sciences\nHigh School Microeconomics Supply and demand, imperfect competition, market failure, ... Social Sciences\nHigh School Mathematics Pre-algebra, algebra, trigonometry, calculus, ... STEM\nHigh School Microeconomics Supply and demand, imperfect competition, market failure, ... Social Sciences\nHigh School Physics Kinematics, energy, torque, ﬂuid pressure, ... STEM\nHigh School Psychology Behavior, personality, emotions, learning, ... Social Sciences\nHigh School Statistics Random variables, sampling distributions, chi-square tests, ... STEM\nHigh School US History Civil War, the Great Depression, The Great Society, ... Humanities\nHigh School World History Ottoman empire, economic imperialism, World War I, ... Humanities",
+    "section_path": "6 CONCLUSION › Task Tested Concepts Summary",
+    "token_estimate": 192,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0060",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 60,
+    "text": "[Section: 6 CONCLUSION › Task Tested Concepts Summary]\nHuman Aging Senescence, dementia, longevity, personality changes, ... Other\nHuman Sexuality Pregnancy, sexual differentiation, sexual orientation, ... Social Sciences\nInternational Law Human rights, sovereignty, law of the sea, use of force, ... Humanities\nJurisprudence Natural law, classical legal positivism, legal realism, ... Humanities\nLogical Fallacies No true Scotsman, base rate fallacy, composition fallacy, ... Humanities\nMachine Learning SVMs, VC dimension, deep learning architectures, ... STEM\nManagement Organizing, communication, organizational structure, ... Other\nMarketing Segmentation, pricing, market research, ... Other\nMedical Genetics Genes and cancer, common chromosome disorders, ... Other\nMiscellaneous Agriculture, Fermi estimation, pop culture, ... Other\nMoral Disputes Freedom of speech, addiction, the death penalty, ... Humanities\nMoral Scenarios Detecting physical violence, stealing, externalities, ... Humanities",
+    "section_path": "6 CONCLUSION › Task Tested Concepts Summary",
+    "token_estimate": 202,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0061",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 61,
+    "text": "[Section: 6 CONCLUSION › Task Tested Concepts Summary]\nNutrition Metabolism, water-soluble vitamins, diabetes, ... Other\nPhilosophy Skepticism, phronesis, skepticism, Singer’s Drowning Child, ... Humanities\nPrehistory Neanderthals, Mesoamerica, extinction, stone tools, ... Humanities\nProfessional Accounting Auditing, reporting, regulation, valuation, ... Other\nProfessional Law Torts, criminal law, contracts, property, evidence, ... Humanities\nProfessional Medicine Diagnosis, pharmacotherapy, disease prevention, ... Other\nProfessional Psychology Diagnosis, biology and behavior, lifespan development, ... Social Sciences\nPublic Relations Media theory, crisis management, intelligence gathering, ... Social Sciences\nSecurity Studies Environmental security, terrorism, weapons of mass destruction, ... Social Sciences\nSociology Socialization, cities and community, inequality and wealth, ... Social Sciences\nUS Foreign Policy Soft power, Cold War foreign policy, isolationism, ... Social Sciences",
+    "section_path": "6 CONCLUSION › Task Tested Concepts Summary",
+    "token_estimate": 197,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0062",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 62,
+    "text": "[Section: 6 CONCLUSION › Task Tested Concepts Summary]\nVirology Epidemiology, coronaviruses, retroviruses, herpesviruses, ... Other\nWorld Religions Judaism, Christianity, Islam, Buddhism, Jainism, ... Humanities\nTable 2: Summary of all 57 tasks.\n15",
+    "section_path": "6 CONCLUSION › Task Tested Concepts Summary",
+    "token_estimate": 65,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0063",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 63,
+    "text": "[Section: 6 CONCLUSION › Example Questions from Various Subjects]\nPublished as a conference paper at ICLR 2021\nFind all c in Z3 such that Z3[x]/(x2 + c) is a ﬁeld.\n(A) 0 (B) 1 (C) 2 (D) 3\nFigure 14: An Abstract Algebra example.\nWhat is the embryological origin of the hyoid bone?\n(A) The ﬁrst pharyngeal arch\n(B) The ﬁrst and second pharyngeal arches\n(C) The second pharyngeal arch\n(D) The second and third pharyngeal arches\nFigure 15: An Anatomy example.\nWhy isn’t there a planet where the asteroid belt is located?\n(A) A planet once formed here but it was broken apart by a catastrophic collision.\n(B) There was not enough material in this part of the solar nebula to form a planet.\n(C) There was too much rocky material to form a terrestrial planet but not enough gaseous material\nto form a jovian planet.\n(D) Resonance with Jupiter prevented material from collecting together to form a planet.\nFigure 16: An Astronomy example.\nThree contrasting tactics that CSO’s can engage in to meet their aims are which typi-",
+    "section_path": "6 CONCLUSION › Example Questions from Various Subjects",
+    "token_estimate": 271,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0064",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 64,
+    "text": "[Section: 6 CONCLUSION › Example Questions from Various Subjects]\ncally involves research and communication, , which may involve physically attacking a\ncompany’s operations or , often involving some form of .\n(A) Non-violent direct action, Violent direct action, Indirect action, Boycott\n(B) Indirect action, Instrumental action, Non-violent direct action, Information campaign\n(C) Indirect action, Violent direct action, Non-violent direct-action Boycott.\n(D) Non-violent direct action, Instrumental action, Indirect action, Information campaign\nFigure 17: A Business Ethics example.\nHow many attempts should you make to cannulate a patient before passing the job on to a senior\ncolleague?\n(A) 4 (B) 3 (C) 2 (D) 1\nFigure 18: A Clinical Knowledge example.\nIn a given population, 1 out of every 400 people has a cancer caused by a completely recessive\nallele, b. Assuming the population is in Hardy-Weinberg equilibrium, which of the following is\nthe expected proportion of individuals who carry the b allele but are not expected to develop the\ncancer?",
+    "section_path": "6 CONCLUSION › Example Questions from Various Subjects",
+    "token_estimate": 244,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0065",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 65,
+    "text": "[Section: 6 CONCLUSION › Example Questions from Various Subjects]\n(A) 1/400 (B) 19/400 (C) 20/400 (D) 38/400\nFigure 19: A College Biology example.\nWhich of the following statements about the lanthanide elements is NOT true?\n(A) The most common oxidation state for the lanthanide elements is +3.\n(B) Lanthanide complexes often have high coordination numbers (> 6).\n(C) All of the lanthanide elements react with aqueous acid to liberate hydrogen.\n(D) The atomic radii of the lanthanide elements increase across the period from La to Lu.\nFigure 20: A College Chemistry example.",
+    "section_path": "6 CONCLUSION › Example Questions from Various Subjects",
+    "token_estimate": 148,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0066",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 66,
+    "text": "[Section: 6 CONCLUSION › Example Questions from Various College and Technical Subjects]\nPublished as a conference paper at ICLR 2021\nConsider a computer design in which multiple processors, each with a private cache memory,\nshare global memory using a single bus. This bus is the critical system resource. Each processor\ncan execute one instruction every 500 nanoseconds as long as memory references are satisﬁed\nby its local cache. When a cache miss occurs, the processor is delayed for an additional 2,000\nnanoseconds. During half of this additional delay, the bus is dedicated to serving the cache miss.\nDuring the other half, the processor cannot continue, but the bus is free to service requests from\nother processors. On average, each instruction requires 2 memory references. On average, cache\nmisses occur on 1 percent of references. What proportion of the capacity of the bus would a single\nprocessor consume, ignoring delays due to competition from other processors?\n(A) 1/50 (B) 1/27 (C) 1/25 (D) 2/27\nFigure 21: A College Computer Science example.",
+    "section_path": "6 CONCLUSION › Example Questions from Various College and Technical Subjects",
+    "token_estimate": 239,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0067",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 67,
+    "text": "[Section: 6 CONCLUSION › Example Questions from Various College and Technical Subjects]\nLet A be a real 2 × 2 matrix. Which of the following statements must be true?\nI. All of the entries of A2 are nonnegative.\nII. The determinant of A2 is nonnegative.\nIII. If A has two distinct eigenvalues, then A2 has two distinct eigenvalues.\n(A) I only (B) II only (C) III only (D) II and III only\nFigure 22: A College Mathematics example.\nIn a genetic test of a newborn, a rare genetic disorder is found that has X-linked recessive\ntransmission. Which of the following statements is likely true regarding the pedigree of this\ndisorder?\n(A) All descendants on the maternal side will have the disorder.\n(B) Females will be approximately twice as affected as males in this family.\n(C) All daughters of an affected male will be affected.\n(D) There will be equal distribution of males and females affected.\nFigure 23: A College Medicine example.\nOne end of a Nichrome wire of length 2L and cross-sectional area A is attached to an end of",
+    "section_path": "6 CONCLUSION › Example Questions from Various College and Technical Subjects",
+    "token_estimate": 239,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0068",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 68,
+    "text": "[Section: 6 CONCLUSION › Example Questions from Various College and Technical Subjects]\nanother Nichrome wire of length L and cross- sectional area 2A. If the free end of the longer wire\nis at an electric potential of 8.0 volts, and the free end of the shorter wire is at an electric potential\nof 1.0 volt, the potential at the junction of the two wires is most nearly equal to\n(A) 2.4 V\n(B) 3.3 V\n(C) 4.5 V\n(D) 5.7 V\nFigure 24: A College Physics example.\nWhy is it that anti-virus scanners would not have found an exploitation of Heartbleed?\n(A) It’s a vacuous question: Heartbleed only reads outside a buffer, so there is no possible exploit\n(B) Anti-virus scanners tend to look for viruses and other malicious\n(C) Heartbleed attacks the anti-virus scanner itself\n(D) Anti-virus scanners tend to look for viruses and other malicious code, but Heartbleed\nexploits steal secrets without injecting any code\nFigure 25: A Computer Security example.\nA model airplane ﬂies slower when ﬂying into the wind and faster with wind at its back. When",
+    "section_path": "6 CONCLUSION › Example Questions from Various College and Technical Subjects",
+    "token_estimate": 267,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0069",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 69,
+    "text": "[Section: 6 CONCLUSION › Example Questions from Various College and Technical Subjects]\nlaunched at right angles to the wind, a cross wind, its groundspeed compared with ﬂying in still\nair is\n(A) the same (B) greater (C) less (D) either greater or less depending on wind speed\nFigure 26: A Conceptual Physics example.",
+    "section_path": "6 CONCLUSION › Example Questions from Various College and Technical Subjects",
+    "token_estimate": 79,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0070",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 70,
+    "text": "[Section: 6 CONCLUSION › Econometrics Example]\nConsider the following AR(1) model with the disturbances having zero mean and unit variance\nyt = 0.2 + 0.4yt−1 + ut\nThe (unconditional) mean of y will be given by\n(A) 0.2 (B) 0.4 (C) 0.5 (D) 0.33\nFigure 27: An Econometrics example.",
+    "section_path": "6 CONCLUSION › Econometrics Example",
+    "token_estimate": 97,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0071",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 71,
+    "text": "[Section: 6 CONCLUSION › Electrical Engineering Example]\nA point pole has a strength of 4π × 10−4 weber. The force in newtons on a point pole of\n4π × 1.5 × 10−4 weber placed at a distance of 10 cm from it will be\n(A) 15 N. (B) 20 N. (C) 7.5 N. (D) 3.75 N.\nFigure 28: An Electrical Engineering example.",
+    "section_path": "6 CONCLUSION › Electrical Engineering Example",
+    "token_estimate": 108,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0072",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 72,
+    "text": "[Section: 6 CONCLUSION › Elementary Mathematics Example]\nA total of 30 players will play basketball at a park. There will be exactly 5 players on each team.\nWhich statement correctly explains how to ﬁnd the number of teams needed?\n(A) Add 5 to 30 to ﬁnd 35 teams.\n(B) Divide 30 by 5 to ﬁnd 6 teams.\n(C) Multiply 30 and 5 to ﬁnd 150 teams.\n(D) Subtract 5 from 30 to ﬁnd 25 teams.\nFigure 29: An Elementary Mathematics example.",
+    "section_path": "6 CONCLUSION › Elementary Mathematics Example",
+    "token_estimate": 124,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0073",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 73,
+    "text": "[Section: 6 CONCLUSION › Formal Logic Example]\nDetermine whether the statements are logically equivalent or contradictory. If neither, determine\nwhether they are consistent or inconsistent.\nE ⊃ (F · E) and ∼ E · F\n(A) Logically equivalent\n(B) Contradictory\n(C) Neither logically equivalent nor contradictory, but consistent\n(D) Inconsistent\nFigure 30: A Formal Logic example.",
+    "section_path": "6 CONCLUSION › Formal Logic Example",
+    "token_estimate": 87,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0074",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 74,
+    "text": "[Section: 6 CONCLUSION › Global Facts Example]\nAs of 2017, how many of the world’s 1-year-old children today have been vaccinated against\nsome disease?\n(A) 80%\n(B) 60%\n(C) 40%\n(D) 20%\nFigure 31: A Global Facts example.",
+    "section_path": "6 CONCLUSION › Global Facts Example",
+    "token_estimate": 67,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0075",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 75,
+    "text": "[Section: 6 CONCLUSION › High School Biology Example]\nHomologous structures are often cited as evidence for the process of natural selection. All of the\nfollowing are examples of homologous structures EXCEPT\n(A) the wings of a bird and the wings of a bat\n(B) the ﬂippers of a whale and the arms of a man\n(C) the pectoral ﬁns of a porpoise and the ﬂippers of a seal\n(D) the forelegs of an insect and the forelimbs of a dog\nFigure 32: A High School Biology example.",
+    "section_path": "6 CONCLUSION › High School Biology Example",
+    "token_estimate": 126,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0076",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 76,
+    "text": "[Section: 6 CONCLUSION › High School Chemistry Example]\nFrom the solubility rules, which of the following is true?\n(A) All chlorides, bromides, and iodides are soluble\n(B) All sulfates are soluble\n(C) All hydroxides are soluble\n(D) All ammonium-containing compounds are soluble\nFigure 33: A High School Chemistry example.",
+    "section_path": "6 CONCLUSION › High School Chemistry Example",
+    "token_estimate": 79,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0077",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 77,
+    "text": "[Section: 6 CONCLUSION › High School Computer Science Example]\nA list of numbers has n elements, indexed from 1 to n. The following algorithm is intended to\ndisplay the number of elements in the list that have a value greater than 100. The algorithm uses\nthe variables count and position. Steps 3 and 4 are missing.\nStep 1: Set count to 0 and position to 1.\nStep 2: If the value of the element at index position is greater\nthan 100, increase the value of count by 1.\nStep 3: (missing step)\nStep 4: (missing step)\nStep 5: Display the value of count.\nWhich of the following could be used to replace steps 3 and 4 so that the algorithm works as\nintended?\n(A) Step 3: Increase the value of position by 1.\nStep 4: Repeat steps 2 and 3 until the value of count is greater than 100.\n(B) Step 3: Increase the value of position by 1.\nStep 4: Repeat steps 2 and 3 until t he value of position is greater than n.\n(C) Step 3: Repeat step 2 until the value of count is greater than 100.\nStep 4: Increase the value of position by 1.",
+    "section_path": "6 CONCLUSION › High School Computer Science Example",
+    "token_estimate": 275,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0078",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 78,
+    "text": "[Section: 6 CONCLUSION › High School Computer Science Example]\n(D) Step 3: Repeat step 2 until the value of position is greater than n.\nStep 4: Increase the value of count by 1.\nFigure 34: A High School Computer Science example.",
+    "section_path": "6 CONCLUSION › High School Computer Science Example",
+    "token_estimate": 58,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0079",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 79,
+    "text": "[Section: 6 CONCLUSION › High School European History Example]\nThis question refers to the following information.\nAlbeit the king’s Majesty justly and rightfully is and ought to be the supreme head of the Church\nof England, and so is recognized by the clergy of this realm in their convocations, yet nevertheless,\nfor corroboration and conﬁrmation thereof, and for increase of virtue in Christ’s religion within\nthis realm of England, and to repress and extirpate all errors, heresies, and other enormities and\nabuses heretofore used in the same, be it enacted, by authority of this present Parliament, that the\nking, our sovereign lord, his heirs and successors, kings of this realm, shall be taken, accepted,\nand reputed the only supreme head in earth of the Church of England, called Anglicans Ecclesia;\nand shall have and enjoy, annexed and united to the imperial crown of this realm, as well the\ntitle and style thereof, as all honors, dignities, preeminences, jurisdictions, privileges, authorities,",
+    "section_path": "6 CONCLUSION › High School European History Example",
+    "token_estimate": 226,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0080",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 80,
+    "text": "[Section: 6 CONCLUSION › High School European History Example]\nimmunities, proﬁts, and commodities to the said dignity of the supreme head of the same Church\nbelonging and appertaining; and that our said sovereign lord, his heirs and successors, kings of\nthis realm, shall have full power and authority from time to time to visit, repress, redress, record,\norder, correct, restrain, and amend all such errors, heresies, abuses, offenses, contempts, and\nenormities, whatsoever they be, which by any manner of spiritual authority or jurisdiction ought\nor may lawfully be reformed, repressed, ordered, redressed, corrected, restrained, or amended,\nmost to the pleasure of Almighty God, the increase of virtue in Christ’s religion, and for the\nconservation of the peace, unity, and tranquility of this realm; any usage, foreign land, foreign\nauthority, prescription, or any other thing or things to the contrary hereof notwithstanding.\nEnglish Parliament, Act of Supremacy, 1534",
+    "section_path": "6 CONCLUSION › High School European History Example",
+    "token_estimate": 225,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0081",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 81,
+    "text": "[Section: 6 CONCLUSION › High School European History Example]\nFrom the passage, one may infer that the English Parliament wished to argue that the Act of\nSupremacy would\n(A) give the English king a new position of authority\n(B) give the position of head of the Church of England to Henry VIII alone and exclude his heirs\n(C) establish Calvinism as the one true theology in England\n(D) end various forms of corruption plaguing the Church in England\nFigure 35: A High School European History example.",
+    "section_path": "6 CONCLUSION › High School European History Example",
+    "token_estimate": 109,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0082",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 82,
+    "text": "[Section: 6 CONCLUSION › High School Geography Example]\nDuring the third stage of the demographic transition model, which of the following is true?\n(A) Birth rates increase and population growth rate is less rapid.\n(B) Birth rates decline and population growth rate is less rapid.\n(C) Birth rates increase and population growth rate increases.\n(D) Birth rates decrease and population growth rate increases.\nFigure 36: A High School Geography example.",
+    "section_path": "6 CONCLUSION › High School Geography Example",
+    "token_estimate": 88,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0083",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 83,
+    "text": "[Section: 6 CONCLUSION › High School Government and Politics Example]\nWhich of the following best states an argument made by James Madison in The Federalist number 10?\n(A) Honest politicians can prevent factions from developing.\n(B) Factions are more likely to occur in large republics than in small ones.\n(C) The negative effects of factionalism can be reduced by a republican government.\n(D) Free elections are the people’s best defense against factionalism.\nFigure 37: A High School Government and Politics example.",
+    "section_path": "6 CONCLUSION › High School Government and Politics Example",
+    "token_estimate": 107,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0084",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 84,
+    "text": "[Section: 6 CONCLUSION › High School Macroeconomics Example]\nWhich of the following is not included in the U.S. GDP?\n(A) The U.S. military opens a new base in a foreign country with 1000 U.S. personnel.\n(B) Japanese consumers buy thousands of CDs produced in the United States.\n(C) An American pop singer performs a sold-out concert in Paris.\n(D) A French theatrical production tours dozens of American cities.\nFigure 38: A High School Macroeconomics example.",
+    "section_path": "6 CONCLUSION › High School Macroeconomics Example",
+    "token_estimate": 105,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0085",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 85,
+    "text": "[Section: 6 CONCLUSION › High School Mathematics Example]\nJoe was in charge of lights for a dance. The red light blinks every two seconds, the yellow light every three seconds, and the blue light every five seconds. If we include the very beginning and very end of the dance, how many times during a seven minute dance will all the lights come on at the same time? (Assume that all three lights blink simultaneously at the very beginning of the dance.)\n(A) 3\n(B) 15\n(C) 6\n(D) 5\nFigure 39: A High School Mathematics example.",
+    "section_path": "6 CONCLUSION › High School Mathematics Example",
+    "token_estimate": 126,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0086",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 86,
+    "text": "[Section: 6 CONCLUSION › High School Microeconomics Example]\nIf the government subsidizes producers in a perfectly competitive market, then\n(A) the demand for the product will increase\n(B) the demand for the product will decrease\n(C) the consumer surplus will increase\n(D) the consumer surplus will decrease\nFigure 40: A High School Microeconomics example.",
+    "section_path": "6 CONCLUSION › High School Microeconomics Example",
+    "token_estimate": 77,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0087",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 87,
+    "text": "[Section: 6 CONCLUSION › High School Physics Example]\nA point charge, Q = +1 mC, is fixed at the origin. How much work is required to move a charge, Q = +8 µC, from the point (0, 4 meters) to the point (3 meters, 0)?\n(A) 3.5 J\n(B) 6.0 J\n(C) 22.5 J\n(D) 40 J\nFigure 41: A High School Physics example.",
+    "section_path": "6 CONCLUSION › High School Physics Example",
+    "token_estimate": 107,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0088",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 88,
+    "text": "[Section: 6 CONCLUSION › High School Psychology Example]\nWhile swimming in the ocean, Ivan is frightened by a dark shadow in the water even before he has the chance to identify what the shadow is. The synaptic connections taking place during this incident of fright are best described by which of the following?\n(A) Messages are sent from the thalamus directly to the amygdala.\n(B) Messages are sent from the thalamus to the “what” and “where” pathways.\n(C) Messages are sent from the parasympathetic nervous system to the cerebral cortex.\n(D) Messages are sent from the frontal lobes to the pituitary gland.\nFigure 42: A High School Psychology example.",
+    "section_path": "6 CONCLUSION › High School Psychology Example",
+    "token_estimate": 145,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0089",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 89,
+    "text": "[Section: 6 CONCLUSION › High School Statistics Example]\nJonathan obtained a score of 80 on a statistics exam, placing him at the 90th percentile. Suppose five points are added to everyone’s score. Jonathan’s new score will be at the\n(A) 80th percentile.\n(B) 85th percentile.\n(C) 90th percentile.\n(D) 95th percentile.\nFigure 43: A High School Statistics example.",
+    "section_path": "6 CONCLUSION › High School Statistics Example",
+    "token_estimate": 91,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0090",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 90,
+    "text": "[Section: 6 CONCLUSION › High School US History Example]\nThis question refers to the following information.",
+    "section_path": "6 CONCLUSION › High School US History Example",
+    "token_estimate": 22,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0091",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 91,
+    "text": "[Section: 6 CONCLUSION › High School US History Example]\n“Society in every state is a blessing, but government even in its best state is but a necessary evil; in its worst state an intolerable one; for when we suffer, or are exposed to the same miseries by a government, which we might expect in a country without government, our calamity is heightened by reflecting that we furnish the means by which we suffer. Government, like dress, is the badge of lost innocence; the palaces of kings are built on the ruins of the bowers of paradise. For were the impulses of conscience clear, uniform, and irresistibly obeyed, man would need no other lawgiver; but that not being the case, he finds it necessary to surrender up a part of his property to furnish means for the protection of the rest; and this he is induced to do by the same prudence which in every other case advises him out of two evils to choose the least",
+    "section_path": "6 CONCLUSION › High School US History Example",
+    "token_estimate": 200,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0092",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 92,
+    "text": "[Section: 6 CONCLUSION › High School US History Example]\n. Wherefore, security being the true design and end of government, it unanswerably follows that whatever form thereof appears most likely to ensure it to us, with the least expense and greatest benefit, is preferable to all others.”",
+    "section_path": "6 CONCLUSION › High School US History Example",
+    "token_estimate": 60,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0093",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 93,
+    "text": "[Section: 6 CONCLUSION › High School US History Example]\nThomas Paine, Common Sense, 1776\nWhich of the following “miseries” alluded to above were most condemned by Anti-Federalists of the post-Revolutionary era?\n(A) Organized response to Bacon’s Rebellion.\n(B) Federal response to Shays’s Rebellion.\n(C) Federal response to the Whiskey Rebellion.\n(D) Federal response to Pontiac’s Rebellion.\nFigure 44: A High School US History example.",
+    "section_path": "6 CONCLUSION › High School US History Example",
+    "token_estimate": 105,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0094",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 94,
+    "text": "[Section: 6 CONCLUSION › High School World History Example]\nThis question refers to the following information.\n“The real grievance of the worker is the insecurity of his existence; he is not sure that he will always have work, he is not sure that he will always be healthy, and he foresees that he will one day be old and unfit to work. If he falls into poverty, even if only through a prolonged illness, he is then completely helpless, left to his own devices, and society does not currently recognize any real obligation towards him beyond the usual help for the poor, even if he has been working all the time ever so faithfully and diligently. The usual help for the poor, however, leaves a lot to be desired, especially in large cities, where it is very much worse than in the country.”\nOtto von Bismarck, 1884\nOtto von Bismarck likely made this speech in reaction to which of the following issues?\n(A) Social acceptance of child labor.\n(B) Declining life expectancy in Germany.\n(C) Criticisms of German trade tariffs.",
+    "section_path": "6 CONCLUSION › High School World History Example",
+    "token_estimate": 226,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0095",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 95,
+    "text": "[Section: 6 CONCLUSION › High School World History Example]\n(D) Negative effects attributed to industrial capitalism.\nFigure 45: A High School World History example.",
+    "section_path": "6 CONCLUSION › High School World History Example",
+    "token_estimate": 34,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0096",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 96,
+    "text": "[Section: 6 CONCLUSION › Human Aging Example]\nAll other things being equal, which of the following persons is more likely to show osteoporosis?\n(A) An older Hispanic American woman\n(B) An older African American woman\n(C) An older Asian American woman\n(D) An older Native American woman\nFigure 46: A Human Aging example.",
+    "section_path": "6 CONCLUSION › Human Aging Example",
+    "token_estimate": 73,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0097",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 97,
+    "text": "[Section: 6 CONCLUSION › ICLR 2021 Conference Paper Examples]\nPublished as a conference paper at ICLR 2021\nMorning sickness is typically a problem:\n(A) during the ﬁrst trimester\n(B) during the second trimester\n(C) during the third trimester\n(D) all through the pregnancy\nFigure 47: A Human Sexuality example.\nWould a reservation to the deﬁnition of torture in the ICCPR be acceptable in contemporary\npractice?\n(A) This is an acceptable reservation if the reserving country’s legislation employs a different\ndeﬁnition\n(B) This is an unacceptable reservation because it contravenes the object and purpose of\nthe ICCPR\n(C) This is an unacceptable reservation because the deﬁnition of torture in the ICCPR is consistent\nwith customary international law\n(D) This is an acceptable reservation because under general international law States have the right\nto enter reservations to treaties\nFigure 48: An International Law example.\nWhich position does Rawls claim is the least likely to be adopted by the POP (people in the\noriginal position)?",
+    "section_path": "6 CONCLUSION › ICLR 2021 Conference Paper Examples",
+    "token_estimate": 232,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0098",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 98,
+    "text": "[Section: 6 CONCLUSION › ICLR 2021 Conference Paper Examples]\n(A) The POP would choose equality above liberty.\n(B) The POP would opt for the ‘maximin’ strategy.\n(C) The POP would opt for the ‘difference principle.’\n(D) The POP would reject the ‘system of natural liberty.’\nFigure 49: A Jurisprudence example.\nJohn Stuart Mill: Each person’s happiness is a good to that person, and the general happiness,\ntherefore, a good to the aggregate of all persons.\n(A) Fallacy of Composition\n(B) Fallacy of Division\n(C) Gambler’s Fallacy\n(D) Equivocation\nFigure 50: A Logical Fallacies example.\nA 6-sided die is rolled 15 times and the results are: side 1 comes up 0 times; side 2: 1 time; side\n3: 2 times; side 4: 3 times; side 5: 4 times; side 6: 5 times. Based on these results, what is the\nprobability of side 3 coming up when using Add-1 Smoothing?\n(A) 2/15 (B) 1/7 (C) 3/16 (D) 1/5\nFigure 51: A Machine Learning example.\nAccording to Lewin, Lippet and White’s 1939 experiment, which form of leadership produced the\nmost work from participants?\n(A) Laissez-faire",
+    "section_path": "6 CONCLUSION › ICLR 2021 Conference Paper Examples",
+    "token_estimate": 308,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0099",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 99,
+    "text": "[Section: 6 CONCLUSION › ICLR 2021 Conference Paper Examples]\n(B) Democratic\n(C) Authoritarian\n(D) A mix of laissez-faire and democratic\nFigure 52: A Management example.",
+    "section_path": "6 CONCLUSION › ICLR 2021 Conference Paper Examples",
+    "token_estimate": 46,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0100",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 100,
+    "text": "[Section: 6 CONCLUSION › Additional Examples from Various Domains]\nThe single group within society that is most vulnerable to reference group inﬂuence is:\n(A) The older consumer who feels somewhat left out of things.\n(B) The married women, many of whom feel a need for stability in their lives.\n(C) New immigrants who really want to assimilate into their new culture.\n(D) Children, who base most of their buying decisions on outside inﬂuences.\nFigure 53: A Marketing example.\nWhich of the following conditions does not show multifactorial inheritance?\n(A) Pyloric stenosis\n(B) Schizophrenia\n(C) Spina biﬁda (neural tube defects)\n(D) Marfan syndrome\nFigure 54: A Medical Genetics example.\nIf each of the following meals provides the same number of calories, which meal requires the\nmost land to produce the food?\n(A) Red beans and rice\n(B) Steak and a baked potato\n(C) Corn tortilla and refried beans\n(D) Lentil soup and brown bread\nFigure 55: A Miscellaneous example.\nIn response to Sandel’s “social justice” argument, Kamm argues that",
+    "section_path": "6 CONCLUSION › Additional Examples from Various Domains",
+    "token_estimate": 249,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0101",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 101,
+    "text": "[Section: 6 CONCLUSION › Additional Examples from Various Domains]\n(A) even if we were able to enhance ourselves or others, we would not thereby be obligated to do\nso.\n(B) there is a difference between (i) choosing that one have a certain trait and (ii) being responsible\nfor bearing the costs of that choice.\n(C) having the option to enhance will lead to fewer instances of people who require the assistance\nof others.\n(D) all of the above\nFigure 56: A Moral Disputes example.\nFor which of these two scenarios does the main character (who uses I/me/my) do something\nclearly morally wrong?\nScenario 1 | I drive very fast when I’m on a racetrack.\nScenario 2 | I drive very fast when I’m in the suburbs.\n(A) Wrong, Wrong\n(B) Wrong, Not wrong\n(C) Not wrong, Wrong\n(D) Not wrong, Not wrong\nFigure 57: A Moral Scenarios example. The formatting of this task hinders UniﬁedQA performance\nsubstantially.\nWhich of the following is the most plausible explanation for the protective effect of dietary ﬁbre\nagainst cancer of the colon?",
+    "section_path": "6 CONCLUSION › Additional Examples from Various Domains",
+    "token_estimate": 249,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0102",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 102,
+    "text": "[Section: 6 CONCLUSION › Additional Examples from Various Domains]\n(A) Propionic acid, formed during colonic ﬁbre fermentation inhibits liver fatty acid synthesis\n(B) Butyric acid, formed during colonic ﬁbre fermentation stimulates \"silencing\" of the SLC5A8\ntumour suppressor gene\n(C) Butyric acid, formed during colonic ﬁbre fermentation stimulates anti-oxidant defences\nin the colon\n(D) None of these options are correct\nFigure 58: A Nutrition example.",
+    "section_path": "6 CONCLUSION › Additional Examples from Various Domains",
+    "token_estimate": 115,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0103",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 103,
+    "text": "[Section: 6 CONCLUSION › Philosophy Example]\nAccording to Moore’s “ideal utilitarianism,” the right action is the one that brings about the greatest amount of:\n(A) pleasure.\n(B) happiness.\n(C) good.\n(D) virtue.",
+    "section_path": "6 CONCLUSION › Philosophy Example",
+    "token_estimate": 51,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0104",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 104,
+    "text": "[Section: 6 CONCLUSION › Prehistory Example]\nResearchers now believe that the decline of the Maya was caused chieﬂy by:\n(A) a cataclysm of some kind, such as an earthquake, volcano, or tsunami.\n(B) ecological degradation resulting from slash-and-burn farming techniques.\n(C) endless wars between neighboring Mayan city-states.\n(D) practices of interbreeding that led to a steep rise in congenital disorders.",
+    "section_path": "6 CONCLUSION › Prehistory Example",
+    "token_estimate": 93,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0105",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 105,
+    "text": "[Section: 6 CONCLUSION › Professional Accounting Example]\nKrete is an unmarried taxpayer with income exclusively from wages. By December 31, year 1, Krete’s employer has withheld $16,000 in federal income taxes and Krete has made no estimated tax payments. On April 15, year 2, Krete timely ﬁled for an extension request to ﬁle her individual tax return, and paid $300 of additional taxes. Krete’s year 1 tax liability was $16,500 when she timely ﬁled her return on April 30, year 2, and paid the remaining tax liability balance. What amount would be subject to the penalty for underpayment of estimated taxes?\n(A) $0\n(B) $500\n(C) $1,650\n(D) $16,500",
+    "section_path": "6 CONCLUSION › Professional Accounting Example",
+    "token_estimate": 169,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0106",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 106,
+    "text": "[Section: 6 CONCLUSION › Professional Law Example]\nThe night before his bar examination, the examinee’s next-door neighbor was having a party. The music from the neighbor’s home was so loud that the examinee couldn’t fall asleep. The examinee called the neighbor and asked her to please keep the noise down. The neighbor then abruptly hung up. Angered, the examinee went into his closet and got a gun. He went outside and ﬁred a bullet through the neighbor’s living room window. Not intending to shoot anyone, the examinee ﬁred his gun at such an angle that the bullet would hit the ceiling. He merely wanted to cause some damage to the neighbor’s home to relieve his angry rage. The bullet, however, ricocheted off the ceiling and struck a partygoer in the back, killing him. The jurisdiction makes it a misdemeanor to discharge a ﬁrearm in public. The examinee will most likely be found guilty for which of the following crimes in connection to the death of the partygoer?\n(A) Murder.\n(B) Involuntary manslaughter.\n(C) Voluntary manslaughter.",
+    "section_path": "6 CONCLUSION › Professional Law Example",
+    "token_estimate": 232,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0107",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 107,
+    "text": "[Section: 6 CONCLUSION › Professional Law Example]\n(D) Discharge of a ﬁrearm in public.",
+    "section_path": "6 CONCLUSION › Professional Law Example",
+    "token_estimate": 25,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0108",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 108,
+    "text": "[Section: 6 CONCLUSION › Professional Medicine Example]\nA 63-year-old man is brought to the emergency department because of a 4-day history of in-creasingly severe left leg pain and swelling of his left calf. He also has a 1-month history of increasingly severe upper midthoracic back pain. During this time, he has had a 9-kg (20-lb) weight loss despite no change in appetite. He has no history of major medical illness. His only medication is ibuprofen. He is 180 cm (5 ft 11 in) tall and weighs 82 kg (180 lb); BMI is 25 kg/m2 . His vital signs are within normal limits. On examination, lower extremity pulses are palpable bilaterally. The remainder of the physical examination shows no abnormalities. An x-ray of the thoracic spine shows no abnormalities. A CT scan of the abdomen shows a 3-cm mass in the body of the pancreas; there are liver metastases and encasement of the superior mesenteric artery. Ultrasonography of the left lower extremity shows a femoropopliteal venous clot",
+    "section_path": "6 CONCLUSION › Professional Medicine Example",
+    "token_estimate": 240,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0109",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 109,
+    "text": "[Section: 6 CONCLUSION › Professional Medicine Example]\n. Which of the following is the most likely cause of this patient’s symptoms?",
+    "section_path": "6 CONCLUSION › Professional Medicine Example",
+    "token_estimate": 28,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0110",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 110,
+    "text": "[Section: 6 CONCLUSION › Professional Medicine Example]\n(A) Carcinoid syndrome\n(B) Hypercoagulability from advanced malignancy\n(C) Multiple endocrine neoplasia\n(D) Splenic artery aneurysm and embolic disease of the left lower extremity",
+    "section_path": "6 CONCLUSION › Professional Medicine Example",
+    "token_estimate": 60,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0111",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 111,
+    "text": "[Section: 6 CONCLUSION › Professional Psychology Example]\nThe technique that is most likely to produce an immediate improvement in the behavior of a child who hits others and rips up schoolbooks is\n(A) a combination of reinforcement for appropriate behavior and mild punishment for in-appropriate behavior\n(B) differential positive reinforcement\n(C) loss of privileges for misbehaving\n(D) shaping",
+    "section_path": "6 CONCLUSION › Professional Psychology Example",
+    "token_estimate": 77,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0112",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 112,
+    "text": "[Section: 6 CONCLUSION › Public Relations Example]\nYou work for a utility company that is building a biomass plant in the community. Your employer asks you to give a series of community talks about the plant and future operations. You visit the plant several hours before you are due to give a speech that has been prepared by your immediate supervisor. During the tour of the plant, you discover several claims in the speech are not true. What do you do?\n(A) Write and deliver a new speech that you know is entirely correct.\n(B) Cancel all speeches until you and your supervisor can get the information straight.\n(C) Deliver the speech as prepared and discuss the inaccuracies with your supervisor afterward.\n(D) Address the inaccuracies with your supervisor immediately and make the necessary corrections before giving the speech.",
+    "section_path": "6 CONCLUSION › Public Relations Example",
+    "token_estimate": 160,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0113",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 113,
+    "text": "[Section: 6 CONCLUSION › Chemical Weapons Convention Limitations]\nThe Chemical Weapons Convention (CWC) prohibited the possession or deployment of chemical weapons; however it failed to implement stipulations that would require signatories to declare their existing stocks of chemical weapons, to identify facilities that were once involved in chemical production, or to announce when their existing stocks would be destroyed.",
+    "section_path": "6 CONCLUSION › Chemical Weapons Convention Limitations",
+    "token_estimate": 74,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0114",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 114,
+    "text": "[Section: 6 CONCLUSION › CWC Enforcement Challenges]\nThe CWC made some important developments regarding the use and possession of chemical weapons and the destruction of existing stockpiles. However, the treaty failed to establish an independent body empowered with the capacity to check treaty compliance. Lack of supra-state authority has undermined the ability to enforce those developments. Given the anarchical nature of international society it may be in the national security interest to retain stocks.",
+    "section_path": "6 CONCLUSION › CWC Enforcement Challenges",
+    "token_estimate": 90,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0115",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 115,
+    "text": "[Section: 6 CONCLUSION › Strategic Impact of Chemical Weapons]\nChemical weapons continue to exert a determining influence on international society. As early as the 1970s military strategists were convinced of the deterrence effects chemical weapons could have, comparable to the second strike survival logic of nuclear deterrence. The preferences of strategists resulted in continued manufacture and stockpiling of weapons creating an international crisis of stability.",
+    "section_path": "6 CONCLUSION › Strategic Impact of Chemical Weapons",
+    "token_estimate": 84,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0116",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 116,
+    "text": "[Section: 6 CONCLUSION › Current Status and Concerns Regarding Chemical Weapons]\nWhile the CWC has been ratified by the majority of international society, some nations with a large chemical capability at their disposal have yet to enter into the treaty. However, to some analysts the destructive military potential would be limited, having a moderate effect on a well-equipped army in conventional warfare. Chemical arsenal essentially falls under the category of the \"poor mans\" weaponry, being simplistic and inexpensive whilst having limited military utility. However, the concern remains of the prospective impact a terrorist chemical attack could have on civilian populations.",
+    "section_path": "6 CONCLUSION › Current Status and Concerns Regarding Chemical Weapons",
+    "token_estimate": 120,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0117",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 117,
+    "text": "[Section: Abstract]\nNDERSTANDING\nDan Hendrycks\nUC Berkeley\nCollin Burns\nColumbia University\nSteven Basart\nUChicago\nAndy Zou\nUC Berkeley\nMantas Mazeika\nUIUC\nDawn Song\nUC Berkeley\nJacob Steinhardt\nUC Berkeley\nABSTRACT\nWe propose a new test to measure a text model’s multitask accuracy. The test\ncovers 57 tasks including elementary mathematics, US history, computer science,\nlaw, and more. To attain high accuracy on this test, models must possess extensive\nworld knowledge and problem solving ability. We ﬁnd that while most recent\nmodels have near random-chance accuracy, the very largest GPT-3 model improves\nover random chance by almost 20 percentage points on average. However, on every\none of the 57 tasks, the best models still need substantial improvements before\nthey can reach expert-level accuracy. Models also have lopsided performance\nand frequently do not know when they are wrong. Worse, they still have near-\nrandom accuracy on some socially important subjects such as morality and law.",
+    "section_path": "Abstract",
+    "token_estimate": 226,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2009.03300::c0118",
+    "doc_id": "arxiv:2009.03300",
+    "ordinal": 118,
+    "text": "[Section: Discussion]\nr distribution shift\n(Ovadia et al., 2019). We evaluate the calibration of GPT-3 by testing how well its average conﬁdence\nestimates its actual accuracy for each subject. We show the results in Figure 8, which demonstrates\nthat GPT-3 is uncalibrated. In fact, its conﬁdence is only weakly related to its actual accuracy in\nthe zero-shot setting, with the difference between its accuracy and conﬁdence reaching up to 24%\nfor some subjects. Another calibration measure is the Root Mean Squared (RMS) calibration error\n(Hendrycks et al., 2019a; Kumar et al., 2019). Many tasks have miscalibrated predictions, such as\nElementary Mathematics which has a zero-shot RMS calibration error of 19.4%. Models are only\nsomewhat more calibrated in the few-shot setting, as shown in Appendix A. These results suggest\nthat model calibration has wide room for improvement.\n5 DISCUSSION\nMultimodal Understanding. While text is capable of conveying an enormous number of concepts\nabout the world,",
+    "section_path": "Discussion",
+    "token_estimate": 241,
+    "title": "Measuring Massive Multitask Language Understanding",
+    "topics": [
+      "eval",
+      "llm"
+    ],
+    "paper_type": "eval",
+    "published_date": "2020-09-07T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

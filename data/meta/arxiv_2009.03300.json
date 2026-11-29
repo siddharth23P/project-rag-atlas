@@ -1,0 +1,31 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2009.03300",
+  "title": "Measuring Massive Multitask Language Understanding",
+  "authors": [
+    "Dan Hendrycks",
+    "Collin Burns",
+    "Steven Basart",
+    "Andy Zou",
+    "Mantas Mazeika",
+    "Dawn Song",
+    "Jacob Steinhardt"
+  ],
+  "published_date": "2020-09-07",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2009.03300v3",
+  "abstract": "We propose a new test to measure a text model's multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We find that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy. Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near-random accuracy on some socially important subjects such as morality and law. By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks and to identify important shortcomings.",
+  "topics": [
+    "eval",
+    "llm"
+  ],
+  "paper_type": "eval",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 27,
+  "pdf_sha256": "d3a7b0f8589f5365ebfd34a3876a9a8b3fde83e0adb9ed19ccf8f0034bb48fc1",
+  "ingested_at": "2026-11-29T02:37:49.022365Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

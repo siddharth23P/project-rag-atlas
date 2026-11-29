@@ -103,6 +103,7 @@ data/meta/**
 !data/meta/arxiv_2310.03714.json
 !data/meta/arxiv_2305.18290.json
 !data/meta/arxiv_2211.09110.json
+!data/meta/arxiv_2009.03300.json
 !data/meta/url_pydantic-docs.json
 !data/meta/url_langgraph.json
 !data/meta/url_langchain-python-docs.json
@@ -154,6 +155,7 @@ data/eval/**
 !data/eval/arxiv_2310.03714.json
 !data/eval/arxiv_2305.18290.json
 !data/eval/arxiv_2211.09110.json
+!data/eval/arxiv_2009.03300.json
 !data/eval/url_pydantic-docs.json
 !data/eval/url_langgraph.json
 !data/eval/url_langchain-python-docs.json
@@ -312,6 +314,9 @@ data/runs/**
 # Wave E Batch 4A HELM formal @k
 !data/runs/helm_agentic_formal/
 !data/runs/helm_agentic_formal/**
+!data/runs/mmlu_agentic_formal/
+!data/runs/mmlu_agentic_formal/**
+!data/raw/arxiv_2009.03300.pdf
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

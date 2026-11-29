@@ -1,0 +1,402 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2009.03300",
+  "title": "Measuring Massive Multitask Language Understanding",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "mmlu_q01",
+      "doc_id": "arxiv:2009.03300",
+      "question": "What does the MMLU paper propose as its new test?",
+      "answer_reference": "A test measuring a text model’s multitask accuracy across 57 tasks (e.g., elementary math, US history, CS, law), requiring world knowledge and problem solving.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose a new test to measure a text model’s multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We ﬁnd that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0000"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q02",
+      "doc_id": "arxiv:2009.03300",
+      "question": "How does the largest GPT-3 model compare to random chance on the proposed test?",
+      "answer_reference": "It improves over random chance by almost 20 percentage points on average, yet still needs substantial improvement to reach expert-level accuracy on every task.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose a new test to measure a text model’s multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We ﬁnd that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0000"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0000"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q03",
+      "doc_id": "arxiv:2009.03300",
+      "question": "What failure modes does the abstract highlight beyond average accuracy?",
+      "answer_reference": "Lopsided performance, models often not knowing when they are wrong, and near-random accuracy on socially important subjects such as morality and law.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near- random accuracy on some socially important subjects such as morality and law.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0117"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0117"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q04",
+      "doc_id": "arxiv:2009.03300",
+      "question": "How is the benchmark designed to evaluate pretrained knowledge?",
+      "answer_reference": "It assesses models across diverse human-learned subjects in zero-shot and few-shot settings, making evaluation more challenging and more similar to how humans are evaluated.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "we introduce a new benchmark for assessing models across a diverse set of subjects that humans learn. We design the benchmark to measure knowledge acquired during pretraining by evaluating models exclusively in zero-shot and few-shot settings. This makes the benchmark more challenging and more similar to how we evaluate humans. The benchmark covers 57 subjects across STEM, the humanities, the social sciences, and more. It ranges in difﬁculty from an elementary level to an advanced professional level, and it tests both world knowledge and problem solving ability.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0004"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "zero-shot and few-shot settings. This makes the benchmark more challenging and more similar to how we evaluate humans.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0004"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q05",
+      "doc_id": "arxiv:2009.03300",
+      "question": "Across which broad subject areas does the benchmark span, and what difficulty range?",
+      "answer_reference": "57 subjects across STEM, humanities, social sciences, and more, from elementary to advanced professional level, testing world knowledge and problem solving.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "57 subjects across STEM, the humanities, the social sciences, and more. It ranges in difﬁculty from an elementary level to an advanced professional level, and it tests both world knowledge and problem solving ability.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0004"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q06",
+      "doc_id": "arxiv:2009.03300",
+      "question": "What chance and GPT-3 accuracies are reported for the 175B model?",
+      "answer_reference": "Random chance is 25% accuracy; the 175B GPT-3 model reaches 43.9% accuracy.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "25% accuracy, but the 175 billion parameter GPT-3 model reaches a much higher 43.9% accuracy (see Figure 1b).",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0005"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q07",
+      "doc_id": "arxiv:2009.03300",
+      "question": "How many tasks are in the dataset and what format are the questions?",
+      "answer_reference": "57 total multiple-choice tasks spanning humanities, social sciences, hard sciences, and other areas.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "The Multitask Test",
+          "quote": "multiple-choice questions from various branches of knowledge. The test spans subjects in the humanities, social sciences, hard sciences, and other areas that are important for some people to learn. There are 57 tasks in total, which is also the number of Atari games (Bellemare et al., 2013), all of which are listed in Appendix B.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q08",
+      "doc_id": "arxiv:2009.03300",
+      "question": "How were the dataset questions collected?",
+      "answer_reference": "Manually collected by graduate and undergraduate students from freely available online sources (e.g., GRE/USMLE practice, undergraduate courses, Oxford University Press).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "The Multitask Test",
+          "quote": "The questions in the dataset were manually collected by graduate and undergraduate students from freely available sources online. These include practice questions for tests such as the Graduate Record Examination and the United States Medical Licensing Examination.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0011"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q09",
+      "doc_id": "arxiv:2009.03300",
+      "question": "What is the OTHER subject category for?",
+      "answer_reference": "Subjects that do not neatly fit STEM/humanities/social sciences or lack thousands of free questions, including Professional Medicine.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "OTHER",
+          "quote": "There is a long tail of subjects that either do not neatly ﬁt into any of the three preceding categories or for which there are not thousands of freely available questions. We put these subjects into Other. This section includes the Professional Medicine task, which has difﬁcult questions that require humans many years of study to master. An example is depicted in Figure 5.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0021"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q10",
+      "doc_id": "arxiv:2009.03300",
+      "question": "What does Table 1 report?",
+      "answer_reference": "Average weighted accuracy for each model on all four broad disciplines (percentage values).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Results",
+          "quote": "Table 1: Average weighted accuracy for each model on all four broad disciplines. All values are percentages.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0024"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q11",
+      "doc_id": "arxiv:2009.03300",
+      "question": "How does GPT-3’s knowledge acquisition differ from humans according to the paper?",
+      "answer_reference": "GPT-3 acquires knowledge quite unlike humans—for example learning topics in a pedagogically unusual order.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Results",
+          "quote": "Our test also shows that GPT-3 acquires knowledge quite unlike humans. For example, GPT-3 learns about topics in a pedagogically unusual order.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q12",
+      "doc_id": "arxiv:2009.03300",
+      "question": "How do the authors assess GPT-3 calibration?",
+      "answer_reference": "By testing how well its average confidence estimates its actual accuracy for each subject.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Results",
+          "quote": "calibration of GPT-3 by testing how well its average conﬁdence estimates its actual accuracy for each subject.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0031"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0031"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q13",
+      "doc_id": "arxiv:2009.03300",
+      "question": "What multimodal limitation do the authors discuss?",
+      "answer_reference": "While text conveys many concepts, many important concepts are mainly conveyed through other modalities.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Discussion",
+          "quote": "DISCUSSION Multimodal Understanding. While text is capable of conveying an enormous number of concepts about the world,",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0118"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0118"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q14",
+      "doc_id": "arxiv:2009.03300",
+      "question": "What limitation do the authors state about large-scale Transformers?",
+      "answer_reference": "They have wide room for improvement and are notably poor at some modeling aspects (limitations section).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Discussion",
+          "quote": "Limitations. We ﬁnd that current large-scale Transformers have wide room for improvement.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0037"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0037"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "mmlu_q15_mh",
+      "doc_id": "arxiv:2009.03300",
+      "question": "Across abstract and conclusion, what is the purpose of covering many subjects at varying difficulty?",
+      "answer_reference": "The test measures how well models learn/apply pretrained knowledge and, by covering 57 subjects at varying difficulty, comprehensively evaluates academic/professional understanding to identify shortcomings.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We propose a new test to measure a text model’s multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We ﬁnd that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0000"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Conclusion",
+          "quote": "CONCLUSION We introduced a new test that measures how well text models can learn and apply knowledge encountered during pretraining.",
+          "chunk_ids": [
+            "arxiv:2009.03300::c0040"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2009.03300::c0000",
+        "arxiv:2009.03300::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:40:00Z",
+      "notes": null
+    }
+  ]
+}
