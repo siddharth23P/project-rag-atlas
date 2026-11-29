@@ -1,0 +1,22 @@
+{
+  "doc_id": "url:pacelc-abadi",
+  "arxiv_id": null,
+  "pdf_url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
+  "pdf_path": "/agent/repos/project-rag-atlas/data/raw/url_pacelc-abadi.pdf",
+  "pdf_sha256": "ecc847f31d99f2bc63297b6b4f7f7f97dedd75f048242e831acebc4e2d2b017c",
+  "byte_size": 804945,
+  "fetched_at": "2026-11-29T03:18:26.995976Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=6",
+    "no_crawl",
+    "usenix_osdi22"
+  ],
+  "seed_urls": [
+    "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf"
+  ]
+}
