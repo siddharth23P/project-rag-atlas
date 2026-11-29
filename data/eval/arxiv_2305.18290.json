@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2305.18290",
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "dpo_q01",
+      "doc_id": "arxiv:2305.18290",
+      "question": "According to the abstract, why is precise control of large unsupervised LM behavior difficult?",
+      "answer_reference": "Because of the completely unsupervised nature of their training.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q02",
+      "doc_id": "arxiv:2305.18290",
+      "question": "How do existing methods typically gain steerability over unsupervised LMs, according to the abstract?",
+      "answer_reference": "They collect human labels of relative quality of model generations and fine-tune the LM to align with these preferences, often with RLHF.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these prefer- ences, often with reinforcement learning from human feedback (RLHF).",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0133"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0133"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q03",
+      "doc_id": "arxiv:2305.18290",
+      "question": "Why does the abstract describe RLHF as complex and often unstable?",
+      "answer_reference": "It first fits a reward model reflecting human preferences, then fine-tunes the LM with RL to maximize that reward without drifting too far from the original model.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q04",
+      "doc_id": "arxiv:2305.18290",
+      "question": "What new parameterization of the reward model in RLHF does the paper introduce?",
+      "answer_reference": "One that enables extraction of the corresponding optimal policy in closed form, so the RLHF problem can be solved with only a simple classification loss.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we introduce a new parameterization of the reward model in RLHF that enables extraction of the corresponding optimal policy in closed form, allowing us to solve the standard RLHF problem with only a simple classification loss.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0134"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0134"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q05",
+      "doc_id": "arxiv:2305.18290",
+      "question": "What is Direct Preference Optimization (DPO), and what properties does the abstract claim for it?",
+      "answer_reference": "DPO is stable, performant, and computationally lightweight, eliminating sampling from the LM during fine-tuning and significant hyperparameter tuning.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "The resulting algorithm, which we call Direct Prefer- ence Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for sampling from the LM during fine-tuning or performing significant hyperparameter tuning.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0135"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0135"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q06",
+      "doc_id": "arxiv:2305.18290",
+      "question": "On which tasks does the abstract say DPO matches or exceeds PPO-based RLHF?",
+      "answer_reference": "It exceeds PPO-based RLHF on sentiment control of generations, and matches or improves response quality in summarization and single-turn dialogue.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Notably, fine-tuning with DPO exceeds PPO-based RLHF in ability to control sen- timent of generations, and matches or improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0136"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0136"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q07",
+      "doc_id": "arxiv:2305.18290",
+      "question": "According to Figure 1’s caption, what does DPO optimize for while avoiding?",
+      "answer_reference": "It optimizes for human preferences while avoiding reinforcement learning.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "DPO optimizes for human preferences while avoiding reinforcement learning.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0137"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0137"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q08",
+      "doc_id": "arxiv:2305.18290",
+      "question": "How does DPO optimize the policy relative to prior preference-learning pipelines?",
+      "answer_reference": "It directly optimizes for the policy best satisfying preferences with a simple classification objective, fitting an implicit reward model whose optimal policy can be extracted in closed form.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "DPO directly optimizes for the policy best satisfying the preferences with a simple classification objective, fitting an implicit reward model whose corresponding optimal policy can be extracted in closed form.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0137"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0137"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q09",
+      "doc_id": "arxiv:2305.18290",
+      "question": "How does DPO’s approach differ from prior RLHF methods that learn a reward then optimize it via RL?",
+      "answer_reference": "It uses a reward-model parameterization that yields the optimal policy in closed form, without an RL training loop.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Direct Preference Optimization",
+          "quote": "Unlike prior RLHF methods, which learn a reward and then optimize it via RL, our approach leverages a particular choice of reward model parameterization that enables extraction of its optimal policy in closed form, without an RL training loop.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0021"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q10",
+      "doc_id": "arxiv:2305.18290",
+      "question": "What is the key insight behind transforming a reward loss into a policy loss in DPO?",
+      "answer_reference": "An analytical mapping from reward functions to optimal policies lets them transform a loss over rewards into a loss over policies.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Direct Preference Optimization",
+          "quote": "our key insight is to leverage an analytical mapping from reward functions to optimal policies, which enables us to transform a loss function over reward functions into a loss function over policies.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0021"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q11",
+      "doc_id": "arxiv:2305.18290",
+      "question": "What does the change-of-variables approach in DPO avoid while still optimizing under models like Bradley-Terry?",
+      "answer_reference": "It avoids fitting an explicit, standalone reward model.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Direct Preference Optimization",
+          "quote": "This change-of-variables approach avoids fitting an explicit, standalone reward model, while still optimizing under existing models of human preferences, such as the Bradley-Terry model.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0021"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q12",
+      "doc_id": "arxiv:2305.18290",
+      "question": "According to Section 4, what two roles does the policy network play in DPO?",
+      "answer_reference": "It represents both the language model and the (implicit) reward.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Direct Preference Optimization",
+          "quote": "In essence, the policy network represents both the language model and the (implicit) reward.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0021"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q13",
+      "doc_id": "arxiv:2305.18290",
+      "question": "How does the gradient of the DPO loss affect preferred versus dispreferred completions?",
+      "answer_reference": "It increases the likelihood of preferred completions yw and decreases the likelihood of dispreferred completions yl.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4 Direct Preference Optimization",
+          "quote": "Intuitively, the gradient of the loss function LDPO increases the likelihood of the preferred completions yw and decreases the likelihood of dispreferred completions yl.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0027"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0027"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q14",
+      "doc_id": "arxiv:2305.18290",
+      "question": "According to Section 5.1, how does DPO bypass fitting an explicit reward and performing RL?",
+      "answer_reference": "By using a single maximum likelihood objective so the language model is secretly a reward model.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5.1 Your Language Model Is Secretly a Reward Model",
+          "quote": "DPO is able to bypass both fitting an explicit reward and performing RL to learn the policy using a single maximum likelihood objective.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dpo_q15",
+      "doc_id": "arxiv:2305.18290",
+      "question": "How does DPO’s closed-form policy extraction relate to its out-of-distribution CNN/DailyMail summarization results versus PPO?",
+      "answer_reference": "DPO extracts the optimal policy in closed form without an RL loop, and on CNN/DailyMail it continues to outperform the PPO policy by a significant margin.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Direct Preference Optimization",
+          "quote": "Unlike prior RLHF methods, which learn a reward and then optimize it via RL, our approach leverages a particular choice of reward model parameterization that enables extraction of its optimal policy in closed form, without an RL training loop.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0021"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "6.3 Generalization to a new input distribution",
+          "quote": "DPO continues to outperform the PPO policy by a significant margin.",
+          "chunk_ids": [
+            "arxiv:2305.18290::c0051"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2305.18290::c0021",
+        "arxiv:2305.18290::c0051"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}

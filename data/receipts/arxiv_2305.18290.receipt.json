@@ -1,0 +1,17 @@
+{
+  "doc_id": "arxiv:2305.18290",
+  "arxiv_id": "2305.18290",
+  "pdf_url": "https://arxiv.org/pdf/2305.18290v3",
+  "pdf_path": "data/raw/arxiv_2305.18290.pdf",
+  "pdf_sha256": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+  "byte_size": 1299212,
+  "fetched_at": "2026-11-29T03:08:11.161520Z",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [
+    "validated_magic",
+    "size_ok",
+    "pages=27"
+  ],
+  "seed_urls": []
+}
