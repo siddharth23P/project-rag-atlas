@@ -149,6 +149,12 @@ python -m scripts.ingest_oa_pdf --slug paxos-simple
 python -m scripts.validate_eval --doc-id url:paxos-simple
 python -m scripts.index_doc --doc-id url:paxos-simple --from-lock --batch
 python -m scripts.run_eval --doc-id url:paxos-simple --batch
+
+# Constitutional AI (Batch 4C):
+python -m rag.ingest --arxiv-id 2212.08073 --topics llm --paper-type method
+python -m scripts.validate_eval --doc-id arxiv:2212.08073
+python -m scripts.index_doc --doc-id arxiv:2212.08073 --from-lock --batch
+python -m scripts.run_eval --doc-id arxiv:2212.08073 --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.
