@@ -29,6 +29,8 @@ TOPICS: frozenset[str] = frozenset(
         "kubernetes",
         "databases",
         "distributed",
+        # Wave E Batch 6B — RPC / networking
+        "networking",
     }
 )
 
