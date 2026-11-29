@@ -66,11 +66,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 6B — Google SRE Book
         "sre.google",
         "www.sre.google",
-<<<<<<< HEAD
         # Wave E Batch 6B — Apache Kafka docs
         "kafka.apache.org",
         "www.kafka.apache.org",
-=======
         # Wave E Batch 6B — WebSocket RFC + MDN + nginx
         "rfc-editor.org",
         "www.rfc-editor.org",
@@ -78,7 +76,6 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "www.developer.mozilla.org",
         "nginx.org",
         "www.nginx.org",
->>>>>>> 2a1f16e (feat(wave-e): ingest WebSocket RFC+MDN+nginx url:websocket-docs (Batch 6B))
     }
 )
 
@@ -133,14 +130,12 @@ def host_allowed(url: str) -> bool:
     if host.endswith(".postgresql.org"):
         return True
     if host.endswith(".grpc.io"):
-    if host.endswith(".rfc-editor.org"):
-        return True
-    if host.endswith(".mozilla.org"):
-    if host.endswith(".nginx.org"):
         return True
     if host.endswith(".sre.google") or host == "sre.google":
         return True
     if host == "kafka.apache.org" or host.endswith(".kafka.apache.org"):
+        return True
+    if host.endswith(".rfc-editor.org"):
         return True
     return False
 
@@ -181,13 +176,11 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".postgresql.org"):
         return True
     if host.endswith(".grpc.io"):
-    if host.endswith(".rfc-editor.org"):
-        return True
-    if host.endswith(".mozilla.org"):
-    if host.endswith(".nginx.org"):
         return True
     if host.endswith(".sre.google") or host == "sre.google":
         return True
     if host == "kafka.apache.org" or host.endswith(".kafka.apache.org"):
+        return True
+    if host.endswith(".rfc-editor.org"):
         return True
     return False

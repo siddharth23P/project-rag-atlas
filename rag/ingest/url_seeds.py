@@ -940,21 +940,6 @@ GRPC_DOCS = UrlSeedSpec(
         "https://grpc.io/docs/guides/auth/",
         "https://grpc.io/docs/guides/cancellation/",
         "https://grpc.io/docs/guides/keepalive/",
-
-# Primary: https://www.rfc-editor.org/rfc/rfc6455.html
-# Wave E Batch 6B — RFC 6455 + MDN WebSocket API + nginx proxy; no crawl.
-WEBSOCKET_DOCS = UrlSeedSpec(
-    slug="websocket-docs",
-    title="WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
-    source_url="https://www.rfc-editor.org/rfc/rfc6455.html",
-        "https://www.rfc-editor.org/rfc/rfc6455.html",
-        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
-        "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
-        "https://nginx.org/en/docs/http/websocket.html",
-        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
-        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications",
-        "https://developer.mozilla.org/en-US/docs/Web/API/CloseEvent",
-        "https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent",
     ),
     topics=("networking",),
     paper_type=PaperType.systems,
@@ -964,61 +949,6 @@ WEBSOCKET_DOCS = UrlSeedSpec(
         "error handling, authentication, cancellation, and keepalive."
     ),
     authors=("gRPC Authors", "CNCF"),
-        "WebSocket protocol RFC 6455, MDN WebSockets API and WebSocket "
-        "interface, writing WebSocket servers and clients, CloseEvent and "
-        "MessageEvent, plus nginx HTTP WebSocket proxying."
-    authors=("IETF", "MDN Web Docs", "nginx"),
-)
-
-URL_SEEDS: dict[str, UrlSeedSpec] = {
-PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
-    LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
-    LANGCHAIN_PYTHON_DOCS.slug: LANGCHAIN_PYTHON_DOCS,
-    RAGAS_DOCS.slug: RAGAS_DOCS,
-    OPENAI_API_DOCS.slug: OPENAI_API_DOCS,
-    QDRANT_DOCS.slug: QDRANT_DOCS,
-    FASTAPI_DOCS.slug: FASTAPI_DOCS,
-    HF_TRANSFORMERS_DOCS.slug: HF_TRANSFORMERS_DOCS,
-    VLLM_DOCS.slug: VLLM_DOCS,
-    HTTPX_TENACITY_DOCS.slug: HTTPX_TENACITY_DOCS,
-    LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
-    PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
-    DOCKER_DOCS.slug: DOCKER_DOCS,
-    REDIS_DOCS.slug: REDIS_DOCS,
-    KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
-    POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
-    GRPC_DOCS.slug: GRPC_DOCS,
-<<<<<<< HEAD
-    SRE_BOOK.slug: SRE_BOOK,
-=======
-    WEBSOCKET_DOCS.slug: WEBSOCKET_DOCS,
-}
-
->>>>>>> 2a1f16e (feat(wave-e): ingest WebSocket RFC+MDN+nginx url:websocket-docs (Batch 6B))
-SRE_BOOK = UrlSeedSpec(
-    slug="sre-book",
-    title="Google SRE Book (selected chapters)",
-    source_url="https://sre.google/sre-book/table-of-contents/",
-    seed_urls=(
-        "https://sre.google/sre-book/introduction/",
-        "https://sre.google/sre-book/embracing-risk/",
-        "https://sre.google/sre-book/service-level-objectives/",
-        "https://sre.google/sre-book/eliminating-toil/",
-        "https://sre.google/sre-book/monitoring-distributed-systems/",
-        "https://sre.google/sre-book/practical-alerting/",
-        "https://sre.google/sre-book/postmortem-culture/",
-        "https://sre.google/sre-book/managing-incidents/",
-        "https://sre.google/sre-book/emergency-response/",
-    ),
-    topics=("systems",),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Selected free chapters from Site Reliability Engineering (O'Reilly / Google): "
-        "introduction, embracing risk, SLOs, eliminating toil, monitoring distributed "
-        "systems, practical alerting, postmortem culture, managing incidents, and "
-        "emergency response."
-    ),
-    authors=("Betsy Beyer", "Chris Jones", "Jennifer Petoff", "Niall Richard Murphy", "Google SRE"),
 )
 
 KAFKA_DOCS = UrlSeedSpec(
@@ -1046,6 +976,56 @@ KAFKA_DOCS = UrlSeedSpec(
         "topic configuration."
     ),
     authors=("Apache Software Foundation", "Apache Kafka"),
+)
+
+SRE_BOOK = UrlSeedSpec(
+    slug="sre-book",
+    title="Google SRE Book (selected chapters)",
+    source_url="https://sre.google/sre-book/table-of-contents/",
+    seed_urls=(
+        "https://sre.google/sre-book/introduction/",
+        "https://sre.google/sre-book/embracing-risk/",
+        "https://sre.google/sre-book/service-level-objectives/",
+        "https://sre.google/sre-book/eliminating-toil/",
+        "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "https://sre.google/sre-book/practical-alerting/",
+        "https://sre.google/sre-book/postmortem-culture/",
+        "https://sre.google/sre-book/managing-incidents/",
+        "https://sre.google/sre-book/emergency-response/",
+    ),
+    topics=("systems",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Selected free chapters from Site Reliability Engineering (O'Reilly / Google): "
+        "introduction, embracing risk, SLOs, eliminating toil, monitoring distributed "
+        "systems, practical alerting, postmortem culture, managing incidents, and "
+        "emergency response."
+    ),
+    authors=("Betsy Beyer", "Chris Jones", "Jennifer Petoff", "Niall Richard Murphy", "Google SRE"),
+)
+
+WEBSOCKET_DOCS = UrlSeedSpec(
+    slug="websocket-docs",
+    title="WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+    source_url="https://www.rfc-editor.org/rfc/rfc6455.html",
+    seed_urls=(
+        "https://www.rfc-editor.org/rfc/rfc6455.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+        "https://nginx.org/en/docs/http/websocket.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications",
+        "https://developer.mozilla.org/en-US/docs/Web/API/CloseEvent",
+        "https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent",
+    ),
+    topics=("networking",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "WebSocket protocol RFC 6455, MDN WebSockets API and WebSocket "
+        "interface, writing WebSocket servers and clients, CloseEvent and "
+        "MessageEvent, plus nginx HTTP WebSocket proxying."
+    ),
+    authors=("IETF", "MDN Web Docs", "nginx"),
 )
 
 
@@ -1083,6 +1063,7 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
     POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
     GRPC_DOCS.slug: GRPC_DOCS,
-    SRE_BOOK.slug: SRE_BOOK,
     KAFKA_DOCS.slug: KAFKA_DOCS,
+    SRE_BOOK.slug: SRE_BOOK,
+    WEBSOCKET_DOCS.slug: WEBSOCKET_DOCS,
 }
