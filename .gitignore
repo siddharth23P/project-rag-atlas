@@ -285,7 +285,9 @@ data/runs/**
 !data/runs/medusa_agentic_formal/**
 # Wave E vLLM/PagedAttention paper formal @k (distinct from url:vllm-docs)
 !data/runs/pagedattention_agentic_formal/
-!data/runs/pagedattention_agentic_formal/**
+!data/runs/llm_survey_agentic_formal/
+!data/runs/pagedattention_agentic_formal/
+!data/runs/llm_survey_agentic_formal/**
 # Wave E ZeRO formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/zero_agentic_formal/
 !data/runs/zero_agentic_formal/**

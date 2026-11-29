@@ -110,6 +110,7 @@ python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.validate_eval --doc-id url:redis-docs
 python -m scripts.validate_eval --doc-id arxiv:2302.13971
 python -m scripts.validate_eval --doc-id url:postgresql-docs
+python -m scripts.validate_eval --doc-id arxiv:2303.18223
 python -m scripts.validate_eval --doc-id url:paxos-simple
 ```
 
