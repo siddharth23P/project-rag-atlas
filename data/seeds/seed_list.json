@@ -1,7 +1,6 @@
 {
   "schema_version": "v1",
-  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done.",
-
+  "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -184,6 +183,14 @@
       "arxiv_id": "2212.08073",
       "title": "Constitutional AI: Harmlessness from AI Feedback",
       "bucket": "alignment",
+      "priority": 23,
+      "status": "done"
+    },
+    {
+      "doc_id": "arxiv:2310.16944",
+      "arxiv_id": "2310.16944",
+      "title": "Zephyr: Direct Distillation of LM Alignment",
+      "bucket": "alignment_instruct",
       "priority": 23,
       "status": "done"
     }
