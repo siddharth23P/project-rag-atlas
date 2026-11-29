@@ -43,6 +43,7 @@ data/raw/**
 !data/raw/arxiv_2307.02483.pdf
 
 !data/raw/arxiv_2309.06180.pdf
+!data/raw/arxiv_2306.00978.pdf
 !data/raw/arxiv_1910.02054.pdf
 !data/raw/arxiv_2203.15556.pdf
 !data/raw/arxiv_2001.08361.pdf
@@ -99,6 +100,7 @@ data/meta/**
 !data/meta/arxiv_2307.02483.json
 
 !data/meta/arxiv_2309.06180.json
+!data/meta/arxiv_2306.00978.json
 !data/meta/arxiv_1910.02054.json
 !data/meta/arxiv_2203.15556.json
 !data/meta/arxiv_2001.08361.json
@@ -154,6 +156,7 @@ data/eval/**
 !data/eval/arxiv_2307.02483.json
 
 !data/eval/arxiv_2309.06180.json
+!data/eval/arxiv_2306.00978.json
 !data/eval/arxiv_1910.02054.json
 !data/eval/arxiv_2203.15556.json
 !data/eval/arxiv_2001.08361.json
@@ -289,6 +292,9 @@ data/runs/**
 # Wave E vLLM/PagedAttention paper formal @k (distinct from url:vllm-docs)
 !data/runs/pagedattention_agentic_formal/
 !data/runs/pagedattention_agentic_formal/**
+# Wave E AWQ formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/awq_agentic_formal/
+!data/runs/awq_agentic_formal/**
 !data/runs/llm_survey_agentic_formal/
 !data/runs/llm_survey_agentic_formal/**
 # Wave E ZeRO formal @k run (stable alias; timestamped dirs stay ignored)

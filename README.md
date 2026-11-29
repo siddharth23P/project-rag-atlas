@@ -170,6 +170,12 @@ python -m rag.ingest --arxiv-id 2310.03714 --topics llm,agents --paper-type meth
 python -m scripts.validate_eval --doc-id arxiv:2310.03714
 python -m scripts.index_doc --doc-id arxiv:2310.03714 --from-lock --batch
 python -m scripts.run_eval --doc-id arxiv:2310.03714 --batch
+
+# AWQ (Wave E Batch 7C):
+python -m rag.ingest --arxiv-id 2306.00978 --topics llm,quantization,transformers --paper-type method
+python -m scripts.validate_eval --doc-id arxiv:2306.00978
+python -m scripts.index_doc --doc-id arxiv:2306.00978 --from-lock --batch
+python -m scripts.run_eval --doc-id arxiv:2306.00978 --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.
