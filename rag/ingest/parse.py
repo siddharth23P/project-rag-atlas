@@ -24,6 +24,12 @@ _MKDOCS_ARTICLE_RE = re.compile(
     r'<article[^>]*class="[^"]*md-content__inner[^"]*"[^>]*>([\s\S]*?)</article>',
     re.I,
 )
+# PostgreSQL docs (www.postgresql.org/docs): DocBook body, not site chrome.
+# Match to the pgContentWrap HTML comment (nested </div> would break non-greedy).
+_PG_CONTENT_RE = re.compile(
+    r'<div[^>]*id="docContent"[^>]*>([\s\S]*?)<!--\s*pgContentWrap\s*-->',
+    re.I,
+)
 _MAIN_RE = re.compile(r"<main[^>]*>([\s\S]*?)</main>", re.I)
 _ARTICLE_RE = re.compile(r"<article[^>]*>([\s\S]*?)</article>", re.I)
 
@@ -62,12 +68,16 @@ def html_to_text(html: str) -> str:
         if mk:
             body = mk.group(1)
         else:
-            main_match = _MAIN_RE.search(html)
-            if main_match:
-                body = main_match.group(1)
+            pg = _PG_CONTENT_RE.search(html)
+            if pg:
+                body = pg.group(1)
             else:
-                art = _ARTICLE_RE.search(html)
-                body = art.group(1) if art else html
+                main_match = _MAIN_RE.search(html)
+                if main_match:
+                    body = main_match.group(1)
+                else:
+                    art = _ARTICLE_RE.search(html)
+                    body = art.group(1) if art else html
 
     body = _SCRIPT_RE.sub("", body)
     body = _STYLE_RE.sub("", body)

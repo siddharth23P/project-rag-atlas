@@ -55,6 +55,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 6A — Kubernetes Concepts
         "kubernetes.io",
         "www.kubernetes.io",
+        # Wave E Batch 6A — PostgreSQL docs
+        "www.postgresql.org",
+        "postgresql.org",
     }
 )
 
@@ -104,6 +107,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".kubernetes.io"):
         return True
+    if host.endswith(".postgresql.org"):
+        return True
     return False
 
 
@@ -139,5 +144,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".redis.io"):
         return True
     if host.endswith(".kubernetes.io"):
+        return True
+    if host.endswith(".postgresql.org"):
         return True
     return False

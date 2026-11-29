@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:postgresql-docs",
+  "title": "PostgreSQL Documentation (current)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "pg_q01",
+      "doc_id": "url:postgresql-docs",
+      "question": "What is the essential point of a database transaction according to the PostgreSQL tutorial?",
+      "answer_reference": "It bundles multiple steps into a single all-or-nothing operation; intermediate states are invisible to concurrent transactions, and on error none of the steps affect the database.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "3.4. Transactions",
+          "quote": "The essential point of a transaction is that it bundles multiple steps into a single, all-or-nothing operation. The intermediate states between the steps are not visible to other concurrent transactions, and if an error occurs that prevents the transaction from completing, then none of the steps affect the database at all.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0009"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q02",
+      "doc_id": "url:postgresql-docs",
+      "question": "How many transaction isolation levels does the SQL standard define, and which is the most strict?",
+      "answer_reference": "Four levels; Serializable is the most strict.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "13.2. Transaction Isolation",
+          "quote": "The SQL standard defines four levels of transaction isolation. The most strict is Serializable, which is defined by the standard in a paragraph which says that any concurrent execution of a set of Serializable transactions is guaranteed to produce the same effect as running them one at a time in some order.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0025"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0025"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q03",
+      "doc_id": "url:postgresql-docs",
+      "question": "What is a dirty read?",
+      "answer_reference": "A transaction reads data written by a concurrent uncommitted transaction.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "13.2. Transaction Isolation",
+          "quote": "dirty read \n \n A transaction reads data written by a concurrent uncommitted transaction.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0026"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0026"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q04",
+      "doc_id": "url:postgresql-docs",
+      "question": "What is PostgreSQL’s default transaction isolation level, and what does a plain SELECT see under it?",
+      "answer_reference": "Read Committed; SELECT sees only data committed before the query began.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "13.2.1. Read Committed Isolation Level",
+          "quote": "Read Committed is the default isolation level in PostgreSQL. When a transaction uses this isolation level, a SELECT query (without a FOR UPDATE/SHARE clause) sees only data committed before the query began; it never sees either uncommitted data or changes committed by concurrent transactions during the query's execution.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q05",
+      "doc_id": "url:postgresql-docs",
+      "question": "What are the goals of PostgreSQL concurrency control when multiple sessions access the same data?",
+      "answer_reference": "Allow efficient access for all sessions while maintaining strict data integrity.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Chapter 13. Concurrency Control",
+          "quote": "This chapter describes the behavior of the PostgreSQL database system when two or more sessions try to access the same data at the same time. The goals in that situation are to allow efficient access for all sessions while maintaining strict data integrity.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0065"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0065"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q06",
+      "doc_id": "url:postgresql-docs",
+      "question": "How does PostgreSQL resolve a deadlock between transactions?",
+      "answer_reference": "It automatically detects deadlocks and aborts one of the transactions so the others can complete.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "13.3.4. Deadlocks",
+          "quote": "PostgreSQL automatically detects deadlock situations and resolves them by aborting one of the transactions involved, allowing the other(s) to complete. (Exactly which transaction will be aborted is difficult to predict and should not be relied upon.)",
+          "chunk_ids": [
+            "url:postgresql-docs::c0093"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0093"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q07",
+      "doc_id": "url:postgresql-docs",
+      "question": "Why are indexes used, and what tradeoff do they introduce?",
+      "answer_reference": "They let the server find rows faster, but add overhead to the database system as a whole.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Chapter 11. Indexes",
+          "quote": "Indexes are a common way to enhance database performance. An index allows the database server to find and retrieve specific rows much faster than it could do without an index. But indexes also add overhead to the database system as a whole, so they should be used sensibly.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0106"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0106"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q08",
+      "doc_id": "url:postgresql-docs",
+      "question": "Which index type does CREATE INDEX create by default in PostgreSQL?",
+      "answer_reference": "B-tree indexes.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "11.2. Index Types",
+          "quote": "By default, the CREATE INDEX command creates B-tree indexes, which fit the most common situations. The other index types are selected by writing the keyword USING followed by the index type name.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0110"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0110"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q09",
+      "doc_id": "url:postgresql-docs",
+      "question": "What index types does PostgreSQL provide besides B-tree?",
+      "answer_reference": "Hash, GiST, SP-GiST, GIN, BRIN, and the extension bloom.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "11.2. Index Types",
+          "quote": "PostgreSQL provides several index types: B-tree, Hash, GiST, SP-GiST, GIN, BRIN, and the extension bloom. Each index type uses a different algorithm that is best suited to different types of indexable clauses.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0110"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0110"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q10",
+      "doc_id": "url:postgresql-docs",
+      "question": "Why is choosing the right query plan critical according to the EXPLAIN docs?",
+      "answer_reference": "PostgreSQL devises a plan for each query; matching plan structure to data properties is absolutely critical for good performance.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "14.1. Using EXPLAIN",
+          "quote": "PostgreSQL devises a query plan for each query it receives. Choosing the right plan to match the query structure and the properties of the data is absolutely critical for good performance, so the system includes a complex planner that tries to choose good plans.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0125"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0125"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q11",
+      "doc_id": "url:postgresql-docs",
+      "question": "What does EXPLAIN ANALYZE do beyond plain EXPLAIN?",
+      "answer_reference": "It actually executes the query and shows true row counts and run times per plan node alongside planner estimates.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "14.1.2. EXPLAIN ANALYZE",
+          "quote": "It is possible to check the accuracy of the planner's estimates by using EXPLAIN's ANALYZE option. With this option, EXPLAIN actually executes the query, and then displays the true row counts and true run time accumulated within each plan node, along with the same estimates that a plain EXPLAIN shows.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0159"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0159"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q12",
+      "doc_id": "url:postgresql-docs",
+      "question": "What is the central concept of Write-Ahead Logging (WAL)?",
+      "answer_reference": "Changes to data files must be written only after WAL records describing those changes have been flushed to permanent storage.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "28.3. Write-Ahead Logging (WAL)",
+          "quote": "Briefly, WAL's central concept is that changes to data files (where tables and indexes reside) must be written only after those changes have been logged, that is, after WAL records describing the changes have been flushed to permanent storage.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0198"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0198"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q13",
+      "doc_id": "url:postgresql-docs",
+      "question": "What does Write-Ahead Logging ensure according to the docs?",
+      "answer_reference": "Data integrity.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "28.3. Write-Ahead Logging (WAL)",
+          "quote": "Write-Ahead Logging (WAL) is a standard method for ensuring data integrity.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0196"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0196"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q14",
+      "doc_id": "url:postgresql-docs",
+      "question": "How do you wrap SQL commands into an explicit transaction in PostgreSQL?",
+      "answer_reference": "Surround them with BEGIN and COMMIT.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "3.4. Transactions",
+          "quote": "In PostgreSQL, a transaction is set up by surrounding the SQL commands of the transaction with BEGIN and COMMIT commands. So our banking transaction would actually look like:",
+          "chunk_ids": [
+            "url:postgresql-docs::c0014"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "pg_q15",
+      "doc_id": "url:postgresql-docs",
+      "question": "How do PostgreSQL’s default Read Committed isolation and B-tree indexes jointly support typical OLTP workloads?",
+      "answer_reference": "Read Committed is the default isolation level for concurrent SELECTs, while CREATE INDEX defaults to B-tree indexes that fit the most common lookup situations.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "13.2.1. Read Committed Isolation Level",
+          "quote": "Read Committed is the default isolation level in PostgreSQL. When a transaction uses this isolation level, a SELECT query (without a FOR UPDATE/SHARE clause) sees only data committed before the query began; it never sees either uncommitted data or changes committed by concurrent transactions during the query's execution.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0030"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "11.2. Index Types",
+          "quote": "By default, the CREATE INDEX command creates B-tree indexes, which fit the most common situations.",
+          "chunk_ids": [
+            "url:postgresql-docs::c0110"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:postgresql-docs::c0030",
+        "url:postgresql-docs::c0110"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    }
+  ]
+}

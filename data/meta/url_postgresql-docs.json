@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:postgresql-docs",
+  "title": "PostgreSQL Documentation (current)",
+  "authors": [
+    "The PostgreSQL Global Development Group"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://www.postgresql.org/docs/current/",
+  "abstract": "Official PostgreSQL documentation (current): transaction isolation and MVCC, explicit locking, indexes and index types, EXPLAIN, write-ahead logging introduction, and performance tips.",
+  "topics": [
+    "databases",
+    "memory"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "85f4cc4831a11a5d07a2410cf6ab731fdb40a99f54e3260b5cdf6861505632af",
+  "ingested_at": "2026-11-28T20:08:57.056696Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

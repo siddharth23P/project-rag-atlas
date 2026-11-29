@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:postgresql-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://www.postgresql.org/docs/current/",
+  "pdf_path": "data/raw/url_postgresql-docs.txt",
+  "pdf_sha256": "85f4cc4831a11a5d07a2410cf6ab731fdb40a99f54e3260b5cdf6861505632af",
+  "byte_size": 115088,
+  "fetched_at": "2026-11-28T20:08:57.755467Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://www.postgresql.org/docs/current/",
+    "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+    "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "https://www.postgresql.org/docs/current/mvcc.html",
+    "https://www.postgresql.org/docs/current/explicit-locking.html",
+    "https://www.postgresql.org/docs/current/indexes.html",
+    "https://www.postgresql.org/docs/current/indexes-types.html",
+    "https://www.postgresql.org/docs/current/using-explain.html",
+    "https://www.postgresql.org/docs/current/wal-intro.html",
+    "https://www.postgresql.org/docs/current/performance-tips.html"
+  ]
+}

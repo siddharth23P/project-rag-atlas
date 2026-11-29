@@ -59,6 +59,7 @@ data/raw/**
 !data/raw/url_docker-docs.txt
 !data/raw/url_redis-docs.txt
 !data/raw/url_kubernetes-docs.txt
+!data/raw/url_postgresql-docs.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -97,6 +98,7 @@ data/meta/**
 !data/meta/url_docker-docs.json
 !data/meta/url_redis-docs.json
 !data/meta/url_kubernetes-docs.json
+!data/meta/url_postgresql-docs.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -136,6 +138,7 @@ data/eval/**
 !data/eval/url_docker-docs.json
 !data/eval/url_redis-docs.json
 !data/eval/url_kubernetes-docs.json
+!data/eval/url_postgresql-docs.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -240,6 +243,8 @@ data/runs/**
 # Wave E Docker Engine+Compose docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/kubernetes_agentic_formal/
 !data/runs/kubernetes_agentic_formal/**
+!data/runs/postgresql_agentic_formal/
+!data/runs/postgresql_agentic_formal/**
 !data/runs/docker_agentic_formal/
 !data/runs/docker_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked

@@ -84,6 +84,7 @@ python -m scripts.validate_eval --doc-id url:pydantic-ai-docs
 python -m scripts.validate_eval --doc-id url:orca-osdi22
 python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.validate_eval --doc-id url:redis-docs
+python -m scripts.validate_eval --doc-id url:postgresql-docs
 ```
 
 Schema-only:

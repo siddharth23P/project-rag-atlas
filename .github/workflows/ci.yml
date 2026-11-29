@@ -66,3 +66,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:docker-docs
           python -m scripts.validate_eval --doc-id url:redis-docs
           python -m scripts.validate_eval --doc-id url:kubernetes-docs
+          python -m scripts.validate_eval --doc-id url:postgresql-docs
