@@ -1,0 +1,2342 @@
+[
+  {
+    "chunk_id": "arxiv:2302.04761::c0000",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nToolformer: Language Models Can Teach Themselves to Use Tools\nTimo Schick Jane Dwivedi-Yu Roberto Dessì† Roberta Raileanu\nMaria Lomeli Luke Zettlemoyer Nicola Cancedda Thomas Scialom\nMeta AI Research †Universitat Pompeu Fabra",
+    "section_path": "Preamble",
+    "token_estimate": 70,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0001",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 1,
+    "text": "[Section: Abstract › Abstract]\nLanguage models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API. We incorporate a range of tools, including a calculator, a Q&A system, a search engine, a translation system, and a calendar",
+    "section_path": "Abstract › Abstract",
+    "token_estimate": 172,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0002",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 2,
+    "text": "[Section: Abstract › Abstract]\n. Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.",
+    "section_path": "Abstract › Abstract",
+    "token_estimate": 38,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0003",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 3,
+    "text": "[Section: 1 Introduction › Limitations of Large Language Models]\nLarge language models achieve impressive zero- and few-shot results on a variety of natural language processing tasks (Brown et al., 2020; Chowdhery et al., 2022, i.a.) and show several emergent capabilities (Wei et al., 2022). However, all of these models have several inherent limitations that can at best be partially addressed by further scaling. These limitations include an inability to access up-to-date information on recent events (Komeili et al., 2022) and the related tendency to hallucinate facts (Maynez et al., 2020; Ji et al., 2022), difficulties in understanding low-resource languages (Lin et al., 2021), a lack of mathematical skills to perform precise calculations (Patel et al., 2021) and an unawareness of the progression of time (Dhingra et al., 2022).",
+    "section_path": "1 Introduction › Limitations of Large Language Models",
+    "token_estimate": 197,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0004",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 4,
+    "text": "[Section: 1 Introduction › Motivation for Tool Use in Language Models]\nA simple way to overcome these limitations of today’s language models is to give them the ability to use external tools such as search engines, calculators, or calendars. However, existing approaches either rely on large amounts of human annotations (Komeili et al., 2022; Thoppilan et al., 2022) or limit tool use to task-specific settings only (e.g., Gao et al., 2022; Parisi et al., 2022), hindering a more widespread adoption of tool use in LMs. Therefore, we propose Toolformer, a model that learns to use tools in a novel way, which fulfills the following desiderata:\n• The use of tools should be learned in a self-supervised way without requiring large amounts of human annotations. This is important not only because of the costs associated with such annotations, but also because what humans find useful may be different from what a model finds useful.",
+    "section_path": "1 Introduction › Motivation for Tool Use in Language Models",
+    "token_estimate": 207,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0005",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 5,
+    "text": "[Section: 1 Introduction › Motivation for Tool Use in Language Models]\n• The LM should not lose any of its generality and should be able to decide for itself when and how to use which tool. In contrast to existing approaches, this enables a much more comprehensive use of tools that is not tied to specific tasks.",
+    "section_path": "1 Introduction › Motivation for Tool Use in Language Models",
+    "token_estimate": 66,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0006",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 6,
+    "text": "[Section: 1 Introduction › Approach of Toolformer]\nOur approach for achieving these goals is based on the recent idea of using large LMs with in-context learning (Brown et al., 2020) to generate entire datasets from scratch (Schick and Schütze, 2021b; Honovich et al., 2022; Wang et al., 2022): Given just a handful of human-written examples of how an API can be used, we let a LM annotate a huge language modeling dataset with potential API calls. We then use a self-supervised loss to determine which of these API calls actually help the model in predicting future tokens. Finally, we finetune the LM itself on the API calls that it considers useful. As illustrated in Figure 1, through this simple approach, LMs can learn to control a variety of tools, and to choose for themselves which tool to use when and how.",
+    "section_path": "1 Introduction › Approach of Toolformer",
+    "token_estimate": 187,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0007",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 7,
+    "text": "[Section: 1 Introduction › Approach of Toolformer]\nAs our approach is agnostic of the dataset being used, we can apply it to the exact same dataset that was used to pretrain a model in the first place. This ensures that the model does not lose any of its generality and language modeling abilities. We conduct experiments on a variety of different downstream tasks, demonstrating that after learning to use tools, Toolformer, which is based on a pretrained GPT-J model (Wang and Komatsuzaki, 2021) with 6.7B parameters, achieves much stronger zero-shot results, clearly outperforming a much larger GPT-3 model (Brown et al., 2020) and several other baselines on various tasks.",
+    "section_path": "1 Introduction › Approach of Toolformer",
+    "token_estimate": 154,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0008",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 8,
+    "text": "[Section: 2 Approach › Overview and API Call Representation]\nOur aim is to equip a language model M with the ability to use different tools by means of API calls. We require that inputs and outputs for each API can be represented as text sequences. This allows seamless insertion of API calls into any given text, using special tokens to mark the start and end of each such call. We represent each API call as a tuple c = (ac,ic) where ac is the name of the API and ic is the corresponding input. Given an API call c with a corresponding result r, we denote the linearized sequences of the API call not including and including its result, respectively, as: e(c) = <API> ac(ic) </API> e(c,r) = <API> ac(ic) →r </API> where “<API>”, “</API>” and “→” are special tokens.1 Some examples of linearized API calls inserted into text sequences are shown in Figure 1.",
+    "section_path": "2 Approach › Overview and API Call Representation",
+    "token_estimate": 206,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0009",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 9,
+    "text": "[Section: 2 Approach › Dataset Augmentation and Sampling API Calls]\nGiven a dataset C = {x1,..., x|C|} of plain texts, we first convert this dataset into a dataset C* augmented with API calls. This is done in three steps, illustrated in Figure 2: First, we exploit the in-context learning ability of M to sample a large number of potential API calls. We then execute these API calls and finally check whether the obtained responses are helpful for predicting future tokens; this is used as a filtering criterion. After filtering, we merge API calls for different tools, resulting in the augmented dataset C*, and finetune M itself on this dataset. Each of these steps is described in more detail below. Sampling API Calls For each API, we write a prompt P(x) that encourages the LM to annotate an example x = x1,...,xn with API calls. An example of such a prompt for a question answering tool is shown in Figure 3; all prompts used are shown in Appendix A.2",
+    "section_path": "2 Approach › Dataset Augmentation and Sampling API Calls",
+    "token_estimate": 211,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0010",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 10,
+    "text": "[Section: 2 Approach › Dataset Augmentation and Sampling API Calls]\n. Let pM (zn+1 | z1,...,zn) be the probability that M assigns to token zn+1 as a continuation for the sequence z1,...,zn. We first sample up to k candidate positions for doing API calls by computing, for each i∈{1,...,n}, the probability pi = pM (<API> |P(x),x1:i−1) that M assigns to starting an API call at position i. Given a sampling threshold τs, we keep all positions I = {i|pi >τs}; if there are more than k such positions, we only keep the top k. For each position i∈I, we then obtain up to m API calls c1 i ,...,cm i by sampling from M given the sequence [P(x),x1,...,xi−1, <API>] as a prefix and </API> as an end-of-sequence token.2",
+    "section_path": "2 Approach › Dataset Augmentation and Sampling API Calls",
+    "token_estimate": 208,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0011",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 11,
+    "text": "[Section: 2 Approach › Executing and Filtering API Calls]\nExecuting API Calls As a next step, we execute all API calls generated by M to obtain the corresponding results. How this is done depends entirely on the API itself – for example, it can involve calling another neural network, executing a Python script or using a retrieval system to perform search over a large corpus. The response for each API call ci needs to be a single text sequence ri. Filtering API Calls Let i be the position of the API call ci in the sequence x = x1,...,xn, and let ri be the response from the API. Further, given a sequence (wi |i∈ N) of weights, let Li(z) = − ∑_{j=i}^n w_{j−i} · log pM (xj | z,x1:j−1) be the weighted cross entropy loss for M over the tokens xi,...,xn if the model is prefixed with z. We compare two different instantiations of this loss: L+ i = Li(e(ci,ri)) L− i = min (Li(ε),Li(e(ci,ε))) where ε denotes an empty sequence",
+    "section_path": "2 Approach › Executing and Filtering API Calls",
+    "token_estimate": 241,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0012",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 12,
+    "text": "[Section: 2 Approach › Executing and Filtering API Calls]\n. The former is the weighted loss over all tokens xi,...,xn if the API call and its result are given to M as a prefix;3 the latter is the minimum of the losses obtained from (i) doing no API call at all and (ii) doing an API call, but not providing the response. Intuitively, an API call is helpful to M if providing it with both the input and the output of this call makes it easier for the model to predict future tokens, compared to not receiving the API call at all, or receiving only its input. Given a filtering threshold τf , we thus only keep API calls for which L− i −L+ i ≥τf holds, i.e., adding the API call and its result reduces the loss by at least τf , compared to not doing any API call or obtaining no result from it.",
+    "section_path": "2 Approach › Executing and Filtering API Calls",
+    "token_estimate": 189,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0013",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 13,
+    "text": "[Section: 2 Approach › Model Finetuning]\nModel Finetuning After sampling and filtering calls for all APIs, we finally merge the remaining API calls and interleave them with the original inputs. That is, for an input text x = x1,...,xn with a corresponding API call and result (ci,ri) at position i, we construct the new sequence x* = ... 3We provide e(ci,ri) as a prefix instead of inserting it at position i because M is not yet finetuned on any examples containing API calls, so inserting it in the middle of x would interrupt the flow and not align with patterns in the pretraining corpus, thus hurting perplexity.",
+    "section_path": "2 Approach › Model Finetuning",
+    "token_estimate": 142,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0014",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 14,
+    "text": "[Section: 2 Approach › Dataset Augmentation and Finetuning]\nx1:i−1, e(ci,ri),xi:n; we proceed analogously for texts with multiple API calls. Doing this for all x ∈ C results in the new dataset C∗ augmented with API calls. We use this new dataset to ﬁnetune M, using a standard language modeling objective. Crucially, apart from inserted API calls the augmented dataset C∗ contains the exact same texts as C, the original dataset. As a consequence, ﬁnetuning M on C∗ exposes it to the same content as ﬁnetuning on C. Moreover, as API calls are inserted in exactly those positions and with exactly those inputs that help M predict future tokens, ﬁnetuning on C∗ enables the language model to decide when and how to use which tool, based purely on its own feedback.",
+    "section_path": "2 Approach › Dataset Augmentation and Finetuning",
+    "token_estimate": 184,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0015",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 15,
+    "text": "[Section: 2 Approach › Inference Procedure]\nInference When generating text with M after ﬁnetuning with our approach, we perform regular decoding until M produces the “→” token, indicating that it next expects the response for an API call. At this point, we interrupt the decoding process, call the appropriate API to get a response, and continue the decoding process after inserting both the response and the </API> token.",
+    "section_path": "2 Approach › Inference Procedure",
+    "token_estimate": 88,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0016",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 16,
+    "text": "[Section: 3 Tools › Overview of Tools]\nWe explore a variety of tools to address different shortcomings of regular LMs. The only constraints we impose on these tools is that (i) both their inputs and outputs can be represented as text sequences, and (ii) we can obtain a few demonstrations of their intended use. Concretely, we explore the following five tools: a question answering system, a Wikipedia search engine, a calculator, a calendar, and a machine translation system. Some examples of potential calls and return strings for the APIs associated with each of these tools are shown in Table 1. We briefly discuss all tools below; further details can be found in Appendix A.",
+    "section_path": "3 Tools › Overview of Tools",
+    "token_estimate": 139,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0017",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 17,
+    "text": "[Section: 3 Tools › Question Answering Tool]\nQuestion Answering Our first tool is a question answering system based on another LM that can answer simple factoid questions. Specifically, we use Atlas (Izacard et al., 2022), a retrieval-augmented LM finetuned on Natural Questions (Kwiatkowski et al., 2019).",
+    "section_path": "3 Tools › Question Answering Tool",
+    "token_estimate": 75,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0018",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 18,
+    "text": "[Section: 3 Tools › Calculator Tool]\nCalculator As a second tool, we use a calculator that can perform simple numeric calculations; we only support the four basic arithmetic operations. Results are always rounded to two decimal places.",
+    "section_path": "3 Tools › Calculator Tool",
+    "token_estimate": 45,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0019",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 19,
+    "text": "[Section: 3 Tools › Wikipedia Search Tool]\nWikipedia Search Our third tool is a search engine that, given a search term, returns short text snippets from Wikipedia. Compared to our question answering tool, this search enables a model to get more comprehensive information on a subject, but requires it to extract the relevant parts by itself. As our search engine, we use a BM25 retriever (Robertson et al., 1995; Baeza-Yates et al., 1999) that indexes the Wikipedia dump from KILT (Petroni et al., 2021).",
+    "section_path": "3 Tools › Wikipedia Search Tool",
+    "token_estimate": 120,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0020",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 20,
+    "text": "[Section: 3 Tools › Machine Translation Tool]\nMachine Translation System Our fourth tool is a machine translation system based on a LM that can translate a phrase from any language into English. More concretely, we use the 600M parameter NLLB (Costa-jussà et al., 2022) as our multilingual machine translation model that works for 200 languages (including low-resource ones). The source language is automatically detected using the fastText classifier (Joulin et al., 2016), while the target language is always set to English.",
+    "section_path": "3 Tools › Machine Translation Tool",
+    "token_estimate": 116,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0021",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 21,
+    "text": "[Section: 3 Tools › Calendar Tool]\nCalendar Our final tool is a calendar API that, when queried, returns the current date without taking any input. This provides temporal context for predictions that require some awareness of time.",
+    "section_path": "3 Tools › Calendar Tool",
+    "token_estimate": 45,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0022",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 22,
+    "text": "[Section: 4 Experiments]\nWe investigate whether our approach enables a\nmodel to use tools without any further supervision\nand to decide for itself when and how to call which\nof the available tools. To test this, we select a vari-\nety of downstream tasks where we assume at least\none of the considered tools to be useful, and evalu-\nate performance in zero-shot settings (Section 4.2).\nBeyond that, we also ensure that our approach does\nnot hurt the model’s core language modeling abili-\nties; we verify this by looking at perplexity on two\nlanguage modeling datasets (Section 4.3). Finally,\nwe investigate how the ability to learn using tools\nis affected by model size (Section 4.4).",
+    "section_path": "4 Experiments",
+    "token_estimate": 155,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0023",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 23,
+    "text": "[Section: 4.1 Experimental Setup › Dataset Generation and API Filtering]\nDataset Generation Throughout all of our experiments, we use a subset of CCNet (Wenzek et al., 2020) as our language modeling dataset C and GPT-J (Wang and Komatsuzaki, 2021) as our language model M. To reduce the computational cost of annotating C with API calls, we define heuristics for some APIs to get a subset of C for which API calls are more likely to be helpful than for an average text. For example, we only consider texts for the calculator tool if they contain at least three numbers. Details of the heuristics used are given in Appendix A. For obtaining C* from C, we perform all steps described in Section 2 and additionally filter out all examples for which all API calls were eliminated in the filtering step. For the weighting function, we use wt = ˜wt / ∑s∈N ˜ws with ˜wt = max(0, 1 − 0.2 · t) to make sure that API calls happen close to where the information provided by the API is actually helpful for the model",
+    "section_path": "4.1 Experimental Setup › Dataset Generation and API Filtering",
+    "token_estimate": 246,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0024",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 24,
+    "text": "[Section: 4.1 Experimental Setup › Dataset Generation and API Filtering]\n. The thresholds τs and τf are chosen individually for each tool to ensure a sufficiently larger number of examples; see Appendix A for details. Table 2 shows relevant statistics of our final dataset augmented with API calls.",
+    "section_path": "4.1 Experimental Setup › Dataset Generation and API Filtering",
+    "token_estimate": 60,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0025",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 25,
+    "text": "[Section: 4.1 Experimental Setup › API Examples and Dataset Statistics]\nAPI Name Example Input Example Output\nQuestion Answering Where was the Knights of Columbus founded? New Haven, Connecticut\nWikipedia Search Fishing Reel Types Spin fishing > Spin fishing is distinguished between fly fishing and bait cast fishing by the type of rod and reel used. There are two types of reels used when spin fishing, the open faced reel and the closed faced reel.\nCalculator 27 + 4 * 2 35\nCalendar ε Today is Monday, January 30, 2023.\nMachine Translation sûreté nucléaire nuclear safety\nTable 1: Examples of inputs and outputs for all APIs used.\nNumber of Examples\nAPI τf = 0.5 τf = 1.0 τf = 2.0\nQuestion Answering 51,987 18,526 5,135\nWikipedia Search 207,241 60,974 13,944\nCalculator 3,680 994 138\nCalendar 61,811 20,587 3,007\nMachine Translation 3,156 1,034 229\nTable 2: Number of examples with API calls in C* for different values of our filtering threshold τf.",
+    "section_path": "4.1 Experimental Setup › API Examples and Dataset Statistics",
+    "token_estimate": 261,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0026",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 26,
+    "text": "[Section: 4.1 Experimental Setup › Model Finetuning and Baselines]\nModel Finetuning We finetune M on C* using a batch size of 128 and a learning rate of 1 · 10−5 with linear warmup for the first 10% of training. Details of our finetuning procedure are given in Appendix B.\nBaseline Models Throughout the remainder of this section, we mainly compare the following models:\n• GPT-J: A regular GPT-J model without any finetuning.\n• GPT-J + CC: GPT-J finetuned on C, our subset of CCNet without any API calls.\n• Toolformer: GPT-J finetuned on C*, our subset of CCNet augmented with API calls.\n• Toolformer (disabled): The same model as Toolformer, but API calls are disabled during decoding.\nFor most tasks, we additionally compare to OPT (66B) (Zhang et al., 2022) and GPT-3 (175B) (Brown et al., 2020), two models that are about 10 and 25 times larger than our other baseline models, respectively.",
+    "section_path": "4.1 Experimental Setup › Model Finetuning and Baselines",
+    "token_estimate": 239,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0027",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 27,
+    "text": "[Section: 4.1 Experimental Setup › Model Finetuning and Baselines]\n4While this filtering alters the distribution of training examples, we assume that the remaining examples are close enough to the original distribution so that M’s language modeling abilities remain unaffected. This assumption is empirically validated in Section 4.3.",
+    "section_path": "4.1 Experimental Setup › Model Finetuning and Baselines",
+    "token_estimate": 65,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0028",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 28,
+    "text": "[Section: 4.2 Downstream Tasks › Evaluation Setup for Downstream Tasks]\nWe evaluate all models on a variety of downstream tasks. In all cases, we consider a prompted zero-shot setup – i.e., models are instructed to solve each task in natural language, but we do not provide any in-context examples. This is in contrast to prior work on tool use (e.g., Gao et al., 2022; Parisi et al., 2022), where models are provided with dataset-specific examples of how a tool can be used to solve a concrete task. We choose the more challenging zero-shot setup as we are interested in seeing whether Toolformer works in precisely those cases where a user does not specify in advance which tools should be used in which way for solving a specific problem.",
+    "section_path": "4.2 Downstream Tasks › Evaluation Setup for Downstream Tasks",
+    "token_estimate": 162,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0029",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 29,
+    "text": "[Section: 4.2 Downstream Tasks › Decoding Strategy for Toolformer]\nWe use standard greedy decoding, but with one modification for Toolformer: We let the model start an API call not just when <API> is the most likely token, but whenever it is one of the k most likely tokens. For k = 1, this corresponds to regular greedy decoding; we instead use k = 10 to increase the disposition of our model to make use of the APIs that it has access to. At the same time, we only allow at most one API call per input to make sure the model does not get stuck in a loop where it constantly calls APIs without producing any actual output. The effect of these modifications is explored in Section 5.",
+    "section_path": "4.2 Downstream Tasks › Decoding Strategy for Toolformer",
+    "token_estimate": 153,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0030",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 30,
+    "text": "[Section: 4.2.1 LAMA › Evaluation Setup on LAMA]\nWe evaluate our models on the SQuAD, Google-RE and T-REx subsets of the LAMA benchmark (Petroni et al., 2019). For each of these subsets, the task is to complete a short statement with a missing fact (e.g., a date or a place). As LAMA was originally designed to evaluate masked language models (e.g., Devlin et al., 2019), we filter out examples where the mask token is not the final token, so that the remaining examples can be processed in a left-to-right fashion. To account for different tokenizations and added complexity from not informing the model that a single word is required, we use a slightly more lenient evaluation criterion than exact match and simply check whether the correct word is within the first five words predicted by the model. As LAMA is based on statements obtained directly from Wikipedia, we prevent Toolformer from using the Wikipedia Search API to avoid giving it an unfair advantage.",
+    "section_path": "4.2.1 LAMA › Evaluation Setup on LAMA",
+    "token_estimate": 215,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0031",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 31,
+    "text": "[Section: 4.2.1 LAMA › Results on LAMA Benchmark]\nResults for all models can be seen in Table 3. All GPT-J models without tool use achieve similar performance. Crucially, Toolformer clearly outperforms these baseline models, improving upon the best baseline by 11.7, 5.2 and 18.6 points, respectively. It also clearly outperforms OPT (66B) and GPT-3 (175B), despite both models being much larger. This is achieved because the model independently decides to ask the question answering tool for the required information in almost all cases (98.1%); for only very few examples, it uses a different tool (0.7%) or no tool at all (1.2%).",
+    "section_path": "4.2.1 LAMA › Results on LAMA Benchmark",
+    "token_estimate": 160,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0032",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 32,
+    "text": "[Section: 4.2.2 Math Datasets › Mathematical Reasoning Evaluation Setup]\nWe test mathematical reasoning abilities on ASDiv (Miao et al., 2020), SVAMP (Patel et al., 2021) and the MAWPS benchmark (Koncel-Kedziorski et al., 2016). We again account for the fact that we test all models in a zero-shot setup by using a more lenient evaluation criterion: As the required output is always a number, we simply check for the first number predicted by the model.",
+    "section_path": "4.2.2 Math Datasets › Mathematical Reasoning Evaluation Setup",
+    "token_estimate": 116,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0033",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 33,
+    "text": "[Section: 4.2.2 Math Datasets › Mathematical Reasoning Results and Analysis]\nTable 4 shows results for all benchmarks. While GPT-J and GPT-J + CC perform about the same, Toolformer achieves stronger results even when API calls are disabled. We surmise that this is because the model is finetuned on many examples of API calls and their results, improving its own mathematical capabilities. Nonetheless, allowing the model to make API calls more than doubles performance for all tasks, and also clearly outperforms the much larger OPT and GPT-3 models. This is because across all benchmarks, for 97.9% of all examples the model decides to ask the calculator tool for help.",
+    "section_path": "4.2.2 Math Datasets › Mathematical Reasoning Results and Analysis",
+    "token_estimate": 146,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0034",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 34,
+    "text": "[Section: 4.2.3 Question Answering › Question Answering Datasets and Evaluation]\nWe look at Web Questions (Berant et al., 2013), Natural Questions (Kwiatkowski et al., 2019) and TriviaQA (Joshi et al., 2017), the three question answering datasets considered by Brown et al. (2020). For evaluation, we check whether the first 20 words predicted by a model contain the correct answer instead of requiring an exact match. For Toolformer, we disable the question answering tool as this would make solving the tasks trivial, especially given that the underlying QA system was finetuned on Natural Questions. An exception to this is if the model’s prediction contains an equation (e.g., “The correct answer is 5+3=8”), in which case we consider the first number after the “=” sign to be its prediction.",
+    "section_path": "4.2.3 Question Answering › Question Answering Datasets and Evaluation",
+    "token_estimate": 186,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0035",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 35,
+    "text": "[Section: 4.2.3 Question Answering › Question Answering Results and Analysis]\nResults are shown in Table 5. Once again, Toolformer clearly outperforms all other models based on GPT-J, this time mostly relying on the Wikipedia search API (99.3%) to find relevant information. However, Toolformer still lags behind the much larger GPT-3 (175B) model. This is likely due to both the simplicity of our search engine (in many cases, it returns results that are clearly not a good match for a given query) and the inability of Toolformer to interact with it, e.g., by reformulating its query if results are not helpful or by browsing through multiple of the top results. We believe that adding this functionality is an exciting direction for future work.",
+    "section_path": "4.2.3 Question Answering › Question Answering Results and Analysis",
+    "token_estimate": 166,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0036",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 36,
+    "text": "[Section: 4.2.4 Multilingual Question Answering › Multilingual Question Answering Evaluation Setup]\nWe evaluate Toolformer and all baseline models on MLQA (Lewis et al., 2019), a multilingual question-answering benchmark. A context paragraph for each question is provided in English, while the question can be in Arabic, German, Spanish, Hindi, Vietnamese, or Simplified Chinese. In order to solve the task, the model needs to be able to understand both the paragraph and the question, so it may benefit from translating the question into English. Our evaluation metric is the percentage of times the model’s generation, capped at 10 words, contains the correct answer.",
+    "section_path": "4.2.4 Multilingual Question Answering › Multilingual Question Answering Evaluation Setup",
+    "token_estimate": 142,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0037",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 37,
+    "text": "[Section: 4.2.4 Multilingual Question Answering › Results and Analysis on MLQA]\nResults are shown in Table 6. Using API calls consistently improves Toolformer’s performance for all languages, suggesting that it has learned to make use of the machine translation tool. Depending on the language, this tool is used for 63.8% to 94.9% of all examples; the only exception to this is Hindi, for which the machine translation tool is used in only 7.3% of cases. However, Toolformer does not consistently outperform vanilla GPT-J. This is mainly because for some languages, finetuning on CCNet deteriorates performance; this might be due to a distribution shift compared to GPT-J’s original pretraining data.",
+    "section_path": "4.2.4 Multilingual Question Answering › Results and Analysis on MLQA",
+    "token_estimate": 159,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0038",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 38,
+    "text": "[Section: 4.2.4 Multilingual Question Answering › Comparison with Other Models and Upper Bound]\nOPT and GPT-3 perform surprisingly weak across all languages, mostly because they fail to provide an answer in English despite being instructed to do so. A potential reason for GPT-J not suffering from this problem is that it was trained on more multilingual data than both OPT and GPT-3, including the EuroParl corpus (Koehn, 2005; Gao et al., 2020). As an upper bound, we also evaluate GPT-J and GPT-3 on a variant of MLQA where both the context and the question are provided in English. In this setup, GPT-3 performs better than all other models, supporting our hypothesis that its subpar performance on MLQA is due to the multilingual aspect of the task.",
+    "section_path": "4.2.4 Multilingual Question Answering › Comparison with Other Models and Upper Bound",
+    "token_estimate": 180,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0039",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 39,
+    "text": "[Section: 4.2.5 Temporal Datasets › Temporal Datasets Overview and TEMPLAMA]\nTo investigate the calendar API’s utility, we evaluate all models on TEMPLAMA (Dhingra et al., 2022) and a new dataset that we call DATESET. TEMPLAMA is a dataset built from Wikidata that contains cloze queries about facts that change with time (e.g., “Cristiano Ronaldo plays for ___”) as well as the correct answer for the years between 2010 and 2020.",
+    "section_path": "4.2.5 Temporal Datasets › Temporal Datasets Overview and TEMPLAMA",
+    "token_estimate": 114,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0040",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 40,
+    "text": "[Section: 4.2.5 Temporal Datasets › DATESET Description and Evaluation Setup]\nDATESET, described in Appendix D, is also generated through a series of templates, but populated using a combination of random dates/durations (e.g., “What day of the week was it 30 days ago?”). Critically, knowing the current date is required to answer these questions. For both tasks, we use the same evaluation as for the original LAMA dataset.",
+    "section_path": "4.2.5 Temporal Datasets › DATESET Description and Evaluation Setup",
+    "token_estimate": 97,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0041",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 41,
+    "text": "[Section: 4.2.5 Temporal Datasets › Results Summary and Table 7]\nModel TEMPLAMA DATESET\nGPT-J 13.7 3.9\nGPT-J + CC 12.9 2.9\nToolformer (disabled) 12.7 5.9\nToolformer 16.3 27.3\nOPT (66B) 14.5 1.3\nGPT-3 (175B) 15.5 0.8\nTable 7: Results for the temporal datasets. Toolformer outperforms all baselines, but does not make use of the calendar tool for TEMPLAMA.",
+    "section_path": "4.2.5 Temporal Datasets › Results Summary and Table 7",
+    "token_estimate": 143,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0042",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 42,
+    "text": "[Section: 4.2.5 Temporal Datasets › Analysis of Results on TEMPLAMA]\nResults shown in Table 7 illustrate that Toolformer outperforms all baselines for both TEMPLAMA and DATESET. However, closer inspection shows that improvements on TEMPLAMA can not be attributed to the calendar tool, which is only used for 0.2% of all examples, but mostly to the Wikipedia search and question answering tools, which Toolformer calls the most. This makes sense given that named entities in TEMPLAMA are often so specific and rare that even knowing the exact date alone would be of little help. The best course of action for this dataset – first querying the calendar API to get the current date, and then querying the question answering system with this date – is not only prohibited by our restriction of using at most one API call per example, but also hard to learn for Toolformer given that all API calls in its training data are sampled independently.",
+    "section_path": "4.2.5 Temporal Datasets › Analysis of Results on TEMPLAMA",
+    "token_estimate": 198,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0043",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 43,
+    "text": "[Section: 4.2.5 Temporal Datasets › Analysis of Results on DATESET]\nFor DATESET, on the other hand, the considerable improvement of Toolformer compared to other models can be fully accredited to the calendar tool, which it makes use of for 54.8% of all examples.",
+    "section_path": "4.2.5 Temporal Datasets › Analysis of Results on DATESET",
+    "token_estimate": 64,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0044",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 44,
+    "text": "[Section: 4.3 Language Modeling › Language Modeling Evaluation]\nIn addition to verifying improved performance on various downstream tasks, we also want to ensure that language modeling performance of Toolformer does not degrade through our finetuning with API calls. To this end, we evaluate our models on two language modeling datasets: WikiText (Merity et al., 2017) and a subset of 10,000 randomly selected documents from CCNet (Wenzek et al., 2020) that were not used during training. Perplexities of various models are shown in Table 8. As one would expect, finetuning on CCNet leads to slightly improved performance on a different CCNet subset, but it slightly deteriorates performance on WikiText, presumably because the original pretraining data for GPT-J is more similar to WikiText than our randomly selected subset of CCNet. Most importantly, however, training on C* (our dataset annotated with API calls) does not lead to an increase in perplexity compared to training on C when API calls are disabled at inference time.",
+    "section_path": "4.3 Language Modeling › Language Modeling Evaluation",
+    "token_estimate": 219,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0045",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 45,
+    "text": "[Section: 4.4 Scaling Laws › Scaling Laws in Tool Use for Language Models]\nWe investigate how the ability to ask external tools for help affects performance as we vary the size of our LM. To this end, we apply our approach not just to GPT-J, but also to four smaller models from the GPT-2 family (Radford et al., 2019), with 124M, 355M, 775M and 1.6B parameters, respectively. We do so using only a subset of three tools: the question answering system, the calculator, and the Wikipedia search engine. Apart from this, we follow the experimental setup described in Section 4.1.",
+    "section_path": "4.4 Scaling Laws › Scaling Laws in Tool Use for Language Models",
+    "token_estimate": 143,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0046",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 46,
+    "text": "[Section: 4.4 Scaling Laws › Scaling Laws in Tool Use for Language Models]\nFigure 4 shows that the ability to leverage the provided tools only emerges at around 775M parameters: smaller models achieve similar performance both with and without tools. An exception to this is the Wikipedia search engine used mostly for QA benchmarks; we hypothesize that this is because the API is comparably easy to use. While models become better at solving tasks without API calls as they grow in size, their ability to make good use of the provided API improves at the same time. As a consequence, there remains a large gap between predictions with and without API calls even for our biggest model.",
+    "section_path": "4.4 Scaling Laws › Scaling Laws in Tool Use for Language Models",
+    "token_estimate": 136,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0047",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 47,
+    "text": "[Section: 5 Analysis › Decoding Strategy and Effect of k]\nDecoding Strategy We investigate the effect of our modiﬁed decoding strategy introduced in Section 4.2, where instead of always generating the 8We do not evaluate the perplexity of Toolformer with API calls enabled as computing the probability pM (xt | x1,...,xt−1) of token xt given x1,...,xt−1 would require marginalizing over all potential API calls that the model could make at position t, which is intractable.",
+    "section_path": "5 Analysis › Decoding Strategy and Effect of k",
+    "token_estimate": 113,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0048",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 48,
+    "text": "[Section: 5 Analysis › Decoding Strategy and Effect of k]\nmost likely token, we generate the <API> token if it is one of the k most likely tokens. Table 9 shows performance on the T-REx subset of LAMA and on WebQS for different values of k. As expected, increasing k leads to the model doing API calls for more examples – from 40.3% and 8.5% with k = 1 (i.e., regular greedy decoding) to 98.1% and 100% for k = 10. While for T-REx, there is already a clear improvement in performance with greedy decoding, on WebQS our model only starts to make a substantial number of API calls as we slightly increase k. Interestingly, for k = 1 the model is calibrated to some extent: It decides to call APIs for examples that it would perform particularly badly on without making API calls. This can be seen from the fact that performance on examples where it decides not to make an API call (44.3 and 19.9) is higher than average performance if no API calls are made at all (34.9 and 18.9). However, this calibration is lost for higher values of k.",
+    "section_path": "5 Analysis › Decoding Strategy and Effect of k",
+    "token_estimate": 258,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0049",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 49,
+    "text": "[Section: 5 Analysis › Data Quality and API Call Usefulness]\nData Quality We qualitatively analyze some API calls generated with our approach for different APIs. Table 10 shows some examples of texts from CCNet augmented with API calls, as well as the corresponding score L− i −L+ i that is used as a ﬁltering criterion, and whether the API calls made by the model are intuitively useful in the given context. As can be seen, high values of L− i −L+ i typically correspond to useful API calls, whereas low values correspond to API calls that do not provide any information that is useful for predicting future tokens. There are some exceptions, e.g., an API call for “Fast train success” in the fourth example that does not give any relevant information but still reduces perplexity. However, some amount of noise in the API calls that are not ﬁltered can actually be useful as it forces the model ﬁnetuned on C∗ to not always blindly follow the results of each call it makes.",
+    "section_path": "5 Analysis › Data Quality and API Call Usefulness",
+    "token_estimate": 215,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0050",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 50,
+    "text": "[Section: 6 Related Work › Language Model Pretraining]\nLanguage Model Pretraining There are various approaches that augment language models with some form of additional textual information during pretraining, including various forms of metadata (Keskar et al., 2019), HTML tags (Aghajanyan et al., 2021), Wikipedia markup (Schick et al., 2022), or related texts obtained from an information retrieval system (Guu et al., 2020; Borgeaud et al., 2021; Izacard et al., 2022). For all of these approaches, additional information is always provided, regardless of whether it is helpful or not. In contrast, Toolformer learns for itself to explicitly asks for the right information.",
+    "section_path": "6 Related Work › Language Model Pretraining",
+    "token_estimate": 155,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0051",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 51,
+    "text": "[Section: 6 Related Work › Tool Use]\nTool Use Several approaches aim to equip LMs with the ability to use external tools such as search engines (Komeili et al., 2022; Thoppilan et al., 2022; Lazaridou et al., 2022; Shuster et al., 2022; Yao et al., 2022), web browsers (Nakano et al., 2021), calculators (Cobbe et al., 2021; Thoppilan et al., 2022), translation systems (Thoppilan et al., 2022) and Python interpreters (Gao et al., 2022). The way these models learn to use tools can roughly be divided into two approaches: Either they rely on large amounts of human supervision (Komeili et al., 2022; Nakano et al., 2021; Thoppilan et al., 2022) or they work by prompting the language model in a few-shot setup tailored towards a specific task where it is known a priori which tools needs to be used (Gao et al., 2022; Lazaridou et al., 2022; Yao et al., 2022)",
+    "section_path": "6 Related Work › Tool Use",
+    "token_estimate": 256,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0052",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 52,
+    "text": "[Section: 6 Related Work › Tool Use]\n. In contrast, the self-supervised nature of Toolformer enables it to learn how and when to use tools without requiring a specific prompt that shows task-specific examples of how a tool could be used. Perhaps most closely related to our work is TALM (Parisi et al., 2022), an approach that uses a similar self-supervised objective for teaching a model to use a calculator and a search engine, but explores this only in settings where a model is finetuned for downstream tasks.",
+    "section_path": "6 Related Work › Tool Use",
+    "token_estimate": 112,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0053",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 53,
+    "text": "[Section: 6 Related Work › Bootstrapping]\nBootstrapping The idea of using self-training and bootstrapping techniques to improve models has been investigated in various contexts, ranging from word sense disambiguation (Yarowsky, 1995), relation extraction (Brin, 1999; Agichtein and Gravano, 2000), parsing (McClosky et al., 2006; Reichart and Rappoport, 2007), sequence generation (He et al., 2020), few-shot text classification (Schick and Schütze, 2021a) and retrieval (Izacard and Grave, 2021) to reasoning (Zelikman et al., 2022). In a similar spirit to these approaches, Toolformer is trained on its own predictions after applying a perplexity-based filtering step.",
+    "section_path": "6 Related Work › Bootstrapping",
+    "token_estimate": 180,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0054",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 54,
+    "text": "[Section: 7 Limitations › Limitations of Toolformer: Chained and Interactive Tool Use]\nWhile our approach enables LMs to learn how to use a variety of tools in a self-supervised way, there are some clear limitations to what can be achieved with our method in its current form. One such limitation is the inability of Toolformer to use tools in a chain (i.e., using the output of one tool as an input for another tool). This is due to the fact that API calls for each tool are generated independently; as a consequence, there are no examples of chained tool use in the ﬁnetuning dataset. Our current approach also does not allow the LM to use a tool in an interactive way – especially for tools such as search engines, that could potentially return hundreds of different results, enabling a LM to browse through these results or to reﬁne its search query in a similar spirit to Nakano et al. (2021) can be crucial for certain applications.",
+    "section_path": "7 Limitations › Limitations of Toolformer: Chained and Interactive Tool Use",
+    "token_estimate": 202,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0055",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 55,
+    "text": "[Section: 7 Limitations › Limitations of Toolformer: Sensitivity, Sample Inefficiency, and Cost Considerations]\nBeyond this, we found models trained with Toolformer to often be sensitive to the exact wording of their input when deciding whether or not to call an API; this is perhaps unsurprising given that LMs are known to be very sensitive to the prompt they are provided with in both zero- and few-shot settings (Jiang et al., 2020; Schick and Schütze, 2021a). Depending on the tool, our method is also very sample-inefﬁcient; for example, processing more than a million documents results in only a few thousand examples of useful calls to the calculator API. A potential solution to this problem might be to iteratively apply our approach, similar to how this is done in related bootstrapping approaches (Schick and Schütze, 2021a; Izacard and Grave, 2021; Parisi et al., 2022). Finally, when deciding whether or not to make an API call, Toolformer currently does not take into account the tool-dependent, computational cost incurred from making an API call.",
+    "section_path": "7 Limitations › Limitations of Toolformer: Sensitivity, Sample Inefficiency, and Cost Considerations",
+    "token_estimate": 245,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0056",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 56,
+    "text": "[Section: 8 Conclusion]\nWe have introduced Toolformer, a language model\nthat learns in a self-supervised way how to use\ndifferent tools such as search engines, calculators,\nand translation systems via simple API calls. This\nis done by ﬁnetuning on a large number of sampled\nAPI calls that are ﬁltered based on whether they\nreduce perplexity on future tokens. Toolformer\nconsiderably improves zero-shot performance of a\n6.7B parameter GPT-J model, enabling it to even\noutperform a much larger GPT-3 model on a range\nof different downstream tasks.",
+    "section_path": "8 Conclusion",
+    "token_estimate": 129,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0057",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 57,
+    "text": "[Section: References › References Part 1]\nArmen Aghajanyan, Dmytro Okhonko, Mike Lewis, Mandar Joshi, Hu Xu, Gargi Ghosh, and Luke Zettlemoyer. 2021. Htlm: Hyper-text pre-training and prompting of language models.\nEugene Agichtein and Luis Gravano. 2000. Snowball: Extracting relations from large plain-text collections. In Proceedings of the Fifth ACM Conference on Digital Libraries, DL ’00, page 85–94, New York, NY, USA. Association for Computing Machinery.\nRicardo Baeza-Yates, Berthier Ribeiro-Neto, et al. 1999. Modern information retrieval, volume 463. ACM press New York.\nJonathan Berant, Andrew Chou, Roy Frostig, and Percy Liang. 2013. Semantic parsing on Freebase from question-answer pairs. In Proceedings of the 2013 Conference on Empirical Methods in Natural Language Processing, pages 1533–1544, Seattle, Washington, USA. Association for Computational Linguistics.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 235,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0058",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 58,
+    "text": "[Section: References › References Part 2]\nSebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie Millican, George van den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, Diego de Las Casas, Aurelia Guy, Jacob Menick, Roman Ring, Tom Hennigan, Saffron Huang, Loren Maggiore, Chris Jones, Albin Cassirer, Andy Brock, Michela Paganini, Geoffrey Irving, Oriol Vinyals, Simon Osindero, Karen Simonyan, Jack W. Rae, Erich Elsen, and Laurent Sifre. 2021. Improving language models by retrieving from trillions of tokens.\nSergey Brin. 1999. Extracting patterns and relations from the world wide web. In The World Wide Web and Databases, pages 172–183, Berlin, Heidelberg. Springer Berlin Heidelberg.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 211,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0059",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 59,
+    "text": "[Section: References › References Part 3]\nTom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. 2020. Language models are few-shot learners. In Advances in Neural Information Processing Systems, volume 33, pages 1877–1901. Curran Associates, Inc.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 194,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0060",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 60,
+    "text": "[Section: References › References Part 1]\nAakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, Parker Schuh, Kensen Shi, Sasha Tsvyashchenko, Joshua Maynez, Abhishek Rao, Parker Barnes, Yi Tay, Noam Shazeer, Vinodkumar Prabhakaran, Emily Reif, Nan Du, Ben Hutchinson, Reiner Pope, James Bradbury, Jacob Austin, Michael Isard, Guy Gur-Ari, Pengcheng Yin, Toju Duke, Anselm Levskaya, Sanjay Ghemawat, Sunipa Dev, Henryk Michalewski, Xavier Garcia, Vedant Misra, Kevin Robinson, Liam Fedus, Denny Zhou, Daphne Ippolito, David Luan, Hyeontaek Lim, Barret Zoph, Alexander Spiridonov, Ryan Sepassi, David Dohan, Shivani Agrawal, Mark Omernick, Andrew M",
+    "section_path": "References › References Part 1",
+    "token_estimate": 235,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0061",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 61,
+    "text": "[Section: References › References Part 1]\n. Dai, Thanumalayan Sankaranarayana Pillai, Marie Pellat, Aitor Lewkowycz, Erica Moreira, Rewon Child, Oleksandr Polozov, Katherine Lee, Zongwei Zhou, Xuezhi Wang, Brennan Saeta, Mark Diaz, Orhan Firat, Michele Catasta, Jason Wei, Kathy Meier-Hellstern, Douglas Eck, Jeff Dean, Slav Petrov, and Noah Fiedel. 2022. Palm: Scaling language modeling with pathways.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 121,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0062",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 62,
+    "text": "[Section: References › References Part 2]\nKarl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. 2021. Training verifiers to solve math word problems. arXiv preprint arXiv:2110.14168.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 87,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0063",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 63,
+    "text": "[Section: References › References Part 3]\nMarta R Costa-jussà, James Cross, Onur Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam, Daniel Licht, Jean Maillard, et al. 2022. No language left behind: Scaling human-centered machine translation. arXiv preprint arXiv:2207.04672.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 95,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0064",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 64,
+    "text": "[Section: References › References Part 4]\nJacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pages 4171–4186, Minneapolis, Minnesota. Association for Computational Linguistics.",
+    "section_path": "References › References Part 4",
+    "token_estimate": 99,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0065",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 65,
+    "text": "[Section: References › References Part 5]\nBhuwan Dhingra, Jeremy R. Cole, Julian Martin Eisenschlos, Daniel Gillick, Jacob Eisenstein, and William W. Cohen. 2022. Time-aware language models as temporal knowledge bases. Transactions of the Association for Computational Linguistics, 10:257–273.",
+    "section_path": "References › References Part 5",
+    "token_estimate": 71,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0066",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 66,
+    "text": "[Section: References › References Part 6]\nLeo Gao, Stella Biderman, Sid Black, Laurence Golding, Travis Hoppe, Charles Foster, Jason Phang, Horace He, Anish Thite, Noa Nabeshima, et al. 2020. The pile: An 800gb dataset of diverse text for language modeling. arXiv preprint arXiv:2101.00027.",
+    "section_path": "References › References Part 6",
+    "token_estimate": 90,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0067",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 67,
+    "text": "[Section: References › References Part 7]\nLuyu Gao, Aman Madaan, Shuyan Zhou, Uri Alon, Pengfei Liu, Yiming Yang, Jamie Callan, and Graham Neubig. 2022. Pal: Program-aided language models.",
+    "section_path": "References › References Part 7",
+    "token_estimate": 63,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0068",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 68,
+    "text": "[Section: References › References Part 8]\nKelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Ming-Wei Chang. 2020. Realm: Retrieval-augmented language model pre-training.",
+    "section_path": "References › References Part 8",
+    "token_estimate": 53,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0069",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 69,
+    "text": "[Section: References › References Part 9]\nJunxian He, Jiatao Gu, Jiajun Shen, and Marc’Aurelio Ranzato. 2020. Revisiting self-training for neural sequence generation. In International Conference on Learning Representations.",
+    "section_path": "References › References Part 9",
+    "token_estimate": 57,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0070",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 70,
+    "text": "[Section: References › References Part 10]\nOr Honovich, Thomas Scialom, Omer Levy, and Timo Schick. 2022. Unnatural instructions: Tuning language models with (almost) no human labor.",
+    "section_path": "References › References Part 10",
+    "token_estimate": 49,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0071",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 71,
+    "text": "[Section: References › References Part 11]\nGautier Izacard and Edouard Grave. 2021. Distilling knowledge from reader to retriever for question answering. In International Conference on Learning Representations.",
+    "section_path": "References › References Part 11",
+    "token_estimate": 46,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0072",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 72,
+    "text": "[Section: References › References Part 12]\nGautier Izacard, Patrick Lewis, Maria Lomeli, Lucas Hosseini, Fabio Petroni, Timo Schick, Jane Dwivedi-Yu, Armand Joulin, Sebastian Riedel, and Edouard Grave. 2022. Atlas: Few-shot learning with retrieval augmented language models.",
+    "section_path": "References › References Part 12",
+    "token_estimate": 79,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0073",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 73,
+    "text": "[Section: References › References Part 13]\nZiwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii, Yejin Bang, Andrea Madotto, and Pascale Fung. 2022. Survey of hallucination in natural language generation. ACM Computing Surveys.",
+    "section_path": "References › References Part 13",
+    "token_estimate": 74,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0074",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 74,
+    "text": "[Section: References › References Part 14]\nZhengbao Jiang, Frank F. Xu, Jun Araki, and Graham Neubig. 2020. How can we know what language models know? Transactions of the Association for Computational Linguistics, 8:423–438.",
+    "section_path": "References › References Part 14",
+    "token_estimate": 59,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0075",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 75,
+    "text": "[Section: References › References Part 15]\nMandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. 2017. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1601–1611, Vancouver, Canada. Association for Computational Linguistics.",
+    "section_path": "References › References Part 15",
+    "token_estimate": 93,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0076",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 76,
+    "text": "[Section: References › References Part 16]\nArmand Joulin, Edouard Grave, Piotr Bojanowski, Matthijs Douze, Hérve Jégou, and Tomas Mikolov. 2016. Fasttext. zip: Compressing text classification models. arXiv preprint arXiv:1612.03651.",
+    "section_path": "References › References Part 16",
+    "token_estimate": 77,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0077",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 77,
+    "text": "[Section: References › References Part 17]\nNitish Shirish Keskar, Bryan McCann, Lav R. Varshney, Caiming Xiong, and Richard Socher. 2019. Ctrl: A conditional transformer language model for controllable generation.",
+    "section_path": "References › References Part 17",
+    "token_estimate": 56,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0078",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 78,
+    "text": "[Section: References › References Part 18]\nPhilipp Koehn. 2005. Europarl: A parallel corpus for statistical machine translation. In Proceedings of machine translation summit x: papers, pages 79–86.",
+    "section_path": "References › References Part 18",
+    "token_estimate": 47,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0079",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 79,
+    "text": "[Section: References › References Part 19]\nMojtaba Komeili, Kurt Shuster, and Jason Weston. 2022. Internet-augmented dialogue generation. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 8460–8478, Dublin, Ireland. Association for Computational Linguistics.",
+    "section_path": "References › References Part 19",
+    "token_estimate": 79,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0080",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 80,
+    "text": "[Section: References › References Part 1]\nRik Koncel-Kedziorski, Subhro Roy, Aida Amini, Nate Kushman, and Hannaneh Hajishirzi. 2016. MAWPS: A math word problem repository. In Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 1152–1157, San Diego, California. Association for Computational Linguistics.\nTom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin, Kenton Lee, Kristina Toutanova, Llion Jones, Matthew Kelcey, Ming-Wei Chang, Andrew M. Dai, Jakob Uszkoreit, Quoc Le, and Slav Petrov. 2019. Natural questions: A benchmark for question answering research. Transactions of the Association for Computational Linguistics, 7:452–466.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 218,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0081",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 81,
+    "text": "[Section: References › References Part 1]\nAngeliki Lazaridou, Elena Gribovskaya, Wojciech Stokowiec, and Nikolai Grigorev. 2022. Internet-augmented language models through few-shot prompting for open-domain question answering. arXiv preprint arXiv:2203.05115.\nPatrick Lewis, Barlas O˘guz, Ruty Rinott, Sebastian Riedel, and Holger Schwenk. 2019. Mlqa: Evaluating cross-lingual extractive question answering. arXiv preprint arXiv:1910.07475.\nXi Victoria Lin, Todor Mihaylov, Mikel Artetxe, Tianlu Wang, Shuohui Chen, Daniel Simig, Myle Ott, Naman Goyal, Shruti Bhosale, Jingfei Du, Ramakanth Pasunuru, Sam Shleifer, Punit Singh Koura, Vishrav Chaudhary, Brian O’Horo, Jeff Wang, Luke Zettlemoyer, Zornitsa Kozareva, Mona Diab, Veselin Stoyanov, and Xian Li. 2021. Few-shot learning with multilingual language models.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 267,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0082",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 82,
+    "text": "[Section: References › References Part 2]\nJoshua Maynez, Shashi Narayan, Bernd Bohnet, and Ryan McDonald. 2020. On faithfulness and factuality in abstractive summarization.\nDavid McClosky, Eugene Charniak, and Mark Johnson. 2006. Effective self-training for parsing. In Proceedings of the Human Language Technology Conference of the NAACL, Main Conference, pages 152–159, New York City, USA. Association for Computational Linguistics.\nStephen Merity, Caiming Xiong, James Bradbury, and Richard Socher. 2017. Pointer sentinel mixture models. In International Conference on Learning Representations.\nShen-yun Miao, Chao-Chun Liang, and Keh-Yih Su. 2020. A diverse corpus for evaluating and developing English math word problem solvers. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 975–984, Online. Association for Computational Linguistics.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 213,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0083",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 83,
+    "text": "[Section: References › References Part 2]\nReiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu, Long Ouyang, Christina Kim, Christopher Hesse, Shantanu Jain, Vineet Kosaraju, William Saunders, Xu Jiang, Karl Cobbe, Tyna Eloundou, Gretchen Krueger, Kevin Button, Matthew Knight, Benjamin Chess, and John Schulman. 2021. Webgpt: Browser-assisted question-answering with human feedback.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 107,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0084",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 84,
+    "text": "[Section: References › References Part 3]\nAaron Parisi, Yao Zhao, and Noah Fiedel. 2022. Talm: Tool augmented language models.\nArkil Patel, Satwik Bhattamishra, and Navin Goyal. 2021. Are NLP models really able to solve simple math word problems? In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 2080–2094, Online. Association for Computational Linguistics.\nFabio Petroni, Aleksandra Piktus, Angela Fan, Patrick Lewis, Majid Yazdani, Nicola De Cao, James Thorne, Yacine Jernite, Vladimir Karpukhin, Jean Maillard, Vassilis Plachouras, Tim Rocktäschel, and Sebastian Riedel. 2021. KILT: a benchmark for knowledge intensive language tasks. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 2523–2544, Online. Association for Computational Linguistics.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 239,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0085",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 85,
+    "text": "[Section: References › References Part 3]\nFabio Petroni, Tim Rocktäschel, Sebastian Riedel, Patrick Lewis, Anton Bakhtin, Yuxiang Wu, and Alexander Miller. 2019. Language models as knowledge bases? In Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP), pages 2463–2473, Hong Kong, China. Association for Computational Linguistics.\nAlec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever, et al. 2019. Language models are unsupervised multitask learners. OpenAI blog, 1(8):9.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 168,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0086",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 86,
+    "text": "[Section: References › References Part 4]\nRoi Reichart and Ari Rappoport. 2007. Self-training for enhancement and domain adaptation of statistical parsers trained on small datasets. In Proceedings of the 45th Annual Meeting of the Association of Computational Linguistics, pages 616–623, Prague, Czech Republic. Association for Computational Linguistics.\nStephen E Robertson, Steve Walker, Susan Jones, Micheline M Hancock-Beaulieu, Mike Gatford, et al. 1995. Okapi at trec-3. Nist Special Publication Sp, 109:109.\nTimo Schick, Jane Dwivedi-Yu, Zhengbao Jiang, Fabio Petroni, Patrick Lewis, Gautier Izacard, Qingfei You, Christoforos Nalmpantis, Edouard Grave, and Sebastian Riedel. 2022. Peer: A collaborative language model.\nTimo Schick and Hinrich Schütze. 2021a. Exploiting cloze-questions for few-shot text classification and natural language inference. In Proceedings of the",
+    "section_path": "References › References Part 4",
+    "token_estimate": 227,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0087",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 87,
+    "text": "[Section: References › References]\n16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume, pages 255–269, Online. Association for Computational Linguistics.\nTimo Schick and Hinrich Schütze. 2021b. Generating datasets with pretrained language models. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, pages 6943–6951, Online and Punta Cana, Dominican Republic. Association for Computational Linguistics.\nKurt Shuster, Jing Xu, Mojtaba Komeili, Da Ju, Eric Michael Smith, Stephen Roller, Megan Ung, Moya Chen, Kushal Arora, Joshua Lane, Morteza Behrooz, William Ngan, Spencer Poff, Naman Goyal, Arthur Szlam, Y-Lan Boureau, Melanie Kambadur, and Jason Weston. 2022. Blenderbot 3: a deployed conversational agent that continually learns to responsibly engage.",
+    "section_path": "References › References",
+    "token_estimate": 204,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0088",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 88,
+    "text": "[Section: References › References]\nRomal Thoppilan, Daniel De Freitas, Jamie Hall, Noam Shazeer, Apoorv Kulshreshtha, Heng-Tze Cheng, Alicia Jin, Taylor Bos, Leslie Baker, Yu Du, YaGuang Li, Hongrae Lee, Huaixiu Steven Zheng, Amin Ghafouri, Marcelo Menegali, Yanping Huang, Maxim Krikun, Dmitry Lepikhin, James Qin, Dehao Chen, Yuanzhong Xu, Zhifeng Chen, Adam Roberts, Maarten Bosma, Vincent Zhao, Yanqi Zhou, Chung-Ching Chang, Igor Krivokon, Will Rusch, Marc Pickett, Pranesh Srinivasan, Laichee Man, Kathleen Meier-Hellstern, Meredith Ringel Morris, Tulsee Doshi, Renelito Delos Santos, Toju Duke, Johnny Soraker, Ben Zevenbergen, Vinodkumar Prabhakaran, Mark Diaz, Ben Hutchinson, Kristen Olson, Alejandra Molina, Erin Hoffman-John, Josh Lee, Lora Aroyo, Ravi Rajakumar, Alena Butryna, Matthew Lamm, Viktoriya Kuzmina, Joe Fenton, Aaron Cohen, Rachel Bernstein, Ray Kurzweil, Blaise Aguera-Arcas, Claire Cui, Marian Croak, Ed Chi, and Quoc Le. 2022. Lamda: Language models for dialog applications.",
+    "section_path": "References › References",
+    "token_estimate": 315,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0089",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 89,
+    "text": "[Section: References › References]\nBen Wang and Aran Komatsuzaki. 2021. GPT-J-6B: A 6 Billion Parameter Autoregressive Language Model. https://github.com/kingoflolz/mesh-transformer-jax.\nYizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A. Smith, Daniel Khashabi, and Hannaneh Hajishirzi. 2022. Self-instruct: Aligning language model with self generated instructions.\nJason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, and William Fedus. 2022. Emergent abilities of large language models.\nGuillaume Wenzek, Marie-Anne Lachaux, Alexis Conneau, Vishrav Chaudhary, Francisco Guzmán, Armand Joulin, and Edouard Grave. 2020. CCNet: Extracting high quality monolingual datasets from web crawl data. In Proceedings of the Twelfth Language Resources and Evaluation Conference, pages 4003–4012, Marseille, France. European Language Resources Association.",
+    "section_path": "References › References",
+    "token_estimate": 293,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0090",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 90,
+    "text": "[Section: References › References]\nShunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. 2022. React: Synergizing reasoning and acting in language models.\nDavid Yarowsky. 1995. Unsupervised word sense disambiguation rivaling supervised methods. In 33rd Annual Meeting of the Association for Computational Linguistics, pages 189–196, Cambridge, Massachusetts, USA. Association for Computational Linguistics.\nEric Zelikman, Yuhuai Wu, Jesse Mu, and Noah D. Goodman. 2022. Star: Bootstrapping reasoning with reasoning.\nSusan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christopher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, Todor Mihaylov, Myle Ott, Sam Shleifer, Kurt Shuster, Daniel Simig, Punit Singh Koura, Anjali Sridhar, Tianlu Wang, and Luke Zettlemoyer. 2022. Opt: Open pretrained transformer language models.",
+    "section_path": "References › References",
+    "token_estimate": 251,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0091",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 91,
+    "text": "[Section: References › API Details and Sampling Parameters]\nWhen sampling and ﬁltering API calls, by default we use values of τs = 0.05 and τf = 1.0 – i.e., we only make API calls at positions where the probability of the <API> token is at least 5%, and we keep API calls if they reduce the loss by at least 1.0. We only keep the top k = 5 such positions and sample up to m = 5 API calls for each position identiﬁed in a piece of text. Due to the heuristic ﬁltering described below, we generate API calls for the calculator and machine translation system on only a small subset of C; to compensate for this, we set τs = 0.0, k = 20 and m = 10 for these tools. As the resulting sets of API calls are still comparably small, we additionally set τf = 0.5.",
+    "section_path": "References › API Details and Sampling Parameters",
+    "token_estimate": 203,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0092",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 92,
+    "text": "[Section: References › Implementation: Question Answering and Calculator]\nQuestion Answering We use the Atlas model of Izacard et al. (2022) ﬁnetuned on Natural Questions (Kwiatkowski et al., 2019) as our question answering system. For creating C∗ we use Atlas-large, enabling us to efﬁciently process millions of API calls; during inference, we use the larger Atlas-xxl model.\nCalculator Our calculator is based on a simple Python script and only supports the operators “+”, “−”, “∗”, and “/”. It does not return any result for syntactically invalid equations. For sampling API calls, we apply heuristic ﬁlters to our subset of CCNet and only process documents that either (i) contain at least three numbers within a window of 100 tokens, where one of these numbers is the result of applying a mathematical operation to the other two, (ii) contain one of the sequences “=”, “equals”, “equal to”, “total of”, “average of” followed by a number, or (iii) contain at least three numbers; for texts that only match the last criterion, we only keep a random subset of 1%.",
+    "section_path": "References › Implementation: Question Answering and Calculator",
+    "token_estimate": 254,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0093",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 93,
+    "text": "[Section: References › Implementation: Calendar and Machine Translation]\nCalendar For creating our dataset C∗, we operate under the assumption that the calendar date in such cases should be the date that the document was created. We approximate this by extracting the date from the URL, if it is present. We ﬁlter out texts for which a date cannot be extracted, leaving around 18% of the documents.",
+    "section_path": "References › Implementation: Calendar and Machine Translation",
+    "token_estimate": 83,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0094",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 94,
+    "text": "[Section: References › Implementation: Calendar and Machine Translation]\nMachine Translation For both training and inference, we use the 600M parameter NLLB (Costa-jussà et al., 2022) as our machine translation (MT) model. The source language is automatically detected using the fastText classiﬁer (Joulin et al., 2016), while the target language is always set to English. Since most of the CCNet dataset is in English, we ﬁlter out the parts that contain only English text before generating API calls. More specifically, we only keep those paragraphs which contain text chunks in a language other than English preceded and followed by English text. We use text chunks of size 10 tokens. To determine whether the middle text chunk is in a language different than English we again use the fastText classiﬁer with a conﬁdence greater than 0.8. We also ﬁlter out any text chunks that contain only numbers or special symbols",
+    "section_path": "References › Implementation: Calendar and Machine Translation",
+    "token_estimate": 208,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0095",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 95,
+    "text": "[Section: References › Implementation: Calendar and Machine Translation]\n. This ﬁltering mechanism allows us to generate data more efﬁciently by focusing our API call generations in places where the MT tool is likely to be helpful. After generating the MT API calls, we additionally remove from our training set those where the input to the MT tool appears after the API call but not before it. While during data generation the model can look ahead to generate API calls, this is not possible at inference time, so we want to dissuade the model from calling the API in such cases.",
+    "section_path": "References › Implementation: Calendar and Machine Translation",
+    "token_estimate": 119,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0096",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 96,
+    "text": "[Section: References › Prompts: Question Answering]\nQuestion Answering We use the following prompt for the question answering tool:\nYour task is to add calls to a Question Answering API to a piece of text.\nThe questions should help you get information required to complete the text. You can call the API by writing \"[QA(question)]\" where \"question\" is the question you want to ask. Here are some examples of API calls:\nInput: Joe Biden was born in Scranton, Pennsylvania.\nOutput: Joe Biden was born in [QA(\"Where was Joe Biden born?\")] Scranton, [QA(\"In which state is Scranton?\")] Pennsylvania.\nInput: Coca-Cola, or Coke, is a carbonated soft drink manufactured by the Coca-Cola Company.\nOutput: Coca-Cola, or [QA(\"What other name is Coca-Cola known by?\")] Coke, is a carbonated soft drink manufactured by [QA(\"Who manufactures Coca-Cola?\")] the Coca-Cola Company.\nInput: x\nOutput:",
+    "section_path": "References › Prompts: Question Answering",
+    "token_estimate": 204,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0097",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 97,
+    "text": "[Section: References › Prompts: Calculator]\nCalculator We use the following prompt for the calculator:\nYour task is to add calls to a Calculator API to a piece of text.",
+    "section_path": "References › Prompts: Calculator",
+    "token_estimate": 36,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0098",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 98,
+    "text": "[Section: References › Calculator API Usage Examples]\nThe calls should help you get information required to complete the text. You can call the API by writing \"[Calculator(expression)]\" where \"expression\" is the expression to be computed. Here are some examples of API calls:\nInput: The number in the next term is 18 + 12 x 3 = 54.\nOutput: The number in the next term is 18 + 12 x 3 = [Calculator(18 + 12 * 3)] 54.\nInput: The population is 658,893 people. This is 11.4% of the national average of 5,763,868 people.\nOutput: The population is 658,893 people. This is 11.4% of the national average of [Calculator(658,893 / 11.4%)] 5,763,868 people.\nInput: A total of 252 qualifying matches were played, and 723 goals were scored (an average of 2.87 per match). This is three times less than the 2169 goals last year.\nOutput: A total of 252 qualifying matches were played, and 723 goals were scored (an average of [Calculator(723 / 252)] 2.87 per match). This is twenty goals more than the [Calculator(723 - 20)] 703 goals last year.",
+    "section_path": "References › Calculator API Usage Examples",
+    "token_estimate": 283,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0099",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 99,
+    "text": "[Section: References › Calculator API Usage Examples]\nInput: I went to Paris in 1994 and stayed there until 2011, so in total, it was 17 years.\nOutput: I went to Paris in 1994 and stayed there until 2011, so in total, it was [Calculator(2011 - 1994)] 17 years.\nInput: From this, we have 4 * 30 minutes = 120 minutes.\nOutput: From this, we have 4 * 30 minutes = [Calculator(4 * 30)] 120 minutes.",
+    "section_path": "References › Calculator API Usage Examples",
+    "token_estimate": 120,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0100",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 100,
+    "text": "[Section: References › Wikipedia Search API Usage Examples]\nWikipedia Search We use the following prompt for the Wikipedia search tool:\nYour task is to complete a given piece of text. You can use a Wikipedia Search API to look up information. You can do so by writing \"[WikiSearch(term)]\" where \"term\" is the search term you want to look up. Here are some examples of API calls:\nInput: The colors on the flag of Ghana have the following meanings: red is for the blood of martyrs, green for forests, and gold for mineral wealth.\nOutput: The colors on the flag of Ghana have the following meanings: red is for [WikiSearch(\"Ghana flag red meaning\")] the blood of martyrs, green for forests, and gold for mineral wealth.\nInput: But what are the risks during production of nanomaterials? Some nanomaterials may give rise to various kinds of lung damage.\nOutput: But what are the risks during production of nanomaterials? [WikiSearch(\"nanomaterial production risks\")] Some nanomaterials may give rise to various kinds of lung damage.",
+    "section_path": "References › Wikipedia Search API Usage Examples",
+    "token_estimate": 228,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0101",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 101,
+    "text": "[Section: References › Wikipedia Search API Usage Examples]\nInput: Metformin is the first-line drug for patients with type 2 diabetes and obesity.\nOutput: Metformin is the first-line drug for [WikiSearch(\"Metformin first-line drug\")] patients with type 2 diabetes and obesity.",
+    "section_path": "References › Wikipedia Search API Usage Examples",
+    "token_estimate": 62,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0102",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 102,
+    "text": "[Section: References › Machine Translation API Usage Examples]\nMachine Translation We use the following prompt for the machine translation tool:\nYour task is to complete a given piece of text by using a Machine Translation API.\nYou can do so by writing \"[MT(text)]\" where text is the text to be translated into English.\nHere are some examples:\nInput: He has published one book: O homem suprimido (“The Supressed Man”)\nOutput: He has published one book: O homem suprimido [MT(O homem suprimido)] (“The Supressed Man”)\nInput: In Morris de Jonge’s Jeschuah, der klassische jüdische Mann, there is a description of a Jewish writer\nOutput: In Morris de Jonge’s Jeschuah, der klassische jüdische Mann [MT(der klassische jüdische Mann)], there is a description of a Jewish writer\nInput: 南京高淳县住房和城乡建设局城市新区设计 a plane of reference Gaochun is one of seven districts of the provincial capital Nanjing\nOutput: [MT(南京高淳县住房和城乡建设局城市新区设计)] a plane of reference Gaochun is one of seven districts of the provincial capital Nanjing",
+    "section_path": "References › Machine Translation API Usage Examples",
+    "token_estimate": 279,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0103",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 103,
+    "text": "[Section: References › Calendar API Usage Examples]\nCalendar We use the following prompt for the calendar tool:\nYour task is to add calls to a Calendar API to a piece of text. The API calls should help you get information required to complete the text. You can call the API by writing \"[Calendar()]\" Here are some examples of API calls:\nInput: Today is the first Friday of the year.\nOutput: Today is the first [Calendar()] Friday of the year.",
+    "section_path": "References › Calendar API Usage Examples",
+    "token_estimate": 95,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0104",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 104,
+    "text": "[Section: References › Toolformer Training]\nWe use up to 25k examples per API. Max sequence length 1,024. Effective batch size of 128. All models are trained using DeepSpeed’s ZeRO-3 (Rasley et al., 2020). We used 8 NVIDIA A100 40GB GPUs with BF16. Training up to 2k steps, where we evaluate PPL on a small development set from CCNet containing 1,000 examples every 500 steps. We pick the checkpoint that performs best.",
+    "section_path": "References › Toolformer Training",
+    "token_estimate": 112,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0105",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 105,
+    "text": "[Section: References › Zero-Shot Prompts]\nC.1 LAMA and TEMPLAMA\nFor both LAMA and TEMPLAMA, given an input text x, we use the following prompt: Please complete the following text so that it is factually correct: x.\n\nC.2 Math Benchmarks\nFor all math benchmarks, given a context x and a question q, our prompt is: x q The answer is.\n\nC.3 Question Answering\nFor all question answering datasets, including DATESET, we simply prefix the question with Answer the following question:. We append a question mark if the question does not already end with one.\n\nC.4 Multilingual Question Answering\nFor MLQA, given a context x and a question q, our prompt is: Your task is to answer a question based on the following paragraph: x Now answer the following question in English: q.",
+    "section_path": "References › Zero-Shot Prompts",
+    "token_estimate": 181,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0106",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 106,
+    "text": "[Section: References › DATESET Creation and Templates]\nD DATESET\nDATESET is created by first randomly selecting 500 “current dates”. For each current date, another relatively past/future date is randomly selected within a four-year range, and the two dates are used to fill the query templates in Table 11. An example of one such query using the first template would be, “How many days ago was August 14, 2020?” If called, the Calendar tool would return the presumed current date (e.g., “Today is Sunday, November 20, 2020”).\n\nTable 11: Templates used to create DATESET where a current_date is randomly selected. For each current_date, a random past_date and future_date is generated and used to fill each template, if relevant. The federal holidays in the United States (e.g., Thanksgiving) were used in the templates involving holidays.",
+    "section_path": "References › DATESET Creation and Templates",
+    "token_estimate": 185,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0107",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 107,
+    "text": "[Section: References › DATESET Creation and Templates]\nTemplate Size\nHow many days {ago was, are there until} {past_date, future_date}? 400\nWhat {day of the week, day of the month, month, year} was it (current_date – past_date) {days, weeks, months, years} ago? 800\nWhat {day of the week, day of the month, month, year} will it be in (future_date – current_date) days? 800\nWhat day of the week {is, was} it on {past_date, future_date}? 400\nWhat {day of the week, day of the month, month} {is, was} holiday this year? 1,800\nHow many {days, weeks, months, years} {ago was, are there until} holiday this year? 1,200\nWhat {day of the week, day of the month, month, year} {is, was} it {the day before yesterday, yesterday, today, tomorrow, the day after tomorrow}? 4,000\nTotal 9,400",
+    "section_path": "References › DATESET Creation and Templates",
+    "token_estimate": 233,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0108",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 108,
+    "text": "[Section: Abstract]\nu Roberto Dessì† Roberta Raileanu\nMaria Lomeli Luke Zettlemoyer Nicola Cancedda Thomas Scialom\nMeta AI Research †Universitat Pompeu Fabra\nAbstract\nLanguage models (LMs) exhibit remarkable\nabilities to solve new tasks from just a few\nexamples or textual instructions, especially at\nscale. They also, paradoxically, struggle with\nbasic functionality, such as arithmetic or fac-\ntual lookup, where much simpler and smaller\nmodels excel. In this paper, we show that\nLMs can teach themselves to use external tools\nvia simple APIs and achieve the best of both\nworlds. We introduce Toolformer, a model\ntrained to decide which APIs to call, when to\ncall them, what arguments to pass, and how to\nbest incorporate the results into future token\nprediction. This is done in a self-supervised\nway, requiring nothing more than a handful of\ndemonstrations for each API. We incorporate\na range of tools, including a calculator, a Q&A\nsystem, a search engine, a translation system,\nand a calendar.",
+    "section_path": "Abstract",
+    "token_estimate": 238,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0109",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 109,
+    "text": "[Section: 2 Approach]\nat was used to pretrain a model in the ﬁrst place.\nThis ensures that the model does not lose any\nof its generality and language modeling abilities.\nWe conduct experiments on a variety of differ-\nent downstream tasks, demonstrating that after\nlearning to use tools, Toolformer, which is based\non a pretrained GPT-J model (Wang and Komat-\nsuzaki, 2021) with 6.7B parameters, achieves much\nstronger zero-shot results, clearly outperforming a\nmuch larger GPT-3 model (Brown et al., 2020) and\nseveral other baselines on various tasks.\n2 Approach\nOur aim is to equip a language model M with the\nability to use different tools by means of API calls.\nWe require that inputs and outputs for each API\ncan be represented as text sequences. This allows\nseamless insertion of API calls into any given text,\nusing special tokens to mark the start and end of\neach such call.\nWe represent each API call as a tuple c = (ac,ic)\nwhere ac is the name of the API and ic is the cor-\nresponding input.",
+    "section_path": "2 Approach",
+    "token_estimate": 248,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0110",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 110,
+    "text": "[Section: 3 Tools]\nat help\nM predict future tokens, ﬁnetuning on C∗ enables\nthe language model to decide when and how to use\nwhich tool, based purely on its own feedback.\nInference When generating text with M after\nﬁnetuning with our approach, we perform regular\ndecoding until M produces the “→” token, indicat-\ning that it next expects the response for an API call.\nAt this point, we interrupt the decoding process,\ncall the appropriate API to get a response, and con-\ntinue the decoding process after inserting both the\nresponse and the </API> token.\n3 Tools\nWe explore a variety of tools to address different\nshortcomings of regular LMs. The only constraints\nwe impose on these tools is that (i) both their inputs\nand outputs can be represented as text sequences,\nand (ii) we can obtain a few demonstrations of\ntheir intended use. Concretely, we explore the fol-\nlowing ﬁve tools: a question answering system, a\nWikipedia search engine, a calculator, a calendar,\nand a machine translation system.",
+    "section_path": "3 Tools",
+    "token_estimate": 236,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0111",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 111,
+    "text": "[Section: 3 Tools]\nr sampling\nAPI calls, we apply heuristic ﬁlters to our subset of\nCCNet and only process documents that either (i)\ncontain at least three numbers within a window of\n100 tokens, where one of these numbers is the result\nof applying a mathematical operation to the other\ntwo, (ii) contain one of the sequences “=”, “equals”,\n“equal to”, “total of”, “average of” followed by a\nnumber, or (iii) contain at least three numbers; for\ntexts that only match the last criterion, we only\nkeep a random subset of 1%.\nCalendar For creating our dataset C∗, we operate\nunder the assumption that the calendar date in such\ncases should be the date that the document was\ncreated. We approximate this by extracting the date\nfrom the URL, if it is present. We ﬁlter out texts for\nwhich a date cannot be extracted, leaving around\n18% of the documents.\nMachine Translation For both training and in-\nference, we use the 600M parameter NLLB (Costa-\njussà et al., 2022) as our machine translation (MT)\nmodel.",
+    "section_path": "3 Tools",
+    "token_estimate": 253,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0112",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 112,
+    "text": "[Section: 4.2 Downstream Tasks]\ntoken, but whenever it is one of the k most likely\ntokens. For k = 1, this corresponds to regular\ngreedy decoding; we instead use k = 10 to in-\ncrease the disposition of our model to make use of\nthe APIs that it has access to. At the same time,\nwe only at most one API call per input to make\nsure the model does not get stuck in a loop where\nit constantly calls APIs without producing any ac-\ntual output. The effect of these modiﬁcations is\nexplored in Section 5.\n4.2.1 LAMA\nWe evaluate our models on the SQuAD, Google-\nRE and T-REx subsets of the LAMA benchmark\n(Petroni et al., 2019). For each of these subsets, the\ntask is to complete a short statement with a miss-\ning fact (e.g., a date or a place). As LAMA was\noriginally designed to evaluate masked language\nmodels (e.g., Devlin et al., 2019), we ﬁlter out ex-\namples where the mask token is not the ﬁnal token,\nso that the remaining examples can be processed\nin a left-to-right fashion. To account for differe",
+    "section_path": "4.2 Downstream Tasks",
+    "token_estimate": 275,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0113",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 113,
+    "text": "[Section: 4.2.1 LAMA]\nact (e.g., a date or a place). As LAMA was\noriginally designed to evaluate masked language\nmodels (e.g., Devlin et al., 2019), we ﬁlter out ex-\namples where the mask token is not the ﬁnal token,\nso that the remaining examples can be processed\nin a left-to-right fashion. To account for different\ntokenizations and added complexity from not in-\nforming the model that a single word is required,\nwe use a slightly more lenient evaluation criterion\nthan exact match and simply check whether the\ncorrect word is within the ﬁrst ﬁve words predicted\nby the model. As LAMA is based on statements\nobtained directly from Wikipedia, we prevent Tool-\nformer from using the Wikipedia Search API to\navoid giving it an unfair advantage.\nResults for all models can be seen in Table 3.\nAll GPT-J models without tool use achieve similar\nperformance. Crucially, Toolformer clearly outper-\nforms these baseline models, improving upon the\nbest baseline by 11.7, 5.2 and 18.6 points, respec-\ntively.",
+    "section_path": "4.2.1 LAMA",
+    "token_estimate": 251,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0114",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 114,
+    "text": "[Section: 4.2.1 LAMA]\na left-to-right fashion. To account for different\ntokenizations and added complexity from not in-\nforming the model that a single word is required,\nwe use a slightly more lenient evaluation criterion\nthan exact match and simply check whether the\ncorrect word is within the ﬁrst ﬁve words predicted\nby the model. As LAMA is based on statements\nobtained directly from Wikipedia, we prevent Tool-\nformer from using the Wikipedia Search API to\navoid giving it an unfair advantage.\nResults for all models can be seen in Table 3.\nAll GPT-J models without tool use achieve similar\nperformance. Crucially, Toolformer clearly outper-\nforms these baseline models, improving upon the\nbest baseline by 11.7, 5.2 and 18.6 points, respec-\ntively. It also clearly outperforms OPT (66B) and\nGPT-3 (175B), despite both models being much\nlarger. This is achieved because the model inde-\npendently decides to ask the question answering\ntool for the required information in almost all cases\n(98.1%)",
+    "section_path": "4.2.1 LAMA",
+    "token_estimate": 244,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0115",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 115,
+    "text": "[Section: 4.2.5 Temporal Datasets]\nET. However, closer inspec-\ntion shows that improvements on TEMPLAMA\ncan not be attributed to the calendar tool, which is\nonly used for 0.2% of all examples, but mostly to\nthe Wikipedia search and question answering tools,\nwhich Toolformer calls the most. This makes sense\ngiven that named entities in TEMPLAMA are often\nso speciﬁc and rare that even knowing the exact\ndate alone would be of little help. The best course\nof action for this dataset – ﬁrst querying the calen-\ndar API to get the current date, and then querying\nthe question answering system with this date – is\nnot only prohibited by our restriction of using at\nmost one API call per example, but also hard to\nlearn for Toolformer given that all API calls in its\ntraining data are sampled independently.\nFor DATESET, on the other hand, the consider-\nable improvement of Toolformer compared to other\nmodels can be fully accredited to the calendar tool,\nwhich it makes use of for 54.8% of all examples.",
+    "section_path": "4.2.5 Temporal Datasets",
+    "token_estimate": 237,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.04761::c0116",
+    "doc_id": "arxiv:2302.04761",
+    "ordinal": 116,
+    "text": "[Section: 1 Introduction]\nhuman-written examples\nof how an API can be used, we let a LM annotate\na huge language modeling dataset with potential\nAPI calls. We then use a self-supervised loss to\ndetermine which of these API calls actually help\nthe model in predicting future tokens. Finally, we\nﬁnetune the LM itself on the API calls that it con-\nsiders useful. As illustrated in Figure 1, through\nthis simple approach, LMs can learn to control a va-\nriety of tools, and to choose for themselves which\ntool to use when and how.\nAs our approach is agnostic of the dataset be-\ning used, we can apply it to the exact same dataset\nthat was used to pretrain a model in the ﬁrst place.\nThis ensures that the model does not lose any\nof its generality and language modeling abilities.\nWe conduct experiments on a variety of differ-\nent downstream tasks, demonstrating that after\nlearning to use tools, Toolformer, which is based\non a pretrained GPT-J model (Wang and Komat-\nsuzaki, 2021) with 6.7B parameters",
+    "section_path": "1 Introduction",
+    "token_estimate": 243,
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topics": [
+      "eval",
+      "llm",
+      "tool-use",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2023-02-09T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]
