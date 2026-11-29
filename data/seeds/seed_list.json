@@ -437,6 +437,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Lamport OA PDF"
+    },
+    {
+      "doc_id": "url:sre-book",
+      "source": "url",
+      "title": "Google SRE Book (selected chapters)",
+      "primary_url": "https://sre.google/sre-book/table-of-contents/",
+      "bucket": "backend_ops_design",
+      "priority": 23,
+      "status": "done",
+      "seed_pages": 9,
+      "notes": "Bounded free OA chapters from sre.google only; no whole-book TOC crawl"
     }
   ]
 }
