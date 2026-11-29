@@ -1,0 +1,13 @@
+{
+  "doc_id": "arxiv:2211.09110",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
+  "n_questions": 14,
+  "collection_points": null,
+  "run_id": null,
+  "blocked": true,
+  "batch": true,
+  "aggregate_atk": null,
+  "ragas": null,
+  "block_reason": "OpenAI billing hard limit / no credits remaining during --from-lock --batch embed"
+}
