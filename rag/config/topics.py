@@ -29,6 +29,7 @@ TOPICS: frozenset[str] = frozenset(
         "kubernetes",
         "databases",
         "distributed",
+        "networking",
     }
 )
 

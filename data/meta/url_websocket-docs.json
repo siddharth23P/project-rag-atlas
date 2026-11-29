@@ -1,0 +1,26 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:websocket-docs",
+  "title": "WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+  "authors": [
+    "IETF",
+    "MDN Web Docs",
+    "nginx"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+  "abstract": "WebSocket protocol RFC 6455, MDN WebSockets API and WebSocket interface, writing WebSocket servers and clients, CloseEvent and MessageEvent, plus nginx HTTP WebSocket proxying.",
+  "topics": [
+    "networking"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 8,
+  "pdf_sha256": "69bc9ee0c6e9370787fade08d06d283f123621c5faeb10e780dfdbc3a4d50435",
+  "ingested_at": "2026-11-29T02:41:24.160626Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

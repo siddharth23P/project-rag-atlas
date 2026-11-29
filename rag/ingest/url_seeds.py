@@ -923,6 +923,33 @@ POSTGRESQL_DOCS = UrlSeedSpec(
     authors=("The PostgreSQL Global Development Group",),
 )
 
+
+# Primary: https://www.rfc-editor.org/rfc/rfc6455.html
+# Wave E Batch 6B — RFC 6455 + MDN WebSocket API + nginx proxy; no crawl.
+WEBSOCKET_DOCS = UrlSeedSpec(
+    slug="websocket-docs",
+    title="WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+    source_url="https://www.rfc-editor.org/rfc/rfc6455.html",
+    seed_urls=(
+        "https://www.rfc-editor.org/rfc/rfc6455.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+        "https://nginx.org/en/docs/http/websocket.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications",
+        "https://developer.mozilla.org/en-US/docs/Web/API/CloseEvent",
+        "https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent",
+    ),
+    topics=("networking",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "WebSocket protocol RFC 6455, MDN WebSockets API and WebSocket "
+        "interface, writing WebSocket servers and clients, CloseEvent and "
+        "MessageEvent, plus nginx HTTP WebSocket proxying."
+    ),
+    authors=("IETF", "MDN Web Docs", "nginx"),
+)
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -940,4 +967,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     REDIS_DOCS.slug: REDIS_DOCS,
     KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
     POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
+    WEBSOCKET_DOCS.slug: WEBSOCKET_DOCS,
 }
