@@ -97,3 +97,4 @@ jobs:
           python -m scripts.validate_eval --doc-id url:kafka-docs
           python -m scripts.validate_eval --doc-id url:websocket-docs
           python -m scripts.validate_eval --doc-id url:use-the-index-luke
+          python -m scripts.validate_eval --doc-id url:linux-man7-kernel

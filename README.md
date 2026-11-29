@@ -218,6 +218,11 @@ python -m scripts.ingest_url --slug use-the-index-luke
 python -m scripts.validate_eval --doc-id url:use-the-index-luke
 python -m scripts.index_doc --doc-id url:use-the-index-luke --from-lock --batch
 python -m scripts.run_eval --doc-id url:use-the-index-luke --batch
+# Linux man-pages + Kernel docs (Batch 6C):
+python -m scripts.ingest_url --slug linux-man7-kernel
+python -m scripts.validate_eval --doc-id url:linux-man7-kernel
+python -m scripts.index_doc --doc-id url:linux-man7-kernel --from-lock --batch
+python -m scripts.run_eval --doc-id url:linux-man7-kernel --batch
 ```
 
 Seeds live in `rag/ingest/url_seeds.py` / `rag/ingest/oa_pdf_seeds.py` / `data/seeds/seed_list.json`. Content SHA is stored in frozen `pdf_sha256`.
