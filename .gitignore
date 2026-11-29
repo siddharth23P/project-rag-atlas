@@ -75,6 +75,7 @@ data/raw/**
 !data/raw/arxiv_2302.13971.pdf
 !data/raw/url_kubernetes-docs.txt
 !data/raw/url_postgresql-docs.txt
+!data/raw/arxiv_2303.18223.pdf
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -127,6 +128,7 @@ data/meta/**
 !data/meta/arxiv_2302.13971.json
 !data/meta/url_kubernetes-docs.json
 !data/meta/url_postgresql-docs.json
+!data/meta/arxiv_2303.18223.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -180,6 +182,7 @@ data/eval/**
 !data/eval/arxiv_2302.13971.json
 !data/eval/url_kubernetes-docs.json
 !data/eval/url_postgresql-docs.json
+!data/eval/arxiv_2303.18223.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**

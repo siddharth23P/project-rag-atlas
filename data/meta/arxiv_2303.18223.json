@@ -1,0 +1,49 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2303.18223",
+  "title": "A Survey of Large Language Models",
+  "authors": [
+    "Wayne Xin Zhao",
+    "Kun Zhou",
+    "Junyi Li",
+    "Tianyi Tang",
+    "Xiaolei Wang",
+    "Yupeng Hou",
+    "Yingqian Min",
+    "Beichen Zhang",
+    "Junjie Zhang",
+    "Zican Dong",
+    "Yifan Du",
+    "Chen Yang",
+    "Yushuo Chen",
+    "Zhipeng Chen",
+    "Jinhao Jiang",
+    "Ruiyang Ren",
+    "Yifan Li",
+    "Xinyu Tang",
+    "Zikang Liu",
+    "Peiyu Liu",
+    "Jian-Yun Nie",
+    "Ji-Rong Wen"
+  ],
+  "published_date": "2023-03-31",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2303.18223v19",
+  "abstract": "Language is essentially a complex, intricate system of human expressions governed by grammatical rules. It poses a significant challenge to develop capable AI algorithms for comprehending and grasping a language. As a major approach, language modeling has been widely studied for language understanding and generation in the past two decades, evolving from statistical language models to neural language models. Recently, pre-trained language models (PLMs) have been proposed by pre-training Transformer models over large-scale corpora, showing strong capabilities in solving various NLP tasks. Since researchers have found that model scaling can lead to performance improvement, they further study the scaling effect by increasing the model size to an even larger size. Interestingly, when the parameter scale exceeds a certain level, these enlarged language models not only achieve a significant performance improvement but also show some special abilities that are not present in small-scale language models. To discriminate the difference in parameter scale, the research community has coined the term large language models (LLM) for the PLMs of significant size. Recently, the research on LLMs has been largely advanced by both academia and industry, and a remarkable progress is the launch of ChatGPT, which has attracted widespread attention from society. The technical evolution of LLMs has been making an important impact on the entire AI community, which would revolutionize the way how we develop and use AI algorithms. In this survey, we review the recent advances of LLMs by introducing the background, key findings, and mainstream techniques. In particular, we focus on four major aspects of LLMs, namely pre-training, adaptation tuning, utilization, and capacity evaluation. Besides, we also summarize the available resources for developing LLMs and discuss the remaining issues for future directions.",
+  "topics": [
+    "eval",
+    "llm",
+    "transformers"
+  ],
+  "paper_type": "survey",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 144,
+  "pdf_sha256": "585551fe1a17793d141f6bff3e595e63151e867a53353991c3c9891facc72377",
+  "ingested_at": "2026-11-29T02:38:22.333086Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "llm_draft_review"
+  ]
+}
