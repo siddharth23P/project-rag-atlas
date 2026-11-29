@@ -1,0 +1,30 @@
+{
+  "doc_id": "url:kubernetes-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://kubernetes.io/docs/concepts/",
+  "pdf_path": "data/raw/url_kubernetes-docs.txt",
+  "pdf_sha256": "f8a88f1fc066e3ba288393d2dec69dd73555af0fd234b87ec7f0ff845a33400e",
+  "byte_size": 220005,
+  "fetched_at": "2026-11-28T20:08:09.150233Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=11",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://kubernetes.io/docs/concepts/overview/",
+    "https://kubernetes.io/docs/concepts/architecture/",
+    "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+    "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+    "https://kubernetes.io/docs/concepts/workloads/pods/",
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "https://kubernetes.io/docs/concepts/storage/volumes/",
+    "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "https://kubernetes.io/docs/concepts/security/overview/"
+  ]
+}

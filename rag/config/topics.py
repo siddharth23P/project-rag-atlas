@@ -26,6 +26,7 @@ TOPICS: frozenset[str] = frozenset(
         "validation",
         # Wave E Batch 6A — containers / runtime
         "containers",
+        "kubernetes",
     }
 )
 

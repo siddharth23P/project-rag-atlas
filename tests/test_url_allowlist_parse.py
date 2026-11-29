@@ -128,6 +128,14 @@ def test_redis_hosts_allowlisted() -> None:
     assert not url_host_allowed("https://evil.example/redis/")
 
 
+def test_kubernetes_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://kubernetes.io/docs/concepts/")
+    assert url_host_allowed("https://www.kubernetes.io/docs/concepts/overview/")
+    assert host_allowed("https://kubernetes.io/docs/concepts/workloads/pods/")
+    assert url_host_allowed("https://docs.kubernetes.io/")
+    assert not url_host_allowed("https://evil.kubernetes.io.evil.example/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -142,6 +150,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-ai-docs") == "url:pydantic-ai-docs"
     assert doc_id_for_url_slug("docker-docs") == "url:docker-docs"
     assert doc_id_for_url_slug("redis-docs") == "url:redis-docs"
+    assert doc_id_for_url_slug("kubernetes-docs") == "url:kubernetes-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:
