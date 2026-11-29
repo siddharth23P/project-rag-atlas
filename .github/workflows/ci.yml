@@ -54,7 +54,6 @@ jobs:
           python -m scripts.validate_eval --doc-id arxiv:2001.08361
           python -m scripts.validate_eval --doc-id arxiv:2212.10496
           python -m scripts.validate_eval --doc-id arxiv:2212.08073
-python -m scripts.validate_eval --doc-id arxiv:2212.10496
           python -m scripts.validate_eval --doc-id arxiv:2310.16944
 
           python -m scripts.validate_eval --doc-id url:pydantic-docs
