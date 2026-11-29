@@ -379,3 +379,9 @@ python -m scripts.ingest_oa_pdf --slug raft-consensus
 python -m scripts.validate_eval --doc-id url:raft-consensus
 python -m scripts.index_doc --doc-id url:raft-consensus --from-lock --batch
 python -m scripts.run_eval --doc-id url:raft-consensus --batch
+
+# dynamo-sosp07 (Batch 7D OA PDF):
+python -m scripts.ingest_oa_pdf --slug dynamo-sosp07
+python -m scripts.validate_eval --doc-id url:dynamo-sosp07
+python -m scripts.index_doc --doc-id url:dynamo-sosp07 --from-lock --batch
+python -m scripts.run_eval --doc-id url:dynamo-sosp07 --batch
