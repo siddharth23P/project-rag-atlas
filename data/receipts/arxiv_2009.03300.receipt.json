@@ -1,0 +1,17 @@
+{
+  "doc_id": "arxiv:2009.03300",
+  "arxiv_id": "2009.03300",
+  "pdf_url": "https://arxiv.org/pdf/2009.03300v3",
+  "pdf_path": "data/raw/arxiv_2009.03300.pdf",
+  "pdf_sha256": "d3a7b0f8589f5365ebfd34a3876a9a8b3fde83e0adb9ed19ccf8f0034bb48fc1",
+  "byte_size": 2074939,
+  "fetched_at": "2026-11-29T02:37:50.171986Z",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [
+    "validated_magic",
+    "size_ok",
+    "pages=27"
+  ],
+  "seed_urls": []
+}
