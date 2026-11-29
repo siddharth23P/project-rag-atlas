@@ -1,0 +1,22 @@
+{
+  "doc_id": "url:cap-gilbert-lynch",
+  "arxiv_id": null,
+  "pdf_url": "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+  "pdf_path": "/agent/repos/project-rag-atlas/data/raw/url_cap-gilbert-lynch.pdf",
+  "pdf_sha256": "334c117f3b583a8b5f445c78e142574046a21d6464408a51a4cce9f042baa054",
+  "byte_size": 135973,
+  "fetched_at": "2026-11-29T03:17:05.853545Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=10",
+    "no_crawl",
+    "usenix_osdi22"
+  ],
+  "seed_urls": [
+    "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf"
+  ]
+}

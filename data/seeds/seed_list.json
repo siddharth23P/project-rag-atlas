@@ -692,6 +692,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; MapReduce OSDI04 OA PDF"
+    },
+    {
+      "doc_id": "url:cap-gilbert-lynch",
+      "source": "url",
+      "title": "Perspectives on the CAP Theorem",
+      "primary_url": "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+      "bucket": "distributed_systems",
+      "priority": 23,
+      "status": "in_progress",
+      "seed_pages": 1,
+      "notes": "Wave E Batch 7D; Gilbert-Lynch CAP Perspectives OA (MIT CSAIL); 2002 SIGACT scan fonts unextractable"
     }
   ]
 }

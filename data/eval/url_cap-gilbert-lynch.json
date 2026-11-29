@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:cap-gilbert-lynch",
+  "title": "Perspectives on the CAP Theorem",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "cap_q01",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "What fundamental trade-off did Eric Brewer introduce in 2000?",
+      "answer_reference": "A fundamental trade-off between consistency, availability, and partition tolerance.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Almost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between\nconsistency, availability, and partition tolerance. This trade-off, which has become known as the CAP Theorem, has\nbeen widely discussed ever since. In this paper, we r",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q02",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "What is this trade-off commonly called?",
+      "answer_reference": "The CAP Theorem.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This trade-off, which has become known as the CAP Theorem, has\nbeen widely discussed ever since. In this paper, we review the CAP Theorem and situate it within the broader context\nof distributed compu",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q03",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "How is safety defined informally in the paper?",
+      "answer_reference": "An algorithm is safe if nothing bad ever happens.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Safety: Informally, an algorithm is safe if nothing bad ever happens. A quiet, uneventful room is perfectly safe.\nConsistency (as deﬁned in the CAP Theorem) is a classic safety property: every response sent to a client is correct.\nLiveness:",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0055"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0055"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q04",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "Is consistency (as defined in CAP) a safety or liveness property?",
+      "answer_reference": "A classic safety property: every response sent to a client is correct.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Consistency (as deﬁned in the CAP Theorem) is a classic safety property: every response sent to a client is correct.\nLiveness: By contrast, an algorithm is live if eventually somet",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0056"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0056"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q05",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "How is liveness defined informally?",
+      "answer_reference": "An algorithm is live if eventually something good happens.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Liveness: By contrast, an algorithm is live if eventually something good happens. In a busy pub, there may be some\ngood things happening, and there may be some bad things happening—but overall, it is quite lively. Availa",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0003"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q06",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "What does consistency mean informally for a web service?",
+      "answer_reference": "Each server returns the right response to each request.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "The CAP Theorem",
+          "quote": "Consistency. Consistency, informally, simply means that each server returns the right response to each request, i.e.,\na response that is correct according to the desired service speciﬁcation. (There may, of course, be multiple possible\ncorr",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0006"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0006"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q07",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "What is the availability requirement in the CAP Theorem?",
+      "answer_reference": "The service must guarantee availability (even eventual response is enough to create problems).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "The CAP Theorem",
+          "quote": "Availability. The second requirement of the CAP Theorem is that the service guarantee availability. Availability\nsimply means that each request eventually receive a response. Obviously, a fast response is better than a slow response,\nbut fo",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0057"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0057"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q08",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "What is the partition-tolerance requirement?",
+      "answer_reference": "The service must be partition tolerant.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "The CAP Theorem",
+          "quote": "Partition-tolerance. The third requirement of the CAP theorem is that the service be partition tolerant. Unlike\nthe other two requirements, this property can be seen as a statement regarding the underlying system: communication\namong the se",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q09",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "How does the paper state the CAP Theorem for a network subject to partitions?",
+      "answer_reference": "In a network that may suffer partitions, you cannot achieve both consistency and availability.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "The CAP Theorem",
+          "quote": "The CAP Theorem. Thus, for the purpose of this section, the CAP Theorem can be stated as follows: In a network\nsubject to communication failures, it is impossible for any web service to implement an atomic read/write shared\nmemory that guarantees a response to every request.\nProo",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q10",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "What does CAP imply for protocols implementing an atomic object?",
+      "answer_reference": "It is impossible for any protocol implementing an atomic object to guarantee both consistency and availability under partitions.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Theoretical Context",
+          "quote": "Thus, from this perspective, the CAP Theorem states that it is impossible for any protocol implementing an atomic\nread/write register to guarantee both safety and liveness in a system prone to partitions.\n3.2 Agreement is Impossible\nUnderstanding the relations",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0058"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0058"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q11_mh",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "Across the abstract and introduction, how does Brewer's CAP trade-off relate to the safety/liveness framing?",
+      "answer_reference": "Brewer's consistency/availability/partition trade-off is an instance of the broader impossibility of guaranteeing both safety and liveness in unreliable systems.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Almost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between\nconsistency, availability, and partition tolerance. This trade-off, which has become kno",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0001"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Safety: Informally, an algorithm is safe if nothing bad ever happens. A quiet, uneventful room is perfectly safe.\nConsistency (as deﬁned in the CAP Theorem) is a classic safety property: every respons",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0002"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0001",
+        "url:cap-gilbert-lynch::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "cap_q12",
+      "doc_id": "url:cap-gilbert-lynch",
+      "question": "In the best-effort availability discussion, how is consistency among servers ensured?",
+      "answer_reference": "By using a replicated state machine protocol (specifically Paxos).",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Best Effort Availability",
+          "quote": "Consistency among the servers is ensured by using a replicated state machine protocol (speciﬁcally, Paxos [20]) to\nmaintain synchronized logs. Chubby continues to operate as long as no more than half the servers fail, an",
+          "chunk_ids": [
+            "url:cap-gilbert-lynch::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:cap-gilbert-lynch::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T04:45:00Z",
+      "notes": null
+    }
+  ]
+}

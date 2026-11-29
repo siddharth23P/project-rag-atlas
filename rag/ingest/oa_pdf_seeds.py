@@ -147,6 +147,24 @@ MAPREDUCE_OSDI04 = OaPdfSeedSpec(
     published_date=date(2004, 12, 1),
 )
 
+CAP_GILBERT_LYNCH = OaPdfSeedSpec(
+    slug="cap-gilbert-lynch",
+    title="Perspectives on the CAP Theorem",
+    pdf_url="https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+    source_url="https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+    authors=("Seth Gilbert", "Nancy A. Lynch"),
+    abstract=(
+        "Almost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a "
+        "fundamental trade-off between consistency, availability, and partition tolerance. "
+        "This trade-off, which has become known as the CAP Theorem, has been widely discussed "
+        "ever since. In this paper, we review the CAP Theorem and situate it within the broader "
+        "context of distributed computing theory."
+    ),
+    topics=("distributed",),
+    paper_type=PaperType.systems,
+    published_date=date(2012, 2, 1),
+)
+
 OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     ORCA_OSDI22.slug: ORCA_OSDI22,
     PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
@@ -154,6 +172,7 @@ OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     DYNAMO_SOSP07.slug: DYNAMO_SOSP07,
     SPANNER_OSDI12.slug: SPANNER_OSDI12,
     MAPREDUCE_OSDI04.slug: MAPREDUCE_OSDI04,
+    CAP_GILBERT_LYNCH.slug: CAP_GILBERT_LYNCH,
 }
 
 

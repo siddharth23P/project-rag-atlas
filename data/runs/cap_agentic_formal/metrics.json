@@ -1,0 +1,8 @@
+{
+  "doc_id": "url:cap-gilbert-lynch",
+  "blocked": true,
+  "metrics": null,
+  "blocker": "OpenAI billing hard limit",
+  "lock_chunks": 59,
+  "batch": true
+}

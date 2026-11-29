@@ -16,6 +16,8 @@ ALLOWED_PDF_HOSTS: frozenset[str] = frozenset(
         # Wave E Batch 7B — USENIX OA PDFs (e.g. OSDI Orca)
         "www.usenix.org",
         "usenix.org",
+        "groups.csail.mit.edu",
+        "users.ece.cmu.edu",
         "www.research.google.com",
         "research.google.com",
         "static.googleusercontent.com",
@@ -130,6 +132,10 @@ def host_allowed(url: str) -> bool:
     if host.endswith(".usenix.org"):
         return True
     if host.endswith(".azurewebsites.net"):
+        return True
+    if host.endswith(".cmu.edu"):
+        return True
+    if host.endswith(".mit.edu"):
         return True
     if host.endswith(".google.com"):
         return True
