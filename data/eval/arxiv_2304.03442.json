@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2304.03442",
+  "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "ga_q01",
+      "doc_id": "arxiv:2304.03442",
+      "question": "How do the authors define generative agents in the abstract?",
+      "answer_reference": "Computational software agents that simulate believable human behavior.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we introduce generative agents: computational software\nagents that simulate believable human behavior.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q02",
+      "doc_id": "arxiv:2304.03442",
+      "question": "What architecture do the authors describe for enabling generative agents?",
+      "answer_reference": "An architecture that extends an LLM to store a complete natural-language record of experiences, synthesize memories into higher-level reflections, and retrieve them dynamically to plan behavior.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "an architec-\nture that extends a large language model to store a complete record\nof the agent’s experiences using natural language, synthesize those\nmemories over time into higher-level reflections, and retrieve them\ndynamically to plan behavior.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0177"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0177"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q03",
+      "doc_id": "arxiv:2304.03442",
+      "question": "How many agents populate the interactive Sims-inspired sandbox, and how do users interact?",
+      "answer_reference": "Twenty-five agents in a small town; end users interact using natural language.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We instantiate generative agents\nto populate an interactive sandbox environment inspired by The\nSims, where end users can interact with a small town of twenty-five\nagents using natural language.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q04",
+      "doc_id": "arxiv:2304.03442",
+      "question": "Which agent-architecture components does the ablation show each contribute critically to believability?",
+      "answer_reference": "Observation, planning, and reflection.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "Abstract",
+          "quote": "We demonstrate through ablation that the components of\nour agent architecture—observation, planning, and reflection—each\ncontribute critically to the believability of agent behavior.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q05",
+      "doc_id": "arxiv:2304.03442",
+      "question": "What is the memory stream in the generative agent architecture?",
+      "answer_reference": "A long-term memory module that records a comprehensive list of the agent’s experiences in natural language.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The first is the memory stream,\na long-term memory module that records, in natural language, a\ncomprehensive list of the agent’s experiences.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0009"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q06",
+      "doc_id": "arxiv:2304.03442",
+      "question": "Which three signals does the memory retrieval model combine?",
+      "answer_reference": "Relevance, recency, and importance.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "A memory retrieval\nmodel combines relevance, recency, and importance to surface the\nrecords needed to inform the agent’s moment-to-moment behavior.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0009"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q07",
+      "doc_id": "arxiv:2304.03442",
+      "question": "What does reflection do in the architecture?",
+      "answer_reference": "Synthesizes memories into higher-level inferences over time so the agent can draw conclusions about itself and others to guide behavior.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The second is reflection, which synthesizes memories into higher-\nlevel inferences over time, enabling the agent to draw conclusions\nabout itself and others to better guide its behavior.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0178"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0178"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q08",
+      "doc_id": "arxiv:2304.03442",
+      "question": "What does planning translate conclusions and the environment into?",
+      "answer_reference": "High-level action plans that are then recursively expanded into detailed behaviors for action and reaction.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The third is\nplanning, which translates those conclusions and the current en-\nvironment into high-level action plans and then recursively into\ndetailed behaviors for action and reaction.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0179"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0179"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q09",
+      "doc_id": "arxiv:2304.03442",
+      "question": "Give three everyday reactive behaviors generative agents exhibit in the introduction.",
+      "answer_reference": "Turn off the stove when breakfast is burning, wait outside an occupied bathroom, and stop to chat when they meet another agent they want to talk to.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "generative agents turn off the stove when they see that their break-\nfast is burning, wait outside the bathroom if it is occupied, and\nstop to chat when they meet another agent they want to talk to.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0180"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0180"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q10",
+      "doc_id": "arxiv:2304.03442",
+      "question": "For an in-game Valentine’s Day party, what do generative agents require versus traditional scripting?",
+      "answer_reference": "Traditional games need scripting tens of characters manually; generative agents need only telling one agent she wants to throw a party.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "If an end user or developer wanted the town to host an in-game\nValentine’s Day party, for example, traditional game environments\nwould require scripting tens of characters’ behavior manually. We\ndemonstrate that, with generative agents, it is sufficient to simply\ntell one agent that she wants to throw a party.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q11",
+      "doc_id": "arxiv:2304.03442",
+      "question": "What is Smallville in this paper?",
+      "answer_reference": "A sprite-based sandbox game world reminiscent of The Sims that evokes a small town environment.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Generative Agent Behavior and Environments",
+          "quote": "This sprite-based sandbox game world, Smallville, evokes\na small town environment.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0032"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0032"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q12",
+      "doc_id": "arxiv:2304.03442",
+      "question": "How can information diffuse among generative agents in Smallville?",
+      "answer_reference": "As agents notice each other they may engage in dialogue, and information can spread from agent to agent.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "3.4.1 Information Diffusion",
+          "quote": "As agents notice each other, they may\nengage in dialogue—as they do so, information can spread from\nagent to agent.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0044"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q13",
+      "doc_id": "arxiv:2304.03442",
+      "question": "How do the authors implement the memory importance score?",
+      "answer_reference": "By directly asking the language model to output an integer score.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "4.1 Memory and Retrieval",
+          "quote": "we find that directly asking the language model to output an integer\nscore is effective.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0057"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0057"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q14",
+      "doc_id": "arxiv:2304.03442",
+      "question": "When do agents generate reflections, and what threshold is used?",
+      "answer_reference": "When the sum of importance scores for the latest perceived events exceeds a threshold of 150.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "4.2 Reflection",
+          "quote": "generate reflections when the sum of the importance scores for the\nlatest events perceived by the agents exceeds a threshold (150 in\nour implementation).",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0062"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0062"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ga_q15",
+      "doc_id": "arxiv:2304.03442",
+      "question": "How does the architecture store agent experiences, and how can information then spread socially among agents?",
+      "answer_reference": "The memory stream records a comprehensive natural-language list of experiences; when agents notice each other they may dialogue and information can spread agent to agent.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The first is the memory stream,\na long-term memory module that records, in natural language, a\ncomprehensive list of the agent’s experiences.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0009"
+          ]
+        },
+        {
+          "page": 6,
+          "section": "3.4.1 Information Diffusion",
+          "quote": "As agents notice each other, they may\nengage in dialogue—as they do so, information can spread from\nagent to agent.",
+          "chunk_ids": [
+            "arxiv:2304.03442::c0044"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2304.03442::c0009",
+        "arxiv:2304.03442::c0044"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": "Multi-hop: memory stream storage + social information diffusion."
+    }
+  ]
+}
