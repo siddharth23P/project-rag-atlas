@@ -1,0 +1,17 @@
+{
+  "doc_id": "arxiv:2212.10560",
+  "arxiv_id": "2212.10560",
+  "pdf_url": "https://arxiv.org/pdf/2212.10560v2",
+  "pdf_path": "data/raw/arxiv_2212.10560.pdf",
+  "pdf_sha256": "1f14747af9bb8faee2221965449d7685174da18f3421efd4f38ef9bc57d6944e",
+  "byte_size": 4335548,
+  "fetched_at": "2026-11-29T02:40:30.045487Z",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [
+    "validated_magic",
+    "size_ok",
+    "pages=23"
+  ],
+  "seed_urls": []
+}

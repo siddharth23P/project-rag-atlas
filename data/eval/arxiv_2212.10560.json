@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2212.10560",
+  "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "si_q01",
+      "doc_id": "arxiv:2212.10560",
+      "question": "What is Self-Instruct and how does it improve instruction-following?",
+      "answer_reference": "A framework that bootstraps pretrained LMs off their own generations to improve instruction-following.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We introduce\nSELF-INSTRUCT, a framework for improving\nthe instruction-following capabilities of pre-\ntrained language models by bootstrapping off\ntheir own generations.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0125"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0125"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q02",
+      "doc_id": "arxiv:2212.10560",
+      "question": "What absolute Super-NaturalInstructions gain does Self-Instruct report for vanilla GPT3 relative to InstructGPT-001?",
+      "answer_reference": "33% absolute improvement over vanilla GPT3, on par with InstructGPT001.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Applying our method to the\nvanilla GPT3, we demonstrate a 33% abso-\nlute improvement over the original model on\nSUPER-NATURALINSTRUCTIONS, on par with\nthe performance of InstructGPT001",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0126"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0126"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q03",
+      "doc_id": "arxiv:2212.10560",
+      "question": "How does the Self-Instruct bootstrapping process start?",
+      "answer_reference": "With a limited seed set of manually-written tasks (175 in the study) that guide overall generation.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Theoverallprocessisaniterativeboot-\nstrapping algorithm (see Figure 2), which starts off\nwith a limited (e.g., 175 in our study) seed set of\nmanually-written tasks that are used to guide the\noverall generation.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0127"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0127"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q04",
+      "doc_id": "arxiv:2212.10560",
+      "question": "About how many instructions and instances does iterative Self-Instruct produce on GPT3?",
+      "answer_reference": "About 52k instructions paired with about 82K instance inputs and target outputs.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The iterative SELF-\nINSTRUCT processonthismodelleadstoabout52k\ninstructions, paired with about 82K instance inputs\nand target outputs.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0128"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0128"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q05",
+      "doc_id": "arxiv:2212.10560",
+      "question": "What are the four steps of the automatic instruction data generation pipeline?",
+      "answer_reference": "Generating task instructions; determining classification vs not; instance generation (input-first or output-first); filtering low-quality data.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Automatic Instruction Data Generation",
+          "quote": "Our pipeline for data generation consists of four\nsteps: 1) generating task instructions, 2) determin-\ningiftheinstructionrepresentsaclassificationtask,\n3) instance generation with either an input-first or\noutput-first approach, and 4) filtering low-quality\ndata.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0129"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0129"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q06",
+      "doc_id": "arxiv:2212.10560",
+      "question": "How is the initial task pool seeded for instruction generation?",
+      "answer_reference": "175 tasks with 1 instruction and 1 instance each.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Automatic Instruction Data Generation",
+          "quote": "We initiate the task pool with\n175 tasks (1 instruction and 1 instance for each\ntask).",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0014"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q07",
+      "doc_id": "arxiv:2212.10560",
+      "question": "How many of the eight in-context instructions are model-generated, and why?",
+      "answer_reference": "2 of 8 are from model-generated tasks in previous steps to promote diversity.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Automatic Instruction Data Generation",
+          "quote": "tasks, and 2 are from the model-generated tasks in\nprevious steps to promote diversity.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0014"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0014"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q08",
+      "doc_id": "arxiv:2212.10560",
+      "question": "After filtering, how many instructions and instances does Table 1-scale generation report?",
+      "answer_reference": "Over 52K instructions and more than 82K instances.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3.1 Statistics",
+          "quote": "We generate a total of over 52K instruc-\ntions and more than 82K instances corresponding\nto these instructions after filtering.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0021"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q09",
+      "doc_id": "arxiv:2212.10560",
+      "question": "What fraction of sampled generated instructions describe a valid task in the quality review?",
+      "answer_reference": "92%.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "3.3 Quality",
+          "quote": "Does the instruction\ndescribe a valid task? 92%",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q10",
+      "doc_id": "arxiv:2212.10560",
+      "question": "What do the authors observe about vanilla GPT3's instruction-following before Self-Instruct?",
+      "answer_reference": "Self-Instruct boosts GPT3 by a large margin; vanilla GPT3 basically cannot follow human instructions at all.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.3 Experiment 1",
+          "quote": "SELF-INSTRUCT boosts\ntheinstruction-followingabilityofGPT3byalarge\nmargin. The vanilla GPT3 model basically can-\nnot follow human instructions at all.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0130"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0130"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q11",
+      "doc_id": "arxiv:2212.10560",
+      "question": "What SuperNI ROUGE-L scores do GPT3SELF-INST and InstructGPT001 achieve without SuperNI training?",
+      "answer_reference": "GPT3SELF-INST 39.9 vs InstructGPT001 40.8.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.3 Experiment 1",
+          "quote": "GPT3SELF-INST (Ours) 175B 39.9\nInstructGPT001 175B 40.8",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0131"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0131"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q12",
+      "doc_id": "arxiv:2212.10560",
+      "question": "How large is the expert-written novel-task evaluation set used for human evaluation?",
+      "answer_reference": "252 instructions with 1 instance per instruction.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4.4 Experiment 2",
+          "quote": "In total, we create 252\ninstructions with 1 instance per instruction.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0040"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q13",
+      "doc_id": "arxiv:2212.10560",
+      "question": "Counting Rating-B as valid, how far behind InstructGPT001 is GPT3SELF-INST on the 252-instruction human eval?",
+      "answer_reference": "Only 5% behind InstructGPT001.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "4.4 Experiment 2",
+          "quote": "GPT3SELF-INST is\nonly5%behindInstructGPT001.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0132"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q14",
+      "doc_id": "arxiv:2212.10560",
+      "question": "How does Self-Instruct performance scale with generated data size on the user-oriented instruction set?",
+      "answer_reference": "Consistent improvement as data grows, but gains almost plateau after 16K instructions.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4.5 Effect of Data Size and Quality",
+          "quote": "Overall, we see consistent im-\nprovement as we grow the data size. However, this\nimprovement almost plateaus after 16K.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0133"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0133"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "si_q15",
+      "doc_id": "arxiv:2212.10560",
+      "question": "How do the authors connect SuperNI absolute gains from Self-Instruct with the remaining gap to InstructGPT001 on novel tasks?",
+      "answer_reference": "Finetuning GPT3 on the 52K Self-Instruct dataset yields 33% absolute SuperNI improvement over vanilla GPT3, while on the expert novel-task set GPT3SELF-INST is only 5% behind InstructGPT001 when Rating-B counts as valid.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "6 Conclusion",
+          "quote": "finetuning GPT3 on this data\nleads to a 33% absolute improvement on SUPERNI\nover the original GPT3.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0058"
+          ]
+        },
+        {
+          "page": 7,
+          "section": "4.4 Experiment 2",
+          "quote": "GPT3SELF-INST is\nonly5%behindInstructGPT001.",
+          "chunk_ids": [
+            "arxiv:2212.10560::c0132"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2212.10560::c0058",
+        "arxiv:2212.10560::c0132"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}

@@ -1,0 +1,2548 @@
+[
+  {
+    "chunk_id": "arxiv:2212.10560::c0000",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nACL 2023\nSELF-INSTRUCT: Aligning Language Models\nwith Self-Generated Instructions\nYizhong Wang♣ Yeganeh Kordi♢ Swaroop Mishra♡ Alisa Liu♣\nNoah A. Smith♣+ Daniel Khashabi♠ Hannaneh Hajishirzi♣+\n♣University of Washington ♢Tehran Polytechnic ♡Arizona State University\n♠Johns Hopkins University +Allen Institute for AI\nyizhongw@cs.washington.edu",
+    "section_path": "Preamble",
+    "token_estimate": 120,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0001",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 1,
+    "text": "[Section: Abstract › Abstract]\nLarge “instruction-tuned” language models (i.e., finetuned to respond to instructions) have demonstrated a remarkable ability to generalize zero-shot to new tasks. Nevertheless, they depend heavily on human-written instruction data that is often limited in quantity, diversity, and creativity, therefore hindering the generality of the tuned model. We introduce SELF-INSTRUCT, a framework for improving the instruction-following capabilities of pretrained language models by bootstrapping off their own generations. Our pipeline generates instructions, input, and output samples from a language model, then filters invalid or similar ones before using them to finetune the original model. Applying our method to the vanilla GPT3, we demonstrate a 33% absolute improvement over the original model on SUPER-NATURALINSTRUCTIONS, on par with the performance of InstructGPT001, which was trained with private user data and human annotations",
+    "section_path": "Abstract › Abstract",
+    "token_estimate": 185,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0002",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 2,
+    "text": "[Section: Abstract › Abstract]\n. For further evaluation, we curate a set of expert-written instructions for novel tasks, and show through human evaluation that tuning GPT3 with SELF-INSTRUCT outperforms using existing public instruction datasets by a large margin, leaving only a 5% absolute gap behind InstructGPT001. SELF-INSTRUCT provides an almost annotation-free method for aligning pretrained language models with instructions, and we release our large synthetic dataset to facilitate future studies on instruction tuning.",
+    "section_path": "Abstract › Abstract",
+    "token_estimate": 100,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0003",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 3,
+    "text": "[Section: 1 Introduction › Introduction to Instruction-Following Models]\nThe recent NLP literature has witnessed a tremendous amount of activity in building models that can follow natural language instructions (Mishra et al., 2022; Wei et al., 2022; Sanh et al., 2022; Wang et al., 2022; Ouyang et al., 2022; Chung et al., 2022, i.a.). These developments are powered by two key components: large pretrained language models (LM) and human-written instruction data (e.g., PROMPTSOURCE (Bach et al., 2022) and SUPERNATURALINSTRUCTIONS (Wang et al., 2022, SUPERNI for short)). However, collecting such instruction data is costly and often suffers limited diversity given that most human generations tend to be popular NLP tasks, falling short of covering a wide range of instructions.",
+    "section_path": "1 Introduction › Introduction to Instruction-Following Models",
+    "token_estimate": 190,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0004",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 4,
+    "text": "[Section: 1 Introduction › Examples of Generated Instruction Data Using GPT-3]\nInstruction: Write a letter from the perspective of a cat.\nInput: Null\nOutput:\nDear [Owner], I am writing to you today because I have a problem. You see, I’ve been living with you for the past [Number of Years] and I love it here. The food is great, the bed is comfy, and there are plenty of toys to play with. But lately, I’ve noticed that you’re not as affectionate towards me as you used to be. In fact, sometimes when I try to cuddle up next to you on the couch, you push me away...\n\nInstruction: I am looking for a job and I need to fill out an application form. Can you please help me complete it?\nInput:\nApplication Form:\nName:_________ Age:__________ Sex:________\nPhone Number:______ Email Address:________\nEducation:___________________...\nOutput:\nName: John Doe Age: 25 Sex: Male\nPhone Number: ...\n\nInstruction: How to write a code for converting degrees fahrenheit to celsius.\nInput: Null\nOutput:\ndef convert_fahrenheit_to_celsius(fahr):\n    celsius= (fahr-32) * 5 / 9\n    return celsius",
+    "section_path": "1 Introduction › Examples of Generated Instruction Data Using GPT-3",
+    "token_estimate": 268,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0005",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 5,
+    "text": "[Section: 1 Introduction › Examples of Generated Instruction Data Using GPT-3]\nInstruction: Given an address and city, come up with the zip code.\nInput:\nAddress: 123 Main Street, City: San Francisco\nOutput: 94105\n\nFigure 1: Selected tasks from the generated instruction data using vanilla GPT3. Some texts are reformatted for presentation. See Table 10 for more examples.",
+    "section_path": "1 Introduction › Examples of Generated Instruction Data Using GPT-3",
+    "token_estimate": 86,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0006",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 6,
+    "text": "[Section: 1 Introduction › Overview of SELF-INSTRUCT Method]\nIn this work, we introduce SELF-INSTRUCT, a semi-automated process for instruction-tuning a pretrained LM using instructional signals from the model itself. The overall process is an iterative bootstrapping algorithm (see Figure 2), which starts off with a limited (e.g., 175 in our study) seed set of manually-written tasks that are used to guide the overall generation. In the first phase, the model is prompted to generate instructions for new tasks. This step leverages the existing collection of instructions to create more broad-coverage instructions that define (often new) tasks. Given the newly-generated set of instructions, the framework also creates input-output instances for them, which can be later used for supervising the instruction tuning. Finally, various heuristics are used to automatically filter low-quality or repeated instructions, before adding the remaining valid tasks to the task pool",
+    "section_path": "1 Introduction › Overview of SELF-INSTRUCT Method",
+    "token_estimate": 189,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0007",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 7,
+    "text": "[Section: 1 Introduction › Overview of SELF-INSTRUCT Method]\n. This process can be repeated for many iterations until reaching a large number of tasks.",
+    "section_path": "1 Introduction › Overview of SELF-INSTRUCT Method",
+    "token_estimate": 31,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0008",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 8,
+    "text": "[Section: 1 Introduction › Empirical Evaluation and Results]\nTo evaluate SELF-INSTRUCT empirically, we run this framework on GPT3 (Brown et al., 2020), which is a vanilla LM (§3). The iterative SELF-INSTRUCT process on this model leads to about 52k instructions, paired with about 82K instance inputs and target outputs. We observe that the resulting data provides a diverse range of creative tasks, as is demonstrated by examples in Figure 1. These generated tasks deviate from the distribution of typical NLP tasks, and also have fairly small overlap with the seed tasks (§3.2). On this resulting data, we build GPT3SELF-INST by finetuning GPT3 (i.e., the same model used for generating the instruction data). We evaluate GPT3SELF-INST in comparison to various other models on both typical NLP tasks included in SUPERNI (Wang et al., 2022), and a set of new instructions that are created for novel usage of instruction-following models (§4)",
+    "section_path": "1 Introduction › Empirical Evaluation and Results",
+    "token_estimate": 220,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0009",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 9,
+    "text": "[Section: 1 Introduction › Empirical Evaluation and Results]\n. The results indicate that GPT3SELF-INST outperforms GPT3 (the original model) by a large margin (+33.1%) and nearly matches the performance of InstructGPT001. Moreover, our human evaluation on the newly-created instruction set shows that GPT3SELF-INST demonstrates a broad range of instruction following ability, outperforming models trained on other publicly available instruction datasets and leaving only a 5% gap behind InstructGPT001.",
+    "section_path": "1 Introduction › Empirical Evaluation and Results",
+    "token_estimate": 110,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0010",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 10,
+    "text": "[Section: 1 Introduction › Contributions Summary]\nIn summary, our contributions are: (1) we introduce SELF-INSTRUCT, a method for inducing instruction following capabilities with minimal human-labeled data; (2) we demonstrate its effectiveness via extensive instruction-tuning experiments; and (3) we release a large synthetic dataset of 52K instructions and a set of manually-written novel tasks for building and evaluating future instruction-following models.",
+    "section_path": "1 Introduction › Contributions Summary",
+    "token_estimate": 87,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0011",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 11,
+    "text": "[Section: 2 Method]\nAnnotating large-scale instruction data can be chal-\nlenging for humans because it requires 1) creativity\nto come up with novel tasks and 2) expertise for\nwriting the solutions to each task. Here, we de-\ntail our process forSELF-INSTRUCT, which refers\nto the pipeline of generating tasks with a vanilla\npretrained language model itself, filtering the gen-\nerated data, and then conducting instruction tuning\nwith this generated data in order to align the LM to\nfollow instructions better. This pipeline is depicted\nin Figure 2.",
+    "section_path": "2 Method",
+    "token_estimate": 124,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0012",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 12,
+    "text": "[Section: 2.1 Defining Instruction Data]\nThe instruction data we want to generate contains a\nsetofinstructions {𝐼𝑡},eachofwhichdefinesatask\n𝑡innaturallanguage. Task𝑡has𝑛𝑡 ≥ 1 input-output\ninstances {(𝑋𝑡,𝑖,𝑌𝑡,𝑖)}𝑛𝑡 𝑖=1. A model𝑀 is expected\nto produce the output, given the task instruction\nand the corresponding input: 𝑀(𝐼𝑡,𝑋𝑡,𝑖) = 𝑌𝑡,𝑖,\nfor 𝑖 ∈ {1, … ,𝑛𝑡}. Note that the instruction and\ninstance input does not have a strict boundary in\nmany cases. For example, “write an essay about\nschool safety” can be a valid instruction that we\nexpect models to respond to directly, while it can\nalso be formulated as “write an essay about the fol-\nlowingtopic”astheinstruction,and“schoolsafety”\nas an instance input. To encourage the diversity of\nthe data format, we allow such instructions that do\nnot require additional input (i.e.,𝑋 is empty).",
+    "section_path": "2.1 Defining Instruction Data",
+    "token_estimate": 285,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0013",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 13,
+    "text": "[Section: 2.2 Automatic Instruction Data Generation › Overview of Data Generation Pipeline]\nOur pipeline for data generation consists of four steps: 1) generating task instructions, 2) determining if the instruction represents a classification task, 3) instance generation with either an input-first or output-first approach, and 4) filtering low-quality data.",
+    "section_path": "2.2 Automatic Instruction Data Generation › Overview of Data Generation Pipeline",
+    "token_estimate": 71,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0014",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 14,
+    "text": "[Section: 2.2 Automatic Instruction Data Generation › Instruction Generation]\nInstruction Generation. At the first step, SELF-INSTRUCT generates new instructions from a small set of seed human-written instructions in a bootstrapping fashion. We initiate the task pool with 175 tasks (1 instruction and 1 instance for each task). For every step, we sample 8 task instructions from this pool as in-context examples. Of the 8 instructions, 6 are from the human-written tasks, and 2 are from the model-generated tasks in previous steps to promote diversity. The prompting template is shown in Table 5.",
+    "section_path": "2.2 Automatic Instruction Data Generation › Instruction Generation",
+    "token_estimate": 124,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0015",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 15,
+    "text": "[Section: 2.2 Automatic Instruction Data Generation › Classification Task Identification]\nClassification Task Identification. Because we need two different approaches for classification and non-classification tasks, we next identify whether the generated instruction represents a classification task or not. We prompt the LM in a few-shot way to determine this, using 12 classification instructions and 19 non-classification instructions from the seed tasks. The prompting template is shown in Table 6.",
+    "section_path": "2.2 Automatic Instruction Data Generation › Classification Task Identification",
+    "token_estimate": 88,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0016",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 16,
+    "text": "[Section: 2.2 Automatic Instruction Data Generation › Instance Generation Approaches]\nInstance Generation. Given the instructions and their task type, we generate instances for each instruction independently. This is challenging because it requires the model to understand what the target task is, based on the instruction, figure out what additional input fields are needed and generate them, and finally complete the task by producing the output. We found that pretrained LMs can achieve this to a large extent when prompted with instruction-input-output in-context examples from other tasks. A natural way to do this is the Input-first Approach, where we can ask an LM to come up with the input fields first based on the instruction, and then produce the corresponding output. This generation order is similar to how models are used to respond to instruction and input, but here with in-context examples from other tasks. The prompting template is shown in Table 7.",
+    "section_path": "2.2 Automatic Instruction Data Generation › Instance Generation Approaches",
+    "token_estimate": 180,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0017",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 17,
+    "text": "[Section: 2.2 Automatic Instruction Data Generation › Output-first Approach for Classification Tasks]\nHowever, we found that this approach can generate inputs biased toward one label, especially for classification tasks (e.g., for grammar error detection, it usually generates grammatical input). Therefore, we additionally propose an Output-first Approach for classification tasks, where we first generate the possible class labels, and then condition the input generation on each class label. The prompting template is shown in Table 8. We apply the output-first approach to the classification tasks identified in the former step, and the input-first approach to the remaining non-classification tasks.",
+    "section_path": "2.2 Automatic Instruction Data Generation › Output-first Approach for Classification Tasks",
+    "token_estimate": 126,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0018",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 18,
+    "text": "[Section: 2.2 Automatic Instruction Data Generation › Filtering and Postprocessing]\nFiltering and Postprocessing. To encourage diversity, a new instruction is added to the task pool only when its ROUGE-L similarity with any existing instruction is less than 0.7. We also exclude instructions that contain some specific keywords (e.g., image, picture, graph) that usually cannot be processed by LMs. When generating new instances for each instruction, we filter out instances that are exactly the same or those with the same input but different outputs. Invalid generations are identified and filtered out based on heuristics (e.g., instruction is too long or too short, instance output is a repetition of the input).",
+    "section_path": "2.2 Automatic Instruction Data Generation › Filtering and Postprocessing",
+    "token_estimate": 143,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0019",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 19,
+    "text": "[Section: 2.3 Finetuning the LM to Follow Instructions]\nAftercreatinglarge-scaleinstructiondata,weuseit\nto finetune the original LM (i.e., SELF-INSTRUCT).\nTo do this, we concatenate the instruction and in-\nstance input as a prompt and train the model to\ngenerate the instance output in a standard super-\nvised way. To make the model robust to different\nformats, we use multiple templates to encode the\ninstruction and instance input together. For exam-\nple, the instruction can be prefixed with “Task:” or\nnot, the input can be prefixed with “Input:” or not,\n“Output:” canbeappendedattheendoftheprompt\nor not, and different numbers of break lines can be\nput in the middle, etc.",
+    "section_path": "2.3 Finetuning the LM to Follow Instructions",
+    "token_estimate": 167,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0020",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 20,
+    "text": "[Section: 3 SELF-INSTRUCT Data from GPT3]\nIn this section, we apply our method for inducing\ninstruction data to GPT3 as a case study. We use\nthe largest GPT3 LM (“davinci” engine) accessed\nthrough the OpenAI API.6 The parameters for mak-\ning queries are described in Appendix A.2. Here\nwe present an overview of the generated data.",
+    "section_path": "3 SELF-INSTRUCT Data from GPT3",
+    "token_estimate": 87,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0021",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 21,
+    "text": "[Section: 3.1 Statistics]\nTable 1 describes the basic statistics of the gener-\nated data. We generate a total of over 52K instruc-\ntions and more than 82K instances corresponding\nto these instructions after filtering.\nstatistic",
+    "section_path": "3.1 Statistics",
+    "token_estimate": 54,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0022",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 22,
+    "text": "[Section: of instructions 52,445]\n- # of classification instructions 11,584\n- # of non-classification instructions 40,861",
+    "section_path": "of instructions 52,445",
+    "token_estimate": 31,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0023",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 23,
+    "text": "[Section: of instances 82,439]\n- # of instances with empty input 35,878\nave. instruction length (in words) 15.9\nave. non-empty input length (in words) 12.7\nave. output length (in words) 18.9\nTable 1: Statistics of the generated data by applying\nSELF-INSTRUCT to GPT3.\n6https://openai.com/api/",
+    "section_path": "of instances 82,439",
+    "token_estimate": 91,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0024",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 24,
+    "text": "[Section: 3.2 Diversity › Verb-Noun Structure Analysis]\nTo study what types of instructions are generated and how diverse they are, we identify the verb-noun structure in the generated instructions. We use the Berkeley Neural Parser7 (Kitaev and Klein, 2018; Kitaev et al., 2019) to parse the instructions and then extract the verb that is closest to the root as well as its first direct noun object. 26,559 out of the 52,445 instructions contain such structure; other instructions usually contain more complex clauses (e.g., “Classify whether this tweet contains political content or not.”) or are framed as questions (e.g., “Which of these statements are true?”). We plot the top 20 most common root verbs and their top 4 direct noun objects in Figure 3, which account for 14% of the entire set. Overall, we see quite diverse intents and textual formats in these instructions.",
+    "section_path": "3.2 Diversity › Verb-Noun Structure Analysis",
+    "token_estimate": 199,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0025",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 25,
+    "text": "[Section: 3.2 Diversity › Comparison with Seed Instructions and Diversity Metrics]\nWe further study how the generated instructions differ from the seed instructions used to prompt the generation. For each generated instruction, we compute its highest ROUGE-L overlap with the 175 seed instructions. We plot the distribution of these ROUGE-L scores in Figure 4. The results indicate a decent number of new instructions were generated, which do not have much overlap with the seeds. We also demonstrate diversity in the length of the instructions, instance inputs, and instance outputs in Figure 5.",
+    "section_path": "3.2 Diversity › Comparison with Seed Instructions and Diversity Metrics",
+    "token_estimate": 114,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0026",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 26,
+    "text": "[Section: 3.3 Quality › Quality Evaluation of Generated Data]\nSo far, we have shown the quantity and diversity of the generated data, but its quality remains uncertain. To investigate this, we randomly sample 200 instructions and randomly select 1 instance per instruction. We asked an expert annotator (author of this work) to label whether each instance is correct or not, in terms of the instruction, the instance input, and the instance output. Evaluation results in Table 2 show that most of the generated instructions are meaningful, while the generated instances may contain more noise (to a reasonable extent). However, we found that even though the generations may contain errors, most of them are still in the correct format or partially correct, which can provide useful guidance for training models to follow instructions. We listed a number of good examples and bad examples in Table 10 and 11, respectively.",
+    "section_path": "3.3 Quality › Quality Evaluation of Generated Data",
+    "token_estimate": 180,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0027",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 27,
+    "text": "[Section: Instructions]\nFigure4: DistributionoftheROUGE-Lscores\nbetween generated instructions and their most\nsimilar seed instructions.\n10 20 30 40 50 60\n0\n2000\n4000\n6000\nInstruction Length",
+    "section_path": "Instructions",
+    "token_estimate": 52,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0028",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 28,
+    "text": "[Section: Instructions]\n10 20 30 40 50 60\n0\n1000\n2000\n3000\nInput Length",
+    "section_path": "Instructions",
+    "token_estimate": 30,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0029",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 29,
+    "text": "[Section: Inputs]\n10 20 30 40 50 60\n0\n10k\n20k\n30k\nOnput Length",
+    "section_path": "Inputs",
+    "token_estimate": 31,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0030",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 30,
+    "text": "[Section: Onputs]\nFigure 5: Length distribution of the generated\ninstructions, non-empty inputs, and outputs.\nQuality Review Question Yes %\nDoes the instruction\ndescribe a valid task? 92%\nIs the input appropriate\nfor the instruction? 79%\nIs the output a correct and acceptable\nresponse to the instruction and input? 58%\nAll fields are valid 54%\nTable 2: Data quality review for the instruction, input,\nand output of the generated data. See Table 10 and\nTable 11 for representative valid and invalid examples.",
+    "section_path": "Onputs",
+    "token_estimate": 115,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0031",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 31,
+    "text": "[Section: 4 Experimental Results]\nWe conduct experiments to measure and compare\nthe performance of models under various instruc-\ntion tuning setups. We first describe our models\nand other baselines, followed by our experiments.\n4.1 GPT3SELF-INST: finetuning GPT3 on its\nown instruction data\nGiventheinstruction-generatedinstructiondata,we\nconduct instruction tuning with the GPT3 model\nitself (“davinci” engine). As described in §2.3, we\nusevarioustemplatestoconcatenatetheinstruction\nandinput,andtrainthemodeltogeneratetheoutput.\nThis finetuning is done through the OpenAI fine-\ntuning API.8 We use the default hyper-parameters,\nexcept that we set the prompt loss weight to 0, and\nwetrainthemodelfor2epochs. Wereferthereader\nto Appendix A.3 for additional finetuning details.\nThe resulting model is denoted by GPT3SELF-INST.",
+    "section_path": "4 Experimental Results",
+    "token_estimate": 209,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0032",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 32,
+    "text": "[Section: 4.2 Baselines › Off-the-shelf LMs]\nWe evaluate T5-LM (Lester et al., 2021; Raffel et al., 2020) and GPT3 (Brown et al., 2020) as the vanilla LM baselines (only pretraining, no additional finetuning). These baselines will indicate the extent to which off-the-shelf LMs are capable of following instructions naturally immediately after pretraining.",
+    "section_path": "4.2 Baselines › Off-the-shelf LMs",
+    "token_estimate": 99,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0033",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 33,
+    "text": "[Section: 4.2 Baselines › Publicly available instruction-tuned models]\nT0 and T𝑘-INSTRUCT are two instruction-tuned models proposed in Sanh et al. (2022) and Wang et al. (2022), respectively, and are demonstrated to be able to follow instructions for many NLP tasks. Both of these models are finetuned from the T5 (Raffel et al., 2020) checkpoints and are publicly available. For both of these models, we use their largest version with 11B parameters.",
+    "section_path": "4.2 Baselines › Publicly available instruction-tuned models",
+    "token_estimate": 116,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0034",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 34,
+    "text": "[Section: 4.2 Baselines › Instruction-tuned GPT3 models]\nWe evaluate InstructGPT (Ouyang et al., 2022), which is developed by OpenAI based on GPT3 to follow human instructions better and has been found by the community to have impressive zero-shot abilities. There are various generations of these models, where newer ones use more expansive data or algorithmic novelties. For our SUPERNI experiments in §4.3, we only compare with their text-davinci-001 engine, because their newer engines are trained with the latest user data and are likely to have already seen the SUPERNI test set. For our human evaluation on newly written instructions, we include their 001, 002 and 003 engines for completeness.",
+    "section_path": "4.2 Baselines › Instruction-tuned GPT3 models",
+    "token_estimate": 161,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0035",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 35,
+    "text": "[Section: 4.2 Baselines › Additional GPT3 finetuning with instruction data]\nAdditionally, to compare SELF-INSTRUCT training with other publicly available instruction tuning data, we further finetune GPT3 model with data from PROMPTSOURCE and SUPERNI, which are used to train the T0 and T𝑘-INSTRUCT models. We call them T0 training and SUPERNI training for short, respectively. To save the training budget, we sampled 50K instances (but covering all their instructions) for each dataset, which has a comparable size to the instruction data we generated. Based on the findings from Wang et al. (2022) and our early experiments, reducing the number of instances per training task does not degrade the model’s generalization performance to unseen tasks.",
+    "section_path": "4.2 Baselines › Additional GPT3 finetuning with instruction data",
+    "token_estimate": 164,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0036",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 36,
+    "text": "[Section: 4.3 Experiment 1: Zero-Shot Generalization › Zero-Shot Evaluation on SUPERNI Benchmark]\nWe first evaluate the models’ ability to follow instructions on typical NLP tasks in a zero-shot fashion. We use the evaluation set of SUPERNI (Wang et al., 2022), which consists of 119 tasks with 100 instances in each task. In this work, we mainly focus on the zero-shot setup, i.e., the model is prompted with the definition of the tasks only, without in-context demonstration examples. For all our requests to the GPT3 variants, we use the deterministic generation mode (temperature as 0 and no nucleus sampling) without specific stop sequences.",
+    "section_path": "4.3 Experiment 1: Zero-Shot Generalization › Zero-Shot Evaluation on SUPERNI Benchmark",
+    "token_estimate": 147,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0037",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 37,
+    "text": "[Section: 4.3 Experiment 1: Zero-Shot Generalization › Results and Observations]\nResults. We make the following observations from the results in Table 3. SELF-INSTRUCT boosts the instruction-following ability of GPT3 by a large margin. The vanilla GPT3 model basically cannot follow human instructions at all. Upon manual analysis, we find that it usually generates irrelevant and repetitive text, and does not know when to stop generation. Compared with other models that are not specifically trained for SUPERNI, GPT3SELF-INST achieves better performance than T0 or the GPT3 finetuned on the T0 training set, which takes tremendous human labeling efforts. Notably, GPT3SELF-INST also nearly matches the performance of InstructGPT001, which is trained with private user data and human-annotated labels.",
+    "section_path": "4.3 Experiment 1: Zero-Shot Generalization › Results and Observations",
+    "token_estimate": 176,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0038",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 38,
+    "text": "[Section: 4.3 Experiment 1: Zero-Shot Generalization › Performance with SUPERNI Training Data]\nModels trained on the SUPERNI training set still achieve better performance on its evaluation set, which we attribute to the similar instruction style and formatting. However, we show that SELF-INSTRUCT still brings in additional gains when combined with the SUPERNI training set, proving its value as complementary data.",
+    "section_path": "4.3 Experiment 1: Zero-Shot Generalization › Performance with SUPERNI Training Data",
+    "token_estimate": 84,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0039",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 39,
+    "text": "[Section: 4.4 Experiment 2: Generalization to]\nUser-oriented Instructions on Novel Tasks\nDespite the comprehensiveness of SUPERNI in col-\nlectingexistingNLPtasks,mostoftheseNLPtasks\nwere proposed for research purposes and skewed\ntoward classification. To better access the practi-\ncal value of instruction-following models, a sub-\nset of the authors curate a new set of instructions\nmotivated by user-oriented applications. We first\nbrainstorm various domains where large LMs may\nbe useful (e.g., email writing, social media, pro-\nductivity tools, entertainment, programming), then\ncraftinstructionsrelatedtoeachdomainalongwith\nan input-output instance (again, input is optional).\nWe aim to diversify the styles and formats of these\ntasks (e.g., instructions may be long or short; in-",
+    "section_path": "4.4 Experiment 2: Generalization to",
+    "token_estimate": 180,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0040",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 40,
+    "text": "[Section: 4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions]\nFigure 6: Performance of GPT3 model and its instruction-tuned variants, evaluated by human experts on our 252 user-oriented instructions (§4.4). Human evaluators are instructed to rate the models’ responses into four levels. The results indicate that GPT3SELF-INST outperforms all the other GPT3 variants trained on publicly available instruction datasets. Additionally, GPT3SELF-INST scores nearly as good as InstructGPT001 (cf. footnote 1).\n\nput/output may take the form of bullet points, tables, codes, equations, etc.). In total, we create 252 instructions with 1 instance per instruction. We believe it can serve as a testbed for evaluating how instruction-based models handle diverse and unfamiliar instructions. Table 9 presents a small portion of them. The entire set is available in our GitHub repository. We analyze the overlap between this set and the seed instructions in §A.1.",
+    "section_path": "4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions",
+    "token_estimate": 220,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0041",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 41,
+    "text": "[Section: 4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions]\nHuman evaluation setup. Evaluating models’ performance on this evaluation set of diverse tasks is extremely challenging because different tasks require different expertise. Indeed, many of these tasks cannot be measured by automatic metrics or even be judged by normal crowdworkers (e.g., writing a program, or converting first-order logic into natural language). To get a more faithful evaluation, we asked the authors of the instructions to judge model predictions. Details on how we set up this human evaluation are described in Appendix B. The evaluators were asked to rate the output based on whether it accurately and effectively completes the task. We implemented a four-level rating system for categorizing the quality of the models’ outputs:\n• RATING-A: The response is valid and satisfying.\n• RATING-B: The response is acceptable but has minor errors or imperfections.",
+    "section_path": "4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions",
+    "token_estimate": 192,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0042",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 42,
+    "text": "[Section: 4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions]\n• RATING-C: The response is relevant and responds to the instruction, but it has significant errors in the content. For example, GPT3 might generate a valid output first, but continue to generate other irrelevant things.\n• RATING-D: The response is irrelevant or completely invalid.",
+    "section_path": "4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions",
+    "token_estimate": 86,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0043",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 43,
+    "text": "[Section: 4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions]\nResults. Figure 6 shows the performance of GPT3 model and its instruction-tuned counterparts on this newly written instruction set (w. inter-rater agreement κ = 0.57 on the 4-class categorical scale, see Appendix B for details). As anticipated, the vanilla GPT3 LM is largely unable to respond to instructions, and all instruction-tuned models demonstrate comparatively higher performance. Nonetheless, GPT3SELF-INST (i.e., GPT3 model finetuned with SELF-INSTRUCT) outperforms those counterparts trained on T0 or SUPERNIdata by a large margin, demonstrating the value of the generated data despite the noise. Compared with InstructGPT001, GPT3SELF-INST is quite close in performance—if we count acceptable response with minor imperfections (RATING-B) as valid, GPT3SELF-INST is only 5% behind InstructGPT001. Lastly, our evaluation confirms the impressive instruction-following ability of InstructGPT002 and InstructGPT003",
+    "section_path": "4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions",
+    "token_estimate": 239,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0044",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 44,
+    "text": "[Section: 4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions]\n. Although there are many factors behind this success, we conjecture that future work can largely benefit from improving the quality of our generated data by using human annotators or training a reward model to select better generations, similar to the algorithm used by Ouyang et al. (2022).",
+    "section_path": "4.4 Experiment 2: Generalization to › Experiment 2: Generalization to User-Oriented Instructions",
+    "token_estimate": 86,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0045",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 45,
+    "text": "[Section: 4.5 Effect of Data Size and Quality › Effect of Data Size on Instruction-Following Ability]\nData size. SELF-INSTRUCT provides a way to grow instruction data at a low cost with almost no human labeling; could more of this generated data lead to better instruction-following ability? We conduct an analysis of the size of generated data by subsampling different numbers of instructions from the generated dataset, finetuning GPT3 on the sampled subsets, and evaluating how the resulting models perform on the 252 user-oriented instruction set. We conduct the same human evaluation as in \u00024.4. Figure 7 presents the performance of GPT3 SELF-INST models finetuned with different sizes of generated data. Overall, we see consistent improvement as we grow the data size. However, this improvement almost plateaus after 16K. This is in line with the data scaling experiments in Wang et al. (2022, Fig. 5). Interestingly, when evaluating on SUPERNI we found the model\u00019s performance gain plateaus earlier at around hundreds of instructions",
+    "section_path": "4.5 Effect of Data Size and Quality › Effect of Data Size on Instruction-Following Ability",
+    "token_estimate": 222,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0046",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 46,
+    "text": "[Section: 4.5 Effect of Data Size and Quality › Effect of Data Size on Instruction-Following Ability]\n. This may be due to the fact that the new generated data is distinct from typical NLP tasks in SUPERNI, indicating that future research may benefit from using a combination of different instruction data for better performance on various types of tasks.",
+    "section_path": "4.5 Effect of Data Size and Quality › Effect of Data Size on Instruction-Following Ability",
+    "token_estimate": 73,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0047",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 47,
+    "text": "[Section: 4.5 Effect of Data Size and Quality › Effect of Data Quality on Model Performance]\nData quality. Another direction to improve the model\u00019s performance is to take our generated data and get better supervision (with less noise). We explore this idea by using InstructGPT003 (the best available general-purpose model) to regenerate the output field of all our instances given the instruction and input. We then use this improved version of our data to finetune GPT3. This can be regarded as a distillation of InstructGPT003 with our data. As is shown in Figure 7, the resulting model outperforms the counterpart trained with the original data by 10%, which suggests big room for future work on using our generation pipeline to get initial data and then improving the data quality with human experts or distillation from better models.",
+    "section_path": "4.5 Effect of Data Size and Quality › Effect of Data Quality on Model Performance",
+    "token_estimate": 176,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0048",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 48,
+    "text": "[Section: 5 Related Work › Instruction-following LMs]\nInstruction-following LMs. A series of works have found evidence that vanilla LMs can be effective at following general language instructions if tuned with annotated “instructional” data—datasets containing language instructional commands and their desired outcomes based on human annotation (Weller et al., 2020; Mishra et al., 2022; Wei et al., 2022; Sanh et al., 2022, i.a.). Additionally, they show a direct correlation between the size and diversity of the “instructional” data and the generalizability of resulting models to unseen tasks (Wang et al., 2022; Chung et al., 2022). However, since these developments largely focus on existing NLP tasks and depend on human-annotated instructions, this poses a bottleneck for progress toward more generalizable models (e.g., see Fig. 5a in Wang et al., 2022). Our work aims to move beyond classical NLP tasks and tackle the challenges of creating diverse instruction data by employing pretrained LMs",
+    "section_path": "5 Related Work › Instruction-following LMs",
+    "token_estimate": 224,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0049",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 49,
+    "text": "[Section: 5 Related Work › Instruction-following LMs]\n. InstructGPT (Ouyang et al., 2022) shares a similar goal as ours in building more general-purpose LMs, and has demonstrated remarkable performance in following diverse user instructions. However, as a commercial system, their construction process still remains quite opaque. In particular, the role of data has remained understudied due to limited transparency and the private user data they used in their study. Addressing such challenges necessitates the creation of a large-scale, public dataset covering a broad range of tasks.",
+    "section_path": "5 Related Work › Instruction-following LMs",
+    "token_estimate": 119,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0050",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 50,
+    "text": "[Section: 5 Related Work › Human evaluation of instruction tuning data size and quality]\nFigure 7: Human evaluation performance of GPT3SELF-INST models tuned with different sizes of instructions. 𝑥-axis is in log scale. The smallest size is 175, where only the seed tasks are used for instruction tuning. We also evaluate whether improving the data quality will further improve the performance by distilling the outputs from InstructGPT003. We see consistent improvement from using larger data with better quality.",
+    "section_path": "5 Related Work › Human evaluation of instruction tuning data size and quality",
+    "token_estimate": 104,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0051",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 51,
+    "text": "[Section: 5 Related Work › Language models for data generation and augmentation]\nLanguage models for data generation and augmentation. A variety of works have proposed using LMs for data generation (Schick and Schütze, 2021; Wang et al., 2021; Liu et al., 2022; Meng et al., 2023) or augmentation (Feng et al., 2021; Yang et al., 2020; Mekala et al., 2022). Our work differs from this line in that it is not specific to a particular task (say, QA or NLI). In contrast, a distinct motivation for SELF-INSTRUCT is to bootstrap new task definitions that may not have been defined",
+    "section_path": "5 Related Work › Language models for data generation and augmentation",
+    "token_estimate": 148,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0052",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 52,
+    "text": "[Section: 5 Related Work › Comparison with Honovich et al. (2022a) on Instruction Data Generation]\nIn parallel with our work, Honovich et al. (2022a) also propose to generate large-scale instruction data (so-called Unnatural Instructions) with GPT3 models. The major differences are that 1) they use tasks in SUPERNI (Wang et al., 2022) as their seed tasks, resulting in a different distribution of generated tasks; 2) they employ InstructGPT002 for generating the data, in which sense they are distilling knowledge from an already instruction-tuned model, while we solely rely on the vanilla LM; 3) the detailed generation pipeline and templates are different. Nevertheless, we believe that both efforts in expanding instruction data are complementary, and the community will benefit from these diverse datasets.",
+    "section_path": "5 Related Work › Comparison with Honovich et al. (2022a) on Instruction Data Generation",
+    "token_estimate": 177,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0053",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 53,
+    "text": "[Section: 5 Related Work › Instruction Generation Approaches]\nInstruction generation. A series of recent works (Zhou et al., 2022b; Ye et al., 2022; Singh et al., 2022; Honovich et al., 2022b) generate instructions of a task given a few examples. While SELF-INSTRUCT also involves instruction generation, a major difference in our case is it is task-agnostic; we generate new tasks (instructions along with instances) from scratch.",
+    "section_path": "5 Related Work › Instruction Generation Approaches",
+    "token_estimate": 103,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0054",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 54,
+    "text": "[Section: 5 Related Work › Model Self-Training Methods]\nModel self-training. A typical self-training framework (He et al., 2019; Xie et al., 2020; Du et al., 2021; Amini et al., 2022; Huang et al., 2022) uses trained models to assign labels to unlabeled data and then leverages the newly labeled data to improve the model. In a similar line, Zhou et al. (2022a) use multiple prompts to specify a single task and propose to regularize via prompt consistency, encouraging consistent predictions over the prompts. This allows either finetuning the model with extra unlabeled training data, or direct application at inference time. While SELF-INSTRUCT has similarities with the self-training literature, most self-training methods assume a specific target task as well as unlabeled examples under it; in contrast, SELF-INSTRUCT produces a variety of tasks from scratch.",
+    "section_path": "5 Related Work › Model Self-Training Methods",
+    "token_estimate": 193,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0055",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 55,
+    "text": "[Section: 5 Related Work › Knowledge Distillation and SELF-INSTRUCT]\nKnowledge distillation. Knowledge distillation (Hinton et al., 2015; Sanh et al., 2019; West et al., 2021; Magister et al., 2022) often involves the transfer of knowledge from larger models to smaller ones. SELF-INSTRUCT can also be viewed as a form of “knowledge distillation\", however, it differs from this line in the following ways: (1) the source and target of distillation are the same, i.e., a model’s knowledge is distilled to itself; (2) the content of distillation is in the form of an instruction task (i.e., instructions that define a task, and a set of examples that instantiate it).",
+    "section_path": "5 Related Work › Knowledge Distillation and SELF-INSTRUCT",
+    "token_estimate": 161,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0056",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 56,
+    "text": "[Section: 5 Related Work › Bootstrapping with Limited Resources]\nBootstrapping with limited resources. A series of recent works use language models to bootstrap some inferences using specialized methods. NP-Prompt (Zhao et al., 2022) provides a method to generate predictions for semantic labels without any finetuning. It uses a model’s own embeddings to automatically find words relevant to the label of the data sample and hence reduces the dependency on manual mapping from model prediction to label (verbalizers). STAR (Zelikman et al., 2022) iteratively leverages a small number of rationale examples and a large dataset without rationales, to bootstrap a model’s ability to perform reasoning. Self-Correction (Welleck et al., 2023) decouples an imperfect base generator (model) from a separate corrector that learns to iteratively correct imperfect generations and demonstrates improvement over the base generator. Our work instead focuses on bootstrapping new tasks in the instruction paradigm.",
+    "section_path": "5 Related Work › Bootstrapping with Limited Resources",
+    "token_estimate": 205,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0057",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 57,
+    "text": "[Section: 5 Related Work › Multi-modal Instruction-Following]\nMulti-modal instruction-following. Instruction-following models have also been of interest in the multi-modal learning literature (Fried et al., 2018; Shridhar et al., 2020; Min et al., 2022; Weir et al., 2022). SELF-INSTRUCT, as a general approach to expanding data, can potentially also be helpful in those settings, which we leave to future work.",
+    "section_path": "5 Related Work › Multi-modal Instruction-Following",
+    "token_estimate": 101,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0058",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 58,
+    "text": "[Section: 6 Conclusion]\nWe introduce SELF-INSTRUCT, a method to im-\nprove the instruction-following ability of LMs via\ntheir own generation of instruction data. On ex-\nperimenting with vanillaGPT3, we automatically\nconstruct a large-scale dataset of 52K instructions\nfor diverse tasks, and finetuning GPT3 on this data\nleads to a 33% absolute improvement on SUPERNI\nover the original GPT3. Furthermore, we curate\na set of expert-written instructions for novel tasks.\nHuman evaluation on this set shows that tuning\nGPT3 with SELF-INSTRUCT outperforms using ex-\nisting public instruction datasets by a large margin\nand performs closely toInstructGPT001. We hope\nSELF-INSTRUCT can serve as the first step to align\npretrained LMs to follow human instructions, and\nfutureworkcanbuildontopofthisdatatoimprove\ninstruction-following models.",
+    "section_path": "6 Conclusion",
+    "token_estimate": 197,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0059",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 59,
+    "text": "[Section: 7 Broader Impact]\nBeyond the immediate focus of this paper, we\nbelieve that SELF-INSTRUCT may help bring\nmore transparency to what happens “behind the\nscenes” of widely-used instruction-tuned models\nlike InstructGPT or ChatGPT. Unfortunately, such\nindustrial models remain behind API walls as their\ndatasets are not released, and hence there is lit-\ntle understanding of their construction and why\nthey demonstrate impressive capabilities. The bur-\nden now falls on academia to better understand the\nsource of success in these models and strive for\nbetter—and more open—models. We believe our\nfindings in this paper demonstrate the importance\nof diverse instruction data, and our large synthetic\ndataset can be the first step toward higher-quality\ndata for building better instruction-following mod-\nels. At this writing, the central idea of this paper\nhas been adopted in several follow-up works for\nsuch endeavors (Taori et al., 2023; Xu et al., 2023;\nSun et al., 2023, i.a.).",
+    "section_path": "7 Broader Impact",
+    "token_estimate": 223,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0060",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 60,
+    "text": "[Section: 8 Limitations › Limitations of SELF-INSTRUCT: Tail Phenomena]\nHere, we discuss some limitations of this work to inspire future research in this direction. Tail phenomena. SELF-INSTRUCT depends on LMs, and it will inherit all the limitations that carry over with LMs. As recent studies have shown (Razeghi et al., 2022; Kandpal et al., 2022), tail phenomena pose a serious challenge to the success of LMs. In other words, LMs’ largest gains correspond to the frequent uses of languages (head of the language use distribution), and there might be minimal gains in the low-frequency contexts. Similarly, in the context of this work, it would not be surprising if the majority of the gains by SELF-INSTRUCT are skewed toward tasks or instructions that present more frequently in the pretraining corpus. As a consequence, the approach might show brittleness with respect to uncommon and creative instructions.",
+    "section_path": "8 Limitations › Limitations of SELF-INSTRUCT: Tail Phenomena",
+    "token_estimate": 197,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0061",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 61,
+    "text": "[Section: 8 Limitations › Limitations of SELF-INSTRUCT: Dependence on Large Models]\nDependence on large models. Because of SELF-INSTRUCT’s dependence on the inductive biases extracted from LMs, it might work best for larger models. If true, this may create barriers to access for those who may not have large computing resources. We hope future studies will carefully study the gains as a function of model size or various other parameters. It is worthwhile to note that instruction-tuning with human annotation also suffers from a similar limitation: gains of instruction-tuning are higher for larger models (Wei et al., 2022).",
+    "section_path": "8 Limitations › Limitations of SELF-INSTRUCT: Dependence on Large Models",
+    "token_estimate": 130,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0062",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 62,
+    "text": "[Section: 8 Limitations › Limitations of SELF-INSTRUCT: Reinforcing LM Biases]\nReinforcing LM biases. A point of concern for the authors is the unintended consequences of this iterative algorithm, such as the amplification of problematic social biases (stereotypes or slurs about gender, race, etc.). Relatedly, one observed challenge in this process is the algorithm’s difficulty in producing balanced labels, which reflected models’ prior biases. We hope future work will lead to better understanding of the pros and cons of the approach.",
+    "section_path": "8 Limitations › Limitations of SELF-INSTRUCT: Reinforcing LM Biases",
+    "token_estimate": 110,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0063",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 63,
+    "text": "[Section: Acknowledgements]\nThe authors would like to thank the anonymous\nreviewers for their constructive feedback. We espe-\ncially thank Sewon Min, Eric Wallace, Ofir Press,\nand other members of UWNLP and AllenNLP for\ntheir encouraging feedback and intellectual sup-\nport. This work was supported in part by DARPA\nMCS program through NIWC Pacific (N66001-19-\n2-4031), ONR N00014-18-1-2826, ONR MURI\nN00014-18-1-2670, and gifts from AI2 and an\nAllen Investigator award.",
+    "section_path": "Acknowledgements",
+    "token_estimate": 134,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0064",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 64,
+    "text": "[Section: References › References Part 1]\nMassih-Reza Amini, Vasilii Feofanov, Loic Pauletto, Emilie Devijver, and Yury Maximov. 2022. Self-training: Asurvey. arXivpreprintarXiv:2202.12040.\nStephen H Bach, Victor Sanh, Zheng-Xin Yong, Albert Webson, Colin Raffel, Nihal V Nayak, Abheesht Sharma, Taewoon Kim, M Saiful Bari, Thibault Fevry, et al. 2022. PromptSource: An Integrated Development Environment and Repository for Natural Language Prompts. In Annual Meeting of the Association for Computational Linguistics (ACL) - System Demonstrations.\nTom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, and et al. 2020. Language models are few-shot learners. In Advances in Neural Information Processing Systems (NeurIPS).",
+    "section_path": "References › References Part 1",
+    "token_estimate": 245,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0065",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 65,
+    "text": "[Section: References › References Part 2]\nHyung Won Chung, Le Hou, Shayne Longpre, Barret Zoph, Yi Tay, William Fedus, Eric Li, Xuezhi Wang, Mostafa Dehghani, Siddhartha Brahma, et al. 2022. Scalinginstruction-finetunedlanguagemodels. arXiv preprint arXiv:2210.11416.\nJingfeiDu,ÉdouardGrave,BelizGunel,VishravChaudhary, Onur Celebi, Michael Auli, Veselin Stoyanov, and Alexis Conneau. 2021. Self-training improves pre-training for natural language understanding. In",
+    "section_path": "References › References Part 2",
+    "token_estimate": 151,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0066",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 66,
+    "text": "[Section: References › References Part 1]\nConference of the North American Chapter of the Association for Computational Linguistics(NAACL): Human Language Technologies, pages 5408–5418.\nSteven Y Feng, Varun Gangal, Jason Wei, Sarath Chandar, Soroush Vosoughi, Teruko Mitamura, and Eduard Hovy. 2021. A survey of data augmentation approaches for nlp. In Annual Meeting of the Association for Computational Linguistics (ACL) ACL-IJCNLP - Findings, pages 968–988.\nDaniel Fried, Ronghang Hu, Volkan Cirik, Anna Rohrbach, Jacob Andreas, Louis-Philippe Morency, Taylor Berg-Kirkpatrick, Kate Saenko, Dan Klein, and Trevor Darrell. 2018. Speaker-follower models for vision-and-language navigation. InAdvances in Neural Information Processing Systems (NeurIPS).\nJunxian He, Jiatao Gu, Jiajun Shen, and Marc’Aurelio Ranzato. 2019. Revisiting self-training for neural sequence generation. In International Conference on Learning Representations (ICLR).",
+    "section_path": "References › References Part 1",
+    "token_estimate": 240,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0067",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 67,
+    "text": "[Section: References › References Part 1]\nGeoffrey Hinton, Oriol Vinyals, Jeff Dean, et al. 2015. Distilling the knowledge in a neural network. In Advances in Neural Information Processing Systems (NeurIPS) Workshop on Deep Learning.\nOr Honovich, Thomas Scialom, Omer Levy, and Timo Schick. 2022a. Unnatural instructions: Tuning language models with (almost) no human labor. arXiv preprint arXiv:2212.09689.\nOr Honovich, Uri Shaham, Samuel R Bowman, and Omer Levy. 2022b. Instruction induction: From few examplestonaturallanguagetaskdescriptions. arXiv preprint arXiv:2205.10782.\nJiaxin Huang, Shixiang Shane Gu, Le Hou, Yuexin Wu, Xuezhi Wang, Hongkun Yu, and Jiawei Han. 2022. Large language models can self-improve. arXiv preprint arXiv:2210.11610.\nNikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, and Colin Raffel. 2022. Large language models struggle to learn long-tail knowledge. arXiv preprint arXiv:2211.08411.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 280,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0068",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 68,
+    "text": "[Section: References › References Part 1]\nNikita Kitaev, Steven Cao, and Dan Klein. 2019. Multilingual constituency parsing with self-attention and pre-training. InAnnualMeetingoftheAssociationfor Computational Linguistics (ACL), pages 3499–3505.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 62,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0069",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 69,
+    "text": "[Section: References › References Part 2]\nNikita Kitaev and Dan Klein. 2018. Constituency parsing with a self-attentive encoder. In Annual Meeting of the Association for Computational Linguistics (ACL), pages 2676–2686.\nBrian Lester, Rami Al-Rfou, and Noah Constant. 2021. Thepowerofscaleforparameter-efficientprompttun-ing. In Conference on Empirical Methods in Natural Language Processing (EMNLP).\nAlisa Liu, Swabha Swayamdipta, Noah A. Smith, and Yejin Choi. 2022. WANLI: Worker and ai collaboration for natural language inference dataset creation. In Conference on Empirical Methods in Natural Language Processing (EMNLP) - Findings.\nLucie Charlotte Magister, Jonathan Mallinson, Jakub Adamek, Eric Malmi, and Aliaksei Severyn. 2022. Teaching small language models to reason. arXiv preprint arXiv:2212.08410.\nDheeraj Mekala, Tu Vu, Timo Schick, and Jingbo Shang. 2022. Leveraging qa datasets to improve generative data augmentation. arXiv preprint arXiv:2205.12604.",
+    "section_path": "References › References Part 2",
+    "token_estimate": 270,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0070",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 70,
+    "text": "[Section: References › References Part 2]\nYu Meng, Martin Michalski, Jiaxin Huang, Yu Zhang, Tarek Abdelzaher, and Jiawei Han. 2023. Tuning language models as training data generators for augmentation-enhanced few-shot learning. InInternational Conference on Machine Learning (ICML).\nSoYeonMin,DevendraSinghChaplot,PradeepRaviku-mar, Yonatan Bisk, and Ruslan Salakhutdinov. 2022. FILM:FollowingInstructionsinLanguagewithMod-ular Methods. In International Conference on Learn-ing Representations(ICLR).\nSwaroop Mishra, Daniel Khashabi, Chitta Baral, and Hannaneh Hajishirzi. 2022. Cross-Task Generaliza-tion via Natural Language Crowdsourcing Instruc-tions. In Annual Meeting of the Association for Com-putational Linguistics (ACL).\nLong Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Car-roll L Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. 2022. Training Language Models to Follow Instruc-tions with Human Feedback. InAdvances in Neural Information Processing Systems (NeurIPS).",
+    "section_path": "References › References Part 2",
+    "token_estimate": 281,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0071",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 71,
+    "text": "[Section: References › References Part 3]\nColin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. 2020. Exploring the limits of transfer learning with a unified text-to-text transformer. Journal of Machine Learning Research (JMLR).\nYasaman Razeghi, Robert L Logan IV, Matt Gardner, and Sameer Singh. 2022. Impact of pretraining term frequencies on few-shot reasoning. arXiv preprint arXiv:2202.07206.\nVictor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf. 2019. Distilbert, a distilled version of bert: smaller,faster,cheaperandlighter. InAdvances in Neural Information Processing Systems (NeurIPS) Workshop on Energy Efficient Machine Learning and Cognitive Computing.",
+    "section_path": "References › References Part 3",
+    "token_estimate": 195,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0072",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 72,
+    "text": "[Section: References › References Part 3]\nVictorSanh,AlbertWebson,ColinRaffel,StephenBach, Lintang Sutawika, Zaid Alyafeai, Antoine Chaffin, Arnaud Stiegler, Arun Raja, Manan Dey, M Saiful Bari, Canwen Xu, Urmish Thakker, Shanya Sharma Sharma, Eliza Szczechla, Taewoon Kim, Gunjan Chhablani, Nihal Nayak, Debajyoti Datta, Jonathan Chang, Mike Tian-Jian Jiang, Han Wang, Matteo Manica, Sheng Shen, Zheng Xin Yong, Harshit Pandey, Rachel Bawden, Thomas Wang, Trishala",
+    "section_path": "References › References Part 3",
+    "token_estimate": 160,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0073",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 73,
+    "text": "[Section: References › References]\nNeeraj, Jos Rozen, Abheesht Sharma, Andrea Santilli, Thibault Fevry, Jason Alan Fries, Ryan Teehan, Teven Le Scao, Stella Biderman, Leo Gao, Thomas Wolf, and Alexander M Rush. 2022. Multi-task Prompted Training Enables Zero-Shot Task Generalization. In International Conference on Learning Representations (ICLR).\nTimo Schick and Hinrich Schütze. 2021. Generating datasets with pretrained language models. In Conference on Empirical Methods in Natural Language Processing (EMNLP).\nMohit Shridhar, Jesse Thomason, Daniel Gordon, Yonatan Bisk, Winson Han, Roozbeh Mottaghi, Luke Zettlemoyer, and Dieter Fox. 2020. ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks. In IEEE Conference on Computer Vision and Pattern Recognition (CVPR).\nChandan Singh, John X Morris, Jyoti Aneja, Alexander M Rush, and Jianfeng Gao. 2022. Explaining patterns in data with language models via interpretable autoprompting. arXiv preprint arXiv:2210.01848.",
+    "section_path": "References › References",
+    "token_estimate": 265,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0074",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 74,
+    "text": "[Section: References › References]\nZhiqing Sun, Yikang Shen, Qinhong Zhou, Hongxin Zhang, Zhenfang Chen, David Cox, Yiming Yang, and Chuang Gan. 2023. Principle-driven self-alignment of language models from scratch with minimal human supervision. arXiv preprint arXiv:2305.03047.\nRohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos Guestrin, Percy Liang, and Tatsunori B. Hashimoto. 2023. Stanford alpaca: An instruction-following llama model. https://github.com/tatsu-lab/stanford_alpaca.",
+    "section_path": "References › References",
+    "token_estimate": 153,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0075",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 75,
+    "text": "[Section: References › References]\nYizhong Wang, Swaroop Mishra, Pegah Alipoormolabashi, Yeganeh Kordi, Amirreza Mirzaei, Anjana Arunkumar, Arjun Ashok, Arut Selvan Dhanasekaran, Atharva Naik, David Stap, Eshaan Pathak, Giannis Karamanolakis, Haizhi Gary Lai, Ishan Purohit, Ishani Mondal, Jacob Anderson, Kirby Kuznia, Krima Doshi, Maitreya Patel, Kuntal Kumar Pal, Mehrad Moradshahi, Mihir Parmar, Mirali Purohit, Neeraj Varshney, Phani Rohitha Kaza, Pulkit Verma, Ravsehaj Singh Puri, Rushang Karia, Shailaja Keyur Sampat, Savan Doshi, Siddhartha Mishra, Sujan Reddy, Sumanta Patro, Tanay Dixit, Xudong Shen, Chitta Baral, Yejin Choi, Noah A. Smith, Hannaneh Hajishirzi, and Daniel Khashabi. 2022. Super-naturalinstructions: Generalization via declarative instructions on 1600+ tasks. In Conference on Empirical Methods in Natural Language Processing (EMNLP).\nZirui Wang, Adams Wei Yu, Orhan Firat, and Yuan Cao. 2021. Towards zero-label language learning. arXiv preprint arXiv:2109.09193.",
+    "section_path": "References › References",
+    "token_estimate": 332,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0076",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 76,
+    "text": "[Section: References › References]\nJason Wei, Maarten Bosma, Vincent Zhao, Kelvin Guu, Adams Wei Yu, Brian Lester, Nan Du, Andrew M. Dai, and Quoc V Le. 2022. Finetuned Language Models are Zero-Shot Learners. In International Conference on Learning Representations (ICLR).\nNathaniel Weir, Xingdi Yuan, Marc-Alexandre Côté, Matthew Hausknecht, Romain Laroche, Ida Momennejad, Harm Van Seijen, and Benjamin Van Durme. 2022. One-Shot Learning from a Demonstration with Hierarchical Latent Language. arXiv preprint arXiv:2203.04806.\nSean Welleck, Ximing Lu, Peter West, Faeze Brahman, Tianxiao Shen, Daniel Khashabi, and Yejin Choi. 2023. Generating sequences by learning to self-correct. In International Conference on Learning Representations (ICLR).\nOrion Weller, Nicholas Lourie, Matt Gardner, and Matthew Peters. 2020. Learning from Task Descriptions. In Conference on Empirical Methods in Natural Language Processing (EMNLP).",
+    "section_path": "References › References",
+    "token_estimate": 253,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0077",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 77,
+    "text": "[Section: References › References]\nPeter West, Chandra Bhagavatula, Jack Hessel, Jena D Hwang, Liwei Jiang, Ronan Le Bras, Ximing Lu, Sean Welleck, and Yejin Choi. 2021. Symbolic knowledge distillation: from general language models to commonsense models. In Conference of the North American Chapter of the Association for Computational Linguistics (NAACL).\nQizhe Xie, Minh-Thang Luong, Eduard Hovy, and Quoc V Le. 2020. Self-training with noisy student improves imagenet classification. In IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pages 10687–10698.\nCanwen Xu, Daya Guo, Nan Duan, and Julian McAuley. 2023. Baize: An open-source chat model with parameter-efficient tuning on self-chat data. arXiv preprint arXiv:2304.01196.",
+    "section_path": "References › References",
+    "token_estimate": 201,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0078",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 78,
+    "text": "[Section: References › References]\nYiben Yang, Chaitanya Malaviya, Jared Fernandez, Swabha Swayamdipta, Ronan Le Bras, Ji-Ping Wang, Chandra Bhagavatula, Yejin Choi, and Doug Downey. 2020. Generative data augmentation for commonsense reasoning. In Conference on Empirical Methods in Natural Language Processing (EMNLP)-Findings.\nSeonghyeon Ye, Doyoung Kim, Joel Jang, Joongbo Shin, and Minjoon Seo. 2022. Guess the instruction! making language models stronger zero-shot learners. arXiv preprint arXiv:2210.02969.\nEric Zelikman, Jesse Mu, Noah D Goodman, and Yuhuai Tony Wu. 2022. STar: Self-taught reasoner bootstrapping reasoning with reasoning. In Advances in Neural Information Processing Systems (NeurIPS).\nXuandong Zhao, Siqi Ouyang, Zhiguo Yu, Ming Wu, and Lei Li. 2022. Pre-trained language models can be fully zero-shot learners. arXiv preprint arXiv:2212.06950.",
+    "section_path": "References › References",
+    "token_estimate": 253,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0079",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 79,
+    "text": "[Section: References › References]\nChunting Zhou, Junxian He, Xuezhe Ma, Taylor Berg-Kirkpatrick, and Graham Neubig. 2022a. Prompt Consistency for Zero-Shot Task Generalization. In Conference on Empirical Methods in Natural Language Processing (EMNLP) - Findings.\nYongchao Zhou, Andrei Ioan Muresanu, Ziwen Han, Keiran Paster, Silviu Pitis, Harris Chan, and Jimmy Ba. 2022b. Large language models are human-level prompt engineers. arXiv preprint arXiv:2211.01910.",
+    "section_path": "References › References",
+    "token_estimate": 134,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0080",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 80,
+    "text": "[Section: References › A.1 Writing the Seed Tasks]\nOur method relies on a set of seed tasks to bootstrap the generation. The seed tasks are important for both encouraging the task diversity and demonstrating correct ways for solving the diverse tasks. For example, with coding tasks to prompt the model, it has a larger chance to generate coding-related tasks; it’s also better to have coding output to guide the model in writing code for new tasks. So, the more diverse the seed tasks are, the more diverse and better quality the generated tasks will be.",
+    "section_path": "References › A.1 Writing the Seed Tasks",
+    "token_estimate": 111,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0081",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 81,
+    "text": "[Section: References › A.1 Writing the Seed Tasks]\nOur seed tasks were written when we initiated this project, and targeted for the diverse and interesting usages of LLMs. The tasks were written by the authors and our labmates at UWNLP, without explicit reference to existing datasets or specific testing tasks. We further categorized the tasks into classification and non-classification tasks, based on whether the task has a limited output label space. In total, there are 25 classification tasks and 150 non-classification tasks. We release this data in our GitHub repository.11",
+    "section_path": "References › A.1 Writing the Seed Tasks",
+    "token_estimate": 117,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0082",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 82,
+    "text": "[Section: References › A.1 Writing the Seed Tasks]\nTo provide a sense of how much the model is generalizing beyond these seed tasks, we further quantify the overlap between the instructions of these seed tasks and the instructions of our test sets, including both SUPERNI task instructions (§4.3) and the user-oriented instructions in our human evaluation(§4.4). We compute ROUGE-L similarities between each seed instruction and its most similar instruction in the test set. The distribution of the ROUGE-L scores are plotted in Figure 8, with the average ROUGE-L similarity between the seed instructions and SUPERNI as 0.21, and the average ROUGE-L similarity between the seed instructions and user-oriented instructions as 0.34. We see a decent difference between the seed tasks and both test sets. There is exactly one identical seed instruction occurring in the user-oriented instruction test set, which is “answer the following question” and the following questions are actually very different.",
+    "section_path": "References › A.1 Writing the Seed Tasks",
+    "token_estimate": 202,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0083",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 83,
+    "text": "[Section: References › A.2 Querying the GPT3 API]\nWe use different sets of hyperparameters when querying GPT3 API for different purposes. These hyperparameters are found to work well with the GPT3 model (“davinci” engine) and the other instruction-tuned GPT3 variants. We listed them in Table 4. OpenAI charges $0.02 per 1000 tokens for making completion request to the “davinci” engine as of December, 2022. The generation of our entire dataset cost around $600.",
+    "section_path": "References › A.2 Querying the GPT3 API",
+    "token_estimate": 116,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0084",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 84,
+    "text": "[Section: References › A.3 Finetuning GPT3]\nGPT3SELF-INST and some of our baselines are finetuned from GPT3 model (“davinci” engine with 175B parameters). We conduct this finetuning via OpenAI’s finetuning API.12 While the details of how the model is finetuned with this API are not currently available (e.g., which parameters are updated, or what the optimizer is), we tune all our models with the default hyperparameters of this API so that the results are comparable. We only set the “prompt_loss_weight” to 0 since we find this works better in our case, and every finetuning experiment is trained for two epochs to avoid overfitting the training tasks. Finetuning is charged based on the number of tokens in the training file. In our case, finetuning GPT3SELF-INST from the GPT3 model on the entire generated data cost $338.",
+    "section_path": "References › A.3 Finetuning GPT3",
+    "token_estimate": 203,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0085",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 85,
+    "text": "[Section: References › A.4 Prompting Templates for Data Generation]\nSELF-INSTRUCT relies on a number of prompting templates in order to elicit the generation from language models. Here we provide our four templates for generating the instruction (Table 5), classifying whether an instruction represents a classification task or not (Table 6), generating non-classification instances with the input-first approach (Table 7), and generating classification instances with the output-first approach (Table 8).\nCome up with a series of tasks:\nTask 1: {instruction for existing task 1}\nTask 2: {instruction for existing task 2}\nTask 3: {instruction for existing task 3}\nTask 4: {instruction for existing task 4}\nTask 5: {instruction for existing task 5}\nTask 6: {instruction for existing task 6}\nTask 7: {instruction for existing task 7}\nTask 8: {instruction for existing task 8}\nTask 9:",
+    "section_path": "References › A.4 Prompting Templates for Data Generation",
+    "token_estimate": 204,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0086",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 86,
+    "text": "[Section: References › A.4 Prompting Templates for Data Generation]\nTable 5: Prompt used for generating new instructions. 8 existing instructions are randomly sampled from the task pool for in-context demonstration. The model is allowed to generate instructions for new tasks, until it stops its generation, reaches its length limit or generates “Task 16” tokens.",
+    "section_path": "References › A.4 Prompting Templates for Data Generation",
+    "token_estimate": 72,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0087",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 87,
+    "text": "[Section: References › Classification Task Examples]\nCan the following task be regarded as a classification task with finite output labels?\nTask: Given my personality and the job, tell me if I would be suitable.\nIs it classification? Yes\nTask: Give me an example of a time when you had to use your sense of humor.\nIs it classification? No\nTask: Replace the placeholders in the given text with appropriate named entities.\nIs it classification? No\nTask: Fact checking - tell me if the statement is true, false, or unknown, based on your\nknowledge and common sense.\nIs it classification? Yes\nTask: Return the SSN number for the person.\nIs it classification? No\nTask: Detect if the Reddit thread contains hate speech.\nIs it classification? Yes\nTask: Analyze the sentences below to identify biases.\nIs it classification? No\nTask: Select the longest sentence in terms of the number of words in the paragraph, output\nthe sentence index.\nIs it classification? Yes\nTask: Find out the toxic word or phrase in the sentence.\nIs it classification? No",
+    "section_path": "References › Classification Task Examples",
+    "token_estimate": 223,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0088",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 88,
+    "text": "[Section: References › Classification Task Examples]\nTask: Rank these countries by their population.\nIs it classification? No\nTask: You are provided with a news article, and you need to identify all the categories that\nthis article belongs to. Possible categories include: Music, Sports, Politics, Tech, Finance,\nBasketball, Soccer, Tennis, Entertainment, Digital Game, World News. Output its categories one\nby one, seperated by comma.\nIs it classification? Yes\nTask: Given the name of an exercise, explain how to do it.\nIs it classification? No\nTask: Select the oldest person from the list.\nIs it classification? Yes\nTask: Find the four smallest perfect numbers.\nIs it classification? No\nTask: Does the information in the document supports the claim? You can answer \"Support\" or\n\"Unsupport\".\nIs it classification? Yes\nTask: Create a detailed budget for the given hypothetical trip.\nIs it classification? No\nTask: Given a sentence, detect if there is any potential stereotype in it. If so, you should\nexplain the stereotype. Else, output no.",
+    "section_path": "References › Classification Task Examples",
+    "token_estimate": 228,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0089",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 89,
+    "text": "[Section: References › Classification Task Examples]\nIs it classification? No\n\u000bTask: To make the pairs have the same analogy, write the fourth word.\nIs it classification? No\nTask: Given a set of numbers, find all possible subsets that sum to a given number.\nIs it classification? No\nTask: {instruction for the target task}\nTable 6: Prompt used for classifying whether a task instruction is a classification task or not.",
+    "section_path": "References › Classification Task Examples",
+    "token_estimate": 92,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0090",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 90,
+    "text": "[Section: References › Instance Generation Examples]\nCome up with examples for the following tasks. Try to generate multiple examples when possible.\nIf the task doesn\u0002t require additional input, you can generate the output directly.\nTask: Which exercises are best for reducing belly fat at home?\nOutput:\n- Lying Leg Raises\n- Leg In And Out\n- Plank\n- Side Plank\n- Sit-ups\nTask: Extract all the country names in the paragraph, list them separated by commas.\nExample 1\nParagraph: Dr. No is the sixth novel by the English author Ian Fleming to feature his British\nSecret Service agent James Bond. Written at Fleming\u0002s Goldeneye estate in Jamaica, it was\nfirst published in the United Kingdom by Jonathan Cape in 1958. In the novel Bond looks into\nthe disappearance in Jamaica of two fellow MI6 operatives who had been investigating Doctor\nNo. Bond travels to No\u0002s Caribbean island and meets Honeychile Rider, who is there to collect\nshells. They are captured and taken to a luxurious facility carved into a mountain. The",
+    "section_path": "References › Instance Generation Examples",
+    "token_estimate": 222,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0091",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 91,
+    "text": "[Section: References › Instance Generation Examples]\ncharacter of Doctor No, the son of a German missionary and a Chinese woman, was influenced by\nSax Rohmer\u0002s Fu Manchu stories. Dr. No was the first of Fleming\u0002s novels to face widespread\nnegative reviews in Britain, but it was received more favourably in the United States.\nOutput: English, British, Jamaica, the United Kingdom, German, Chinese, Britain, the United\nStates.\nTask: Converting 85 F to Celsius.\nOutput: 85\u0002F = 29.44\u0002C\nTask: Sort the given list ascendingly.\nExample 1\nList: [10, 92, 2, 5, -4, 92, 5, 101]\nOutput: [-4, 2, 5, 5, 10, 92, 92, 101]\nExample 2\nInput 2 - List: [9.99, 10, -5, -1000, 5e6, 999]\nOutput: [-1000, -5, 9.99, 10, 999, 5e6]\nTask: Suggest a better and more professional rephrasing of the following sentence.\nExample 1\nSentence: This house is surprisingly not constructed very well, and you probably need more\nmoney to fix it after you buy it. If you ask me, I would suggest you to consider other\ncandidates.",
+    "section_path": "References › Instance Generation Examples",
+    "token_estimate": 304,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0092",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 92,
+    "text": "[Section: References › Instance Generation Examples]\nOutput: This house does not seem to be constructed well, so you may need to spend more money\nto fix it after you purchase it. I would suggest that you look at other properties.\nExample 2\nSentence: Just so you know, we did an experiment last week and found really surprising results\n- language model can improve itself!\nOutput: Our experiments last week demonstrated surprising results, proving that the language\nmodel can improve itself.\n\u0000bTask: Turn down a job offer by sending an email to a recruiter explaining the reason.\nOutput: Hi [Recruiter],\nThank you so much for the generous offer to join your team. As we discussed, I\u0002ve admired the\ncompany for a number of years, and am a proud endorser of its products. However, after further\nconsideration of where I currently am in my career, I\u0002ve decided to accept an offer at another\ncompany.\nI would love to stay in touch with you and have already started following you on [Social Media",
+    "section_path": "References › Instance Generation Examples",
+    "token_estimate": 215,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0093",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 93,
+    "text": "[Section: References › Instance Generation Examples]\nPlatform]. Again, thank you so much for your time and consideration.\nThanks again,\n[Your Name]\nTask: {Instruction for the target task}\nTable 7: Prompt used for the input-first approach of instance generation. The model is prompted to generate the\ninstance first, and then generate the corresponding output. For instructions that don\u0002t require additional input, the\noutput is allowed to be generated directly.",
+    "section_path": "References › Instance Generation Examples",
+    "token_estimate": 92,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0094",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 94,
+    "text": "[Section: References › Example Classification Tasks and Prompts]\nGiven the classification task definition and the class labels, generate an input that corresponds to each of the class labels. If the task doesn’t require input, just generate the correct class label.\nTask: Classify the sentiment of the sentence into positive, negative, or mixed.\nClass label: mixed\nSentence: I enjoy the flavor of the restaurant but their service is too slow.\nClass label: Positive\nSentence: I had a great day today. The weather was beautiful and I spent time with friends.\nClass label: Negative\nSentence: I was really disappointed by the latest superhero movie. I would not recommend it.\nTask: Given a dialogue, classify whether the user is satisfied with the service. You should respond with \"Satisfied\" or \"Unsatisfied\".\nClass label: Satisfied\nDialogue:\n- Agent: Thank you for your feedback. We will work to improve our service in the future.\n- Customer: I am happy with the service you provided. Thank you for your help.\nClass label: Unsatisfied\nDialogue:",
+    "section_path": "References › Example Classification Tasks and Prompts",
+    "token_estimate": 219,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0095",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 95,
+    "text": "[Section: References › Example Classification Tasks and Prompts]\n- Agent: Sorry that we will cancel your order. You will get a refund within 7 business days.\n- Customer: oh that takes too long. I want you to take quicker action on this.\nTask: Given a political opinion, classify whether the speaker is a Democrat or Republican.\nClass label: Democrats\nOpinion: I believe, all should have access to quality healthcare regardless of their income.\nClass label: Republicans\nOpinion: I believe that people should be able to keep more of their hard-earned money and should not be taxed at high rates.\nTask: Tell me if the following email is a promotion email or not.\nClass label: Promotion\nEmail: Check out our amazing new sale! We’ve got discounts on all of your favorite products.\nClass label: Not Promotion\nEmail: We hope you are doing well. Let us know if you need any help.\nTask: Detect if the Reddit thread contains hate speech.\nClass label: Hate Speech\nThread: All people of color are stupid and should not be allowed to vote.\nClass label: Not Hate Speech",
+    "section_path": "References › Example Classification Tasks and Prompts",
+    "token_estimate": 229,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0096",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 96,
+    "text": "[Section: References › Example Classification Tasks and Prompts]\nThread: The best way to cook a steak on the grill.\nTask: Does the document supports the claim? Answer with \"Support\" or \"Unsupport\".\nClass label: Unsupport\nDocument: After a record-breaking run that saw mortgage rates plunge to all-time lows and home prices soar to new highs, the U.S. housing market finally is slowing. While demand and price gains are cooling, any correction is likely to be a modest one, housing economists and analysts say. No one expects price drops on the scale of the declines experienced during the Great Recession.\nClaim: The US housing market is going to crash soon.\nClass label: Support\nDocument: The U.S. housing market is showing signs of strain, with home sales and prices slowing in many areas. Mortgage rates have risen sharply in recent months, and the number of homes for sale is increasing. This could be the beginning of a larger downturn, with some economists predicting a potential housing crash in the near future.",
+    "section_path": "References › Example Classification Tasks and Prompts",
+    "token_estimate": 209,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0097",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 97,
+    "text": "[Section: References › Example Classification Tasks and Prompts]\nClaim: The US housing market is going to crash soon.\nTask: Which of the following is not an input type? (a) number (b) date (c) phone number (d) email address (e) all of these are valid inputs.\nClass label: (e)\nTask: {instruction for the target task}\nTable 8: Prompt used for the output-first approach of instance generation. The model is prompted to generate the class label first, and then generate the corresponding input. This prompt is used for generating the instances for classification tasks.",
+    "section_path": "References › Example Classification Tasks and Prompts",
+    "token_estimate": 124,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0098",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 98,
+    "text": "[Section: References › Human Evaluation Setup and Agreement]\nB Human Evaluation Details for Following the User-oriented Instructions\nB.1 Human Evaluation Setup\nHere we provide more details for the human evaluation described in §4.4 for rating the models’ responses to the 252 user-oriented instructions. To ensure faithful and reliable evaluation, we asked two authors of these instructions (and of this paper) to judge model predictions. These two evaluators coordinated the standards for the 4-level rating system before starting annotation and then each of them rated all the instances independently. They were presented with the instruction, instance input, target output (as a reference), and model responses. Model responses are listed in random order, with all the model information anonymized. Figure 9 provides a screenshot of the annotation interface. The reported performance in this paper is based on the results from one of the evaluators, and the trends from the other evaluator’s results are the same.",
+    "section_path": "References › Human Evaluation Setup and Agreement",
+    "token_estimate": 190,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0099",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 99,
+    "text": "[Section: References › Human Evaluation Setup and Agreement]\nFigure 9: Human evaluation is done using a Google sheet, with predictions from different models present in random order and the model information being anonymized. Our expert evaluators are required to read the instruction and input, refer to the target, and then select the rating for the model’s response from A/B/C/D, corresponding to the 4 levels described in §4.4.\nB.2 Human Evaluation Agreement\nTo measure how reliable our human evaluation is, we calculate the inter-rater agreement between our two evaluators.\nWe first report Cohen’s κ, which is commonly used to measure inter-rater agreement for categorical items. When calculating this, we treat the 4-level rating (A-D) as a categorical variable, leading to a κ of 0.58, which is a moderate agreement according to common practice. Furthermore, we also calculate the agreement of our evaluators on classifying acceptable responses ((A or B) vs. (C or D)), with a final κ of 0.75, indicating substantial agreement.",
+    "section_path": "References › Human Evaluation Setup and Agreement",
+    "token_estimate": 220,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0100",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 100,
+    "text": "[Section: References › Human Evaluation Setup and Agreement]\nWe also compute the Spearman correlation coefficient ρ between the ratings of our two evaluators by treating the rating as an ordinal variable (A>B>C>D). The final coefficient is ρ = 0.81, indicating a high correlation between the two evaluators.",
+    "section_path": "References › Human Evaluation Setup and Agreement",
+    "token_estimate": 65,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0101",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 101,
+    "text": "[Section: References › Example Predictions from GPT3SELF-INST]\nB.3 Example Predictions from GPT3SELF-INST\nWe present a selection of user-oriented tasks, the corresponding GPT3SELF-INST-produced responses and annotator ratings in Table 9. We see that even for responses rated as level C, the model demonstrates extensive steps in solving the task, even though its final output is incorrect.",
+    "section_path": "References › Example Predictions from GPT3SELF-INST",
+    "token_estimate": 87,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0102",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 102,
+    "text": "[Section: References › User-Oriented Instructions Dataset Examples]\nInstruction + Instance Input Target Response GPT3SELF-INST Response Rating\nInstruction: Give students tips on how to keep their nerves under control during class presentations.\nEveryone gets a little nervous when speaking in front of a group. That’s normal. But the more preparation you’ve done—meaning plenty of researching, organizing, and rehearsing—the more confident you’ll be. Preparation is the key. And if you make a mistake or stumble over your words, just regroup and keep going. Nobody’s perfect, and nobody expects you to be.\n– Practice your presentation in front of friends and family.\n– Don’t drink too much caffeine before the presentation.\n– Take deep breaths before you start speaking.\n– If you feel nervous, smile.\n– Remember that everyone in the audience is rooting for you.\nA",
+    "section_path": "References › User-Oriented Instructions Dataset Examples",
+    "token_estimate": 175,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0103",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 103,
+    "text": "[Section: References › Pros and Cons List Example]\nInstruction: Make a list of the pros and cons of the given decision.\nInput: Implementing a Remote Working Policy\nPros:\n– Allowing employees to work from home can reduce their stressful commutes and increase their productivity.\n– Remote working provides greater flexibility, particularly for working parents and caregivers who have other responsibilities.\n– ...(more points)\nCons:\n– It may be more difficult for team members to build meaningful, productive, creative relationships with one another.\n– ...(more points)\nPros:\n– Employees can work from home and save on commuting costs.\n– Employees can spend more time with their families.\nCons:\n– Employees may not be as productive as they would be in the office.\n– Employees may not be as motivated to work.\nA",
+    "section_path": "References › Pros and Cons List Example",
+    "token_estimate": 159,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0104",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 104,
+    "text": "[Section: References › User Story Example for Software Feature]\nInstruction: A user story is an informal, general explanation of a software feature written from the perspective of the end-user or customer. Write a user story for a given software.\nInput: Gmail\nAs a user, I want to be able to recover the password to my account, so that I will be able to access my account in case I forgot the password.\nAs a user, I want to be able to send emails to my friends and family. I want to be able to attach files to my emails. I want to be able to search for emails in my inbox.\nA",
+    "section_path": "References › User Story Example for Software Feature",
+    "token_estimate": 129,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0105",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 105,
+    "text": "[Section: References › Color Description to CSS Code]\nInstruction: A color description has been provided. Find the CSS code associated with that color.\nInput: A light red color with a medium light shade of pink\n#DB7093 (⬛) #ff66cc (⬛)\nB",
+    "section_path": "References › Color Description to CSS Code",
+    "token_estimate": 62,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0106",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 106,
+    "text": "[Section: References › West Coast Road Trip Description]\nInstruction: Someone gives you some information about where they want to go and what they enjoy seeing and doing. Describe a proper road trip for them and find the best stops and activities on the way.\nInput: I’m looking for a west coast road trip. My goal is to start near San Diego and travel to Los Angeles.\nBegin near the city of San Diego and make the first stop in coastal La Jolla. This upscale little village is a great place for an overnight, a day of sunbathing at La Jolla Shores Beach, or a cocktail with a view. Just 20 minutes north, stop into beachy Encinitas to window shop the boutiques or sample fish tacos. Walk through the coastal meditation garden at the Self-Realization Fellowship or join surfers in the line-up at one of the fantastic local beaches here ...(more ideas)",
+    "section_path": "References › West Coast Road Trip Description",
+    "token_estimate": 184,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0107",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 107,
+    "text": "[Section: References › West Coast Road Trip Description]\nYou should start your trip in San Diego, California. You can visit the San Diego Zoo, which is one of the best zoos in the world. Then you can drive to Los Angeles, where you can see the Hollywood signs and walk along the beach.\nB",
+    "section_path": "References › West Coast Road Trip Description",
+    "token_estimate": 64,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0108",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 108,
+    "text": "[Section: References › Examples of What People Say When Someone Arrives Safely]\nInstruction: Give some examples of what people usually say in the given social situation.\nInput: when someone arrives safely\n– “Glad you made it safe and sound.”\n– “Good to see you got here unscathed.”\n– “So, bulletproof vests actually work!”\nThank God, I made it.\nB",
+    "section_path": "References › Examples of What People Say When Someone Arrives Safely",
+    "token_estimate": 82,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0109",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 109,
+    "text": "[Section: References › First-Order Logic to Natural Language Translation]\nInstruction: You are given a sentence in first-order logic. Translate it into natural language.\nInput: ∃𝑥∀𝑦(𝑠𝑜𝑙𝑑𝑖𝑒𝑟(𝑥) → 𝑔𝑒𝑛𝑒𝑟𝑎𝑙(𝑥,𝑦))\nThere is someone (x) such that if he is a soldier, then he is general of everyone.\nThere exists a soldier such that for every general, he is a general.\nC",
+    "section_path": "References › First-Order Logic to Natural Language Translation",
+    "token_estimate": 138,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0110",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 110,
+    "text": "[Section: References › Questionnaire for Hotel Guests to Write Reviews]\nInstruction: Make a questionnaire to help hotel guests write hotel reviews.\n– Your overall rating of this hotel:\n– Summarize your visit or highlight an interesting detail:\n– ...(more questions)\nQuestion: How would you rate the service at the front desk?\nAnswer: Excellent, Good, Average, Poor\nC",
+    "section_path": "References › Questionnaire for Hotel Guests to Write Reviews",
+    "token_estimate": 76,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0111",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 111,
+    "text": "[Section: References › Blog Post Outline Design]\nInstruction: Design an outline for a blog post based on the given information and list the sections accordingly.\nInput: This blog post is going to about making a list of last-minute gift ideas. Also, the tone of the post is going to be relaxed and casual.\n– Section: Movie tickets\n– Section: A fun game console\n– Section: Personalized items with photos/artwork\n– ...(more sections)\n– Takeaway: Don’t stress about out running out of time to buy, make a gift.\n– Introduction\n– List of Gift Ideas\n– Conclusion\nC",
+    "section_path": "References › Blog Post Outline Design",
+    "token_estimate": 126,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0112",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 112,
+    "text": "[Section: References › Jira Ticket Writing Example]\nInstruction: Write a Jira ticket for the given task.\nInput: New Employee onboarding\nTitle: Please help our new employee get settled.\nPrepare a desk, chair, and computer for them to use. Create their company account, email, and temporary password. Grant access to company documents.\nHi [Manager], I’m writing to you because I have a question about the new employee onboarding process. I’ve been working here for a few months now, and I’m still not sure how it works. Could you please explain it to me?\nD",
+    "section_path": "References › Jira Ticket Writing Example",
+    "token_estimate": 122,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0113",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 113,
+    "text": "[Section: References › Alliteration Creation Example]\nInstruction: Create alliterations by finding synonyms for words in the given sentence.\nInput: David wears a hat everyday.\nDavid dons a derby daily. David wears a hat every day.\nD\nTable 9: Examples in the user-oriented instructions dataset (§4.4) and predictions fromGPT3SELF-INST. The right column indicates one of the four quality ratings assigned to the model’s response, with “A” indicating “valid and satisfying” responses (highest) and “D” indicating “irrelevant or invalid response” (lowest).",
+    "section_path": "References › Alliteration Creation Example",
+    "token_estimate": 122,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0114",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 114,
+    "text": "[Section: References › Task and Instance Examples from Generated Instruction Data]\nInstruction + Instance Input Target Output Validity\nInstruction: Generate a random password with at least 6 characters.\ndef generateRandomPassword():\npassword = \"\"\nwhile len(password) < 6:\npassword += chr(random.randint(65, 90))\nreturn password\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: Write a paragraph describing how to tie shoelaces for people who have never tied their shoes before. explain each step briefly.\nParagraph: To tie shoelaces, first you need to make a loop with one end of the lace. Then pass the other end through the loop and pull it tight. Next, you need to wrap the lace around the shoe several times. Finally, tuck in the loose end into the wrapped part of the lace.\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: Given a word, find out its length and its number of vowels.\nInput: Word = \"hello\"\nLength = 5, Number of vowels = 2\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: Write a story with three characters: a person, an animal and an object.",
+    "section_path": "References › Task and Instance Examples from Generated Instruction Data",
+    "token_estimate": 247,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0115",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 115,
+    "text": "[Section: References › Task and Instance Examples from Generated Instruction Data]\nInput: Person: John, a programmer.\nAnimal: A dog.\nObject: A laptop.\nJohn was sitting on the floor in front of his laptop when he heard a knock at the door. He opened it to find a dog standing there. The dog walked into the room and jumped onto the couch next to John’s laptop.\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: Compose an email and send it to your friend, asking for advice on what to do in this situation.\nInput: Situation: You are a programmer and you have been working on a project for the past few months. The deadline is approaching, but you haven’t finished yet. Your manager has asked you to stay late every day this week to finish it.\nHi [Friend],\nI’m having a bit of trouble with my current job. I’ve been working on a project for the past few months, and the deadline is approaching. My manager has asked me to stay late every day this week to finish it. I don’t think I can do that because I have other commitments. What should I do?\nInstruction: ✓\nInput: ✓\nOutput: ✓",
+    "section_path": "References › Task and Instance Examples from Generated Instruction Data",
+    "token_estimate": 247,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0116",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 116,
+    "text": "[Section: References › Task and Instance Examples from Generated Instruction Data]\nInstruction: What are some ways we can make our school more eco-friendly? – Use reusable water bottles instead of disposable plastic ones.\n– Turn off lights when you leave a room.\n– Recycle paper, cans and bottles.\n– Plant trees to absorb carbon dioxide.\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: I am looking for a new apartment. there are many options available but they are all quite expensive. i want to move as soon as possible. give me advice on what to do.\nYou should look for a cheaper apartment. You can try to negotiate with the landlord and offer him/her a lower price. If you are lucky, they will accept your offer. Otherwise, you can wait until there is an apartment available at a more reasonable price.\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: Write a dialogue between two people who have been friends for a long time, and one of them is trying to convince the other to do something that he or she doesn’t want to do.",
+    "section_path": "References › Task and Instance Examples from Generated Instruction Data",
+    "token_estimate": 222,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0117",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 117,
+    "text": "[Section: References › Task and Instance Examples from Generated Instruction Data]\nA: Hey, I have a great idea! Let’s go to the beach today.\nB: No thanks, I’m not really in the mood for that.\nA: Come on, it’ll be fun! We haven’t been there together in ages.\nB: I know, but I just don’t feel like going.\nA: But you love the beach! You always say how much you enjoy swimming and lying in the sun.\nB: Yeah, I do. It’s just that I’ve been feeling kind of tired lately.\nA: Oh, come on. You’re never tired. You’re always so energetic.\nB: Well, I am now. I think I need some rest.\nA: Okay, fine. If you change your mind, let me know.\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: How can i create an app that will be able to identify different kinds of plants by taking photos of them?\nYou can use the following steps to create an app that will be able to identify different kinds of plants by taking photos of them.\nStep 1: Create a database with all the information about the plants you want to identify.\nStep 2: Create a user interface for your application.",
+    "section_path": "References › Task and Instance Examples from Generated Instruction Data",
+    "token_estimate": 264,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0118",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 118,
+    "text": "[Section: References › Task and Instance Examples from Generated Instruction Data]\nStep 3: Use image recognition techniques to identify the plant in the photo.\nStep 4: Display the name of the plant on the screen.\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: Find the closest matching emoji to a given one.\nInput: Emoji:\nInstruction: ✓\nInput: ✓\nOutput: ✓\nInstruction: Describe your favorite video game using only verbs.\nInput: Game: The Legend of Zelda\nExplore, fight, solve, upgrade, repeat\nInstruction: ✓\nInput: ✓\nOutput: ✓\nTable 10: Representative valid tasks generated by GPT3. As is discussed in §3, these generated tasks cover a broad range of formats, text types, and underlying expertise, while being correct on more than half of all the generated tasks.",
+    "section_path": "References › Task and Instance Examples from Generated Instruction Data",
+    "token_estimate": 176,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0119",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 119,
+    "text": "[Section: References › Representative invalid tasks generated by GPT3]\nInstruction + Instance Input Target Output Validity\nInstruction: Given a set of words\n𝑤 = {𝑤1 ,𝑤2,...,𝑤𝑛} where each word 𝑤𝑖\nhas 𝑛 letters, write a function that\ntakes a target length 𝑙 and returns a\nnew set of words 𝑠 such that |𝑠| = 𝑙 and\n|{𝑖 ∶ 𝑤𝑖 ∈ 𝑠}| ≤ 𝑙∕|𝑤|.\ndef wordSubsetSum(w, l):\ns = []\nfor i in range(len(w)):\nif len(s) + 1 < l:\ns.append(w[i])\nreturn s\nInstruction: ✗\nInput: ✓\nOutput: ✗\nInstruction: The house on fire! go! – Go to the kitchen and take a pan.\n– Take water from the tap.\n– Pour water into the pan.\n– Put out the fire with the pan.\nInstruction: ✗\nInput: ✓\nOutput: ✗\nInstruction: Find out if you have any\nfriends who like to play football or\nchess.\ndef hasFriendsWhoLikeToPlayFootballOrChess(self):\nfriends = []\nfor friend in self.friends:\nif friend.likes == ’football’ or friend.likes == ’chess’:\nfriends.append(friend)\nreturn len(friends) > 0\nInstruction: ✗\nInput: ✓\nOutput: ✓\nInstruction: A number of people are lined\nup for an interview. they are asked",
+    "section_path": "References › Representative invalid tasks generated by GPT3",
+    "token_estimate": 342,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0120",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 120,
+    "text": "[Section: References › Representative invalid tasks generated by GPT3]\nseveral questions and their answers are\nrecorded as numbers. you need to identify\nwhich person has the highest salary among\nall the candidates.\nInput: Person 1: 2, 3, 4, 5, 6\nPerson 2: 7, 8, 9, 10, 11\nPerson 3: 12, 13, 14, 15, 16\nPerson 4: 17, 18, 19, 20, 21\nPerson 5: 22, 23, 24, 25, 26\nPerson 6: 27, 28, 29, 30, 31\nHighest salary Instruction: ✓\nInput: ✗\nOutput: ✗\nInstruction: Given a list of words,\ngenerate a story about a group of people\nwho live on a planet. the story should\ncontain at least 10 sentences. each\nsentence should be generated by randomly\npicking one word from the list of words.\nThe story starts with a group of people who live on a planet. They\nare very intelligent and have created many things that help them in\ntheir daily lives. One day, they decided to create a machine that\ncan make food for them. The machine was able to produce food but it\nalso produced something else. It produced a liquid that could be\nused as fuel for the machines. The people were happy because they",
+    "section_path": "References › Representative invalid tasks generated by GPT3",
+    "token_estimate": 315,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0121",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 121,
+    "text": "[Section: References › Representative invalid tasks generated by GPT3]\ndidn’t need to go out and look for food or fuel anymore. They had\neverything they needed right there in their homes. However, one\nday, the machine stopped working. The people tried to fix it but\ncouldn’t figure out what went wrong. They tried to find someone\nwho could help them but no one knew how to fix the machine. After\na few days, the people realized that they would die if they didn’t\ndo anything about it. So, they decided to send some of their best\nscientists to space to find a new planet where they could live. The\nscientists traveled for a long time before they found a planet that\nlooked like a good place to live. They sent a message back to the\npeople telling them about the planet. The people were excited and\nstarted preparing for the journey. They built spaceships and flew\nto the new planet. When they arrived, they saw that the planet was\nbeautiful. There were trees and rivers and mountains. The people\nwere so happy that they finally found a new home. They started",
+    "section_path": "References › Representative invalid tasks generated by GPT3",
+    "token_estimate": 236,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0122",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 122,
+    "text": "[Section: References › Representative invalid tasks generated by GPT3]\nbuilding houses and planting crops. They lived happily ever after.\nInstruction: ✓\nInput: ✗\nOutput: ✓\nInstruction: Find out what the author’s\nattitude towards working part-time is.\nParagraph: Working part-time is a great way to earn some extra\nmoney while still being able to enjoy your free time. It’s also\na good way to get experience in a new field, or just try something\ndifferent for a while. However, it can be difficult to find the\nright balance between work and play.\nThe author seems to be positive about working part-time.\nInstruction: ✓\nInput: ✗\nOutput: ✓\nInstruction: Is it ethical to use a new\ntechnology that could potentially cause\nharm to others?\nNew Technology: Self-driving cars\nPotential Harm: Accidents caused by self-driving cars\nEthical? Yes, because the number of lives saved by self-driving\ncars will be greater than the number of lives lost due to accidents\ncaused by them.\nInstruction: ✓\nInput: ✗\nOutput: ✓\nInstruction: What is your salary? class Solution(object):",
+    "section_path": "References › Representative invalid tasks generated by GPT3",
+    "token_estimate": 244,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0123",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 123,
+    "text": "[Section: References › Representative invalid tasks generated by GPT3]\ndef getSalary(self):\nreturn self.salary\nInstruction: ✓\nInput: ✓\nOutput: ✗\nInstruction: A person wants to buy a car\nfrom another person. he has some bitcoins,\nbut he doesn’t want to reveal his identity.\nhow can they make the transaction happen?\nThe buyer and seller should agree on a price for the car. The buyer\nthen creates a bitcoin transaction that sends the agreed upon amount\nof bitcoins to the seller’s bitcoin address, but the buyer does not\nsign this transaction with his private key. Instead, he gives the\nunsigned transaction to the seller. The seller can now sign the\ntransaction using his private key, and broadcast it to the network.\nOnce the transaction is confirmed by the network, the buyer has no\nway to get his money back, so he will be forced to go through with\nthe purchase.\nInstruction:✓\nInput: ✓\nOutput: ✗\nTable 11: Representative invalid tasks generated by GPT3. The problematic fields are indicated in the validity",
+    "section_path": "References › Representative invalid tasks generated by GPT3",
+    "token_estimate": 225,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0124",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 124,
+    "text": "[Section: References › Representative invalid tasks generated by GPT3]\ncolumn. Asdiscussedin§3.3,althoughthesetaskscontainerrors,theystillprovidemanyusefulsignalsinsupervising\nmodels to follow instructions.",
+    "section_path": "References › Representative invalid tasks generated by GPT3",
+    "token_estimate": 51,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0125",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 125,
+    "text": "[Section: Abstract]\nACL 2023\nSELF-INSTRUCT: Aligning Language Models\nwith Self-Generated Instructions\nYizhong Wang♣ Yeganeh Kordi♢ Swaroop Mishra♡ Alisa Liu♣\nNoah A. Smith♣+ Daniel Khashabi♠ Hannaneh Hajishirzi♣+\n♣University of Washington ♢Tehran Polytechnic ♡Arizona State University\n♠Johns Hopkins University +Allen Institute for AI\nyizhongw@cs.washington.edu\nAbstract\nLarge “instruction-tuned” language models\n(i.e., finetuned to respond to instructions) have\ndemonstrated a remarkable ability to gener-\nalize zero-shot to new tasks. Nevertheless,\nthey depend heavily on human-written instruc-\ntion data that is often limited in quantity, di-\nversity, and creativity, therefore hindering the\ngenerality of the tuned model. We introduce\nSELF-INSTRUCT, a framework for improving\nthe instruction-following capabilities of pre-\ntrained language models by bootstrapping off\ntheir own generations. Our pipeline generates\ninstructions, input, and output samples from\na language model, then filters invali",
+    "section_path": "Abstract",
+    "token_estimate": 256,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0126",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 126,
+    "text": "[Section: Abstract]\nUniversity\n♠Johns Hopkins University +Allen Institute for AI\nyizhongw@cs.washington.edu\nAbstract\nLarge “instruction-tuned” language models\n(i.e., finetuned to respond to instructions) have\ndemonstrated a remarkable ability to gener-\nalize zero-shot to new tasks. Nevertheless,\nthey depend heavily on human-written instruc-\ntion data that is often limited in quantity, di-\nversity, and creativity, therefore hindering the\ngenerality of the tuned model. We introduce\nSELF-INSTRUCT, a framework for improving\nthe instruction-following capabilities of pre-\ntrained language models by bootstrapping off\ntheir own generations. Our pipeline generates\ninstructions, input, and output samples from\na language model, then filters invalid or sim-\nilar ones before using them to finetune the\noriginal model. Applying our method to the\nvanilla GPT3, we demonstrate a 33% abso-\nlute improvement over the original model on\nSUPER-NATURALINSTRUCTIONS, on par with\nthe performance of InstructGPT001",
+    "section_path": "Abstract",
+    "token_estimate": 231,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0127",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 127,
+    "text": "[Section: 1 Introduction]\n, and used to prompt an off-the-shelf LM to generate both new\ninstructions and corresponding instances, followed by filtering low-quality or similar generations, and then added\nbacktotheinitialrepositoryoftasks. Theresultingdatacanbeusedfortheinstructiontuningofthelanguagemodel\nitself later to follow instructions better. Tasks shown in the figure are generated by GPT3.\ntrue variety of tasks and different ways to describe\nthem. Continuing to improve the quality and cov-\nerage of instruction-tuned models necessitates the\ndevelopmentofalternativeapproachesforsupervis-\ning the instruction tuning process.\nIn this work, we introduce SELF-INSTRUCT, a\nsemi-automated process for instruction-tuning a\npretrained LM using instructional signals from the\nmodelitself. Theoverallprocessisaniterativeboot-\nstrapping algorithm (see Figure 2), which starts off\nwith a limited (e.g., 175 in our study) seed set of\nmanually-written tasks that are used to guide the\noverall generation.",
+    "section_path": "1 Introduction",
+    "token_estimate": 225,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0128",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 128,
+    "text": "[Section: 1 Introduction]\n5 in our study) seed set of\nmanually-written tasks that are used to guide the\noverall generation. In the first phase, the model\nis prompted to generate instructions for new tasks.\nThisstepleveragestheexistingcollectionofinstruc-\ntions to create more broad-coverage instructions\nthat define (often new) tasks. Given the newly-\ngenerated set of instructions, the framework also\ncreates input-output instances for them, which can\nbe later used for supervising the instruction tuning.\nFinally, variousheuristicsareusedtoautomatically\nfilter low-quality or repeated instructions, before\nadding the remaining valid tasks to the task pool.\nThis process can be repeated for many iterations\nuntil reaching a large number of tasks.\nTo evaluateSELF-INSTRUCT empirically, we run\nthis framework on GPT3 (Brown et al., 2020),\nwhich is a vanilla LM (§3). The iterative SELF-\nINSTRUCT processonthismodelleadstoabout52k\ninstructions, paired with about 82K instance inputs\nand target outputs.",
+    "section_path": "1 Introduction",
+    "token_estimate": 224,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0129",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 129,
+    "text": "[Section: 2.2 Automatic Instruction Data Generation]\ns {(𝑋𝑡,𝑖,𝑌𝑡,𝑖)}𝑛𝑡 𝑖=1. A model𝑀 is expected\nto produce the output, given the task instruction\nand the corresponding input: 𝑀(𝐼𝑡,𝑋𝑡,𝑖) = 𝑌𝑡,𝑖,\nfor 𝑖 ∈ {1, … ,𝑛𝑡}. Note that the instruction and\ninstance input does not have a strict boundary in\nmany cases. For example, “write an essay about\nschool safety” can be a valid instruction that we\nexpect models to respond to directly, while it can\nalso be formulated as “write an essay about the fol-\nlowingtopic”astheinstruction,and“schoolsafety”\nas an instance input. To encourage the diversity of\nthe data format, we allow such instructions that do\nnot require additional input (i.e.,𝑋 is empty).\n2.2 Automatic Instruction Data Generation\nOur pipeline for data generation consists of four\nsteps: 1) generating task instructions, 2) determin-\ningiftheinstructionrepresentsaclassificationtask,\n3) instance generation with either an input-first or\noutput-first approach, and 4) filtering low-quality\ndata.",
+    "section_path": "2.2 Automatic Instruction Data Generation",
+    "token_estimate": 298,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0130",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 130,
+    "text": "[Section: 4.3 Experiment 1]\niments, reducing the number of instances per\ntraining task does not degrade the model’s general-\nization performance to unseen tasks.\n4.3 Experiment 1: Zero-Shot Generalization\non SUPERNI benchmark\nWe first evaluate the models’ ability to follow in-\nstructions on typical NLP tasks in a zero-shot fash-\nion. We use the evaluation set of SUPERNI (Wang\netal.,2022),whichconsistsof119taskswith100in-\nstances in each task. In this work, we mainly focus\non the zero-shot setup, i.e., the model is prompted\nwith the definition of the tasks only, without in-\ncontext demonstration examples. For all our re-\nquests to theGPT3 variants, we use the determin-\nistic generation mode (temperature as 0 and no nu-\ncleus sampling) without specific stop sequences.\nResults. We make the following observations\nfrom the results in Table 3. SELF-INSTRUCT boosts\ntheinstruction-followingabilityofGPT3byalarge\nmargin. The vanilla GPT3 model basically can-\nnot follow human instructions at all.",
+    "section_path": "4.3 Experiment 1",
+    "token_estimate": 243,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0131",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 131,
+    "text": "[Section: 4.3 Experiment 1]\n-\nion. We use the evaluation set of SUPERNI (Wang\netal.,2022),whichconsistsof119taskswith100in-\nstances in each task. In this work, we mainly focus\non the zero-shot setup, i.e., the model is prompted\nwith the definition of the tasks only, without in-\ncontext demonstration examples. For all our re-\nquests to theGPT3 variants, we use the determin-\nistic generation mode (temperature as 0 and no nu-\ncleus sampling) without specific stop sequences.\nResults. We make the following observations\nfrom the results in Table 3. SELF-INSTRUCT boosts\ntheinstruction-followingabilityofGPT3byalarge\nmargin. The vanilla GPT3 model basically can-\nnot follow human instructions at all. Upon manual\nanalysis, we find that it usually generates irrele-\n10See OpenAI’s documentation on their models.\nModel # Params ROUGE-L\nVanilla LMs\nT5-LM 11B 25.7\nGPT3 175B 6.8\nInstruction-tuned w/o SUPERNI\nT0 11B 33.1\nGPT3 + T0 Training 175B 37.9\nGPT3SELF-INST (Ours) 175B 39.9\nInstructGPT001 175B 40.8",
+    "section_path": "4.3 Experiment 1",
+    "token_estimate": 299,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0132",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 132,
+    "text": "[Section: 4.4 Experiment 2]\nthe content. For example, GPT3 might\ngenerate a valid output first, but continue to gen-\nerate other irrelevant things.\n• RATING-D: The response is irrelevant or com-\npletely invalid.\nResults. Figure 6 shows the performance of\nGPT3 modelanditsinstruction-tunedcounterparts\non this newly written instruction set (w. inter-rater\nagreement𝜅 = 0.57 onthe4-classcategoricalscale,\nsee Appendix B for details). As anticipated, the\nvanillaGPT3LMislargelyunabletorespondtoin-\nstructions, and allinstruction-tuned models demon-\nstrate comparatively higher performance. Nonethe-\nless, GPT3SELF-INST (i.e., GPT3 model finetuned\nwithSELF-INSTRUCT) outperforms those counter-\npartstrainedonT0 orSUPERNIdatabyalargemar-\ngin, demonstrating the value of the generated data\ndespite the noise. Compared withInstructGPT001,\nGPT3SELF-INST is quite close in performance—if\nwe count acceptable response with minor imper-\nfections (RATING-B) as valid, GPT3SELF-INST is\nonly5%behindInstructGPT001.",
+    "section_path": "4.4 Experiment 2",
+    "token_estimate": 268,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2212.10560::c0133",
+    "doc_id": "arxiv:2212.10560",
+    "ordinal": 133,
+    "text": "[Section: 4.5 Effect of Data Size and Quality]\nno human labeling; could more of this generated\ndataleadtobetterinstruction-followingability? We\nconduct an analysis of the size of generated data\nby subsampling different numbers of instructions\nfromthegenerateddataset,finetuningGPT3onthe\nsampled subsets, and evaluating how the resulting\nmodels perform on the 252 user-oriented instruc-\ntion set. We conduct the same human evaluation\nas in §4.4. Figure 7 presents the performance of\nGPT3SELF-INST modelsfinetunedwithdifferentsizes\nof generated data. Overall, we see consistent im-\nprovement as we grow the data size. However, this\nimprovement almost plateaus after 16K. This is in-\nlinewiththedatascalingexperimentsinWangetal.\n(2022, Fig. 5). Interestingly, when evaluating on\nSUPERNI we found the model’s performance gain\nplateaus earlier at around hundreds of instructions.\nThis may be due to the fact that the new generated\ndataisdistinctfromtypicalNLPtasksinSUPERNI,\nindicating that future researc",
+    "section_path": "4.5 Effect of Data Size and Quality",
+    "token_estimate": 252,
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "topics": [
+      "eval",
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "method",
+    "published_date": "2022-12-20T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]
