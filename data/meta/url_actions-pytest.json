@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:actions-pytest",
+  "title": "GitHub Actions + pytest Documentation (official)",
+  "authors": [
+    "GitHub",
+    "pytest contributors"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://docs.github.com/en/actions",
+  "abstract": "Official GitHub Actions and pytest documentation seed: Actions overview, workflows and jobs, workflow triggers, security hardening, plus pytest overview, fixtures, parametrize, and assertions.",
+  "topics": [
+    "cicd"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "cf008a17cb73c93ee3d0f19e14acae9d483b401a55b3925f57af5a89fc7035ff",
+  "ingested_at": "2026-11-29T02:50:32.517382Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

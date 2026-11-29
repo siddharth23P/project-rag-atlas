@@ -1,0 +1,37 @@
+{
+  "doc_id": "url:actions-pytest",
+  "run_id": "20261129T042147Z_url_actions-pytest_agentic_v1_c1000_o0_std",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "n_questions_used": 15,
+  "collection_points": 409,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.5333333333333333,
+      "precision_at_k": 0.17777777777777776,
+      "mrr": 0.4666666666666667
+    },
+    "k5": {
+      "recall_at_k": 0.5333333333333333,
+      "precision_at_k": 0.10666666666666667,
+      "mrr": 0.4666666666666667
+    },
+    "k10": {
+      "recall_at_k": 0.6,
+      "precision_at_k": 0.060000000000000005,
+      "mrr": 0.47333333333333333
+    }
+  },
+  "ragas": {
+    "enabled": true,
+    "judge_model": "gpt-4.1-mini",
+    "mean_context_recall": 0.9666666666666667,
+    "mean_context_precision": 0.6725298143719954,
+    "mean_faithfulness": 0.9733333333333333,
+    "mean_answer_relevancy": 0.8798635651127276,
+    "n_scored": 15,
+    "n_errors": 7,
+    "n_questions": 15
+  },
+  "source_artifact": "data/runs/url_actions-pytest/20261129T042147Z_url_actions-pytest_agentic_v1_c1000_o0_std.json",
+  "notes": "Wave E Batch 6D \u2014 agentic lock (409 chunks, llm_ok=114, llm_fallback=61, 0 carves); from-lock --batch index (+409 points); formal @k + RAGAS"
+}

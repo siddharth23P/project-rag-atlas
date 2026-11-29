@@ -196,6 +196,15 @@ def test_python_docs_hosts_allowlisted() -> None:
     assert host_allowed("https://docs.python.org/3/library/multiprocessing.html")
     assert url_host_allowed("https://cdn.python.org/anything")
     assert not url_host_allowed("https://evil.example/python/")
+def test_actions_pytest_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://docs.github.com/en/actions")
+    assert url_host_allowed(
+        "https://docs.github.com/en/actions/get-started/understand-github-actions"
+    )
+    assert host_allowed("https://docs.pytest.org/en/stable/")
+    assert url_host_allowed("https://docs.pytest.org/en/stable/how-to/fixtures.html")
+    assert url_host_allowed("https://cdn.pytest.org/anything")
+    assert not url_host_allowed("https://evil.example/pytest/")
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -220,6 +229,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("owasp-top-ten") == "url:owasp-top-ten"
     assert doc_id_for_url_slug("prometheus-otel") == "url:prometheus-otel"
     assert doc_id_for_url_slug("python-concurrency") == "url:python-concurrency"
+    assert doc_id_for_url_slug("actions-pytest") == "url:actions-pytest"
 
 
 def test_html_to_text_starlight_snippet() -> None:

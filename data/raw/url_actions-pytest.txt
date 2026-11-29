@@ -1,0 +1,3861 @@
+# 1 en
+URL: https://docs.github.com/en/actions
+
+# GitHub Actions documentation
+Automate, customize, and execute your software development workflows right in your repository with GitHub Actions. You can discover, create, and share actions to perform any job you'd like, including CI/CD, and combine actions in a completely customized workflow.
+
+OverviewQuickstart
+
+## Recommended
+
+### Quickstart for GitHub Actions
+Try out the core features of GitHub Actions in minutes.
+
+### Understanding GitHub Actions
+Learn the basics of core concepts and essential terminology in GitHub Actions.
+
+### Using GitHub-hosted runners
+You can assign a job to run on a virtual machine hosted by GitHub.
+
+## Articles
+Category: All categories
+
+### About Actions policies
+Govern how GitHub Actions workflows run within your repository, organization, or enterprise.
+
+Reuse and share automations
+
+### About custom actions
+Actions are individual tasks that you can combine to create jobs and customize your workflow. You can create your own actions, or use and customize actions shared by the GitHub community.
+
+Administer GitHub Actions
+
+### About GitHub Actions metrics
+Learn about the GitHub Actions metrics available for your organizations and repositories.
+
+Administer GitHub Actions
+
+### Actions limits
+There are limits in GitHub Actions which you may hit as you scale up, some may be increased by contacting support.
+
+Set up runners
+
+### Actions Runner Controller
+You can host your own runners and customize the environment used to run jobs in your GitHub Actions workflows.
+
+Manage and monitor workflow runs
+
+### Adding a workflow status badge
+You can display a status badge in your repository to indicate the status of your workflows.
+
+Reuse and share automations
+
+### Adding labels to issues
+You can use GitHub Actions to automatically label issues.
+
+Write workflows
+
+### Adding scripts to your workflow
+You can use GitHub Actions workflows to run scripts.
+
+Set up runners
+
+### Adding self-hosted runners
+You can add a self-hosted runner to a repository, an organization, or an enterprise.
+
+Showing 1-9 of 207
+Previous123456…23Next
+
+
+# 2 get-started
+URL: https://docs.github.com/en/actions/get-started/understand-github-actions
+
+In this article
+
+# Understanding GitHub Actions
+
+Learn the basics of core concepts and essential terminology in GitHub Actions.
+
+Copy markdown
+
+## In this article
+Overview
+
+The components of GitHub Actions
+
+Next steps
+
+## Overview
+
+GitHub Actions is a continuous integration and continuous delivery (CI/CD) platform that allows you to automate your build, test, and deployment pipeline. You can create workflows that build and test every pull request to your repository, or deploy merged pull requests to production.
+
+GitHub Actions goes beyond just DevOps and lets you run workflows when other events happen in your repository. For example, you can run a workflow to automatically add the appropriate labels whenever someone creates a new issue in your repository.
+
+GitHub provides Linux, Windows, and macOS virtual machines to run your workflows, or you can host your own self-hosted runners in your own data center or cloud infrastructure.
+
+## The components of GitHub Actions
+
+You can configure a GitHub Actions workflow to be triggered when an event occurs in your repository, such as a pull request being opened or an issue being created. Your workflow contains one or more jobs which can run in sequential order or in parallel. Each job will run inside its own virtual machine runner, or inside a container, and has one or more steps that either run a script that you define or run an action, which is a reusable extension that can simplify your workflow.
+
+### Workflows
+
+A workflow is a configurable automated process that will run one or more jobs. Workflows are defined by a YAML file checked in to your repository and will run when triggered by an event in your repository, or they can be triggered manually, or at a defined schedule.
+
+Workflows are defined in the .github/workflows directory in a repository. A repository can have multiple workflows, each of which can perform a different set of tasks such as:
+
+Building and testing pull requests
+
+Deploying your application every time a release is created
+
+Adding a label whenever a new issue is opened
+
+You can reference a workflow within another workflow. For more information, see Reuse workflows.
+
+For more information, see Writing workflows.
+
+### Events
+
+An event is a specific activity in a repository that triggers a workflow run. For example, an activity can originate from GitHub when someone creates a pull request, opens an issue, or pushes a commit to a repository. You can also trigger a workflow to run on a schedule, by posting to a REST API, or manually.
+
+For a complete list of events that can be used to trigger workflows, see Events that trigger workflows.
+
+### Jobs
+
+A job is a set of steps in a workflow that is executed on the same runner. Each step is either a shell script that will be executed, or an action that will be run. Steps are executed in order and are dependent on each other. Since each step is executed on the same runner, you can share data from one step to another. For example, you can have a step that builds your application followed by a step that tests the application that was built.
+
+Steps run in order by default, but you can also run selected steps concurrently when your workflow benefits from parallel execution, such as starting a long-running service while later steps continue. For more information, see Workflow syntax for GitHub Actions.
+
+You can configure a job's dependencies with other jobs; by default, jobs have no dependencies and run in parallel. When a job takes a dependency on another job, it waits for the dependent job to complete before running.
+
+You can also use a matrix to run the same job multiple times, each with a different combination of variables—like operating systems or language versions.
+
+For example, you might configure multiple build jobs for different architectures without any job dependencies and a packaging job that depends on those builds. The build jobs run in parallel, and once they complete successfully, the packaging job runs.
+
+For more information, see Choosing what your workflow does.
+
+### Actions
+
+An action is a pre-defined, reusable set of jobs or code that performs specific tasks within a workflow, reducing the amount of repetitive code you write in your workflow files. Actions can perform tasks such as:
+
+Pulling your Git repository from GitHub
+
+Setting up the correct toolchain for your build environment
+
+Setting up authentication to your cloud provider
+
+You can write your own actions, or you can find actions to use in your workflows in the GitHub Marketplace.
+
+For more information on actions, see Reusing automations.
+
+### Runners
+
+A runner is a server that runs your workflows when they're triggered. Each runner can run a single job at a time.
+GitHub provides Ubuntu Linux, Microsoft Windows, and macOS runners to run your workflows. Each workflow run executes in a fresh, newly-provisioned virtual machine.
+
+GitHub also offers larger runners, which are available in larger configurations. For more information, see Using larger runners.
+
+If you need a different operating system or require a specific hardware configuration, you can host your own runners.
+
+For more information about self-hosted runners, see Managing self-hosted runners.
+
+## Next steps
+
+GitHub Actions can help you automate nearly every aspect of your application development processes. Ready to get started? Here are some helpful resources for taking your next steps with GitHub Actions:
+
+To create a GitHub Actions workflow, see Using workflow templates.
+
+For continuous integration (CI) workflows, see Building and testing your code.
+
+For building and publishing packages, see Publishing packages.
+
+For deploying projects, see Deploying to third-party platforms.
+
+For automating tasks and processes on GitHub, see Managing your work with GitHub Actions.
+
+For examples that demonstrate more complex features of GitHub Actions, see Choosing what your workflow does. These detailed examples explain how to test your code on a runner, access the GitHub CLI, and use advanced features such as concurrency and test matrices.
+
+To certify your proficiency in automating workflows and accelerating development with GitHub Actions, earn a GitHub Actions certificate with GitHub Certifications. For more information, see About GitHub Certifications.
+
+Note
+
+For automations that require contextual judgment about your repository's content, you can also author agentic workflows in natural language instead of a traditional GitHub Actions workflow. For more information, see Your first agentic workflow and Creating GitHub Agentic Workflows.
+
+
+# 3 workflows-and-actions
+URL: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows
+
+In this article
+
+# Workflows
+
+Get a high-level overview of GitHub Actions workflows, including triggers, syntax, and advanced features.
+
+Copy markdown
+
+## About workflows
+
+A workflow is a configurable automated process that will run one or more jobs. Workflows are defined by a YAML file checked in to your repository and will run when triggered by an event in your repository, or they can be triggered manually, or at a defined schedule.
+
+Workflows are defined in the .github/workflows directory in a repository. A repository can have multiple workflows, each of which can perform a different set of tasks such as:
+
+Building and testing pull requests
+
+Deploying your application every time a release is created
+
+Adding a label whenever a new issue is opened
+
+## Workflow basics
+
+A workflow must contain the following basic components:
+
+One or more events that will trigger the workflow.
+
+One or more jobs, each of which will execute on a runner machine and run a series of one or more steps.
+
+Each step can either run a script that you define or run an action, which is a reusable extension that can simplify your workflow.
+
+For more information on these basic components, see Understanding GitHub Actions.
+
+## Workflow triggers
+
+Workflow triggers are events that cause a workflow to run. These events can be:
+
+Events that occur in your workflow's repository
+
+Events that occur outside of GitHub and trigger a repository_dispatch event on GitHub
+
+Scheduled times
+
+Manual
+
+For example, you can configure your workflow to run when a push is made to the default branch of your repository, when a release is created, or when an issue is opened.
+
+Workflow triggers are defined with the on key. For more information, see Workflow syntax for GitHub Actions.
+
+The following steps occur to trigger a workflow run:
+
+An event occurs on your repository. The event has an associated commit SHA and Git ref.
+
+GitHub searches the .github/workflows directory in the root of your repository for workflow files that are present in the associated commit SHA or Git ref of the event.
+
+A workflow run is triggered for any workflows that have on: values that match the triggering event. Some events also require the workflow file to be present on the default branch of the repository in order to run.
+
+Each workflow run will use the version of the workflow that is present in the associated commit SHA or Git ref of the event. When a workflow runs, GitHub sets the GITHUB_SHA (commit SHA) and GITHUB_REF (Git ref) environment variables in the runner environment. For more information, see Store information in variables.
+
+For more information, see Triggering a workflow.
+
+## Next steps
+
+To build your first workflow, see Creating an example workflow.
+
+
+# 4 choose-what-workflows-do
+URL: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs
+
+In this article
+
+# Using jobs in a workflow
+
+Use workflows to run multiple jobs.
+
+Copy markdown
+
+## In this article
+Prerequisites
+
+Setting an ID for a job
+
+Setting a name for a job
+
+Defining prerequisite jobs
+
+Using a matrix to run jobs with different variables
+
+## Prerequisites
+
+To implement jobs in your workflows, you need to understand what jobs are. See Understanding GitHub Actions.
+
+## Setting an ID for a job
+
+Use jobs.<job_id> to give your job a unique identifier. The key job_id is a string and its value is a map of the job's configuration data. You must replace <job_id> with a string that is unique to the jobs object. The <job_id> must start with a letter or _ and contain only alphanumeric characters, -, or _.
+
+### Example: Creating jobs
+
+In this example, two jobs have been created, and their job_id values are my_first_job and my_second_job.
+
+jobs:
+ my_first_job:
+ name: My first job
+ my_second_job:
+ name: My second job
+
+## Setting a name for a job
+
+Use jobs.<job_id>.name to set a name for the job, which is displayed in the GitHub UI.
+
+## Defining prerequisite jobs
+
+Use jobs.<job_id>.needs to identify any jobs that must complete successfully before this job will run. It can be a string or array of strings. If a job fails or is skipped, all jobs that need it are skipped unless the jobs use a conditional expression that causes the job to continue. If a run contains a series of jobs that need each other, a failure or skip applies to all jobs in the dependency chain from the point of failure or skip onwards. If you would like a job to run even if a job it is dependent on did not succeed, use the always() conditional expression in jobs.<job_id>.if.
+
+### Example: Requiring successful dependent jobs
+
+jobs:
+ job1:
+ job2:
+ needs: job1
+ job3:
+ needs: [job1, job2]
+
+In this example, job1 must complete successfully before job2 begins, and job3 waits for both job1 and job2 to complete.
+
+The jobs in this example run sequentially:
+
+job1
+
+job2
+
+job3
+
+### Example: Not requiring successful dependent jobs
+
+jobs:
+ job1:
+ job2:
+ needs: job1
+ job3:
+ if: ${{ always() }}
+ needs: [job1, job2]
+
+In this example, job3 uses the always() conditional expression so that it always runs after job1 and job2 have completed, regardless of whether they were successful. For more information, see Evaluate expressions in workflows and actions.
+
+## Using a matrix to run jobs with different variables
+
+To automatically run a job with different combinations of variables, such as operating systems or language versions, define a matrix strategy in your workflow.
+
+For more information, see Running variations of jobs in a workflow.
+
+
+# 5 choose-when-workflows-run
+URL: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow
+
+In this article
+
+# Triggering a workflow
+
+How to automatically trigger GitHub Actions workflows
+
+Copy markdown
+
+## In this article
+Prerequisites
+
+Triggering a workflow from a workflow
+
+Using events to trigger workflows
+
+Using event activity types
+
+Using filters
+
+Defining inputs for manually triggered workflows
+
+Defining inputs, outputs, and secrets for reusable workflows
+
+Using event information
+
+Further controlling how your workflow will run
+
+Available events
+
+## Prerequisites
+
+To learn more about workflows and triggering workflows, see Workflows.
+
+## Triggering a workflow from a workflow
+
+When you use the repository's GITHUB_TOKEN to perform tasks, events triggered by the GITHUB_TOKEN will not create a new workflow run, with the following exceptions:
+
+workflow_dispatch and repository_dispatch events always create workflow runs.
+
+pull_request events with the opened, synchronize, or reopened activity types: when a workflow using GITHUB_TOKEN creates or updates a pull request, the resulting pull_request event creates workflow runs in an approval-required state. The pull request displays a banner in the merge box, and a user with write access to the repository can start the runs by selecting Approve workflows to run. Other pull_request activity types (such as labeled, edited, or closed) do not create workflow runs. This prevents recursive workflow runs while still allowing CI workflows to run on pull requests created by automation. For more information about approving workflow runs, see Approving workflow runs from forks.
+
+For all other events, this behavior prevents you from accidentally creating recursive workflow runs. For example, if a workflow run pushes code using the repository's GITHUB_TOKEN, a new workflow will not run even when the repository contains a workflow configured to run when push events occur. For more information, see Use GITHUB_TOKEN for authentication in workflows.
+
+If you do want to trigger a workflow from within a workflow run, you can use a GitHub App installation access token or a personal access token instead of GITHUB_TOKEN to trigger events that require a token. Using one of these alternatives also lets pull_request workflows run automatically (without the approval prompt described above) when the pull request is created or updated by automation.
+
+If you use a GitHub App, you'll need to create a GitHub App and store the app ID and private key as secrets. For more information, see Making authenticated API requests with a GitHub App in a GitHub Actions workflow. If you use a personal access token, you'll need to create a personal access token and store it as a secret. For more information about creating a personal access token, see Managing your personal access tokens. For more information about storing secrets, see Using secrets in GitHub Actions.
+
+To minimize your GitHub Actions usage costs, ensure that you don't create recursive or unintended workflow runs.
+
+For example, the following workflow uses a personal access token (stored as a secret called MY_TOKEN) to add a label to an issue via GitHub CLI. Any workflows that run when a label is added will run once this step is performed.
+
+on:
+ issues:
+ types:
+ - opened
+
+jobs:
+ label_issue:
+ runs-on: ubuntu-latest
+ steps:
+ - env:
+ GH_TOKEN: ${{ secrets.MY_TOKEN }}
+ ISSUE_URL: ${{ github.event.issue.html_url }}
+ run: |
+ gh issue edit $ISSUE_URL --add-label "triage"
+
+Conversely, the following workflow uses GITHUB_TOKEN to add a label to an issue. It will not trigger any workflows that run when a label is added.
+
+on:
+ issues:
+ types:
+ - opened
+
+jobs:
+ label_issue:
+ runs-on: ubuntu-latest
+ steps:
+ - env:
+ GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ ISSUE_URL: ${{ github.event.issue.html_url }}
+ run: |
+ gh issue edit $ISSUE_URL --add-label "triage"
+
+## Using events to trigger workflows
+
+Use the on key to specify what events trigger your workflow. For more information about events you can use, see Events that trigger workflows.
+
+### Using a single event
+
+For example, a workflow with the following on value will run when a push is made to any branch in the workflow's repository:
+
+on: push
+
+### Using multiple events
+
+You can specify a single event or multiple events. For example, a workflow with the following on value will run when a push is made to any branch in the repository or when someone forks the repository:
+
+on: [push, fork]
+
+If you specify multiple events, only one of those events needs to occur to trigger your workflow. If multiple triggering events for your workflow occur at the same time, multiple workflow runs will be triggered.
+
+### Using activity types and filters with multiple events
+
+You can use activity types and filters to further control when your workflow will run. For more information, see Using event activity types and Using filters. If you specify activity types or filters for an event and your workflow triggers on multiple events, you must configure each event separately. You must append a colon (:) to all events, including events without configuration.
+
+For example, a workflow with the following on value will run when:
+
+A label is created
+
+A push is made to the main branch in the repository
+
+A push is made to a GitHub Pages-enabled branch
+
+on:
+ label:
+ types:
+ - created
+ push:
+ branches:
+ - main
+ page_build:
+
+## Using event activity types
+
+Some events have activity types that give you more control over when your workflow should run. Use on.<event_name>.types to define the type of event activity that will trigger a workflow run.
+
+For example, the issue_comment event has the created, edited, and deleted activity types. If your workflow triggers on the label event, it will run whenever a label is created, edited, or deleted. If you specify the created activity type for the label event, your workflow will run when a label is created but not when a label is edited or deleted.
+
+on:
+ label:
+ types:
+ - created
+
+If you specify multiple activity types, only one of those event activity types needs to occur to trigger your workflow. If multiple triggering event activity types for your workflow occur at the same time, multiple workflow runs will be triggered. For example, the following workflow triggers when an issue is opened or labeled. If an issue with two labels is opened, three workflow runs will start: one for the issue opened event and two for the two issue labeled events.
+
+on:
+ issues:
+ types:
+ - opened
+ - labeled
+
+For more information about each event and their activity types, see Events that trigger workflows.
+
+## Using filters
+
+Some events have filters that give you more control over when your workflow should run.
+
+For example, the push event has a branches filter that causes your workflow to run only when a push to a branch that matches the branches filter occurs, instead of when any push occurs.
+
+on:
+ push:
+ branches:
+ - main
+ - 'releases/**'
+
+### Using filters to target specific branches for pull request events
+
+When using the pull_request and pull_request_target events, you can configure a workflow to run only for pull requests that target specific branches.
+
+Use the branches filter when you want to include branch name patterns or when you want to both include and exclude branch names patterns. Use the branches-ignore filter when you only want to exclude branch name patterns. You cannot use both the branches and branches-ignore filters for the same event in a workflow.
+
+If you define both branches/branches-ignore and paths/paths-ignore, the workflow will only run when both filters are satisfied.
+
+The branches and branches-ignore keywords accept glob patterns that use characters like *, **, +, ?, ! and others to match more than one branch name. If a name contains any of these characters and you want a literal match, you need to escape each of these special characters with \. For more information about glob patterns, see the Workflow syntax for GitHub Actions.
+
+Example: Including branches
+
+The patterns defined in branches are evaluated against the Git ref's name. For example, the following workflow would run whenever there is a pull_request event for a pull request targeting:
+
+A branch named main (refs/heads/main)
+
+A branch named mona/octocat (refs/heads/mona/octocat)
+
+A branch whose name starts with releases/, like releases/10 (refs/heads/releases/10)
+
+on:
+ pull_request:
+ # Sequence of patterns matched against refs/heads
+ branches:
+ - main
+ - 'mona/octocat'
+ - 'releases/**'
+
+If a workflow is skipped due to branch filtering, path filtering, or a commit message, then checks associated with that workflow will remain in a "Pending" state. A pull request that requires those checks to be successful will be blocked from merging.
+
+Example: Excluding branches
+
+When a pattern matches the branches-ignore pattern, the workflow will not run. The patterns defined in branches-ignore are evaluated against the Git ref's name. For example, the following workflow would run whenever there is a pull_request event unless the pull request is targeting:
+
+A branch named mona/octocat (refs/heads/mona/octocat)
+
+A branch whose name matches releases/**-alpha, like releases/beta/3-alpha (refs/heads/releases/beta/3-alpha) 
+
+on:
+ pull_request:
+ # Sequence of patterns matched against refs/heads
+ branches-ignore:
+ - 'mona/octocat'
+ - 'releases/**-alpha'
+
+Example: Including and excluding branches
+
+You cannot use branches and branches-ignore to filter the same event in a single workflow. If you want to both include and exclude branch patterns for a single event, use the branches filter along with the ! character to indicate which branches should be excluded.
+
+If you define a branch with the ! character, you must also define at least one branch without the ! character. If you only want to exclude branches, use branches-ignore instead.
+
+The order that you define patterns matters.
+
+A matching negative pattern (prefixed with !) after a positive match will exclude the Git ref.
+
+A matching positive pattern after a negative match will include the Git ref again.
+
+The following workflow will run on pull_request events for pull requests that target releases/10 or releases/beta/mona, but not for pull requests that target releases/10-alpha or releases/beta/3-alpha because the negative pattern !releases/**-alpha follows the positive pattern. 
+
+on:
+ pull_request:
+ branches:
+ - 'releases/**'
+ - '!releases/**-alpha'
+
+### Using filters to target specific branches or tags for push events
+
+When using the push event, you can configure a workflow to run on specific branches or tags.
+
+Use the branches filter when you want to include branch name patterns or when you want to both include and exclude branch names patterns. Use the branches-ignore filter when you only want to exclude branch name patterns. You cannot use both the branches and branches-ignore filters for the same event in a workflow.
+
+Use the tags filter when you want to include tag name patterns or when you want to both include and exclude tag names patterns. Use the tags-ignore filter when you only want to exclude tag name patterns. You cannot use both the tags and tags-ignore filters for the same event in a workflow.
+
+If you define only tags/tags-ignore or only branches/branches-ignore, the workflow won't run for events affecting the undefined Git ref. If you define neither tags/tags-ignore or branches/branches-ignore, the workflow will run for events affecting either branches or tags. If you define both branches/branches-ignore and paths/paths-ignore, the workflow will only run when both filters are satisfied.
+
+The branches, branches-ignore, tags, and tags-ignore keywords accept glob patterns that use characters like *, **, +, ?, ! and others to match more than one branch or tag name. If a name contains any of these characters and you want a literal match, you need to escape each of these special characters with \. For more information about glob patterns, see the Workflow syntax for GitHub Actions.
+
+Example: Including branches and tags
+
+The patterns defined in branches and tags are evaluated against the Git ref's name. For example, the following workflow would run whenever there is a push event to:
+
+A branch named main (refs/heads/main)
+
+A branch named mona/octocat (refs/heads/mona/octocat)
+
+A branch whose name starts with releases/, like releases/10 (refs/heads/releases/10)
+
+A tag named v2 (refs/tags/v2)
+
+A tag whose name starts with v1., like v1.9.1 (refs/tags/v1.9.1)
+
+on:
+ push:
+ # Sequence of patterns matched against refs/heads
+ branches:
+ - main
+ - 'mona/octocat'
+ - 'releases/**'
+ # Sequence of patterns matched against refs/tags
+ tags:
+ - v2
+ - v1.*
+
+Example: Excluding branches and tags
+
+When a pattern matches the branches-ignore or tags-ignore pattern, the workflow will not run. The patterns defined in branches and tags are evaluated against the Git ref's name. For example, the following workflow would run whenever there is a push event, unless the push event is to:
+
+A branch named mona/octocat (refs/heads/mona/octocat)
+
+A branch whose name matches releases/**-alpha, like releases/beta/3-alpha (refs/heads/releases/beta/3-alpha) 
+
+A tag named v2 (refs/tags/v2)
+
+A tag whose name starts with v1., like v1.9 (refs/tags/v1.9)
+
+on:
+ push:
+ # Sequence of patterns matched against refs/heads
+ branches-ignore:
+ - 'mona/octocat'
+ - 'releases/**-alpha'
+ # Sequence of patterns matched against refs/tags
+ tags-ignore:
+ - v2
+ - v1.*
+
+Example: Including and excluding branches and tags
+
+You can't use branches and branches-ignore to filter the same event in a single workflow. Similarly, you can't use tags and tags-ignore to filter the same event in a single workflow. If you want to both include and exclude branch or tag patterns for a single event, use the branches or tags filter along with the ! character to indicate which branches or tags should be excluded.
+
+If you define a branch with the ! character, you must also define at least one branch without the ! character. If you only want to exclude branches, use branches-ignore instead. Similarly, if you define a tag with the ! character, you must also define at least one tag without the ! character. If you only want to exclude tags, use tags-ignore instead.
+
+The order that you define patterns matters.
+
+A matching negative pattern (prefixed with !) after a positive match will exclude the Git ref.
+
+A matching positive pattern after a negative match will include the Git ref again.
+
+The following workflow will run on pushes to releases/10 or releases/beta/mona, but not on releases/10-alpha or releases/beta/3-alpha because the negative pattern !releases/**-alpha follows the positive pattern. 
+
+on:
+ push:
+ branches:
+ - 'releases/**'
+ - '!releases/**-alpha'
+
+### Using filters to target specific paths for pull request or push events
+
+When using the push and pull_request events, you can configure a workflow to run based on what file paths are changed. Path filters are not evaluated for pushes of tags.
+
+Use the paths filter when you want to include file path patterns or when you want to both include and exclude file path patterns. Use the paths-ignore filter when you only want to exclude file path patterns. You cannot use both the paths and paths-ignore filters for the same event in a workflow. If you want to both include and exclude path patterns for a single event, use the paths filter prefixed with the ! character to indicate which paths should be excluded.
+
+Note
+
+The order that you define paths patterns matters:
+
+A matching negative pattern (prefixed with !) after a positive match will exclude the path.
+
+A matching positive pattern after a negative match will include the path again.
+
+If you define both branches/branches-ignore and paths/paths-ignore, the workflow will only run when both filters are satisfied.
+
+The paths and paths-ignore keywords accept glob patterns that use the * and ** wildcard characters to match more than one path name. For more information, see the Workflow syntax for GitHub Actions.
+
+Example: Including paths
+
+If at least one path matches a pattern in the paths filter, the workflow runs. For example, the following workflow would run anytime you push a JavaScript file (.js).
+
+on:
+ push:
+ paths:
+ - '**.js'
+
+If a workflow is skipped due to path filtering, branch filtering, or a commit message, then checks associated with that workflow will remain in a "Pending" state. A pull request that requires those checks to be successful will be blocked from merging.
+
+Example: Excluding paths
+
+When all the path names match patterns in paths-ignore, the workflow will not run. If any path names do not match patterns in paths-ignore, even if some path names match the patterns, the workflow will run.
+
+A workflow with the following path filter will only run on push events that include at least one file outside the docs directory at the root of the repository.
+
+on:
+ push:
+ paths-ignore:
+ - 'docs/**'
+
+Example: Including and excluding paths
+
+You cannot use paths and paths-ignore to filter the same event in a single workflow. If you want to both include and exclude path patterns for a single event, use the paths filter prefixed with the ! character to indicate which paths should be excluded.
+
+If you define a path with the ! character, you must also define at least one path without the ! character. If you only want to exclude paths, use paths-ignore instead.
+
+The order that you define paths patterns matters:
+
+A matching negative pattern (prefixed with !) after a positive match will exclude the path.
+
+A matching positive pattern after a negative match will include the path again.
+
+This example runs anytime the push event includes a file in the sub-project directory or its subdirectories, unless the file is in the sub-project/docs directory. For example, a push that changed sub-project/index.js or sub-project/src/index.js will trigger a workflow run, but a push changing only sub-project/docs/readme.md will not.
+
+on:
+ push:
+ paths:
+ - 'sub-project/**'
+ - '!sub-project/docs/**'
+
+Git diff comparisons
+
+The filter determines if a workflow should run by evaluating the changed files and running them against the paths-ignore or paths list. If there are no files changed, the workflow will not run.
+
+GitHub generates the list of changed files using two-dot diffs for pushes and three-dot diffs for pull requests:
+
+Pull requests: Three-dot diffs are a comparison between the most recent version of the topic branch and the commit where the topic branch was last synced with the base branch.
+
+Pushes to existing branches: A two-dot diff compares the head and base SHAs directly with each other.
+
+Pushes to new branches: A two-dot diff against the parent of the ancestor of the deepest commit pushed.
+
+In some situations, GitHub Actions applies limits that change how filtered workflows run:
+
+If a push contains more than 1,000 commits, the workflow will always run.
+
+If generating the diff times out, the workflow will always run.
+
+If the generated diff contains more than 3,000 files and the files the workflow filter matches are not in the first 3,000 returned by the filter, the workflow will not run.
+
+If you observe these behaviors, you might need to make your filters more specific, or change how you work with pushes and pull requests to generate simpler diffs.
+
+For more information, see Branches.
+
+### Using filters to target specific branches for workflow run events
+
+When using the workflow_run event, you can specify what branches the triggering workflow must run on in order to trigger your workflow.
+
+The branches and branches-ignore filters accept glob patterns that use characters like *, **, +, ?, ! and others to match more than one branch name. If a name contains any of these characters and you want a literal match, you need to escape each of these special characters with \. For more information about glob patterns, see the Workflow syntax for GitHub Actions.
+
+For example, a workflow with the following trigger will only run when the workflow named Build runs on a branch whose name starts with releases/:
+
+on:
+ workflow_run:
+ workflows: ["Build"]
+ types: [requested]
+ branches:
+ - 'releases/**'
+
+A workflow with the following trigger will only run when the workflow named Build runs on a branch that is not named canary:
+
+on:
+ workflow_run:
+ workflows: ["Build"]
+ types: [requested]
+ branches-ignore:
+ - "canary"
+
+You cannot use both the branches and branches-ignore filters for the same event in a workflow. If you want to both include and exclude branch patterns for a single event, use the branches filter along with the ! character to indicate which branches should be excluded.
+
+The order that you define patterns matters.
+
+A matching negative pattern (prefixed with !) after a positive match will exclude the branch.
+
+A matching positive pattern after a negative match will include the branch again.
+
+For example, a workflow with the following trigger will run when the workflow named Build runs on a branch that is named releases/10 or releases/beta/mona but will not releases/10-alpha, releases/beta/3-alpha, or main. 
+
+on:
+ workflow_run:
+ workflows: ["Build"]
+ types: [requested]
+ branches:
+ - 'releases/**'
+ - '!releases/**-alpha'
+
+## Defining inputs for manually triggered workflows
+
+When using the workflow_dispatch event, you can optionally specify inputs that are passed to the workflow.
+
+This trigger only receives events when the workflow file is on the default branch.
+The triggered workflow receives the inputs in the inputs context. For more information, see Contexts.
+
+Note
+
+The workflow will also receive the inputs in the github.event.inputs context. The information in the inputs context and github.event.inputs context is identical except that the inputs context preserves Boolean values as Booleans instead of converting them to strings. The choice type resolves to a string and is a single selectable option.
+
+The maximum number of top-level properties for inputs is 25 .
+
+The maximum payload for inputs is 65,535 characters.
+
+on:
+ workflow_dispatch:
+ inputs:
+ logLevel:
+ description: 'Log level'
+ required: true
+ default: 'warning'
+ type: choice
+ options:
+ - info
+ - warning
+ - debug
+ print_tags:
+ description: 'True to print to STDOUT'
+ required: true
+ type: boolean
+ tags:
+ description: 'Test scenario tags'
+ required: true
+ type: string
+ environment:
+ description: 'Environment to run tests against'
+ type: environment
+ required: true
+
+jobs:
+ print-tag:
+ runs-on: ubuntu-latest
+ if: ${{ inputs.print_tags }} 
+ steps:
+ - name: Print the input tag to STDOUT
+ run: echo The tags are ${{ inputs.tags }} 
+
+## Defining inputs, outputs, and secrets for reusable workflows
+
+You can define inputs and secrets that a reusable workflow should receive from a calling workflow. You can also specify outputs that a reusable workflow will make available to a calling workflow. For more information, see Reuse workflows.
+
+## Using event information
+
+Information about the event that triggered a workflow run is available in the github.event context. The properties in the github.event context depend on the type of event that triggered the workflow. For example, a workflow triggered when an issue is labeled would have information about the issue and label.
+
+### Viewing all properties of an event
+
+Reference the webhook event documentation for common properties and example payloads. For more information, see Webhook events and payloads.
+
+You can also print the entire github.event context to see what properties are available for the event that triggered your workflow:
+
+jobs:
+ print_context:
+ runs-on: ubuntu-latest
+ steps:
+ - env:
+ EVENT_CONTEXT: ${{ toJSON(github.event) }}
+ run: |
+ echo $EVENT_CONTEXT
+
+### Accessing and using event properties
+
+You can use the github.event context in your workflow. For example, the following workflow runs when a pull request that changes package*.json, .github/CODEOWNERS, or .github/workflows/** is opened. If the pull request author (github.event.pull_request.user.login) is not octobot or dependabot[bot], then the workflow uses the GitHub CLI to label and comment on the pull request (github.event.pull_request.number).
+
+on:
+ pull_request:
+ types:
+ - opened
+ paths:
+ - '.github/workflows/**'
+ - '.github/CODEOWNERS'
+ - 'package*.json'
+
+jobs:
+ triage:
+ if: >-
+ github.event.pull_request.user.login != 'octobot' &&
+ github.event.pull_request.user.login != 'dependabot[bot]'
+ runs-on: ubuntu-latest
+ steps:
+ - name: "Comment about changes we can't accept"
+ env:
+ GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ PR: ${{ github.event.pull_request.html_url }}
+ run: |
+ gh pr edit $PR --add-label 'invalid'
+ gh pr comment $PR --body 'It looks like you edited `package*.json`, `.github/CODEOWNERS`, or `.github/workflows/**`. We do not allow contributions to these files. Please review our [contributing guidelines](https://github.com/octo-org/octo-repo/blob/main/CONTRIBUTING.md) for what contributions are accepted.'
+
+For more information about contexts, see Contexts reference. For more information about event payloads, see Webhook events and payloads.
+
+## Further controlling how your workflow will run
+
+If you want more granular control than events, event activity types, or event filters provide, you can use conditionals and environments to control whether individual jobs or steps in your workflow will run.
+
+### Using conditionals
+
+You can use conditionals to further control whether jobs or steps in your workflow will run.
+
+Example using a value in the event payload
+
+For example, if you want the workflow to run when a specific label is added to an issue, you can trigger on the issues labeled event activity type and use a conditional to check what label triggered the workflow. The following workflow will run when any label is added to an issue in the workflow's repository, but the run_if_label_matches job will only execute if the label is named bug.
+
+on:
+ issues:
+ types:
+ - labeled
+
+jobs:
+ run_if_label_matches:
+ if: github.event.label.name == 'bug'
+ runs-on: ubuntu-latest
+ steps:
+ - run: echo 'The label was bug'
+
+Example using event type
+
+For example, if you want to run different jobs or steps depending on what event triggered the workflow, you can use a conditional to check whether a specific event type exists in the event context. The following workflow will run whenever an issue or pull request is closed. If the workflow ran because an issue was closed, the github.event context will contain a value for issue but not for pull_request. Therefore, the if_issue step will run but the if_pr step will not run. Conversely, if the workflow ran because a pull request was closed, the if_pr step will run but the if_issue step will not run.
+
+on:
+ issues:
+ types:
+ - closed
+ pull_request:
+ types:
+ - closed
+
+jobs:
+ state_event_type:
+ runs-on: ubuntu-latest
+ steps:
+ - name: if_issue
+ if: github.event.issue
+ run: |
+ echo An issue was closed
+ - name: if_pr
+ if: github.event.pull_request
+ run: |
+ echo A pull request was closed
+
+For more information about what information is available in the event context, see Using event information. For more information about how to use conditionals, see Evaluate expressions in workflows and actions.
+
+### Using environments to manually trigger workflow jobs
+
+If you want to manually trigger a specific job in a workflow, you can use an environment that requires approval from a specific team or user. First, configure an environment with required reviewers. For more information, see Managing environments for deployment. Then, reference the environment name in a job in your workflow using the environment: key. Any job referencing the environment will not run until at least one reviewer approves the job.
+
+For example, the following workflow will run whenever there is a push to main. The build job will always run. The publish job will only run after the build job successfully completes (due to needs: [build]) and after all of the rules (including required reviewers) for the environment called production pass (due to environment: production).
+
+on:
+ push:
+ branches:
+ - main
+
+jobs:
+ build:
+ runs-on: ubuntu-latest
+ steps:
+ - name: build
+ run: |
+ echo 'building'
+
+ publish:
+ needs: [build]
+ runs-on: ubuntu-latest
+ environment: production
+ steps:
+ - name: publish
+ run: |
+ echo 'publishing'
+
+Note
+
+Environments, environment secrets, and deployment protection rules are available in public repositories for all current GitHub plans. They are not available on legacy plans, such as Bronze, Silver, or Gold. For access to environments, environment secrets, and deployment branches in private or internal repositories, you must use GitHub Pro, GitHub Team, or GitHub Enterprise. If you are on a GitHub Free, GitHub Pro, or GitHub Team plan, other deployment protection rules, such as a wait timer or required reviewers, are only available for public repositories.
+
+## Available events
+
+For a full list of available events, see Events that trigger workflows.
+
+
+# 6 security
+URL: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+
+In this article
+
+# Secure use reference
+
+Security practices for writing workflows and using GitHub Actions features.
+
+Copy markdown
+
+## In this article
+Writing workflows
+
+Mitigating the risks of untrusted code checkout
+
+Using third-party actions
+
+GitHub's security features
+
+Find information about security best practices when you are writing workflows and using GitHub Actions security features.
+
+## Writing workflows
+
+### Use secrets for sensitive information
+
+Because there are multiple ways a secret value can be transformed, automatic redaction is not guaranteed. Adhere to the following best practices to limit risks associated with secrets.
+
+Principle of least privilege
+
+Any user with write access to your repository has read access to all secrets configured in your repository. Therefore, you should ensure that the credentials being used within workflows have the least privileges required.
+
+Actions can use the GITHUB_TOKEN by accessing it from the github.token context. For more information, see Contexts reference. You should therefore make sure that the GITHUB_TOKEN is granted the minimum required permissions. It's good security practice to set the default permission for the GITHUB_TOKEN to read access only for repository contents. The permissions can then be increased, as required, for individual jobs within the workflow file. For more information, see Use GITHUB_TOKEN for authentication in workflows.
+
+Mask sensitive data
+
+Sensitive data should never be stored as plaintext in workflow files. Mask all sensitive information that is not a GitHub secret by using ::add-mask::VALUE. This causes the value to be treated as a secret and redacted from logs. For more information about masking data, see Workflow commands for GitHub Actions.
+
+Delete and rotate exposed secrets
+
+Redacting of secrets is performed by your workflow runners. This means a secret will only be redacted if it was used within a job and is accessible by the runner. If an unredacted secret is sent to a workflow run log, you should delete the log and rotate the secret. For information on deleting logs, see Using workflow run logs.
+
+Never use structured data as a secret
+
+Structured data can cause secret redaction within logs to fail, because redaction largely relies on finding an exact match for the specific secret value. For example, do not use a blob of JSON, XML, or YAML (or similar) to encapsulate a secret value, as this significantly reduces the probability the secrets will be properly redacted. Instead, create individual secrets for each sensitive value.
+
+Register all secrets used within workflows
+
+If a secret is used to generate another sensitive value within a workflow, that generated value should be formally registered as a secret, so that it will be redacted if it ever appears in the logs. For example, if using a private key to generate a signed JWT to access a web API, be sure to register that JWT as a secret or else it won’t be redacted if it ever enters the log output.
+
+Registering secrets applies to any sort of transformation/encoding as well. If your secret is transformed in some way (such as Base64 or URL-encoded), be sure to register the new value as a secret too.
+
+Audit how secrets are handled
+
+Audit how secrets are used, to help ensure they’re being handled as expected. You can do this by reviewing the source code of the repository executing the workflow, and checking any actions used in the workflow. For example, check that they’re not sent to unintended hosts, or explicitly being printed to log output.
+
+View the run logs for your workflow after testing valid/invalid inputs, and check that secrets are properly redacted, or not shown. It's not always obvious how a command or tool you’re invoking will send errors to STDOUT and STDERR, and secrets might subsequently end up in error logs. As a result, it is good practice to manually review the workflow logs after testing valid and invalid inputs. For information on how to clean up workflow logs that may unintentionally contain sensitive data, see Using workflow run logs.
+
+Audit and rotate registered secrets
+
+Periodically review the registered secrets to confirm they are still required. Remove those that are no longer needed.
+
+Rotate secrets periodically to reduce the window of time during which a compromised secret is valid.
+
+Consider requiring review for access to secrets
+
+You can use required reviewers to protect environment secrets. A workflow job cannot access environment secrets until approval is granted by a reviewer. For more information about storing secrets in environments or requiring reviews for environments, see Using secrets in GitHub Actions and Managing environments for deployment.
+
+### Good practices for mitigating script injection attacks
+
+Recommended approaches for mitigating the risk of script injection in your workflows:
+
+Use an action instead of an inline script
+
+The recommended approach is to create a JavaScript action that processes the context value as an argument. This approach is not vulnerable to the injection attack, since the context value is not used to generate a shell script, but is instead passed to the action as an argument:
+
+uses: fakeaction/checktitle@v3
+with:
+ title: ${{ github.event.pull_request.title }}
+
+Use an intermediate environment variable
+
+For inline scripts, the preferred approach to handling untrusted input is to set the value of the expression to an intermediate environment variable. The following example uses Bash to process the github.event.pull_request.title value as an environment variable:
+
+ - name: Check PR title
+ env:
+ TITLE: ${{ github.event.pull_request.title }}
+ run: |
+ if [[ "$TITLE" =~ ^octocat ]]; then
+ echo "PR title starts with 'octocat'"
+ exit 0
+ else
+ echo "PR title did not start with 'octocat'"
+ exit 1
+ fi
+
+In this example, the attempted script injection is unsuccessful, which is reflected by the following lines in the log:
+
+ env:
+ TITLE: a"; ls $GITHUB_WORKSPACE"
+PR title did not start with 'octocat'
+
+With this approach, the value of the ${{ github.event.pull_request.title }} expression is stored in memory and used as a variable, and doesn't interact with the script generation process. In addition, consider using double quote shell variables to avoid word splitting, but this is one of many general recommendations for writing shell scripts, and is not specific to GitHub Actions.
+
+Using workflow templates for code scanning
+
+Code scanning allows you to find security vulnerabilities before they reach production. GitHub provides workflow templates for code scanning. You can use these suggested workflows to construct your code scanning workflows, instead of starting from scratch. GitHub's workflow, the CodeQL analysis workflow, is powered by CodeQL. There are also third-party workflow templates available.
+
+For more information, see Code scanning and Configuring advanced setup for code scanning.
+
+Restricting permissions for tokens
+
+To help mitigate the risk of an exposed token, consider restricting the assigned permissions. For more information, see Use GITHUB_TOKEN for authentication in workflows.
+
+## Mitigating the risks of untrusted code checkout
+
+Similar to script injection attacks, untrusted pull request content that automatically triggers actions processing can also pose a security risk. The pull_request_target and workflow_run workflow triggers, when used with the checkout of an untrusted pull request, expose the repository to security compromises. These workflows are privileged, which means they share the same cache of the main branch with other privileged workflow triggers, and may have repository write access and access to referenced secrets. These vulnerabilities can be exploited to take over a repository.
+
+For more information on these triggers, how to use them, and the associated risks, see Events that trigger workflows and Events that trigger workflows.
+
+For additional examples and guidance on the risks of untrusted code checkout, see Preventing pwn requests from GitHub Security Lab and the Dangerous-Workflow documentation from OpenSSF Scorecard.
+
+For detailed guidance on deciding whether to use pull_request_target, hardening these workflows, and opting out of the actions/checkout protection, see Securely using pull_request_target.
+
+### Good practices
+
+Avoid using the pull_request_target workflow trigger if it's not necessary. For privilege separation between workflows, workflow_run is a better trigger. Only use these workflow triggers when the workflow actually needs the privileged context.
+
+Avoid using the pull_request_target and workflow_run workflow triggers with untrusted pull requests or code content. Workflows that use these triggers must not explicitly check out untrusted code, including from pull request forks or from repositories that are not under your control. Workflows triggered on workflow_run should treat artifacts uploaded from other workflows with caution.
+
+CodeQL can scan and detect potentially vulnerable GitHub Actions workflows. You can configure default setup for the repository, and ensure that GitHub Actions scanning is enabled. For more information, see Configuring default setup for code scanning.
+
+OpenSSF Scorecards can help you identify potentially vulnerable workflows, along with other security risks when using GitHub Actions. See Using OpenSSF Scorecards to secure workflow dependencies later in this article.
+
+## Using third-party actions
+
+The individual jobs in a workflow can interact with (and compromise) other jobs. For example, a job querying the environment variables used by a later job, writing files to a shared directory that a later job processes, or even more directly by interacting with the Docker socket and inspecting other running containers and executing commands in them.
+
+This means that a compromise of a single action within a workflow can be very significant, as that compromised action would have access to all secrets configured on your repository, and may be able to use the GITHUB_TOKEN to write to the repository. Consequently, there is significant risk in sourcing actions from third-party repositories on GitHub.
+
+The best measure is to lock your workflow dependencies with a lockfile. This records the exact commit for every action your workflows depend on, including transitive dependencies, and verifies the identity of each source repository at run time. This is the strongest protection available, and supersedes SHA pinning for repositories that adopt it. For more information, see Workflow dependency lockfiles.
+
+For repositories that cannot adopt a lockfile, you can:
+
+Pin actions to a full-length commit SHA
+
+Pin references to actions to a commit SHA in your workflow files. This helps mitigate the risk of a bad actor adding a backdoor to the action's repository, as they would need to generate a SHA-1 collision for a valid Git object payload. When selecting a SHA, you should verify it is from the action's repository and not a repository fork.
+
+For an example of using a full-length commit SHA in a workflow, see Using pre-written building blocks in your workflow.
+
+Pin actions to a tag only if you trust the creator
+
+If you’d like to specify a tag, then be sure that you trust the action's creators. The ‘Verified creator’ badge on GitHub Marketplace is a useful signal, as it indicates that the action was written by a team whose identity has been verified by GitHub. Note that there is risk to this approach even if you trust the author, because a tag can be moved or deleted if a bad actor gains access to the repository storing the action.
+
+Regardless of your measures, always audit the source code of the action. Ensure that the action is handling the content of your repository and secrets as expected. For example, check that secrets are not sent to unintended hosts, or are not inadvertently logged.
+
+### Reusing third-party workflows
+
+The same principles described above for using third-party actions also apply to using third-party workflows. You can help mitigate the risks associated with reusing workflows by following the same good practices outlined above. For more information, see Reuse workflows.
+
+## GitHub's security features
+
+GitHub provides many features to make your code more secure. You can use GitHub's built-in features to understand the actions your workflows depend on, ensure you are notified about vulnerabilities in the actions you consume, or automate the process of keeping the actions in your workflows up to date. If you publish and maintain actions, you can use GitHub to communicate with your community about vulnerabilities and how to fix them. For more information about security features that GitHub offers, see GitHub security features.
+
+### Using CODEOWNERS to monitor changes
+
+You can use the CODEOWNERS feature to control how changes are made to your workflow files. For example, if all your workflow files are stored .github/workflows, you can add this directory to the code owners list, so that any proposed changes to these files will first require approval from a designated reviewer.
+
+For more information, see About code owners.
+
+### Using OpenID Connect to access cloud resources
+
+If your GitHub Actions workflows need to access resources from a cloud provider that supports OpenID Connect (OIDC), you can configure your workflows to authenticate directly to the cloud provider. This will let you stop storing these credentials as long-lived secrets and provide other security benefits. For more information, see OpenID Connect.
+
+Note
+
+Support for custom claims for OIDC is unavailable in AWS.
+
+### Using Dependabot version updates to keep actions up to date
+
+You can use Dependabot to ensure that references to actions and reusable workflows used in your repository are kept up to date. Actions are often updated with bug fixes and new features to make automated processes faster, safer, and more reliable. Dependabot takes the effort out of maintaining your dependencies as it does this automatically for you. For more information, see Keeping your actions up to date with Dependabot and Dependabot security updates.
+
+### Preventing GitHub Actions from creating or approving pull requests
+
+You can choose to allow or prevent GitHub Actions workflows from creating or approving pull requests. Allowing workflows, or any other automation, to create or approve pull requests could be a security risk if the pull request is merged without proper oversight.
+
+For more information on how to configure this setting, see Disabling or limiting GitHub Actions for your organization, and Managing GitHub Actions settings for a repository.
+
+### Using code scanning to secure workflows
+
+Code scanning can automatically detect and suggest improvements for common vulnerable patterns used in GitHub Actions workflows.
+For more information on how to enable code scanning, see Configuring default setup for code scanning.
+
+### Using OpenSSF Scorecards to secure workflow dependencies
+
+Scorecards is an automated security tool that flags risky supply chain practices. You can use the Scorecards action and workflow template to follow best security practices. Once configured, the Scorecards action runs automatically on repository changes, and alerts developers about risky supply chain practices using the built-in code scanning experience. The Scorecards project runs a number of checks, including script injection attacks, token permissions, and pinned actions.
+
+### Hardening for GitHub-hosted runners
+
+GitHub-hosted runners take measures to help you mitigate security risks.
+
+Reviewing the supply chain for GitHub-hosted runners
+
+For GitHub-hosted runners created from images maintained by GitHub, you can view a software bill of materials (SBOM) to see what software was pre-installed on the runner. You can provide your users with the SBOM which they can run through a vulnerability scanner to validate if there are any vulnerabilities in the product. If you are building artifacts, you can include this SBOM in your bill of materials for a comprehensive list of everything that went into creating your software.
+
+SBOMs are available for Ubuntu, Windows, and macOS runner images maintained by GitHub, including ARM-powered runners. You can locate the SBOM for your build in the release assets at https://github.com/actions/runner-images/releases. An SBOM with a filename in the format of sbom.IMAGE-NAME.json.zip can be found in the attachments of each release.
+
+Denying access to hosts
+
+GitHub-hosted runners are provisioned with an /etc/hosts file that blocks network access to various cryptocurrency mining pools and malicious sites. Hosts such as MiningMadness.com and cpu-pool.com are rerouted to localhost so that they do not present a significant security risk. For more information, see GitHub-hosted runners.
+
+### Hardening for self-hosted runners
+
+GitHub-hosted runners execute code within ephemeral and clean isolated virtual machines, meaning there is no way to persistently compromise this environment, or otherwise gain access to more information than was placed in this environment during the bootstrap process.
+
+Self-hosted runners for GitHub do not have guarantees around running in ephemeral clean virtual machines, and can be persistently compromised by untrusted code in a workflow.
+
+As a result, self-hosted runners should almost never be used for public repositories on GitHub, because any user can open pull requests against the repository and compromise the environment. Similarly, be cautious when using self-hosted runners on private or internal repositories, as anyone who can fork the repository and open a pull request (generally those with read access to the repository) are able to compromise the self-hosted runner environment, including gaining access to secrets and the GITHUB_TOKEN which, depending on its settings, can grant write access to the repository. Although workflows can control access to environment secrets by using environments and required reviews, these workflows are not run in an isolated environment and are still susceptible to the same risks when run on a self-hosted runner.
+
+Organization owners can choose which repositories are allowed to create repository-level self-hosted runners.
+
+For more information, see Disabling or limiting GitHub Actions for your organization.
+
+When a self-hosted runner is defined at the organization or enterprise level, GitHub can schedule workflows from multiple repositories onto the same runner. Consequently, a security compromise of these environments can result in a wide impact. To help reduce the scope of a compromise, you can create boundaries by organizing your self-hosted runners into separate groups. You can restrict what organizations and repositories can access runner groups. For more information, see Managing access to self-hosted runners using groups.
+
+You should also consider the environment of the self-hosted runner machines:
+
+What sensitive information resides on the machine configured as a self-hosted runner? For example, private SSH keys, API access tokens, among others.
+
+Does the machine have network access to sensitive services? For example, Azure or AWS metadata services. The amount of sensitive information in this environment should be kept to a minimum, and you should always be mindful that any user capable of invoking workflows has access to this environment.
+
+Some customers might attempt to partially mitigate these risks by implementing systems that automatically destroy the self-hosted runner after each job execution. However, this approach might not be as effective as intended, as there is no way to guarantee that a self-hosted runner only runs one job. Some jobs will use secrets as command-line arguments which can be seen by another job running on the same runner, such as ps x -w. This can lead to secret leaks.
+
+Using just-in-time runners
+
+To improve runner registration security, you can use the REST API to create ephemeral, just-in-time (JIT) runners. These self-hosted runners perform at most one job before being automatically removed from the repository, organization, or enterprise. For more information about configuring JIT runners, see REST API endpoints for self-hosted runners.
+
+Note
+
+Re-using hardware to host JIT runners can risk exposing information from the environment. Use automation to ensure the JIT runner uses a clean environment. For more information, see Self-hosted runners reference.
+
+Once you have the config file from the REST API response, you can pass it to the runner at startup.
+
+./run.sh --jitconfig ${encoded_jit_config}
+
+Planning your management strategy for self-hosted runners
+
+A self-hosted runner can be added to various levels in your GitHub hierarchy: the enterprise, organization, or repository level. This placement determines who will be able to manage the runner:
+
+Centralized management:
+
+If you plan to have a centralized team own the self-hosted runners, then the recommendation is to add your runners at the highest mutual organization or enterprise level. This gives your team a single location to view and manage your runners.
+
+If you only have a single organization, then adding your runners at the organization level is effectively the same approach, but you might encounter difficulties if you add another organization in the future.
+
+Decentralized management:
+
+If each team will manage their own self-hosted runners, then the recommendation is to add the runners at the highest level of team ownership. For example, if each team owns their own organization, then it will be simplest if the runners are added at the organization level too.
+
+You could also add runners at the repository level, but this will add management overhead and also increases the numbers of runners you need, since you cannot share runners between repositories.
+
+Authenticating to your cloud provider
+
+If you are using GitHub Actions to deploy to a cloud provider, or intend to use HashiCorp Vault for secret management, then it's recommended that you consider using OpenID Connect to create short-lived, well-scoped access tokens for your workflow runs. For more information, see OpenID Connect.
+
+### Auditing GitHub Actions events
+
+You can use the security log to monitor activity for your user account and the audit log to monitor activity in your organization. The security and audit log records the type of action, when it was run, and which personal account performed the action.
+
+For example, you can use the audit log to track the org.update_actions_secret event, which tracks changes to organization secrets.
+
+For the full list of events that you can find in the audit log for each account type, see the following articles:
+
+Security log events
+
+Audit log events for your organization
+
+### Understanding dependencies in your workflows
+
+You can use the dependency graph to explore the actions that the workflows in your repository use. The dependency graph is a summary of the manifest and lock files stored in a repository. It also recognizes files in ./github/workflows/ as manifests, which means that any actions or workflows referenced using the syntax jobs[*].steps[*].uses or jobs.<job_id>.uses will be parsed as dependencies.
+
+The dependency graph shows the following information about actions used in workflows:
+
+The account or organization that owns the action.
+
+The workflow file that references the action.
+
+The version or SHA the action is pinned to.
+
+In the dependency graph, dependencies are automatically sorted by vulnerability severity. If any of the actions you use have security advisories, they will display at the top of the list. You can navigate to the advisory from the dependency graph and access instructions for resolving the vulnerability.
+
+The dependency graph is enabled for public repositories, and you can choose to enable it on private repositories. For more information about using the dependency graph, see Exploring the dependencies of a repository.
+
+### Being aware of security vulnerabilities in actions you use
+
+For actions available on the marketplace, GitHub reviews related security advisories and then adds those advisories to the GitHub Advisory Database. You can search the database for actions that you use to find information about existing vulnerabilities and instructions for how to fix them. To streamline your search, use the GitHub Actions filter in the GitHub Advisory Database.
+
+You can set up your repositories so that you:
+
+Receive alerts when actions used in your workflows receive a vulnerability report. For more information, see Monitoring the actions in your workflows.
+
+Are warned about existing advisories when you add or update an action in a workflow. For more information, see Screening actions for vulnerabilities in new or updated workflows.
+
+Monitoring the actions in your workflows
+
+You can use Dependabot to monitor the actions in your workflows and enable Dependabot alerts to notify you when an action you use has a reported vulnerability. Dependabot performs a scan of the default branch of the repositories where it is enabled to detect insecure dependencies. Dependabot generates Dependabot alerts when a new advisory is added to the GitHub Advisory Database or when an action you use is updated.
+
+Note
+
+Dependabot only creates alerts for vulnerable actions that use semantic versioning and will not create alerts for actions pinned to SHA values.
+
+You can enable Dependabot alerts for your personal account, for a repository, or for an organization. For more information, see Configuring Dependabot alerts.
+
+You can view all open and closed Dependabot alerts and corresponding Dependabot security updates in your repository's Dependabot tab. For more information, see Viewing and updating Dependabot alerts.
+
+Screening actions for vulnerabilities in new or updated workflows
+
+When you open pull requests to update your workflows, it is good practice to use dependency review to understand the security impact of changes you've made to the actions you use. Dependency review helps you understand dependency changes and the security impact of these changes at every pull request. It provides an easily understandable visualization of dependency changes with a rich diff on the "Files Changed" tab of a pull request. Dependency review informs you of:
+
+Which dependencies were added, removed, or updated, along with the release dates
+
+How many projects use these components
+
+Vulnerability data for these dependencies
+
+If any of the changes you made to your workflows are flagged as vulnerable, you can avoid adding them to your project or update them to a secure version.
+
+For more information about dependency review, see Dependency review.
+
+The "dependency review action" refers to the specific action that can report on differences in a pull request within the GitHub Actions context. See dependency-review-action. You can use the dependency review action in your repository to enforce dependency reviews on your pull requests. The action scans for vulnerable versions of dependencies introduced by package version changes in pull requests, and warns you about the associated security vulnerabilities. This gives you better visibility of what's changing in a pull request, and helps prevent vulnerabilities being added to your repository. For more information, see Dependency review.
+
+### Keeping the actions in your workflows secure and up to date
+
+You can use Dependabot to ensure that references to actions and reusable workflows used in your repository are kept up to date. Actions are often updated with bug fixes and new features to make automated processes faster, safer, and more reliable. Dependabot takes the effort out of maintaining your dependencies as it does this automatically for you. For more information, see Keeping your actions up to date with Dependabot and Dependabot security updates.
+
+The following features can automatically update the actions in your workflows.
+
+Dependabot version updates open pull requests to update actions to the latest version when a new version is released.
+
+Dependabot security updates open pull requests to update actions with reported vulnerabilities to the minimum patched version.
+
+Note
+
+Dependabot only supports updates to GitHub Actions using the GitHub repository syntax, such as actions/checkout@v6 or actions/checkout@<commit> . Dependabot will ignore actions or reusable workflows referenced locally (for example, ./.github/actions/foo.yml).
+
+Dependabot updates the version documentation of GitHub Actions when the comment is on the same line, such as actions/checkout@<commit> #<tag or link> or actions/checkout@<tag> #<tag or link>.
+
+If the commit you use is not associated with any tag, Dependabot will update the GitHub Actions to the latest commit (which might differ from the latest release).
+
+Docker Hub and GitHub Packages Container registry URLs are currently not supported. For example, references to Docker container actions using docker:// syntax aren't supported.
+
+Dependabot supports both public and private repositories for GitHub Actions. For private registry configuration options, see "git" in Configuring access to private registries for Dependabot.
+
+For information on how to configure Dependabot version updates, see Configuring Dependabot version updates.
+
+For information on how to configure Dependabot security updates, see Configuring Dependabot security updates.
+
+### Protecting actions you've created
+
+GitHub enables collaboration between people who publish and maintain actions and vulnerability reporters in order to promote secure coding. Repository security advisories allow maintainers of public repositories to privately discuss and fix a security vulnerability in a project. After collaborating on a fix, repository maintainers can publish the security advisory to publicly disclose the security vulnerability to the project's community. By publishing security advisories, repository maintainers make it easier for their community to update package dependencies and research the impact of the security vulnerabilities.
+
+If you are someone who maintains an action that is used in other projects, you can use the following GitHub features to enhance the security of the actions you've published.
+
+Use the dependants view in the Dependency graph to see which projects depend on your code. If you receive a vulnerability report, this will give you an idea of who you need to communicate with about the vulnerability and how to fix it. For more information, see Exploring the dependencies of a repository.
+
+Use repository security advisories to create a security advisory, privately collaborate to fix the vulnerability in a temporary private fork, and publish a security advisory to alert your community of the vulnerability once a patch is released. For more information, see Configuring private vulnerability reporting for a repository and Creating a repository security advisory.
+
+
+# 7 pytest documentation
+URL: https://docs.pytest.org/en/stable/
+
+Next Open Trainings and Events
+
+pytest development sprint, July 20th – 24th, Klaus (AT), sign-up open until June 15th
+
+Professional Testing with Python, via Python Academy (3 day in-depth training), March 9th – 11th 2027, Leipzig (DE) / Remote
+
+Also see previous talks and blogposts
+
+# pytest: helps you write better programs¶
+
+The pytest framework makes it easy to write small, readable tests, and can
+scale to support complex functional testing for applications and libraries.
+
+PyPI package name: pytest
+
+## A quick example¶
+
+# content of test_sample.py
+def inc(x):
+ return x + 1
+
+def test_answer():
+ assert inc(3) == 5
+
+To execute it:
+
+$ pytest
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 1 item
+
+test_sample.py F [100%]
+
+================================= FAILURES =================================
+_______________________________ test_answer ________________________________
+
+ def test_answer():
+> assert inc(3) == 5
+E assert 4 == 5
+E + where 4 = inc(3)
+
+test_sample.py:6: AssertionError
+========================= short test summary info ==========================
+FAILED test_sample.py::test_answer - assert 4 == 5
+============================ 1 failed in 0.12s =============================
+
+Due to pytest’s detailed assertion introspection, only plain assert statements are used.
+See Get started for a basic introduction to using pytest.
+
+## Features¶
+
+Detailed info on failing assert statements (no need to remember self.assert* names)
+
+Auto-discovery of test modules and functions
+
+Modular fixtures for managing small or parametrized long-lived test resources
+
+Can run unittest (including trial) test suites out of the box
+
+Python 3.10+ or PyPy 3
+
+Rich plugin architecture, with over 1300+ external plugins and thriving community
+
+## Documentation¶
+
+Get started - install pytest and grasp its basics in just twenty minutes
+
+How-to guides - step-by-step guides, covering a vast range of use-cases and needs
+
+Reference guides - includes the complete pytest API reference, lists of plugins and more
+
+Explanation - background, discussion of key topics, answers to higher-level questions
+
+## Bugs/Requests¶
+
+Please use the GitHub issue tracker to submit bugs or request features.
+
+## Support pytest¶
+
+Open Collective is an online funding platform for open and transparent communities.
+It provides tools to raise money and share your finances in full transparency.
+
+It is the platform of choice for individuals and companies that want to make one-time or
+monthly donations directly to the project.
+
+See more details in the pytest collective.
+
+## pytest for enterprise¶
+
+Available as part of the Tidelift Subscription.
+
+The maintainers of pytest and thousands of other packages are working with Tidelift to deliver commercial support and
+maintenance for the open source dependencies you use to build your applications.
+Save time, reduce risk, and improve code health, while paying the maintainers of the exact dependencies you use.
+
+Learn more.
+
+### Security¶
+
+If you have found an issue that you believe is a security vulnerability, please do not create an issue – instead, report it via a new security advisory.
+
+
+# 8 How to use fixtures - pytest documentation
+URL: https://docs.pytest.org/en/stable/how-to/fixtures.html
+
+# How to use fixtures¶
+
+See also
+
+About fixtures
+
+See also
+
+Fixtures reference
+
+## “Requesting” fixtures¶
+
+At a basic level, test functions request fixtures they require by declaring
+them as arguments.
+
+When pytest goes to run a test, it looks at the parameters in that test
+function’s signature, and then searches for fixtures that have the same names as
+those parameters. Once pytest finds them, it runs those fixtures, captures what
+they returned (if anything), and passes those objects into the test function as
+arguments.
+
+### Quick example¶
+
+import pytest
+
+class Fruit:
+ def __init__(self, name):
+ self.name = name
+ self.cubed = False
+
+ def cube(self):
+ self.cubed = True
+
+class FruitSalad:
+ def __init__(self, *fruit_bowl):
+ self.fruit = fruit_bowl
+ self._cube_fruit()
+
+ def _cube_fruit(self):
+ for fruit in self.fruit:
+ fruit.cube()
+
+# Arrange
+@pytest.fixture
+def fruit_bowl():
+ return [Fruit("apple"), Fruit("banana")]
+
+def test_fruit_salad(fruit_bowl):
+ # Act
+ fruit_salad = FruitSalad(*fruit_bowl)
+
+ # Assert
+ assert all(fruit.cubed for fruit in fruit_salad.fruit)
+
+In this example, test_fruit_salad “requests” fruit_bowl (i.e.
+def test_fruit_salad(fruit_bowl):), and when pytest sees this, it will
+execute the fruit_bowl fixture function and pass the object it returns into
+test_fruit_salad as the fruit_bowl argument.
+
+Here’s roughly
+what’s happening if we were to do it by hand:
+
+def fruit_bowl():
+ return [Fruit("apple"), Fruit("banana")]
+
+def test_fruit_salad(fruit_bowl):
+ # Act
+ fruit_salad = FruitSalad(*fruit_bowl)
+
+ # Assert
+ assert all(fruit.cubed for fruit in fruit_salad.fruit)
+
+# Arrange
+bowl = fruit_bowl()
+test_fruit_salad(fruit_bowl=bowl)
+
+### Fixtures can request other fixtures¶
+
+One of pytest’s greatest strengths is its extremely flexible fixture system. It
+allows us to boil down complex requirements for tests into more simple and
+organized functions, where we only need to have each one describe the things
+they are dependent on. We’ll get more into this further down, but for now,
+here’s a quick example to demonstrate how fixtures can use other fixtures:
+
+# contents of test_append.py
+import pytest
+
+# Arrange
+@pytest.fixture
+def first_entry():
+ return "a"
+
+# Arrange
+@pytest.fixture
+def order(first_entry):
+ return [first_entry]
+
+def test_string(order):
+ # Act
+ order.append("b")
+
+ # Assert
+ assert order == ["a", "b"]
+
+Notice that this is the same example from above, but very little changed. The
+fixtures in pytest request fixtures just like tests. All the same
+requesting rules apply to fixtures that do for tests. Here’s how this
+example would work if we did it by hand:
+
+def first_entry():
+ return "a"
+
+def order(first_entry):
+ return [first_entry]
+
+def test_string(order):
+ # Act
+ order.append("b")
+
+ # Assert
+ assert order == ["a", "b"]
+
+entry = first_entry()
+the_list = order(first_entry=entry)
+test_string(order=the_list)
+
+### Fixtures are reusable¶
+
+One of the things that makes pytest’s fixture system so powerful, is that it
+gives us the ability to define a generic setup step that can be reused over and
+over, just like a normal function would be used. Two different tests can request
+the same fixture and have pytest give each test their own result from that
+fixture.
+
+This is extremely useful for making sure tests aren’t affected by each other. We
+can use this system to make sure each test gets its own fresh batch of data and
+is starting from a clean state so it can provide consistent, repeatable results.
+
+Here’s an example of how this can come in handy:
+
+# contents of test_append.py
+import pytest
+
+# Arrange
+@pytest.fixture
+def first_entry():
+ return "a"
+
+# Arrange
+@pytest.fixture
+def order(first_entry):
+ return [first_entry]
+
+def test_string(order):
+ # Act
+ order.append("b")
+
+ # Assert
+ assert order == ["a", "b"]
+
+def test_int(order):
+ # Act
+ order.append(2)
+
+ # Assert
+ assert order == ["a", 2]
+
+Each test here is being given its own copy of that list object,
+which means the order fixture is getting executed twice (the same
+is true for the first_entry fixture). If we were to do this by hand as
+well, it would look something like this:
+
+def first_entry():
+ return "a"
+
+def order(first_entry):
+ return [first_entry]
+
+def test_string(order):
+ # Act
+ order.append("b")
+
+ # Assert
+ assert order == ["a", "b"]
+
+def test_int(order):
+ # Act
+ order.append(2)
+
+ # Assert
+ assert order == ["a", 2]
+
+entry = first_entry()
+the_list = order(first_entry=entry)
+test_string(order=the_list)
+
+entry = first_entry()
+the_list = order(first_entry=entry)
+test_int(order=the_list)
+
+### A test/fixture can request more than one fixture at a time¶
+
+Tests and fixtures aren’t limited to requesting a single fixture at a time.
+They can request as many as they like. Here’s another quick example to
+demonstrate:
+
+# contents of test_append.py
+import pytest
+
+# Arrange
+@pytest.fixture
+def first_entry():
+ return "a"
+
+# Arrange
+@pytest.fixture
+def second_entry():
+ return 2
+
+# Arrange
+@pytest.fixture
+def order(first_entry, second_entry):
+ return [first_entry, second_entry]
+
+# Arrange
+@pytest.fixture
+def expected_list():
+ return ["a", 2, 3.0]
+
+def test_string(order, expected_list):
+ # Act
+ order.append(3.0)
+
+ # Assert
+ assert order == expected_list
+
+### Fixtures can be requested more than once per test (return values are cached)¶
+
+Fixtures can also be requested more than once during the same test, and
+pytest won’t execute them again for that test. This means we can request
+fixtures in multiple fixtures that are dependent on them (and even again in the
+test itself) without those fixtures being executed more than once.
+
+# contents of test_append.py
+import pytest
+
+# Arrange
+@pytest.fixture
+def first_entry():
+ return "a"
+
+# Arrange
+@pytest.fixture
+def order():
+ return []
+
+# Act
+@pytest.fixture
+def append_first(order, first_entry):
+ return order.append(first_entry)
+
+def test_string_only(append_first, order, first_entry):
+ # Assert
+ assert order == [first_entry]
+
+If a requested fixture was executed once for every time it was requested
+during a test, then this test would fail because both append_first and
+test_string_only would see order as an empty list (i.e. []), but
+since the return value of order was cached (along with any side effects
+executing it may have had) after the first time it was called, both the test and
+append_first were referencing the same object, and the test saw the effect
+append_first had on that object.
+
+## Autouse fixtures (fixtures you don’t have to request)¶
+
+Sometimes you may want to have a fixture (or even several) that you know all
+your tests will depend on. “Autouse” fixtures are a convenient way to make all
+tests automatically request them. This can cut out a
+lot of redundant requests, and can even provide more advanced fixture usage
+(more on that further down).
+
+We can make a fixture an autouse fixture by passing in autouse=True to the
+fixture’s decorator. Here’s a simple example for how they can be used:
+
+# contents of test_append.py
+import pytest
+
+@pytest.fixture
+def first_entry():
+ return "a"
+
+@pytest.fixture
+def order(first_entry):
+ return []
+
+@pytest.fixture(autouse=True)
+def append_first(order, first_entry):
+ return order.append(first_entry)
+
+def test_string_only(order, first_entry):
+ assert order == [first_entry]
+
+def test_string_and_int(order, first_entry):
+ order.append(2)
+ assert order == [first_entry, 2]
+
+In this example, the append_first fixture is an autouse fixture. Because it
+happens automatically, both tests are affected by it, even though neither test
+requested it. That doesn’t mean they can’t be requested though; just
+that it isn’t necessary.
+
+## Scope: sharing fixtures across classes, modules, packages or session¶
+
+Fixtures requiring network access depend on connectivity and are
+usually time-expensive to create. Extending the previous example, we
+can add a scope="module" parameter to the
+@pytest.fixture invocation
+to cause a smtp_connection fixture function, responsible to create a connection to a preexisting SMTP server, to only be invoked
+once per test module (the default is to invoke once per test function).
+Multiple test functions in a test module will thus
+each receive the same smtp_connection fixture instance, thus saving time.
+Possible values for scope are: function, class, module, package or session.
+
+The next example puts the fixture function into a separate conftest.py file
+so that tests from multiple test modules in the directory can
+access the fixture function:
+
+# content of conftest.py
+import smtplib
+
+import pytest
+
+@pytest.fixture(scope="module")
+def smtp_connection():
+ return smtplib.SMTP("smtp.gmail.com", 587, timeout=5)
+
+# content of test_module.py
+
+def test_ehlo(smtp_connection):
+ response, msg = smtp_connection.ehlo()
+ assert response == 250
+ assert b"smtp.gmail.com" in msg
+ assert 0 # for demo purposes
+
+def test_noop(smtp_connection):
+ response, msg = smtp_connection.noop()
+ assert response == 250
+ assert 0 # for demo purposes
+
+Here, the test_ehlo needs the smtp_connection fixture value. pytest
+will discover and call the @pytest.fixture
+marked smtp_connection fixture function. Running the test looks like this:
+
+$ pytest test_module.py
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 2 items
+
+test_module.py FF [100%]
+
+================================= FAILURES =================================
+________________________________ test_ehlo _________________________________
+
+smtp_connection = <smtplib.SMTP object at 0xdeadbeef0001>
+
+ def test_ehlo(smtp_connection):
+ response, msg = smtp_connection.ehlo()
+ assert response == 250
+ assert b"smtp.gmail.com" in msg
+> assert 0 # for demo purposes
+ ^^^^^^^^
+E assert 0
+
+test_module.py:7: AssertionError
+________________________________ test_noop _________________________________
+
+smtp_connection = <smtplib.SMTP object at 0xdeadbeef0001>
+
+ def test_noop(smtp_connection):
+ response, msg = smtp_connection.noop()
+ assert response == 250
+> assert 0 # for demo purposes
+ ^^^^^^^^
+E assert 0
+
+test_module.py:13: AssertionError
+========================= short test summary info ==========================
+FAILED test_module.py::test_ehlo - assert 0
+FAILED test_module.py::test_noop - assert 0
+============================ 2 failed in 0.12s =============================
+
+You see the two assert 0 failing and more importantly you can also see
+that the exact same smtp_connection object was passed into the
+two test functions because pytest shows the incoming argument values in the
+traceback. As a result, the two test functions using smtp_connection run
+as quick as a single one because they reuse the same instance.
+
+If you decide that you rather want to have a session-scoped smtp_connection
+instance, you can simply declare it:
+
+@pytest.fixture(scope="session")
+def smtp_connection():
+ # the returned fixture value will be shared for
+ # all tests requesting it
+ ...
+
+### Fixture scopes¶
+
+Fixtures are created when first requested by a test, and are destroyed based on their scope:
+
+function: the default scope, the fixture is destroyed at the end of the test.
+
+class: the fixture is destroyed during teardown of the last test in the class.
+
+module: the fixture is destroyed during teardown of the last test in the module.
+
+package: the fixture is destroyed during teardown of the last test in the package where the fixture is defined, including sub-packages and sub-directories within it.
+
+session: the fixture is destroyed at the end of the test session.
+
+Note
+
+Pytest only caches one instance of a fixture at a time, which
+means that when using a parametrized fixture, pytest may invoke a fixture more than once in
+the given scope.
+
+### Dynamic scope¶
+
+Added in version 5.2.
+
+In some cases, you might want to change the scope of the fixture without changing the code.
+To do that, pass a callable to scope. The callable must return a string with a valid scope
+and will be executed only once - during the fixture definition. It will be called with two
+keyword arguments - fixture_name as a string and config with a configuration object.
+
+This can be especially useful when dealing with fixtures that need time for setup, like spawning
+a docker container. You can use the command-line argument to control the scope of the spawned
+containers for different environments. See the example below.
+
+def determine_scope(fixture_name, config):
+ if config.getoption("--keep-containers", None):
+ return "session"
+ return "function"
+
+@pytest.fixture(scope=determine_scope)
+def docker_container():
+ yield spawn_container()
+
+## Teardown/Cleanup (AKA Fixture finalization)¶
+
+When we run our tests, we’ll want to make sure they clean up after themselves so
+they don’t mess with any other tests (and also so that we don’t leave behind a
+mountain of test data to bloat the system). Fixtures in pytest offer a very
+useful teardown system, which allows us to define the specific steps necessary
+for each fixture to clean up after itself.
+
+This system can be leveraged in two ways.
+
+### 1. yield fixtures (recommended)¶
+
+“Yield” fixtures yield instead of return. With these
+fixtures, we can run some code and pass an object back to the requesting
+fixture/test, just like with the other fixtures. The only differences are:
+
+return is swapped out for yield.
+
+Any teardown code for that fixture is placed after the yield.
+
+Once pytest figures out a linear order for the fixtures, it will run each one up
+until it returns or yields, and then move on to the next fixture in the list to
+do the same thing.
+
+Once the test is finished, pytest will go back down the list of fixtures, but in
+the reverse order, taking each one that yielded, and running the code inside
+it that was after the yield statement.
+
+As a simple example, consider this basic email module:
+
+# content of emaillib.py
+class MailAdminClient:
+ def create_user(self):
+ return MailUser()
+
+ def delete_user(self, user):
+ # do some cleanup
+ pass
+
+class MailUser:
+ def __init__(self):
+ self.inbox = []
+
+ def send_email(self, email, other):
+ other.inbox.append(email)
+
+ def clear_mailbox(self):
+ self.inbox.clear()
+
+class Email:
+ def __init__(self, subject, body):
+ self.subject = subject
+ self.body = body
+
+Let’s say we want to test sending email from one user to another. We’ll have to
+first make each user, then send the email from one user to the other, and
+finally assert that the other user received that message in their inbox. If we
+want to clean up after the test runs, we’ll likely have to make sure the other
+user’s mailbox is emptied before deleting that user, otherwise the system may
+complain.
+
+Here’s what that might look like:
+
+# content of test_emaillib.py
+from emaillib import Email, MailAdminClient
+
+import pytest
+
+@pytest.fixture
+def mail_admin():
+ return MailAdminClient()
+
+@pytest.fixture
+def sending_user(mail_admin):
+ user = mail_admin.create_user()
+ yield user
+ mail_admin.delete_user(user)
+
+@pytest.fixture
+def receiving_user(mail_admin):
+ user = mail_admin.create_user()
+ yield user
+ user.clear_mailbox()
+ mail_admin.delete_user(user)
+
+def test_email_received(sending_user, receiving_user):
+ email = Email(subject="Hey!", body="How's it going?")
+ sending_user.send_email(email, receiving_user)
+ assert email in receiving_user.inbox
+
+Because receiving_user is the last fixture to run during setup, it’s the first to run
+during teardown.
+
+There is a risk that even having the order right on the teardown side of things
+doesn’t guarantee a safe cleanup. That’s covered in a bit more detail in
+Safe teardowns.
+
+$ pytest -q test_emaillib.py
+. [100%]
+1 passed in 0.12s
+
+Handling errors for yield fixture¶
+
+If a yield fixture raises an exception before yielding, pytest won’t try to run
+the teardown code after that yield fixture’s yield statement. But, for every
+fixture that has already run successfully for that test, pytest will still
+attempt to tear them down as it normally would.
+
+### 2. Adding finalizers directly¶
+
+While yield fixtures are considered to be the cleaner and more straightforward
+option, there is another choice, and that is to add “finalizer” functions
+directly to the test’s request-context object. It brings a similar result as
+yield fixtures, but requires a bit more verbosity.
+
+In order to use this approach, we have to request the request-context object
+(just like we would request another fixture) in the fixture we need to add
+teardown code for, and then pass a callable, containing that teardown code, to
+its addfinalizer method.
+
+We have to be careful though, because pytest will run that finalizer once it’s
+been added, even if that fixture raises an exception after adding the finalizer.
+So to make sure we don’t run the finalizer code when we wouldn’t need to, we
+would only add the finalizer once the fixture would have done something that
+we’d need to teardown.
+
+Here’s how the previous example would look using the addfinalizer method:
+
+# content of test_emaillib.py
+from emaillib import Email, MailAdminClient
+
+import pytest
+
+@pytest.fixture
+def mail_admin():
+ return MailAdminClient()
+
+@pytest.fixture
+def sending_user(mail_admin):
+ user = mail_admin.create_user()
+ yield user
+ mail_admin.delete_user(user)
+
+@pytest.fixture
+def receiving_user(mail_admin, request):
+ user = mail_admin.create_user()
+
+ def delete_user():
+ mail_admin.delete_user(user)
+
+ request.addfinalizer(delete_user)
+ return user
+
+@pytest.fixture
+def email(sending_user, receiving_user, request):
+ _email = Email(subject="Hey!", body="How's it going?")
+ sending_user.send_email(_email, receiving_user)
+
+ def empty_mailbox():
+ receiving_user.clear_mailbox()
+
+ request.addfinalizer(empty_mailbox)
+ return _email
+
+def test_email_received(receiving_user, email):
+ assert email in receiving_user.inbox
+
+It’s a bit longer than yield fixtures and a bit more complex, but it
+does offer some nuances for when you’re in a pinch.
+
+$ pytest -q test_emaillib.py
+. [100%]
+1 passed in 0.12s
+
+Note on finalizer order¶
+
+Finalizers are executed in a first-in-last-out order.
+For yield fixtures, the first teardown code to run is from the right-most fixture, i.e. the last test parameter.
+
+# content of test_finalizers.py
+import pytest
+
+def test_bar(fix_w_yield1, fix_w_yield2):
+ print("test_bar")
+
+@pytest.fixture
+def fix_w_yield1():
+ yield
+ print("after_yield_1")
+
+@pytest.fixture
+def fix_w_yield2():
+ yield
+ print("after_yield_2")
+
+$ pytest -s test_finalizers.py
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 1 item
+
+test_finalizers.py test_bar
+.after_yield_2
+after_yield_1
+
+============================ 1 passed in 0.12s =============================
+
+For finalizers, the first fixture to run is last call to request.addfinalizer.
+
+# content of test_finalizers.py
+from functools import partial
+import pytest
+
+@pytest.fixture
+def fix_w_finalizers(request):
+ request.addfinalizer(partial(print, "finalizer_2"))
+ request.addfinalizer(partial(print, "finalizer_1"))
+
+def test_bar(fix_w_finalizers):
+ print("test_bar")
+
+$ pytest -s test_finalizers.py
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 1 item
+
+test_finalizers.py test_bar
+.finalizer_1
+finalizer_2
+
+============================ 1 passed in 0.12s =============================
+
+This is so because yield fixtures use addfinalizer behind the scenes: when the fixture executes, addfinalizer registers a function that resumes the generator, which in turn calls the teardown code.
+
+## Safe teardowns¶
+
+The fixture system of pytest is very powerful, but it’s still being run by a
+computer, so it isn’t able to figure out how to safely teardown everything we
+throw at it. If we aren’t careful, an error in the wrong spot might leave stuff
+from our tests behind, and that can cause further issues pretty quickly.
+
+For example, consider the following tests (based off of the mail example from
+above):
+
+# content of test_emaillib.py
+from emaillib import Email, MailAdminClient
+
+import pytest
+
+@pytest.fixture
+def setup():
+ mail_admin = MailAdminClient()
+ sending_user = mail_admin.create_user()
+ receiving_user = mail_admin.create_user()
+ email = Email(subject="Hey!", body="How's it going?")
+ sending_user.send_email(email, receiving_user)
+ yield receiving_user, email
+ receiving_user.clear_mailbox()
+ mail_admin.delete_user(sending_user)
+ mail_admin.delete_user(receiving_user)
+
+def test_email_received(setup):
+ receiving_user, email = setup
+ assert email in receiving_user.inbox
+
+This version is a lot more compact, but it’s also harder to read, doesn’t have a
+very descriptive fixture name, and none of the fixtures can be reused easily.
+
+There’s also a more serious issue, which is that if any of those steps in the
+setup raise an exception, none of the teardown code will run.
+
+One option might be to go with the addfinalizer method instead of yield
+fixtures, but that might get pretty complex and difficult to maintain (and it
+wouldn’t be compact anymore).
+
+$ pytest -q test_emaillib.py
+. [100%]
+1 passed in 0.12s
+
+### Safe fixture structure¶
+
+The safest and simplest fixture structure requires limiting fixtures to only
+making one state-changing action each, and then bundling them together with
+their teardown code, as the email examples above showed.
+
+The chance that a state-changing operation can fail but still modify state is
+negligible, as most of these operations tend to be transaction-based (at least at the
+level of testing where state could be left behind). So if we make sure that any
+successful state-changing action gets torn down by moving it to a separate
+fixture function and separating it from other, potentially failing
+state-changing actions, then our tests will stand the best chance at leaving
+the test environment the way they found it.
+
+For an example, let’s say we have a website with a login page, and we have
+access to an admin API where we can generate users. For our test, we want to:
+
+Create a user through that admin API
+
+Launch a browser using Selenium
+
+Go to the login page of our site
+
+Log in as the user we created
+
+Assert that their name is in the header of the landing page
+
+We wouldn’t want to leave that user in the system, nor would we want to leave
+that browser session running, so we’ll want to make sure the fixtures that
+create those things clean up after themselves.
+
+Here’s what that might look like:
+
+Note
+
+For this example, certain fixtures (i.e. base_url and
+admin_credentials) are implied to exist elsewhere. So for now, let’s
+assume they exist, and we’re just not looking at them.
+
+from uuid import uuid4
+from urllib.parse import urljoin
+
+from selenium.webdriver import Chrome
+import pytest
+
+from src.utils.pages import LoginPage, LandingPage
+from src.utils import AdminApiClient
+from src.utils.data_types import User
+
+@pytest.fixture
+def admin_client(base_url, admin_credentials):
+ return AdminApiClient(base_url, **admin_credentials)
+
+@pytest.fixture
+def user(admin_client):
+ _user = User(name="Susan", username=f"testuser-{uuid4()}", password="P4$$word")
+ admin_client.create_user(_user)
+ yield _user
+ admin_client.delete_user(_user)
+
+@pytest.fixture
+def driver():
+ _driver = Chrome()
+ yield _driver
+ _driver.quit()
+
+@pytest.fixture
+def login(driver, base_url, user):
+ driver.get(urljoin(base_url, "/login"))
+ page = LoginPage(driver)
+ page.login(user)
+
+@pytest.fixture
+def landing_page(driver, login):
+ return LandingPage(driver)
+
+def test_name_on_landing_page_after_login(landing_page, user):
+ assert landing_page.header == f"Welcome, {user.name}!"
+
+The way the dependencies are laid out means it’s unclear if the user
+fixture would execute before the driver fixture. But that’s ok, because
+those are atomic operations, and so it doesn’t matter which one runs first
+because the sequence of events for the test is still linearizable. But what does matter is
+that, no matter which one runs first, if the one raises an exception while the
+other would not have, neither will have left anything behind. If driver
+executes before user, and user raises an exception, the driver will
+still quit, and the user was never made. And if driver was the one to raise
+the exception, then the driver would never have been started and the user would
+never have been made.
+
+## Running multiple assert statements safely¶
+
+Sometimes you may want to run multiple asserts after doing all that setup, which
+makes sense as, in more complex systems, a single action can kick off multiple
+behaviors. pytest has a convenient way of handling this and it combines a bunch
+of what we’ve gone over so far.
+
+All that’s needed is stepping up to a larger scope, then having the act
+step defined as an autouse fixture, and finally, making sure all the fixtures
+are targeting that higher level scope.
+
+Let’s pull an example from above, and tweak it a
+bit. Let’s say that in addition to checking for a welcome message in the header,
+we also want to check for a sign out button, and a link to the user’s profile.
+
+Let’s take a look at how we can structure that so we can run multiple asserts
+without having to repeat all those steps again.
+
+Note
+
+For this example, certain fixtures (i.e. base_url and
+admin_credentials) are implied to exist elsewhere. So for now, let’s
+assume they exist, and we’re just not looking at them.
+
+# contents of tests/end_to_end/test_login.py
+from uuid import uuid4
+from urllib.parse import urljoin
+
+from selenium.webdriver import Chrome
+import pytest
+
+from src.utils.pages import LoginPage, LandingPage
+from src.utils import AdminApiClient
+from src.utils.data_types import User
+
+@pytest.fixture(scope="class")
+def admin_client(base_url, admin_credentials):
+ return AdminApiClient(base_url, **admin_credentials)
+
+@pytest.fixture(scope="class")
+def user(admin_client):
+ _user = User(name="Susan", username=f"testuser-{uuid4()}", password="P4$$word")
+ admin_client.create_user(_user)
+ yield _user
+ admin_client.delete_user(_user)
+
+@pytest.fixture(scope="class")
+def driver():
+ _driver = Chrome()
+ yield _driver
+ _driver.quit()
+
+@pytest.fixture(scope="class")
+def landing_page(driver, login):
+ return LandingPage(driver)
+
+class TestLandingPageSuccess:
+ @pytest.fixture(scope="class", autouse=True)
+ @classmethod
+ def login(cls, driver, base_url, user):
+ driver.get(urljoin(base_url, "/login"))
+ page = LoginPage(driver)
+ page.login(user)
+
+ def test_name_in_header(self, landing_page, user):
+ assert landing_page.header == f"Welcome, {user.name}!"
+
+ def test_sign_out_button(self, landing_page):
+ assert landing_page.sign_out_button.is_displayed()
+
+ def test_profile_link(self, landing_page, user):
+ profile_href = urljoin(base_url, f"/profile?id={user.profile_id}")
+ assert landing_page.profile_link.get_attribute("href") == profile_href
+
+Notice that the methods are only referencing self in the signature as a
+formality. No state is tied to the actual test class as it might be in the
+unittest.TestCase framework. Everything is managed by the pytest fixture
+system.
+
+Each method only has to request the fixtures that it actually needs without
+worrying about order. This is because the act fixture is an autouse fixture,
+and it made sure all the other fixtures executed before it. There’s no more
+changes of state that need to take place, so the tests are free to make as many
+non-state-changing queries as they want without risking stepping on the toes of
+the other tests.
+
+The login fixture is defined inside the class as well, because not every one
+of the other tests in the module will be expecting a successful login, and the act may need to
+be handled a little differently for another test class. For example, if we
+wanted to write another test scenario around submitting bad credentials, we
+could handle it by adding something like this to the test file:
+
+class TestLandingPageBadCredentials:
+ @pytest.fixture(scope="class")
+ @classmethod
+ def faux_user(cls, user):
+ _user = deepcopy(user)
+ _user.password = "badpass"
+ return _user
+
+ def test_raises_bad_credentials_exception(self, login_page, faux_user):
+ with pytest.raises(BadCredentialsException):
+ login_page.login(faux_user)
+
+## Fixtures can introspect the requesting test context¶
+
+Fixture functions can accept the request object
+to introspect the “requesting” test function, class or module context.
+Further extending the previous smtp_connection fixture example, let’s
+read an optional server URL from the test module which uses our fixture:
+
+# content of conftest.py
+import smtplib
+
+import pytest
+
+@pytest.fixture(scope="module")
+def smtp_connection(request):
+ server = getattr(request.module, "smtpserver", "smtp.gmail.com")
+ smtp_connection = smtplib.SMTP(server, 587, timeout=5)
+ yield smtp_connection
+ print(f"finalizing {smtp_connection} ({server})")
+ smtp_connection.close()
+
+We use the request.module attribute to optionally obtain an
+smtpserver attribute from the test module. If we just execute
+again, nothing much has changed:
+
+$ pytest -s -q --tb=no test_module.py
+FFfinalizing <smtplib.SMTP object at 0xdeadbeef0002> (smtp.gmail.com)
+
+========================= short test summary info ==========================
+FAILED test_module.py::test_ehlo - assert 0
+FAILED test_module.py::test_noop - assert 0
+2 failed in 0.12s
+
+Let’s quickly create another test module that actually sets the
+server URL in its module namespace:
+
+# content of test_anothersmtp.py
+
+smtpserver = "mail.python.org" # will be read by smtp fixture
+
+def test_showhelo(smtp_connection):
+ assert 0, smtp_connection.helo()
+
+Running it:
+
+$ pytest -qq --tb=short test_anothersmtp.py
+F [100%]
+================================= FAILURES =================================
+______________________________ test_showhelo _______________________________
+test_anothersmtp.py:6: in test_showhelo
+ assert 0, smtp_connection.helo()
+E AssertionError: (250, b'mail.python.org')
+E assert 0
+------------------------- Captured stdout teardown -------------------------
+finalizing <smtplib.SMTP object at 0xdeadbeef0003> (mail.python.org)
+========================= short test summary info ==========================
+FAILED test_anothersmtp.py::test_showhelo - AssertionError: (250, b'mail....
+
+voila! The smtp_connection fixture function picked up our mail server name
+from the module namespace.
+
+## Using markers to pass data to fixtures¶
+
+Using the request object, a fixture can also access
+markers which are applied to a test function. This can be useful to pass data
+into a fixture from a test:
+
+import pytest
+
+@pytest.fixture
+def fixt(request):
+ marker = request.node.get_closest_marker("fixt_data")
+ if marker is None:
+ # Handle missing marker in some way...
+ data = None
+ else:
+ data = marker.args[0]
+
+ # Do something with the data
+ return data
+
+@pytest.mark.fixt_data(42)
+def test_fixt(fixt):
+ assert fixt == 42
+
+## Factories as fixtures¶
+
+The “factory as fixture” pattern can help in situations where the result
+of a fixture is needed multiple times in a single test. Instead of returning
+data directly, the fixture instead returns a function which generates the data.
+This function can then be called multiple times in the test.
+
+Factories can have parameters as needed:
+
+@pytest.fixture
+def make_customer_record():
+ def _make_customer_record(name):
+ return {"name": name, "orders": []}
+
+ return _make_customer_record
+
+def test_customer_records(make_customer_record):
+ customer_1 = make_customer_record("Lisa")
+ customer_2 = make_customer_record("Mike")
+ customer_3 = make_customer_record("Meredith")
+
+If the data created by the factory requires managing, the fixture can take care of that:
+
+@pytest.fixture
+def make_customer_record():
+ created_records = []
+
+ def _make_customer_record(name):
+ record = models.Customer(name=name, orders=[])
+ created_records.append(record)
+ return record
+
+ yield _make_customer_record
+
+ for record in created_records:
+ record.destroy()
+
+def test_customer_records(make_customer_record):
+ customer_1 = make_customer_record("Lisa")
+ customer_2 = make_customer_record("Mike")
+ customer_3 = make_customer_record("Meredith")
+
+## Parametrizing fixtures¶
+
+Fixture functions can be parametrized in which case they will be called
+multiple times, each time executing the set of dependent tests, i.e. the
+tests that depend on this fixture. Test functions usually do not need
+to be aware of their re-running. Fixture parametrization helps to
+write exhaustive functional tests for components which themselves can be
+configured in multiple ways.
+
+Extending the previous example, we can flag the fixture to create two
+smtp_connection fixture instances which will cause all tests using the fixture
+to run twice. The fixture function gets access to each parameter
+through the special request object:
+
+# content of conftest.py
+import smtplib
+
+import pytest
+
+@pytest.fixture(scope="module", params=["smtp.gmail.com", "mail.python.org"])
+def smtp_connection(request):
+ smtp_connection = smtplib.SMTP(request.param, 587, timeout=5)
+ yield smtp_connection
+ print(f"finalizing {smtp_connection}")
+ smtp_connection.close()
+
+The main change is the declaration of params with
+@pytest.fixture, a list of values
+for each of which the fixture function will execute and can access
+a value via request.param. No test function code needs to change.
+So let’s just do another run:
+
+$ pytest -q test_module.py
+FFFF [100%]
+================================= FAILURES =================================
+________________________ test_ehlo[smtp.gmail.com] _________________________
+
+smtp_connection = <smtplib.SMTP object at 0xdeadbeef0004>
+
+ def test_ehlo(smtp_connection):
+ response, msg = smtp_connection.ehlo()
+ assert response == 250
+ assert b"smtp.gmail.com" in msg
+> assert 0 # for demo purposes
+ ^^^^^^^^
+E assert 0
+
+test_module.py:7: AssertionError
+________________________ test_noop[smtp.gmail.com] _________________________
+
+smtp_connection = <smtplib.SMTP object at 0xdeadbeef0004>
+
+ def test_noop(smtp_connection):
+ response, msg = smtp_connection.noop()
+ assert response == 250
+> assert 0 # for demo purposes
+ ^^^^^^^^
+E assert 0
+
+test_module.py:13: AssertionError
+________________________ test_ehlo[mail.python.org] ________________________
+
+smtp_connection = <smtplib.SMTP object at 0xdeadbeef0005>
+
+ def test_ehlo(smtp_connection):
+ response, msg = smtp_connection.ehlo()
+ assert response == 250
+> assert b"smtp.gmail.com" in msg
+E AssertionError: assert b'smtp.gmail.com' in b'mail.python.org\nPIPELINING\nSIZE 51200000\nETRN\nSTARTTLS\nAUTH DIGEST-MD5 NTLM CRAM-MD5\nENHANCEDSTATUSCODES\n8BITMIME\nDSN\nSMTPUTF8\nCHUNKING'
+
+test_module.py:6: AssertionError
+-------------------------- Captured stdout setup ---------------------------
+finalizing <smtplib.SMTP object at 0xdeadbeef0004>
+________________________ test_noop[mail.python.org] ________________________
+
+smtp_connection = <smtplib.SMTP object at 0xdeadbeef0005>
+
+ def test_noop(smtp_connection):
+ response, msg = smtp_connection.noop()
+ assert response == 250
+> assert 0 # for demo purposes
+ ^^^^^^^^
+E assert 0
+
+test_module.py:13: AssertionError
+------------------------- Captured stdout teardown -------------------------
+finalizing <smtplib.SMTP object at 0xdeadbeef0005>
+========================= short test summary info ==========================
+FAILED test_module.py::test_ehlo[smtp.gmail.com] - assert 0
+FAILED test_module.py::test_noop[smtp.gmail.com] - assert 0
+FAILED test_module.py::test_ehlo[mail.python.org] - AssertionError: asser...
+FAILED test_module.py::test_noop[mail.python.org] - assert 0
+4 failed in 0.12s
+
+We see that our two test functions each ran twice, against the different
+smtp_connection instances. Note also, that with the mail.python.org
+connection the second test fails in test_ehlo because a
+different server string is expected than what arrived.
+
+pytest will build a string that is the test ID for each fixture value
+in a parametrized fixture, e.g. test_ehlo[smtp.gmail.com] and
+test_ehlo[mail.python.org] in the above examples. These IDs can
+be used with -k to select specific cases to run, and they will
+also identify the specific case when one is failing. Running pytest
+with --collect-only will show the generated IDs.
+
+Numbers, strings, booleans and None will have their usual string
+representation used in the test ID. For other objects, pytest will
+make a string based on the argument name. It is possible to customise
+the string used in a test ID for a certain fixture value by using the
+ids keyword argument:
+
+# content of test_ids.py
+import pytest
+
+@pytest.fixture(params=[0, 1], ids=["spam", "ham"])
+def a(request):
+ return request.param
+
+def test_a(a):
+ pass
+
+def idfn(fixture_value):
+ if fixture_value == 0:
+ return "eggs"
+ else:
+ return None
+
+@pytest.fixture(params=[0, 1], ids=idfn)
+def b(request):
+ return request.param
+
+def test_b(b):
+ pass
+
+The above shows how ids can be either a list of strings to use or
+a function which will be called with the fixture value and then
+has to return a string to use. In the latter case if the function
+returns None then pytest’s auto-generated ID will be used.
+
+Running the above tests results in the following test IDs being used:
+
+$ pytest --collect-only
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 12 items
+
+<Dir fixtures.rst-237>
+ <Module test_anothersmtp.py>
+ <Function test_showhelo[smtp.gmail.com]>
+ <Function test_showhelo[mail.python.org]>
+ <Module test_emaillib.py>
+ <Function test_email_received>
+ <Module test_finalizers.py>
+ <Function test_bar>
+ <Module test_ids.py>
+ <Function test_a[spam]>
+ <Function test_a[ham]>
+ <Function test_b[eggs]>
+ <Function test_b[1]>
+ <Module test_module.py>
+ <Function test_ehlo[smtp.gmail.com]>
+ <Function test_noop[smtp.gmail.com]>
+ <Function test_ehlo[mail.python.org]>
+ <Function test_noop[mail.python.org]>
+
+======================= 12 tests collected in 0.12s ========================
+
+## Using marks with parametrized fixtures¶
+
+pytest.param() can be used to apply marks in values sets of parametrized fixtures in the same way
+that they can be used with @pytest.mark.parametrize.
+
+Example:
+
+# content of test_fixture_marks.py
+import pytest
+
+@pytest.fixture(params=[0, 1, pytest.param(2, marks=pytest.mark.skip)])
+def data_set(request):
+ return request.param
+
+def test_data(data_set):
+ pass
+
+Running this test will skip the invocation of data_set with value 2:
+
+$ pytest test_fixture_marks.py -v
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y -- $PYTHON_PREFIX/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sweet/project
+collecting ... collected 3 items
+
+test_fixture_marks.py::test_data[0] PASSED [ 33%]
+test_fixture_marks.py::test_data[1] PASSED [ 66%]
+test_fixture_marks.py::test_data[2] SKIPPED (unconditional skip) [100%]
+
+======================= 2 passed, 1 skipped in 0.12s =======================
+
+## Modularity: using fixtures from a fixture function¶
+
+In addition to using fixtures in test functions, fixture functions
+can use other fixtures themselves. This contributes to a modular design
+of your fixtures and allows reuse of framework-specific fixtures across
+many projects. As a simple example, we can extend the previous example
+and instantiate an object app where we stick the already defined
+smtp_connection resource into it:
+
+# content of test_appsetup.py
+
+import pytest
+
+class App:
+ def __init__(self, smtp_connection):
+ self.smtp_connection = smtp_connection
+
+@pytest.fixture(scope="module")
+def app(smtp_connection):
+ return App(smtp_connection)
+
+def test_smtp_connection_exists(app):
+ assert app.smtp_connection
+
+Here we declare an app fixture which receives the previously defined
+smtp_connection fixture and instantiates an App object with it. Let’s run it:
+
+$ pytest -v test_appsetup.py
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y -- $PYTHON_PREFIX/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sweet/project
+collecting ... collected 2 items
+
+test_appsetup.py::test_smtp_connection_exists[smtp.gmail.com] PASSED [ 50%]
+test_appsetup.py::test_smtp_connection_exists[mail.python.org] PASSED [100%]
+
+============================ 2 passed in 0.12s =============================
+
+Due to the parametrization of smtp_connection, the test will run twice with two
+different App instances and respective smtp servers. There is no
+need for the app fixture to be aware of the smtp_connection
+parametrization because pytest will fully analyse the fixture dependency graph.
+
+Note that the app fixture has a scope of module and uses a
+module-scoped smtp_connection fixture. The example would still work if
+smtp_connection was cached on a session scope: it is fine for fixtures to use
+“broader” scoped fixtures but not the other way round:
+A session-scoped fixture could not use a module-scoped one in a
+meaningful way.
+
+## Automatic grouping of tests by fixture instances¶
+
+pytest minimizes the number of active fixtures during test runs.
+If you have a parametrized fixture, then all the tests using it will
+first execute with one instance and then finalizers are called
+before the next fixture instance is created. Among other things,
+this eases testing of applications which create and use global state.
+
+The following example uses two parametrized fixtures, one of which is
+scoped on a per-module basis, and all the functions perform print calls
+to show the setup/teardown flow:
+
+# content of test_module.py
+import pytest
+
+@pytest.fixture(scope="module", params=["mod1", "mod2"])
+def modarg(request):
+ param = request.param
+ print(" SETUP modarg", param)
+ yield param
+ print(" TEARDOWN modarg", param)
+
+@pytest.fixture(scope="function", params=[1, 2])
+def otherarg(request):
+ param = request.param
+ print(" SETUP otherarg", param)
+ yield param
+ print(" TEARDOWN otherarg", param)
+
+def test_0(otherarg):
+ print(" RUN test0 with otherarg", otherarg)
+
+def test_1(modarg):
+ print(" RUN test1 with modarg", modarg)
+
+def test_2(otherarg, modarg):
+ print(f" RUN test2 with otherarg {otherarg} and modarg {modarg}")
+
+Let’s run the tests in verbose mode and with looking at the print-output:
+
+$ pytest -v -s test_module.py
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y -- $PYTHON_PREFIX/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sweet/project
+collecting ... collected 8 items
+
+test_module.py::test_0[1] SETUP otherarg 1
+ RUN test0 with otherarg 1
+PASSED TEARDOWN otherarg 1
+
+test_module.py::test_0[2] SETUP otherarg 2
+ RUN test0 with otherarg 2
+PASSED TEARDOWN otherarg 2
+
+test_module.py::test_1[mod1] SETUP modarg mod1
+ RUN test1 with modarg mod1
+PASSED
+test_module.py::test_2[mod1-1] SETUP otherarg 1
+ RUN test2 with otherarg 1 and modarg mod1
+PASSED TEARDOWN otherarg 1
+
+test_module.py::test_2[mod1-2] SETUP otherarg 2
+ RUN test2 with otherarg 2 and modarg mod1
+PASSED TEARDOWN otherarg 2
+
+test_module.py::test_1[mod2] TEARDOWN modarg mod1
+ SETUP modarg mod2
+ RUN test1 with modarg mod2
+PASSED
+test_module.py::test_2[mod2-1] SETUP otherarg 1
+ RUN test2 with otherarg 1 and modarg mod2
+PASSED TEARDOWN otherarg 1
+
+test_module.py::test_2[mod2-2] SETUP otherarg 2
+ RUN test2 with otherarg 2 and modarg mod2
+PASSED TEARDOWN otherarg 2
+ TEARDOWN modarg mod2
+
+============================ 8 passed in 0.12s =============================
+
+You can see that the parametrized module-scoped modarg resource caused an
+ordering of test execution that led to the fewest possible “active” resources.
+The finalizer for the mod1 parametrized resource was executed before the
+mod2 resource was setup.
+
+In particular notice that test_0 is completely independent and finishes first.
+Then test_1 is executed with mod1, then test_2 with mod1, then test_1
+with mod2 and finally test_2 with mod2.
+
+The otherarg parametrized resource (having function scope) was set up before
+and torn down after every test that used it.
+
+## Use fixtures in classes and modules with usefixtures¶
+
+Sometimes test functions do not directly need access to a fixture object.
+For example, tests may require to operate with an empty directory as the
+current working directory but otherwise do not care for the concrete
+directory. Here is how you can use the standard tempfile
+and pytest fixtures to
+achieve it. We separate the creation of the fixture into a conftest.py
+file:
+
+# content of conftest.py
+
+import os
+import tempfile
+
+import pytest
+
+@pytest.fixture
+def cleandir():
+ with tempfile.TemporaryDirectory() as newpath:
+ old_cwd = os.getcwd()
+ os.chdir(newpath)
+ yield
+ os.chdir(old_cwd)
+
+and declare its use in a test module via a usefixtures marker:
+
+# content of test_setenv.py
+import os
+
+import pytest
+
+@pytest.mark.usefixtures("cleandir")
+class TestDirectoryInit:
+ def test_cwd_starts_empty(self):
+ assert os.listdir(os.getcwd()) == []
+ with open("myfile", "w", encoding="utf-8") as f:
+ f.write("hello")
+
+ def test_cwd_again_starts_empty(self):
+ assert os.listdir(os.getcwd()) == []
+
+Due to the usefixtures marker, the cleandir fixture
+will be required for the execution of each test method, just as if
+you specified a “cleandir” function argument to each of them. Let’s run it
+to verify our fixture is activated and the tests pass:
+
+$ pytest -q
+.. [100%]
+2 passed in 0.12s
+
+You can specify multiple fixtures like this:
+
+@pytest.mark.usefixtures("cleandir", "anotherfixture")
+def test(): ...
+
+and you may specify fixture usage at the test module level using pytestmark:
+
+pytestmark = pytest.mark.usefixtures("cleandir")
+
+It is also possible to put fixtures required by all tests in your project
+into a configuration file:
+
+# content of pytest.toml
+[pytest]
+usefixtures = ["cleandir"]
+
+Warning
+
+@pytest.mark.usefixtures cannot be used on fixture functions. For example,
+this is an error:
+
+@pytest.mark.usefixtures("my_other_fixture")
+@pytest.fixture
+def my_fixture_that_sadly_wont_use_my_other_fixture(): ...
+
+## Overriding fixtures on various levels¶
+
+In a relatively large test suite, you may want to override a fixture, to augment
+or change its behavior inside of certain test modules or directories.
+
+### Override a fixture on a directory (conftest) level¶
+
+Given the tests file structure is:
+
+tests/
+ conftest.py
+ # content of tests/conftest.py
+ import pytest
+
+ @pytest.fixture
+ def username():
+ return 'username'
+
+ test_something.py
+ # content of tests/test_something.py
+ def test_username(username):
+ assert username == 'username'
+
+ subdir/
+ conftest.py
+ # content of tests/subdir/conftest.py
+ import pytest
+
+ @pytest.fixture
+ def username(username):
+ return 'overridden-' + username
+
+ test_something_else.py
+ # content of tests/subdir/test_something_else.py
+ def test_username(username):
+ assert username == 'overridden-username'
+
+As you can see, a fixture with the same name can be overridden for a certain test directory level.
+Note that the base or super fixture can be accessed from the overriding
+fixture easily - used in the example above.
+
+### Override a fixture on a test module level¶
+
+Given the tests file structure is:
+
+tests/
+ conftest.py
+ # content of tests/conftest.py
+ import pytest
+
+ @pytest.fixture
+ def username():
+ return 'username'
+
+ test_something.py
+ # content of tests/test_something.py
+ import pytest
+
+ @pytest.fixture
+ def username(username):
+ return 'overridden-' + username
+
+ def test_username(username):
+ assert username == 'overridden-username'
+
+ test_something_else.py
+ # content of tests/test_something_else.py
+ import pytest
+
+ @pytest.fixture
+ def username(username):
+ return 'overridden-else-' + username
+
+ def test_username(username):
+ assert username == 'overridden-else-username'
+
+In the example above, a fixture with the same name can be overridden for a certain test module.
+
+### Override a fixture with direct test parametrization¶
+
+Given the tests file structure is:
+
+tests/
+ conftest.py
+ # content of tests/conftest.py
+ import pytest
+
+ @pytest.fixture
+ def username():
+ return 'username'
+
+ @pytest.fixture
+ def other_username(username):
+ return 'other-' + username
+
+ test_something.py
+ # content of tests/test_something.py
+ import pytest
+
+ @pytest.mark.parametrize('username', ['directly-overridden-username'])
+ def test_username(username):
+ assert username == 'directly-overridden-username'
+
+ @pytest.mark.parametrize('username', ['directly-overridden-username-other'])
+ def test_username_other(other_username):
+ assert other_username == 'other-directly-overridden-username-other'
+
+In the example above, a fixture value is overridden by the test parameter value. Note that the value of the fixture
+can be overridden this way even if the test doesn’t use it directly (doesn’t mention it in the function prototype).
+
+### Override a parametrized fixture with non-parametrized one and vice versa¶
+
+Given the tests file structure is:
+
+tests/
+ conftest.py
+ # content of tests/conftest.py
+ import pytest
+
+ @pytest.fixture(params=['one', 'two', 'three'])
+ def parametrized_username(request):
+ return request.param
+
+ @pytest.fixture
+ def non_parametrized_username(request):
+ return 'username'
+
+ test_something.py
+ # content of tests/test_something.py
+ import pytest
+
+ @pytest.fixture
+ def parametrized_username():
+ return 'overridden-username'
+
+ @pytest.fixture(params=['one', 'two', 'three'])
+ def non_parametrized_username(request):
+ return request.param
+
+ def test_username(parametrized_username):
+ assert parametrized_username == 'overridden-username'
+
+ def test_parametrized_username(non_parametrized_username):
+ assert non_parametrized_username in ['one', 'two', 'three']
+
+ test_something_else.py
+ # content of tests/test_something_else.py
+ def test_username(parametrized_username):
+ assert parametrized_username in ['one', 'two', 'three']
+
+ def test_username(non_parametrized_username):
+ assert non_parametrized_username == 'username'
+
+In the example above, a parametrized fixture is overridden with a non-parametrized version, and
+a non-parametrized fixture is overridden with a parametrized version for certain test module.
+The same applies for the test directory level obviously.
+
+## Using fixtures from other projects¶
+
+Usually projects that provide pytest support will use entry points,
+so just installing those projects into an environment will make those fixtures available for use.
+
+In case you want to use fixtures from a project that does not use entry points, you can
+define pytest_plugins in your top conftest.py file to register that module
+as a plugin.
+
+Suppose you have some fixtures in mylibrary.fixtures and you want to reuse them into your
+app/tests directory.
+
+All you need to do is to define pytest_plugins in app/tests/conftest.py
+pointing to that module.
+
+pytest_plugins = "mylibrary.fixtures"
+
+This effectively registers mylibrary.fixtures as a plugin, making all its fixtures and
+hooks available to tests in app/tests.
+
+Note
+
+Sometimes users will import fixtures from other projects for use, however this is not
+recommended: importing fixtures into a module will register them in pytest
+as defined in that module.
+
+This has minor consequences, such as appearing multiple times in pytest --help,
+but it is not recommended because this behavior might change/stop working
+in future versions.
+
+
+# 9 How to parametrize fixtures and test functions - pytest documentation
+URL: https://docs.pytest.org/en/stable/how-to/parametrize.html
+
+# How to parametrize fixtures and test functions¶
+
+pytest enables test parametrization at several levels:
+
+pytest.fixture() allows one to parametrize fixture
+functions.
+
+@pytest.mark.parametrize allows one to define multiple sets of
+arguments and fixtures at the test function or class.
+
+pytest_generate_tests allows one to define custom parametrization
+schemes or extensions.
+
+Note
+
+See How to use subtests for an alternative to parametrization.
+
+## @pytest.mark.parametrize: parametrizing test functions¶
+
+The builtin pytest.mark.parametrize decorator enables
+parametrization of arguments for a test function. Here is a typical example
+of a test function that implements checking that a certain input leads
+to an expected output:
+
+# content of test_expectation.py
+import pytest
+
+@pytest.mark.parametrize("test_input,expected", [("3+5", 8), ("2+4", 6), ("6*9", 42)])
+def test_eval(test_input, expected):
+ assert eval(test_input) == expected
+
+Here, the @parametrize decorator defines three different (test_input,expected)
+tuples so that the test_eval function will run three times using
+them in turn:
+
+$ pytest
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 3 items
+
+test_expectation.py ..F [100%]
+
+================================= FAILURES =================================
+____________________________ test_eval[6*9-42] _____________________________
+
+test_input = '6*9', expected = 42
+
+ @pytest.mark.parametrize("test_input,expected", [("3+5", 8), ("2+4", 6), ("6*9", 42)])
+ def test_eval(test_input, expected):
+> assert eval(test_input) == expected
+E AssertionError: assert 54 == 42
+E + where 54 = eval('6*9')
+
+test_expectation.py:6: AssertionError
+========================= short test summary info ==========================
+FAILED test_expectation.py::test_eval[6*9-42] - AssertionError: assert 54...
+======================= 1 failed, 2 passed in 0.12s ========================
+
+Note
+
+Parameter values are passed as-is to tests (no copy whatsoever).
+
+For example, if you pass a list or a dict as a parameter value, and
+the test case code mutates it, the mutations will be reflected in subsequent
+test case calls.
+
+Note
+
+pytest by default escapes any non-ascii characters used in unicode strings
+for the parametrization because it has several downsides.
+If however you would like to use unicode strings in parametrization
+and see them in the terminal as is (non-escaped), use this option
+in your configuration file:
+
+toml
+[pytest]
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true
+
+ini
+[pytest]
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true
+
+Keep in mind however that this might cause unwanted side effects and
+even bugs depending on the OS used and plugins currently installed,
+so use it at your own risk.
+
+As designed in this example, only one pair of input/output values fails
+the simple test function. And as usual with test function arguments,
+you can see the input and output values in the traceback.
+
+Note that you could also use the parametrize marker on a class or a module
+(see How to mark test functions with attributes) which would invoke several functions with the argument sets,
+for instance:
+
+import pytest
+
+@pytest.mark.parametrize("n,expected", [(1, 2), (3, 4)])
+class TestClass:
+ def test_simple_case(self, n, expected):
+ assert n + 1 == expected
+
+ def test_weird_simple_case(self, n, expected):
+ assert (n * 1) + 1 == expected
+
+To parametrize all tests in a module, you can assign to the pytestmark global variable:
+
+import pytest
+
+pytestmark = pytest.mark.parametrize("n,expected", [(1, 2), (3, 4)])
+
+class TestClass:
+ def test_simple_case(self, n, expected):
+ assert n + 1 == expected
+
+ def test_weird_simple_case(self, n, expected):
+ assert (n * 1) + 1 == expected
+
+It is also possible to mark individual test instances within parametrize,
+for example with the builtin mark.xfail:
+
+# content of test_expectation.py
+import pytest
+
+@pytest.mark.parametrize(
+ "test_input,expected",
+ [("3+5", 8), ("2+4", 6), pytest.param("6*9", 42, marks=pytest.mark.xfail)],
+)
+def test_eval(test_input, expected):
+ assert eval(test_input) == expected
+
+Let’s run this:
+
+$ pytest
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 3 items
+
+test_expectation.py ..x [100%]
+
+======================= 2 passed, 1 xfailed in 0.12s =======================
+
+The one parameter set which caused a failure previously now
+shows up as an “xfailed” (expected to fail) test.
+
+In case the values provided to parametrize result in an empty list - for
+example, if they’re dynamically generated by some function - the behaviour of
+pytest is defined by the empty_parameter_set_mark option.
+
+To get all combinations of multiple parametrized arguments you can stack
+parametrize decorators:
+
+import pytest
+
+@pytest.mark.parametrize("x", [0, 1])
+@pytest.mark.parametrize("y", [2, 3])
+def test_foo(x, y):
+ pass
+
+This will run the test with the arguments set to x=0/y=2, x=1/y=2,
+x=0/y=3, and x=1/y=3 exhausting parameters in the order of the decorators.
+
+## Basic pytest_generate_tests example¶
+
+Sometimes you may want to implement your own parametrization scheme
+or implement some dynamism for determining the parameters or scope
+of a fixture. For this, you can use the pytest_generate_tests hook
+which is called when collecting a test function. Through the passed in
+metafunc object you can inspect the requesting test context and, most
+importantly, you can call metafunc.parametrize() to cause
+parametrization.
+
+For example, let’s say we want to run a test taking string inputs which
+we want to set via a new pytest command line option. Let’s first write
+a simple test accepting a stringinput fixture function argument:
+
+# content of test_strings.py
+
+def test_valid_string(stringinput):
+ assert stringinput.isalpha()
+
+Now we add a conftest.py file containing the addition of a
+command line option and the parametrization of our test function:
+
+# content of conftest.py
+
+def pytest_addoption(parser):
+ parser.addoption(
+ "--stringinput",
+ action="append",
+ default=[],
+ help="list of stringinputs to pass to test functions",
+ )
+
+def pytest_generate_tests(metafunc):
+ if "stringinput" in metafunc.fixturenames:
+ metafunc.parametrize("stringinput", metafunc.config.getoption("stringinput"))
+
+Note
+
+The pytest_generate_tests hook can also be implemented directly in a test
+module or inside a test class; unlike other hooks, pytest will discover it there
+as well. Other hooks must live in a conftest.py or a plugin.
+See Writing hook functions.
+
+If we now pass two stringinput values, our test will run twice:
+
+$ pytest -q --stringinput="hello" --stringinput="world" test_strings.py
+.. [100%]
+2 passed in 0.12s
+
+Let’s also run with a stringinput that will lead to a failing test:
+
+$ pytest -q --stringinput="!" test_strings.py
+F [100%]
+================================= FAILURES =================================
+___________________________ test_valid_string[!] ___________________________
+
+stringinput = '!'
+
+ def test_valid_string(stringinput):
+> assert stringinput.isalpha()
+E AssertionError: assert False
+E + where False = <built-in method isalpha of str object at 0xdeadbeef0001>()
+E + where <built-in method isalpha of str object at 0xdeadbeef0001> = '!'.isalpha
+
+test_strings.py:4: AssertionError
+========================= short test summary info ==========================
+FAILED test_strings.py::test_valid_string[!] - AssertionError: assert False
+1 failed in 0.12s
+
+As expected our test function fails.
+
+If you don’t specify a stringinput it will be skipped because
+metafunc.parametrize() will be called with an empty parameter
+list:
+
+$ pytest -q -rs test_strings.py
+s [100%]
+========================= short test summary info ==========================
+SKIPPED [1] test_strings.py: got empty parameter set for (stringinput)
+1 skipped in 0.12s
+
+Note that when calling metafunc.parametrize multiple times with different parameter sets, all parameter names across
+those sets cannot be duplicated, otherwise an error will be raised.
+
+## More examples¶
+
+For further examples, you might want to look at more
+parametrization examples.
+
+
+# 10 How to write and report assertions in tests - pytest documentation
+URL: https://docs.pytest.org/en/stable/how-to/assert.html
+
+# How to write and report assertions in tests¶
+
+## Asserting with the assert statement¶
+
+pytest allows you to use the standard Python assert for verifying
+expectations and values in Python tests. For example, you can write the
+following:
+
+# content of test_assert1.py
+def f():
+ return 3
+
+def test_function():
+ assert f() == 4
+
+to assert that your function returns a certain value. If this assertion fails
+you will see the return value of the function call:
+
+$ pytest test_assert1.py
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 1 item
+
+test_assert1.py F [100%]
+
+================================= FAILURES =================================
+______________________________ test_function _______________________________
+
+ def test_function():
+> assert f() == 4
+E assert 3 == 4
+E + where 3 = f()
+
+test_assert1.py:6: AssertionError
+========================= short test summary info ==========================
+FAILED test_assert1.py::test_function - assert 3 == 4
+============================ 1 failed in 0.12s =============================
+
+pytest has support for showing the values of the most common subexpressions
+including calls, attributes, comparisons, and binary and unary
+operators. (See Demo of Python failure reports with pytest). This allows you to use the
+idiomatic python constructs without boilerplate code while not losing
+introspection information.
+
+If a message is specified with the assertion like this:
+
+assert a % 2 == 0, "value was odd, should be even"
+
+it is printed alongside the assertion introspection in the traceback.
+
+See Assertion introspection details for more information on assertion introspection.
+
+## Assertions about approximate equality¶
+
+When comparing floating point values (or arrays of floats), small rounding
+errors are common. Instead of using assert abs(a - b) < tol or
+numpy.isclose, you can use pytest.approx():
+
+import pytest
+import numpy as np
+
+def test_floats():
+ assert (0.1 + 0.2) == pytest.approx(0.3)
+
+def test_arrays():
+ a = np.array([1.0, 2.0, 3.0])
+ b = np.array([0.9999, 2.0001, 3.0])
+ assert a == pytest.approx(b)
+
+pytest.approx works with scalars, lists, dictionaries, and NumPy arrays.
+It also supports comparisons involving NaNs.
+
+See pytest.approx() for details.
+
+## Assertions about expected exceptions¶
+
+In order to write assertions about raised exceptions, you can use
+pytest.raises() as a context manager like this:
+
+import pytest
+
+def test_zero_division():
+ with pytest.raises(ZeroDivisionError):
+ 1 / 0
+
+and if you need to have access to the actual exception info you may use:
+
+def test_recursion_depth():
+ with pytest.raises(RuntimeError) as excinfo:
+
+ def f():
+ f()
+
+ f()
+ assert "maximum recursion" in str(excinfo.value)
+
+excinfo is an ExceptionInfo instance, which is a wrapper around
+the actual exception raised. The main attributes of interest are
+.type, .value and .traceback.
+
+Note that pytest.raises will match the exception type or any subclasses (like the standard except statement).
+If you want to check if a block of code is raising an exact exception type, you need to check that explicitly:
+
+def test_foo_not_implemented():
+ def foo():
+ raise NotImplementedError
+
+ with pytest.raises(RuntimeError) as excinfo:
+ foo()
+ assert excinfo.type is RuntimeError
+
+The pytest.raises() call will succeed, even though the function raises NotImplementedError, because
+NotImplementedError is a subclass of RuntimeError; however the following assert statement will
+catch the problem.
+
+### Matching exception messages¶
+
+You can pass a match keyword parameter to the context-manager to test
+that a regular expression matches on the string representation of an exception
+(similar to the TestCase.assertRaisesRegex method from unittest):
+
+import pytest
+
+def myfunc():
+ raise ValueError("Exception 123 raised")
+
+def test_match():
+ with pytest.raises(ValueError, match=r".* 123 .*"):
+ myfunc()
+
+Notes:
+
+The match parameter is matched with the re.search()
+function, so in the above example match='123' would have worked as well.
+
+The match parameter also matches against PEP-678 __notes__.
+
+### Assertions about expected exception groups¶
+
+When expecting a BaseExceptionGroup or ExceptionGroup you can use pytest.RaisesGroup:
+
+def test_exception_in_group():
+ with pytest.RaisesGroup(ValueError):
+ raise ExceptionGroup("group msg", [ValueError("value msg")])
+ with pytest.RaisesGroup(ValueError, TypeError):
+ raise ExceptionGroup("msg", [ValueError("foo"), TypeError("bar")])
+
+It accepts a match parameter, that checks against the group message, and a check parameter that takes an arbitrary callable which it passes the group to, and only succeeds if the callable returns True.
+
+def test_raisesgroup_match_and_check():
+ with pytest.RaisesGroup(BaseException, match="my group msg"):
+ raise BaseExceptionGroup("my group msg", [KeyboardInterrupt()])
+ with pytest.RaisesGroup(
+ Exception, check=lambda eg: isinstance(eg.__cause__, ValueError)
+ ):
+ raise ExceptionGroup("", [TypeError()]) from ValueError()
+
+It is strict about structure and unwrapped exceptions, unlike except*, so you might want to set the flatten_subgroups and/or allow_unwrapped parameters.
+
+def test_structure():
+ with pytest.RaisesGroup(pytest.RaisesGroup(ValueError)):
+ raise ExceptionGroup("", (ExceptionGroup("", (ValueError(),)),))
+ with pytest.RaisesGroup(ValueError, flatten_subgroups=True):
+ raise ExceptionGroup("1st group", [ExceptionGroup("2nd group", [ValueError()])])
+ with pytest.RaisesGroup(ValueError, allow_unwrapped=True):
+ raise ValueError
+
+To specify more details about the contained exception you can use pytest.RaisesExc
+
+def test_raises_exc():
+ with pytest.RaisesGroup(pytest.RaisesExc(ValueError, match="foo")):
+ raise ExceptionGroup("", (ValueError("foo")))
+
+They both supply a method pytest.RaisesGroup.matches() pytest.RaisesExc.matches() if you want to do matching outside of using it as a context manager. This can be helpful when checking .__context__ or .__cause__.
+
+def test_matches():
+ exc = ValueError()
+ exc_group = ExceptionGroup("", [exc])
+ if RaisesGroup(ValueError).matches(exc_group):
+ ...
+ # helpful error is available in `.fail_reason` if it fails to match
+ r = RaisesExc(ValueError)
+ assert r.matches(e), r.fail_reason
+
+Check the documentation on pytest.RaisesGroup and pytest.RaisesExc for more details and examples.
+
+### ExceptionInfo.group_contains()¶
+
+Warning
+
+This helper makes it easy to check for the presence of specific exceptions, but it is very bad for checking that the group does not contain any other exceptions. So this will pass:
+
+class EXTREMELYBADERROR(BaseException):
+ """This is a very bad error to miss"""
+
+def test_for_value_error():
+ with pytest.raises(ExceptionGroup) as excinfo:
+ excs = [ValueError()]
+ if very_unlucky():
+ excs.append(EXTREMELYBADERROR())
+ raise ExceptionGroup("", excs)
+ # This passes regardless of if there's other exceptions.
+ assert excinfo.group_contains(ValueError)
+ # You can't simply list all exceptions you *don't* want to get here.
+
+There is no good way of using excinfo.group_contains() to ensure you’re not getting any other exceptions than the one you expected.
+You should instead use pytest.RaisesGroup, see Assertions about expected exception groups.
+
+You can also use the excinfo.group_contains()
+method to test for exceptions returned as part of an ExceptionGroup:
+
+def test_exception_in_group():
+ with pytest.raises(ExceptionGroup) as excinfo:
+ raise ExceptionGroup(
+ "Group message",
+ [
+ RuntimeError("Exception 123 raised"),
+ ],
+ )
+ assert excinfo.group_contains(RuntimeError, match=r".* 123 .*")
+ assert not excinfo.group_contains(TypeError)
+
+The optional match keyword parameter works the same way as for
+pytest.raises().
+
+By default group_contains() will recursively search for a matching
+exception at any level of nested ExceptionGroup instances. You can
+specify a depth keyword parameter if you only want to match an
+exception at a specific level; exceptions contained directly in the top
+ExceptionGroup would match depth=1.
+
+def test_exception_in_group_at_given_depth():
+ with pytest.raises(ExceptionGroup) as excinfo:
+ raise ExceptionGroup(
+ "Group message",
+ [
+ RuntimeError(),
+ ExceptionGroup(
+ "Nested group",
+ [
+ TypeError(),
+ ],
+ ),
+ ],
+ )
+ assert excinfo.group_contains(RuntimeError, depth=1)
+ assert excinfo.group_contains(TypeError, depth=2)
+ assert not excinfo.group_contains(RuntimeError, depth=2)
+ assert not excinfo.group_contains(TypeError, depth=1)
+
+### Alternate pytest.raises form (legacy)¶
+
+There is an alternate form of pytest.raises() where you pass
+a function that will be executed, along with *args and **kwargs. pytest.raises()
+will then execute the function with those arguments and assert that the given exception is raised:
+
+def func(x):
+ if x <= 0:
+ raise ValueError("x needs to be larger than zero")
+
+pytest.raises(ValueError, func, x=-1)
+
+This form was the original pytest.raises() API, developed before the with statement was
+added to the Python language. Nowadays, this form is rarely used, with the context-manager form (using with)
+being considered more readable.
+
+### xfail mark and pytest.raises¶
+
+It is also possible to specify a raises argument to
+pytest.mark.xfail, which checks that the test is failing in a more
+specific way than just having any exception raised:
+
+def f():
+ raise IndexError()
+
+@pytest.mark.xfail(raises=IndexError)
+def test_f():
+ f()
+
+This will only “xfail” if the test fails by raising IndexError or subclasses.
+
+Using pytest.mark.xfail with the raises parameter is probably better for something
+like documenting unfixed bugs (where the test describes what “should” happen) or bugs in dependencies.
+
+Using pytest.raises() is likely to be better for cases where you are
+testing exceptions your own code is deliberately raising, which is the majority of cases.
+
+You can also use pytest.RaisesGroup:
+
+def f():
+ raise ExceptionGroup("", [IndexError()])
+
+@pytest.mark.xfail(raises=RaisesGroup(IndexError))
+def test_f():
+ f()
+
+## Assertions about expected warnings¶
+
+You can check that code raises a particular warning using
+pytest.warns.
+
+## Making use of context-sensitive comparisons¶
+
+pytest has rich support for providing context-sensitive information
+when it encounters comparisons. For example:
+
+# content of test_assert2.py
+def test_set_comparison():
+ set1 = set("1308")
+ set2 = set("8035")
+ assert set1 == set2
+
+if you run this module:
+
+$ pytest test_assert2.py
+=========================== test session starts ============================
+platform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y
+rootdir: /home/sweet/project
+collected 1 item
+
+test_assert2.py F [100%]
+
+================================= FAILURES =================================
+___________________________ test_set_comparison ____________________________
+
+ def test_set_comparison():
+ set1 = set("1308")
+ set2 = set("8035")
+> assert set1 == set2
+E AssertionError: assert {'0', '1', '3', '8'} == {'0', '3', '5', '8'}
+E
+E Extra items in the left set:
+E '1'
+E Extra items in the right set:
+E '5'
+E Use -v to get more diff
+
+test_assert2.py:4: AssertionError
+========================= short test summary info ==========================
+FAILED test_assert2.py::test_set_comparison - AssertionError: assert {'0'...
+============================ 1 failed in 0.12s =============================
+
+Special comparisons are done for a number of cases:
+
+comparing long strings: a context diff is shown
+
+comparing long sequences: first failing indices
+
+comparing dicts: different entries
+
+See the reporting demo for many more examples.
+
+## Defining your own explanation for failed assertions¶
+
+It is possible to add your own detailed explanations by implementing
+the pytest_assertrepr_compare hook.
+
+pytest_assertrepr_compare(config, op, left, right)[source]
+Return explanation for comparisons in failing assert expressions.
+
+Return None for no custom explanation, otherwise return a list
+of strings. The strings will be joined by newlines but any newlines
+in a string will be escaped. Note that all but the first line will
+be indented slightly, the intention is for the first line to be a summary.
+
+Note
+
+This hook is also called for passing assertions if the
+pytest_assertion_pass() hook is implemented.
+
+Parameters:
+
+config – The pytest config object.
+
+op – The operator, e.g. "==", "!=", "not in".
+
+left – The left operand.
+
+right – The right operand.
+
+### Use in conftest plugins¶
+
+Any conftest file can implement this hook. For a given item, only conftest
+files in the item’s directory and its parent directories are consulted.
+
+As an example consider adding the following hook in a conftest.py
+file which provides an alternative explanation for Foo objects:
+
+# content of conftest.py
+from test_foocompare import Foo
+
+def pytest_assertrepr_compare(op, left, right):
+ if isinstance(left, Foo) and isinstance(right, Foo) and op == "==":
+ return [
+ "Comparing Foo instances:",
+ f" vals: {left.val} != {right.val}",
+ ]
+
+now, given this test module:
+
+# content of test_foocompare.py
+class Foo:
+ def __init__(self, val):
+ self.val = val
+
+ def __eq__(self, other):
+ return self.val == other.val
+
+def test_compare():
+ f1 = Foo(1)
+ f2 = Foo(2)
+ assert f1 == f2
+
+you can run the test module and get the custom output defined in
+the conftest file:
+
+$ pytest -q test_foocompare.py
+F [100%]
+================================= FAILURES =================================
+_______________________________ test_compare _______________________________
+
+ def test_compare():
+ f1 = Foo(1)
+ f2 = Foo(2)
+> assert f1 == f2
+E assert Comparing Foo instances:
+E vals: 1 != 2
+
+test_foocompare.py:12: AssertionError
+========================= short test summary info ==========================
+FAILED test_foocompare.py::test_compare - assert Comparing Foo instances:
+1 failed in 0.12s
+
+## Returning non-None value in test functions¶
+
+A pytest.PytestReturnNotNoneWarning is emitted when a test function returns a value other than None.
+
+This helps prevent a common mistake made by beginners who assume that returning a bool (e.g., True or False) will determine whether a test passes or fails.
+
+Example:
+
+@pytest.mark.parametrize(
+ ["a", "b", "result"],
+ [
+ [1, 2, 5],
+ [2, 3, 8],
+ [5, 3, 18],
+ ],
+)
+def test_foo(a, b, result):
+ return foo(a, b) == result # Incorrect usage, do not do this.
+
+Since pytest ignores return values, it might be surprising that the test will never fail based on the returned value.
+
+The correct fix is to replace the return statement with an assert:
+
+@pytest.mark.parametrize(
+ ["a", "b", "result"],
+ [
+ [1, 2, 5],
+ [2, 3, 8],
+ [5, 3, 18],
+ ],
+)
+def test_foo(a, b, result):
+ assert foo(a, b) == result
+
+## Assertion introspection details¶
+
+Reporting details about a failing assertion is achieved by rewriting assert
+statements before they are run. Rewritten assert statements put introspection
+information into the assertion failure message. pytest only rewrites test
+modules directly discovered by its test collection process, so asserts in
+supporting modules which are not themselves test modules will not be rewritten.
+
+You can manually enable assertion rewriting for an imported module by calling
+register_assert_rewrite
+before you import it (a good place to do that is in your root conftest.py).
+
+For further information, Benjamin Peterson wrote up Behind the scenes of pytest’s new assertion rewriting.
+
+### Assertion rewriting caches files on disk¶
+
+pytest will write back the rewritten modules to disk for caching. You can disable
+this behavior (for example to avoid leaving stale .pyc files around in projects that
+move files around a lot) by adding this to the top of your conftest.py file:
+
+import sys
+
+sys.dont_write_bytecode = True
+
+Note that you still get the benefits of assertion introspection, the only change is that
+the .pyc files won’t be cached on disk.
+
+Additionally, rewriting will silently skip caching if it cannot write new .pyc files,
+e.g. in a read-only filesystem or a zipfile.
+
+### Disabling assert rewriting¶
+
+pytest rewrites test modules on import by using an import
+hook to write new pyc files. Most of the time this works transparently.
+However, if you are working with the import machinery yourself, the import hook may
+interfere.
+
+If this is the case you have two options:
+
+Disable rewriting for a specific module by adding the string
+PYTEST_DONT_REWRITE to its docstring.
+
+Disable rewriting for all modules by using --assert=plain.

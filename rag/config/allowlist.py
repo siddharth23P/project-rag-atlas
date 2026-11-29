@@ -98,6 +98,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "www.prometheus.io",
         "opentelemetry.io",
         "www.opentelemetry.io",
+        # Wave E Batch 6D — GitHub Actions + pytest docs
+        "docs.github.com",
+        "docs.pytest.org",
     }
 )
 
@@ -238,5 +241,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".opentelemetry.io"):
         return True
     if host.endswith(".python.org"):
+        return True
+    if host.endswith(".pytest.org"):
         return True
     return False
