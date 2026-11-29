@@ -49,6 +49,7 @@ data/raw/**
 !data/raw/arxiv_2212.08073.pdf
 !data/raw/arxiv_2310.16944.pdf
 !data/raw/arxiv_2212.10560.pdf
+!data/raw/arxiv_2203.02155.pdf
 !data/raw/url_pydantic-docs.txt
 !data/raw/url_langgraph.txt
 !data/raw/url_langchain-python-docs.txt
@@ -95,6 +96,7 @@ data/meta/**
 !data/meta/arxiv_2212.08073.json
 !data/meta/arxiv_2310.16944.json
 !data/meta/arxiv_2212.10560.json
+!data/meta/arxiv_2203.02155.json
 !data/meta/url_pydantic-docs.json
 !data/meta/url_langgraph.json
 !data/meta/url_langchain-python-docs.json
@@ -142,6 +144,7 @@ data/eval/**
 !data/eval/arxiv_2212.08073.json
 !data/eval/arxiv_2310.16944.json
 !data/eval/arxiv_2212.10560.json
+!data/eval/arxiv_2203.02155.json
 !data/eval/url_pydantic-docs.json
 !data/eval/url_langgraph.json
 !data/eval/url_langchain-python-docs.json
@@ -288,6 +291,9 @@ data/runs/**
 # Wave E Self-Instruct formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/self_instruct_agentic_formal/
 !data/runs/self_instruct_agentic_formal/**
+# Wave E InstructGPT formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/instructgpt_agentic_formal/
+!data/runs/instructgpt_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**
