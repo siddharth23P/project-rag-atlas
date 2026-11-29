@@ -1,0 +1,28 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:sre-book",
+  "title": "Google SRE Book (selected chapters)",
+  "authors": [
+    "Betsy Beyer",
+    "Chris Jones",
+    "Jennifer Petoff",
+    "Niall Richard Murphy",
+    "Google SRE"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://sre.google/sre-book/table-of-contents/",
+  "abstract": "Selected free chapters from Site Reliability Engineering (O'Reilly / Google): introduction, embracing risk, SLOs, eliminating toil, monitoring distributed systems, practical alerting, postmortem culture, managing incidents, and emergency response.",
+  "topics": [
+    "systems"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 9,
+  "pdf_sha256": "cbd15c04a8a8b68645c8b8943c77ecd44238e15a704243085d2c2fb5bd175939",
+  "ingested_at": "2026-11-29T02:42:36.490585Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

@@ -80,6 +80,7 @@ data/raw/**
 !data/raw/url_kubernetes-docs.txt
 !data/raw/url_postgresql-docs.txt
 !data/raw/url_grpc-docs.txt
+!data/raw/url_sre-book.txt
 !data/raw/arxiv_2303.18223.pdf
 data/meta/**
 !data/meta/.gitkeep
@@ -138,6 +139,7 @@ data/meta/**
 !data/meta/url_kubernetes-docs.json
 !data/meta/url_postgresql-docs.json
 !data/meta/url_grpc-docs.json
+!data/meta/url_sre-book.json
 !data/meta/arxiv_2303.18223.json
 data/eval/**
 !data/eval/.gitkeep
@@ -197,6 +199,7 @@ data/eval/**
 !data/eval/url_kubernetes-docs.json
 !data/eval/url_postgresql-docs.json
 !data/eval/url_grpc-docs.json
+!data/eval/url_sre-book.json
 !data/eval/arxiv_2303.18223.json
 !data/eval/locks/
 !data/eval/locks/**
@@ -381,6 +384,9 @@ data/runs/**
 # Wave E gRPC docs formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/grpc_agentic_formal/
 !data/runs/grpc_agentic_formal/**
+# Wave E SRE Book formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/sre_book_agentic_formal/
+!data/runs/sre_book_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

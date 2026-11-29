@@ -923,6 +923,7 @@ POSTGRESQL_DOCS = UrlSeedSpec(
     authors=("The PostgreSQL Global Development Group",),
 )
 
+<<<<<<< HEAD
 # Primary: https://grpc.io/docs/
 # Wave E Batch 6B — concept + core guides only; never expand via link crawl.
 GRPC_DOCS = UrlSeedSpec(
@@ -949,6 +950,35 @@ GRPC_DOCS = UrlSeedSpec(
         "error handling, authentication, cancellation, and keepalive."
     ),
     authors=("gRPC Authors", "CNCF"),
+=======
+
+# Primary: https://sre.google/sre-book/table-of-contents/
+# Wave E Batch 6B — bounded free OA chapters only; never crawl the whole TOC.
+SRE_BOOK = UrlSeedSpec(
+    slug="sre-book",
+    title="Google SRE Book (selected chapters)",
+    source_url="https://sre.google/sre-book/table-of-contents/",
+    seed_urls=(
+        "https://sre.google/sre-book/introduction/",
+        "https://sre.google/sre-book/embracing-risk/",
+        "https://sre.google/sre-book/service-level-objectives/",
+        "https://sre.google/sre-book/eliminating-toil/",
+        "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "https://sre.google/sre-book/practical-alerting/",
+        "https://sre.google/sre-book/postmortem-culture/",
+        "https://sre.google/sre-book/managing-incidents/",
+        "https://sre.google/sre-book/emergency-response/",
+    ),
+    topics=("systems",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Selected free chapters from Site Reliability Engineering (O'Reilly / Google): "
+        "introduction, embracing risk, SLOs, eliminating toil, monitoring distributed "
+        "systems, practical alerting, postmortem culture, managing incidents, and "
+        "emergency response."
+    ),
+    authors=("Betsy Beyer", "Chris Jones", "Jennifer Petoff", "Niall Richard Murphy", "Google SRE"),
+>>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
 )
 
 URL_SEEDS: dict[str, UrlSeedSpec] = {
@@ -968,5 +998,9 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     REDIS_DOCS.slug: REDIS_DOCS,
     KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
     POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
+<<<<<<< HEAD
     GRPC_DOCS.slug: GRPC_DOCS,
+=======
+    SRE_BOOK.slug: SRE_BOOK,
+>>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
 }

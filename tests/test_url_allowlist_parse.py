@@ -147,12 +147,21 @@ def test_postgresql_hosts_allowlisted() -> None:
 
 
 
+<<<<<<< HEAD
 def test_grpc_hosts_allowlisted() -> None:
     assert url_host_allowed("https://grpc.io/docs/")
     assert url_host_allowed("https://grpc.io/docs/what-is-grpc/core-concepts/")
     assert host_allowed("https://www.grpc.io/docs/guides/deadlines/")
     assert url_host_allowed("https://cdn.grpc.io/docs/")
     assert not url_host_allowed("https://evil.example/grpc/")
+=======
+def test_sre_google_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://sre.google/sre-book/introduction/")
+    assert url_host_allowed("https://www.sre.google/sre-book/service-level-objectives/")
+    assert host_allowed("https://sre.google/sre-book/eliminating-toil/")
+    assert url_host_allowed("https://cdn.sre.google/anything")
+    assert not url_host_allowed("https://evil.example/sre/")
+>>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -171,7 +180,38 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("redis-docs") == "url:redis-docs"
     assert doc_id_for_url_slug("kubernetes-docs") == "url:kubernetes-docs"
     assert doc_id_for_url_slug("postgresql-docs") == "url:postgresql-docs"
+<<<<<<< HEAD
     assert doc_id_for_url_slug("grpc-docs") == "url:grpc-docs"
+=======
+    assert doc_id_for_url_slug("sre-book") == "url:sre-book"
+
+
+
+def test_html_to_text_sre_book_content_id() -> None:
+    html = """
+    <html><body><main>
+      <div class="header"><h2 class="chapter-title">Chapter 1 - Introduction</h2></div>
+      <ol id="drop-down" class="dropdown-content">
+        <li><a href="/sre-book/table-of-contents/">Table of Contents</a></li>
+        <li><a href="/sre-book/foreword/">Foreword</a></li>
+      </ol>
+      <div class="content" id="content">
+        <section data-type="chapter" id="chapter_intro">
+          <h2>Introduction</h2>
+          <p>Hope is not a strategy.</p>
+          <section data-type="sect1"><h3>The Sysadmin Approach</h3>
+            <p>Historically, companies have employed systems administrators.</p>
+          </section>
+        </section>
+      </div>
+    </main></body></html>
+    """
+    text = html_to_text(html)
+    assert "Hope is not a strategy." in text
+    assert "systems administrators" in text
+    assert "Table of Contents" not in text
+    assert "Foreword" not in text
+>>>>>>> 79acfc9 (feat(wave-e): ingest Google SRE Book url:sre-book (Batch 6B))
 
 
 def test_html_to_text_starlight_snippet() -> None:
