@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2302.04761",
+  "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "toolformer_q01",
+      "doc_id": "arxiv:2302.04761",
+      "question": "What decisions does Toolformer learn to make about API use?",
+      "answer_reference": "Which APIs to call, when to call them, what arguments to pass, and how to incorporate results into future token prediction.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We introduce Toolformer, a model\ntrained to decide which APIs to call, when to\ncall them, what arguments to pass, and how to\nbest incorporate the results into future token\nprediction.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q02",
+      "doc_id": "arxiv:2302.04761",
+      "question": "How much human demonstration does Toolformer need per API for its self-supervised training?",
+      "answer_reference": "Nothing more than a handful of demonstrations for each API.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This is done in a self-supervised\nway, requiring nothing more than a handful of\ndemonstrations for each API.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q03",
+      "doc_id": "arxiv:2302.04761",
+      "question": "Which tools does the abstract say Toolformer incorporates?",
+      "answer_reference": "A calculator, a Q&A system, a search engine, a translation system, and a calendar.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "a calculator, a Q&A\nsystem, a search engine, a translation system,\nand a calendar.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0108"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0108"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q04",
+      "doc_id": "arxiv:2302.04761",
+      "question": "How is each API call represented as a tuple?",
+      "answer_reference": "As c = (ac, ic) where ac is the API name and ic is the corresponding input.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Approach",
+          "quote": "We represent each API call as a tuple c = (ac,ic)\nwhere ac is the name of the API and ic is the cor-\nresponding input.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0109"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0109"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q05",
+      "doc_id": "arxiv:2302.04761",
+      "question": "How are API calls linearized with and without a result?",
+      "answer_reference": "e(c)=<API> ac(ic) </API> without result; e(c,r)=<API> ac(ic) →r </API> with result.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Approach",
+          "quote": "e(c) = <API> ac(ic) </API>\ne(c,r) = <API> ac(ic) →r </API>",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0008"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q06",
+      "doc_id": "arxiv:2302.04761",
+      "question": "When is an API call kept after the self-supervised filtering step?",
+      "answer_reference": "When L−_i − L+_i ≥ τf, i.e. adding the call and result reduces next-token loss by at least τf vs no call / no result.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Approach",
+          "quote": "L− i −L+ i ≥τf\nholds, i.e., adding the API call and its result reduces\nthe loss by at least τf",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0012"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0012"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q07",
+      "doc_id": "arxiv:2302.04761",
+      "question": "What five tools does Toolformer explore?",
+      "answer_reference": "Question answering, Wikipedia search, calculator, calendar, and machine translation.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Tools",
+          "quote": "Concretely, we explore the fol-\nlowing ﬁve tools: a question answering system, a\nWikipedia search engine, a calculator, a calendar,\nand a machine translation system.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0110"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0110"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q08",
+      "doc_id": "arxiv:2302.04761",
+      "question": "Which model backs Toolformer’s question answering tool?",
+      "answer_reference": "Atlas, a retrieval-augmented LM finetuned on Natural Questions.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Tools",
+          "quote": "Speciﬁcally, we use\nAtlas (Izacard et al., 2022), a retrieval-augmented\nLM ﬁnetuned on Natural Questions (Kwiatkowski\net al., 2019).",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0017"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0017"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q09",
+      "doc_id": "arxiv:2302.04761",
+      "question": "What machine translation model does Toolformer use?",
+      "answer_reference": "The 600M-parameter NLLB model (source language auto-detected; target English).",
+      "relevant_anchors": [
+        {
+          "page": 15,
+          "section": "3 Tools",
+          "quote": "we use the 600M parameter NLLB (Costa-\njussà et al., 2022) as our machine translation (MT)\nmodel.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0111"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0111"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q10",
+      "doc_id": "arxiv:2302.04761",
+      "question": "What pretrained model and size is Toolformer based on?",
+      "answer_reference": "A pretrained GPT-J model with 6.7B parameters.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Toolformer, which is based\non a pretrained GPT-J model (Wang and Komat-\nsuzaki, 2021) with 6.7B parameters",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0116"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0116"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q11",
+      "doc_id": "arxiv:2302.04761",
+      "question": "How does Toolformer’s decoding encourage API use compared to greedy decoding?",
+      "answer_reference": "It starts an API call whenever <API> is among the k most likely tokens, using k=10 (vs k=1 greedy).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.2 Downstream Tasks",
+          "quote": "we instead use k = 10 to in-\ncrease the disposition of our model to make use of\nthe APIs that it has access to.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0112"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0112"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q12",
+      "doc_id": "arxiv:2302.04761",
+      "question": "By how many points does Toolformer improve over the best baseline on SQuAD, Google-RE, and T-REx (LAMA)?",
+      "answer_reference": "11.7, 5.2, and 18.6 points respectively.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.2.1 LAMA",
+          "quote": "improving upon the\nbest baseline by 11.7, 5.2 and 18.6 points, respec-\ntively.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0113"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0113"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q13",
+      "doc_id": "arxiv:2302.04761",
+      "question": "How often does Toolformer call the QA tool on LAMA?",
+      "answer_reference": "In almost all cases (98.1%).",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.2.1 LAMA",
+          "quote": "the model inde-\npendently decides to ask the question answering\ntool for the required information in almost all cases\n(98.1%)",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0114"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0114"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q14",
+      "doc_id": "arxiv:2302.04761",
+      "question": "How often does Toolformer use the calendar tool on DATESET?",
+      "answer_reference": "For 54.8% of all examples.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "4.2.5 Temporal Datasets",
+          "quote": "For DATESET, on the other hand, the consider-\nable improvement of Toolformer compared to other\nmodels can be fully accredited to the calendar tool,\nwhich it makes use of for 54.8% of all examples.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0115"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0115"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "toolformer_q15",
+      "doc_id": "arxiv:2302.04761",
+      "question": "Toolformer explores five tools via independent API sampling—what chaining limitation does this create?",
+      "answer_reference": "It cannot use tools in a chain (output of one as input to another) because API calls are generated independently.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Tools",
+          "quote": "Concretely, we explore the fol-\nlowing ﬁve tools: a question answering system, a\nWikipedia search engine, a calculator, a calendar,\nand a machine translation system.",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0110"
+          ]
+        },
+        {
+          "page": 11,
+          "section": "7 Limitations",
+          "quote": "inability of Toolformer to use tools in a\nchain (i.e., using the output of one tool as an input\nfor another tool).",
+          "chunk_ids": [
+            "arxiv:2302.04761::c0054"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2302.04761::c0110",
+        "arxiv:2302.04761::c0054"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "doc_id": "arxiv:2302.04761",
+  "run_id": "20261129T025017Z_arxiv_2302.04761_agentic_v1_c1000_o0_std",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "n_questions": 15,
+  "collection_points": 117,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.23333333333333334,
+      "precision_at_k": 0.08888888888888888,
+      "mrr": 0.23333333333333334
+    },
+    "k5": {
+      "recall_at_k": 0.43333333333333335,
+      "precision_at_k": 0.09333333333333334,
+      "mrr": 0.2733333333333333
+    },
+    "k10": {
+      "recall_at_k": 0.5666666666666667,
+      "precision_at_k": 0.060000000000000005,
+      "mrr": 0.2902645502645502
+    }
+  },
+  "ragas": {
+    "context_recall": 0.9333333333333333,
+    "context_precision": 0.6145286595959589,
+    "faithfulness": 0.9333333333333333,
+    "answer_relevancy": 0.6113657135491651,
+    "judge_model": "gpt-4.1-mini",
+    "n_scored": 15,
+    "n_errors": 7
+  },
+  "note": "from-lock index; 9 coverage carves (8 remap + 1 dedicated q10); Batch API formal @k"
+}

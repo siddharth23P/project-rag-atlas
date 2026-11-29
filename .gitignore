@@ -356,6 +356,9 @@ data/runs/**
 # Wave E HuggingGPT formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/hugginggpt_agentic_formal/
 !data/runs/hugginggpt_agentic_formal/**
+# Wave E Toolformer formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/toolformer_agentic_formal/
+!data/runs/toolformer_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**

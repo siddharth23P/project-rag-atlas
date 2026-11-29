@@ -1,0 +1,45 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2302.04761",
+  "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+  "authors": [
+    "Timo Schick",
+    "Jane Dwivedi-Yu",
+    "Roberto Dessì",
+    "Roberta Raileanu",
+    "Maria Lomeli",
+    "Luke Zettlemoyer",
+    "Nicola Cancedda",
+    "Thomas Scialom"
+  ],
+  "published_date": "2023-02-09",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2302.04761v1",
+  "abstract": "Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API. We incorporate a range of tools, including a calculator, a Q\\&A system, two different search engines, a translation system, and a calendar. Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.",
+  "topics": [
+    "eval",
+    "llm",
+    "tool-use",
+    "transformers"
+  ],
+  "paper_type": "method",
+  "related_papers": [
+    {
+      "title": "Language Models are Few-Shot Learners",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "doc_id": null,
+      "relation": "extends"
+    }
+  ],
+  "language": "en",
+  "page_count": 17,
+  "pdf_sha256": "6d7483d94653008e40c2058a1c22441c92e3713dae278b6361e8efc447c99522",
+  "ingested_at": "2026-11-29T02:40:44.516913Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": true,
+  "needs_human_edit": []
+}
