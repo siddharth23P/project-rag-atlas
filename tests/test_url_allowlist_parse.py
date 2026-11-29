@@ -144,15 +144,15 @@ def test_postgresql_hosts_allowlisted() -> None:
     assert host_allowed("https://postgresql.org/docs/current/")
     assert url_host_allowed("https://docs.postgresql.org/anything")
     assert not url_host_allowed("https://evil.example/postgresql/")
-
-
-def test_kafka_hosts_allowlisted() -> None:
-    assert url_host_allowed("https://kafka.apache.org/documentation/")
-    assert url_host_allowed("https://kafka.apache.org/44/design/design/")
-    assert host_allowed("https://www.kafka.apache.org/intro/")
-    assert url_host_allowed("https://cdn.kafka.apache.org/anything")
-    assert not url_host_allowed("https://hadoop.apache.org/")
-    assert not url_host_allowed("https://evil.example/kafka/")
+def test_websocket_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://www.rfc-editor.org/rfc/rfc6455.html")
+    assert url_host_allowed("https://rfc-editor.org/rfc/rfc6455.html")
+    assert url_host_allowed("https://developer.mozilla.org/en-US/docs/Web/API/WebSocket")
+    assert url_host_allowed("https://nginx.org/en/docs/http/websocket.html")
+    assert host_allowed("https://www.nginx.org/en/docs/http/websocket.html")
+    assert url_host_allowed("https://cdn.rfc-editor.org/anything")
+    assert url_host_allowed("https://foo.mozilla.org/docs/")
+    assert not url_host_allowed("https://evil.example/websocket/")
 
 
 def test_doc_id_for_url_slug() -> None:
@@ -171,7 +171,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("redis-docs") == "url:redis-docs"
     assert doc_id_for_url_slug("kubernetes-docs") == "url:kubernetes-docs"
     assert doc_id_for_url_slug("postgresql-docs") == "url:postgresql-docs"
-    assert doc_id_for_url_slug("kafka-docs") == "url:kafka-docs"
+    assert doc_id_for_url_slug("websocket-docs") == "url:websocket-docs"
 
 
 def test_html_to_text_starlight_snippet() -> None:
@@ -245,3 +245,9 @@ def test_http_rejected_by_fetch_seed_page() -> None:
 
     with pytest.raises(PermissionError, match="HTTPS"):
         fetch_seed_page("http://docs.pydantic.dev/latest/")
+
+
+def test_paxos_pdf_host_allowlisted() -> None:
+    assert host_allowed("https://lamport.azurewebsites.net/pubs/paxos-simple.pdf")
+    assert host_allowed("https://foo.azurewebsites.net/x.pdf")
+    assert not host_allowed("https://evil.example/paxos.pdf")

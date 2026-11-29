@@ -951,6 +951,33 @@ GRPC_DOCS = UrlSeedSpec(
     authors=("gRPC Authors", "CNCF"),
 )
 
+KAFKA_DOCS = UrlSeedSpec(
+    slug="kafka-docs",
+    title="Apache Kafka Documentation (official)",
+    source_url="https://kafka.apache.org/documentation/",
+    seed_urls=(
+        "https://kafka.apache.org/44/getting-started/introduction/",
+        "https://kafka.apache.org/44/getting-started/uses/",
+        "https://kafka.apache.org/44/getting-started/quickstart/",
+        "https://kafka.apache.org/44/design/design/",
+        "https://kafka.apache.org/44/implementation/log/",
+        "https://kafka.apache.org/44/implementation/messages/",
+        "https://kafka.apache.org/44/implementation/message-format/",
+        "https://kafka.apache.org/44/implementation/distribution/",
+        "https://kafka.apache.org/44/operations/basic-kafka-operations/",
+        "https://kafka.apache.org/44/configuration/topic-configs/",
+    ),
+    topics=("memory",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Apache Kafka documentation seed: introduction and use cases, "
+        "quickstart, design (topics/partitions/producers/consumers/replication/"
+        "log compaction), log and message implementation, basic operations, and "
+        "topic configuration."
+    ),
+    authors=("Apache Software Foundation", "Apache Kafka"),
+)
+
 SRE_BOOK = UrlSeedSpec(
     slug="sre-book",
     title="Google SRE Book (selected chapters)",
@@ -977,31 +1004,28 @@ SRE_BOOK = UrlSeedSpec(
     authors=("Betsy Beyer", "Chris Jones", "Jennifer Petoff", "Niall Richard Murphy", "Google SRE"),
 )
 
-KAFKA_DOCS = UrlSeedSpec(
-    slug="kafka-docs",
-    title="Apache Kafka Documentation (official)",
-    source_url="https://kafka.apache.org/documentation/",
+WEBSOCKET_DOCS = UrlSeedSpec(
+    slug="websocket-docs",
+    title="WebSocket Protocol (RFC 6455) + nginx proxy (+ MDN API)",
+    source_url="https://www.rfc-editor.org/rfc/rfc6455.html",
     seed_urls=(
-        "https://kafka.apache.org/44/getting-started/introduction/",
-        "https://kafka.apache.org/44/getting-started/uses/",
-        "https://kafka.apache.org/44/getting-started/quickstart/",
-        "https://kafka.apache.org/44/design/design/",
-        "https://kafka.apache.org/44/implementation/log/",
-        "https://kafka.apache.org/44/implementation/messages/",
-        "https://kafka.apache.org/44/implementation/message-format/",
-        "https://kafka.apache.org/44/implementation/distribution/",
-        "https://kafka.apache.org/44/operations/basic-kafka-operations/",
-        "https://kafka.apache.org/44/configuration/topic-configs/",
+        "https://www.rfc-editor.org/rfc/rfc6455.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+        "https://nginx.org/en/docs/http/websocket.html",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications",
+        "https://developer.mozilla.org/en-US/docs/Web/API/CloseEvent",
+        "https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent",
     ),
-    topics=("memory",),
+    topics=("networking",),
     paper_type=PaperType.systems,
     abstract=(
-        "Official Apache Kafka documentation seed: introduction and use cases, "
-        "quickstart, design (topics/partitions/producers/consumers/replication/"
-        "log compaction), log and message implementation, basic operations, and "
-        "topic configuration."
+        "WebSocket protocol RFC 6455, MDN WebSockets API and WebSocket "
+        "interface, writing WebSocket servers and clients, CloseEvent and "
+        "MessageEvent, plus nginx HTTP WebSocket proxying."
     ),
-    authors=("Apache Software Foundation", "Apache Kafka"),
+    authors=("IETF", "MDN Web Docs", "nginx"),
 )
 
 
@@ -1039,6 +1063,7 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
     POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
     GRPC_DOCS.slug: GRPC_DOCS,
-    SRE_BOOK.slug: SRE_BOOK,
     KAFKA_DOCS.slug: KAFKA_DOCS,
+    SRE_BOOK.slug: SRE_BOOK,
+    WEBSOCKET_DOCS.slug: WEBSOCKET_DOCS,
 }
