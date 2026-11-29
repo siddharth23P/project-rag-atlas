@@ -412,233 +412,6 @@ REDIS_DOCS = UrlSeedSpec(
     authors=("Redis Ltd.", "Redis docs contributors"),
 )
 
-# Primary: https://platform.openai.com/docs/ (redirects to developers.openai.com).
-# Chat / embeddings / Decisions-adjacent guides only — never expand via link crawl.
-OPENAI_API_DOCS = UrlSeedSpec(
-    slug="openai-api-docs",
-    title="OpenAI API Platform Documentation",
-    source_url="https://platform.openai.com/docs/",
-    seed_urls=(
-        "https://platform.openai.com/docs/",
-        "https://developers.openai.com/api/docs/quickstart",
-        "https://developers.openai.com/api/docs/guides/text",
-        "https://developers.openai.com/api/docs/guides/embeddings",
-        "https://developers.openai.com/api/docs/guides/reasoning",
-        "https://developers.openai.com/api/docs/guides/tools",
-        "https://developers.openai.com/api/docs/guides/prompt-engineering",
-        "https://developers.openai.com/api/docs/models",
-        "https://developers.openai.com/api/reference/resources/chat",
-        "https://developers.openai.com/api/reference/resources/embeddings",
-    ),
-    topics=("llm", "rag", "agents", "tool-use"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official OpenAI API platform docs: quickstart, text generation, embeddings, "
-        "reasoning, tools, prompt engineering, models, and Chat/Embeddings API reference."
-    ),
-    authors=("OpenAI",),
-)
-
-
-
-# Primary entry: https://qdrant.tech/documentation/
-# Markdown endpoints (bounded core + search cluster; never expand via link crawl).
-QDRANT_DOCS = UrlSeedSpec(
-    slug="qdrant-docs",
-    title="Qdrant Documentation (official)",
-    source_url="https://qdrant.tech/documentation/",
-    seed_urls=(
-        "https://qdrant.tech/documentation/overview/what-is-qdrant.md",
-        "https://qdrant.tech/documentation/overview/vector-search.md",
-        "https://qdrant.tech/documentation/quickstart.md",
-        "https://qdrant.tech/documentation/manage-data/collections.md",
-        "https://qdrant.tech/documentation/manage-data/points.md",
-        "https://qdrant.tech/documentation/manage-data/vectors.md",
-        "https://qdrant.tech/documentation/search/search.md",
-        "https://qdrant.tech/documentation/search/filtering.md",
-    ),
-    topics=("rag", "llm"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official Qdrant vector database documentation: what Qdrant is, vector "
-        "search concepts, local quickstart, collections/points/vectors, and "
-        "similarity search with payload filtering."
-    ),
-    authors=("Qdrant",),
-)
-
-
-# Primary: https://fastapi.tiangolo.com/
-# Tutorial + features cluster only — never expand via link crawl.
-FASTAPI_DOCS = UrlSeedSpec(
-    slug="fastapi-docs",
-    title="FastAPI Documentation (official)",
-    source_url="https://fastapi.tiangolo.com/",
-    seed_urls=(
-        "https://fastapi.tiangolo.com/",
-        "https://fastapi.tiangolo.com/features/",
-        "https://fastapi.tiangolo.com/tutorial/",
-        "https://fastapi.tiangolo.com/tutorial/first-steps/",
-        "https://fastapi.tiangolo.com/tutorial/path-params/",
-        "https://fastapi.tiangolo.com/tutorial/query-params/",
-        "https://fastapi.tiangolo.com/tutorial/body/",
-        "https://fastapi.tiangolo.com/tutorial/dependencies/",
-        "https://fastapi.tiangolo.com/async/",
-        "https://fastapi.tiangolo.com/tutorial/security/",
-    ),
-    topics=("validation", "llm"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official FastAPI documentation: high-performance Python web APIs, "
-        "features overview, tutorial (first steps, path/query/body, dependencies), "
-        "async concurrency, and security overview."
-    ),
-    authors=("Sebastián Ramírez", "FastAPI contributors"),
-)
-
-
-# Primary entry: https://huggingface.co/docs/transformers/
-# Markdown endpoints (core inference/training cluster; never expand via link crawl).
-HF_TRANSFORMERS_DOCS = UrlSeedSpec(
-    slug="hf-transformers",
-    title="Hugging Face Transformers Documentation (official)",
-    source_url="https://huggingface.co/docs/transformers/",
-    seed_urls=(
-        "https://huggingface.co/docs/transformers/index.md",
-        "https://huggingface.co/docs/transformers/installation.md",
-        "https://huggingface.co/docs/transformers/quicktour.md",
-        "https://huggingface.co/docs/transformers/philosophy.md",
-        "https://huggingface.co/docs/transformers/pipeline_tutorial.md",
-        "https://huggingface.co/docs/transformers/llm_tutorial.md",
-        "https://huggingface.co/docs/transformers/training.md",
-        "https://huggingface.co/docs/transformers/peft.md",
-    ),
-    topics=("transformers", "llm"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official Hugging Face Transformers docs: library overview, installation, "
-        "quickstart, philosophy, Pipeline inference, text generation, fine-tuning "
-        "with Trainer, and PEFT integration."
-    ),
-    authors=("Hugging Face",),
-)
-
-
-# Primary entry: https://docs.vllm.ai/ → /en/stable/
-# Core intro + serving/inference cluster only — never expand via link crawl.
-VLLM_DOCS = UrlSeedSpec(
-    slug="vllm-docs",
-    title="vLLM Documentation (official)",
-    source_url="https://docs.vllm.ai/",
-    seed_urls=(
-        "https://docs.vllm.ai/en/stable/",
-        "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
-        "https://docs.vllm.ai/en/stable/getting_started/installation/",
-        # openai_compatible_server/ is a meta-refresh stub → online_serving/
-        "https://docs.vllm.ai/en/stable/serving/online_serving/",
-        "https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/",
-        "https://docs.vllm.ai/en/stable/serving/offline_inference/",
-        "https://docs.vllm.ai/en/stable/models/supported_models/",
-        "https://docs.vllm.ai/en/stable/configuration/engine_args/",
-        "https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/",
-        "https://docs.vllm.ai/en/stable/design/arch_overview/",
-    ),
-    topics=("llm", "quantization", "rag"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official vLLM documentation: high-throughput LLM serving engine, "
-        "quickstart and installation, OpenAI-compatible server, offline "
-        "inference, supported models, engine arguments, automatic prefix "
-        "caching, and architecture overview."
-    ),
-    authors=("vLLM team",),
-)
-
-# Primary: PyPI + GitHub README/docs (Batch 3D extras).
-# PyPI project HTML is JS-walled — use /pypi/<pkg>/json description + raw GitHub.
-# Never expand via link crawl.
-HTTPX_TENACITY_DOCS = UrlSeedSpec(
-    slug="httpx-tenacity",
-    title="httpx + tenacity (PyPI / GitHub README docs)",
-    source_url="https://pypi.org/project/httpx/",
-    seed_urls=(
-        "https://pypi.org/pypi/httpx/json",
-        "https://raw.githubusercontent.com/encode/httpx/master/README.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/index.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/quickstart.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/async.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/api.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/exceptions.md",
-        "https://pypi.org/pypi/tenacity/json",
-        "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/index.rst",
-        "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/api.rst",
-    ),
-    topics=("llm", "agents", "tool-use"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Bounded PyPI + GitHub README seed for httpx (HTTP client) and tenacity "
-        "(retry library): package metadata, READMEs, httpx quickstart/async/API/"
-        "exceptions docs, and tenacity index + API reference."
-    ),
-    authors=("Encode OSS", "Julien Danjou", "tenacity contributors"),
-)
-
-# Primary entry: https://docs.smith.langchain.com/ (redirects to docs.langchain.com/langsmith/).
-# Markdown endpoints only — observability / eval / prompts cluster; never expand via crawl.
-LANGSMITH_DOCS = UrlSeedSpec(
-    slug="langsmith-docs",
-    title="LangSmith Documentation (official)",
-    source_url="https://docs.smith.langchain.com/",
-    seed_urls=(
-        # home.md redirects to observability.md — keep one copy only
-        "https://docs.langchain.com/langsmith/observability.md",
-        "https://docs.langchain.com/langsmith/observability-concepts.md",
-        "https://docs.langchain.com/langsmith/observability-quickstart.md",
-        "https://docs.langchain.com/langsmith/trace-with-langchain.md",
-        "https://docs.langchain.com/langsmith/log-llm-trace.md",
-        "https://docs.langchain.com/langsmith/evaluation.md",
-        "https://docs.langchain.com/langsmith/evaluation-concepts.md",
-        "https://docs.langchain.com/langsmith/evaluate-llm-application.md",
-        "https://docs.langchain.com/langsmith/manage-datasets.md",
-        "https://docs.langchain.com/langsmith/prompt-engineering-concepts.md",
-        "https://docs.langchain.com/langsmith/prompt-context-hub.md",
-    ),
-    topics=("eval", "llm", "agents"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official LangSmith documentation: observability and tracing concepts, "
-        "LangChain tracing quickstart, evaluation concepts and how-to, datasets, "
-        "and prompt engineering / Prompt & Context Hub."
-    ),
-    authors=("LangChain",),
-)
-
-# Primary entry: https://ai.pydantic.dev/ (redirects to pydantic.dev/docs/ai/).
-# Core agent SDK cluster only — never expand via link crawl.
-PYDANTIC_AI_DOCS = UrlSeedSpec(
-    slug="pydantic-ai-docs",
-    title="Pydantic AI Documentation (official)",
-    source_url="https://ai.pydantic.dev/",
-    seed_urls=(
-        "https://pydantic.dev/docs/ai/overview/",
-        "https://pydantic.dev/docs/ai/overview/install/",
-        "https://pydantic.dev/docs/ai/core-concepts/agent/",
-        "https://pydantic.dev/docs/ai/core-concepts/dependencies/",
-        "https://pydantic.dev/docs/ai/core-concepts/output/",
-        "https://pydantic.dev/docs/ai/core-concepts/message-history/",
-        "https://pydantic.dev/docs/ai/tools-toolsets/tools/",
-        "https://pydantic.dev/docs/ai/models/overview/",
-    ),
-    topics=("agents", "llm", "tool-use"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official Pydantic AI documentation: Python AI SDK overview and install, "
-        "Agent core concepts, dependencies, structured output, message history, "
-        "function tools, and model providers."
-    ),
-    authors=("Samuel Colvin", "Pydantic team"),
-)
-
 # Primary entry: https://kubernetes.io/docs/concepts/
 # Bounded concepts cluster only — never expand via link crawl.
 KUBERNETES_DOCS = UrlSeedSpec(
@@ -666,233 +439,6 @@ KUBERNETES_DOCS = UrlSeedSpec(
         "Volumes, ConfigMaps, and cluster security overview."
     ),
     authors=("Kubernetes Authors", "CNCF"),
-)
-
-# Primary: https://platform.openai.com/docs/ (redirects to developers.openai.com).
-# Chat / embeddings / Decisions-adjacent guides only — never expand via link crawl.
-OPENAI_API_DOCS = UrlSeedSpec(
-    slug="openai-api-docs",
-    title="OpenAI API Platform Documentation",
-    source_url="https://platform.openai.com/docs/",
-    seed_urls=(
-        "https://platform.openai.com/docs/",
-        "https://developers.openai.com/api/docs/quickstart",
-        "https://developers.openai.com/api/docs/guides/text",
-        "https://developers.openai.com/api/docs/guides/embeddings",
-        "https://developers.openai.com/api/docs/guides/reasoning",
-        "https://developers.openai.com/api/docs/guides/tools",
-        "https://developers.openai.com/api/docs/guides/prompt-engineering",
-        "https://developers.openai.com/api/docs/models",
-        "https://developers.openai.com/api/reference/resources/chat",
-        "https://developers.openai.com/api/reference/resources/embeddings",
-    ),
-    topics=("llm", "rag", "agents", "tool-use"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official OpenAI API platform docs: quickstart, text generation, embeddings, "
-        "reasoning, tools, prompt engineering, models, and Chat/Embeddings API reference."
-    ),
-    authors=("OpenAI",),
-)
-
-
-
-# Primary entry: https://qdrant.tech/documentation/
-# Markdown endpoints (bounded core + search cluster; never expand via link crawl).
-QDRANT_DOCS = UrlSeedSpec(
-    slug="qdrant-docs",
-    title="Qdrant Documentation (official)",
-    source_url="https://qdrant.tech/documentation/",
-    seed_urls=(
-        "https://qdrant.tech/documentation/overview/what-is-qdrant.md",
-        "https://qdrant.tech/documentation/overview/vector-search.md",
-        "https://qdrant.tech/documentation/quickstart.md",
-        "https://qdrant.tech/documentation/manage-data/collections.md",
-        "https://qdrant.tech/documentation/manage-data/points.md",
-        "https://qdrant.tech/documentation/manage-data/vectors.md",
-        "https://qdrant.tech/documentation/search/search.md",
-        "https://qdrant.tech/documentation/search/filtering.md",
-    ),
-    topics=("rag", "llm"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official Qdrant vector database documentation: what Qdrant is, vector "
-        "search concepts, local quickstart, collections/points/vectors, and "
-        "similarity search with payload filtering."
-    ),
-    authors=("Qdrant",),
-)
-
-
-# Primary: https://fastapi.tiangolo.com/
-# Tutorial + features cluster only — never expand via link crawl.
-FASTAPI_DOCS = UrlSeedSpec(
-    slug="fastapi-docs",
-    title="FastAPI Documentation (official)",
-    source_url="https://fastapi.tiangolo.com/",
-    seed_urls=(
-        "https://fastapi.tiangolo.com/",
-        "https://fastapi.tiangolo.com/features/",
-        "https://fastapi.tiangolo.com/tutorial/",
-        "https://fastapi.tiangolo.com/tutorial/first-steps/",
-        "https://fastapi.tiangolo.com/tutorial/path-params/",
-        "https://fastapi.tiangolo.com/tutorial/query-params/",
-        "https://fastapi.tiangolo.com/tutorial/body/",
-        "https://fastapi.tiangolo.com/tutorial/dependencies/",
-        "https://fastapi.tiangolo.com/async/",
-        "https://fastapi.tiangolo.com/tutorial/security/",
-    ),
-    topics=("validation", "llm"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official FastAPI documentation: high-performance Python web APIs, "
-        "features overview, tutorial (first steps, path/query/body, dependencies), "
-        "async concurrency, and security overview."
-    ),
-    authors=("Sebastián Ramírez", "FastAPI contributors"),
-)
-
-
-# Primary entry: https://huggingface.co/docs/transformers/
-# Markdown endpoints (core inference/training cluster; never expand via link crawl).
-HF_TRANSFORMERS_DOCS = UrlSeedSpec(
-    slug="hf-transformers",
-    title="Hugging Face Transformers Documentation (official)",
-    source_url="https://huggingface.co/docs/transformers/",
-    seed_urls=(
-        "https://huggingface.co/docs/transformers/index.md",
-        "https://huggingface.co/docs/transformers/installation.md",
-        "https://huggingface.co/docs/transformers/quicktour.md",
-        "https://huggingface.co/docs/transformers/philosophy.md",
-        "https://huggingface.co/docs/transformers/pipeline_tutorial.md",
-        "https://huggingface.co/docs/transformers/llm_tutorial.md",
-        "https://huggingface.co/docs/transformers/training.md",
-        "https://huggingface.co/docs/transformers/peft.md",
-    ),
-    topics=("transformers", "llm"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official Hugging Face Transformers docs: library overview, installation, "
-        "quickstart, philosophy, Pipeline inference, text generation, fine-tuning "
-        "with Trainer, and PEFT integration."
-    ),
-    authors=("Hugging Face",),
-)
-
-
-# Primary entry: https://docs.vllm.ai/ → /en/stable/
-# Core intro + serving/inference cluster only — never expand via link crawl.
-VLLM_DOCS = UrlSeedSpec(
-    slug="vllm-docs",
-    title="vLLM Documentation (official)",
-    source_url="https://docs.vllm.ai/",
-    seed_urls=(
-        "https://docs.vllm.ai/en/stable/",
-        "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
-        "https://docs.vllm.ai/en/stable/getting_started/installation/",
-        # openai_compatible_server/ is a meta-refresh stub → online_serving/
-        "https://docs.vllm.ai/en/stable/serving/online_serving/",
-        "https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/",
-        "https://docs.vllm.ai/en/stable/serving/offline_inference/",
-        "https://docs.vllm.ai/en/stable/models/supported_models/",
-        "https://docs.vllm.ai/en/stable/configuration/engine_args/",
-        "https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/",
-        "https://docs.vllm.ai/en/stable/design/arch_overview/",
-    ),
-    topics=("llm", "quantization", "rag"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official vLLM documentation: high-throughput LLM serving engine, "
-        "quickstart and installation, OpenAI-compatible server, offline "
-        "inference, supported models, engine arguments, automatic prefix "
-        "caching, and architecture overview."
-    ),
-    authors=("vLLM team",),
-)
-
-# Primary: PyPI + GitHub README/docs (Batch 3D extras).
-# PyPI project HTML is JS-walled — use /pypi/<pkg>/json description + raw GitHub.
-# Never expand via link crawl.
-HTTPX_TENACITY_DOCS = UrlSeedSpec(
-    slug="httpx-tenacity",
-    title="httpx + tenacity (PyPI / GitHub README docs)",
-    source_url="https://pypi.org/project/httpx/",
-    seed_urls=(
-        "https://pypi.org/pypi/httpx/json",
-        "https://raw.githubusercontent.com/encode/httpx/master/README.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/index.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/quickstart.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/async.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/api.md",
-        "https://raw.githubusercontent.com/encode/httpx/master/docs/exceptions.md",
-        "https://pypi.org/pypi/tenacity/json",
-        "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/index.rst",
-        "https://raw.githubusercontent.com/jd/tenacity/main/doc/source/api.rst",
-    ),
-    topics=("llm", "agents", "tool-use"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Bounded PyPI + GitHub README seed for httpx (HTTP client) and tenacity "
-        "(retry library): package metadata, READMEs, httpx quickstart/async/API/"
-        "exceptions docs, and tenacity index + API reference."
-    ),
-    authors=("Encode OSS", "Julien Danjou", "tenacity contributors"),
-)
-
-# Primary entry: https://docs.smith.langchain.com/ (redirects to docs.langchain.com/langsmith/).
-# Markdown endpoints only — observability / eval / prompts cluster; never expand via crawl.
-LANGSMITH_DOCS = UrlSeedSpec(
-    slug="langsmith-docs",
-    title="LangSmith Documentation (official)",
-    source_url="https://docs.smith.langchain.com/",
-    seed_urls=(
-        # home.md redirects to observability.md — keep one copy only
-        "https://docs.langchain.com/langsmith/observability.md",
-        "https://docs.langchain.com/langsmith/observability-concepts.md",
-        "https://docs.langchain.com/langsmith/observability-quickstart.md",
-        "https://docs.langchain.com/langsmith/trace-with-langchain.md",
-        "https://docs.langchain.com/langsmith/log-llm-trace.md",
-        "https://docs.langchain.com/langsmith/evaluation.md",
-        "https://docs.langchain.com/langsmith/evaluation-concepts.md",
-        "https://docs.langchain.com/langsmith/evaluate-llm-application.md",
-        "https://docs.langchain.com/langsmith/manage-datasets.md",
-        "https://docs.langchain.com/langsmith/prompt-engineering-concepts.md",
-        "https://docs.langchain.com/langsmith/prompt-context-hub.md",
-    ),
-    topics=("eval", "llm", "agents"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official LangSmith documentation: observability and tracing concepts, "
-        "LangChain tracing quickstart, evaluation concepts and how-to, datasets, "
-        "and prompt engineering / Prompt & Context Hub."
-    ),
-    authors=("LangChain",),
-)
-
-# Primary entry: https://ai.pydantic.dev/ (redirects to pydantic.dev/docs/ai/).
-# Core agent SDK cluster only — never expand via link crawl.
-PYDANTIC_AI_DOCS = UrlSeedSpec(
-    slug="pydantic-ai-docs",
-    title="Pydantic AI Documentation (official)",
-    source_url="https://ai.pydantic.dev/",
-    seed_urls=(
-        "https://pydantic.dev/docs/ai/overview/",
-        "https://pydantic.dev/docs/ai/overview/install/",
-        "https://pydantic.dev/docs/ai/core-concepts/agent/",
-        "https://pydantic.dev/docs/ai/core-concepts/dependencies/",
-        "https://pydantic.dev/docs/ai/core-concepts/output/",
-        "https://pydantic.dev/docs/ai/core-concepts/message-history/",
-        "https://pydantic.dev/docs/ai/tools-toolsets/tools/",
-        "https://pydantic.dev/docs/ai/models/overview/",
-    ),
-    topics=("agents", "llm", "tool-use"),
-    paper_type=PaperType.systems,
-    abstract=(
-        "Official Pydantic AI documentation: Python AI SDK overview and install, "
-        "Agent core concepts, dependencies, structured output, message history, "
-        "function tools, and model providers."
-    ),
-    authors=("Samuel Colvin", "Pydantic team"),
 )
 
 # Primary entry: https://www.postgresql.org/docs/current/
@@ -1029,6 +575,35 @@ WEBSOCKET_DOCS = UrlSeedSpec(
 )
 
 
+# Primary: https://use-the-index-luke.com/
+# Wave E Batch 6C — SQL indexing guide only; never expand via link crawl.
+# Do NOT include postgresql.org (separate url:postgresql-docs seed).
+USE_THE_INDEX_LUKE = UrlSeedSpec(
+    slug="use-the-index-luke",
+    title="Use The Index, Luke (SQL indexing)",
+    source_url="https://use-the-index-luke.com/",
+    seed_urls=(
+        "https://use-the-index-luke.com/",
+        "https://use-the-index-luke.com/sql/where-clause/the-equals-operator",
+        "https://use-the-index-luke.com/sql/where-clause/searching-for-ranges",
+        "https://use-the-index-luke.com/sql/join/nested-loops-join",
+        "https://use-the-index-luke.com/sql/join/hash-join",
+        "https://use-the-index-luke.com/sql/join/merge-join",
+        "https://use-the-index-luke.com/sql/sorting-operations",
+        "https://use-the-index-luke.com/sql/partial-results",
+        "https://use-the-index-luke.com/sql/clustered-indexes",
+        "https://use-the-index-luke.com/sql/explain-plan/first-contact",
+    ),
+    topics=("databases",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Use The Index, Luke — SQL indexing guide: equals and range predicates, "
+        "nested loops / hash / merge joins, sorting, partial results, clustered "
+        "indexes, and reading EXPLAIN plans."
+    ),
+    authors=("Markus Winand",),
+)
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -1066,4 +641,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     KAFKA_DOCS.slug: KAFKA_DOCS,
     SRE_BOOK.slug: SRE_BOOK,
     WEBSOCKET_DOCS.slug: WEBSOCKET_DOCS,
+    USE_THE_INDEX_LUKE.slug: USE_THE_INDEX_LUKE,
 }

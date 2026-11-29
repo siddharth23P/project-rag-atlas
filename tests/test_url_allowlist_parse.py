@@ -155,6 +155,16 @@ def test_websocket_hosts_allowlisted() -> None:
     assert not url_host_allowed("https://evil.example/websocket/")
 
 
+def test_use_the_index_luke_hosts_allowlisted() -> None:
+    assert url_host_allowed("https://use-the-index-luke.com/")
+    assert url_host_allowed(
+        "https://use-the-index-luke.com/sql/where-clause/the-equals-operator"
+    )
+    assert host_allowed("https://www.use-the-index-luke.com/sql/join/hash-join")
+    assert url_host_allowed("https://cdn.use-the-index-luke.com/anything")
+    assert not url_host_allowed("https://evil.example/use-the-index-luke/")
+
+
 def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("pydantic-docs") == "url:pydantic-docs"
     assert doc_id_for_url_slug("url:pydantic-docs") == "url:pydantic-docs"
@@ -172,6 +182,7 @@ def test_doc_id_for_url_slug() -> None:
     assert doc_id_for_url_slug("kubernetes-docs") == "url:kubernetes-docs"
     assert doc_id_for_url_slug("postgresql-docs") == "url:postgresql-docs"
     assert doc_id_for_url_slug("websocket-docs") == "url:websocket-docs"
+    assert doc_id_for_url_slug("use-the-index-luke") == "url:use-the-index-luke"
 
 
 def test_html_to_text_starlight_snippet() -> None:

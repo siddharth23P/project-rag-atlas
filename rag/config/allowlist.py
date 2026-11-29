@@ -76,6 +76,9 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset(
         "www.developer.mozilla.org",
         "nginx.org",
         "www.nginx.org",
+        # Wave E Batch 6C — Use The Index, Luke (SQL indexing)
+        "use-the-index-luke.com",
+        "www.use-the-index-luke.com",
     }
 )
 
@@ -141,6 +144,8 @@ def host_allowed(url: str) -> bool:
         return True
     if host.endswith(".nginx.org"):
         return True
+    if host.endswith(".use-the-index-luke.com") or host == "use-the-index-luke.com":
+        return True
     return False
 
 
@@ -190,5 +195,7 @@ def url_host_allowed(url: str) -> bool:
     if host.endswith(".mozilla.org"):
         return True
     if host.endswith(".nginx.org"):
+        return True
+    if host.endswith(".use-the-index-luke.com") or host == "use-the-index-luke.com":
         return True
     return False
