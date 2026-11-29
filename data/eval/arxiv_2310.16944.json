@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2310.16944",
+  "title": "Zephyr: Direct Distillation of LM Alignment",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "zephyr_q01",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What is the paper's stated aim regarding smaller language models?",
+      "answer_reference": "Produce a smaller LM aligned to user intent; dSFT alone leaves models unaligned to natural prompts.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We aim to produce a smaller language model that is aligned to user intent. Pre-\nvious research has shown that applying distilled supervised fine-tuning (dSFT)\non larger models significantly improves task accuracy; however, these models are\nunaligned, i.e. they do not respond well to natural prompts.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0059"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0059"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q02",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What learning objective do the authors apply to distill intent alignment from AI feedback?",
+      "answer_reference": "Distilled direct preference optimization (dDPO).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "we apply distilled\ndirect preference optimization (dDPO) to learn a chat model with significantly\nimproved intent alignment.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q03",
+      "doc_id": "arxiv:2310.16944",
+      "question": "Which open RLHF model does Zephyr-7B surpass on MT-Bench according to the abstract?",
+      "answer_reference": "Llama2-Chat-70B, described as the best open-access RLHF-based model.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "results on MT-Bench show\nthat ZEPHYR-7B surpasses LLAMA2-CHAT-70B, the best open-access RLHF-\nbased model.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0060"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0060"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q04",
+      "doc_id": "arxiv:2310.16944",
+      "question": "How long does training the resulting chat model take on what hardware?",
+      "answer_reference": "A matter of hours on 16 A100s (80GB).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Moreover, by utilizing a small base LM, the resulting chat model can be trained in a matter\nof hours on 16 A100s (80GB).",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0008"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0008"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q05",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What base model and datasets are used to construct Zephyr-7B in the three-step pipeline?",
+      "answer_reference": "Aligned version of Mistral-7B using UltraChat for dSFT, UltraFeedback AIF, then dDPO.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "To validate this approach, we construct ZEPHYR-7B, an aligned version of Mistral-7B (Jiang\net al., 2023). We first use dSFT, based on the UltraChat (Ding et al., 2023) dataset. Next we\nuse the AI feedback data collected in the UltraFeedback dataset (Cui et al., 2023). Finally, we\napply dDPO based on this feedback data.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0009"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0009"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q06",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What alignment property are the authors primarily concerned with, and what do they explicitly exclude?",
+      "answer_reference": "Intent alignment for helpfulness; they do not consider safety (harmful/illegal outputs).",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We are primarily concerned with intent alignment\nof models for helpfulness. The work does not consider safety considerations of the models, such\nas whether they produce harmful outputs or provide illegal advice",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q07",
+      "doc_id": "arxiv:2310.16944",
+      "question": "Why do the authors choose Mistral 7B as Zephyr's starting point?",
+      "answer_reference": "Because of its strong performance.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2 Related Work",
+          "quote": "Zephyr uses Mistral 7B as the starting point\ndue to its strong performance.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q08",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What are the three steps of the Zephyr method summarized in Figure 2?",
+      "answer_reference": "(1) UltraChat + dSFT, (2) UltraFeedback AIF via GPT-4 scoring and preference binarization, (3) dDPO/dPO of the dSFT model.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Figure 2",
+          "quote": "Figure 2: The three steps of our method: (1) large scale, self-instruct-style dataset construction\n(UltraChat), followed by distilled supervised fine-tuning (dSFT), (2) AI Feedback (AIF) collection\nvia an ensemble of chat model completions, followed by scoring by GPT-4 (UltraFeedback) and\nbinarization into preferences, and (3) distilled direct preference optimization (dPO) of the dSFT\nmodel utilizing the feedback data.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0061"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0061"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q09",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What is the goal of the dDPO step relative to preferred and rejected responses?",
+      "answer_reference": "Refine π_dSFT by maximizing likelihood of ranking preferred yw over yl in a preference model.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "3 Method",
+          "quote": "Distilled Direct Preference Optimization (dDPO) The goal of the final step is to refine the πdSFT\nby maximizing the likelihood of ranking the preferred yw over yl in a preference model.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0018"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0018"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q10",
+      "doc_id": "arxiv:2310.16944",
+      "question": "How large is UltraChat originally, and what generates its multi-turn dialogues?",
+      "answer_reference": "1.47M multi-turn dialogues generated by GPT-3.5-Turbo over 30 topics and 20 text material types.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1 Datasets",
+          "quote": "UltraChat (Ding et al., 2023) is a self-refinement dataset consisting of 1.47M multi-turn\ndialogues generated by GPT-3.5-TURBO over 30 topics and 20 different types of text ma-\nterial.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0062"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0062"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q11",
+      "doc_id": "arxiv:2310.16944",
+      "question": "How do the authors construct binary preferences from UltraFeedback?",
+      "answer_reference": "Highest mean GPT-4 score as chosen; one of the remaining three at random as rejected.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.1 Datasets",
+          "quote": "We construct binary preferences from UltraFeedback by selecting the\nhighest mean score as the “chosen” response and one of the remaining three at random as\n“rejected”.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0023"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0023"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q12",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What is MT-Bench in this paper's evaluation setup?",
+      "answer_reference": "A multi-turn benchmark with 160 questions across eight areas of knowledge.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "4.2 Evaluation",
+          "quote": "MT-Bench (Zheng et al., 2023) is a multi-turn benchmark that consists of 160 questions\nacross eight different areas of knowledge.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0024"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0024"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q13",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What learning-rate schedule, peak LR, batch size, and β are used for DPO training?",
+      "answer_reference": "Linear LR schedule, peak 5e-7, 10% warmup, global batch 32, β=0.1.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "4.4 Details of DPO Training",
+          "quote": "We use a linear learning rate\nscheduler with a peak learning rate of 5e-7 and 10% warmup steps. We train all models with a global\nbatch size of 32 and use β = 0.1 from Eq. (1) to control the deviation from the reference model.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0028"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0028"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q14",
+      "doc_id": "arxiv:2310.16944",
+      "question": "Relative to other open 7B models, how does Zephyr-7B perform on the chat benchmarks?",
+      "answer_reference": "Sets a new 7B SOTA and significantly beats dSFT models on both MT-Bench and AlpacaEval.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "5 Results and Ablations",
+          "quote": "Compared to other open 7B models, ZEPHYR-7B sets\na new state-of-the-art and performs significantly better than dSFT models across both benchmarks.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0030"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0030"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "zephyr_q15",
+      "doc_id": "arxiv:2310.16944",
+      "question": "What happens if DPO is applied without an initial SFT step, and what evaluator bias do the authors flag as a limitation?",
+      "answer_reference": "Without initial SFT, models fail to learn from feedback; GPT-4-as-judge may favor models distilled from it or verbose answers.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "5 Results and Ablations",
+          "quote": "First, we replicate past results (Ouyang et al., 2022) and show that without an initial SFT step (-\ndSFT), models are not able to learn at all from feedback and perform terribly.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0035"
+          ]
+        },
+        {
+          "page": 8,
+          "section": "6 Conclusions and Limitations",
+          "quote": "The main one is the use of GPT-4 as an\nevaluator for the AlpacaEval and MT-Bench benchmarks, which is known to be biased towards\nmodels distilled from it, or those that produce verbose, but potentially incorrect responses.",
+          "chunk_ids": [
+            "arxiv:2310.16944::c0039"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2310.16944::c0035",
+        "arxiv:2310.16944::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}

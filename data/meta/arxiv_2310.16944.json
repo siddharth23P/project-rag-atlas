@@ -1,0 +1,52 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2310.16944",
+  "title": "Zephyr: Direct Distillation of LM Alignment",
+  "authors": [
+    "Lewis Tunstall",
+    "Edward Beeching",
+    "Nathan Lambert",
+    "Nazneen Rajani",
+    "Kashif Rasul",
+    "Younes Belkada",
+    "Shengyi Huang",
+    "Leandro von Werra",
+    "Clémentine Fourrier",
+    "Nathan Habib",
+    "Nathan Sarrazin",
+    "Omar Sanseviero",
+    "Alexander M. Rush",
+    "Thomas Wolf"
+  ],
+  "published_date": "2023-10-25",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2310.16944v1",
+  "abstract": "We aim to produce a smaller language model that is aligned to user intent. Previous research has shown that applying distilled supervised fine-tuning (dSFT) on larger models significantly improves task accuracy; however, these models are unaligned, i.e. they do not respond well to natural prompts. To distill this property, we experiment with the use of preference data from AI Feedback (AIF). Starting from a dataset of outputs ranked by a teacher model, we apply distilled direct preference optimization (dDPO) to learn a chat model with significantly improved intent alignment. The approach requires only a few hours of training without any additional sampling during fine-tuning. The final result, Zephyr-7B, sets the state-of-the-art on chat benchmarks for 7B parameter models, and requires no human annotation. In particular, results on MT-Bench show that Zephyr-7B surpasses Llama2-Chat-70B, the best open-access RLHF-based model. Code, models, data, and tutorials for the system are available at https://github.com/huggingface/alignment-handbook.",
+  "topics": [
+    "eval",
+    "llm",
+    "transformers"
+  ],
+  "paper_type": "method",
+  "related_papers": [
+    {
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "doc_id": null,
+      "relation": "prerequisite"
+    },
+    {
+      "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+      "doc_id": null,
+      "relation": "contrasts"
+    }
+  ],
+  "language": "en",
+  "page_count": 14,
+  "pdf_sha256": "c7667911d13ba72d4ce0c8eb13762cdec72f6034064683dbfc2de944a219b6ba",
+  "ingested_at": "2026-11-29T02:40:11.656712Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "llm_draft_review"
+  ]
+}
