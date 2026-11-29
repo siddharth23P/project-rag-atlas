@@ -582,17 +582,22 @@ USE_THE_INDEX_LUKE = UrlSeedSpec(
     slug="use-the-index-luke",
     title="Use The Index, Luke (SQL indexing)",
     source_url="https://use-the-index-luke.com/",
+    # Live paths (site renamed several stubs that 404): nested-loops-join →
+    # nested-loops-join-n1-problem; hash-join → hash-join-partial-objects;
+    # merge-join → sort-merge-join; sorting-operations → sorting-grouping;
+    # clustered-indexes → clustering/index-organized-clustered-index;
+    # explain-plan/first-contact → explain-plan. Same 10-topic cluster; no crawl.
     seed_urls=(
         "https://use-the-index-luke.com/",
         "https://use-the-index-luke.com/sql/where-clause/the-equals-operator",
         "https://use-the-index-luke.com/sql/where-clause/searching-for-ranges",
-        "https://use-the-index-luke.com/sql/join/nested-loops-join",
-        "https://use-the-index-luke.com/sql/join/hash-join",
-        "https://use-the-index-luke.com/sql/join/merge-join",
-        "https://use-the-index-luke.com/sql/sorting-operations",
+        "https://use-the-index-luke.com/sql/join/nested-loops-join-n1-problem",
+        "https://use-the-index-luke.com/sql/join/hash-join-partial-objects",
+        "https://use-the-index-luke.com/sql/join/sort-merge-join",
+        "https://use-the-index-luke.com/sql/sorting-grouping",
         "https://use-the-index-luke.com/sql/partial-results",
-        "https://use-the-index-luke.com/sql/clustered-indexes",
-        "https://use-the-index-luke.com/sql/explain-plan/first-contact",
+        "https://use-the-index-luke.com/sql/clustering/index-organized-clustered-index",
+        "https://use-the-index-luke.com/sql/explain-plan",
     ),
     topics=("databases",),
     paper_type=PaperType.systems,

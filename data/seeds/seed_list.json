@@ -580,7 +580,7 @@
       "priority": 15,
       "status": "pending",
       "seed_pages": 10,
-      "notes": "Wave E Batch 6C; Index Luke bounded seeds only (not postgresql.org)"
+      "notes": "Wave E Batch 6C; Index Luke bounded seeds only (not postgresql.org). Live path remaps for renamed pages that 404 under legacy stub URLs."
     }
   ]
 }
