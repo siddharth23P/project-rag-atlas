@@ -382,6 +382,36 @@ DOCKER_DOCS = UrlSeedSpec(
     authors=("Docker Inc.",),
 )
 
+# Primary entry: https://redis.io/docs/
+# Cache / data-types / persistence / replication cluster only — never expand via crawl.
+# Prefer mid-size HTML pages with real body text; skip empty SPA shells and MB-scale
+# per-type command dumps (hashes/lists/sets).
+REDIS_DOCS = UrlSeedSpec(
+    slug="redis-docs",
+    title="Redis Documentation (official)",
+    source_url="https://redis.io/docs/",
+    seed_urls=(
+        "https://redis.io/docs/latest/",
+        "https://redis.io/docs/latest/get-started/",
+        "https://redis.io/docs/latest/develop/data-types/",
+        "https://redis.io/docs/latest/develop/using-commands/keyspace/",
+        "https://redis.io/docs/latest/develop/using-commands/transactions/",
+        "https://redis.io/docs/latest/develop/using-commands/pipelining/",
+        "https://redis.io/docs/latest/develop/reference/eviction/",
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/",
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/",
+    ),
+    topics=("memory", "llm"),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official Redis documentation seed: get started, core data types overview, "
+        "keyspace/transactions/pipelining, eviction policies, RDB/AOF persistence, "
+        "replication, and memory optimization."
+    ),
+    authors=("Redis Ltd.", "Redis docs contributors"),
+)
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -396,4 +426,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     LANGSMITH_DOCS.slug: LANGSMITH_DOCS,
     PYDANTIC_AI_DOCS.slug: PYDANTIC_AI_DOCS,
     DOCKER_DOCS.slug: DOCKER_DOCS,
+    REDIS_DOCS.slug: REDIS_DOCS,
 }

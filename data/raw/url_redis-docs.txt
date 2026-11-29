@@ -1,0 +1,11298 @@
+# 1 Docs
+URL: https://redis.io/docs/latest/
+
+Docs
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ Develop with Redis
+
+ Libraries and tools
+
+ Redis products
+
+ Commands
+
+ APIs
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ Develop with Redis
+ Libraries and tools
+ Redis products
+ 
+
+ 
+ Commands
+ APIs
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+# Welcome to Redis Docs
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ Quickly set up a Redis cache, primary, vector or custom database
+
+ 
+
+ 
+ 
+ 
+ Develop with Redis Open Source
+ 
+ 
+ Run Redis in production
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## Develop in your language
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## Redis for AI and search
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### Vector database
+
+ Get started with vector databases
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### AI development
+
+ Build AI applications with Redis
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+### AI agent builder
+
+ Get started with AI agents
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+### Streams
+
+ Real-time data streaming and event processing
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ AI Applications
+
+ Chatbots, agents, RAG systems
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ Real-time context engine
+
+ 
+ 
+ Memory, retrieval, state, streaming
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ AI models & infrastructure
+
+ LLMs, embeddings, vector models
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## From open source to production scale
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### Redis Open Source
+
+ Experimentation and local development
+
+ 
+ • Core data structures
+
+ • Vector search
+
+ • Streams & pub/sub
+
+ • Community support
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### Redis Software
+
+ Enterprise on-prem / hybrid
+
+ 
+ • Active-Active geo-distribution
+
+ • Auto-tiering
+
+ • 99.999% uptime SLA
+
+ • Enterprise support
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### Redis for Kubernetes
+
+ Enterprise on Kubernetes
+
+ 
+ • Cloud-native deployment
+
+ • Kubernetes operator
+
+ • Auto-scaling & HA
+
+ • Enterprise support
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+### Redis Cloud
+
+ Global, managed, production workloads
+
+ 
+ • Fully managed service
+
+ • Fast cloud deployment
+
+ • Auto-scaling
+
+ • 24/7 support available
+
+ 
+ 
+ 
+
+ 
+ 
+ Same Redis. Same APIs. Same data structures.
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## Choose your next step
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### Build fast apps
+
+ 
+ → Redis vector library
+
+ → Python
+
+ → Node.js
+
+ → Ruby
+
+ → Java Jedis
+
+ → Java Lettuce
+
+ → C#/.NET
+
+ → Go
+
+ → Rust
+
+ → PHP
+
+ → C
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### Run Redis in production
+
+ Deploy and scale Redis for production workloads
+
+ 
+ → Operate Redis
+
+ → Flex
+
+ → LangCache
+
+ → LangChain
+
+ → Amazon Bedrock
+
+ → Spring Data
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### Get Redis tools
+
+ Explore CLI, GUI, VS Code, and MCP tools. Get started with JSON and vector queries in the Redis Sandbox.
+
+ 
+ → Client tools
+
+ → Redis CLI
+
+ → Redis Insight GUI
+
+ → Redis for VS Code
+
+ → Redis MCP
+
+ → Try Redis Sandbox
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## Data integration & observability
+
+ 
+ 
+ 
+ 
+### RIOT
+
+ Redis Input/Output Tools for data migration
+
+ 
+
+ 
+ 
+ 
+### Redis Data Integration
+
+ Ingest live data from databases to Redis
+
+ 
+
+ 
+ 
+ 
+### Prometheus & Grafana
+
+ Collect and visualize Redis metrics
+
+ 
+
+ 
+ 
+ 
+### Datadog
+
+ Monitor Redis Cloud with Datadog
+
+ 
+
+ 
+ 
+ 
+### Dynatrace
+
+ Monitor Redis Cloud with Dynatrace
+
+ 
+
+ 
+ 
+ 
+### New Relic
+
+ Monitor Redis Cloud with New Relic
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## Explore additional resources
+
+ 
+ 
+ 
+### Tutorials
+
+ Step-by-step guides and examples
+
+ 
+
+ 
+ 
+### Redis University
+
+ Free courses and certifications
+
+ 
+
+ 
+ 
+### Blog
+
+ Latest updates and insights
+
+ 
+
+ 
+ 
+### Redis Knowledge Base
+
+ Search support articles
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## Contribute
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+### Rate our pages
+
+ You can rate any page of our docs at the bottom and give us your feedback
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+### Contribute on GitHub
+
+ Provide feedback or contribute to our documentation
+
+ View repository →
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+### Improve our AI chatbot
+
+ Provide feedback on AI chatbot answers to help us improve
+
+ Try the chatbot →
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+### AI Agent Resources
+
+ Documentation and guides for AI agents
+
+ Explore resources →
+
+
+# 2 Open Source
+URL: https://redis.io/docs/latest/get-started/
+
+Develop with Redis
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Open Source
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# 
+ Open Source
+ 
+
+ Get started with Redis Open Source
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis is an in-memory data store used by millions of developers as a cache, vector database, document database, streaming engine, and message broker. Redis has built-in replication and different levels of on-disk persistence. It supports complex data types (for example, strings, hashes, lists, sets, sorted sets, and JSON), with atomic operations defined on those data types.
+
+Since 2009, the Redis open source project has inspired an enthusiastic and active community of users and contributors. The Redis core source repository is hosted under https://github.com/redis/redis along with many of the client libraries. See the Redis Open Source page for more details and links.
+
+You can install Redis from source or from an executable/distribution for your OS.
+
+Install Redis on Linux using APT, RPM, or Snap
+
+Install Redis on macOS
+
+Run Redis on Windows using Docker
+
+Run Redis on Docker
+
+Install Redis from Source
+
+Install Redis with Redis Stack and Redis Insight
+
+## 
+ Use cases
+ 
+ 
+ 
+ 
+ 
+
+The following quick start guides will show you how to use Redis for the following specific purposes:
+
+Data structure store
+
+Document database
+
+Vector database
+
+AI agents and chatbots
+
+Retrieval Augmented Generation (RAG) with Redis
+
+## 
+ Data integration tools, libraries, and frameworks
+ 
+ 
+ 
+ 
+ 
+
+Client API libraries
+
+Redis Data Integration
+
+Redis vector library for Python
+
+Redis Cloud with Amazon Bedrock
+
+Object-mapping for .NET
+
+Spring Data Redis for Java
+
+You can find a complete list of integrations on the integrations and frameworks hub.
+
+To learn more, refer to the develop with Redis documentation.
+
+## 
+ Deployment options
+ 
+ 
+ 
+ 
+ 
+
+You can deploy Redis with the following methods:
+
+As a service by using Redis Cloud, the fastest way to deploy Redis on your preferred cloud platform.
+
+By installing Redis Enterprise Software in an on-premises data center or on Cloud infrastructure.
+
+On a variety Kubernetes distributions by using the Redis Enterprise operator for Kubernetes.
+
+The following guides will help you to get started with your preferred deployment method.
+
+Get started with Redis Cloud by creating a database:
+
+The Redis Cloud quick start helps you create a free database. (Start here if you're new.)
+
+Create an Essentials database with a memory limit up to 12 GB.
+
+Create a Pro database that suits your workload and offers seamless scaling.
+
+Install a Redis Enterprise Software cluster:
+
+Redis Enterprise on Linux quick start
+
+Redis Enterprise on Docker quick start
+
+Get started with Redis Enterprise's Active-Active feature
+
+Install and upgrade Redis Enterprise
+
+Leverage Redis Enterprise for Kubernetes to simply deploy a Redis Enterprise cluster on Kubernetes:
+
+Deploy Redis Enterprise for Kubernetes
+
+Deploy Redis Enterprise for Kubernetes with OpenShift
+
+To learn more, refer to the Redis products documentation.
+
+## 
+ Provisioning and observability tools
+ 
+ 
+ 
+ 
+ 
+
+Pulumi provider for Redis Cloud
+
+Terraform provider for Redis Cloud
+
+Prometheus and Grafana with Redis Cloud
+
+Prometheus and Grafana with Redis Enterprise
+
+You can find a complete list of integrations on the libraries and tools hub.
+
+ 
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ Use cases
+
+ Data integration tools, libraries, and frameworks
+
+ Deployment options
+
+ Provisioning and observability tools
+
+
+# 3 Redis data types
+URL: https://redis.io/docs/latest/develop/data-types/
+
+Develop with Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Get started
+ 
+ 
+ 
+ 
+ 
+ 
+ What's new?
+ 
+ 
+ 
+ 
+ 
+ 
+ Quick starts
+ 
+ 
+ 
+ 
+ 
+ 
+ Client tools
+ 
+ 
+ 
+ 
+ 
+ 
+ Client APIs
+ 
+ 
+ 
+ 
+ 
+ 
+ Using commands
+ 
+ 
+ 
+ 
+ 
+ 
+ Data types
+ 
+ 
+ 
+ 
+ 
+ 
+ Compare data types
+ 
+ 
+ 
+ 
+ 
+ 
+ Strings
+ 
+ 
+ 
+ 
+ Arrays
+ 
+ 
+ 
+ 
+ Geospatial
+ 
+ 
+ 
+ 
+ Hashes
+ 
+ 
+ 
+ 
+ 
+ 
+ JSON
+ 
+ 
+ 
+ 
+ Lists
+ 
+ 
+ 
+ 
+ 
+ 
+ Probabilistic
+ 
+ 
+ 
+ 
+ Sets
+ 
+ 
+ 
+ 
+ Sorted sets
+ 
+ 
+ 
+ 
+ 
+ 
+ Streams
+ 
+ 
+ 
+ 
+ 
+ 
+ Time series
+ 
+ 
+ 
+ 
+ 
+ 
+ Vector sets
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for AI and search
+ 
+ 
+ 
+ 
+ 
+ 
+ Programmability
+ 
+ 
+ 
+ 
+ 
+ 
+ Use cases
+ 
+ 
+ 
+ 
+ 
+ 
+ Pub/sub
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Develop with Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis data types
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# 
+ Redis data types
+ 
+
+ Overview of data types supported by Redis
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis is a data structure server.
+At its core, Redis provides a collection of native data types that help you solve a wide variety of problems, from caching to
+queuing to
+event processing.
+Below is a short description of each data type, with links to broader overviews and command references.
+Each overview includes a comprehensive tutorial with code samples.
+
+## 
+ Data types
+ 
+ 
+ 
+ 
+ 
+
+Redis Open Source
+implements the following data types:
+
+ 
+ 
+ 
+ 
+ Strings
+ Bitfields
+ Bitmaps
+ Arrays
+ Geospatial indexes
+ Hashes
+ JSON
+ Lists
+ Probabilistic data types
+ Bloom filter
+ Count-min sketch
+ Cuckoo filter
+ HyperLogLog
+ t-digest
+ Top-K
+ Sets
+ Sorted sets
+ Streams
+ Time series
+ Vector sets
+ 
+
+ 
+
+ 
+ 
+ 
+### Strings
+
+ Strings
+
+ 
+
+ Redis strings are the most basic Redis data type, representing a sequence of bytes.
+For more information, see:
+
+Overview of Redis strings
+
+Redis string command reference
+
+ 
+
+ 
+ Bitfields
+
+ Bitfields
+
+ 
+
+ Redis bitfields efficiently encode multiple counters in a string value.
+Bitfields provide atomic get, set, and increment operations and support different overflow policies.
+For more information, see:
+
+Overview of Redis bitfields
+
+The BITFIELD command.
+
+ 
+
+ 
+ Bitmaps
+
+ Bitmaps
+
+ 
+
+ Redis bitmaps let you perform bitwise operations on strings.
+For more information, see:
+
+Overview of Redis bitmaps
+
+Redis bitmap command reference
+
+ 
+
+ 
+ 
+### Arrays
+
+ Arrays
+
+ 
+
+ Redis arrays are sparse, index-addressable sequences of strings.
+For more information, see:
+
+Overview of Redis arrays
+
+Redis array command reference
+
+ 
+
+ 
+ 
+### Geospatial indexes
+
+ Geospatial indexes
+
+ 
+
+ Redis geospatial indexes are useful for finding locations within a given geographic radius or bounding box.
+For more information, see:
+
+Overview of Redis geospatial indexes
+
+Redis geospatial indexes command reference
+
+ 
+
+ 
+ 
+### Hashes
+
+ Hashes
+
+ 
+
+ Redis hashes are record types modeled as collections of field-value pairs.
+As such, Redis hashes resemble Python dictionaries, Java HashMaps, and Ruby hashes.
+For more information, see:
+
+Overview of Redis hashes
+
+Redis hashes command reference
+
+ 
+
+ 
+ 
+### JSON
+
+ JSON
+
+ 
+
+ Redis JSON provides
+structured, hierarchical arrays and key-value objects that match
+the popular JSON text file
+format. You can import JSON text into Redis objects and access,
+modify, and query individual data elements.
+For more information, see:
+
+Overview of Redis JSON
+
+JSON command reference
+
+ 
+
+ 
+ 
+### Lists
+
+ Lists
+
+ 
+
+ Redis lists are lists of strings sorted by insertion order.
+For more information, see:
+
+Overview of Redis lists
+
+Redis list command reference
+
+ 
+
+ 
+ 
+### Probabilistic data types
+
+ Probabilistic data types
+
+ These data types let you gather and calculate statistics in a way
+that is approximate but highly efficient. The following types are
+available:
+
+Bloom filter
+
+Count-min sketch
+
+Cuckoo filter
+
+HyperLogLog
+
+t-digest
+
+Top-K
+
+ 
+
+ 
+ Bloom filter
+
+ Bloom filter
+
+ 
+
+ Redis Bloom filters
+let you check for the presence or absence of an element in a set. For more
+information, see:
+
+Overview of Redis Bloom filters
+
+Bloom filter command reference
+
+ 
+
+ 
+ Count-min sketch
+
+ Count-min sketch
+
+ 
+
+ Redis Count-min sketch
+estimate the frequency of a data point within a stream of values.
+For more information, see:
+
+Redis Count-min sketch overview
+
+Count-min sketch command reference
+
+ 
+
+ 
+ Cuckoo filter
+
+ Cuckoo filter
+
+ 
+
+ Redis Cuckoo filters
+let you check for the presence or absence of an element in a set. They are similar to
+Bloom filters but with slightly different trade-offs between features
+and performance. For more information, see:
+
+Overview of Redis Cuckoo filters
+
+Cuckoo filter command reference
+
+ 
+
+ 
+ HyperLogLog
+
+ HyperLogLog
+
+ 
+
+ The Redis HyperLogLog data structures provide probabilistic estimates of the cardinality (i.e., number of elements) of large sets. For more information, see:
+
+Overview of Redis HyperLogLog
+
+Redis HyperLogLog command reference
+
+ 
+
+ 
+ t-digest
+
+ t-digest
+
+ 
+
+ Redis t-digest
+structures estimate percentiles from a stream of data values. For more
+information, see:
+
+Redis t-digest overview
+
+t-digest command reference
+
+ 
+
+ 
+ Top-K
+
+ Top-K
+
+ 
+
+ Redis Top-K
+structures estimate the ranking of a data point within a stream of values.
+For more information, see:
+
+Redis Top-K overview
+
+Top-K command reference
+
+ 
+
+ 
+ 
+### Sets
+
+ Sets
+
+ 
+
+ Redis sets are unordered collections of unique strings that act like the sets from your favorite programming language (for example, Java HashSets, Python sets, and so on).
+With a Redis set, you can add, remove, and test for existence in O(1) time (in other words, regardless of the number of set elements).
+For more information, see:
+
+Overview of Redis sets
+
+Redis set command reference
+
+ 
+
+ 
+ 
+### Sorted sets
+
+ Sorted sets
+
+ 
+
+ Redis sorted sets are collections of unique strings that maintain order by each string's associated score.
+For more information, see:
+
+Overview of Redis sorted sets
+
+Redis sorted set command reference
+
+ 
+
+ 
+ 
+### Streams
+
+ Streams
+
+ 
+
+ A Redis stream is a data structure that acts like an append-only log.
+Streams help record events in the order they occur and then syndicate them for processing.
+For more information, see:
+
+Overview of Redis Streams
+
+Redis Streams command reference
+
+ 
+
+ 
+ 
+### Time series
+
+ Time series
+
+ 
+
+ Redis time series
+structures let you store and query timestamped data points.
+For more information, see:
+
+Redis time series overview
+
+Time series command reference
+
+ 
+
+ 
+ 
+### Vector sets
+
+ Vector sets
+
+ 
+
+ Redis vector sets are a specialized data type designed for managing high-dimensional vector data, enabling fast and efficient vector similarity search within Redis. Vector sets are optimized for use cases involving machine learning, recommendation systems, and semantic search, where each vector represents a data point in multi-dimensional space. Vector sets supports the HNSW (hierarchical navigable small world) algorithm, allowing you to store, index, and query vectors based on the cosine similarity metric. With vector sets, Redis provides native support for hybrid search, combining vector similarity with structured filters.
+For more information, see:
+
+Overview of Redis vector sets
+
+Redis vector set command reference
+
+ 
+
+ 
+
+ 
+
+See Compare data types
+for advice on which of the general-purpose data types is best for common tasks.
+
+## 
+ Adding extensions
+ 
+ 
+ 
+ 
+ 
+
+To extend the features provided by the included data types, use one of these options:
+
+Write your own custom server-side functions in Lua.
+
+Write your own Redis module using the modules API or check out the community-supported modules.
+
+ 
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ Data types
+
+ Adding extensions
+
+
+# 4 Keys and values
+URL: https://redis.io/docs/latest/develop/using-commands/keyspace/
+
+Develop with Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Get started
+ 
+ 
+ 
+ 
+ 
+ 
+ What's new?
+ 
+ 
+ 
+ 
+ 
+ 
+ Quick starts
+ 
+ 
+ 
+ 
+ 
+ 
+ Client tools
+ 
+ 
+ 
+ 
+ 
+ 
+ Client APIs
+ 
+ 
+ 
+ 
+ 
+ 
+ Using commands
+ 
+ 
+ 
+ 
+ 
+ 
+ Keys and values
+ 
+ 
+ 
+ 
+ Pipelining
+ 
+ 
+ 
+ 
+ Transactions
+ 
+ 
+ 
+ 
+ Multi-key operations
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Data types
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for AI and search
+ 
+ 
+ 
+ 
+ 
+ 
+ Programmability
+ 
+ 
+ 
+ 
+ 
+ 
+ Use cases
+ 
+ 
+ 
+ 
+ 
+ 
+ Pub/sub
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Develop with Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Using Redis commands
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Keys and values
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# 
+ Keys and values
+
+ Managing keys in Redis: Key expiration, scanning, altering and querying the key space
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Every data object that you store in a Redis database has its own unique
+key. The key is a string that you pass to Redis commands to
+retrieve the corresponding object or modify its data. The data object associated with a
+particular key is known as the value and the two together are known as
+as key-value pair.
+
+## 
+ Content of keys
+ 
+ 
+ 
+ 
+ 
+
+A key is typically a textual name that has some meaning within your
+data model. Unlike variable names in a programming language, Redis keys have few
+restrictions on their format, so keys with whitespace or punctuation characters
+are mostly fine (for example, "1st Attempt", or "% of price in $"). Redis doesn't
+support namespaces or other categories for keys, so you must take care to avoid
+name collisions. However, there is a convention for using the colon ":"
+character to split keys into sections (for example, "person:1", "person:2",
+"office:London", "office:NewYork:1"). You can use this as a simple way to collect
+keys together into categories.
+
+Although keys are usually textual, Redis actually implements binary-safe keys,
+so you can use any sequence of bytes as a valid key, such as a JPEG file or
+a struct value from your app. The empty string is also a valid key in Redis.
+
+There are also a few other things to bear in mind about keys:
+
+Very long keys are not a good idea. For instance, a key of 1024 bytes is a bad
+idea not only memory-wise, but also because the lookup of the key in the
+dataset may require several costly key-comparisons. Even when the task at hand
+is to match the existence of a large value, hashing it (for example
+with SHA1) is a better idea, especially from the perspective of memory
+and bandwidth.
+
+Very short keys are often not a good idea. There is little point in writing
+"u1000flw" as a key if you can instead write "user:1000:followers". The latter
+is more readable and the added space is minor compared to the space used by
+the key object itself and the value object. While short keys will obviously
+consume a bit less memory, your job is to find the right balance.
+
+Try to stick with a schema. For instance "object-type:id" is a good
+idea, as in "user:1000". Dots or dashes are often used for multi-word
+fields, as in "comment:4321:reply.to" or "comment:4321:reply-to".
+
+The maximum allowed key size is 512 MB.
+
+### 
+ Hashtags
+ 
+ 
+ 
+ 
+ 
+
+Redis uses hashing to retrieve the
+value associated with a key in a highly efficient way. Hashing involves combining the
+raw byte values from the key to produce an integer index number. The index is then
+used to locate the hash slot where the value for the key is stored.
+
+Normally, the whole key is used to calculate the hash index, but there are some
+situations where you need to hash only a part of the key. You can select the
+section of the key you want to hash using a pair of curly braces {...} to create
+a hashtag. For example, the keys person:1 and person:2 produce different
+hash indices but {person}:1 and {person}:2 produce the same index because
+only the person hashtag section in the braces is used for the hash calculation.
+
+A common use of hashtags is to allow
+multi-key operations
+with a clustered database (see
+Database clustering
+for more information). Redis doesn't allow most multi-key operations in a clustered database
+unless all the keys produce the same hash index. For example, the
+SINTER
+command finds the intersection
+of two different set values.
+This means that the command
+
+SINTER group:1 group:2
+
+won't work with a clustered database but
+
+SINTER {group}:1 {group}:2
+
+will work because the hashtag ensures the two keys produce the same hash index.
+
+Note that although hashtags are useful in certain cases, you shouldn't make
+a habit of using them generally. If you have too many keys mapped to the same
+hash slot then this will eventually harm the performance of your database.
+See Database clustering
+for more information about how to use hashtags.
+
+## 
+ Altering and querying the key space
+ 
+ 
+ 
+ 
+ 
+
+There are commands that are not defined on particular types, but are useful
+in order to interact with the space of keys, and thus, can be used with
+keys of any type.
+
+For example the EXISTS command returns 1 or 0 to signal if a given key
+exists or not in the database, while the DEL command deletes a key
+and associated value, whatever the value is.
+
+> set mykey hello
+OK
+> exists mykey
+(integer) 1
+> del mykey
+(integer) 1
+> exists mykey
+(integer) 0
+
+From the examples you can also see how DEL itself returns 1 or 0 depending on whether
+the key was removed (it existed) or not (there was no such key with that
+name).
+
+There are many key space related commands, but the above two are the
+essential ones together with the TYPE command, which returns the kind
+of value stored at the specified key:
+
+> set mykey x
+OK
+> type mykey
+string
+> del mykey
+(integer) 1
+> type mykey
+none
+
+## 
+ Key expiration
+ 
+ 
+ 
+ 
+ 
+
+Before moving on, we should look at an important Redis feature that works regardless of the type of value you're storing: key expiration. Key expiration lets you set a timeout for a key, also known as a "time to live", or "TTL". When the time to live elapses, the key is automatically destroyed.
+
+A few important notes about key expiration:
+
+They can be set both using seconds or milliseconds precision.
+
+However the expire time resolution is always 1 millisecond.
+
+Information about expires are replicated and persisted on disk, the time virtually passes when your Redis server remains stopped (this means that Redis saves the date at which a key will expire).
+
+Use the EXPIRE command to set a key's expiration:
+
+> set key some-value
+OK
+> expire key 5
+(integer) 1
+> get key (immediately)
+"some-value"
+> get key (after some time)
+(nil)
+
+The key vanished between the two GET calls, since the second call was
+delayed more than 5 seconds. In the example above we used EXPIRE in
+order to set the expire (it can also be used in order to set a different
+expire to a key already having one, like PERSIST can be used in order
+to remove the expire and make the key persistent forever). However we
+can also create keys with expires using other Redis commands. For example
+using SET options:
+
+> set key 100 ex 10
+OK
+> ttl key
+(integer) 9
+
+The example above sets a key with the string value 100, having an expire
+of ten seconds. Later the TTL command is called in order to check the
+remaining time to live for the key.
+
+In order to set and check expires in milliseconds, check the PEXPIRE and
+the PTTL commands, and the full list of SET options.
+
+## 
+ Navigating the keyspace
+ 
+ 
+ 
+ 
+ 
+
+### 
+ Scan
+ 
+ 
+ 
+ 
+ 
+
+To incrementally iterate over the keys in a Redis database in an efficient manner, you can use the SCAN command.
+
+Since SCAN allows for incremental iteration, returning only a small number of elements per call, it can be used in production without the downside of commands like KEYS or SMEMBERS that may block the server for a long time (even several seconds) when called against big collections of keys or elements.
+
+However while blocking commands like SMEMBERS are able to provide all the elements that are part of a Set in a given moment.
+The SCAN family of commands only offer limited guarantees about the returned elements since the collection that we incrementally iterate can change during the iteration process.
+
+### 
+ Keys
+ 
+ 
+ 
+ 
+ 
+
+Another way to iterate over the keyspace is to use the KEYS command, but this approach should be used with care, since KEYS will block the Redis server until all keys are returned.
+
+Warning: consider KEYS as a command that should only be used in production
+environments with extreme care.
+
+KEYS may ruin performance when it is executed against large databases.
+This command is intended for debugging and special operations, such as changing
+your keyspace layout.
+Don't use KEYS in your regular application code.
+If you're looking for a way to find keys in a subset of your keyspace, consider
+using SCAN or sets.
+
+Supported glob-style patterns:
+
+h?llo matches hello, hallo and hxllo
+
+h*llo matches hllo and heeeello
+
+h[ae]llo matches hello and hallo, but not hillo
+
+h[^e]llo matches hallo, hbllo, ... but not hello
+
+h[a-b]llo matches hallo and hbllo
+
+Use \ to escape special characters if you want to match them verbatim.
+
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ Content of keys
+ 
+ Hashtags
+
+ 
+ 
+
+ Altering and querying the key space
+
+ Key expiration
+
+ Navigating the keyspace
+ 
+ Scan
+
+ Keys
+
+
+# 5 Transactions
+URL: https://redis.io/docs/latest/develop/using-commands/transactions/
+
+Develop with Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Get started
+ 
+ 
+ 
+ 
+ 
+ 
+ What's new?
+ 
+ 
+ 
+ 
+ 
+ 
+ Quick starts
+ 
+ 
+ 
+ 
+ 
+ 
+ Client tools
+ 
+ 
+ 
+ 
+ 
+ 
+ Client APIs
+ 
+ 
+ 
+ 
+ 
+ 
+ Using commands
+ 
+ 
+ 
+ 
+ 
+ 
+ Keys and values
+ 
+ 
+ 
+ 
+ Pipelining
+ 
+ 
+ 
+ 
+ Transactions
+ 
+ 
+ 
+ 
+ Multi-key operations
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Data types
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for AI and search
+ 
+ 
+ 
+ 
+ 
+ 
+ Programmability
+ 
+ 
+ 
+ 
+ 
+ 
+ Use cases
+ 
+ 
+ 
+ 
+ 
+ 
+ Pub/sub
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Develop with Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Using Redis commands
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Transactions
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# 
+ Transactions
+
+ How transactions work in Redis
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Transactions allow the execution of a group of commands
+in a single step, they are centered around the commands
+MULTI, EXEC, DISCARD and WATCH.
+Redis Transactions make two important guarantees:
+
+All the commands in a transaction are serialized and executed
+sequentially. A request sent by another client will never be
+served in the middle of the execution of a Redis Transaction.
+This guarantees that the commands are executed as a single
+isolated operation.
+
+The EXEC command
+triggers the execution of all the commands in the transaction, so
+if a client loses the connection to the server in the context of a
+transaction before calling the EXEC command none of the operations
+are performed, instead if the EXEC command is called, all the
+operations are performed. When using the
+append-only file Redis makes sure
+to use a single write(2) syscall to write the transaction on disk.
+However if the Redis server crashes or is killed by the system administrator
+in some hard way it is possible that only a partial number of operations
+are registered. Redis will detect this condition at restart, and will exit with an error.
+Using the redis-check-aof tool it is possible to fix the
+append only file that will remove the partial transaction so that the
+server can start again.
+
+Starting with version 2.2, Redis allows for an extra guarantee to the
+above two, in the form of optimistic locking in a way very similar to a
+check-and-set (CAS) operation.
+This is documented later on this page.
+
+## 
+ Usage
+ 
+ 
+ 
+ 
+ 
+
+A Redis Transaction is entered using the MULTI command. The command
+always replies with OK. At this point the user can issue multiple
+commands. Instead of executing these commands, Redis will queue
+them. All the commands are executed once EXEC is called.
+
+Calling DISCARD instead will flush the transaction queue and will exit
+the transaction.
+
+The following example increments keys foo and bar atomically.
+
+> MULTI
+OK
+> INCR foo
+QUEUED
+> INCR bar
+QUEUED
+> EXEC
+1) (integer) 1
+2) (integer) 1
+
+As is clear from the session above, EXEC returns an
+array of replies, where every element is the reply of a single command
+in the transaction, in the same order the commands were issued.
+
+When a Redis connection is in the context of a MULTI request,
+all commands will reply with the string QUEUED (sent as a Status Reply
+from the point of view of the Redis protocol). A queued command is
+simply scheduled for execution when EXEC is called.
+
+## 
+ Errors inside a transaction
+ 
+ 
+ 
+ 
+ 
+
+During a transaction it is possible to encounter two kind of command errors:
+
+A command may fail to be queued, so there may be an error before EXEC is called.
+For instance the command may be syntactically wrong (wrong number of arguments,
+wrong command name, ...), or there may be some critical condition like an out of
+memory condition (if the server is configured to have a memory limit using the maxmemory directive).
+
+A command may fail after EXEC is called, for instance since we performed
+an operation against a key with the wrong value (like calling a list operation against a string value).
+
+Starting with Redis 2.6.5, the server will detect an error during the accumulation of commands.
+It will then refuse to execute the transaction returning an error during EXEC, discarding the transaction.
+
+Note for Redis < 2.6.5: Prior to Redis 2.6.5 clients needed to detect errors occurring prior to EXEC by checking
+the return value of the queued command: if the command replies with QUEUED it was
+queued correctly, otherwise Redis returns an error.
+If there is an error while queueing a command, most clients
+will abort and discard the transaction. Otherwise, if the client elected to proceed with the transaction
+the EXEC command would execute all commands queued successfully regardless of previous errors.
+
+Errors happening after EXEC instead are not handled in a special way:
+all the other commands will be executed even if some command fails during the transaction.
+
+This is more clear on the protocol level. In the following example one
+command will fail when executed even if the syntax is right:
+
+Trying 127.0.0.1...
+Connected to localhost.
+Escape character is '^]'.
+MULTI
++OK
+SET a abc
++QUEUED
+LPOP a
++QUEUED
+EXEC
+*2
++OK
+-WRONGTYPE Operation against a key holding the wrong kind of value
+
+EXEC returned a two-element array. The first element is the simple string OK,
+and the second is an error reply. It's up to the client library to find a
+sensible way to provide the error to the user.
+
+It's important to note that
+even when a command fails, all the other commands in the queue are processed – Redis will not stop the
+processing of commands.
+
+Another example, again using the wire protocol with telnet, shows how
+syntax errors are reported ASAP instead:
+
+MULTI
++OK
+INCR a b c
+-ERR wrong number of arguments for 'incr' command
+
+This time due to the syntax error the bad INCR command is not queued
+at all.
+
+## 
+ What about rollbacks?
+ 
+ 
+ 
+ 
+ 
+
+Redis does not support rollbacks of transactions since supporting rollbacks
+would have a significant impact on the simplicity and performance of Redis.
+
+## 
+ Discarding the command queue
+ 
+ 
+ 
+ 
+ 
+
+DISCARD can be used in order to abort a transaction. In this case, no
+commands are executed and the state of the connection is restored to
+normal.
+
+> SET foo 1
+OK
+> MULTI
+OK
+> INCR foo
+QUEUED
+> DISCARD
+OK
+> GET foo
+"1"
+
+## 
+ Optimistic locking using check-and-set
+ 
+ 
+ 
+ 
+ 
+
+WATCH is used to provide a check-and-set (CAS) behavior to Redis
+transactions.
+
+WATCHed keys are monitored in order to detect changes against them. If
+at least one watched key is modified before the EXEC command, the
+whole transaction aborts, and EXEC returns a null array in RESP2 or a null in RESP3 to notify that
+the transaction failed.
+
+For example, imagine we have the need to atomically increment the value
+of a key by 1 (let's suppose Redis doesn't have INCR).
+
+The first try may be the following:
+
+val = GET mykey
+val = val + 1
+SET mykey $val
+
+This will work reliably only if we have a single client performing the
+operation in a given time. If multiple clients try to increment the key
+at about the same time there will be a race condition. For instance,
+client A and B will read the old value, for instance, 10. The value will
+be incremented to 11 by both the clients, and finally SET as the value
+of the key. So the final value will be 11 instead of 12.
+
+Thanks to WATCH we are able to model the problem very well:
+
+WATCH mykey
+val = GET mykey
+val = val + 1
+MULTI
+SET mykey $val
+EXEC
+
+Using the above code, if there are race conditions and another client
+modifies the result of val in the time between our call to WATCH and
+our call to EXEC, the transaction will fail.
+
+We just have to repeat the operation hoping this time we'll not get a
+new race. This form of locking is called optimistic locking.
+In many use cases, multiple clients will be accessing different keys,
+so collisions are unlikely – usually there's no need to repeat the operation.
+
+Starting with version 8.4, Redis offers new atomic compare-and-set and compare-and-delete commands for string keys.
+A client can use a single (SET command with the IFEQ/IFNE/IFDEQ/IFDNE options to atomically update a string key only if its value has not changed since it was fetched.
+This is much simpler and faster.
+Similarly, a client can use a single DELEX command for compare-and-delete: atomically deleting a string key if its value hasn't changed since it was fetched.
+
+## 
+ WATCH explained
+ 
+ 
+ 
+ 
+ 
+
+So what is WATCH really about? It is a command that will
+make the EXEC conditional: we are asking Redis to perform
+the transaction only if none of the WATCHed keys were modified. This includes
+modifications made by the client, like write commands, and by Redis itself,
+like expiration or eviction. If keys were modified between when they were
+WATCHed and when the EXEC was received, the entire transaction will be aborted
+instead.
+
+NOTE
+
+In Redis versions before 6.0.9, an expired key would not cause a transaction
+to be aborted. More on this
+
+Commands within a transaction won't trigger the WATCH condition since they
+are only queued until the EXEC is sent.
+
+WATCH can be called multiple times. Simply all the WATCH calls will
+have the effects to watch for changes starting from the call, up to
+the moment EXEC is called. You can also send any number of keys to a
+single WATCH call.
+
+When EXEC is called, all keys are UNWATCHed, regardless of whether
+the transaction was aborted or not. Also when a client connection is
+closed, everything gets UNWATCHed.
+
+It is also possible to use the UNWATCH command (without arguments)
+in order to flush all the watched keys. Sometimes this is useful as we
+optimistically lock a few keys, since possibly we need to perform a
+transaction to alter those keys, but after reading the current content
+of the keys we don't want to proceed. When this happens we just call
+UNWATCH so that the connection can already be used freely for new
+transactions.
+
+### 
+ Using WATCH to implement ZPOP
+ 
+ 
+ 
+ 
+ 
+
+A good example to illustrate how WATCH can be used to create new
+atomic operations otherwise not supported by Redis is to implement ZPOP
+(ZPOPMIN, ZPOPMAX and their blocking variants have only been added
+in version 5.0), that is a command that pops the element with the lower
+score from a sorted set in an atomic way. This is the simplest
+implementation:
+
+WATCH zset
+element = ZRANGE zset 0 0
+MULTI
+ZREM zset element
+EXEC
+
+If EXEC returns a null array in RESP2 or a null in RESP3, we just repeat the operation.
+
+## 
+ Redis scripting and transactions
+ 
+ 
+ 
+ 
+ 
+
+Something else to consider for transaction like operations in redis are
+redis scripts which are transactional. Everything
+you can do with a Redis Transaction, you can also do with a script, and
+usually the script will be both simpler and faster.
+
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ Usage
+
+ Errors inside a transaction
+
+ What about rollbacks?
+
+ Discarding the command queue
+
+ Optimistic locking using check-and-set
+
+ WATCH explained
+ 
+ Using WATCH to implement ZPOP
+
+ 
+ 
+
+ Redis scripting and transactions
+
+
+# 6 Redis pipelining
+URL: https://redis.io/docs/latest/develop/using-commands/pipelining/
+
+Develop with Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Get started
+ 
+ 
+ 
+ 
+ 
+ 
+ What's new?
+ 
+ 
+ 
+ 
+ 
+ 
+ Quick starts
+ 
+ 
+ 
+ 
+ 
+ 
+ Client tools
+ 
+ 
+ 
+ 
+ 
+ 
+ Client APIs
+ 
+ 
+ 
+ 
+ 
+ 
+ Using commands
+ 
+ 
+ 
+ 
+ 
+ 
+ Keys and values
+ 
+ 
+ 
+ 
+ Pipelining
+ 
+ 
+ 
+ 
+ Transactions
+ 
+ 
+ 
+ 
+ Multi-key operations
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Data types
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for AI and search
+ 
+ 
+ 
+ 
+ 
+ 
+ Programmability
+ 
+ 
+ 
+ 
+ 
+ 
+ Use cases
+ 
+ 
+ 
+ 
+ 
+ 
+ Pub/sub
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Develop with Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Using Redis commands
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis pipelining
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# 
+ Redis pipelining
+
+ How to optimize round-trip times by batching Redis commands
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis pipelining is a technique for improving performance by issuing multiple commands at once without waiting for the response to each individual command. Pipelining is supported by most Redis clients. This document describes the problem that pipelining is designed to solve and how pipelining works in Redis.
+
+## 
+ Request/Response protocols and round-trip time (RTT)
+ 
+ 
+ 
+ 
+ 
+
+Redis is a TCP server using the client-server model and what is called a Request/Response protocol.
+
+This means that usually a request is accomplished with the following steps:
+
+The client sends a query to the server, and reads from the socket, usually in a blocking way, for the server response.
+
+The server processes the command and sends the response back to the client.
+
+So for instance a four commands sequence is something like this:
+
+Client: INCR X
+
+Server: 1
+
+Client: INCR X
+
+Server: 2
+
+Client: INCR X
+
+Server: 3
+
+Client: INCR X
+
+Server: 4
+
+Clients and Servers are connected via a network link.
+Such a link can be very fast (a loopback interface) or very slow (a connection established over the Internet with many hops between the two hosts).
+Whatever the network latency is, it takes time for the packets to travel from the client to the server, and back from the server to the client to carry the reply.
+
+This time is called RTT (Round Trip Time).
+It's easy to see how this can affect performance when a client needs to perform many requests in a row (for instance adding many elements to the same list, or populating a database with many keys).
+For instance if the RTT time is 250 milliseconds (in the case of a very slow link over the Internet), even if the server is able to process 100k requests per second, we'll be able to process at max four requests per second.
+
+If the interface used is a loopback interface, the RTT is much shorter, typically sub-millisecond, but even this will add up to a lot if you need to perform many writes in a row.
+
+Fortunately there is a way to improve this use case.
+
+## 
+ Redis Pipelining
+ 
+ 
+ 
+ 
+ 
+
+A Request/Response server can be implemented so that it is able to process new requests even if the client hasn't already read the old responses.
+This way it is possible to send multiple commands to the server without waiting for the replies at all, and finally read the replies in a single step.
+
+This is called pipelining, and is a technique widely in use for many decades.
+For instance many POP3 protocol implementations already support this feature, dramatically speeding up the process of downloading new emails from the server.
+
+Redis has supported pipelining since its early days, so whatever version you are running, you can use pipelining with Redis.
+This is an example using the raw netcat utility:
+
+$ (printf "PING\r\nPING\r\nPING\r\n"; sleep 1) | nc localhost 6379
++PONG
++PONG
++PONG
+
+This time we don't pay the cost of RTT for every call, but just once for the three commands.
+
+To be explicit, with pipelining the order of operations of our very first example will be the following:
+
+Client: INCR X
+
+Client: INCR X
+
+Client: INCR X
+
+Client: INCR X
+
+Server: 1
+
+Server: 2
+
+Server: 3
+
+Server: 4
+
+IMPORTANT NOTE: While the client sends commands using pipelining, the server will be forced to queue the replies, using memory. So if you need to send a lot of commands with pipelining, it is better to send them as batches each containing a reasonable number, for instance 10k commands, read the replies, and then send another 10k commands again, and so forth. The speed will be nearly the same, but the additional memory used will be at most the amount needed to queue the replies for these 10k commands.
+
+## 
+ It's not just a matter of RTT
+ 
+ 
+ 
+ 
+ 
+
+Pipelining is not just a way to reduce the latency cost associated with the
+round trip time, it actually greatly improves the number of operations
+you can perform per second in a given Redis server.
+This is because without using pipelining, serving each command is very cheap from
+the point of view of accessing the data structures and producing the reply,
+but it is very costly from the point of view of doing the socket I/O. This
+involves calling the read() and write() syscall, that means going from user
+land to kernel land.
+The context switch is a huge speed penalty.
+
+When pipelining is used, many commands are usually read with a single read()
+system call, and multiple replies are delivered with a single write() system
+call. Consequently, the number of total queries performed per second
+initially increases almost linearly with longer pipelines, and eventually
+reaches 10 times the baseline obtained without pipelining, as shown in this figure.
+
+## 
+ A real world code example
+ 
+ 
+ 
+ 
+ 
+
+In the following benchmark we'll use the Redis Ruby client, supporting pipelining, to test the speed improvement due to pipelining:
+
+require 'rubygems'
+require 'redis'
+
+def bench(descr)
+ start = Time.now
+ yield
+ puts "#{descr} #{Time.now - start} seconds"
+end
+
+def without_pipelining
+ r = Redis.new
+ 10_000.times do
+ r.ping
+ end
+end
+
+def with_pipelining
+ r = Redis.new
+ r.pipelined do |rp|
+ 10_000.times do
+ rp.ping
+ end
+ end
+end
+
+bench('without pipelining') do
+ without_pipelining
+end
+bench('with pipelining') do
+ with_pipelining
+end
+
+Running the above simple script yields the following figures on my Mac OS X system, running over the loopback interface, where pipelining will provide the smallest improvement as the RTT is already pretty low:
+
+without pipelining 1.185238 seconds
+with pipelining 0.250783 seconds
+
+As you can see, using pipelining, we improved the transfer by a factor of five.
+
+## 
+ Pipelining vs Scripting
+ 
+ 
+ 
+ 
+ 
+
+Using Redis scripting, available since Redis 2.6, a number of use cases for pipelining can be addressed more efficiently using scripts that perform a lot of the work needed at the server side.
+A big advantage of scripting is that it is able to both read and write data with minimal latency, making operations like read, compute, write very fast (pipelining can't help in this scenario since the client needs the reply of the read command before it can call the write command).
+
+Sometimes the application may also want to send EVAL or EVALSHA commands in a pipeline.
+This is entirely possible and Redis explicitly supports it with the SCRIPT LOAD command (it guarantees that EVALSHA can be called without the risk of failing).
+
+## 
+ Appendix: Why are busy loops slow even on the loopback interface?
+ 
+ 
+ 
+ 
+ 
+
+Even with all the background covered in this page, you may still wonder why
+a Redis benchmark like the following (in pseudo code), is slow even when
+executed in the loopback interface, when the server and the client are running
+in the same physical machine:
+
+FOR-ONE-SECOND:
+ Redis.SET("foo","bar")
+END
+
+After all, if both the Redis process and the benchmark are running in the same
+box, isn't it just copying messages in memory from one place to another without
+any actual latency or networking involved?
+
+The reason is that processes in a system are not always running, actually it is
+the kernel scheduler that lets the process run.
+So, for instance, when the benchmark is allowed to run, it reads the reply from the Redis server (related to the last command executed), and writes a new command.
+The command is now in the loopback interface buffer, but in order to be read by the server, the kernel should schedule the server process (currently blocked in a system call)
+to run, and so forth.
+So in practical terms the loopback interface still involves network-like latency, because of how the kernel scheduler works.
+
+Basically a busy loop benchmark is the silliest thing that can be done when
+metering performances on a networked server. The wise thing is just avoiding
+benchmarking in this way.
+
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ Request/Response protocols and round-trip time (RTT)
+
+ Redis Pipelining
+
+ It's not just a matter of RTT
+
+ A real world code example
+
+ Pipelining vs Scripting
+
+ Appendix: Why are busy loops slow even on the loopback interface?
+
+
+# 7 Key eviction
+URL: https://redis.io/docs/latest/develop/reference/eviction/
+
+Develop with Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Get started
+ 
+ 
+ 
+ 
+ 
+ 
+ What's new?
+ 
+ 
+ 
+ 
+ 
+ 
+ Quick starts
+ 
+ 
+ 
+ 
+ 
+ 
+ Client tools
+ 
+ 
+ 
+ 
+ 
+ 
+ Client APIs
+ 
+ 
+ 
+ 
+ 
+ 
+ Using commands
+ 
+ 
+ 
+ 
+ 
+ 
+ Data types
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for AI and search
+ 
+ 
+ 
+ 
+ 
+ 
+ Programmability
+ 
+ 
+ 
+ 
+ 
+ 
+ Use cases
+ 
+ 
+ 
+ 
+ 
+ 
+ Pub/sub
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ 
+ Command tips
+ 
+ 
+ 
+ 
+ Client-side caching
+ 
+ 
+ 
+ 
+ 
+ 
+ Modules API
+ 
+ 
+ 
+ 
+ Sentinel clients
+ 
+ 
+ 
+ 
+ Command key specifications
+ 
+ 
+ 
+ 
+ Protocol spec
+ 
+ 
+ 
+ 
+ Client handling
+ 
+ 
+ 
+ 
+ Eviction
+ 
+ 
+ 
+ 
+ Command arguments
+ 
+ 
+ 
+ 
+ 
+ 
+ Errors
+ 
+ 
+ 
+ 
+ Gopher protocol
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Develop with Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis reference
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Key eviction
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# 
+ Key eviction
+
+ Overview of Redis key eviction policies (LRU, LFU, etc.)
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis is commonly used as a cache to speed up read accesses to a slower server
+or database. Since cache entries are copies of persistently-stored data, it
+is usually safe to evict them when the cache runs out of memory (they can be
+cached again in the future if necessary).
+
+Redis lets you specify an eviction policy to evict keys automatically
+when the size of the cache exceeds a set memory limit. Whenever a client
+runs a new command that adds more data to the cache, Redis checks the memory usage.
+If it is greater than the limit, Redis evicts keys according to the chosen
+eviction policy until the total memory used is back below the limit.
+
+Note that when a command adds a lot of data to the cache (for example, a big set
+intersection stored into a new key), this might temporarily exceed the limit by
+a large amount.
+
+The sections below explain how to configure the memory limit for the cache
+and also describe the available eviction policies and when to
+use them.
+
+## 
+ Using the maxmemory configuration directive
+ 
+ 
+ 
+ 
+ 
+
+The maxmemory configuration directive specifies
+the maximum amount of memory to use for the cache data. You can
+set maxmemory with the redis.conf
+file at startup time. For example, to configure a memory limit of 100 megabytes,
+you can use the following directive inside redis.conf:
+
+maxmemory 100mb
+
+You can also use CONFIG SET to
+set maxmemory at runtime using redis-cli:
+
+> CONFIG SET maxmemory 100mb
+
+Set maxmemory to zero to specify that you don't want to limit the memory
+for the dataset. This is the default behavior for 64-bit systems, while 32-bit
+systems use an implicit memory limit of 3GB.
+
+When the size of your cache exceeds the limit set by maxmemory, Redis will
+enforce your chosen eviction policy to prevent any
+further growth of the cache.
+
+### 
+ Setting maxmemory for a replicated or persisted instance
+ 
+ 
+ 
+ 
+ 
+
+If you are using
+replication
+or persistence
+for a server, Redis will use some RAM as a buffer to store the set of updates waiting
+to be written to the replicas or AOF files.
+The memory used by this buffer is not included in the total that
+is compared to maxmemory to see if eviction is required.
+
+This is because the key evictions themselves generate updates that must be added
+to the buffer. If the updates were counted among the used
+memory then in some circumstances, the memory saved by
+evicting keys would be immediately used up by the update data added to the buffer.
+This, in turn, would trigger even more evictions and the resulting feedback loop
+could evict many items from the cache unnecessarily.
+
+If you are using replication or persistence, we recommend that you set
+maxmemory to leave a little RAM free to store the buffers. Note that this is not
+necessary for the noeviction policy (see the section below
+for more information about eviction policies).
+
+The INFO command returns a
+mem_not_counted_for_evict value in the memory section (you can use
+the INFO memory option to see just this section). This is the amount of
+memory currently used by the buffers. Although the exact amount will vary,
+you can use it to estimate how much to subtract from the total available RAM
+before setting maxmemory.
+
+## 
+ Eviction policies
+ 
+ 
+ 
+ 
+ 
+
+Use the maxmemory-policy configuration directive to select the eviction
+policy you want to use when the limit set by maxmemory is reached.
+
+The following policies are available:
+
+noeviction: Keys are not evicted but the server will return an error
+when you try to execute commands that cache new data. If your database uses replication
+then this condition only applies to the primary database. Note that commands that only
+read existing data still work as normal.
+
+allkeys-lru: Evict the least recently used (LRU) keys.
+
+allkeys-lrm: Evict the least recently modified (LRM) keys.
+
+allkeys-lfu: Evict the least frequently used (LFU) keys.
+
+allkeys-random: Evict keys at random.
+
+volatile-lru: Evict the least recently used keys that have an associated expiration (TTL).
+
+volatile-lrm: Evict the least recently modified keys that have an associated expiration (TTL).
+
+volatile-lfu: Evict the least frequently used keys that have an associated expiration (TTL).
+
+volatile-random: Evicts random keys that have an associated expiration (TTL).
+
+volatile-ttl: Evict keys with an associated expiration (TTL) that have the shortest remaining TTL value.
+
+The volatile-xxx policies behave like noeviction if no keys have an associated expiration.
+
+You should choose an eviction policy that fits the way your app
+accesses keys. You may be able to predict the access pattern in advance
+but you can also use information from the INFO command at runtime to
+check or improve your choice of policy (see
+Using the INFO command below for more information).
+
+As a rule of thumb:
+
+Use allkeys-lru when you expect that a subset of elements will be accessed far
+more often than the rest. This is a very common case according to the
+Pareto principle, so
+allkeys-lru is a good default option if you have no reason to prefer any others.
+
+Use allkeys-lrm when you want to preserve frequently read data but evict data
+that hasn't been modified recently. This is useful for read-heavy workloads where
+you want to distinguish between data that's actively being updated versus data
+that's only being read.
+
+Use allkeys-random when you expect all keys to be accessed with roughly equal
+frequency. An example of this is when your app reads data items in a repeating cycle.
+
+Use volatile-ttl if your code can estimate which keys are good candidates for eviction
+and assign short TTLs to them. Note also that if you make good use of
+key expiration, then you are less likely to run into the cache memory limit because keys
+will often expire before they need to be evicted.
+
+The volatile-lru, volatile-lrm, and volatile-random policies are mainly useful when you want to use
+a single Redis instance for both caching and for a set of persistent keys. However,
+you should consider running two separate Redis instances in a case like this, if possible.
+
+Also note that setting an expire value for a key costs memory, so a
+policy like allkeys-lru is more memory efficient since it doesn't need an
+expire value to operate.
+
+### 
+ Using the INFO command
+ 
+ 
+ 
+ 
+ 
+
+The INFO command provides several pieces
+of data that are useful for checking the performance of your cache. In particular,
+the INFO stats section includes two important entries, keyspace_hits (the number of
+times keys were successfully found in the cache) and keyspace_misses (the number
+of times a key was requested but was not in the cache). The calculation below gives
+the percentage of attempted accesses that were satisfied from the cache:
+
+keyspace_hits / (keyspace_hits + keyspace_misses) * 100
+
+Check that this is roughly equal to what you would expect for your app
+(naturally, a higher percentage indicates better cache performance).
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ Note:
+
+ When the EXISTS
+command reports that a key is absent then this is counted as a keyspace miss.
+
+ 
+If the percentage of hits is lower than expected, then this might
+mean you are not using the best eviction policy. For example, if
+you believe that a small subset of "hot" data (that will easily fit into the
+cache) should account for about 75% of accesses, you could reasonably
+expect the percentage of keyspace hits to be around 75%. If the actual
+percentage is lower, check the value of evicted_keys (also returned by
+INFO stats). A high proportion of evictions would suggest that the
+wrong keys are being evicted too often by your chosen policy
+(so allkeys-lru might be a good option here). If the
+value of evicted_keys is low and you are using key expiration, check
+expired_keys to see how many keys have expired. If this number is high,
+you might be using a TTL that is too low or you are choosing the wrong
+keys to expire and this is causing keys to disappear from the cache
+before they should.
+
+Other useful pieces of information returned by INFO include:
+
+used_memory_dataset: (memory section) The amount of memory used for
+cached data. If this is greater than maxmemory, then the difference
+is the amount by which maxmemory has been exceeded.
+
+current_eviction_exceeded_time: (stats section) The time since
+the cache last started to exceed maxmemory.
+
+blessed_keys: (stats section) The number of keys currently
+protected from eviction.
+
+commandstats section: Among other things, this reports the number of
+times each command issued to the server has been rejected. If you are
+using noeviction or one of the volatile_xxx policies, you can use
+this to find which commands are being stopped by the maxmemory limit
+and how often it is happening.
+
+## 
+ Approximated LRU algorithm
+ 
+ 
+ 
+ 
+ 
+
+The Redis LRU algorithm uses an approximation of the least recently used
+keys rather than calculating them exactly. It samples a small number of keys
+at random and then evicts the ones with the longest time since last access.
+
+From Redis 3.0 onwards, the algorithm also tracks a pool of good
+candidates for eviction. This improves the performance of the algorithm, making
+it a close approximation to a true LRU algorithm.
+
+(Redis Open Source only) You can tune the performance of the algorithm by changing the number of samples to check
+before every eviction with the maxmemory-samples configuration directive:
+
+maxmemory-samples 5
+
+See these pages for information on eviction policies in: (1) Redis Software and (2) Redis Cloud.
+
+The reason Redis does not use a true LRU implementation is because it
+costs more memory. However, the approximation is virtually equivalent for an
+application using Redis. This figure compares
+the LRU approximation used by Redis with true LRU.
+
+The test to generate the above graphs filled a Redis server with a given number of keys. The keys were accessed from the first to the last. The first keys are the best candidates for eviction using an LRU algorithm. Later more 50% of keys are added, in order to force half of the old keys to be evicted.
+
+You can see three kind of dots in the graphs, forming three distinct bands.
+
+The light gray band are objects that were evicted.
+
+The gray band are objects that were not evicted.
+
+The green band are objects that were added.
+
+In a theoretical LRU implementation we expect that, among the old keys, the first half will be expired. The Redis LRU algorithm will instead only probabilistically expire the older keys.
+
+As you can see Redis 3.0 does a better job with 5 samples compared to Redis 2.8, however most objects that are among the latest accessed are still retained by Redis 2.8. Using a sample size of 10 in Redis 3.0 the approximation is very close to the theoretical performance of Redis 3.0.
+
+Note that LRU is just a model to predict how likely a given key will be accessed in the future. Moreover, if your data access pattern closely
+resembles the power law, most of the accesses will be in the set of keys
+the LRU approximated algorithm can handle well.
+
+In simulations we found that using a power law access pattern, the difference between true LRU and Redis approximation were minimal or non-existent.
+
+However you can raise the sample size to 10 at the cost of some additional CPU
+usage to closely approximate true LRU, and check if this makes a
+difference in your cache misses rate.
+
+To experiment in production with different values for the sample size by using
+the CONFIG SET maxmemory-samples <count> command, is very simple.
+
+## 
+ LFU eviction
+ 
+ 
+ 
+ 
+ 
+
+Starting with Redis 4.0, the Least Frequently Used eviction mode is available. This mode may work better (provide a better
+hits/misses ratio) in certain cases. In LFU mode, Redis will try to track
+the frequency of access of items, so the ones used rarely are evicted. This means
+the keys used often have a higher chance of remaining in memory.
+
+To configure the LFU mode, the following policies are available:
+
+volatile-lfu Evict using approximated LFU among the keys with an expire set.
+
+allkeys-lfu Evict any key using approximated LFU.
+
+LFU is approximated like LRU: it uses a probabilistic counter, called a Morris counter to estimate the object access frequency using just a few bits per object, combined with a decay period so that the counter is reduced over time. At some point we no longer want to consider keys as frequently accessed, even if they were in the past, so that the algorithm can adapt to a shift in the access pattern.
+
+That information is sampled similarly to what happens for LRU (as explained in the previous section of this documentation) to select a candidate for eviction.
+
+However unlike LRU, LFU has certain tunable parameters: for example, how fast
+should a frequent item lower in rank if it gets no longer accessed? It is also possible to tune the Morris counters range to better adapt the algorithm to specific use cases.
+
+By default Redis is configured to:
+
+Saturate the counter at, around, one million requests.
+
+Decay the counter every one minute.
+
+Those should be reasonable values and were tested experimentally, but the user may want to play with these configuration settings to pick optimal values.
+
+Instructions about how to tune these parameters can be found inside the example redis.conf file in the source distribution. Briefly, they are:
+
+lfu-log-factor 10
+lfu-decay-time 1
+
+The decay time is the obvious one, it is the amount of minutes a counter should be decayed, when sampled and found to be older than that value. A special value of 0 means: we will never decay the counter.
+
+The counter logarithm factor changes how many hits are needed to saturate the frequency counter, which is just in the range 0-255. The higher the factor, the more accesses are needed to reach the maximum. The lower the factor, the better is the resolution of the counter for low accesses, according to the following table:
+
++--------+------------+------------+------------+------------+------------+
+| factor | 100 hits | 1000 hits | 100K hits | 1M hits | 10M hits |
++--------+------------+------------+------------+------------+------------+
+| 0 | 104 | 255 | 255 | 255 | 255 |
++--------+------------+------------+------------+------------+------------+
+| 1 | 18 | 49 | 255 | 255 | 255 |
++--------+------------+------------+------------+------------+------------+
+| 10 | 10 | 18 | 142 | 255 | 255 |
++--------+------------+------------+------------+------------+------------+
+| 100 | 8 | 11 | 49 | 143 | 255 |
++--------+------------+------------+------------+------------+------------+
+
+So basically the factor is a trade off between better distinguishing items with low accesses VS distinguishing items with high accesses. More information is available in the example redis.conf file.
+
+## 
+ LRM eviction
+ 
+ 
+ 
+ 
+ 
+
+Starting with Redis 8.6, the Least Recently Modified (LRM) eviction policy is available. LRM is similar to LRU but only updates the timestamp on write operations, not read operations. This makes it useful for evicting keys that haven't been modified recently, regardless of how frequently they are read.
+
+The key difference between LRU and LRM is:
+
+LRU (Least Recently Used): Updates the access timestamp on both read and write operations
+
+LRM (Least Recently Modified): Updates the access timestamp only on write operations
+
+This distinction makes LRM particularly useful in scenarios where:
+
+Your application has a clear distinction between read-heavy and write-heavy workloads
+
+You want to evict stale data that hasn't been updated, regardless of read activity
+
+To configure LRM eviction, the following policies are available:
+
+volatile-lrm Evict using LRM among the keys with an associated expiration (TTL).
+
+allkeys-lrm Evict any key using LRM.
+
+Like LRU, LRM uses an approximation algorithm that samples a small number of keys at random and evicts the ones with the longest time since last modification. The same maxmemory-samples configuration directive that affects LRU performance also applies to LRM.
+
+## 
+ Protecting keys from eviction
+ 
+ 
+ 
+ 
+ 
+
+Starting with Redis 8.12, you can protect individual keys from eviction with the
+BLESS SET and
+BLESS CLEAR commands, regardless of the
+configured maxmemory-policy. Use BLESS GET
+to check a key's protection status, and BLESS SCAN
+to iterate the protected keys in the current database.
+
+> SET session:42 "some value"
+OK
+> BLESS SET session:42 NO-EVICT
+(integer) 1
+
+A protected key is never chosen as an eviction candidate, whichever eviction policy
+is active (allkeys-lru, allkeys-lfu, allkeys-random, or any volatile-xxx
+variant). This means it's possible to protect enough keys that Redis can't free
+enough memory to satisfy maxmemory through eviction alone. When that happens, Redis
+tolerates some overshoot: writes keep succeeding until used_memory would exceed
+1.25 times maxmemory, and only then start failing with the usual out-of-memory
+error. This overshoot tolerance applies uniformly across every maxmemory-policy
+value.
+
+The INFO command reports the total number of
+protected keys as blessed_keys in the stats section, and
+MEMORY STATS reports the per-database
+dictionary overhead of tracking them as overhead.hashtable.blessed.
+
+See BLESS SET for how protection persists
+across restarts and interacts with DUMP and
+RESTORE.
+
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ Using the maxmemory configuration directive
+ 
+ Setting maxmemory for a replicated or persisted instance
+
+ 
+ 
+
+ Eviction policies
+ 
+ Using the INFO command
+
+ 
+ 
+
+ Approximated LRU algorithm
+
+ LFU eviction
+
+ LRM eviction
+
+ Protecting keys from eviction
+
+
+# 8 Redis persistence
+URL: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+
+Develop with Redis
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ latest
+ ▼
+ ▲
+ 
+ latest
+ v8.0
+ v7.22
+ v7.8
+ v7.4
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ latest
+ ▼
+ ▲
+ 
+ latest
+ v8.2.0
+ v8.0.18
+ v8.0
+ v7.22
+ v7.8.6
+ v7.8.4
+ v7.4.6
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Install and upgrade
+ 
+ 
+ 
+ 
+ 
+ 
+ Manage Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Administration
+ 
+ 
+ 
+ 
+ 
+ 
+ Security
+ 
+ 
+ 
+ 
+ Configuration
+ 
+ 
+ 
+ 
+ High availability with Sentinel
+ 
+ 
+ 
+ 
+ Replication
+ 
+ 
+ 
+ 
+ Scale with Redis Cluster
+ 
+ 
+ 
+ 
+ Persistence
+ 
+ 
+ 
+ 
+ 
+ 
+ Optimization
+ 
+ 
+ 
+ 
+ Troubleshooting
+ 
+ 
+ 
+ 
+ Debugging
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source and Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Radar
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ Redis Data Integration (RDI)
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis products
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis Open Source
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Manage Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis persistence
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# Redis persistence
+
+ How Redis writes data to disk
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Persistence refers to the writing of data to durable storage, such as a solid-state disk (SSD). Redis provides a range of persistence options. These include:
+
+RDB (Redis Database): RDB persistence performs point-in-time snapshots of your dataset at specified intervals.
+
+AOF (Append Only File): AOF persistence logs every write operation received by the server. These operations can then be replayed again at server startup, reconstructing the original dataset. Commands are logged using the same format as the Redis protocol itself.
+
+No persistence: You can disable persistence completely. This is sometimes used when caching.
+
+RDB + AOF: You can also combine both AOF and RDB in the same instance.
+
+If you'd rather not think about the tradeoffs between these different persistence strategies, you may want to consider Redis Software's persistence options, which can be pre-configured using a UI.
+
+To learn more about how to evaluate your Redis persistence strategy, read on.
+
+## 
+ RDB advantages
+ 
+ 
+ 
+ 
+ 
+
+RDB is a very compact single-file point-in-time representation of your Redis data. RDB files are perfect for backups. For instance you may want to archive your RDB files every hour for the latest 24 hours, and to save an RDB snapshot every day for 30 days. This allows you to easily restore different versions of the data set in case of disasters.
+
+RDB is very good for disaster recovery, being a single compact file that can be transferred to far data centers, or onto Amazon S3 (possibly encrypted).
+
+RDB maximizes Redis performances since the only work the Redis parent process needs to do in order to persist is forking a child that will do all the rest. The parent process will never perform disk I/O or alike.
+
+RDB allows faster restarts with big datasets compared to AOF.
+
+On replicas, RDB supports partial resynchronizations after restarts and failovers.
+
+## 
+ RDB disadvantages
+ 
+ 
+ 
+ 
+ 
+
+RDB is NOT good if you need to minimize the chance of data loss in case Redis stops working (for example after a power outage). You can configure different save points where an RDB is produced (for instance after at least five minutes and 100 writes against the data set, you can have multiple save points). However you'll usually create an RDB snapshot every five minutes or more, so in case of Redis stopping working without a correct shutdown for any reason you should be prepared to lose the latest minutes of data.
+
+RDB needs to fork() often in order to persist on disk using a child process. fork() can be time consuming if the dataset is big, and may result in Redis stopping serving clients for some milliseconds or even for one second if the dataset is very big and the CPU performance is not great. AOF also needs to fork() but less frequently and you can tune how often you want to rewrite your logs without any trade-off on durability.
+
+## 
+ AOF advantages
+ 
+ 
+ 
+ 
+ 
+
+Using AOF Redis is much more durable: you can have different fsync policies: no fsync at all, fsync every second, fsync at every query. With the default policy of fsync every second, write performance is still great. fsync is performed using a background thread and the main thread will try hard to perform writes when no fsync is in progress, so you can only lose one second worth of writes.
+
+The AOF log is an append-only log, so there are no seeks, nor corruption problems if there is a power outage. Even if the log ends with a half-written command for some reason (disk full or other reasons) the redis-check-aof tool is able to fix it easily.
+
+Redis is able to automatically rewrite the AOF in background when it gets too big. The rewrite is completely safe as while Redis continues appending to the old file, a completely new one is produced with the minimal set of operations needed to create the current data set, and once this second file is ready Redis switches the two and starts appending to the new one.
+
+AOF contains a log of all the operations one after the other in an easy to understand and parse format. You can even easily export an AOF file. For instance even if you've accidentally flushed everything using the FLUSHALL command, as long as no rewrite of the log was performed in the meantime, you can still save your data set just by stopping the server, removing the latest command, and restarting Redis again.
+
+## 
+ AOF disadvantages
+ 
+ 
+ 
+ 
+ 
+
+AOF files are usually bigger than the equivalent RDB files for the same dataset.
+
+AOF can be slower than RDB depending on the exact fsync policy. In general with fsync set to every second performance is still very high, and with fsync disabled it should be exactly as fast as RDB even under high load. Still RDB is able to provide more guarantees about the maximum latency even in the case of a huge write load.
+
+Redis < 7.0
+
+AOF can use a lot of memory if there are writes to the database during a rewrite (these are buffered in memory and written to the new AOF at the end).
+
+All write commands that arrive during rewrite are written to disk twice.
+
+Redis could freeze writing and fsyncing these write commands to the new AOF file at the end of the rewrite.
+
+## 
+ Ok, so what should I use?
+ 
+ 
+ 
+ 
+ 
+
+The general indication you should use both persistence methods is if
+you want a degree of data safety comparable to what PostgreSQL can provide you.
+
+If you care a lot about your data, but still can live with a few minutes of
+data loss in case of disasters, you can simply use RDB alone.
+
+There are many users using AOF alone, but we discourage it since to have an
+RDB snapshot from time to time is a great idea for doing database backups,
+for faster restarts, and in the event of bugs in the AOF engine.
+
+The following sections will illustrate a few more details about the two persistence models.
+
+## 
+ Snapshotting
+ 
+ 
+ 
+ 
+ 
+
+By default Redis saves snapshots of the dataset on disk, in a binary
+file called dump.rdb. You can configure Redis to have it save the
+dataset every N seconds if there are at least M changes in the dataset,
+or you can manually call the SAVE or BGSAVE commands.
+
+For example, this configuration will make Redis automatically dump the
+dataset to disk every 60 seconds if at least 1000 keys changed:
+
+save 60 1000
+
+This strategy is known as snapshotting.
+
+### 
+ How it works
+ 
+ 
+ 
+ 
+ 
+
+Whenever Redis needs to dump the dataset to disk, this is what happens:
+
+Redis forks. We now have a child
+and a parent process.
+
+The child starts to write the dataset to a temporary RDB file.
+
+When the child is done writing the new RDB file, it replaces the old
+one.
+
+This method allows Redis to benefit from copy-on-write semantics.
+
+## 
+ Append-only file
+ 
+ 
+ 
+ 
+ 
+
+Snapshotting is not very durable. If your computer running Redis stops,
+your power line fails, or you accidentally kill -9 your instance, the
+latest data written to Redis will be lost. While this may not be a big
+deal for some applications, there are use cases for full durability, and
+in these cases Redis snapshotting alone is not a viable option.
+
+The append-only file is an alternative, fully-durable strategy for
+Redis. It became available in version 1.1.
+
+You can turn on the AOF in your configuration file:
+
+appendonly yes
+
+From now on, every time Redis receives a command that changes the
+dataset (e.g. SET) it will append it to the AOF. When you restart
+Redis it will re-play the AOF to rebuild the state.
+
+Since Redis 7.0.0, Redis uses a multi part AOF mechanism.
+That is, the original single AOF file is split into base file (at most one) and incremental files (there may be more than one).
+The base file represents an initial (RDB or AOF format) snapshot of the data present when the AOF is rewritten.
+The incremental files contains incremental changes since the last base AOF file was created. All these files are put in a separate directory and are tracked by a manifest file.
+
+### 
+ Log rewriting
+ 
+ 
+ 
+ 
+ 
+
+The AOF gets bigger and bigger as write operations are
+performed. For example, if you are incrementing a counter 100 times,
+you'll end up with a single key in your dataset containing the final
+value, but 100 entries in your AOF. 99 of those entries are not needed
+to rebuild the current state.
+
+The rewrite is completely safe.
+While Redis continues appending to the old file,
+a completely new one is produced with the minimal set of operations needed to create the current data set,
+and once this second file is ready Redis switches the two and starts appending to the new one.
+
+So Redis supports an interesting feature: it is able to rebuild the AOF
+in the background without interrupting service to clients. Whenever
+you issue a BGREWRITEAOF, Redis will write the shortest sequence of
+commands needed to rebuild the current dataset in memory. If you're
+using the AOF with Redis 2.2 you'll need to run BGREWRITEAOF from time to
+time. Since Redis 2.4 is able to trigger log rewriting automatically (see the
+example configuration file for more information).
+
+Since Redis 7.0.0, when an AOF rewrite is scheduled, the Redis parent process opens a new incremental AOF file to continue writing.
+The child process executes the rewrite logic and generates a new base AOF.
+Redis will use a temporary manifest file to track the newly generated base file and incremental file.
+When they are ready, Redis will perform an atomic replacement operation to make this temporary manifest file take effect.
+In order to avoid the problem of creating many incremental files in case of repeated failures and retries of an AOF rewrite,
+Redis introduces an AOF rewrite limiting mechanism to ensure that failed AOF rewrites are retried at a slower and slower rate.
+
+### 
+ How durable is the append only file?
+ 
+ 
+ 
+ 
+ 
+
+You can configure how many times Redis will
+fsync data on disk. There are
+three options:
+
+appendfsync always: fsync every time new commands are appended to the AOF. Very very slow, very safe. Note that the commands are appended to the AOF after a batch of commands from multiple clients or a pipeline are executed, so it means a single write and a single fsync (before sending the replies).
+
+appendfsync everysec: fsync every second. Fast enough (since version 2.4 likely to be as fast as snapshotting), and you may lose 1 second of data if there is a disaster.
+
+appendfsync no: Never fsync, just put your data in the hands of the Operating System. The faster and less safe method. Normally Linux will flush data every 30 seconds with this configuration, but it's up to the kernel's exact tuning.
+
+The suggested (and default) policy is to fsync every second. It is
+both fast and relatively safe. The always policy is very slow in
+practice, but it supports group commit, so if there are multiple parallel
+writes Redis will try to perform a single fsync operation.
+
+### 
+ What should I do if my AOF gets truncated?
+ 
+ 
+ 
+ 
+ 
+
+It is possible the server crashed while writing the AOF file, or the
+volume where the AOF file is stored was full at the time of writing. When this happens the
+AOF still contains consistent data representing a given point-in-time version
+of the dataset (that may be old up to one second with the default AOF fsync
+policy), but the last command in the AOF could be truncated.
+The latest major versions of Redis will be able to load the AOF anyway, just
+discarding the last non well formed command in the file. In this case the
+server will emit a log like the following:
+
+* Reading RDB preamble from AOF file...
+* Reading the remaining AOF tail...
+# !!! Warning: short read while loading the AOF file !!!
+# !!! Truncating the AOF at offset 439 !!!
+# AOF loaded anyway because aof-load-truncated is enabled
+
+You can change the default configuration to force Redis to stop in such
+cases if you want, but the default configuration is to continue regardless of
+the fact the last command in the file is not well-formed, in order to guarantee
+availability after a restart.
+
+Older versions of Redis may not recover, and may require the following steps:
+
+Make a backup copy of your AOF file.
+
+Fix the original file using the redis-check-aof tool that ships with Redis:
+
+$ redis-check-aof --fix <filename>
+
+Optionally use diff -u to check what is the difference between two files.
+
+Restart the server with the fixed file.
+
+### 
+ What should I do if my AOF gets corrupted?
+ 
+ 
+ 
+ 
+ 
+
+If the AOF file is not just truncated, but corrupted with invalid byte
+sequences in the middle, things are more complex. Redis will complain
+at startup and will abort:
+
+* Reading the remaining AOF tail...
+# Bad file format reading the append only file: make a backup of your AOF file, then use ./redis-check-aof --fix <filename>
+
+The best thing to do is to run the redis-check-aof utility, initially without
+the --fix option, then understand the problem, jump to the given
+offset in the file, and see if it is possible to manually repair the file:
+The AOF uses the same format of the Redis protocol and is quite simple to fix
+manually. Otherwise it is possible to let the utility fix the file for us, but
+in that case all the AOF portion from the invalid part to the end of the
+file may be discarded, leading to a massive amount of data loss if the
+corruption happened to be in the initial part of the file.
+
+### 
+ How it works
+ 
+ 
+ 
+ 
+ 
+
+Log rewriting uses the same copy-on-write trick already in use for
+snapshotting. This is how it works:
+
+Redis >= 7.0
+
+Redis forks, so now we have a child
+and a parent process.
+
+The child starts writing the new base AOF in a temporary file.
+
+The parent opens a new increments AOF file to continue writing updates.
+If the rewriting fails, the old base and increment files (if there are any) plus this newly opened increment file represent the complete updated dataset,
+so we are safe.
+
+When the child is done rewriting the base file, the parent gets a signal,
+and uses the newly opened increment file and child generated base file to build a temp manifest,
+and persist it.
+
+Profit! Now Redis does an atomic exchange of the manifest files so that the result of this AOF rewrite takes effect. Redis also cleans up the old base file and any unused increment files.
+
+Redis < 7.0
+
+Redis forks, so now we have a child
+and a parent process.
+
+The child starts writing the new AOF in a temporary file.
+
+The parent accumulates all the new changes in an in-memory buffer (but
+at the same time it writes the new changes in the old append-only file,
+so if the rewriting fails, we are safe).
+
+When the child is done rewriting the file, the parent gets a signal,
+and appends the in-memory buffer at the end of the file generated by the
+child.
+
+Now Redis atomically renames the new file into the old one,
+and starts appending new data into the new file.
+
+### 
+ How I can switch to AOF, if I'm currently using dump.rdb snapshots?
+ 
+ 
+ 
+ 
+ 
+
+If you want to enable AOF in a server that is currently using RDB snapshots, you need to convert the data by enabling AOF via CONFIG command on the live server first.
+
+IMPORTANT: not following this procedure (e.g. just changing the config and restarting the server) can result in data loss!
+
+Redis >= 2.2
+
+Preparations:
+
+Make a backup of your latest dump.rdb file.
+
+Transfer this backup to a safe place.
+
+Switch to AOF on live database:
+
+Enable AOF: redis-cli config set appendonly yes
+
+Optionally disable RDB: redis-cli config set save ""
+
+Make sure writes are appended to the append only file correctly.
+
+IMPORTANT: Update your redis.conf (potentially through CONFIG REWRITE) and ensure that it matches the configuration above.
+If you forget this step, when you restart the server, the configuration changes will be lost and the server will start again with the old configuration, resulting in a loss of your data.
+
+Next time you restart the server:
+
+Before restarting the server, wait for AOF rewrite to finish persisting the data.
+You can do that by watching INFO persistence, waiting for aof_rewrite_in_progress and aof_rewrite_scheduled to be 0, and validating that aof_last_bgrewrite_status is ok.
+
+After restarting the server, check that your database contains the same number of keys it contained previously.
+
+Redis 2.0
+
+Make a backup of your latest dump.rdb file.
+
+Transfer this backup into a safe place.
+
+Stop all the writes against the database!
+
+Issue a redis-cli BGREWRITEAOF. This will create the append only file.
+
+Stop the server when Redis finished generating the AOF dump.
+
+Edit redis.conf end enable append only file persistence.
+
+Restart the server.
+
+Make sure that your database contains the same number of keys it contained before the switch.
+
+Make sure that writes are appended to the append only file correctly.
+
+## 
+ Interactions between AOF and RDB persistence
+ 
+ 
+ 
+ 
+ 
+
+Redis >= 2.4 makes sure to avoid triggering an AOF rewrite when an RDB
+snapshotting operation is already in progress, or allowing a BGSAVE while the
+AOF rewrite is in progress. This prevents two Redis background processes
+from doing heavy disk I/O at the same time.
+
+When snapshotting is in progress and the user explicitly requests a log
+rewrite operation using BGREWRITEAOF the server will reply with an OK
+status code telling the user the operation is scheduled, and the rewrite
+will start once the snapshotting is completed.
+
+In the case both AOF and RDB persistence are enabled and Redis restarts the
+AOF file will be used to reconstruct the original dataset since it is
+guaranteed to be the most complete.
+
+## 
+ Backing up Redis data
+ 
+ 
+ 
+ 
+ 
+
+Before starting this section, make sure to read the following sentence: Make Sure to Backup Your Database. Disks break, instances in the cloud disappear, and so forth: no backups means huge risk of data disappearing into /dev/null.
+
+Redis is very data backup friendly since you can copy RDB files while the
+database is running: the RDB is never modified once produced, and while it
+gets produced it uses a temporary name and is renamed into its final destination
+atomically using rename(2) only when the new snapshot is complete.
+
+This means that copying the RDB file is completely safe while the server is
+running. This is what we suggest:
+
+Create a cron job in your server creating hourly snapshots of the RDB file in one directory, and daily snapshots in a different directory.
+
+Every time the cron script runs, make sure to call the find command to make sure too old snapshots are deleted: for instance you can take hourly snapshots for the latest 48 hours, and daily snapshots for one or two months. Make sure to name the snapshots with date and time information.
+
+At least one time every day make sure to transfer an RDB snapshot outside your data center or at least outside the physical machine running your Redis instance.
+
+### 
+ Backing up AOF persistence
+ 
+ 
+ 
+ 
+ 
+
+If you run a Redis instance with only AOF persistence enabled, you can still perform backups.
+Since Redis 7.0.0, AOF files are split into multiple files which reside in a single directory determined by the appenddirname configuration.
+During normal operation all you need to do is copy/tar the files in this directory to achieve a backup. However, if this is done during a rewrite, you might end up with an invalid backup.
+To work around this you must disable AOF rewrites during the backup:
+
+Turn off automatic rewrites with
+
+CONFIG SET auto-aof-rewrite-percentage 0
+
+Make sure you don't manually start a rewrite (using BGREWRITEAOF) during this time.
+
+Check there's no current rewrite in progress using
+
+INFO persistence
+
+and verifying aof_rewrite_in_progress is 0. If it's 1, then you'll need to wait for the rewrite to complete.
+
+Now you can safely copy the files in the appenddirname directory.
+
+Re-enable rewrites when done:
+
+CONFIG SET auto-aof-rewrite-percentage <prev-value>
+
+Note: If you want to minimize the time AOF rewrites are disabled you may create hard links to the files in appenddirname (in step 3 above) and then re-enable rewrites (step 4) after the hard links are created.
+Now you can copy/tar the hardlinks and delete them when done. This works because Redis guarantees that it
+only appends to files in this directory, or completely replaces them if necessary, so the content should be
+consistent at any given point in time.
+
+Note: If you want to handle the case of the server being restarted during the backup and make sure no rewrite will automatically start after the restart you can change step 1 above to also persist the updated configuration via CONFIG REWRITE.
+Just make sure to re-enable automatic rewrites when done (step 4) and persist it with another CONFIG REWRITE.
+
+Prior to version 7.0.0 backing up the AOF file can be done simply by copying the aof file (like backing up the RDB snapshot). The file may lack the final part
+but Redis will still be able to load it (see the previous sections about truncated AOF files).
+
+### 
+ Online backups with the BACKUP command family
+ 
+ 
+ 
+ 
+ 
+
+Since Redis 8.10.0, the BACKUP command family produces a self-contained, restorable backup without stopping writes or manually managing AOF rewrites. A backup reuses the multi-part AOF format, so it is an MP-AOF–compatible artifact set consisting of three files:
+
+BASE — a point-in-time snapshot (appendonly.aof.N.base.rdb).
+
+INCR — the incremental writes appended after the snapshot (appendonly.aof.N.incr.aof).
+
+Manifest — a standalone manifest describing the file set (appendonly.aof.manifest).
+
+Because backup creation is separated from backup finalization, a control plane can stagger BACKUP START across the nodes of a cluster so that they do not all fork at the same time. Each node produces its BASE independently, keeps appending to its INCR, and is later frozen with BACKUP SEAL. A restore loads BASE + INCR, so the restored dataset reflects the state at the seal boundary, not merely the earlier BASE snapshot.
+
+The typical workflow on a node is:
+
+BACKUP START — open a backup window and produce a fresh BASE snapshot. This works whether or not AOF persistence is enabled.
+
+BACKUP LIST — get the absolute paths of the immutable files pinned so far. The data plane can begin copying the BASE file while Redis keeps accumulating INCR data.
+
+BACKUP SEAL — freeze the backup, hard-linking the INCR and writing the manifest. After sealing, BACKUP LIST also includes the INCR and manifest files.
+
+Copy the sealed files reported by BACKUP LIST to your backup storage.
+
+BACKUP CLEANUP — remove the sealed files and release the pinned artifacts after the copy is complete.
+
+Use BACKUP STATUS at any point to inspect the current backup state, and BACKUP ABORT to cancel a backup that has not been sealed yet.
+
+The backup files are written to the directory named by the backupdirname configuration setting (default backupdir), resolved under the Redis working directory dir. backupdirname is a startup-only setting. The backup-sealed-ttl setting controls how long, in seconds, Redis keeps a sealed backup before cleaning it up automatically; a value of 0 (the default) disables automatic cleanup so the files remain pinned until BACKUP CLEANUP is called.
+
+ Restoring a backup
+ 
+ 
+ 
+ 
+ 
+
+To restore a backup, use the startup-only preload-file configuration setting, which loads a specific file or manifest during server startup. It is specified as <type>:<path>, where <type> is either aof or rdb. To restore a sealed backup, point it at the manifest:
+
+preload-file aof:/tmp/restore-backup/appendonly.aof.manifest
+
+You can also preload a single RDB file:
+
+preload-file rdb:/tmp/backup-to-recover.rdb
+
+When preload-file is set, Redis loads only the specified file or manifest and its associated files. It skips the normal appenddirname and dump.rdb loading, even if AOF or RDB persistence is enabled. If the preload target is missing or cannot be loaded, startup aborts. After the preload finishes, Redis continues with its normally configured persistence mode.
+
+## 
+ Disaster recovery
+ 
+ 
+ 
+ 
+ 
+
+Disaster recovery in the context of Redis is basically the same story as
+backups, plus the ability to transfer those backups in many different external
+data centers. This way data is secured even in the case of some catastrophic
+event affecting the main data center where Redis is running and producing its
+snapshots.
+
+We'll review the most interesting disaster recovery techniques
+that don't have too high costs.
+
+Amazon S3 and other similar services are a good way for implementing your disaster recovery system. Simply transfer your daily or hourly RDB snapshot to S3 in an encrypted form. You can encrypt your data using gpg -c (in symmetric encryption mode). Make sure to store your password in many different safe places (for instance give a copy to the most important people of your organization). It is recommended to use multiple storage services for improved data safety.
+
+Transfer your snapshots using SCP (part of SSH) to far servers. This is a fairly simple and safe route: get a small VPS in a place that is very far from you, install ssh there, and generate a ssh client key without passphrase, then add it in the authorized_keys file of your small VPS. You are ready to transfer backups in an automated fashion. Get at least two VPS in two different providers
+for best results.
+
+It is important to understand that this system can easily fail if not
+implemented in the right way. At least, make absolutely sure that after the
+transfer is completed you are able to verify the file size (that should match
+the one of the file you copied) and possibly the SHA1 digest, if you are using
+a VPS.
+
+You also need some kind of independent alert system if the transfer of fresh
+backups is not working for some reason.
+
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ RDB advantages
+
+ RDB disadvantages
+
+ AOF advantages
+
+ AOF disadvantages
+
+ Ok, so what should I use?
+
+ Snapshotting
+ 
+ How it works
+
+ 
+ 
+
+ Append-only file
+ 
+ Log rewriting
+
+ How durable is the append only file?
+
+ What should I do if my AOF gets truncated?
+
+ What should I do if my AOF gets corrupted?
+
+ How it works
+
+ How I can switch to AOF, if I'm currently using dump.rdb snapshots?
+
+ 
+ 
+
+ Interactions between AOF and RDB persistence
+
+ Backing up Redis data
+ 
+ Backing up AOF persistence
+
+ Online backups with the BACKUP command family
+
+ 
+ 
+
+ Disaster recovery
+
+
+# 9 Redis replication
+URL: https://redis.io/docs/latest/operate/oss_and_stack/management/replication/
+
+Develop with Redis
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ latest
+ ▼
+ ▲
+ 
+ latest
+ v8.0
+ v7.22
+ v7.8
+ v7.4
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ latest
+ ▼
+ ▲
+ 
+ latest
+ v8.2.0
+ v8.0.18
+ v8.0
+ v7.22
+ v7.8.6
+ v7.8.4
+ v7.4.6
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Install and upgrade
+ 
+ 
+ 
+ 
+ 
+ 
+ Manage Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Administration
+ 
+ 
+ 
+ 
+ 
+ 
+ Security
+ 
+ 
+ 
+ 
+ Configuration
+ 
+ 
+ 
+ 
+ High availability with Sentinel
+ 
+ 
+ 
+ 
+ Replication
+ 
+ 
+ 
+ 
+ Scale with Redis Cluster
+ 
+ 
+ 
+ 
+ Persistence
+ 
+ 
+ 
+ 
+ 
+ 
+ Optimization
+ 
+ 
+ 
+ 
+ Troubleshooting
+ 
+ 
+ 
+ 
+ Debugging
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source and Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Radar
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ Redis Data Integration (RDI)
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis products
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis Open Source
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Manage Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis replication
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# Redis replication
+
+ How Redis supports high availability and failover with replication
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ At the base of Redis replication (excluding the high availability features provided as an additional layer by Redis Cluster or Redis Sentinel) there is a leader follower (master-replica) replication that is simple to use and configure. It allows replica Redis instances to be exact copies of master instances. The replica will automatically reconnect to the master every time the link breaks, and will attempt to be an exact copy of it regardless of what happens to the master.
+
+This system works using three main mechanisms:
+
+When a master and a replica instance are well-connected, the master keeps the replica updated by sending a stream of commands to the replica to replicate the effects on the dataset happening on the master side due to: client writes, keys expired or evicted, any other action changing the master dataset.
+
+When the link between the master and the replica breaks, for network issues or because a timeout is sensed in the master or the replica, the replica reconnects and attempts to proceed with a partial resynchronization: it means that it will try to just obtain the part of the stream of commands it missed during the disconnection.
+
+When a partial resynchronization is not possible, the replica will ask for a full resynchronization. This will involve a more complex process in which the master needs to create a snapshot of all its data, send it to the replica, and then continue sending the stream of commands as the dataset changes.
+
+Redis uses by default asynchronous replication, which being low latency and
+high performance, is the natural replication mode for the vast majority of Redis
+use cases. However, Redis replicas asynchronously acknowledge the amount of data
+they receive periodically with the master. So the master does not wait every time
+for a command to be processed by the replicas, however it knows, if needed, what
+replica already processed what command. This allows having optional synchronous replication.
+
+Synchronous replication of certain data can be requested by the clients using
+the WAIT command. However WAIT is only able to ensure there are the
+specified number of acknowledged copies in the other Redis instances, it does not
+turn a set of Redis instances into a CP system with strong consistency: acknowledged
+writes can still be lost during a failover, depending on the exact configuration
+of the Redis persistence. However, WAIT dramatically reduces the probability of losing a write after a failure event to specific hard-to-trigger failure modes.
+
+You can check the Redis Sentinel or Redis Cluster documentation for more information
+about high availability and failover. The rest of this document mainly describes the basic characteristics of Redis basic replication.
+
+### 
+ Important facts about Redis replication
+ 
+ 
+ 
+ 
+ 
+
+Redis uses asynchronous replication, with asynchronous replica-to-master acknowledges of the amount of data processed.
+
+A master can have multiple replicas.
+
+Replicas are able to accept connections from other replicas. Aside from connecting a number of replicas to the same master, replicas can also be connected to other replicas in a cascading-like structure. Since Redis 4.0, all the sub-replicas will receive exactly the same replication stream from the master.
+
+Redis replication is non-blocking on the master side. This means that the master will continue to handle queries when one or more replicas perform the initial synchronization or a partial resynchronization.
+
+Replication is also largely non-blocking on the replica side. While the replica is performing the initial synchronization, it can handle queries using the old version of the dataset, assuming you configured Redis to do so in redis.conf. Otherwise, you can configure Redis replicas to return an error to clients if the replication stream is down. However, after the initial sync, the old dataset must be deleted and the new one must be loaded. The replica will block incoming connections during this brief window (that can be as long as many seconds for very large datasets). Since Redis 4.0 you can configure Redis so that the deletion of the old data set happens in a different thread, however loading the new initial dataset will still happen in the main thread and block the replica.
+
+Replication can be used both for scalability, to have multiple replicas for read-only queries (for example, slow O(N) operations can be offloaded to replicas), or simply for improving data safety and high availability.
+
+You can use replication to avoid the cost of having the master writing the full dataset to disk: a typical technique involves configuring your master redis.conf to avoid persisting to disk at all, then connect a replica configured to save from time to time, or with AOF enabled. However, this setup must be handled with care, since a restarting master will start with an empty dataset: if the replica tries to sync with it, the replica will be emptied as well.
+
+## 
+ Safety of replication when master has persistence turned off
+ 
+ 
+ 
+ 
+ 
+
+In setups where Redis replication is used, it is strongly advised to have
+persistence turned on in the master and in the replicas. When this is not possible,
+for example because of latency concerns due to very slow disks, instances should
+be configured to avoid restarting automatically after a reboot.
+
+To better understand why masters with persistence turned off configured to
+auto restart are dangerous, check the following failure mode where data
+is wiped from the master and all its replicas:
+
+We have a setup with node A acting as master, with persistence turned down, and nodes B and C replicating from node A.
+
+Node A crashes, however it has some auto-restart system, that restarts the process. However since persistence is turned off, the node restarts with an empty data set.
+
+Nodes B and C will replicate from node A, which is empty, so they'll effectively destroy their copy of the data.
+
+When Redis Sentinel is used for high availability, also turning off persistence
+on the master, together with auto restart of the process, is dangerous. For example the master can restart fast enough for Sentinel to not detect a failure, so that the failure mode described above happens.
+
+Every time data safety is important, and replication is used with master configured without persistence, auto restart of instances should be disabled.
+
+## 
+ How Redis replication works
+ 
+ 
+ 
+ 
+ 
+
+Every Redis master has a replication ID: it is a large pseudo random string
+that marks a given history of the dataset. Each master also takes an offset that
+increments for every byte of replication stream that it is produced to be
+sent to replicas, to update the state of the replicas with the new changes
+modifying the dataset. The replication offset is incremented even if no replica
+is actually connected, so basically every given pair of:
+
+Replication ID, offset
+
+Identifies an exact version of the dataset of a master.
+
+When replicas connect to masters, they use the PSYNC command to send
+their old master replication ID and the offsets they processed so far. This way
+the master can send just the incremental part needed. However if there is not
+enough backlog in the master buffers, or if the replica is referring to an
+history (replication ID) which is no longer known, then a full resynchronization
+happens: in this case the replica will get a full copy of the dataset, from scratch.
+
+This is how a full synchronization works in more details:
+
+The master starts a background saving process to produce an RDB file. At the same time it starts to buffer all new write commands received from the clients. When the background saving is complete, the master transfers the database file to the replica, which saves it on disk, and then loads it into memory. The master will then send all buffered commands to the replica. This is done as a stream of commands and is in the same format of the Redis protocol itself.
+
+You can try it yourself via telnet. Connect to the Redis port while the
+server is doing some work and issue the SYNC command. You'll see a bulk
+transfer and then every command received by the master will be re-issued
+in the telnet session. Actually SYNC is an old protocol no longer used by
+newer Redis instances, but is still there for backward compatibility: it does
+not allow partial resynchronizations, so now PSYNC is used instead.
+
+As already said, replicas are able to automatically reconnect when the master-replica link goes down for some reason. If the master receives multiple concurrent replica synchronization requests, it performs a single background save in to serve all of them.
+
+## 
+ Replication ID explained
+ 
+ 
+ 
+ 
+ 
+
+In the previous section we said that if two instances have the same replication
+ID and replication offset, they have exactly the same data. However it is useful
+to understand what exactly is the replication ID, and why instances have actually
+two replication IDs: the main ID and the secondary ID.
+
+A replication ID basically marks a given history of the data set. Every time
+an instance restarts from scratch as a master, or a replica is promoted to master,
+a new replication ID is generated for this instance. The replicas connected to
+a master will inherit its replication ID after the handshake. So two instances
+with the same ID are related by the fact that they hold the same data, but
+potentially at a different time. It is the offset that works as a logical time
+to understand, for a given history (replication ID), who holds the most updated
+data set.
+
+For instance, if two instances A and B have the same replication ID, but one
+with offset 1000 and one with offset 1023, it means that the first lacks certain
+commands applied to the data set. It also means that A, by applying just a few
+commands, may reach exactly the same state of B.
+
+The reason why Redis instances have two replication IDs is because of replicas
+that are promoted to masters. After a failover, the promoted replica requires
+to still remember what was its past replication ID, because such replication ID
+was the one of the former master. In this way, when other replicas will sync
+with the new master, they will try to perform a partial resynchronization using the
+old master replication ID. This will work as expected, because when the replica
+is promoted to master it sets its secondary ID to its main ID, remembering what
+was the offset when this ID switch happened. Later it will select a new random
+replication ID, because a new history begins. When handling the new replicas
+connecting, the master will match their IDs and offsets both with the current
+ID and the secondary ID (up to a given offset, for safety). In short this means
+that after a failover, replicas connecting to the newly promoted master don't have
+to perform a full sync.
+
+In case you wonder why a replica promoted to master needs to change its
+replication ID after a failover: it is possible that the old master is still
+working as a master because of some network partition: retaining the same
+replication ID would violate the fact that the same ID and same offset of any
+two random instances mean they have the same data set.
+
+## 
+ Diskless replication
+ 
+ 
+ 
+ 
+ 
+
+Normally a full resynchronization requires creating an RDB file on disk,
+then reloading the same RDB from disk to feed the replicas with the data.
+
+With slow disks this can be a very stressing operation for the master.
+Redis version 2.8.18 is the first version to have support for diskless
+replication. In this setup the child process directly sends the
+RDB over the wire to replicas, without using the disk as intermediate storage.
+
+## 
+ Configuration
+ 
+ 
+ 
+ 
+ 
+
+To configure basic Redis replication is trivial: just add the following line to the replica configuration file:
+
+replicaof 192.168.1.1 6379
+
+Of course you need to replace 192.168.1.1 6379 with your master IP address (or
+hostname) and port. Alternatively, you can call the REPLICAOF command and the
+master host will start a sync with the replica.
+
+There are also a few parameters for tuning the replication backlog taken
+in memory by the master to perform the partial resynchronization. See the example
+redis.conf shipped with the Redis distribution for more information.
+
+Diskless replication can be enabled using the repl-diskless-sync configuration
+parameter. The delay to start the transfer to wait for more replicas to
+arrive after the first one is controlled by the repl-diskless-sync-delay
+parameter. Please refer to the example redis.conf file in the Redis distribution
+for more details.
+
+## 
+ Read-only replica
+ 
+ 
+ 
+ 
+ 
+
+Since Redis 2.6, replicas support a read-only mode that is enabled by default.
+This behavior is controlled by the replica-read-only option in the redis.conf file, and can be enabled and disabled at runtime using CONFIG SET.
+
+Read-only replicas will reject all write commands, so that it is not possible to write to a replica because of a mistake. This does not mean that the feature is intended to expose a replica instance to the internet or more generally to a network where untrusted clients exist, because administrative commands like DEBUG or CONFIG are still enabled. The Security page describes how to secure a Redis instance.
+
+You may wonder why it is possible to revert the read-only setting
+and have replica instances that can be targeted by write operations.
+The answer is that writable replicas exist only for historical reasons.
+Using writable replicas can result in inconsistency between the master and the replica, so it is not recommended to use writable replicas.
+To understand in which situations this can be a problem, we need to understand how replication works.
+Changes on the master is replicated by propagating regular Redis commands to the replica.
+When a key expires on the master, this is propagated as a DEL command.
+If a key which exists on the master but is deleted, expired or has a different type on the replica compared to the master will react differently to commands like DEL, INCR or RPOP propagated from the master than intended.
+The propagated command may fail on the replica or result in a different outcome.
+To minimize the risks (if you insist on using writable replicas) we suggest you follow these recommendations:
+
+Don't write to keys in a writable replica that are also used on the master.
+(This can be hard to guarantee if you don't have control over all the clients that write to the master.)
+
+Don't configure an instance as a writable replica as an intermediary step when upgrading a set of instances in a running system.
+In general, don't configure an instance as a writable replica if it can ever be promoted to a master if you want to guarantee data consistency.
+
+Historically, there were some use cases that were considered legitimate for writable replicas.
+As of version 7.0, these use cases are now all obsolete and the same can be achieved by other means.
+For example:
+
+Computing slow Set or Sorted set operations and storing the result in temporary local keys using commands like SUNIONSTORE and ZINTERSTORE.
+Instead, use commands that return the result without storing it, such as SUNION and ZINTER.
+
+Using the SORT command (which is not considered a read-only command because of the optional STORE option and therefore cannot be used on a read-only replica).
+Instead, use SORT_RO, which is a read-only command.
+
+Using EVAL and EVALSHA are also not considered read-only commands, because the Lua script may call write commands.
+Instead, use EVAL_RO and EVALSHA_RO where the Lua script can only call read-only commands.
+
+While writes to a replica will be discarded if the replica and the master resync or if the replica is restarted, there is no guarantee that they will sync automatically.
+
+Before version 4.0, writable replicas were incapable of expiring keys with a time to live set.
+This means that if you use EXPIRE or other commands that set a maximum TTL for a key, the key will leak, and while you may no longer see it while accessing it with read commands, you will see it in the count of keys and it will still use memory.
+Redis 4.0 RC3 and greater versions are able to evict keys with TTL as masters do, with the exceptions of keys written in DB numbers greater than 63 (but by default Redis instances only have 16 databases).
+Note though that even in versions greater than 4.0, using EXPIRE on a key that could ever exists on the master can cause inconsistency between the replica and the master.
+
+Also note that since Redis 4.0 replica writes are only local, and are not propagated to sub-replicas attached to the instance. Sub-replicas instead will always receive the replication stream identical to the one sent by the top-level master to the intermediate replicas. So for example in the following setup:
+
+A ---> B ---> C
+
+Even if B is writable, C will not see B writes and will instead have identical dataset as the master instance A.
+
+## 
+ Setting a replica to authenticate to a master
+ 
+ 
+ 
+ 
+ 
+
+If your master has a password via requirepass, it's trivial to configure the
+replica to use that password in all sync operations.
+
+To do it on a running instance, use redis-cli and type:
+
+config set masterauth <password>
+
+To set it permanently, add this to your config file:
+
+masterauth <password>
+
+## 
+ Allow writes only with N attached replicas
+ 
+ 
+ 
+ 
+ 
+
+Starting with Redis 2.8, you can configure a Redis master to
+accept write queries only if at least N replicas are currently connected to the
+master.
+
+However, because Redis uses asynchronous replication it is not possible to ensure
+the replica actually received a given write, so there is always a window for data
+loss.
+
+This is how the feature works:
+
+Redis replicas ping the master every second, acknowledging the amount of replication stream processed.
+
+Redis masters will remember the last time it received a ping from every replica.
+
+The user can configure a minimum number of replicas that have a lag not greater than a maximum number of seconds.
+
+If there are at least N replicas, with a lag less than M seconds, then the write will be accepted.
+
+You may think of it as a best effort data safety mechanism, where consistency is not ensured for a given write, but at least the time window for data loss is restricted to a given number of seconds. In general bound data loss is better than unbound one.
+
+If the conditions are not met, the master will instead reply with an error and the write will not be accepted.
+
+There are two configuration parameters for this feature:
+
+min-replicas-to-write <number of replicas>
+
+min-replicas-max-lag <number of seconds>
+
+For more information, please check the example redis.conf file shipped with the
+Redis source distribution.
+
+## 
+ How Redis replication deals with expires on keys
+ 
+ 
+ 
+ 
+ 
+
+Redis expires allow keys to have a limited time to live (TTL). Such a feature depends
+on the ability of an instance to count the time, however Redis replicas correctly
+replicate keys with expires, even when such keys are altered using Lua
+scripts.
+
+To implement such a feature Redis cannot rely on the ability of the master and
+replica to have synced clocks, since this is a problem that cannot be solved
+and would result in race conditions and diverging data sets, so Redis
+uses three main techniques to make the replication of expired keys
+able to work:
+
+Replicas don't expire keys, instead they wait for masters to expire the keys. When a master expires a key (or evict it because of LRU), it synthesizes a DEL command which is transmitted to all the replicas.
+
+However because of master-driven expire, sometimes replicas may still have in memory keys that are already logically expired, since the master was not able to provide the DEL command in time. To deal with that the replica uses its logical clock to report that a key does not exist only for read operations that don't violate the consistency of the data set (as new commands from the master will arrive). In this way replicas avoid reporting logically expired keys that are still existing. In practical terms, an HTML fragments cache that uses replicas to scale will avoid returning items that are already older than the desired time to live.
+
+During Lua scripts executions no key expiries are performed. As a Lua script runs, conceptually the time in the master is frozen, so that a given key will either exist or not for all the time the script runs. This prevents keys expiring in the middle of a script, and is needed to send the same script to the replica in a way that is guaranteed to have the same effects in the data set.
+
+Once a replica is promoted to a master it will start to expire keys independently, and will not require any help from its old master.
+
+## 
+ Configuring replication in Docker and NAT
+ 
+ 
+ 
+ 
+ 
+
+When Docker, or other types of containers using port forwarding, or Network Address Translation is used, Redis replication needs some extra care, especially when using Redis Sentinel or other systems where the master INFO or ROLE commands output is scanned to discover replicas' addresses.
+
+The problem is that the ROLE command, and the replication section of
+the INFO output, when issued into a master instance, will show replicas
+as having the IP address they use to connect to the master, which, in
+environments using NAT may be different compared to the logical address of the
+replica instance (the one that clients should use to connect to replicas).
+
+Similarly the replicas will be listed with the listening port configured
+into redis.conf, that may be different from the forwarded port in case
+the port is remapped.
+
+To fix both issues, it is possible, since Redis 3.2.2, to force
+a replica to announce an arbitrary pair of IP and port to the master.
+The two configurations directives to use are:
+
+replica-announce-ip 5.5.5.5
+replica-announce-port 1234
+
+And are documented in the example redis.conf of recent Redis distributions.
+
+## 
+ The INFO and ROLE command
+ 
+ 
+ 
+ 
+ 
+
+There are two Redis commands that provide a lot of information on the current
+replication parameters of master and replica instances. One is INFO. If the
+command is called with the replication argument as INFO replication only
+information relevant to the replication are displayed. Another more
+computer-friendly command is ROLE, that provides the replication status of
+masters and replicas together with their replication offsets, list of connected
+replicas and so forth.
+
+## 
+ Partial sync after restarts and failovers
+ 
+ 
+ 
+ 
+ 
+
+Since Redis 4.0, when an instance is promoted to master after a failover,
+it will still be able to perform a partial resynchronization with the replicas
+of the old master. To do so, the replica remembers the old replication ID and
+offset of its former master, so can provide part of the backlog to the connecting
+replicas even if they ask for the old replication ID.
+
+However the new replication ID of the promoted replica will be different, since it
+constitutes a different history of the data set. For example, the master can
+return available and can continue accepting writes for some time, so using the
+same replication ID in the promoted replica would violate the rule that a
+replication ID and offset pair identifies only a single data set.
+
+Moreover, replicas - when powered off gently and restarted - are able to store
+in the RDB file the information needed to resync with their
+master. This is useful in case of upgrades. When this is needed, it is better to
+use the SHUTDOWN command in order to perform a save & quit operation on the
+replica.
+
+It is not possible to partially sync a replica that restarted via the
+AOF file. However the instance may be turned to RDB persistence before shutting
+down it, than can be restarted, and finally AOF can be enabled again.
+
+## 
+ Maxmemory on replicas
+ 
+ 
+ 
+ 
+ 
+
+By default, a replica will ignore maxmemory (unless it is promoted to master after a failover or manually).
+It means that the eviction of keys will be handled by the master, sending the DEL commands to the replica as keys evict in the master side.
+
+This behavior ensures that masters and replicas stay consistent, which is usually what you want.
+However, if your replica is writable, or you want the replica to have a different memory setting, and you are sure all the writes performed to the replica are idempotent, then you may change this default (but be sure to understand what you are doing).
+
+Note that since the replica by default does not evict, it may end up using more memory than what is set via maxmemory (since there are certain buffers that may be larger on the replica, or data structures may sometimes take more memory and so forth).
+Make sure you monitor your replicas, and make sure they have enough memory to never hit a real out-of-memory condition before the master hits the configured maxmemory setting.
+
+To change this behavior, you can allow a replica to not ignore the maxmemory. The configuration directives to use is:
+
+replica-ignore-maxmemory no
+
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ 
+ 
+ Important facts about Redis replication
+
+ 
+ 
+
+ Safety of replication when master has persistence turned off
+
+ How Redis replication works
+
+ Replication ID explained
+
+ Diskless replication
+
+ Configuration
+
+ Read-only replica
+
+ Setting a replica to authenticate to a master
+
+ Allow writes only with N attached replicas
+
+ How Redis replication deals with expires on keys
+
+ Configuring replication in Docker and NAT
+
+ The INFO and ROLE command
+
+ Partial sync after restarts and failovers
+
+ Maxmemory on replicas
+
+
+# 10 Memory optimization
+URL: https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/
+
+Develop with Redis
+ 
+ Libraries and tools
+ 
+ Redis products
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ latest
+ ▼
+ ▲
+ 
+ latest
+ v8.0
+ v7.22
+ v7.8
+ v7.4
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ latest
+ ▼
+ ▲
+ 
+ latest
+ v8.2.0
+ v8.0.18
+ v8.0
+ v7.22
+ v7.8.6
+ v7.8.4
+ v7.4.6
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Install and upgrade
+ 
+ 
+ 
+ 
+ 
+ 
+ Manage Redis
+ 
+ 
+ 
+ 
+ 
+ 
+ Administration
+ 
+ 
+ 
+ 
+ 
+ 
+ Security
+ 
+ 
+ 
+ 
+ Configuration
+ 
+ 
+ 
+ 
+ High availability with Sentinel
+ 
+ 
+ 
+ 
+ Replication
+ 
+ 
+ 
+ 
+ Scale with Redis Cluster
+ 
+ 
+ 
+ 
+ Persistence
+ 
+ 
+ 
+ 
+ 
+ 
+ Optimization
+ 
+ 
+ 
+ 
+ 
+ 
+ Benchmarking
+ 
+ 
+ 
+ 
+ CPU profiling
+ 
+ 
+ 
+ 
+ Latency diagnosis
+ 
+ 
+ 
+ 
+ Latency monitoring
+ 
+ 
+ 
+ 
+ Memory optimization
+ 
+ 
+ 
+ 
+ 
+ 
+ Troubleshooting
+ 
+ 
+ 
+ 
+ Debugging
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source and Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ Reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Radar
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ Redis Data Integration (RDI)
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ Commands
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ Download documentation
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+## 
+ Download documentation
+ 
+
+ 
+ Choose the products and versions you want. Everything arrives as one
+ .tar.gz, with a directory per product.
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ Format
+ 
+ 
+ 
+ Markdown — one .md file per page
+ 
+ 
+ 
+ Markdown, single file — every page in one .md file
+ 
+ 
+ 
+ HTML — browse offline
+ 
+ 
+ 
+ JSON — one .json file per page
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ This page
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Download
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Products
+ Version
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Develop with Redis
+ 
+ 
+ Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Libraries and tools
+ 
+ 
+ Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ RedisVL
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v0.32.1
+ 
+ v0.32.0
+ 
+ v0.31.0
+ 
+ v0.30.0
+ 
+ v0.29.0
+ 
+ v0.28.0
+ 
+ v0.27.2
+ 
+ v0.27.1
+ 
+ v0.27.0
+ 
+ v0.26.0
+ 
+ v0.25.1
+ 
+ v0.25.0
+ 
+ v0.24.0
+ 
+ v0.23.0
+ 
+ v0.22.0
+ 
+ v0.20.1
+ 
+ v0.20.0
+ 
+ v0.19.0
+ 
+ v0.18.2
+ 
+ v0.18.1
+ 
+ v0.18.0
+ 
+ v0.17.1
+ 
+ v0.17.0
+ 
+ v0.16.0
+ 
+ v0.15.0
+ 
+ v0.14.0
+ 
+ v0.13.2
+ 
+ v0.13.0
+ 
+ v0.12.1
+ 
+ v0.12.0
+ 
+ v0.11.1
+ 
+ v0.11.0
+ 
+ v0.10.0
+ 
+ v0.9.1
+ 
+ v0.9.0
+ 
+ v0.8.2
+ 
+ v0.8.1
+ 
+ v0.8.0
+ 
+ v0.7.0
+ 
+ v0.6.0
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Software
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8
+ 
+ v7.4
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Cloud
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis for Kubernetes
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v8.2.0
+ 
+ v8.0.18
+ 
+ v8.0
+ 
+ v7.22
+ 
+ v7.8.6
+ 
+ v7.8.4
+ 
+ v7.4.6
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Iris context engine
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Feature Form
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Insight
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Data Integration
+ 
+ 
+ 
+ 
+ 
+ 
+ latest
+ 
+ v2.0.0
+ 
+ v1.19.1
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Glossary
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Command reference
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ Cancel
+ 
+ 
+ Download
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Docs
+ Docs
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis products
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Redis Open Source
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Manage Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Optimizing Redis
+ 
+ 
+ 
+
+ 
+ 
+ 
+ →
+ 
+ Memory optimization
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+# Memory optimization
+
+ Strategies for optimizing memory usage in Redis
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Redis Open Source
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+## 
+ Special encoding of small aggregate data types
+ 
+ 
+ 
+ 
+ 
+
+Since Redis 2.2 many data types are optimized to use less space up to a certain size.
+Hashes, Lists, Sets composed of just integers, and Sorted Sets, when smaller than a given number of elements, and up to a maximum element size, are encoded in a very memory-efficient way that uses up to 10 times less memory (with 5 times less memory used being the average saving).
+
+This is completely transparent from the point of view of the user and API.
+Since this is a CPU / memory tradeoff it is possible to tune the maximum
+number of elements and maximum element size for special encoded types
+using the following redis.conf directives (defaults are shown):
+
+### 
+ Redis <= 6.2
+ 
+ 
+ 
+ 
+ 
+
+hash-max-ziplist-entries 512
+hash-max-ziplist-value 64
+zset-max-ziplist-entries 128 
+zset-max-ziplist-value 64
+set-max-intset-entries 512
+
+### 
+ Redis >= 7.0
+ 
+ 
+ 
+ 
+ 
+
+hash-max-listpack-entries 512
+hash-max-listpack-value 64
+zset-max-listpack-entries 128
+zset-max-listpack-value 64
+set-max-intset-entries 512
+
+### 
+ Redis >= 7.2
+ 
+ 
+ 
+ 
+ 
+
+The following directives are also available:
+
+set-max-listpack-entries 128
+set-max-listpack-value 64
+
+If a specially encoded value overflows the configured max size,
+Redis will automatically convert it into normal encoding.
+This operation is very fast for small values,
+but if you change the setting in order to use specially encoded values
+for much larger aggregate types the suggestion is to run some
+benchmarks and tests to check the conversion time.
+
+## 
+ Using 32-bit instances
+ 
+ 
+ 
+ 
+ 
+
+When Redis is compiled as a 32-bit target, it uses a lot less memory per key, since pointers are small,
+but such an instance will be limited to 4 GB of maximum memory usage.
+To compile Redis as 32-bit binary use make 32bit.
+RDB and AOF files are compatible between 32-bit and 64-bit instances
+(and between little and big endian of course) so you can switch from 32 to 64-bit, or the contrary, without problems.
+
+## 
+ Bit and byte level operations
+ 
+ 
+ 
+ 
+ 
+
+Redis 2.2 introduced new bit and byte level operations: GETRANGE, SETRANGE, GETBIT and SETBIT.
+Using these commands you can treat the Redis string type as a random access array.
+For instance, if you have an application where users are identified by a unique progressive integer number,
+you can use a bitmap to save information about the subscription of users in a mailing list,
+setting the bit for subscribed and clearing it for unsubscribed, or the other way around.
+With 100 million users this data will take just 12 megabytes of RAM in a Redis instance.
+You can do the same using GETRANGE and SETRANGE to store one byte of information for each user.
+This is just an example but it is possible to model several problems in very little space with these new primitives.
+
+## 
+ Use hashes when possible
+ 
+ 
+ 
+ 
+ 
+
+Small hashes are encoded in a very small space, so you should try representing your data using hashes whenever possible.
+For instance, if you have objects representing users in a web application,
+instead of using different keys for name, surname, email, password, use a single hash with all the required fields.
+
+If you want to know more about this, read the next section.
+
+## 
+ Using hashes to abstract a very memory-efficient plain key-value store on top of Redis
+ 
+ 
+ 
+ 
+ 
+
+I understand the title of this section is a bit scary, but I'm going to explain in detail what this is about.
+
+Basically it is possible to model a plain key-value store using Redis
+where values can just be just strings, which is not just more memory efficient
+than Redis plain keys but also much more memory efficient than memcached.
+
+Let's start with some facts: a few keys use a lot more memory than a single key
+containing a hash with a few fields. How is this possible? We use a trick.
+In theory to guarantee that we perform lookups in constant time
+(also known as O(1) in big O notation) there is the need to use a data structure
+with a constant time complexity in the average case, like a hash table.
+
+But many times hashes contain just a few fields. When hashes are small we can
+instead just encode them in an O(N) data structure, like a linear
+array with length-prefixed key-value pairs. Since we do this only when N
+is small, the amortized time for HGET and HSET commands is still O(1): the
+hash will be converted into a real hash table as soon as the number of elements
+it contains grows too large (you can configure the limit in redis.conf).
+
+This does not only work well from the point of view of time complexity, but
+also from the point of view of constant times since a linear array of key-value pairs happens to play very well with the CPU cache (it has a better
+cache locality than a hash table).
+
+However since hash fields and values are not (always) represented as full-featured Redis objects, hash fields can't have an associated time to live
+(expire) like a real key, and can only contain a string. But we are okay with
+this, this was the intention anyway when the hash data type API was
+designed (we trust simplicity more than features, so nested data structures
+are not allowed, as expires of single fields are not allowed).
+
+So hashes are memory efficient. This is useful when using hashes
+to represent objects or to model other problems when there are group of
+related fields. But what about if we have a plain key value business?
+
+Imagine we want to use Redis as a cache for many small objects, which can be JSON encoded objects, small HTML fragments, simple key -> boolean values
+and so forth. Basically, anything is a string -> string map with small keys
+and values.
+
+Now let's assume the objects we want to cache are numbered, like:
+
+object:102393
+
+object:1234
+
+object:5
+
+This is what we can do. Every time we perform a
+SET operation to set a new value, we actually split the key into two parts,
+one part used as a key, and the other part used as the field name for the hash. For instance, the
+object named "object:1234" is actually split into:
+
+a Key named object:12
+
+a Field named 34
+
+So we use all the characters but the last two for the key, and the final
+two characters for the hash field name. To set our key we use the following
+command:
+
+HSET object:12 34 somevalue
+
+As you can see every hash will end up containing 100 fields, which is an optimal compromise between CPU and memory saved.
+
+There is another important thing to note, with this schema
+every hash will have more or
+less 100 fields regardless of the number of objects we cached. This is because our objects will always end with a number and not a random string. In some way, the final number can be considered as a form of implicit pre-sharding.
+
+What about small numbers? Like object:2? We handle this case using just
+"object:" as a key name, and the whole number as the hash field name.
+So object:2 and object:10 will both end inside the key "object:", but one
+as field name "2" and one as "10".
+
+How much memory do we save this way?
+
+I used the following Ruby program to test how this works:
+
+require 'rubygems'
+require 'redis'
+
+USE_OPTIMIZATION = true
+
+def hash_get_key_field(key)
+ s = key.split(':')
+ if s[1].length > 2
+ { key: s[0] + ':' + s[1][0..-3], field: s[1][-2..-1] }
+ else
+ { key: s[0] + ':', field: s[1] }
+ end
+end
+
+def hash_set(r, key, value)
+ kf = hash_get_key_field(key)
+ r.hset(kf[:key], kf[:field], value)
+end
+
+def hash_get(r, key, value)
+ kf = hash_get_key_field(key)
+ r.hget(kf[:key], kf[:field], value)
+end
+
+r = Redis.new
+(0..100_000).each do |id|
+ key = "object:#{id}"
+ if USE_OPTIMIZATION
+ hash_set(r, key, 'val')
+ else
+ r.set(key, 'val')
+ end
+end
+
+This is the result against a 64 bit instance of Redis 2.2:
+
+USE_OPTIMIZATION set to true: 1.7 MB of used memory
+
+USE_OPTIMIZATION set to false; 11 MB of used memory
+
+This is an order of magnitude, I think this makes Redis more or less the most
+memory efficient plain key value store out there.
+
+WARNING: for this to work, make sure that in your redis.conf you have
+something like this:
+
+hash-max-zipmap-entries 256
+
+Also remember to set the following field accordingly to the maximum size
+of your keys and values:
+
+hash-max-zipmap-value 1024
+
+Every time a hash exceeds the number of elements or element size specified
+it will be converted into a real hash table, and the memory saving will be lost.
+
+You may ask, why don't you do this implicitly in the normal key space so that
+I don't have to care? There are two reasons: one is that we tend to make
+tradeoffs explicit, and this is a clear tradeoff between many things: CPU,
+memory, and max element size. The second is that the top-level key space must
+support a lot of interesting things like expires, LRU data, and so
+forth so it is not practical to do this in a general way.
+
+But the Redis Way is that the user must understand how things work so that he can pick the best compromise and to understand how the system will
+behave exactly.
+
+## 
+ Memory allocation
+ 
+ 
+ 
+ 
+ 
+
+To store user keys, Redis allocates at most as much memory as the maxmemory
+setting enables (however there are small extra allocations possible).
+
+The exact value can be set in the configuration file or set later via
+CONFIG SET (for more info, see Using memory as an LRU cache).
+There are a few things that should be noted about how Redis manages memory:
+
+Redis will not always free up (return) memory to the OS when keys are removed.
+This is not something special about Redis, but it is how most malloc() implementations work.
+For example, if you fill an instance with 5GB worth of data, and then
+remove the equivalent of 2GB of data, the Resident Set Size (also known as
+the RSS, which is the number of memory pages consumed by the process)
+will probably still be around 5GB, even if Redis will claim that the user
+memory is around 3GB. This happens because the underlying allocator can't easily release the memory.
+For example, often most of the removed keys were allocated on the same pages as the other keys that still exist.
+
+The previous point means that you need to provision memory based on your
+peak memory usage. If your workload from time to time requires 10GB, even if
+most of the time 5GB could do, you need to provision for 10GB.
+
+However allocators are smart and are able to reuse free chunks of memory,
+so after you free 2GB of your 5GB data set, when you start adding more keys
+again, you'll see the RSS (Resident Set Size) stay steady and not grow
+more, as you add up to 2GB of additional keys. The allocator is basically
+trying to reuse the 2GB of memory previously (logically) freed.
+
+Because of all this, the fragmentation ratio is not reliable when you
+had a memory usage that at the peak is much larger than the currently used memory.
+The fragmentation is calculated as the physical memory actually used (the RSS
+value) divided by the amount of memory currently in use (as the sum of all
+the allocations performed by Redis). Because the RSS reflects the peak memory,
+when the (virtually) used memory is low since a lot of keys/values were freed, but the RSS is high, the ratio RSS / mem_used will be very high.
+
+If maxmemory is not set Redis will keep allocating memory as it sees
+fit and thus it can (gradually) eat up all your free memory.
+Therefore it is generally advisable to configure some limits. You may also
+want to set maxmemory-policy to noeviction (which is not the default
+value in some older versions of Redis).
+
+It makes Redis return an out-of-memory error for write commands if and when it reaches the
+limit - which in turn may result in errors in the application but will not render the
+whole machine dead because of memory starvation.
+
+ 
+
+ 
+ 
+ 
+ RATE THIS PAGE
+ 
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+ ★
+ 
+ 
+
+ 
+ 
+ 
+ Back to top ↑
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Submit
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ Edit this page
+ 
+ 
+ 
+ 
+ 
+ Create an issue
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Download documentation
+ 
+
+ 
+ 
+ 
+ 
+
+ Ask AI to explain this page
+ 
+
+ 
+ 
+ 
+## On this page
+
+ 
+ 
+ 
+ Special encoding of small aggregate data types
+ 
+ Redis <= 6.2
+
+ Redis >= 7.0
+
+ Redis >= 7.2
+
+ 
+ 
+
+ Using 32-bit instances
+
+ Bit and byte level operations
+
+ Use hashes when possible
+
+ Using hashes to abstract a very memory-efficient plain key-value store on top of Redis
+
+ Memory allocation

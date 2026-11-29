@@ -1,0 +1,403 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:redis-docs",
+  "title": "Redis Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-28). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "redis_q01",
+      "doc_id": "url:redis-docs",
+      "question": "How do the Redis docs describe what Redis is used for?",
+      "answer_reference": "An in-memory data store used as a cache, vector database, document database, streaming engine, and message broker.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Open Source",
+          "quote": "Redis is an in-memory data store used by millions of developers as a cache, vector database, document database, streaming engine, and message broker.",
+          "chunk_ids": [
+            "url:redis-docs::c0036"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q02",
+      "doc_id": "url:redis-docs",
+      "question": "How can you install Redis according to the get-started docs?",
+      "answer_reference": "From source or from an executable/distribution for your OS.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2 Open Source",
+          "quote": "You can install Redis from source or from an executable/distribution for your OS.",
+          "chunk_ids": [
+            "url:redis-docs::c0036"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0036"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q03",
+      "doc_id": "url:redis-docs",
+      "question": "What do the docs say Redis provides at its core?",
+      "answer_reference": "A collection of native data types that help solve problems from caching to queuing to event processing.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Redis data types",
+          "quote": "At its core, Redis provides a collection of native data types that help you solve a wide variety of problems, from caching to\nqueuing to\nevent processing.",
+          "chunk_ids": [
+            "url:redis-docs::c0046"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0046"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q04",
+      "doc_id": "url:redis-docs",
+      "question": "How do the docs define Redis strings?",
+      "answer_reference": "The most basic Redis data type, representing a sequence of bytes.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "3 Redis data types",
+          "quote": "Redis strings are the most basic Redis data type, representing a sequence of bytes.",
+          "chunk_ids": [
+            "url:redis-docs::c0048"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0048"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q05",
+      "doc_id": "url:redis-docs",
+      "question": "What is a Redis key according to the keyspace docs?",
+      "answer_reference": "Every stored data object has its own unique key string used to retrieve or modify the object.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "4 Keys and values",
+          "quote": "Every data object that you store in a Redis database has its own unique\nkey.",
+          "chunk_ids": [
+            "url:redis-docs::c0071"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0071"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q06",
+      "doc_id": "url:redis-docs",
+      "question": "Which commands are Redis transactions centered around?",
+      "answer_reference": "MULTI, EXEC, DISCARD and WATCH.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Transactions",
+          "quote": "Redis Transactions allow the execution of a group of commands\nin a single step, they are centered around the commands\nMULTI, EXEC, DISCARD and WATCH.",
+          "chunk_ids": [
+            "url:redis-docs::c0088"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0088"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q07",
+      "doc_id": "url:redis-docs",
+      "question": "What isolation guarantee do Redis transactions provide while commands execute?",
+      "answer_reference": "Commands are serialized and executed sequentially; another client's request is never served mid-transaction.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Transactions",
+          "quote": "All the commands in a transaction are serialized and executed\nsequentially. A request sent by another client will never be\nserved in the middle of the execution of a Redis Transaction.",
+          "chunk_ids": [
+            "url:redis-docs::c0088"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0088"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q08",
+      "doc_id": "url:redis-docs",
+      "question": "What is Redis pipelining according to the docs?",
+      "answer_reference": "Issuing multiple commands at once without waiting for the response to each individual command.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "6 Redis pipelining",
+          "quote": "Redis pipelining is a technique for improving performance by issuing multiple commands at once without waiting for the response to each individual command.",
+          "chunk_ids": [
+            "url:redis-docs::c0104"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0104"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q10",
+      "doc_id": "url:redis-docs",
+      "question": "What does the allkeys-lru eviction policy do?",
+      "answer_reference": "Evict the least recently used (LRU) keys.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Key eviction",
+          "quote": "allkeys-lru: Evict the least recently used (LRU) keys.",
+          "chunk_ids": [
+            "url:redis-docs::c0124"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0124"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q11",
+      "doc_id": "url:redis-docs",
+      "question": "What happens under the noeviction policy when Redis is out of memory?",
+      "answer_reference": "Keys are not evicted; the server returns an error on commands that cache new data.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "7 Key eviction",
+          "quote": "noeviction: Keys are not evicted but the server will return an error\nwhen you try to execute commands that cache new data.",
+          "chunk_ids": [
+            "url:redis-docs::c0124"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0124"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q12",
+      "doc_id": "url:redis-docs",
+      "question": "What is Redis persistence according to the docs?",
+      "answer_reference": "Writing data to durable storage such as an SSD; Redis offers several persistence options.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Redis persistence",
+          "quote": "Persistence refers to the writing of data to durable storage, such as a solid-state disk (SSD). Redis provides a range of persistence options.",
+          "chunk_ids": [
+            "url:redis-docs::c0156"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0156"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q13",
+      "doc_id": "url:redis-docs",
+      "question": "How do RDB snapshots and master–replica command streaming each keep Redis data durable or current?",
+      "answer_reference": "RDB takes point-in-time snapshots; a connected master streams commands so the replica mirrors writes, expirations, and other dataset changes.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "8 Redis persistence",
+          "quote": "RDB (Redis Database): RDB persistence performs point-in-time snapshots of your dataset at specified intervals.",
+          "chunk_ids": [
+            "url:redis-docs::c0156"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "9 Redis replication",
+          "quote": "When a master and a replica instance are well-connected, the master keeps the replica updated by sending a stream of commands to the replica to replicate the effects on the dataset happening on the master side due to: client writes, keys expired or evicted, any other action changing the master dataset.",
+          "chunk_ids": [
+            "url:redis-docs::c0202"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0156",
+        "url:redis-docs::c0202"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q14",
+      "doc_id": "url:redis-docs",
+      "question": "How do Redis transactions and pipelining each batch work differently?",
+      "answer_reference": "Transactions group commands via MULTI/EXEC/DISCARD/WATCH as one step; pipelining issues many commands without waiting for each response.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "5 Transactions",
+          "quote": "Redis Transactions allow the execution of a group of commands\nin a single step, they are centered around the commands\nMULTI, EXEC, DISCARD and WATCH.",
+          "chunk_ids": [
+            "url:redis-docs::c0088"
+          ]
+        },
+        {
+          "page": 6,
+          "section": "6 Redis pipelining",
+          "quote": "Redis pipelining is a technique for improving performance by issuing multiple commands at once without waiting for the response to each individual command.",
+          "chunk_ids": [
+            "url:redis-docs::c0104"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0088",
+        "url:redis-docs::c0104"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q15",
+      "doc_id": "url:redis-docs",
+      "question": "How does Redis master–replica replication keep a connected replica updated?",
+      "answer_reference": "The master sends a stream of commands reflecting client writes, expirations/evictions, and other dataset changes.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "9 Redis replication",
+          "quote": "When a master and a replica instance are well-connected, the master keeps the replica updated by sending a stream of commands to the replica to replicate the effects on the dataset happening on the master side due to: client writes, keys expired or evicted, any other action changing the master dataset.",
+          "chunk_ids": [
+            "url:redis-docs::c0202"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0202"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "redis_q16",
+      "doc_id": "url:redis-docs",
+      "question": "What memory encoding optimization do the docs describe for small hashes, lists, integer sets, and sorted sets?",
+      "answer_reference": "They use a memory-efficient encoding that can use up to 10× less memory (about 5× on average).",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "10 Memory optimization",
+          "quote": "Hashes, Lists, Sets composed of just integers, and Sorted Sets, when smaller than a given number of elements, and up to a maximum element size, are encoded in a very memory-efficient way that uses up to 10 times less memory (with 5 times less memory used being the average saving).",
+          "chunk_ids": [
+            "url:redis-docs::c0260"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:redis-docs::c0260"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-28T20:30:00Z",
+      "notes": null
+    }
+  ]
+}
