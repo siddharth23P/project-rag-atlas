@@ -51,6 +51,7 @@ jobs:
 
           python -m scripts.validate_eval --doc-id arxiv:2309.06180
           python -m scripts.validate_eval --doc-id arxiv:1910.02054
+          python -m scripts.validate_eval --doc-id arxiv:2203.15556
           python -m scripts.validate_eval --doc-id arxiv:2001.08361
           python -m scripts.validate_eval --doc-id arxiv:2009.03300
           python -m scripts.validate_eval --doc-id arxiv:2212.10496
