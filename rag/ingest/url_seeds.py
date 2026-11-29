@@ -512,23 +512,6 @@ KAFKA_DOCS = UrlSeedSpec(
         "https://kafka.apache.org/44/implementation/distribution/",
         "https://kafka.apache.org/44/operations/basic-kafka-operations/",
         "https://kafka.apache.org/44/configuration/topic-configs/",
-# Primary: https://man7.org/linux/man-pages/ (+ kernel.org admin-guide seeds)
-# Wave E Batch 6C — man-pages + kernel docs only; never expand via link crawl.
-LINUX_MAN7_KERNEL = UrlSeedSpec(
-    slug="linux-man7-kernel",
-    title="Linux man-pages + Kernel docs (bounded)",
-    source_url="https://man7.org/linux/man-pages/",
-    seed_urls=(
-        "https://man7.org/linux/man-pages/",
-        "https://man7.org/linux/man-pages/man2/socket.2.html",
-        "https://man7.org/linux/man-pages/man2/read.2.html",
-        "https://man7.org/linux/man-pages/man2/write.2.html",
-        "https://man7.org/linux/man-pages/man7/signal.7.html",
-        "https://man7.org/linux/man-pages/man7/epoll.7.html",
-        "https://man7.org/linux/man-pages/man7/pipe.7.html",
-        "https://docs.kernel.org/admin-guide/cgroup-v2.html",
-        "https://docs.kernel.org/admin-guide/mm/concepts.html",
-        "https://docs.kernel.org/scheduler/sched-design-CFS.html",
     ),
     topics=("memory",),
     paper_type=PaperType.systems,
@@ -624,6 +607,27 @@ USE_THE_INDEX_LUKE = UrlSeedSpec(
         "indexes, and reading EXPLAIN plans."
     ),
     authors=("Markus Winand",),
+# Primary: https://man7.org/linux/man-pages/ (+ kernel.org admin-guide seeds)
+# Wave E Batch 6C — man-pages + kernel docs only; never expand via link crawl.
+LINUX_MAN7_KERNEL = UrlSeedSpec(
+    slug="linux-man7-kernel",
+    title="Linux man-pages + Kernel docs (bounded)",
+    source_url="https://man7.org/linux/man-pages/",
+    seed_urls=(
+        "https://man7.org/linux/man-pages/",
+        "https://man7.org/linux/man-pages/man2/socket.2.html",
+        "https://man7.org/linux/man-pages/man2/read.2.html",
+        "https://man7.org/linux/man-pages/man2/write.2.html",
+        "https://man7.org/linux/man-pages/man7/signal.7.html",
+        "https://man7.org/linux/man-pages/man7/epoll.7.html",
+        "https://man7.org/linux/man-pages/man7/pipe.7.html",
+        "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+        "https://docs.kernel.org/admin-guide/mm/concepts.html",
+        "https://docs.kernel.org/scheduler/sched-design-CFS.html",
+    ),
+    topics=("memory",),
+    paper_type=PaperType.systems,
+    abstract=(
         "Bounded Linux man-pages and kernel documentation seed: man-pages "
         "index, socket/read/write syscalls, signal/epoll/pipe overviews, "
         "plus cgroup-v2, memory-management concepts, and CFS scheduler design."
