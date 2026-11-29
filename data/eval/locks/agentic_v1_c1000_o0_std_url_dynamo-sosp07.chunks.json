@@ -1,0 +1,2377 @@
+[
+  {
+    "chunk_id": "url:dynamo-sosp07::c0000",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nDynamo: Amazon’s Highly Available Key-value Store \nGiuseppe DeCandia, Deniz Hastorun, Madan Jampani, Gunavardhan Kakulapati,  \nAvinash Lakshman, Alex Pilchin, Swaminathan Sivasubramanian, Peter Vosshall  \nand Werner Vogels \nAmazon.com",
+    "section_path": "Preamble",
+    "token_estimate": 78,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0001",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 1,
+    "text": "[Section: Preamble]\nABSTRACT \nReliability at massive scale is one of the biggest challenges we \nface at Amazon.com, one of the largest e-commerce operations in \nthe world; even the slightest outage has significant financial \nconsequences and impacts customer trust. The Amazon.com \nplatform, which provides services for many web sites worldwide, \nis implemented on top of an infrastructure of tens of thousands of \nservers and network components located in many datacenters \naround the world. At this scale, small and large components fail \ncontinuously and the way persistent state is managed in the face \nof these failures drives the reliability and scalability of the \nsoftware systems.  \nThis paper presents the design and implementation of Dynamo, a \nhighly available key-value storage system that some of Amazon’s \ncore services use to provide an “always-on” experience.  To \nachieve this level of availability, Dynamo sacrifices consistency \nunder certain failure scenarios. It makes extensive use of object",
+    "section_path": "Preamble",
+    "token_estimate": 197,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0002",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 2,
+    "text": "[Section: Preamble]\nversioning and application-assisted conflict resolution in a manner \nthat provides a novel interface for developers to use. \nCategories and Subject Descriptors \nD.4.2 [Operating Systems]: Storage Management; D.4.5 \n[Operating Systems]: Reliability; D.4.2 [Operating Systems]: \nPerformance; \nGeneral Terms \nAlgorithms, Management, Measurement, Performance, Design, \nReliability. \n1. INTRODUCTION  \nAmazon runs a world-wide e-commerce platform that serves tens \nof millions customers at peak times using tens of thousands of \nservers located in many data centers around the world. There are \nstrict operational requirements on Amazon’s platform in terms of \nperformance, reliability and efficiency, and to support continuous \ngrowth the platform needs to be highly scalable. Reliability is one \nof the most important requirements because even the slightest \noutage has significant financial consequences and impacts \ncustomer trust. In addition, to support continuous growth, the",
+    "section_path": "Preamble",
+    "token_estimate": 201,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0003",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 3,
+    "text": "[Section: Preamble]\nplatform needs to be highly scalable. \nOne of the lessons our organization has learned from operating \nAmazon’s platform is that the reliability and scalability of a \nsystem is dependent on how its application state is managed. \nAmazon uses a highly decentralized, loosely coupled, service \noriented architecture consisting of hundreds of services. In this \nenvironment there is a particular need for storage technologies \nthat are always available. For example, customers should be able \nto view and add items to their shopping cart even if disks are \nfailing, network routes are flapping, or data centers are being \ndestroyed by tornados. Therefore, the service responsible for \nmanaging shopping carts requires that it can always write to and \nread from its data store, and that its data needs to be available \nacross multiple data centers.  \nDealing with failures in an infrastructure comprised of millions of \ncomponents is our standard mode of operation; there are always a",
+    "section_path": "Preamble",
+    "token_estimate": 195,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0004",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 4,
+    "text": "[Section: Preamble]\nsmall but significant number of server and network components \nthat are failing at any given time. As such Amazon’s software \nsystems need to be constructed in a manner that treats failure \nhandling as the normal case without impacting availability or \nperformance. \nTo meet the reliability and scaling needs, Amazon has developed \na number of storage technologies, of which the Amazon Simple \nStorage Service (also available outside of Amazon and known as \nAmazon S3), is probably the best known. This paper presents the \ndesign and implementation of Dynamo, another highly available \nand scalable distributed data store built for Amazon’s platform. \nDynamo is used to manage the state of services that have very \nhigh reliability requirements and need tight control over the \ntradeoffs between availability, consistency, cost-effectiveness and \nperformance. Amazon’s platform has a very diverse set of \napplications with different storage requirements. A select set of",
+    "section_path": "Preamble",
+    "token_estimate": 186,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0005",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 5,
+    "text": "[Section: Preamble]\napplications requires a storage technology that is flexible enough \nto let application designers configure their data store appropriately \nbased on these tradeoffs to achieve high availability and \nguaranteed performance in the most cost effective manner. \nThere are many services on Amazon’s platform that only need \nprimary-key access to a data store. For many services, such as \nthose that provide best seller lists, shopping carts, customer \npreferences, session management, sales rank, and product catalog, \nthe common pattern of using a relational database would lead to \ninefficiencies and limit scale and availability. Dynamo provides a \nsimple primary-key only interface to meet the requirements of \nthese applications.  \nDynamo uses a synthesis of well known techniques to achieve \nscalability and availability: Data is partitioned and replicated \nusing consistent hashing [10], and consistency is facilitated by \nobject versioning [12]. The consistency among replicas during",
+    "section_path": "Preamble",
+    "token_estimate": 188,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0006",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 6,
+    "text": "[Section: Preamble]\nupdates is maintained by a quorum-like technique and a \ndecentralized replica synchronization protocol. Dynamo employs",
+    "section_path": "Preamble",
+    "token_estimate": 27,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0007",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 7,
+    "text": "[Section: Preamble]\nPermission to make digital or hard copies of all or part of this work for \npersonal or classroom use is granted without fee provided that copies are \nnot made or distributed for profit or commercial advantage and that \ncopies bear this notice and the full citation on the first page. To copy \notherwise, or republish, to post on servers or to redistribute to lists, \nrequires prior specific permission and/or a fee. \nSOSP’07, October 14–17, 2007, Stevenson, Washington, USA. \nCopyright 2007 ACM 978-1-59593-591-5/07/0010...$5.00. \n195 \n205",
+    "section_path": "Preamble",
+    "token_estimate": 143,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0008",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 8,
+    "text": "[Section: Preamble]\na gossip based distributed failure detection and membership \nprotocol. Dynamo is a completely decentralized system with \nminimal need for manual administration. Storage nodes can be \nadded and removed from Dynamo without requiring any manual \npartitioning or redistribution. \nIn the past year, Dynamo has been the underlying storage \ntechnology for a number of the core services in Amazon’s e-\ncommerce platform. It was able to scale to extreme peak loads \nefficiently without any downtime during the busy holiday \nshopping season. For example, the service that maintains \nshopping cart (Shopping Cart Service) served tens of millions \nrequests that resulted in well over 3 million checkouts in a single \nday and the service that manages session state handled hundreds \nof thousands of concurrently active sessions. \nThe main contribution of this work for the research community is \nthe evaluation of how different techniques can be combined to",
+    "section_path": "Preamble",
+    "token_estimate": 179,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0009",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 9,
+    "text": "[Section: Preamble]\nprovide a single highly-available system. It demonstrates that an \neventually-consistent storage system can be used in production \nwith demanding applications. It also provides insight into the \ntuning of these techniques to meet the requirements of production \nsystems with very strict performance demands. \nThe paper is structured as follows. Section 2 presents the \nbackground and Section 3 presents the related work. Section 4 \npresents the system design and Section 5 describes the \nimplementation. Section 6 details the experiences and insights \ngained by running Dynamo in production and Section 7 concludes \nthe paper. There are a number of places in this paper where \nadditional information may have been appropriate but where \nprotecting Amazon’s business interests require us to reduce some \nlevel of detail. For this reason, the intra- and inter-datacenter \nlatencies in section 6, the absolute request rates in section 6.2 and",
+    "section_path": "Preamble",
+    "token_estimate": 193,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0010",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 10,
+    "text": "[Section: Preamble]\noutage lengths and workloads in section 6.3 are provided through \naggregate measures instead of absolute details. \n2. BACKGROUND  \nAmazon’s e-commerce platform is composed of hundreds of \nservices that work in concert to deliver functionality ranging from \nrecommendations to order fulfillment to fraud detection. Each \nservice is exposed through a well defined interface and is \naccessible over the network. These services are hosted in an \ninfrastructure that consists of tens of thousands of servers located \nacross many data centers world-wide. Some of these services are \nstateless (i.e., services which aggregate responses from other \nservices) and some are stateful (i.e., a service that generates its \nresponse by executing business logic on its state stored in \npersistent store). \nTraditionally production systems store their state in relational \ndatabases. For many of the more common usage patterns of state \npersistence, however, a relational database is a solution that is far",
+    "section_path": "Preamble",
+    "token_estimate": 199,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0011",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 11,
+    "text": "[Section: Preamble]\nfrom ideal. Most of these services only store and retrieve data by \nprimary key and do not require the complex querying and \nmanagement functionality offered by an RDBMS. This excess \nfunctionality requires expensive hardware and highly skilled \npersonnel for its operation, making it a very inefficient solution. \nIn addition, the available replication technologies are limited and \ntypically choose consistency over availability. Although many \nadvances have been made in the recent years, it is still not easy to \nscale-out databases or use smart partitioning schemes for load \nbalancing. \nThis paper describes Dynamo, a highly available data storage \ntechnology that addresses the needs of these important classes of \nservices. Dynamo has a simple key/value interface, is highly \navailable with a clearly defined consistency window, is efficient \nin its resource usage, and has a simple scale out scheme to address \ngrowth in data set size or request rates. Each service that uses",
+    "section_path": "Preamble",
+    "token_estimate": 193,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0012",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 12,
+    "text": "[Section: Preamble]\nDynamo runs its own Dynamo instances.",
+    "section_path": "Preamble",
+    "token_estimate": 14,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0013",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 13,
+    "text": "[Section: 2.1 System Assumptions and Requirements]\nThe storage system for this class of services has the following \nrequirements: \nQuery Model: simple read and write operations to a data item that \nis uniquely identified by a key. State is stored as binary objects \n(i.e., blobs) identified by unique keys. No operations span \nmultiple data items and there is no need for relational schema. \nThis requirement is based on the observation that a significant \nportion of Amazon’s services can work with this simple query \nmodel and do not need any relational schema. Dynamo targets \napplications that need to store objects that are relatively small \n(usually less than 1 MB).  \nACID Properties: ACID (Atomicity, Consistency, Isolation, \nDurability) is a set of properties that guarantee that database \ntransactions are processed reliably. In the context of databases, a \nsingle logical operation on the data is called a transaction. \nExperience at Amazon has shown that data stores that provide",
+    "section_path": "2.1 System Assumptions and Requirements",
+    "token_estimate": 204,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0014",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 14,
+    "text": "[Section: 2.1 System Assumptions and Requirements]\nACID guarantees tend to have poor availability. This has been \nwidely acknowledged by both the industry and academia [5]. \nDynamo targets applications that operate with weaker consistency \n(the “C” in ACID) if this results in high availability. Dynamo \ndoes not provide any isolation guarantees and permits only single \nkey updates.   \nEfficiency: The system needs to function on a commodity \nhardware infrastructure. In Amazon’s platform, services have \nstringent latency requirements which are in general measured at \nthe 99.9th percentile of the distribution. Given that state access \nplays a crucial role in service operation the storage system must \nbe capable of meeting such stringent SLAs (see Section 2.2 \nbelow). Services must be able to configure Dynamo such that they \nconsistently achieve their latency and throughput requirements. \nThe tradeoffs are in performance, cost efficiency, availability, and \ndurability guarantees.",
+    "section_path": "2.1 System Assumptions and Requirements",
+    "token_estimate": 202,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0015",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 15,
+    "text": "[Section: 2.1 System Assumptions and Requirements]\nOther Assumptions: Dynamo is used only by Amazon’s internal \nservices. Its operation environment is assumed to be non-hostile \nand there are no security related requirements such as \nauthentication and authorization. Moreover, since each service \nuses its distinct instance of Dynamo, its initial design targets a \nscale of up to hundreds of storage hosts. We will discuss the \nscalability limitations of Dynamo and possible scalability related \nextensions in later sections.",
+    "section_path": "2.1 System Assumptions and Requirements",
+    "token_estimate": 103,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0016",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 16,
+    "text": "[Section: 2.2 Service Level Agreements (SLA)]\nTo guarantee that the application can deliver its functionality in a \nbounded time, each and every dependency in the platform needs \nto deliver its functionality with even tighter bounds. Clients and \nservices engage in a Service Level Agreement (SLA), a formally \nnegotiated contract where a client and a service agree on several \nsystem-related characteristics, which most prominently include \nthe client’s expected request rate distribution for a particular API \nand the expected service latency under those conditions. An \nexample of a simple SLA is a service guaranteeing that it will \n196 \n206",
+    "section_path": "2.2 Service Level Agreements (SLA)",
+    "token_estimate": 129,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0017",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 17,
+    "text": "[Section: 2.2 Service Level Agreements (SLA)]\nprovide a response within 300ms for 99.9% of its requests for a \npeak client load of 500 requests per second. \nIn Amazon’s decentralized service oriented infrastructure, SLAs \nplay an important role. For example a page request to one of the \ne-commerce sites typically requires the rendering engine to \nconstruct its response by sending requests to over 150 services. \nThese services often have multiple dependencies, which \nfrequently are other services, and as such it is not uncommon for \nthe call graph of an application to have more than one level. To \nensure that the page rendering engine can maintain a clear bound \non page delivery each service within the call chain must obey its \nperformance contract.  \nFigure 1 shows an abstract view of the architecture of Amazon’s \nplatform, where dynamic web content is generated by page \nrendering components which in turn query many other services. A \nservice can use different data stores to manage its state and these",
+    "section_path": "2.2 Service Level Agreements (SLA)",
+    "token_estimate": 212,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0018",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 18,
+    "text": "[Section: 2.2 Service Level Agreements (SLA)]\ndata stores are only accessible within its service boundaries. Some \nservices act as aggregators by using several other services to \nproduce a composite response. Typically, the aggregator services \nare stateless, although they use extensive caching. \nA common approach in the industry for forming a performance \noriented SLA is to describe it using average, median and expected \nvariance. At Amazon we have found that these metrics are not \ngood enough if the goal is to build a system where all customers \nhave a good experience, rather than just the majority.  For \nexample if extensive personalization techniques are used then \ncustomers with longer histories require more processing which \nimpacts performance at the high-end of the distribution. An SLA \nstated in terms of mean or median response times will not address \nthe performance of this important customer segment. To address \nthis issue, at Amazon, SLAs are expressed and measured at the",
+    "section_path": "2.2 Service Level Agreements (SLA)",
+    "token_estimate": 201,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0019",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 19,
+    "text": "[Section: 2.2 Service Level Agreements (SLA)]\n99.9th percentile of the distribution. The choice for 99.9% over an \neven higher percentile has been made based on a cost-benefit \nanalysis which demonstrated a significant increase in cost to \nimprove performance that much. Experiences with Amazon’s \nproduction systems have shown that this approach provides a \nbetter overall experience compared to those systems that meet \nSLAs defined based on the mean or median. \nIn this paper there are many references to this 99.9th percentile of \ndistributions, which reflects Amazon engineers’ relentless focus \non performance from the perspective of the customers’ \nexperience. Many papers report on averages, so these are included \nwhere it makes sense for comparison purposes. Nevertheless, \nAmazon’s engineering and optimization efforts are not focused on \naverages. Several techniques, such as the load balanced selection \nof write coordinators, are purely targeted at controlling \nperformance at the 99.9th percentile.",
+    "section_path": "2.2 Service Level Agreements (SLA)",
+    "token_estimate": 208,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0020",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 20,
+    "text": "[Section: 2.2 Service Level Agreements (SLA)]\nStorage systems often play an important role in establishing a \nservice’s SLA, especially if the business logic is relatively \nlightweight, as is the case for many Amazon services. State \nmanagement then becomes the main component of a service’s \nSLA. One of the main design considerations for Dynamo is to \ngive services control over their system properties, such as \ndurability and consistency, and to let services make their own \ntradeoffs between functionality, performance and cost-\neffectiveness.",
+    "section_path": "2.2 Service Level Agreements (SLA)",
+    "token_estimate": 114,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0021",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 21,
+    "text": "[Section: 2.3 Design Considerations]\nData replication algorithms used in commercial systems \ntraditionally perform synchronous replica coordination in order to \nprovide a strongly consistent data access interface. To achieve this \nlevel of consistency, these algorithms are forced to tradeoff the \navailability of the data under certain failure scenarios. For \ninstance, rather than dealing with the uncertainty of the \ncorrectness of an answer, the data is made unavailable until it is \nabsolutely certain that it is correct. From the very early replicated \ndatabase works, it is well known that when dealing with the \npossibility of network failures, strong consistency and high data \navailability cannot be achieved simultaneously [2, 11]. As such \nsystems and applications need to be aware which properties can \nbe achieved under which conditions. \nFor systems prone to server and network failures, availability can \nbe increased by using optimistic replication techniques, where",
+    "section_path": "2.3 Design Considerations",
+    "token_estimate": 183,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0022",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 22,
+    "text": "[Section: 2.3 Design Considerations]\nchanges are allowed to propagate to replicas in the background, \nand concurrent, disconnected work is tolerated. The challenge \nwith this approach is that it can lead to conflicting changes which \nmust be detected and resolved.  This process of conflict resolution \nintroduces two problems: when to resolve them and who resolves \nthem. Dynamo is designed to be an eventually consistent data \nstore; that is all updates reach all replicas eventually. \nAn important design consideration is to decide when to perform \nthe process of resolving update conflicts, i.e., whether conflicts \nshould be resolved during reads or writes. Many traditional data \nstores execute conflict resolution during writes and keep the read \ncomplexity simple [7]. In such systems, writes may be rejected if \nthe data store cannot reach all (or a majority of) the replicas at a \ngiven time. On the other hand, Dynamo targets the design space \nof an “always writeable” data store (i.e., a data store that is highly",
+    "section_path": "2.3 Design Considerations",
+    "token_estimate": 211,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0023",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 23,
+    "text": "[Section: 2.3 Design Considerations]\navailable for writes). For a number of Amazon services, rejecting \ncustomer updates could result in a poor customer experience. For \ninstance, the shopping cart service must allow customers to add \nand remove items from their shopping cart even amidst network \nand server failures. This requirement forces us to push the \ncomplexity of conflict resolution to the reads in order to ensure \nthat writes are never rejected.  \n \nFigure 1: Service-oriented architecture of Amazon’s \nplatform \n197 \n207",
+    "section_path": "2.3 Design Considerations",
+    "token_estimate": 108,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0024",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 24,
+    "text": "[Section: 2.3 Design Considerations]\nThe next design choice is who performs the process of conflict \nresolution. This can be done by the data store or the application. If \nconflict resolution is done by the data store, its choices are rather \nlimited. In such cases, the data store can only use simple policies, \nsuch as “last write wins” [22], to resolve conflicting updates. On \nthe other hand, since the application is aware of the data schema it \ncan decide on the conflict resolution method that is best suited for \nits client’s experience. For instance, the application that maintains \ncustomer shopping carts can choose to “merge” the conflicting \nversions and return a single unified shopping cart. Despite this \nflexibility, some application developers may not want to write \ntheir own conflict resolution mechanisms and choose to push it \ndown to the data store, which in turn chooses a simple policy such \nas “last write wins”.  \nOther key principles embraced in the design are:",
+    "section_path": "2.3 Design Considerations",
+    "token_estimate": 206,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0025",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 25,
+    "text": "[Section: 2.3 Design Considerations]\nIncremental scalability: Dynamo should be able to scale out one \nstorage host (henceforth, referred to as “node”) at a time, with \nminimal impact on both operators of the system and the system \nitself. \nSymmetry: Every node in Dynamo should have the same set of \nresponsibilities as its peers; there should be no distinguished node \nor nodes that take special roles or extra set of responsibilities. In \nour experience, symmetry simplifies the process of system \nprovisioning and maintenance.  \nDecentralization: An extension of symmetry, the design should \nfavor decentralized peer-to-peer techniques over centralized \ncontrol. In the past, centralized control has resulted in outages and \nthe goal is to avoid it as much as possible. This leads to a simpler, \nmore scalable, and more available system. \nHeterogeneity: The system needs to be able to exploit \nheterogeneity in the infrastructure it runs on. e.g. the work \ndistribution must be proportional to the capabilities of the",
+    "section_path": "2.3 Design Considerations",
+    "token_estimate": 220,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0026",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 26,
+    "text": "[Section: 2.3 Design Considerations]\nindividual servers. This is essential in adding new nodes with \nhigher capacity without having to upgrade all hosts at once. \n3. RELATED WORK",
+    "section_path": "2.3 Design Considerations",
+    "token_estimate": 39,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0027",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 27,
+    "text": "[Section: 3.1 Peer to Peer Systems]\nThere are several peer-to-peer (P2P) systems that have looked at \nthe problem of data storage and distribution. The first generation \nof P2P systems, such as Freenet and Gnutella1, were \npredominantly used as file sharing systems. These were examples \nof unstructured P2P networks where the overlay links between \npeers were established arbitrarily. In these networks, a search \nquery is usually flooded through the network to find as many \npeers as possible that share the data. P2P systems evolved to the \nnext generation into what is widely known as structured P2P \nnetworks. These networks employ a globally consistent protocol \nto ensure that any node can efficiently route a search query to \nsome peer that has the desired data. Systems like Pastry [16] and \nChord [20] use routing mechanisms to ensure that queries can be \nanswered within a bounded number of hops. To reduce the \nadditional latency introduced by multi-hop routing, some P2P",
+    "section_path": "3.1 Peer to Peer Systems",
+    "token_estimate": 221,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0028",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 28,
+    "text": "[Section: 3.1 Peer to Peer Systems]\nsystems (e.g., [14]) employ O(1) routing where each peer \nmaintains enough routing information locally so that it can route \nrequests (to access a data item) to the appropriate peer within a \nconstant number of hops.   \nVarious storage systems, such as Oceanstore [9] and PAST [17] \nwere built on top of these routing overlays. Oceanstore provides a \nglobal, transactional, persistent storage service that supports \nserialized updates on widely replicated data. To allow for \nconcurrent updates while avoiding many of the problems inherent \nwith wide-area locking, it uses an update model based on conflict \nresolution. Conflict resolution was introduced in [21] to reduce \nthe number of transaction aborts. Oceanstore resolves conflicts by \nprocessing a series of updates, choosing a total order among them, \nand then applying them atomically in that order. It is built for an \nenvironment where the data is replicated on an untrusted \ninfrastructure. By comparison, PAST provides a simple",
+    "section_path": "3.1 Peer to Peer Systems",
+    "token_estimate": 220,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0029",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 29,
+    "text": "[Section: 3.1 Peer to Peer Systems]\nabstraction layer on top of Pastry for persistent and immutable \nobjects. It assumes that the application can build the necessary \nstorage semantics (such as mutable files) on top of it.",
+    "section_path": "3.1 Peer to Peer Systems",
+    "token_estimate": 50,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0030",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 30,
+    "text": "[Section: 3.2 Distributed File Systems and Databases]\nDistributing data for performance, availability and durability has \nbeen widely studied in the file system and database systems \ncommunity. Compared to P2P storage systems that only support \nflat namespaces, distributed file systems typically support \nhierarchical namespaces. Systems like Ficus [15] and Coda [19] \nreplicate files for high availability at the expense of consistency. \nUpdate conflicts are typically managed using specialized conflict \nresolution procedures. The Farsite system [1] is a distributed file \nsystem that does not use any centralized server like NFS. Farsite \nachieves high availability and scalability using replication. The \nGoogle File System [6] is another distributed file system built for \nhosting the state of Google’s internal applications. GFS uses a \nsimple design with a single master server for hosting the entire \nmetadata and where the data is split into chunks and stored in \nchunkservers. Bayou is a distributed relational database system",
+    "section_path": "3.2 Distributed File Systems and Databases",
+    "token_estimate": 206,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0031",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 31,
+    "text": "[Section: 3.2 Distributed File Systems and Databases]\nthat allows disconnected operations and provides eventual data \nconsistency [21].  \nAmong these systems, Bayou, Coda and Ficus allow disconnected \noperations and are resilient to issues such as network partitions \nand outages. These systems differ on their conflict resolution \nprocedures. For instance, Coda and Ficus perform system level \nconflict resolution and Bayou allows application level resolution. \nAll of them, however, guarantee eventual consistency. Similar to \nthese systems, Dynamo allows read and write operations to \ncontinue even during network partitions and resolves updated \nconflicts using different conflict resolution mechanisms. \nDistributed block storage systems like FAB [18] split large size \nobjects into smaller blocks and stores each block in a highly \navailable manner. In comparison to these systems, a key-value \nstore is more suitable in this case because: (a) it is intended to \nstore relatively small objects (size < 1M) and (b) key-value stores",
+    "section_path": "3.2 Distributed File Systems and Databases",
+    "token_estimate": 211,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0032",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 32,
+    "text": "[Section: 3.2 Distributed File Systems and Databases]\nare easier to configure on a per-application basis. Antiquity is a \nwide-area distributed storage system designed to handle multiple \nserver failures [23]. It uses a secure log to preserve data integrity, \nreplicates each log on multiple servers for durability, and uses \nByzantine fault tolerance protocols to ensure data consistency. In \ncontrast to Antiquity, Dynamo does not focus on the problem of \ndata integrity and security and is built for a trusted environment. \nBigtable is a distributed storage system for managing structured \ndata. It maintains a sparse, multi-dimensional sorted map and \nallows applications to access their data using multiple attributes \n[2]. Compared to Bigtable, Dynamo targets applications that \nrequire only key/value access with primary focus on high \navailability where updates are not rejected even in the wake of \nnetwork partitions or server failures. \n1 http://freenetproject.org/, http://www.gnutella.org \n198 \n208",
+    "section_path": "3.2 Distributed File Systems and Databases",
+    "token_estimate": 208,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0033",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 33,
+    "text": "[Section: 3.2 Distributed File Systems and Databases]\nTraditional replicated relational database systems focus on the \nproblem of guaranteeing strong consistency to replicated data. \nAlthough strong consistency provides the application writer a \nconvenient programming model, these systems are limited in \nscalability and availability [7]. These systems are not capable of \nhandling network partitions because they typically provide strong \nconsistency guarantees.",
+    "section_path": "3.2 Distributed File Systems and Databases",
+    "token_estimate": 81,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0034",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 34,
+    "text": "[Section: 3.3 Discussion]\nDynamo differs from the aforementioned decentralized storage \nsystems in terms of its target requirements. First, Dynamo is \ntargeted mainly at applications that need an “always writeable” \ndata store where no updates are rejected due to failures or \nconcurrent writes. This is a crucial requirement for many Amazon \napplications. Second, as noted earlier, Dynamo is built for an \ninfrastructure within a single administrative domain where all \nnodes are assumed to be trusted. Third, applications that use \nDynamo do not require support for hierarchical namespaces (a \nnorm in many file systems) or complex relational schema \n(supported by traditional databases). Fourth, Dynamo is built for \nlatency sensitive applications that require at least 99.9% of read \nand write operations to be performed within a few hundred \nmilliseconds. To meet these stringent latency requirements, it was \nimperative for us to avoid routing requests through multiple nodes",
+    "section_path": "3.3 Discussion",
+    "token_estimate": 194,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0035",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 35,
+    "text": "[Section: 3.3 Discussion]\n(which is the typical design adopted by several distributed hash \ntable systems such as Chord and Pastry). This is because multi-\nhop routing increases variability in response times, thereby \nincreasing the latency at higher percentiles. Dynamo can be \ncharacterized as a zero-hop DHT, where each node maintains \nenough routing information locally to route a request to the \nappropriate node directly. \n4. SYSTEM ARCHITECTURE \nThe architecture of a storage system that needs to operate in a \nproduction setting is complex. In addition to the actual data \npersistence component, the system needs to have scalable and \nrobust solutions for load balancing, membership and failure \ndetection, failure recovery, replica synchronization, overload \nhandling, state transfer, concurrency and job scheduling, request \nmarshalling, request routing, system monitoring and alarming, \nand configuration management. Describing the details of each of",
+    "section_path": "3.3 Discussion",
+    "token_estimate": 191,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0036",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 36,
+    "text": "[Section: 3.3 Discussion]\nthe solutions is not possible, so this paper focuses on the core \ndistributed systems techniques used in Dynamo: partitioning, \nreplication, versioning, membership, failure handling and scaling. \nTable 1 presents a summary of the list of techniques Dynamo uses \nand their respective advantages.",
+    "section_path": "3.3 Discussion",
+    "token_estimate": 67,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0037",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 37,
+    "text": "[Section: 4.1 System Interface › Dynamo System Interface Overview]\nDynamo stores objects associated with a key through a simple interface; it exposes two operations: get() and put(). The get(key) operation locates the object replicas associated with the key in the storage system and returns a single object or a list of objects with conflicting versions along with a context. The put(key, context, object) operation determines where the replicas of the object should be placed based on the associated key, and writes the replicas to disk. The context encodes system metadata about the object that is opaque to the caller and includes information such as the version of the object. The context information is stored along with the object so that the system can verify the validity of the context object supplied in the put request.",
+    "section_path": "4.1 System Interface › Dynamo System Interface Overview",
+    "token_estimate": 159,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0038",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 38,
+    "text": "[Section: 4.1 System Interface › Key and Object Handling in Dynamo]\nDynamo treats both the key and the object supplied by the caller as an opaque array of bytes. It applies a MD5 hash on the key to generate a 128-bit identifier, which is used to determine the storage nodes that are responsible for serving the key.",
+    "section_path": "4.1 System Interface › Key and Object Handling in Dynamo",
+    "token_estimate": 70,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0039",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 39,
+    "text": "[Section: 4.2 Partitioning Algorithm]\nOne of the key design requirements for Dynamo is that it must \nscale incrementally. This requires a mechanism to dynamically \npartition the data over the set of nodes (i.e., storage hosts) in the \nsystem. Dynamo’s partitioning scheme relies on consistent \nhashing to distribute the load across multiple storage hosts. In \nconsistent hashing [10], the output range of a hash function is \ntreated as a fixed circular space or “ring” (i.e. the largest hash \nvalue wraps around to the smallest hash value). Each node in the \nsystem is assigned a random value within this space which \nrepresents its “position” on the ring. Each data item identified by \na key is  assigned to a node by hashing the data item’s key to yield \nits position on the ring, and then walking the ring clockwise to \nfind the first node with a position larger than the item’s position. \nA \nB \nC \nD E \nF \nG \nKey K \nNodes B, C \nand D store \nkeys in \nrange (A,B) \nincluding \nK.",
+    "section_path": "4.2 Partitioning Algorithm",
+    "token_estimate": 236,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0040",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 40,
+    "text": "[Section: 4.2 Partitioning Algorithm]\nFigure 2: Partitioning and replication of keys in Dynamo \nring.  \nTable 1: Summary of techniques used in Dynamo and \ntheir advantages. \nProblem Technique Advantage \nPartitioning Consistent Hashing Incremental \nScalability \nHigh Availability \nfor writes \nVector clocks with \nreconciliation during \nreads \nVersion size is \ndecoupled from \nupdate rates. \nHandling temporary \nfailures \nSloppy Quorum and \nhinted handoff \nProvides high \navailability and \ndurability guarantee \nwhen some of the \nreplicas are not \navailable. \nRecovering from \npermanent failures \nAnti-entropy using \nMerkle trees \nSynchronizes \ndivergent replicas in \nthe background. \nMembership and \nfailure detection \nGossip-based \nmembership protocol \nand failure detection. \nPreserves symmetry \nand avoids having a \ncentralized registry \nfor storing \nmembership and \nnode liveness \ninformation. \n199 \n209",
+    "section_path": "4.2 Partitioning Algorithm",
+    "token_estimate": 208,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0041",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 41,
+    "text": "[Section: 4.2 Partitioning Algorithm]\nThus, each node becomes responsible for the region in the ring \nbetween it and its predecessor node on the ring. The principle \nadvantage of consistent hashing is that departure or arrival of a \nnode only affects its immediate neighbors and other nodes remain \nunaffected.  \nThe basic consistent hashing algorithm presents some challenges. \nFirst, the random position assignment of each node on the ring \nleads to non-uniform data and load distribution. Second, the basic \nalgorithm is oblivious to the heterogeneity in the performance of \nnodes. To address these issues, Dynamo uses a variant of \nconsistent hashing (similar to the one used in [10, 20]): instead of \nmapping a node to a single point in the circle, each node gets \nassigned to multiple points in the ring. To this end, Dynamo uses \nthe concept of “virtual nodes”. A virtual node looks like a single \nnode in the system, but each node can be responsible for more \nthan one virtual node. Effectively, when a new node is added to",
+    "section_path": "4.2 Partitioning Algorithm",
+    "token_estimate": 220,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0042",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 42,
+    "text": "[Section: 4.2 Partitioning Algorithm]\nthe system, it is assigned multiple positions (henceforth, “tokens”) \nin the ring. The process of fine-tuning Dynamo’s partitioning \nscheme is discussed in Section 6. \nUsing virtual nodes has the following advantages: \n• If a node becomes unavailable (due to failures or routine \nmaintenance), the load handled by this node is evenly \ndispersed across the remaining available nodes. \n• When a node becomes available again, or a new node is \nadded to the system, the newly available node accepts a \nroughly equivalent amount of load from each of the other \navailable nodes.  \n• The number of virtual nodes that a node is responsible can \ndecided based on its capacity, accounting for heterogeneity \nin the physical infrastructure.",
+    "section_path": "4.2 Partitioning Algorithm",
+    "token_estimate": 166,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0043",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 43,
+    "text": "[Section: 4.3 Replication › Replication in Dynamo]\nTo achieve high availability and durability, Dynamo replicates its data on multiple hosts. Each data item is replicated at N hosts, where N is a parameter configured “per-instance”. Each key, k, is assigned to a coordinator node (described in the previous section). The coordinator is in charge of the replication of the data items that fall within its range. In addition to locally storing each key within its range, the coordinator replicates these keys at the N-1 clockwise successor nodes in the ring. This results in a system where each node is responsible for the region of the ring between it and its Nth predecessor. In Figure 2, node B replicates the key k at nodes C and D in addition to storing it locally. Node D will store the keys that fall in the ranges (A, B], (B, C], and (C, D]. The list of nodes that is responsible for storing a particular key is called the preference list",
+    "section_path": "4.3 Replication › Replication in Dynamo",
+    "token_estimate": 208,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0044",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 44,
+    "text": "[Section: 4.3 Replication › Replication in Dynamo]\n. The system is designed, as will be explained in Section 4.8, so that every node in the system can determine which nodes should be in this list for any particular key. To account for node failures, preference list contains more than N nodes. Note that with the use of virtual nodes, it is possible that the first N successor positions for a particular key may be owned by less than N distinct physical nodes (i.e. a node may hold more than one of the first N positions). To address this, the preference list for a key is constructed by skipping positions in the ring to ensure that the list contains only distinct physical nodes.",
+    "section_path": "4.3 Replication › Replication in Dynamo",
+    "token_estimate": 145,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0045",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 45,
+    "text": "[Section: 4.4 Data Versioning › Eventual Consistency and Update Propagation]\nDynamo provides eventual consistency, which allows for updates to be propagated to all replicas asynchronously. A put() call may return to its caller before the update has been applied at all the replicas, which can result in scenarios where a subsequent get() operation may return an object that does not have the latest updates. If there are no failures then there is a bound on the update propagation times. However, under certain failure scenarios (e.g., server outages or network partitions), updates may not arrive at all replicas for an extended period of time.",
+    "section_path": "4.4 Data Versioning › Eventual Consistency and Update Propagation",
+    "token_estimate": 128,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0046",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 46,
+    "text": "[Section: 4.4 Data Versioning › Application Tolerance to Inconsistencies]\nThere is a category of applications in Amazon’s platform that can tolerate such inconsistencies and can be constructed to operate under these conditions. For example, the shopping cart application requires that an “Add to Cart” operation can never be forgotten or rejected. If the most recent state of the cart is unavailable, and a user makes changes to an older version of the cart, that change is still meaningful and should be preserved. But at the same time it shouldn’t supersede the currently unavailable state of the cart, which itself may contain changes that should be preserved. Note that both “add to cart” and “delete item from cart” operations are translated into put requests to Dynamo. When a customer wants to add an item to (or remove from) a shopping cart and the latest version is not available, the item is added to (or removed from) the older version and the divergent versions are reconciled later.",
+    "section_path": "4.4 Data Versioning › Application Tolerance to Inconsistencies",
+    "token_estimate": 202,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0047",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 47,
+    "text": "[Section: 4.4 Data Versioning › Immutable Versions and Reconciliation]\nIn order to provide this kind of guarantee, Dynamo treats the result of each modification as a new and immutable version of the data. It allows for multiple versions of an object to be present in the system at the same time. Most of the time, new versions subsume the previous version(s), and the system itself can determine the authoritative version (syntactic reconciliation). However, version branching may happen, in the presence of failures combined with concurrent updates, resulting in conflicting versions of an object. In these cases, the system cannot reconcile the multiple versions of the same object and the client must perform the reconciliation in order to collapse multiple branches of data evolution back into one (semantic reconciliation). A typical example of a collapse operation is “merging” different versions of a customer’s shopping cart. Using this reconciliation mechanism, an “add to cart” operation is never lost. However, deleted items can resurface.",
+    "section_path": "4.4 Data Versioning › Immutable Versions and Reconciliation",
+    "token_estimate": 199,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0048",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 48,
+    "text": "[Section: 4.4 Data Versioning › Multiple Versions and Application Design]\nIt is important to understand that certain failure modes can potentially result in the system having not just two but several versions of the same data. Updates in the presence of network partitions and node failures can potentially result in an object having distinct version sub-histories, which the system will need to reconcile in the future. This requires us to design applications that explicitly acknowledge the possibility of multiple versions of the same data (in order to never lose any updates).",
+    "section_path": "4.4 Data Versioning › Multiple Versions and Application Design",
+    "token_estimate": 106,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0049",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 49,
+    "text": "[Section: 4.4 Data Versioning › Vector Clocks for Causality Tracking]\nDynamo uses vector clocks [12] in order to capture causality between different versions of the same object. A vector clock is effectively a list of (node, counter) pairs. One vector clock is associated with every version of every object. One can determine whether two versions of an object are on parallel branches or have a causal ordering, by examine their vector clocks. If the counters on the first object’s clock are less-than-or-equal to all of the nodes in the second clock, then the first is an ancestor of the second and can be forgotten. Otherwise, the two changes are considered to be in conflict and require reconciliation.",
+    "section_path": "4.4 Data Versioning › Vector Clocks for Causality Tracking",
+    "token_estimate": 148,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0050",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 50,
+    "text": "[Section: 4.4 Data Versioning › Client Updates and Vector Clock Context]\nIn Dynamo, when a client wishes to update an object, it must specify which version it is updating. This is done by passing the context it obtained from an earlier read operation, which contains the vector clock information. Upon processing a read request, if",
+    "section_path": "4.4 Data Versioning › Client Updates and Vector Clock Context",
+    "token_estimate": 68,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0051",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 51,
+    "text": "[Section: 4.4 Data Versioning]\nDynamo has access to multiple branches that cannot be \nsyntactically reconciled, it will return all the objects at the leaves, \nwith the corresponding version information in the context. An \nupdate using this context is considered to have reconciled the \ndivergent versions and the branches are collapsed into a single \nnew version. \nTo illustrate the use of vector clocks, let us consider the example \nshown in Figure 3.  A client writes a new object. The node (say \nSx) that handles the write for this key increases its sequence \nnumber and uses it to create the data's vector clock. The system \nnow has the object D1 and its associated clock [(Sx, 1)]. The \nclient updates the object. Assume the same node handles this \nrequest as well. The system now also has object D2 and its \nassociated clock [(Sx, 2)]. D2 descends from D1 and therefore \nover-writes D1, however there may be replicas of D1 lingering at \nnodes that have not yet seen D2. Let us assume that the same",
+    "section_path": "4.4 Data Versioning",
+    "token_estimate": 239,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0052",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 52,
+    "text": "[Section: 4.4 Data Versioning]\nclient updates the object again and a different server (say Sy) \nhandles the request. The system now has data D3 and its \nassociated clock [(Sx, 2), (Sy, 1)].  \nNext assume a different client reads D2 and then tries to update it, \nand another node (say Sz) does the write. The system now has D4 \n(descendant of D2) whose version clock is [(Sx, 2), (Sz, 1)]. A \nnode that is aware of D1 or D2 could determine, upon receiving \nD4 and its clock, that D1 and D2 are overwritten by the new data \nand can be garbage collected. A node that is aware of D3 and \nreceives D4 will find that there is no causal relation between \nthem. In other words, there are changes in D3 and D4 that are not \nreflected in each other. Both versions of the data must be kept and \npresented to a client (upon a read) for semantic reconciliation.  \n Now assume some client reads both D3 and D4 (the context will \nreflect that both values were found by the read). The read's",
+    "section_path": "4.4 Data Versioning",
+    "token_estimate": 258,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0053",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 53,
+    "text": "[Section: 4.4 Data Versioning]\ncontext is a summary of the clocks of D3 and D4, namely [(Sx, 2), \n(Sy, 1), (Sz, 1)]. If the client performs the reconciliation and node \nSx coordinates the write, Sx will update its sequence number in \nthe clock. The new data D5 will have the following clock: [(Sx, \n3), (Sy, 1), (Sz, 1)].  \nA possible issue with vector clocks is that the size of vector \nclocks may grow if many servers coordinate the writes to an \nobject. In practice, this is not likely because the writes are usually \nhandled by one of the top N nodes in the preference list. In case of \nnetwork partitions or multiple server failures, write requests may \nbe handled by nodes that are not in the top N nodes in the \npreference list causing the size of vector clock to grow. In these \nscenarios, it is desirable to limit the size of vector clock. To this \nend, Dynamo employs the following clock truncation scheme: \nAlong with each (node, counter) pair, Dynamo stores a timestamp",
+    "section_path": "4.4 Data Versioning",
+    "token_estimate": 246,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0054",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 54,
+    "text": "[Section: 4.4 Data Versioning]\nthat indicates the last time the node updated the data item. When \nthe number of (node, counter) pairs in the vector clock reaches a \nthreshold (say 10), the oldest pair is removed from the clock. \nClearly, this truncation scheme can lead to inefficiencies in \nreconciliation as the descendant relationships cannot be derived \naccurately. However, this problem has not surfaced in production \nand therefore this issue has not been thoroughly investigated.",
+    "section_path": "4.4 Data Versioning",
+    "token_estimate": 103,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0055",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 55,
+    "text": "[Section: 4.5 Execution of get () and put () operations]\nAny storage node in Dynamo is eligible to receive client get and \nput operations for any key. In this section, for sake of simplicity, \nwe describe how these operations are performed in a failure-free \nenvironment and in the subsequent section we describe how read \nand write operations are executed during failures.  \nBoth get and put operations are invoked using Amazon’s \ninfrastructure-specific request processing framework over HTTP. \nThere are two strategies that a client can use to select a node: (1) \nroute its request through a generic load balancer that will select a \nnode based on load information, or (2) use a partition-aware client \nlibrary that routes requests directly to the appropriate coordinator \nnodes. The advantage of the first approach is that the client does \nnot have to link any code specific to Dynamo in its application, \nwhereas the second strategy can achieve lower latency because it \nskips a potential forwarding step.",
+    "section_path": "4.5 Execution of get () and put () operations",
+    "token_estimate": 203,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0056",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 56,
+    "text": "[Section: 4.5 Execution of get () and put () operations]\nA node handling a read or write operation is known as the \ncoordinator. Typically, this is the first among the top N nodes in \nthe preference list. If the requests are received through a load \nbalancer, requests to access a key may be routed to any random \nnode in the ring. In this scenario, the node that receives the \nrequest will not coordinate it if the node is not in the top N of the \nrequested key’s preference list. Instead, that node will forward the \nrequest to the first among the top N nodes in the preference list. \n Read and write operations involve the first N healthy nodes in the \npreference list, skipping over those that are down or inaccessible. \nWhen all nodes are healthy, the top N nodes in a key’s preference \nlist are accessed. When there are node failures or network \npartitions, nodes that are lower ranked in the preference list are \naccessed.  \nTo maintain consistency among its replicas, Dynamo uses a \nconsistency protocol similar to those used in quorum systems.",
+    "section_path": "4.5 Execution of get () and put () operations",
+    "token_estimate": 230,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0057",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 57,
+    "text": "[Section: 4.5 Execution of get () and put () operations]\nThis protocol has two key configurable values: R and W. R is the \nminimum number of nodes that must participate in a successful \nread operation. W is the minimum number of nodes that must \nparticipate in a successful write operation.  Setting R and W such \nthat R + W > N yields a quorum-like system. In this model, the \nlatency of a get (or put) operation is dictated by the slowest of the \nR (or W) replicas. For this reason, R and W are usually \nconfigured to be less than N, to provide better latency.  \nUpon receiving a put() request for a key, the coordinator generates \nthe vector clock for the new version and writes the new version \nlocally. The coordinator then sends the new version (along with \n \nFigure 3: Version evolution of an object over time. \n201 \n211",
+    "section_path": "4.5 Execution of get () and put () operations",
+    "token_estimate": 197,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0058",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 58,
+    "text": "[Section: 4.5 Execution of get () and put () operations]\nthe new vector clock) to the N highest-ranked reachable nodes. If \nat least W-1 nodes respond then the write is considered \nsuccessful.  \nSimilarly, for a get() request, the coordinator requests all existing \nversions of data for that key from the N highest-ranked reachable \nnodes in the preference list for that key, and then waits for R \nresponses before returning the result to the client. If the \ncoordinator ends up gathering multiple versions of the data, it \nreturns all the versions it deems to be causally unrelated. The \ndivergent versions are then reconciled and the reconciled version \nsuperseding the current versions is written back.",
+    "section_path": "4.5 Execution of get () and put () operations",
+    "token_estimate": 153,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0059",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 59,
+    "text": "[Section: 4.6 Handling Failures: Hinted Handoff › Sloppy Quorum and Hinted Handoff in Dynamo]\nIf Dynamo used a traditional quorum approach it would be unavailable during server failures and network partitions, and would have reduced durability even under the simplest of failure conditions. To remedy this it does not enforce strict quorum membership and instead it uses a “sloppy quorum”; all read and write operations are performed on the first N healthy nodes from the preference list, which may not always be the first N nodes encountered while walking the consistent hashing ring. Consider the example of Dynamo configuration given in Figure 2 with N=3. In this example, if node A is temporarily down or unreachable during a write operation then a replica that would normally have lived on A will now be sent to node D. This is done to maintain the desired availability and durability guarantees. The replica sent to D will have a hint in its metadata that suggests which node was the intended recipient of the replica (in this case A)",
+    "section_path": "4.6 Handling Failures: Hinted Handoff › Sloppy Quorum and Hinted Handoff in Dynamo",
+    "token_estimate": 209,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0060",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 60,
+    "text": "[Section: 4.6 Handling Failures: Hinted Handoff › Sloppy Quorum and Hinted Handoff in Dynamo]\n. Nodes that receive hinted replicas will keep them in a separate local database that is scanned periodically. Upon detecting that A has recovered, D will attempt to deliver the replica to A. Once the transfer succeeds, D may delete the object from its local store without decreasing the total number of replicas in the system.",
+    "section_path": "4.6 Handling Failures: Hinted Handoff › Sloppy Quorum and Hinted Handoff in Dynamo",
+    "token_estimate": 89,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0061",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 61,
+    "text": "[Section: 4.6 Handling Failures: Hinted Handoff › Availability Guarantees and Multi-Data Center Replication]\nUsing hinted handoff, Dynamo ensures that the read and write operations are not failed due to temporary node or network failures. Applications that need the highest level of availability can set W to 1, which ensures that a write is accepted as long as a single node in the system has durably written the key it to its local store. Thus, the write request is only rejected if all nodes in the system are unavailable. However, in practice, most Amazon services in production set a higher W to meet the desired level of durability. A more detailed discussion of configuring N, R and W follows in section 6. It is imperative that a highly available storage system be capable of handling the failure of an entire data center(s). Data center failures happen due to power outages, cooling failures, network failures, and natural disasters. Dynamo is configured such that each object is replicated across multiple data centers",
+    "section_path": "4.6 Handling Failures: Hinted Handoff › Availability Guarantees and Multi-Data Center Replication",
+    "token_estimate": 206,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0062",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 62,
+    "text": "[Section: 4.6 Handling Failures: Hinted Handoff › Availability Guarantees and Multi-Data Center Replication]\n. In essence, the preference list of a key is constructed such that the storage nodes are spread across multiple data centers. These datacenters are connected through high speed network links. This scheme of replicating across multiple datacenters allows us to handle entire data center failures without a data outage.",
+    "section_path": "4.6 Handling Failures: Hinted Handoff › Availability Guarantees and Multi-Data Center Replication",
+    "token_estimate": 85,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0063",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 63,
+    "text": "[Section: 4.7 Handling permanent failures: Replica]\nsynchronization \nHinted handoff works best if the system membership churn is low \nand node failures are transient. There are scenarios under which \nhinted replicas become unavailable before they can be returned to \nthe original replica node. To handle this and other threats to \ndurability, Dynamo implements an anti-entropy (replica \nsynchronization) protocol to keep the replicas synchronized.   \nTo detect the inconsistencies between replicas faster and to \nminimize the amount of transferred data, Dynamo uses Merkle \ntrees [13]. A Merkle tree is a hash tree where leaves are hashes of \nthe values of individual keys. Parent nodes higher in the tree are \nhashes of their respective children. The principal advantage of \nMerkle tree is that each branch of the tree can be checked \nindependently without requiring nodes to download the entire tree \nor the entire data set. Moreover, Merkle trees help in reducing the \namount of data that needs to be transferred while checking for",
+    "section_path": "4.7 Handling permanent failures: Replica",
+    "token_estimate": 212,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0064",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 64,
+    "text": "[Section: 4.7 Handling permanent failures: Replica]\ninconsistencies among replicas. For instance, if the hash values of \nthe root of two trees are equal, then the values of the leaf nodes in \nthe tree are equal and the nodes require no synchronization. If not, \nit implies that the values of some replicas are different. In such \ncases, the nodes may exchange the hash values of children and the \nprocess continues until it reaches the leaves of the trees, at which \npoint the hosts can identify the keys that are “out of sync”. Merkle \ntrees minimize the amount of data that needs to be transferred for \nsynchronization and reduce the number of disk reads performed \nduring the anti-entropy process.  \nDynamo uses Merkle trees for anti-entropy as follows: Each node \nmaintains a separate Merkle tree for each key range (the set of \nkeys covered by a virtual node) it hosts. This allows nodes to \ncompare whether the keys within a key range are up-to-date. In \nthis scheme, two nodes exchange the root of the Merkle tree",
+    "section_path": "4.7 Handling permanent failures: Replica",
+    "token_estimate": 227,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0065",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 65,
+    "text": "[Section: 4.7 Handling permanent failures: Replica]\ncorresponding to the key ranges that they host in common. \nSubsequently, using the tree traversal scheme described above the \nnodes determine if they have any differences and perform the \nappropriate synchronization action. The disadvantage with this \nscheme is that many key ranges change when a node joins or \nleaves the system thereby requiring the tree(s) to be recalculated. \nThis issue is addressed, however, by the refined partitioning \nscheme described in Section 6.2.",
+    "section_path": "4.7 Handling permanent failures: Replica",
+    "token_estimate": 110,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0066",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 66,
+    "text": "[Section: 4.8.1 Ring Membership]\nIn Amazon’s environment node outages (due to failures and \nmaintenance tasks) are often transient but may last for extended \nintervals.  A node outage rarely signifies a permanent departure \nand therefore should not result in rebalancing of the partition \nassignment or repair of the unreachable replicas.  Similarly, \nmanual error could result in the unintentional startup of new \nDynamo nodes.   For these reasons, it was deemed appropriate to \nuse an explicit mechanism to initiate the addition and removal of \nnodes from a Dynamo ring. An administrator uses a command \nline tool or a browser to connect to a Dynamo node and issue a \nmembership change to join a node to a ring or remove a node \nfrom a ring.  The node that serves the request writes the \nmembership change and its time of issue to persistent store. The \nmembership changes form a history because nodes can be \nremoved and added back multiple times. A gossip-based protocol",
+    "section_path": "4.8.1 Ring Membership",
+    "token_estimate": 203,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0067",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 67,
+    "text": "[Section: 4.8.1 Ring Membership]\npropagates membership changes and maintains an eventually \nconsistent view of membership. Each node contacts a peer chosen \nat random every second and the two nodes efficiently reconcile \ntheir persisted membership change histories.   \nWhen a node starts for the first time, it chooses its set of tokens \n(virtual nodes in the consistent hash space) and maps nodes to \ntheir respective token sets. The mapping is persisted on disk and \n202 \n212",
+    "section_path": "4.8.1 Ring Membership",
+    "token_estimate": 98,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0068",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 68,
+    "text": "[Section: 4.8.1 Ring Membership]\ninitially contains only the local node and token set.  The mappings \nstored at different Dynamo nodes are reconciled during the same \ncommunication exchange that reconciles the membership change \nhistories. Therefore, partitioning and placement information also \npropagates via the gossip-based protocol and each storage node is \naware of the token ranges handled by its peers. This allows each \nnode to forward a key’s read/write operations to the right set of \nnodes directly.",
+    "section_path": "4.8.1 Ring Membership",
+    "token_estimate": 106,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0069",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 69,
+    "text": "[Section: 4.8.2 External Discovery]\nThe mechanism described above could temporarily result in a \nlogically partitioned Dynamo ring.  For example, the \nadministrator could contact node A to join A to the ring, then \ncontact node B to join B to the ring. In this scenario, nodes A and \nB would each consider itself a member of the ring, yet neither \nwould be immediately aware of the other.  To prevent logical \npartitions, some Dynamo nodes play the role of seeds.  Seeds are \nnodes that are discovered via an external mechanism and are \nknown to all nodes.  Because all nodes eventually reconcile their \nmembership with a seed, logical partitions are highly unlikely.  \nSeeds can be obtained either from static configuration or from a \nconfiguration service. Typically seeds are fully functional nodes \nin the Dynamo ring.",
+    "section_path": "4.8.2 External Discovery",
+    "token_estimate": 174,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0070",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 70,
+    "text": "[Section: 4.8.3 Failure Detection]\nFailure detection in Dynamo is used to avoid attempts to \ncommunicate with unreachable peers during get() and put() \noperations and when transferring partitions and hinted replicas.  \nFor the purpose of avoiding failed attempts at communication, a \npurely local notion of failure detection is entirely sufficient: node \nA may consider node B failed if node B does not respond to node \nA’s messages (even if B is responsive to node C's messages).  In \nthe presence of a steady rate of client requests generating inter-\nnode communication in the Dynamo ring, a node A quickly \ndiscovers that a node B is unresponsive when B fails to respond to \na message; Node A then uses alternate nodes to service requests \nthat map to B's partitions; A periodically retries B to check for the \nlatter's recovery.  In the absence of client requests to drive traffic \nbetween two nodes, neither node really needs to know whether the \nother is reachable and responsive.",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 207,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0071",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 71,
+    "text": "[Section: 4.8.3 Failure Detection]\nDecentralized failure detection protocols use a simple gossip-style \nprotocol that enable each node in the system to learn about the \narrival (or departure) of other nodes. For detailed information on \ndecentralized failure detectors and the parameters affecting their \naccuracy, the interested reader is referred to [8]. Early designs of \nDynamo used a decentralized failure detector to maintain a \nglobally consistent view of failure state.  Later it was determined \nthat the explicit node join and leave methods obviates the need for \na global view of failure state. This is because nodes are notified of \npermanent node additions and removals by the explicit node join \nand leave methods and temporary node failures are detected by \nthe individual nodes when they fail to communicate with others \n(while forwarding requests).  \n4.9 Adding/Removing Storage Nodes \nWhen a new node (say X) is added into the system, it gets \nassigned a number of tokens that are randomly scattered on the",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 209,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0072",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 72,
+    "text": "[Section: 4.8.3 Failure Detection]\nring. For every key range that is assigned to node X, there may be \na number of nodes (less than or equal to N) that are currently in \ncharge of handling keys that fall within its token range. Due to the \nallocation of key ranges to X, some existing nodes no longer have \nto some of their keys and these nodes transfer those keys to X. Let \nus consider a simple bootstrapping scenario where node X is \nadded to the ring shown in Figure 2 between A and B. When X is \nadded to the system, it is in charge of storing keys in the ranges \n(F, G], (G, A] and (A, X]. As a consequence, nodes B, C and D no \nlonger have to store the keys in these respective ranges. \nTherefore, nodes B, C, and D will offer to and upon confirmation \nfrom X transfer the appropriate set of keys.  When a node is \nremoved from the system, the reallocation of keys happens in a \nreverse process.   \nOperational experience has shown that this approach distributes",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 236,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0073",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 73,
+    "text": "[Section: 4.8.3 Failure Detection]\nthe load of key distribution uniformly across the storage nodes, \nwhich is important to meet the latency requirements and to ensure \nfast bootstrapping. Finally, by adding a confirmation round \nbetween the source and the destination, it is made sure that the \ndestination node does not receive any duplicate transfers for a \ngiven key range.  \n5. IMPLEMENTATION \nIn Dynamo, each storage node has three main software \ncomponents: request coordination, membership and failure \ndetection, and a local persistence engine.  All these components \nare implemented in Java.  \nDynamo’s local persistence component allows for different \nstorage engines to be plugged in. Engines that are in use are \nBerkeley Database (BDB) Transactional Data Store2, BDB Java \nEdition, MySQL, and an in-memory buffer with persistent \nbacking store. The main reason for designing a pluggable \npersistence component is to choose the storage engine best suited",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 202,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0074",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 74,
+    "text": "[Section: 4.8.3 Failure Detection]\nfor an application’s access patterns. For instance, BDB can handle \nobjects typically in the order of tens of kilobytes whereas MySQL \ncan handle objects of larger sizes. Applications choose Dynamo’s \nlocal persistence engine based on their object size distribution. \nThe majority of Dynamo’s production instances use BDB \nTransactional Data Store. \nThe request coordination component is built on top of an event-\ndriven messaging substrate where the message processing pipeline \nis split into multiple stages similar to the SEDA architecture [24]. \nAll communications are implemented using Java NIO channels. \nThe coordinator executes the read and write requests on behalf of \nclients by collecting data from one or more nodes (in the case of \nreads) or storing data at one or more nodes (for writes). Each \nclient request results in the creation of a state machine on the node \nthat received the client request. The state machine contains all the",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 197,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0075",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 75,
+    "text": "[Section: 4.8.3 Failure Detection]\nlogic for identifying the nodes responsible for a key, sending the \nrequests, waiting for responses, potentially doing retries, \nprocessing the replies and packaging the response to the client. \nEach state machine instance handles exactly one client request. \nFor instance, a read operation implements the following state \nmachine: (i) send read requests to the nodes, (ii) wait for \nminimum number of required responses, (iii) if too few replies \nwere received within a given time bound, fail the request, (iv) \notherwise gather all the data versions and determine the ones to be \nreturned and (v) if versioning is enabled, perform syntactic \nreconciliation and generate an opaque write context that contains \nthe vector clock that subsumes all the remaining versions. For the \nsake of brevity the failure handling and retry states are left out. \nAfter the read response has been returned to the caller the state \n2 http://www.oracle.com/database/berkeley-db.html \n203 \n213",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 218,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0076",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 76,
+    "text": "[Section: 4.8.3 Failure Detection]\nmachine waits for a small period of time to receive any \noutstanding responses. If stale versions were returned in any of \nthe responses, the coordinator updates those nodes with the latest \nversion. This process is called read repair because it repairs \nreplicas that have missed a recent update at an opportunistic time \nand relieves the anti-entropy protocol from having to do it.  \nAs noted earlier, write requests are coordinated by one of the top \nN nodes in the preference list. Although it is desirable always to \nhave the first node among the top N to coordinate the writes \nthereby serializing all writes at a single location, this approach has \nled to uneven load distribution resulting in SLA violations. This is \nbecause the request load is not uniformly distributed across \nobjects. To counter this, any of the top N nodes in the preference \nlist is allowed to coordinate the writes. In particular, since each \nwrite usually follows a read operation, the coordinator for a write",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 212,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0077",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 77,
+    "text": "[Section: 4.8.3 Failure Detection]\nis chosen to be the node that replied fastest to the previous read \noperation which is stored in the context information of the \nrequest. This optimization enables us to pick the node that has the \ndata that was read by the preceding read operation thereby \nincreasing the chances of getting “read-your-writes” consistency. \nIt also reduces variability in the performance of the request \nhandling which improves the performance at the 99.9 percentile.  \n6. EXPERIENCES & LESSONS LEARNED \nDynamo is used by several services with different configurations. \nThese instances differ by their version reconciliation logic, and \nread/write quorum characteristics. The following are the main \npatterns in which Dynamo is used: \n• Business logic specific reconciliation: This is a popular use \ncase for Dynamo. Each data object is replicated across \nmultiple nodes. In case of divergent versions, the client \napplication performs its own reconciliation logic. The",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 201,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0078",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 78,
+    "text": "[Section: 4.8.3 Failure Detection]\nshopping cart service discussed earlier is a prime example of \nthis category. Its business logic reconciles objects by \nmerging different versions of a customer’s shopping cart.  \n• Timestamp based reconciliation: This case differs from the \nprevious one only in the reconciliation mechanism. In case of \ndivergent versions, Dynamo performs simple timestamp \nbased reconciliation logic of “last write wins”; i.e., the object \nwith the largest physical timestamp value is chosen as the \ncorrect version. The service that maintains customer’s \nsession information is a good example of a service that uses \nthis mode.  \n• High performance read engine: While Dynamo is built to be \nan “always writeable” data store, a few services are tuning its \nquorum characteristics and using it as a high performance \nread engine. Typically, these services have a high read \nrequest rate and only a small number of updates. In this \nconfiguration, typically R is set to be 1 and W to be N. For",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 213,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0079",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 79,
+    "text": "[Section: 4.8.3 Failure Detection]\nthese services, Dynamo provides the ability to partition and \nreplicate their data across multiple nodes thereby offering \nincremental scalability. Some of these instances function as \nthe authoritative persistence cache for data stored in more \nheavy weight backing stores. Services that maintain product \ncatalog and promotional items fit in this category. \nThe main advantage of Dynamo is that its client applications can \ntune the values of N, R and W to achieve their desired levels of \nperformance, availability and durability. For instance, the value of \nN determines the durability of each object. A typical value of N \nused by Dynamo’s users is 3. \nThe values of W and R impact object availability, durability and \nconsistency.  For instance, if W is set to 1, then the system will \nnever reject a write request as long as there is at least one node in \nthe system that can successfully process a write request. However, \nlow values of W and R can increase the risk of inconsistency as",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 215,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0080",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 80,
+    "text": "[Section: 4.8.3 Failure Detection]\nwrite requests are deemed successful and returned to the clients \neven if they are not processed by a majority of the replicas. This \nalso introduces a vulnerability window for durability when a write \nrequest is successfully returned to the client even though it has \nbeen persisted at only a small number of nodes.",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 71,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0081",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 81,
+    "text": "[Section: 4.8.3 Failure Detection]\nFigure 4: Average and 99.9 percentiles of latencies for read and \nwrite requests during our peak request season of December 2006. \nThe intervals between consecutive ticks in the x-axis correspond \nto 12 hours. Latencies follow a diurnal pattern similar to the \nrequest rate and 99.9 percentile latencies are an order of \nmagnitude higher than averages \nFigure 5: Comparison of performance of 99.9th percentile \nlatencies for buffered vs. non-buffered writes over a period of \n24 hours. The intervals between consecutive ticks in the x-axis \ncorrespond to one hour. \n204 \n214",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 145,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0082",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 82,
+    "text": "[Section: 4.8.3 Failure Detection]\nTraditional wisdom holds that durability and availability go hand-\nin-hand. However, this is not necessarily true here. For instance, \nthe vulnerability window for durability can be decreased by \nincreasing W. This may increase the probability of rejecting \nrequests (thereby decreasing availability) because more storage \nhosts need to be alive to process a write request.   \nThe common (N,R,W) configuration used by several instances of \nDynamo is (3,2,2). These values are chosen to meet the necessary \nlevels of performance, durability, consistency, and availability \nSLAs.  \nAll the measurements presented in this section were taken on a \nlive system operating with a configuration of (3,2,2) and running \na couple hundred nodes with homogenous hardware \nconfigurations. As mentioned earlier, each instance of Dynamo \ncontains nodes that are located in multiple datacenters. These \ndatacenters are typically connected through high speed network",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 202,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0083",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 83,
+    "text": "[Section: 4.8.3 Failure Detection]\nlinks. Recall that to generate a successful get (or put) response R \n(or W) nodes need to respond to the coordinator. Clearly, the \nnetwork latencies between datacenters affect the response time \nand the nodes (and their datacenter locations) are chosen such that \nthe applications target SLAs are met.",
+    "section_path": "4.8.3 Failure Detection",
+    "token_estimate": 77,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0084",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 84,
+    "text": "[Section: 6.1 Balancing Performance and Durability]\nWhile Dynamo’s principle design goal is to build a highly \navailable data store, performance is an equally important criterion \nin Amazon’s platform. As noted earlier, to provide a consistent \ncustomer experience, Amazon’s services set their performance \ntargets at higher percentiles (such as the 99.9th or 99.99th \npercentiles). A typical SLA required of services that use Dynamo \nis that 99.9% of the read and write requests execute within 300ms.  \nSince Dynamo is run on standard commodity hardware \ncomponents that have far less I/O throughput than high-end \nenterprise servers, providing consistently high performance for \nread and write operations is a non-trivial task. The involvement of \nmultiple storage nodes in read and write operations makes it even \nmore challenging, since the performance of these operations is \nlimited by the slowest of the R or W replicas. Figure 4 shows the \naverage and 99.9th percentile latencies of Dynamo’s read and",
+    "section_path": "6.1 Balancing Performance and Durability",
+    "token_estimate": 217,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0085",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 85,
+    "text": "[Section: 6.1 Balancing Performance and Durability]\nwrite operations during a period of 30 days. As seen in the figure, \nthe latencies exhibit a clear diurnal pattern which is a result of the \ndiurnal pattern in the incoming request rate (i.e., there is a \nsignificant difference in request rate between the daytime and \nnight). Moreover, the write latencies are higher than read latencies \nobviously because write operations always results in disk access. \nAlso, the 99.9th percentile latencies are around 200 ms and are an \norder of magnitude higher than the averages. This is because the \n99.9th percentile latencies are affected by several factors such as \nvariability in request load, object sizes, and locality patterns. \nWhile this level of performance is acceptable for a number of \nservices, a few customer-facing services required higher levels of \nperformance. For these services, Dynamo provides the ability to \ntrade-off durability guarantees for performance. In the \noptimization each storage node maintains an object buffer in its",
+    "section_path": "6.1 Balancing Performance and Durability",
+    "token_estimate": 219,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0086",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 86,
+    "text": "[Section: 6.1 Balancing Performance and Durability]\nmain memory. Each write operation is stored in the buffer and \ngets periodically written to storage by a writer thread. In this \nscheme, read operations first check if the requested key is present \nin the buffer. If so, the object is read from the buffer instead of the \nstorage engine. \nThis optimization has resulted in lowering the 99.9th percentile \nlatency by a factor of 5 during peak traffic even for a very small \nbuffer of a thousand objects (see Figure 5). Also, as seen in the \nfigure, write buffering smoothes out higher percentile latencies. \nObviously, this scheme trades durability for performance. In this \nscheme, a server crash can result in missing writes that were \nqueued up in the buffer. To reduce the durability risk, the write \noperation is refined to have the coordinator choose one out of the \nN replicas to perform a “durable write”. Since the coordinator \nwaits only for W responses, the performance of the write",
+    "section_path": "6.1 Balancing Performance and Durability",
+    "token_estimate": 217,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0087",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 87,
+    "text": "[Section: 6.1 Balancing Performance and Durability]\noperation is not affected by the performance of the durable write \noperation performed by a single replica.",
+    "section_path": "6.1 Balancing Performance and Durability",
+    "token_estimate": 33,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0088",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 88,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nDynamo uses consistent hashing to partition its key space across \nits replicas and to ensure uniform load distribution. A uniform key \ndistribution can help us achieve uniform load distribution \nassuming the access distribution of keys is not highly skewed. In \nparticular, Dynamo’s design assumes that even where there is a \nsignificant skew in the access distribution there are enough keys \nin the popular end of the distribution so that the load of handling \npopular keys can be spread across the nodes uniformly through \npartitioning. This section discusses the load imbalance seen in \nDynamo and the impact of different partitioning strategies on load \ndistribution. \nTo study the load imbalance and its correlation with request load, \nthe total number of requests received by each node was measured \nfor a period of 24 hours - broken down into intervals of 30 \nminutes. In a given time window, a node is considered to be “in-\nbalance”, if the node’s request load deviates from the average load",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 210,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0089",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 89,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nby a value a less than a certain threshold (here 15%). Otherwise \nthe node was deemed “out-of-balance”. Figure 6 presents the \nfraction of nodes that are “out-of-balance” (henceforth, \n“imbalance ratio”) during this time period. For reference, the \ncorresponding request load received by the entire system during \nthis time period is also plotted. As seen in the figure, the \nimbalance ratio decreases with increasing load. For instance, \nduring low loads the imbalance ratio is as high as 20% and during \nhigh loads it is close to 10%. Intuitively, this can be explained by \nthe fact that under high loads, a large number of popular keys are \naccessed and due to uniform distribution of keys the load is \nevenly distributed. However, during low loads (where load is 1/8th \nFigure 6: Fraction of nodes that are out-of-balance (i.e., nodes \nwhose request load is above a certain threshold from the\naverage system load) and their corresponding request load.",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 238,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0090",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 90,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nThe interval between ticks in x-axis corresponds to a time\nperiod of 30 minutes. \n205 \n215",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 35,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0091",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 91,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nof the measured peak load), fewer popular keys are accessed, \nresulting in a higher load imbalance.  \nThis section discusses how Dynamo’s partitioning scheme has \nevolved over time and its implications on load distribution.  \nStrategy 1: T random tokens per node and partition by token \nvalue:  This was the initial strategy deployed in production (and \ndescribed in Section 4.2). In this scheme, each node is assigned T \ntokens (chosen uniformly at random from the hash space). The \ntokens of all nodes are ordered according to their values in the \nhash space. Every two consecutive tokens define a range. The last \ntoken and the first token form a range that \"wraps\" around from \nthe highest value to the lowest value in the hash space. Because \nthe tokens are chosen randomly, the ranges vary in size. As nodes \njoin and leave the system, the token set changes and consequently \nthe ranges change. Note that the space needed to maintain the",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 215,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0092",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 92,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nmembership at each node increases linearly with the number of \nnodes in the system. \nWhile using this strategy, the following problems were \nencountered. First, when a new node joins the system, it needs to \n“steal” its key ranges from other nodes. However, the nodes \nhanding the key ranges off to the new node have to scan their \nlocal persistence store to retrieve the appropriate set of data items. \nNote that performing such a scan operation on a production node \nis tricky as scans are highly resource intensive operations and they \nneed to be executed in the background without affecting the \ncustomer performance. This requires us to run the bootstrapping \ntask at the lowest priority. However, this significantly slows the \nbootstrapping process and during busy shopping season, when the \nnodes are handling millions of requests a day, the bootstrapping \nhas taken almost a day to complete. Second, when a node \njoins/leaves the system, the key ranges handled by many nodes",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 220,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0093",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 93,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nchange and the Merkle trees for the new ranges need to be \nrecalculated, which is a non-trivial operation to perform on a \nproduction system. Finally, there was no easy way to take a \nsnapshot of the entire key space due to the randomness in key \nranges, and this made the process of archival complicated. In this \nscheme, archiving the entire key space requires us to retrieve the \nkeys from each node separately, which is highly inefficient. \nThe fundamental issue with this strategy is that the schemes for \ndata partitioning and data placement are intertwined. For instance, \nin some cases, it is preferred to add more nodes to the system in \norder to handle an increase in request load. However, in this \nscenario, it is not possible to add nodes without affecting data \npartitioning. Ideally, it is desirable to use independent schemes for \npartitioning and placement. To this end, following strategies were \nevaluated:  \nStrategy 2: T random tokens per node and equal sized partitions:",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 223,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0094",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 94,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nIn this strategy, the hash space is divided into Q equally sized \npartitions/ranges and each node is assigned T random tokens. Q is \nusually set such that Q >> N and Q >> S*T, where S is the \nnumber of nodes in the system. In this strategy, the tokens are \nonly used to build the function that maps values in the hash space \nto the ordered lists of nodes and not to decide the partitioning. A \npartition is placed on the first N unique nodes that are encountered \nwhile walking the consistent hashing ring clockwise from the end \nof the partition. Figure 7 illustrates this strategy for N=3. In this \nexample, nodes A, B, C are encountered while walking the ring \nfrom the end of the partition that contains key k1. The primary \nadvantages of this strategy are: (i) decoupling of partitioning and \npartition placement, and (ii) enabling the possibility of changing \nthe placement scheme at runtime.   \nStrategy 3: Q/S tokens per node, equal-sized partitions: Similar to",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 232,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0095",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 95,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nstrategy 2, this strategy divides the hash space into Q equally \nsized partitions and the placement of partition is decoupled from \nthe partitioning scheme. Moreover, each node is assigned Q/S \ntokens where S is the number of nodes in the system. When a \nnode leaves the system, its tokens are randomly distributed to the \nremaining nodes such that these properties are preserved. \nSimilarly, when a node joins the system it \"steals\" tokens from \nnodes in the system in a way that preserves these properties.  \nThe efficiency of these three strategies is evaluated for a system \nwith S=30 and N=3. However, comparing these different \nstrategies in a fair manner is hard as different strategies have \ndifferent configurations to tune their efficiency. For instance, the \nload distribution property of strategy 1 depends on the number of \ntokens (i.e., T) while strategy 3 depends on the number of \npartitions (i.e., Q). One fair way to compare these strategies is to",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 221,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0096",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 96,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nFigure 7: Partitioning and placement of keys in the three strategies. A, B, and C depict the three unique nodes that form the \npreference list for the key k1 on the consistent hashing ring (N=3). The shaded area indicates the key range for which nodes A, \nB, and C form the preference list. Dark arrows indicate the token locations for various nodes. \n206 \n216",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 97,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0097",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 97,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nevaluate the skew in their load distribution while all strategies use \nthe same amount of space to maintain their membership \ninformation. For instance, in strategy 1 each node needs to \nmaintain the token positions of all the nodes in the ring and in \nstrategy 3 each node needs to maintain the information regarding \nthe partitions assigned to each node. \nIn our next experiment, these strategies were evaluated by varying \nthe relevant parameters (T and Q). The load balancing efficiency \nof each strategy was measured for different sizes of membership \ninformation that needs to be maintained at each node, where Load \nbalancing efficiency is defined as the ratio of average number of \nrequests served by each node to the maximum number of requests \nserved by the hottest node. \nThe results are given in Figure 8. As seen in the figure, strategy 3 \nachieves the best load balancing efficiency and strategy 2 has the \nworst load balancing efficiency. For a brief time, Strategy 2",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 213,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0098",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 98,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nserved as an interim setup during the process of migrating \nDynamo instances from using Strategy 1 to Strategy 3. Compared \nto Strategy 1, Strategy 3 achieves better efficiency and reduces the \nsize of membership information maintained at each node by three \norders of magnitude. While storage is not a major issue the nodes \ngossip the membership information periodically and as such it is \ndesirable to keep this information as compact as possible.  In \naddition to this, strategy 3 is advantageous and simpler to deploy \nfor the following reasons: (i) Faster bootstrapping/recovery: \nSince partition ranges are fixed, they can be stored in separate \nfiles, meaning a partition can be relocated as a unit by simply \ntransferring the file (avoiding random accesses needed to locate \nspecific items). This simplifies the process of bootstrapping and \nrecovery. (ii) Ease of archival: Periodical archiving of the dataset \nis a mandatory requirement for most of Amazon storage services.",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 221,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0099",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 99,
+    "text": "[Section: 6.2 Ensuring Uniform Load distribution]\nArchiving the entire dataset stored by Dynamo is simpler in \nstrategy 3 because the partition files can be archived separately. \nBy contrast, in Strategy 1, the tokens are chosen randomly and,  \narchiving the data stored in Dynamo requires retrieving the keys \nfrom individual nodes separately and is usually inefficient and \nslow. The disadvantage of strategy 3 is that changing the node \nmembership requires coordination in order to preserve the \nproperties required of the assignment.",
+    "section_path": "6.2 Ensuring Uniform Load distribution",
+    "token_estimate": 105,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0100",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 100,
+    "text": "[Section: 6.3 Divergent Versions: When and]\nHow Many? \nAs noted earlier, Dynamo is designed to tradeoff consistency for \navailability. To understand the precise impact of different failures \non consistency, detailed data is required on multiple factors: \noutage length, type of failure, component reliability, workload etc. \nPresenting these numbers in detail is outside of the scope of this \npaper. However, this section discusses a good summary metric:  \nthe number of divergent versions seen by the application in a live \nproduction environment.  \nDivergent versions of a data item arise in two scenarios. The first \nis when the system is facing failure scenarios such as node \nfailures, data center failures, and network partitions. The second is \nwhen the system is handling a large number of concurrent writers \nto a single data item and multiple nodes end up coordinating the \nupdates concurrently. From both a usability and efficiency \nperspective, it is preferred to keep the number of divergent",
+    "section_path": "6.3 Divergent Versions: When and",
+    "token_estimate": 206,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0101",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 101,
+    "text": "[Section: 6.3 Divergent Versions: When and]\nversions at any given time as low as possible. If the versions \ncannot be syntactically reconciled based on vector clocks alone, \nthey have to be passed to the business logic for semantic \nreconciliation. Semantic reconciliation introduces additional load \non services, so it is desirable to minimize the need for it.  \nIn our next experiment, the number of versions returned to the \nshopping cart service was profiled for a period of 24 hours.  \nDuring this period, 99.94% of requests saw exactly one version; \n0.00057% of requests saw 2 versions; 0.00047% of requests saw 3 \nversions and 0.00009% of requests saw 4 versions. This shows \nthat divergent versions are created rarely.  \nExperience shows that the increase in the number of divergent \nversions is contributed not by failures but due to the increase in \nnumber of concurrent writers. The increase in the number of \nconcurrent writes is usually triggered by busy robots (automated",
+    "section_path": "6.3 Divergent Versions: When and",
+    "token_estimate": 224,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0102",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 102,
+    "text": "[Section: 6.3 Divergent Versions: When and]\nclient programs) and rarely by humans. This issue is not discussed \nin detail due to the sensitive nature of the story.",
+    "section_path": "6.3 Divergent Versions: When and",
+    "token_estimate": 40,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0103",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 103,
+    "text": "[Section: 6.4 Client-driven or Server-driven]\nCoordination \nAs mentioned in Section 5, Dynamo has a request coordination \ncomponent that uses a state machine to handle incoming requests. \nClient requests are uniformly assigned to nodes in the ring by a \nload balancer. Any Dynamo node can act as a coordinator for a \nread request. Write requests on the other hand will be coordinated \nby a node in the key’s current preference list. This restriction is \ndue to the fact that these preferred nodes have the added \nresponsibility of creating a new version stamp that causally \nsubsumes the version that has been updated by the write request. \nNote that if Dynamo’s versioning scheme is based on physical \ntimestamps, any node can coordinate a write request. \nAn alternative approach to request coordination is to move the \nstate machine to the client nodes. In this scheme client \napplications use a library to perform request coordination locally. \nA client periodically picks a random Dynamo node and",
+    "section_path": "6.4 Client-driven or Server-driven",
+    "token_estimate": 203,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0104",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 104,
+    "text": "[Section: 6.4 Client-driven or Server-driven]\ndownloads its current view of Dynamo membership state. Using \nthis information the client can determine which set of nodes form \nthe preference list for any given key. Read requests can be \ncoordinated at the client node thereby avoiding the extra network \nhop that is incurred if the request were assigned to a random \nDynamo node by the load balancer. Writes will either be \nforwarded to a node in the key’s preference list or can be \n0.4\n0.5\n0.6\n0.7\n0.8\n0.9\n1\n0 5000 10000 15000 20000 25000 30000 35000\nSize of metadata maintained at each node (in abstract units)\nEfficieny (mean load/max load)\nStrategy 1\nStrategy 2\nStrategy 3\nFigure 8: Comparison of the load distribution efficiency of\ndifferent strategies for system with 30 nodes and N=3 with\nequal amount of metadata maintained at each node. The\nvalues of the system size and number of replicas are based on\nthe typical configuration deployed for majority of our\nservices. \n207 \n217",
+    "section_path": "6.4 Client-driven or Server-driven",
+    "token_estimate": 250,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0105",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 105,
+    "text": "[Section: 6.4 Client-driven or Server-driven]\ncoordinated locally if Dynamo is using timestamps based \nversioning.  \nAn important advantage of the client-driven coordination \napproach is that a load balancer is no longer required to uniformly \ndistribute client load. Fair load distribution is implicitly \nguaranteed by the near uniform assignment of keys to the storage \nnodes. Obviously, the efficiency of this scheme is dependent on \nhow fresh the membership information is at the client. Currently \nclients poll a random Dynamo node every 10 seconds for \nmembership updates. A pull based approach was chosen over a \npush based one as the former scales better with large number of \nclients and requires very little state to be maintained at servers \nregarding clients. However, in the worst case the client can be \nexposed to stale membership for duration of 10 seconds. In case, \nif the client detects its membership table is stale (for instance, \nwhen some members are unreachable), it will immediately refresh",
+    "section_path": "6.4 Client-driven or Server-driven",
+    "token_estimate": 205,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0106",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 106,
+    "text": "[Section: 6.4 Client-driven or Server-driven]\nits membership information.  \nTable 2 shows the latency improvements at the 99.9th percentile \nand averages that were observed for a period of 24 hours using \nclient-driven coordination compared to the server-driven \napproach. As seen in the table, the client-driven coordination \napproach reduces the latencies by at least 30 milliseconds for \n99.9th percentile latencies and decreases the average by 3 to 4 \nmilliseconds. The latency improvement is because the client-\ndriven approach eliminates the overhead of the load balancer and \nthe extra network hop that may be incurred when a request is \nassigned to a random node. As seen in the table, average latencies \ntend to be significantly lower than latencies at the 99.9th \npercentile. This is because Dynamo’s storage engine caches and \nwrite buffer have good hit ratios. Moreover, since the load \nbalancers and network introduce additional variability to the \nresponse time, the gain in response time is higher for the 99.9th",
+    "section_path": "6.4 Client-driven or Server-driven",
+    "token_estimate": 225,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0107",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 107,
+    "text": "[Section: 6.4 Client-driven or Server-driven]\npercentile than the average.  \n6.5 Balancing background vs. foreground \ntasks \nEach node performs different kinds of background tasks for \nreplica synchronization and data handoff (either due to hinting or \nadding/removing nodes) in addition to its normal foreground \nput/get operations. In early production settings, these background \ntasks triggered the problem of resource contention and affected \nthe performance of the regular put and get operations. Hence, it \nbecame necessary to ensure that background tasks ran only when \nthe regular critical operations are not affected significantly. To \nthis end, the background tasks were integrated with an admission \ncontrol mechanism. Each of the background tasks uses this \ncontroller to reserve runtime slices of the resource (e.g. database), \nshared across all background tasks. A feedback mechanism based \non the monitored performance of the foreground tasks is \nemployed to change the number of slices that are available to the",
+    "section_path": "6.4 Client-driven or Server-driven",
+    "token_estimate": 199,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0108",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 108,
+    "text": "[Section: 6.4 Client-driven or Server-driven]\nbackground tasks. \nThe admission controller constantly monitors the behavior of \nresource accesses while executing a \"foreground\" put/get \noperation. Monitored aspects include latencies for disk operations, \nfailed database accesses due to lock-contention and transaction \ntimeouts, and request queue wait times. This information is used \nto check whether the percentiles of latencies (or failures) in a \ngiven trailing time window are close to a desired threshold. For \nexample, the background controller checks to see how close the \n99th percentile database read latency (over the last 60 seconds) is \nto a preset threshold (say 50ms).  The controller uses such \ncomparisons to assess the resource availability for the foreground \noperations. Subsequently, it decides on how many time slices will \nbe available to background tasks, thereby using the feedback loop \nto limit the intrusiveness of the background activities.  Note that a",
+    "section_path": "6.4 Client-driven or Server-driven",
+    "token_estimate": 201,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0109",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 109,
+    "text": "[Section: 6.4 Client-driven or Server-driven]\nsimilar problem of managing background tasks has been studied \nin [4].",
+    "section_path": "6.4 Client-driven or Server-driven",
+    "token_estimate": 27,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0110",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 110,
+    "text": "[Section: 6.6 Discussion]\nThis section summarizes some of the experiences gained during \nthe process of implementation and maintenance of Dynamo. \nMany Amazon internal services have used Dynamo for the past \ntwo years and it has provided significant levels of availability to \nits applications. In particular, applications have received \nsuccessful responses (without timing out) for 99.9995% of its \nrequests and no data loss event has occurred to date.  \nMoreover, the primary advantage of Dynamo is that it provides \nthe necessary knobs using the three parameters of (N,R,W) to tune \ntheir instance based on their needs.. Unlike popular commercial \ndata stores, Dynamo exposes data consistency and reconciliation \nlogic issues to the developers. At the outset, one may expect the \napplication logic to become more complex. However, historically, \nAmazon’s platform is built for high availability and many \napplications are designed to handle different failure modes and",
+    "section_path": "6.6 Discussion",
+    "token_estimate": 187,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0111",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 111,
+    "text": "[Section: 6.6 Discussion]\ninconsistencies that may arise. Hence, porting such applications to \nuse Dynamo was a relatively simple task. For new applications \nthat want to use Dynamo, some analysis is required during the \ninitial stages of the development to pick the right conflict \nresolution mechanisms that meet the business case appropriately. \nFinally, Dynamo adopts a full membership model where each \nnode is aware of the data hosted by its peers. To do this, each \nnode actively gossips the full routing table with other nodes in the \nsystem. This model works well for a system that contains couple \nof hundreds of nodes. However, scaling such a design to run with \ntens of thousands of nodes is not trivial because the overhead in \nmaintaining the routing table increases with the system size. This \nlimitation might be overcome by introducing hierarchical \nextensions to Dynamo. Also, note that this problem is actively \naddressed by O(1) DHT systems(e.g., [14]). \n7. CONCLUSIONS",
+    "section_path": "6.6 Discussion",
+    "token_estimate": 213,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0112",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 112,
+    "text": "[Section: 6.6 Discussion]\nThis paper described Dynamo, a highly available and scalable \ndata store, used for storing state of a number of core services of \nAmazon.com’s e-commerce platform. Dynamo has provided the \ndesired levels of availability and performance and has been \nsuccessful in handling server failures, data center failures and \nnetwork partitions. Dynamo is incrementally scalable and allows \nservice owners to scale up and down based on their current \nTable 2: Performance of client-driven and server-driven \ncoordination approaches. \n \n99.9th \npercentile \nread \nlatency \n(ms) \n99.9th \npercentile \nwrite \nlatency \n(ms) \nAverage \nread \nlatency \n(ms) \nAverage \nwrite \nlatency \n(ms) \nServer-\ndriven 68.9 68.5 3.9 4.02 \nClient-\ndriven 30.4 30.4 1.55 1.9 \n \n208 \n218",
+    "section_path": "6.6 Discussion",
+    "token_estimate": 205,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0113",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 113,
+    "text": "[Section: 6.6 Discussion]\nrequest load. Dynamo allows service owners to customize their \nstorage system to meet their desired performance, durability and \nconsistency SLAs by allowing them to tune the parameters N, R, \nand W. \nThe production use of Dynamo for the past year demonstrates that \ndecentralized techniques can be combined to provide a single \nhighly-available system. Its success in one of the most \nchallenging application environments shows that an eventual-\nconsistent storage system can be a building block for highly-\navailable applications.  \nACKNOWLEDGEMENTS \nThe authors would like to thank Pat Helland for his contribution \nto the initial design of Dynamo. We would also like to thank \nMarvin Theimer and Robert van Renesse for their comments. \nFinally, we would like to thank our shepherd, Jeff Mogul, for his \ndetailed comments and inputs while preparing the camera ready \nversion that vastly improved the quality of the paper. \nREFERENCES",
+    "section_path": "6.6 Discussion",
+    "token_estimate": 200,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0114",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 114,
+    "text": "[Section: 6.6 Discussion]\n[1] Adya, A., Bolosky, W. J., Castro, M., Cermak, G., Chaiken, \nR., Douceur, J. R., Howell, J., Lorch, J. R., Theimer, M., and \nWattenhofer, R. P. 2002. Farsite: federated, available, and \nreliable storage for an incompletely trusted environment. \nSIGOPS Oper. Syst. Rev. 36, SI (Dec. 2002), 1-14.  \n[2]  Bernstein, P.A., and Goodman, N. An algorithm for \nconcurrency control and recovery in replicated distributed \ndatabases. ACM Trans. on Database Systems, 9(4):596-615, \nDecember 1984 \n[3] Chang, F., Dean, J., Ghemawat, S., Hsieh, W. C., Wallach, \nD. A., Burrows, M., Chandra, T., Fikes, A., and Gruber, R. \nE. 2006. Bigtable: a distributed storage system for structured \ndata. In Proceedings of the 7th Conference on USENIX \nSymposium on Operating Systems Design and \nImplementation - Volume 7 (Seattle, WA, November 06 - 08, \n2006). USENIX Association, Berkeley, CA, 15-15. \n[4] Douceur, J. R. and Bolosky, W. J. 2000. Process-based \nregulation of low-importance processes. SIGOPS Oper. Syst.",
+    "section_path": "6.6 Discussion",
+    "token_estimate": 353,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0115",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 115,
+    "text": "[Section: 6.6 Discussion]\nRev. 34, 2 (Apr. 2000), 26-27.  \n[5] Fox, A., Gribble, S. D., Chawathe, Y., Brewer, E. A., and \nGauthier, P. 1997. Cluster-based scalable network services. \nIn Proceedings of the Sixteenth ACM Symposium on \nOperating Systems Principles (Saint Malo, France, October \n05 - 08, 1997). W. M. Waite, Ed. SOSP '97. ACM Press, \nNew York, NY, 78-91.  \n[6] Ghemawat, S., Gobioff, H., and Leung, S. 2003. The Google \nfile system. In Proceedings of the Nineteenth ACM \nSymposium on Operating Systems Principles (Bolton \nLanding, NY, USA, October 19 - 22, 2003). SOSP '03. ACM \nPress, New York, NY, 29-43.  \n[7] Gray, J., Helland, P., O'Neil, P., and Shasha, D. 1996. The \ndangers of replication and a solution. In Proceedings of the",
+    "section_path": "6.6 Discussion",
+    "token_estimate": 268,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0116",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 116,
+    "text": "[Section: 1996 ACM SIGMOD international Conference on]\nManagement of Data (Montreal, Quebec, Canada, June 04 - \n06, 1996). J. Widom, Ed. SIGMOD '96. ACM Press, New \nYork, NY, 173-182.  \n[8] Gupta, I., Chandra, T. D., and Goldszmidt, G. S. 2001. On \nscalable and efficient distributed failure detectors. In \nProceedings of the Twentieth Annual ACM Symposium on \nPrinciples of Distributed Computing (Newport, Rhode \nIsland, United States). PODC '01. ACM Press, New York, \nNY, 170-179.  \n[9] Kubiatowicz, J., Bindel, D., Chen, Y., Czerwinski, S., Eaton, \nP., Geels, D., Gummadi, R., Rhea, S., Weatherspoon, H., \nWells, C., and Zhao, B. 2000. OceanStore: an architecture \nfor global-scale persistent storage. SIGARCH Comput. \nArchit. News 28, 5 (Dec. 2000), 190-201.  \n[10] Karger, D., Lehman, E., Leighton, T., Panigrahy, R., Levine, \nM., and Lewin, D. 1997. Consistent hashing and random \ntrees: distributed caching protocols for relieving hot spots on \nthe World Wide Web. In Proceedings of the Twenty-Ninth",
+    "section_path": "1996 ACM SIGMOD international Conference on",
+    "token_estimate": 327,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0117",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 117,
+    "text": "[Section: 1996 ACM SIGMOD international Conference on]\nAnnual ACM Symposium on theory of Computing (El Paso, \nTexas, United States, May 04 - 06, 1997). STOC '97. ACM \nPress, New York, NY, 654-663.  \n[11]  Lindsay, B.G.,  et. al., “Notes on Distributed Databases”, \nResearch Report RJ2571(33471), IBM Research, July 1979 \n[12]  Lamport, L. Time, clocks, and the ordering of events in a \ndistributed system. ACM Communications, 21(7), pp. 558-\n565, 1978. \n[13] Merkle, R. A digital signature based on a conventional \nencryption function. Proceedings of CRYPTO, pages 369–\n378. Springer-Verlag, 1988. \n[14] Ramasubramanian, V., and Sirer, E. G.  Beehive: O(1)lookup \nperformance for power-law query distributions in peer-to-\npeer overlays. In Proceedings of the 1st Conference on \nSymposium on Networked Systems Design and \nImplementation, San Francisco, CA, March 29 - 31, 2004.  \n[15] Reiher, P., Heidemann, J., Ratner, D., Skinner, G., and \nPopek, G. 1994. Resolving file conflicts in the Ficus file \nsystem. In Proceedings of the USENIX Summer 1994",
+    "section_path": "1996 ACM SIGMOD international Conference on",
+    "token_estimate": 323,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0118",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 118,
+    "text": "[Section: 1996 ACM SIGMOD international Conference on]\nTechnical Conference on USENIX Summer 1994 Technical \nConference - Volume 1 (Boston, Massachusetts, June 06 - 10, \n1994). USENIX Association, Berkeley, CA, 12-12.. \n[16] Rowstron, A., and Druschel, P. Pastry: Scalable, \ndecentralized object location and routing for large-scale peer-\nto-peer systems. Proceedings of Middleware, pages 329-350, \nNovember, 2001. \n[17]  Rowstron, A.,  and Druschel, P. Storage management and \ncaching in PAST, a large-scale, persistent peer-to-peer \nstorage utility. Proceedings of Symposium on Operating \nSystems Principles, October 2001. \n[18]  Saito, Y., Frølund, S., Veitch, A., Merchant, A., and Spence, \nS. 2004. FAB: building distributed enterprise disk arrays \nfrom commodity components. SIGOPS Oper. Syst. Rev. 38, 5 \n(Dec. 2004), 48-58.  \n[19] Satyanarayanan, M., Kistler, J.J., Siegel, E.H. Coda: A \nResilient Distributed File System. IEEE Workshop on \nWorkstation Operating Systems, Nov. 1987. \n[20] Stoica, I., Morris, R., Karger, D., Kaashoek, M. F., and",
+    "section_path": "1996 ACM SIGMOD international Conference on",
+    "token_estimate": 329,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0119",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 119,
+    "text": "[Section: 1996 ACM SIGMOD international Conference on]\nBalakrishnan, H. 2001. Chord: A scalable peer-to-peer \nlookup service for internet applications. In Proceedings of \nthe 2001 Conference on Applications, Technologies, \nArchitectures, and Protocols For Computer Communications \n(San Diego, California, United States). SIGCOMM '01. \nACM Press, New York, NY, 149-160.  \n209 \n219",
+    "section_path": "1996 ACM SIGMOD international Conference on",
+    "token_estimate": 98,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0120",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 120,
+    "text": "[Section: 1996 ACM SIGMOD international Conference on]\n[21] Terry, D. B., Theimer, M. M., Petersen, K., Demers, A. J., \nSpreitzer, M. J., and Hauser, C. H. 1995. Managing update \nconflicts in Bayou, a weakly connected replicated storage \nsystem. In Proceedings of the Fifteenth ACM Symposium on \nOperating Systems Principles (Copper Mountain, Colorado, \nUnited States, December 03 - 06, 1995). M. B. Jones, Ed. \nSOSP '95. ACM Press, New York, NY, 172-182.  \n[22]  Thomas, R. H.  A majority consensus approach to \nconcurrency control for multiple copy databases. ACM \nTransactions on Database Systems 4 (2): 180-209, 1979. \n[23]  Weatherspoon, H., Eaton, P., Chun, B., and Kubiatowicz, J. \n2007. Antiquity: exploiting a secure log for wide-area \ndistributed storage. SIGOPS Oper. Syst. Rev. 41, 3 (Jun. \n2007), 371-384.  \n[24] Welsh, M., Culler, D., and Brewer, E. 2001. SEDA: an \narchitecture for well-conditioned, scalable internet services. \nIn Proceedings of the Eighteenth ACM Symposium on \nOperating Systems Principles (Banff, Alberta, Canada,",
+    "section_path": "1996 ACM SIGMOD international Conference on",
+    "token_estimate": 320,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0121",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 121,
+    "text": "[Section: 1996 ACM SIGMOD international Conference on]\nOctober 21 - 24, 2001). SOSP '01. ACM Press, New York, \nNY, 230-243.  \n \n \n210 \n220",
+    "section_path": "1996 ACM SIGMOD international Conference on",
+    "token_estimate": 48,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0122",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 122,
+    "text": "[Section: Abstract]\nommerce operations in \nthe world; even the slightest outage has significant financial \nconsequences and impacts customer trust. The Amazon.com \nplatform, which provides services for many web sites worldwide, \nis implemented on top of an infrastructure of tens of thousands of \nservers and network components located in many datacenters \naround the world. At this scale, small and large components fail \ncontinuously and the way persistent state is managed in the face \nof these failures drives the reliability and scalability of the \nsoftware systems.  \nThis paper presents the design and implementation of Dynamo, a \nhighly available key-value storage system that some of Amazon’s \ncore services use to provide an “always-on” experience.  To \nachieve this level of availability, Dynamo sacrifices consistency \nunder certain failure scenarios. It makes extensive use of object \nversioning and application-assisted conflict resolution in a manner \nthat provides a novel interface f",
+    "section_path": "Abstract",
+    "token_estimate": 190,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0123",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 123,
+    "text": "[Section: System Architecture]\nre appropriately \nbased on these tradeoffs to achieve high availability and \nguaranteed performance in the most cost effective manner. \nThere are many services on Amazon’s platform that only need \nprimary-key access to a data store. For many services, such as \nthose that provide best seller lists, shopping carts, customer \npreferences, session management, sales rank, and product catalog, \nthe common pattern of using a relational database would lead to \ninefficiencies and limit scale and availability. Dynamo provides a \nsimple primary-key only interface to meet the requirements of \nthese applications.  \nDynamo uses a synthesis of well known techniques to achieve \nscalability and availability: Data is partitioned and replicated \nusing consistent hashing [10], and consistency is facilitated by \nobject versioning [12]. The consistency among replicas during \nupdates is maintained by a quorum-like technique and a \ndecentralized replica synchronization protocol.",
+    "section_path": "System Architecture",
+    "token_estimate": 191,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:dynamo-sosp07::c0124",
+    "doc_id": "url:dynamo-sosp07",
+    "ordinal": 124,
+    "text": "[Section: System Architecture]\ns replicated at N hosts, \nwhere N is a parameter configured “per-instance”. Each key, k, is \nassigned to a coordinator node (described in the previous section). \nThe coordinator is in charge of the replication of the data items \nthat fall within its range. In addition to locally storing each key \nwithin its range, the coordinator replicates these keys at the N-1 \nclockwise successor nodes in the ring. This results in a system \nwhere each node is responsible for the region of the ring between \nit and its Nth predecessor. In Figure 2, node B replicates the key k \nat nodes C and D in addition to storing it locally. Node D will \nstore the keys that fall in the ranges (A, B], (B, C], and (C, D]. \nThe list of nodes that is responsible for storing a particular key is \ncalled the preference list. The system is designed, as will be \nexplained in Section 4.8, so that every node in the system can \ndetermine which nodes should be in this list for any particular \nkey.",
+    "section_path": "System Architecture",
+    "token_estimate": 235,
+    "title": "Dynamo: Amazon's Highly Available Key-value Store",
+    "topics": [
+      "databases",
+      "distributed",
+      "memory"
+    ],
+    "paper_type": "systems",
+    "published_date": "2007-10-14T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

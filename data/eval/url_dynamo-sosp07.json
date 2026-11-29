@@ -1,0 +1,319 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:dynamo-sosp07",
+  "title": "Dynamo: Amazon's Highly Available Key-value Store",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "dynamo_q01",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What does this paper present?",
+      "answer_reference": "Dynamo, a highly available key-value storage system used by some Amazon core services for an always-on experience.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This paper presents the design and implementation of Dynamo, a \nhighly available key-value storage system that some of Amazon’s \ncore services use to provide an “always-on” experience.  To \nachieve this level of availability, Dynamo sacrifices consistency \nunder certain failure scenarios.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q02",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What does Dynamo sacrifice for availability under certain failures?",
+      "answer_reference": "Consistency under certain failure scenarios.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Dynamo sacrifices consistency \nunder certain failure scenarios. It makes extensive use of object \nversioning and application-assisted conflict resolution in a manner \nthat provides a novel interface f",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0122"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0122"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q02b",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "At what infrastructure scale does Amazon operate Dynamo's platform?",
+      "answer_reference": "Tens of thousands of servers and network components in many datacenters worldwide.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "tens of thousands of servers located \nacross many data centers world-wide. Some of these services are \nstateless (i.e.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q03",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What partitioning technique does Dynamo use?",
+      "answer_reference": "Consistent hashing.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "consistent hashing [10], and consistency is facilitated by \nobject versioning [12]. The consistency among replicas during \nupdates is maintained by a quorum-like technique and a \ndecentralized replica synchronization protocol.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0123"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0123"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q04",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "How does Dynamo track object versions?",
+      "answer_reference": "Using vector clocks.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "vector clocks [12] in order to capture causality \nbetween different versions of the same object. A vector clock is \neffectively a list of (node, counter) pairs. One vector clock is \nassociated with every version of every object.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0049"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0049"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q05",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What technique handles temporary replica unavailability during writes?",
+      "answer_reference": "Hinted handoff.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "hinted handoff \nProvides high \navailability and \ndurability guarantee \nwhen some of the \nreplicas are not \navailable. \nRecovering from \npermanent failures \nAnti-entropy using \nMerkle trees \nSynchronizes \ndivergent replicas in \nthe background.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0040"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q06",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What quorum style does Dynamo use to improve availability?",
+      "answer_reference": "Sloppy quorum.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "sloppy quorum”; all read and \nwrite operations are performed on the first N healthy nodes from \nthe preference list, which may not always be the first N nodes \nencountered while walking the consistent hashing ring.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0059"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0059"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q07",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "How does Dynamo reconcile divergent replicas in the background?",
+      "answer_reference": "Anti-entropy using Merkle trees.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "anti-entropy (replica \nsynchronization) protocol to keep the replicas synchronized.   \nTo detect the inconsistencies between replicas faster and to \nminimize the amount of transferred data, Dynamo uses Merkle \ntrees [13].",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0063"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0063"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q08",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What consistency model does Dynamo target?",
+      "answer_reference": "Eventual consistency.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Background",
+          "quote": "eventually consistent data \nstore; that is all updates reach all replicas eventually. \nAn important design consideration is to decide when to perform \nthe process of resolving update conflicts, i.e.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0022"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0022"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q09",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What is a preference list in Dynamo?",
+      "answer_reference": "The list of nodes responsible for storing a particular key.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "preference list. The system is designed, as will be \nexplained in Section 4.8, so that every node in the system can \ndetermine which nodes should be in this list for any particular \nkey.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0124"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0124"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q10",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "What data structure supports anti-entropy synchronization?",
+      "answer_reference": "Merkle trees.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "Merkle trees \nSynchronizes \ndivergent replicas in \nthe background. \nMembership and \nfailure detection \nGossip-based \nmembership protocol \nand failure detection.",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0040"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0040"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "dynamo_q11_mh",
+      "doc_id": "url:dynamo-sosp07",
+      "question": "Across availability and reconciliation, what does Dynamo sacrifice under failures and how does it later sync replicas?",
+      "answer_reference": "It sacrifices consistency under certain failures; anti-entropy (Merkle trees) reconciles divergent replicas.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Dynamo sacrifices consistency \nunder certain failure scenarios. It makes extensive use of object \nversioning and application-assisted conflict resolution in a manner \nthat provides a novel interface f",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0122"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "System Architecture",
+          "quote": "anti-entropy (replica \nsynchronization) protocol to keep the replicas synchronized.   \nTo detect the inconsistencies between replicas faster and to \nminimize the amount of transferred data, Dynamo uses Merkle \ntrees [13].",
+          "chunk_ids": [
+            "url:dynamo-sosp07::c0063"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:dynamo-sosp07::c0122",
+        "url:dynamo-sosp07::c0063"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:20:00Z",
+      "notes": null
+    }
+  ]
+}

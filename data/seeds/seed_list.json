@@ -659,6 +659,17 @@
       "status": "done",
       "seed_pages": 1,
       "notes": "Wave E Batch 7D; Raft OA PDF (raft.github.io); formal @k live R@5=0.833"
+    },
+    {
+      "doc_id": "url:dynamo-sosp07",
+      "source": "url",
+      "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "primary_url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+      "bucket": "distributed_systems",
+      "priority": 20,
+      "status": "done",
+      "seed_pages": 1,
+      "notes": "Wave E Batch 7D; Dynamo SOSP07 OA PDF; formal @k live R@5=0.458"
     }
   ]
 }

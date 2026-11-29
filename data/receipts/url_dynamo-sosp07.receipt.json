@@ -1,0 +1,23 @@
+{
+  "doc_id": "url:dynamo-sosp07",
+  "arxiv_id": null,
+  "pdf_url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+  "pdf_path": "data/raw/url_dynamo-sosp07.pdf",
+  "pdf_sha256": "5cacd624cd7bfd37e3d22e04d8c2e347a49579d2927dbb06f40a89c0bcd40bd4",
+  "byte_size": 900468,
+  "fetched_at": "2026-11-29T03:07:15.578720Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "oa_pdf",
+    "validated_magic",
+    "size_ok",
+    "pages=16",
+    "no_crawl",
+    "batch_7d",
+    "dynamo"
+  ],
+  "seed_urls": [
+    "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+  ]
+}

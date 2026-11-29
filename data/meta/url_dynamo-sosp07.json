@@ -1,0 +1,36 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:dynamo-sosp07",
+  "title": "Dynamo: Amazon's Highly Available Key-value Store",
+  "authors": [
+    "Giuseppe DeCandia",
+    "Deniz Hastorun",
+    "Madan Jampani",
+    "Gunavardhan Kakulapati",
+    "Avinash Lakshman",
+    "Alex Pilchin",
+    "Swaminathan Sivasubramanian",
+    "Peter Vosshall",
+    "Werner Vogels"
+  ],
+  "published_date": "2007-10-14",
+  "source": "url",
+  "source_url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+  "abstract": "Dynamo is a highly available key-value storage system that sacrifices consistency under certain failure scenarios for availability, using consistent hashing, vector clocks, hinted handoff, and anti-entropy Merkle trees.",
+  "topics": [
+    "databases",
+    "distributed",
+    "memory"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 16,
+  "pdf_sha256": "5cacd624cd7bfd37e3d22e04d8c2e347a49579d2927dbb06f40a89c0bcd40bd4",
+  "ingested_at": "2026-11-29T03:07:15.578439Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "related_papers"
+  ]
+}

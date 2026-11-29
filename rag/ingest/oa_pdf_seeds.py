@@ -72,6 +72,7 @@ PAXOS_SIMPLE = OaPdfSeedSpec(
 )
 
 
+<<<<<<< HEAD
 
 
 # USENIX ATC 2014 extended version — Raft consensus (author PDF at raft.github.io).
@@ -95,6 +96,40 @@ OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
     ORCA_OSDI22.slug: ORCA_OSDI22,
     PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
     RAFT_CONSENSUS.slug: RAFT_CONSENSUS,
+=======
+# Amazon SOSP 2007 — Dynamo eventually-consistent KV (author OA PDF).
+DYNAMO_SOSP07 = OaPdfSeedSpec(
+    slug="dynamo-sosp07",
+    title="Dynamo: Amazon's Highly Available Key-value Store",
+    pdf_url="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+    source_url="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+    authors=(
+        "Giuseppe DeCandia", "Deniz Hastorun", "Madan Jampani", "Gunavardhan Kakulapati",
+        "Avinash Lakshman", "Alex Pilchin", "Swaminathan Sivasubramanian",
+        "Peter Vosshall", "Werner Vogels",
+    ),
+    abstract=(
+        "Dynamo is a highly available key-value storage system that sacrifices consistency "
+        "under certain failure scenarios for availability, using consistent hashing, "
+        "vector clocks, hinted handoff, and anti-entropy Merkle trees."
+    ),
+    topics=("distributed", "databases", "memory"),
+    paper_type=PaperType.systems,
+    published_date=date(2007, 10, 14),
+)
+
+OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
+    ORCA_OSDI22.slug: ORCA_OSDI22,
+    DYNAMO_SOSP07.slug: DYNAMO_SOSP07,
+}
+
+
+
+OA_PDF_SEEDS: dict[str, OaPdfSeedSpec] = {
+    ORCA_OSDI22.slug: ORCA_OSDI22,
+    PAXOS_SIMPLE.slug: PAXOS_SIMPLE,
+    DYNAMO_SOSP07.slug: DYNAMO_SOSP07,
+>>>>>>> 91b14f9 (feat(wave-e): Dynamo SOSP07 OA PDF Steps 1–3 (Batch 7D))
 }
 
 
