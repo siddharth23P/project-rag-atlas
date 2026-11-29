@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:linux-man7-kernel",
+  "title": "Linux man-pages + Kernel docs (bounded)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "man7_q01",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What do the links on the Linux man pages online index display?",
+      "answer_reference": "HTML renderings of man pages from the Linux man-pages project plus a curated collection from other free software projects.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Linux man pages online",
+          "quote": "The links from this page display HTML renderings of the man pages from the Linux man-pages project as well as a curated collection of pages from various other free software projects.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q02",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What does socket() create and return?",
+      "answer_reference": "An endpoint for communication, returned as the lowest-numbered file descriptor not currently open for the process.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "socket(2)",
+          "quote": "socket() creates an endpoint for communication and returns a file descriptor that refers to that endpoint. The file descriptor returned by a successful call will be the lowest-numbered file descriptor not currently open for the process.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0007"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q03",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What communication semantics does SOCK_STREAM provide?",
+      "answer_reference": "Sequenced, reliable, two-way, connection-based byte streams, optionally with out-of-band data.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "socket(2)",
+          "quote": "SOCK_STREAM Provides sequenced, reliable, two-way, connection-based byte streams. An out-of-band data transmission mechanism may be supported.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0010"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q04",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What does the read() system call attempt to do?",
+      "answer_reference": "Read up to count bytes from file descriptor fd into the buffer starting at buf.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "read(2)",
+          "quote": "read() attempts to read up to count bytes from file descriptor fd into the buffer starting at buf.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0033"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0033"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q05",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What does a successful read() return, and is a short read an error?",
+      "answer_reference": "The number of bytes read (zero means EOF); a count smaller than requested is not an error.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "read(2)",
+          "quote": "On success, the number of bytes read is returned (zero indicates end of file), and the file position is advanced by this number. It is not an error if this number is smaller than the number of bytes requested;",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0034"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q06",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What does write() do with the buffer and file descriptor?",
+      "answer_reference": "It writes up to count bytes from buf to the file referred to by fd.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "write(2)",
+          "quote": "write() writes up to count bytes from the buffer starting at buf to the file referred to by the file descriptor fd.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0051"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0051"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q07",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "Which two classes of POSIX signals does Linux support?",
+      "answer_reference": "POSIX reliable (standard) signals and POSIX real-time signals.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "signal(7)",
+          "quote": "Linux supports both POSIX reliable signals (hereinafter \"standard signals\") and POSIX real-time signals.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0072"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0072"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q08",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What is a signal disposition?",
+      "answer_reference": "The current disposition determines how the process behaves when that signal is delivered.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "signal(7)",
+          "quote": "Each signal has a current disposition, which determines how the process behaves when it is delivered the signal.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0072"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0072"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q09",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What task does the epoll API perform, and what triggering modes does it support?",
+      "answer_reference": "Like poll(2), it monitors multiple FDs for I/O readiness; it can be edge- or level-triggered and scales to many FDs.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "epoll(7)",
+          "quote": "The epoll API performs a similar task to poll(2): monitoring multiple file descriptors to see if I/O is possible on any of them. The epoll API can be used either as an edge-triggered or a level-triggered interface and scales well to large numbers of watched file descriptors.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0117"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0117"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q10",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What is the central concept of the epoll API from user space?",
+      "answer_reference": "An epoll instance — an in-kernel structure that acts as a container for an interest list and a ready list.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "epoll(7)",
+          "quote": "The central concept of the epoll API is the epoll instance, an in- kernel data structure which, from a user-space perspective, can be considered as a container for two lists:",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0117"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0117"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q11",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What kind of IPC channel do pipes and FIFOs provide?",
+      "answer_reference": "A unidirectional interprocess communication channel with a read end and a write end.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "pipe(7)",
+          "quote": "Pipes and FIFOs (also known as named pipes) provide a unidirectional interprocess communication channel. A pipe has a read end and a write end. Data written to the write end of a pipe can be read from the read end of the pipe.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0144"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0144"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q12",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What is cgroup and what two parts compose it?",
+      "answer_reference": "A mechanism to organize processes hierarchically and distribute resources; composed of the core (hierarchy) and controllers (resource distribution).",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Control Group v2",
+          "quote": "cgroup is a mechanism to organize processes hierarchically and distribute system resources along the hierarchy in a controlled and configurable manner.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0165"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0165"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q13",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "What does virtual memory abstract and enable for applications?",
+      "answer_reference": "It abstracts physical memory details, supports demand paging, and provides protection and controlled sharing between processes.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "Virtual Memory Primer",
+          "quote": "The virtual memory abstracts the details of physical memory from the application software, allows to keep only needed information in the physical memory (demand paging) and provides a mechanism for the protection and controlled sharing of data between processes.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0352"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0352"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "man7_q14_mh",
+      "doc_id": "url:linux-man7-kernel",
+      "question": "Across pipe and CFS docs: how do empty-pipe reads behave, and what does CFS’s task picking logic select?",
+      "answer_reference": "read(2) on an empty pipe blocks until data is available; CFS always runs the task with the smallest p->se.vruntime (least executed so far).",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "pipe(7)",
+          "quote": "If a process attempts to read from an empty pipe, then read(2) will block until data is available. If a process attempts to write to a full pipe (see below), then write(2) blocks until sufficient data has been read from the pipe to allow the write to complete.",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0145"
+          ]
+        },
+        {
+          "page": 10,
+          "section": "CFS Scheduler",
+          "quote": "CFS’s task picking logic is based on this p->se.vruntime value and it is thus very simple: it always tries to run the task with the smallest p->se.vruntime value (i.e., the task which executed least so far).",
+          "chunk_ids": [
+            "url:linux-man7-kernel::c0371"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:linux-man7-kernel::c0145",
+        "url:linux-man7-kernel::c0371"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}

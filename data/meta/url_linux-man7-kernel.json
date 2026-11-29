@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:linux-man7-kernel",
+  "title": "Linux man-pages + Kernel docs (bounded)",
+  "authors": [
+    "Linux man-pages project",
+    "Linux kernel documentation"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://man7.org/linux/man-pages/",
+  "abstract": "Bounded Linux man-pages and kernel documentation seed: man-pages index, socket/read/write syscalls, signal/epoll/pipe overviews, plus cgroup-v2, memory-management concepts, and CFS scheduler design.",
+  "topics": [
+    "memory"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "3afe8c7d07bd3ee69e0bb05785abcf61008eca30cfe5354f38fa0faacf1002b7",
+  "ingested_at": "2026-11-29T02:42:01.098575Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

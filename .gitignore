@@ -85,6 +85,7 @@ data/raw/**
 !data/raw/url_kafka-docs.txt
 !data/raw/url_websocket-docs.txt
 !data/raw/url_use-the-index-luke.txt
+!data/raw/url_linux-man7-kernel.txt
 data/meta/**
 !data/meta/.gitkeep
 !data/meta/arxiv_1706.03762.json
@@ -147,6 +148,7 @@ data/meta/**
 !data/meta/url_kafka-docs.json
 !data/meta/url_websocket-docs.json
 !data/meta/url_use-the-index-luke.json
+!data/meta/url_linux-man7-kernel.json
 data/eval/**
 !data/eval/.gitkeep
 !data/eval/README.md
@@ -210,6 +212,7 @@ data/eval/**
 !data/eval/url_kafka-docs.json
 !data/eval/url_websocket-docs.json
 !data/eval/url_use-the-index-luke.json
+!data/eval/url_linux-man7-kernel.json
 !data/eval/locks/
 !data/eval/locks/**
 data/runs/**
@@ -405,6 +408,9 @@ data/runs/**
 # Wave E Use The Index, Luke formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/use_the_index_luke_agentic_formal/
 !data/runs/use_the_index_luke_agentic_formal/**
+# Wave E Linux man7+kernel docs formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/linux_man7_kernel_agentic_formal/
+!data/runs/linux_man7_kernel_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**
