@@ -1,0 +1,378 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2211.09110",
+  "title": "Holistic Evaluation of Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified; agentic remap used recursive fallback under prior OpenAI 429 (llm_ok=10, llm_fallback=156). Formal @k live.",
+  "questions": [
+    {
+      "question_id": "helm_q01",
+      "doc_id": "arxiv:2211.09110",
+      "question": "What is HELM and what is its stated goal?",
+      "answer_reference": "Holistic Evaluation of Language Models (HELM), presented to improve the transparency of language models.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We present Holistic Evaluation of Language Models (HELM) to improve the transparency of language models.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q02",
+      "doc_id": "arxiv:2211.09110",
+      "question": "What does HELM first taxonomize?",
+      "answer_reference": "The vast space of potential scenarios (use cases) and metrics (desiderata) of interest for LMs.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "First, we taxonomize the vast space of potential scenarios (i.e. use cases) and met- rics (i.e. desiderata) that are of interest for LMs.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0817"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0817"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q03",
+      "doc_id": "arxiv:2211.09110",
+      "question": "What gaps does HELM note as missing or underrepresented?",
+      "answer_reference": "Examples include question answering for neglected English dialects and metrics for trustworthiness.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "noting what’s missing or underrepresented (e.g. question answering for neglected English dialects, metrics for trustworthiness).",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q04",
+      "doc_id": "arxiv:2211.09110",
+      "question": "Which 7 metrics does HELM measure on core scenarios, and how many core scenarios?",
+      "answer_reference": "Accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency — for each of 16 core scenarios when possible (87.5% of the time).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Second, we adopt a multi-metric approach: We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency) for each of 16 core scenarios to the extent possible (87.5% of the time), en- suring that metrics beyond accuracy don’t fall to the wayside, and that trade-offs across models and metrics are clearly exposed.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0818"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0818"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q05",
+      "doc_id": "arxiv:2211.09110",
+      "question": "What are HELM’s targeted evaluations for?",
+      "answer_reference": "7 targeted evaluations on 26 targeted scenarios to analyze aspects such as knowledge, reasoning, memorization/copyright, and disinformation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We also perform 7 targeted evaluations, based on 26 targeted scenarios, to more deeply analyze specific aspects (e.g. knowledge, reasoning, memorization/copyright, disinformation).",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0003"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q06",
+      "doc_id": "arxiv:2211.09110",
+      "question": "How many models and scenarios does the large-scale HELM evaluation cover?",
+      "answer_reference": "30 prominent language models on all 42 scenarios, including 21 not previously used in mainstream LM evaluation.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Third, we conduct a large-scale evaluation of 30 prominent language models (spanning open, limited-access, and closed models) on all 42 sce- narios, including 21 scenarios that were not previously used in mainstream LM evaluation.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0819"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0819"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q07",
+      "doc_id": "arxiv:2211.09110",
+      "question": "How do the authors describe HELM’s intended lifecycle?",
+      "answer_reference": "As a living benchmark continuously updated with new scenarios, metrics, and models.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We intend for HELM to be a living benchmark for the community, continuously updated with new scenarios, metrics, and models.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0004"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q08",
+      "doc_id": "arxiv:2211.09110",
+      "question": "Where is the HELM project hosted according to the paper?",
+      "answer_reference": "https://crfm.stanford.edu/helm (CRFM Stanford).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "https://crfm.stanford.edu/helm/v0",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0034"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0034"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q09",
+      "doc_id": "arxiv:2211.09110",
+      "question": "According to the introduction, what role do benchmarks play in AI?",
+      "answer_reference": "They orient AI by encoding values and priorities that specify directions for the community to improve upon.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "1 Introduction Benchmarks orient AI. They encode values and priorities (Ethayarajh & Jurafsky, 2020; Birhane et al., 2022)",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0820"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0820"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q10",
+      "doc_id": "arxiv:2211.09110",
+      "question": "What does evaluating 30 models under standardized conditions enable?",
+      "answer_reference": "Direct comparison of models across many scenarios and metrics.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "We evaluate 30 language models under the standardized condi- tions of our benchmark, ensuring models can now be directly compared across many scenarios and metrics.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0821"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0821"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q11",
+      "doc_id": "arxiv:2211.09110",
+      "question": "How many of the evaluated models are open, limited-access, and closed?",
+      "answer_reference": "10 open, 17 limited-access, and 3 closed.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "These models vary in terms of their public accessibility: 10 are open, 17 are limited-access, and 3 are closed.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0058"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0058"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q12",
+      "doc_id": "arxiv:2211.09110",
+      "question": "What do the authors say about their empirical findings?",
+      "answer_reference": "Their extensive evaluation yields findings that sometimes reinforce the literature and sometimes produce new knowledge about today’s language models.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Our extensive evaluation yields a host of findings (§8: experiments), which in some cases reinforce findings in the literature and in others produce new knowledge about today’s language models.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0058"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0058"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q13",
+      "doc_id": "arxiv:2211.09110",
+      "question": "What fraction of core HELM scenarios were models evaluated on prior to HELM, and what coverage do the authors report after?",
+      "answer_reference": "Prior average coverage was 17.9% of core scenarios; they improve this to 96.0%.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Prior to HELM, models on average were evaluated on just 17.9% of the core HELM sce- narios, with some prominent models not sharing a single scenario in common.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0822"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We improve this to 96.0%: now all 30 models have been densely benchmarked on a set of core scenarios and metrics under standardized conditions. Our evaluation surfaces 25 top-level",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0822",
+        "arxiv:2211.09110::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "helm_q14_mh",
+      "doc_id": "arxiv:2211.09110",
+      "question": "Across HELM’s abstract design choices, how do core multi-metric evaluation and targeted evaluations relate?",
+      "answer_reference": "Core evaluation measures 7 metrics on 16 scenarios (when possible), while 7 targeted evaluations on 26 scenarios dig into specific aspects (knowledge, reasoning, copyright, disinformation).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Second, we adopt a multi-metric approach: We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency) for each of 16 core scenarios to the extent possible (87.5% of the time), en- suring that metrics beyond accuracy don’t fall to the wayside, and that trade-offs across models and metrics are clearly exposed.",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0818"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We also perform 7 targeted evaluations, based on 26 targeted scenarios, to more deeply analyze specific aspects (e.g. knowledge, reasoning, memorization/copyright, disinformation).",
+          "chunk_ids": [
+            "arxiv:2211.09110::c0003"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2211.09110::c0818",
+        "arxiv:2211.09110::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    }
+  ]
+}
