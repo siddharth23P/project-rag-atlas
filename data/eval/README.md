@@ -52,6 +52,7 @@ data/eval/url_orca-osdi22.json      # Orca OSDI22 OA PDF (Batch 7B, source=url)
 data/eval/url_paxos-simple.json     # Paxos Made Simple OA PDF (Batch 7D, source=url)
 data/eval/url_docker-docs.json      # Docker Engine+Compose docs (Batch 6A, source=url)
 data/eval/url_redis-docs.json       # Redis docs (Batch 6A, source=url)
+data/eval/arxiv_2302.13971.json   # LLaMA (Wave E Batch 4D)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -105,6 +106,7 @@ python -m scripts.validate_eval --doc-id url:pydantic-ai-docs
 python -m scripts.validate_eval --doc-id url:orca-osdi22
 python -m scripts.validate_eval --doc-id url:docker-docs
 python -m scripts.validate_eval --doc-id url:redis-docs
+python -m scripts.validate_eval --doc-id arxiv:2302.13971
 python -m scripts.validate_eval --doc-id url:postgresql-docs
 python -m scripts.validate_eval --doc-id url:paxos-simple
 ```

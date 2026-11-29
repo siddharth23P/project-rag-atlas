@@ -1,0 +1,40 @@
+{
+  "schema_version": "v1",
+  "doc_id": "arxiv:2302.13971",
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "authors": [
+    "Hugo Touvron",
+    "Thibaut Lavril",
+    "Gautier Izacard",
+    "Xavier Martinet",
+    "Marie-Anne Lachaux",
+    "Timothée Lacroix",
+    "Baptiste Rozière",
+    "Naman Goyal",
+    "Eric Hambro",
+    "Faisal Azhar",
+    "Aurelien Rodriguez",
+    "Armand Joulin",
+    "Edouard Grave",
+    "Guillaume Lample"
+  ],
+  "published_date": "2023-02-27",
+  "source": "arxiv",
+  "source_url": "https://arxiv.org/abs/2302.13971v1",
+  "abstract": "We introduce LLaMA, a collection of foundation language models ranging from 7B to 65B parameters. We train our models on trillions of tokens, and show that it is possible to train state-of-the-art models using publicly available datasets exclusively, without resorting to proprietary and inaccessible datasets. In particular, LLaMA-13B outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive with the best models, Chinchilla-70B and PaLM-540B. We release all our models to the research community.",
+  "topics": [
+    "llm",
+    "transformers"
+  ],
+  "paper_type": "foundational",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 27,
+  "pdf_sha256": "2e663675ae36ad12adb2f5a05281bac2747ecf8d23d92bedd9f937a89fee7136",
+  "ingested_at": "2026-11-29T02:40:36.244360Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "llm_draft_review"
+  ]
+}

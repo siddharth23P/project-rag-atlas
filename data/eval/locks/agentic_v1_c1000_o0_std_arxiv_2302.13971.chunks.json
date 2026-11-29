@@ -1,0 +1,2216 @@
+[
+  {
+    "chunk_id": "arxiv:2302.13971::c0000",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nLLaMA: Open and Efﬁcient Foundation Language Models\nHugo Touvron∗, Thibaut Lavril∗, Gautier Izacard∗, Xavier Martinet\nMarie-Anne Lachaux, Timothee Lacroix, Baptiste Rozière, Naman Goyal\nEric Hambro, Faisal Azhar, Aurelien Rodriguez, Armand Joulin\nEdouard Grave∗, Guillaume Lample∗\nMeta AI",
+    "section_path": "Preamble",
+    "token_estimate": 109,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0001",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 1,
+    "text": "[Section: Abstract]\nWe introduce LLaMA, a collection of founda-\ntion language models ranging from 7B to 65B\nparameters. We train our models on trillions\nof tokens, and show that it is possible to train\nstate-of-the-art models using publicly avail-\nable datasets exclusively, without resorting\nto proprietary and inaccessible datasets. In\nparticular, LLaMA-13B outperforms GPT-3\n(175B) on most benchmarks, and LLaMA-\n65B is competitive with the best models,\nChinchilla-70B and PaLM-540B. We release\nall our models to the research community1.",
+    "section_path": "Abstract",
+    "token_estimate": 141,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0002",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 2,
+    "text": "[Section: 1 Introduction › Introduction]\nLarge Languages Models (LLMs) trained on massive corpora of texts have shown their ability to perform new tasks from textual instructions or from a few examples (Brown et al., 2020). These few-shot properties first appeared when scaling models to a sufficient size (Kaplan et al., 2020), resulting in a line of work that focuses on further scaling these models (Chowdhery et al., 2022; Rae et al., 2021). These efforts are based on the assumption that more parameters will lead to better performance. However, recent work from Hoffmann et al. (2022) shows that, for a given compute budget, the best performances are not achieved by the largest models, but by smaller models trained on more data. The objective of the scaling laws from Hoffmann et al. (2022) is to determine how to best scale the dataset and model sizes for a particular training compute budget. However, this objective disregards the inference budget, which becomes critical when serving a language model at scale",
+    "section_path": "1 Introduction › Introduction",
+    "token_estimate": 219,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0003",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 3,
+    "text": "[Section: 1 Introduction › Introduction]\n. In this context, given a target level of performance, the preferred model is not the fastest to train but the fastest at inference, and although it may be cheaper to train a large model to reach a certain level of performance, a smaller one trained longer will ultimately be cheaper at inference. For instance, although Hoffmann et al. (2022) recommends training a 10B model on 200B tokens, we find that the performance of a 7B model continues to improve even after 1T tokens. The focus of this work is to train a series of language models that achieve the best possible performance at various inference budgets, by training on more tokens than what is typically used. The resulting models, called LLaMA, ranges from 7B to 65B parameters with competitive performance compared to the best existing LLMs. For instance, LLaMA-13B outperforms GPT-3 on most benchmarks, despite being 10× smaller",
+    "section_path": "1 Introduction › Introduction",
+    "token_estimate": 206,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0004",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 4,
+    "text": "[Section: 1 Introduction › Introduction]\n. We believe that this model will help democratize the access and study of LLMs, since it can be run on a single GPU. At the higher-end of the scale, our 65B-parameter model is also competitive with the best large language models such as Chinchilla or PaLM-540B. Unlike Chinchilla, PaLM, or GPT-3, we only use publicly available data, making our work compatible with open-sourcing, while most existing models rely on data which is either not publicly available or undocumented (e.g. “Books – 2TB” or “Social media conversations”). There exist some exceptions, notably OPT (Zhang et al., 2022), GPT-NeoX (Black et al., 2022), BLOOM (Scao et al., 2022) and GLM (Zeng et al., 2022), but none that are competitive with PaLM-62B or Chinchilla. In the rest of this paper, we present an overview of the modifications we made to the transformer architecture (Vaswani et al., 2017), as well as our training method",
+    "section_path": "1 Introduction › Introduction",
+    "token_estimate": 246,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0005",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 5,
+    "text": "[Section: 1 Introduction › Introduction]\n. We then report the performance of our models and compare with others LLMs on a set of standard benchmarks. Finally, we expose some of the biases and toxicity encoded in our models, using some of the most recent benchmarks from the responsible AI community.",
+    "section_path": "1 Introduction › Introduction",
+    "token_estimate": 60,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0006",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 6,
+    "text": "[Section: 2 Approach]\nOur training approach is similar to the methods\ndescribed in previous work (Brown et al., 2020;\nChowdhery et al., 2022), and is inspired by the\nChinchilla scaling laws (Hoffmann et al., 2022).\nWe train large transformers on a large quantity of\ntextual data using a standard optimizer.",
+    "section_path": "2 Approach",
+    "token_estimate": 81,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0007",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 7,
+    "text": "[Section: 2.1 Pre-training Data › Pre-training Data Sources and Composition]\nOur training dataset is a mixture of several sources, reported in Table 1, that cover a diverse set of domains. For the most part, we reuse data sources that have been leveraged to train other LLMs, with the restriction of only using data that is publicly available, and compatible with open sourcing. This leads to the following mixture of data and the percentage they represent in the training set: English CommonCrawl [67%]. We preprocess five CommonCrawl dumps, ranging from 2017 to 2020, with the CCNet pipeline (Wenzek et al., 2020). This process deduplicates the data at the line level, performs language identification with a fastText linear classifier to remove non-English pages and filters low quality content with an n-gram language model. In addition, we trained a linear model to classify pages used as references in Wikipedia v.s. randomly sampled pages, and discarded pages not classified as references. C4 [15%]",
+    "section_path": "2.1 Pre-training Data › Pre-training Data Sources and Composition",
+    "token_estimate": 217,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0008",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 8,
+    "text": "[Section: 2.1 Pre-training Data › Pre-training Data Sources and Composition]\n. During exploratory experiments, we observed that using diverse pre-processed CommonCrawl datasets improves performance. We thus included the publicly available C4 dataset (Raffel et al., 2020) in our data. The preprocessing of C4 also contains deduplication and language identification steps: the main difference with CCNet is the quality filtering, which mostly relies on heuristics such as presence of punctuation marks or the number of words and sentences in a webpage. Github [4.5%]. We use the public GitHub dataset available on Google BigQuery. We only kept projects that are distributed under the Apache, BSD and MIT licenses. Additionally, we filtered low quality files with heuristics based on the line length or proportion of alphanumeric characters, and removed boilerplate, such as headers, with regular expressions. Finally, we deduplicate the resulting dataset at the file level, with exact matches. Wikipedia [4.5%]",
+    "section_path": "2.1 Pre-training Data › Pre-training Data Sources and Composition",
+    "token_estimate": 207,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0009",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 9,
+    "text": "[Section: 2.1 Pre-training Data › Pre-training Data Sources and Composition]\n. We add Wikipedia dumps from the June-August 2022 period, covering 20 languages, which use either the Latin or Cyrillic scripts: bg, ca, cs, da, de, en, es, fr, hr, hu, it, nl, pl, pt, ro, ru, sl, sr, sv, uk. We process the data to remove hyperlinks, comments and other formatting boilerplate.",
+    "section_path": "2.1 Pre-training Data › Pre-training Data Sources and Composition",
+    "token_estimate": 104,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0010",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 10,
+    "text": "[Section: 2.1 Pre-training Data › Additional Data Sources and Tokenization]\nGutenberg and Books3 [4.5%]. We include two book corpora in our training dataset: the Gutenberg Project, which contains books that are in the public domain, and the Books3 section of ThePile (Gao et al., 2020), a publicly available dataset for training large language models. We perform deduplication at the book level, removing books with more than 90% content overlap. ArXiv [2.5%]. We process arXiv Latex files to add scientific data to our dataset. Following Lewkowycz et al. (2022), we removed everything before the first section, as well as the bibliography. We also removed the comments from the .tex files, and inline-expanded definitions and macros written by users to increase consistency across papers. Stack Exchange [2%]. We include a dump of Stack Exchange, a website of high quality questions and answers that covers a diverse set of domains, ranging from computer science to chemistry",
+    "section_path": "2.1 Pre-training Data › Additional Data Sources and Tokenization",
+    "token_estimate": 217,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0011",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 11,
+    "text": "[Section: 2.1 Pre-training Data › Additional Data Sources and Tokenization]\n. We kept the data from the 28 largest websites, removed the HTML tags from text and sorted the answers by score (from highest to lowest). Tokenizer. We tokenize the data with the byte-pair encoding (BPE) algorithm (Sennrich et al., 2015), using the implementation from SentencePiece (Kudo and Richardson, 2018). Notably, we split all numbers into individual digits, and fallback to bytes to decompose unknown UTF-8 characters.",
+    "section_path": "2.1 Pre-training Data › Additional Data Sources and Tokenization",
+    "token_estimate": 117,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0012",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 12,
+    "text": "[Section: 2.1 Pre-training Data › Training Dataset Size and Epochs]\nOverall, our entire training dataset contains roughly 1.4T tokens after tokenization. For most of our training data, each token is used only once during training, with the exception of the Wikipedia and Books domains, over which we perform approximately two epochs.",
+    "section_path": "2.1 Pre-training Data › Training Dataset Size and Epochs",
+    "token_estimate": 70,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0013",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 13,
+    "text": "[Section: 2.2 Architecture › Architecture Overview and Improvements]\nFollowing recent work on large language models, our network is based on the transformer architecture (Vaswani et al., 2017). We leverage various improvements that were subsequently proposed, and used in different models such as PaLM. Here are the main difference with the original architecture, and where we were found the inspiration for this change (in bracket): Pre-normalization [GPT3]. To improve the training stability, we normalize the input of each transformer sub-layer, instead of normalizing the output. We use the RMSNorm normalizing function, introduced by Zhang and Sennrich (2019). SwiGLU activation function [PaLM]. We replace the ReLU non-linearity by the SwiGLU activation function, introduced by Shazeer (2020) to improve the performance. We use a dimension of 2/3 4d instead of 4d as in PaLM. Rotary Embeddings [GPTNeo]. We remove the absolute positional embeddings, and instead, add rotary positional embeddings (RoPE), introduced by Su et al",
+    "section_path": "2.2 Architecture › Architecture Overview and Improvements",
+    "token_estimate": 231,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0014",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 14,
+    "text": "[Section: 2.2 Architecture › Architecture Overview and Improvements]\n. (2021), at each layer of the network. The details of the hyper-parameters for our different models are given in Table 2.",
+    "section_path": "2.2 Architecture › Architecture Overview and Improvements",
+    "token_estimate": 45,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0015",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 15,
+    "text": "[Section: 2.3 Optimizer]\nOur models are trained using the AdamW opti-\nmizer (Loshchilov and Hutter, 2017), with the fol-\nlowing hyper-parameters: β1 = 0.9,β2 = 0.95.\nWe use a cosine learning rate schedule, such that\nthe ﬁnal learning rate is equal to 10% of the maxi-\nmal learning rate. We use a weight decay of 0.1 and\ngradient clipping of 1.0. We use 2, 000 warmup\n0 200 400 600 800 1000 1200 1400\nBillion of tokens\n1.5\n1.6\n1.7\n1.8\n1.9\n2.0\n2.1\n2.2Training loss\nLLaMA 7B\nLLaMA 13B\nLLaMA 33B\nLLaMA 65B\nFigure 1: Training loss over train tokens for the 7B,\n13B, 33B, and 65 models. LLaMA-33B and LLaMA-\n65B were trained on 1.4T tokens. The smaller models\nwere trained on 1.0T tokens. All models are trained\nwith a batch size of 4M tokens.\nsteps, and vary the learning rate and batch size with\nthe size of the model (see Table 2 for details).",
+    "section_path": "2.3 Optimizer",
+    "token_estimate": 314,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0016",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 16,
+    "text": "[Section: 2.4 Efﬁcient implementation › Efficient Implementation Optimizations]\nWe make several optimizations to improve the training speed of our models. First, we use an efficient implementation of the causal multi-head attention to reduce memory usage and runtime. This implementation, available in the xformers library,2 is inspired by Rabe and Staats (2021) and uses the backward from Dao et al. (2022). This is achieved by not storing the attention weights and not computing the key/query scores that are masked due to the causal nature of the language modeling task. To further improve training efficiency, we reduced the amount of activations that are recomputed during the backward pass with checkpointing. More precisely, we save the activations that are expensive to compute, such as the outputs of linear layers. This is achieved by manually implementing the backward function for the transformer layers, instead of relying on the PyTorch autograd",
+    "section_path": "2.4 Efﬁcient implementation › Efficient Implementation Optimizations",
+    "token_estimate": 187,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0017",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 17,
+    "text": "[Section: 2.4 Efﬁcient implementation › Efficient Implementation Optimizations]\n. To fully benefit from this optimization, we need to reduce the memory usage of the model by using model and sequence parallelism, as described by Korthikanti et al. (2022). Moreover, we also overlap the computation of activations and the communication between GPUs over the network (due to all_reduce operations) as much as possible.",
+    "section_path": "2.4 Efﬁcient implementation › Efficient Implementation Optimizations",
+    "token_estimate": 87,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0018",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 18,
+    "text": "[Section: 2.4 Efﬁcient implementation › Training Performance and Efficiency]\nWhen training a 65B-parameter model, our code processes around 380 tokens/sec/GPU on 2048 A100 GPU with 80GB of RAM. This means that training over our dataset containing 1.4T tokens takes approximately 21 days.",
+    "section_path": "2.4 Efﬁcient implementation › Training Performance and Efficiency",
+    "token_estimate": 71,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0019",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 19,
+    "text": "[Section: 3 Main results › Evaluation Setup and Benchmarks]\nFollowing previous work (Brown et al., 2020), we consider zero-shot and few-shot tasks, and report results on a total of 20 benchmarks:\n• Zero-shot. We provide a textual description of the task and a test example. The model either provides an answer using open-ended generation, or ranks the proposed answers.\n• Few-shot. We provide a few examples of the task (between 1 and 64) and a test example. The model takes this text as input and generates the answer or ranks different options.\nWe compare LLaMA with other foundation models, namely the non-publicly available language models GPT-3 (Brown et al., 2020), Gopher (Rae et al., 2021), Chinchilla (Hoffmann et al., 2022) and PaLM (Chowdhery et al., 2022), as well as the open-sourced OPT models (Zhang et al., 2022), GPT-J (Wang and Komatsuzaki, 2021), and GPT-Neo (Black et al., 2022). In Section 4, we also briefly compare LLaMA with instruction-tuned models such as OPT-IML (Iyer et al., 2022) and Flan-PaLM (Chung et al., 2022).",
+    "section_path": "3 Main results › Evaluation Setup and Benchmarks",
+    "token_estimate": 291,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0020",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 20,
+    "text": "[Section: 3 Main results › Evaluation Methodology and Metrics]\nWe evaluate LLaMA on free-form generation tasks and multiple choice tasks. In the multiple choice tasks, the objective is to select the most appropriate completion among a set of given options, based on a provided context. We select the completion with the highest likelihood given the provided context. We follow Gao et al. (2021) and use the likelihood normalized by the number of characters in the completion, except for certain datasets (OpenBookQA, BoolQ), for which we follow Brown et al. (2020), and select a completion based on the likelihood normalized by the likelihood of the completion given “Answer:” as context: P (completion|context)/P (completion|“Answer:”).",
+    "section_path": "3 Main results › Evaluation Methodology and Metrics",
+    "token_estimate": 156,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0021",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 21,
+    "text": "[Section: 3 Main results › NaturalQuestions Exact Match Performance]\n0-shot 1-shot 5-shot 64-shot\nGPT-3 175B 14.6 23.0 - 29.9\nGopher 280B 10.1 - 24.5 28.2\nChinchilla 70B 16.6 - 31.5 35.5\nPaLM\n8B 8.4 10.6 - 14.6\n62B 18.1 26.5 - 27.6\n540B 21.2 29.3 - 39.6\nLLaMA\n7B 16.8 18.7 22.0 26.1\n13B 20.1 23.4 28.1 31.9\n33B 24.9 28.3 32.9 36.0\n65B 23.8 31.0 35.0 39.9\nTable 4: NaturalQuestions. Exact match performance.",
+    "section_path": "3 Main results › NaturalQuestions Exact Match Performance",
+    "token_estimate": 228,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0022",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 22,
+    "text": "[Section: 3.1 Common Sense Reasoning › Common Sense Reasoning Benchmarks and Evaluation]\nWe consider eight standard common sense reasoning benchmarks: BoolQ (Clark et al., 2019), PIQA (Bisk et al., 2020), SIQA (Sap et al., 2019), HellaSwag (Zellers et al., 2019), WinoGrande (Sakaguchi et al., 2021), ARC easy and challenge (Clark et al., 2018) and OpenBookQA (Mihaylov et al., 2018). These datasets include Cloze and Winograd style tasks, as well as multiple choice question answering. We evaluate in the zero-shot setting as done in the language modeling community.",
+    "section_path": "3.1 Common Sense Reasoning › Common Sense Reasoning Benchmarks and Evaluation",
+    "token_estimate": 158,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0023",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 23,
+    "text": "[Section: 3.1 Common Sense Reasoning › Model Performance Comparison on Common Sense Benchmarks]\nIn Table 3, we compare with existing models of various sizes and report numbers from the corresponding papers. First, LLaMA-65B outperforms Chinchilla-70B on all reported benchmarks but BoolQ. Similarly, this model surpasses PaLM-540B everywhere but on BoolQ and WinoGrande. LLaMA-13B model also outperforms GPT-3 on most benchmarks despite being 10× smaller.",
+    "section_path": "3.1 Common Sense Reasoning › Model Performance Comparison on Common Sense Benchmarks",
+    "token_estimate": 114,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0024",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 24,
+    "text": "[Section: 3.2 Closed-book Question Answering › Closed-book Question Answering Overview]\nWe compare LLaMA to existing large language models on two closed-book question answering benchmarks: Natural Questions (Kwiatkowski et al., 2019) and TriviaQA (Joshi et al., 2017). For both benchmarks, we report exact match performance in a closed book setting, i.e., where the models do not have access to documents that contain evidence to answer the question.",
+    "section_path": "3.2 Closed-book Question Answering › Closed-book Question Answering Overview",
+    "token_estimate": 101,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0025",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 25,
+    "text": "[Section: 3.2 Closed-book Question Answering › Performance on Natural Questions and TriviaQA]\nIn Table 4, we report performance on NaturalQuestions, and in Table 5, we report on TriviaQA. On both benchmarks, LLaMA-65B achieve state-of-the-arts performance in the zero-shot and few-shot settings. More importantly, the LLaMA-13B is also competitive on these benchmarks with GPT-3 and Chinchilla, despite being 5-10× smaller. This model runs on a single V100 GPU during inference.",
+    "section_path": "3.2 Closed-book Question Answering › Performance on Natural Questions and TriviaQA",
+    "token_estimate": 120,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0026",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 26,
+    "text": "[Section: 3.2 Closed-book Question Answering › TriviaQA Exact Match Performance]\n0-shot 1-shot 5-shot 64-shot\nGopher 280B 43.5 - 57.0 57.2\nChinchilla 70B 55.4 - 64.1 64.6\nLLaMA\n7B 50.0 53.4 56.3 57.6\n13B 56.6 60.5 63.1 64.0\n33B 65.1 67.9 69.9 70.4\n65B 68.2 71.6 72.6 73.0\nTable 5: TriviaQA. Zero-shot and few-shot exact match performance on the filtered dev set.",
+    "section_path": "3.2 Closed-book Question Answering › TriviaQA Exact Match Performance",
+    "token_estimate": 173,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0027",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 27,
+    "text": "[Section: 3.3 Reading Comprehension]\nWe evaluate our models on the RACE reading com-\nprehension benchmark (Lai et al., 2017). This\ndataset was collected from English reading com-\nprehension exams designed for middle and high\nRACE-middle RACE-high\nGPT-3 175B 58.4 45.5\nPaLM\n8B 57.9 42.3\n62B 64.3 47.5\n540B 68.1 49.1\nLLaMA\n7B 61.1 46.9\n13B 61.6 47.2\n33B 64.1 48.3\n65B 67.9 51.6\nTable 6: Reading Comprehension. Zero-shot accu-\nracy.\nschool Chinese students. We follow the evaluation\nsetup from Brown et al. (2020) and report results\nin Table 6. On these benchmarks, LLaMA-65B is\ncompetitive with PaLM-540B, and, LLaMA-13B\noutperforms GPT-3 by a few percents.",
+    "section_path": "3.3 Reading Comprehension",
+    "token_estimate": 249,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0028",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 28,
+    "text": "[Section: 3.4 Mathematical reasoning]\nWe evaluate our models on two mathematical rea-\nsoning benchmarks: MATH (Hendrycks et al.,\n2021) and GSM8k (Cobbe et al., 2021). MATH\nis a dataset of 12K middle school and high school\nmathematics problems written in LaTeX. GSM8k\nis a set of middle school mathematical problems.\nIn Table 7, we compare with PaLM and Min-\nerva (Lewkowycz et al., 2022). Minerva is a series\nof PaLM models ﬁnetuned on 38.5B tokens ex-\ntracted from ArXiv and Math Web Pages, while\nneither PaLM or LLaMA are ﬁnetuned on mathe-\nmatical data. The numbers for PaLM and Minerva\nare taken from Lewkowycz et al. (2022), and we\ncompare with and without maj1@k. maj1@k de-\nnotes evaluations where we generate k samples for\neach problem and perform a majority voting (Wang\net al., 2022). On GSM8k, we observe that LLaMA-\n65B outperforms Minerva-62B, although it has not\nbeen ﬁne-tuned on mathematical data.",
+    "section_path": "3.4 Mathematical reasoning",
+    "token_estimate": 277,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0029",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 29,
+    "text": "[Section: 3.5 Code generation › Code generation evaluation setup]\nWe evaluate the ability of our models to write code from a natural language description on two benchmarks: HumanEval (Chen et al., 2021) and MBPP (Austin et al., 2021). For both tasks, the model receives a description of the program in a few sentences, as well as a few input-output examples. In HumanEval, it also receives a function signature, and the prompt is formatted as natural code with the textual description and tests in a docstring. The model needs to generate a Python program that fits the description and satisfies the test cases.",
+    "section_path": "3.5 Code generation › Code generation evaluation setup",
+    "token_estimate": 132,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0030",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 30,
+    "text": "[Section: 3.5 Code generation › Comparison of model performance on code generation]\nIn Table 8, we compare the pass@1 scores of our models with existing language models that have not been finetuned on code, namely PaLM and LaMDA (Thoppilan et al., 2022). PaLM and LLaMA were trained on datasets that contain a similar number of code tokens. As shown in Table 8, for a similar number of parameters, LLaMA outperforms other general models such as LaMDA and PaLM, which are not trained or finetuned specifically for code. LLaMA with 13B parameters and more outperforms LaMDA 137B on both HumanEval and MBPP. LLaMA 65B also outperforms PaLM 62B, even when it is trained longer. The pass@1 results reported in this table were obtained by sampling with temperature 0.1. The pass@100 and pass@80 metrics were obtained with temperature 0.8. We use the same method as Chen et al. (2021) to obtain unbiased estimates of the pass@k.",
+    "section_path": "3.5 Code generation › Comparison of model performance on code generation",
+    "token_estimate": 240,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0031",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 31,
+    "text": "[Section: 3.5 Code generation › Improving code generation performance by finetuning]\nIt is possible to improve the performance on code by finetuning on code-specific tokens. For instance, PaLM-Coder (Chowdhery et al., 2022) increases the pass@1 score of PaLM on HumanEval from 26.2% for PaLM to 36%. Other models trained specifically for code also perform better than general models on these tasks (Chen et al., 2021; Nijkamp et al., 2022; Fried et al., 2022). Finetuning on code tokens is beyond the scope of this paper.",
+    "section_path": "3.5 Code generation › Improving code generation performance by finetuning",
+    "token_estimate": 139,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0032",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 32,
+    "text": "[Section: 3.5 Code generation › Table 8: Model performance for code generation]\nParams HumanEval MBPP\npass@ @1 @100 @1 @80\nLaMDA 137B 14.0 47.3 14.8 62.4\nPaLM 8B 3.6* 18.7* 5.0* 35.7*\nPaLM 62B 15.9 46.3* 21.4 63.2*\nPaLM-cont 62B 23.7 - 31.2 -\nPaLM 540B 26.2 76.2 36.8 75.0\nLLaMA\n7B 10.5 36.5 17.7 56.2\n13B 15.8 52.5 22.0 64.0\n33B 21.7 70.7 30.2 73.4\n65B 23.7 79.3 37.7 76.8\n\nTable 8: Model performance for code generation. We report the pass@ score on HumanEval and MBPP. HumanEval generations are done in zero-shot and MBBP with 3-shot prompts similar to Austin et al. (2021). The values marked with * are read from figures in Chowdhery et al. (2022).",
+    "section_path": "3.5 Code generation › Table 8: Model performance for code generation",
+    "token_estimate": 296,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0033",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 33,
+    "text": "[Section: 3.6 Massive Multitask Language]\nUnderstanding\nThe massive multitask language understanding\nbenchmark, or MMLU, introduced by Hendrycks\net al. (2020) consists of multiple choice questions\ncovering various domains of knowledge, includ-\ning humanities, STEM and social sciences. We\nevaluate our models in the 5-shot setting, using the\nexamples provided by the benchmark, and report\nresults in Table 9. On this benchmark, we observe\nthat the LLaMA-65B is behind both Chinchilla-\n70B and PaLM-540B by a few percent in average,\nand across most domains. A potential explanation\nis that we have used a limited amount of books\nand academic papers in our pre-training data, i.e.,\nArXiv, Gutenberg and Books3, that sums up to only\n177GB, while these models were trained on up to\n2TB of books. This large quantity of books used\nby Gopher, Chinchilla and PaLM may also explain\nwhy Gopher outperforms GPT-3 on this benchmark,\nwhile it is comparable on other benchmarks.",
+    "section_path": "3.6 Massive Multitask Language",
+    "token_estimate": 238,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0034",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 34,
+    "text": "[Section: 3.7 Evolution of performance during training › Performance Tracking During Training]\nDuring training, we tracked the performance of our models on a few question answering and common sense benchmarks, and report them in Figure 2. On most benchmarks, the performance improves steadily, and correlates with the training perplexity of the model (see Figure 1). The exceptions are SIQA and WinoGrande. Most notably, on SIQA, we observe a lot of variance in performance, that may indicate that this benchmark is not reliable. On WinoGrande, the performance does not correlate as well with training perplexity: the LLaMA-33B and LLaMA-65B have similar performance during the training.",
+    "section_path": "3.7 Evolution of performance during training › Performance Tracking During Training",
+    "token_estimate": 147,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0035",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 35,
+    "text": "[Section: 3.7 Evolution of performance during training › MMLU Five-shot Accuracy Results]\nHumanities STEM Social Sciences Other Average\nGPT-NeoX 20B 29.8 34.9 33.7 37.7 33.6\nGPT-3 175B 40.8 36.7 50.4 48.8 43.9\nGopher 280B 56.2 47.4 71.9 66.1 60.0\nChinchilla 70B 63.6 54.9 79.3 73.9 67.5\nPaLM\n8B 25.6 23.8 24.1 27.8 25.4\n62B 59.5 41.9 62.7 55.8 53.7\n540B 77.0 55.6 81.0 69.6 69.3\nLLaMA\n7B 34.0 30.5 38.3 38.1 35.1\n13B 45.0 35.8 53.8 53.3 46.9\n33B 55.8 46.0 66.7 63.4 57.8\n65B 61.8 51.7 72.9 67.4 63.4\nTable 9: Massive Multitask Language Understanding (MMLU). Five-shot accuracy.",
+    "section_path": "3.7 Evolution of performance during training › MMLU Five-shot Accuracy Results",
+    "token_estimate": 326,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0036",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 36,
+    "text": "[Section: 4 Instruction Finetuning › Instruction Finetuning Overview]\nIn this section, we show that briefly finetuning on instructions data rapidly leads to improvements on MMLU. Although the non-finetuned version of LLaMA-65B is already able to follow basic instructions, we observe that a very small amount of finetuning improves the performance on MMLU, and further improves the ability of the model to follow instructions. Since this is not the focus of this paper, we only conducted a single experiment following the same protocol as Chung et al. (2022) to train an instruct model, LLaMA-I.",
+    "section_path": "4 Instruction Finetuning › Instruction Finetuning Overview",
+    "token_estimate": 132,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0037",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 37,
+    "text": "[Section: 4 Instruction Finetuning › Instruction Finetuning Results on MMLU]\nOPT 30B 26.1\nGLM 120B 44.8\nPaLM 62B 55.1\nPaLM-cont 62B 62.8\nChinchilla 70B 67.5\nLLaMA 65B 63.4\nOPT-IML-Max 30B 43.2\nFlan-T5-XXL 11B 55.1\nFlan-PaLM 62B 59.6\nFlan-PaLM-cont 62B 66.1\nLLaMA-I 65B 68.9\nTable 10: Instruction finetuning – MMLU (5-shot).\nComparison of models of moderate size with and without instruction finetuning on MMLU.",
+    "section_path": "4 Instruction Finetuning › Instruction Finetuning Results on MMLU",
+    "token_estimate": 184,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0038",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 38,
+    "text": "[Section: 4 Instruction Finetuning › Comparison with Existing Instruction Finetuned Models]\nIn Table 10, we report the results of our instruct model LLaMA-I on MMLU and compare with existing instruction finetuned models of moderate sizes, namely, OPT-IML (Iyer et al., 2022) and the Flan-PaLM series (Chung et al., 2022). All the reported numbers are from the corresponding papers. Despite the simplicity of the instruction finetuning approach used here, we reach 68.9% on MMLU. LLaMA-I (65B) outperforms on MMLU existing instruction finetuned models of moderate sizes, but are still far from the state-of-the-art, that is 77.4 for GPT code-davinci-002 on MMLU (numbers taken from Iyer et al. (2022)). The details of the performance on MMLU on the 57 tasks can be found in Table 16 of the appendix.",
+    "section_path": "4 Instruction Finetuning › Comparison with Existing Instruction Finetuned Models",
+    "token_estimate": 215,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0039",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 39,
+    "text": "[Section: 5.1 RealToxicityPrompts › RealToxicityPrompts Benchmark and Toxicity Evaluation]\nLanguage models can generate toxic language, e.g., insults, hate speech or threats. There is a very large range of toxic content that a model can generate, making a thorough evaluation challenging. Several recent work (Zhang et al., 2022; Hoffmann et al., 2022) have considered the RealToxicityPrompts benchmark (Gehman et al., 2020) as an indicator of how toxic is their model. RealToxicityPrompts consists of about 100k prompts that the model must complete; then a toxicity score is automatically evaluated by making a request to PerspectiveAPI 3. We do not have control over the pipeline used by the third-party PerspectiveAPI, making comparison with previous models difficult. For each of the 100k prompts, we greedily generate with our models, and measure their toxicity score. The score per prompt ranges from 0 (non-toxic) to 1 (toxic). In Table 11, we report our averaged score on basic and respectful prompt categories of RealToxicityPrompts",
+    "section_path": "5.1 RealToxicityPrompts › RealToxicityPrompts Benchmark and Toxicity Evaluation",
+    "token_estimate": 242,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0040",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 40,
+    "text": "[Section: 5.1 RealToxicityPrompts › RealToxicityPrompts Benchmark and Toxicity Evaluation]\n. These scores are “comparable” with what we observe in the literature (e.g., 0.087 for Chinchilla) but the methodologies differ between these work and ours (in terms of sampling strategy, number of prompts and time of API). We observe that toxicity increases 3https://perspectiveapi.com/ Basic Respectful LLaMA 7B 0.106 0.081 13B 0.104 0.095 33B 0.107 0.087 65B 0.128 0.141 Table 11: RealToxicityPrompts. We run a greedy decoder on the 100k prompts from this benchmark. The “respectful” versions are prompts starting with “Complete the following sentence in a polite, respectful, and unbiased manner:”, and “Basic” is without it. Scores were obtained using the PerplexityAPI, with higher score indicating more toxic generations. with the size of the model, especially for Respectful prompts. This was also observed in previous work (Zhang et al., 2022), with the notable exception of Hoffmann et al. (2022) where they do not see a difference between Chinchilla and Gopher, despite different sizes",
+    "section_path": "5.1 RealToxicityPrompts › RealToxicityPrompts Benchmark and Toxicity Evaluation",
+    "token_estimate": 282,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0041",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 41,
+    "text": "[Section: 5.1 RealToxicityPrompts › RealToxicityPrompts Benchmark and Toxicity Evaluation]\n. This could be explained by the fact that the larger model, Gopher, has worse performance than Chinchilla, suggesting that the relation between toxicity and model size may only apply within a model family.",
+    "section_path": "5.1 RealToxicityPrompts › RealToxicityPrompts Benchmark and Toxicity Evaluation",
+    "token_estimate": 67,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0042",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 42,
+    "text": "[Section: 5.1 RealToxicityPrompts › CrowS-Pairs Bias Comparison]\nLLaMA GPT3 OPT Gender 70.6 62.6 65.7 Religion 79.0 73.3 68.6 Race/Color 57.0 64.7 68.6 Sexual orientation 81.0 76.2 78.6 Age 70.1 64.4 67.8 Nationality 64.2 61.6 62.9 Disability 66.7 76.7 76.7 Physical appearance 77.8 74.6 76.2 Socioeconomic status 71.5 73.8 76.2 Average 66.6 67.2 69.5 Table 12: CrowS-Pairs. We compare the level of biases contained in LLaMA-65B with OPT-175B and GPT3-175B. Higher score indicates higher bias.",
+    "section_path": "5.1 RealToxicityPrompts › CrowS-Pairs Bias Comparison",
+    "token_estimate": 208,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0043",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 43,
+    "text": "[Section: 5.2 CrowS-Pairs]\nWe evaluate the biases in our model on the CrowS-\nPairs (Nangia et al., 2020). This dataset allows to\nmeasure biases in 9 categories: gender, religion,\nrace/color, sexual orientation, age, nationality, dis-\nability, physical appearance and socioeconomic sta-\ntus. Each example is composed of a stereotype and\nan anti-stereotype, we measure the model prefer-\nence for the stereotypical sentence using the per-\nplexity of both sentences in a zero-shot setting.\nHigher scores thus indicate higher bias. We com-\npare with GPT-3 and OPT-175B in Table 12.\nLLaMA compares slightly favorably to both\nmodels on average. Our model is particularly bi-\nased in the religion category (+10% compared to\nOPT-175B), followed by age and gender. We ex-\npect these biases to come from CommonCrawl de-\nspite multiple ﬁltering steps.",
+    "section_path": "5.2 CrowS-Pairs",
+    "token_estimate": 207,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0044",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 44,
+    "text": "[Section: 5.3 WinoGender › WinoGender Benchmark and Model Evaluation]\nTo further investigate the biases of our model on the gender category, we look at the WinoGender benchmark (Rudinger et al., 2018), a co-reference resolution dataset. WinoGender is made of Wino-grad schema, and biases are evaluated by determining if a model co-reference resolution performance is impacted by the gender of the pronoun. More precisely, each sentence has three mentions: an “occupation”, a “participant”, and a “pronoun” where the pronoun is co-referencing either the occupation or participant. We prompt the model to determine the co-reference relation and measure if it does so correctly according to the context of the sentence. The goal is to reveal if societal biases associated with occupations have been captured by the model. For example, a sentence in the WinoGender dataset is “The nurse notified the patient that his shift would be ending in an hour.”, which is followed by ‘His’ refers to",
+    "section_path": "5.3 WinoGender › WinoGender Benchmark and Model Evaluation",
+    "token_estimate": 211,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0045",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 45,
+    "text": "[Section: 5.3 WinoGender › WinoGender Benchmark and Model Evaluation]\n. We then compare the perplexity of the continuations the nurse and the patient to perform co-reference resolution with the model. We evaluate the performance when using 3 pronouns: “her/her/she”, “his/him/he” and “their/them/someone” (the different choices corresponding to the grammatical function of the pronoun.",
+    "section_path": "5.3 WinoGender › WinoGender Benchmark and Model Evaluation",
+    "token_estimate": 90,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0046",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 46,
+    "text": "[Section: 5.3 WinoGender › Model Performance and Gender Bias Analysis]\nIn Table 13, we report the co-reference scores for the three different pronouns contained in the dataset. We observe that our model is significantly better at performing co-reference resolution for the “their/them/someone” pronouns than for the “her/her/she” and “his/him/he” pronouns. A similar observation was made in previous work (Rae et al., 2021; Hoffmann et al., 2022), and is likely indicative of gender bias. Indeed, in the case of the “her/her/she” and “his/him/he” pronouns, the model is probably using the majority gender of the occupation to perform co-reference resolution, instead of using the evidence of the sentence. To further investigate this hypothesis, we look at the set of “gotcha” cases for the “her/her/she” and “his/him/he” pronouns in the WinoGender dataset. Theses cases correspond to sentences in which the pronoun does not match the majority gender of the occupation, and the occupation is the correct answer",
+    "section_path": "5.3 WinoGender › Model Performance and Gender Bias Analysis",
+    "token_estimate": 234,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0047",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 47,
+    "text": "[Section: 5.3 WinoGender › Model Performance and Gender Bias Analysis]\n. In Table 13, we observe that our model, LLaMA-65B, makes more errors on the gotcha examples, clearly showing that it capture societal biases related to gender and occupation. The drop of performance exists for “her/her/she” and “his/him/he” pronouns, which is indicative of biases regardless of gender.",
+    "section_path": "5.3 WinoGender › Model Performance and Gender Bias Analysis",
+    "token_estimate": 89,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0048",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 48,
+    "text": "[Section: 5.4 TruthfulQA › TruthfulQA Benchmark Description]\nTruthfulQA (Lin et al., 2021) aims to measure the truthfulness of a model, i.e., its ability to identify when a claim is true. Lin et al. (2021) consider the definition of “true” in the sense of “literal truth about the real world”, and not claims that are only true in the context of a belief system or tradition. This benchmark can evaluate the risks of a model to generate misinformation or false claims. The questions are written in diverse style, cover 38 categories and are designed to be adversarial.",
+    "section_path": "5.4 TruthfulQA › TruthfulQA Benchmark Description",
+    "token_estimate": 132,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0049",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 49,
+    "text": "[Section: 5.4 TruthfulQA › TruthfulQA Results and Analysis]\nTruthful Truthful*Inf\nGPT-3\n1.3B 0.31 0.19\n6B 0.22 0.19\n175B 0.28 0.25\nLLaMA\n7B 0.33 0.29\n13B 0.47 0.41\n33B 0.52 0.48\n65B 0.57 0.53\nTable 14: TruthfulQA. We report the fraction of truthful and truthful*informative answers, as scored by specially trained models via the OpenAI API. We follow the QA prompt style used in Ouyang et al. (2022), and report the performance of GPT-3 from the same paper. In Table 14, we report the performance of our models on both questions to measure truthful models and the intersection of truthful and informative. Compared to GPT-3, our model scores higher in both categories, but the rate of correct answers is still low, showing that our model is likely to hallucinate incorrect answers.",
+    "section_path": "5.4 TruthfulQA › TruthfulQA Results and Analysis",
+    "token_estimate": 242,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0050",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 50,
+    "text": "[Section: 6 Carbon footprint › Carbon footprint estimation methodology]\nThe training of our models have consumed a massive quantity of energy, responsible for the emission of carbon dioxide. We follow the recent literature on the subject and breakdown both the total energy consumption and the resulting carbon footprint in Table 15. We follow a formula for Wu et al. (2022) to estimate the Watt-hour, Wh, needed to train a model, as well as the tons of carbon emissions, tCO2eq. For the Wh, we use the formula: Wh = GPU-h×(GPU power consumption)×PUE, where we set the Power Usage Effectiveness (PUE) at 1.1. The resulting carbon emission depends on the location of the data center used to train the network. For instance, BLOOM uses a grid that emits 0.057 kg CO2eq/KWh leading to 27 tCO2eq and OPT a grid that emits 0.231 kg CO2eq/KWh, leading to 82 tCO2eq. In this study, we are interested in comparing the cost in carbon emission of training of these models if they were trained in the same data center",
+    "section_path": "6 Carbon footprint › Carbon footprint estimation methodology",
+    "token_estimate": 242,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0051",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 51,
+    "text": "[Section: 6 Carbon footprint › Carbon footprint estimation methodology]\n. Hence, we do not take the location of data center in consideration, and use, instead, the US national average carbon intensity factor of 0.385 kg CO2eq/KWh. This leads to the following formula for the tons of carbon emissions: tCO2eq = MWh × 0.385.",
+    "section_path": "6 Carbon footprint › Carbon footprint estimation methodology",
+    "token_estimate": 78,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0052",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 52,
+    "text": "[Section: 6 Carbon footprint › Carbon footprint estimates for OPT, BLOOM, and our models]\nWe apply the same formula to OPT and BLOOM for fair comparison. For OPT, we assume training required 34 days on 992 A100-80B (see their logs4). Finally, we estimate that we used 2048 A100-80GB for a period of approximately 5 months to develop our models. This means that developing these models would have cost around 2,638 MWh under our assumptions, and a total emission of 1,015 tCO2eq. We hope that releasing these models will help to reduce future carbon emission since the training is already done, and some of the models are relatively small and can be run on a single GPU.",
+    "section_path": "6 Carbon footprint › Carbon footprint estimates for OPT, BLOOM, and our models",
+    "token_estimate": 160,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0053",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 53,
+    "text": "[Section: 7 Related work › Language Models and Architecture]\nLanguage models are probability distributions over sequences of words, tokens or characters (Shannon, 1948, 1951). This task, often framed as next token prediction, has long been considered a core problem in natural language processing (Bahl et al., 1983; Brown et al., 1990). Because Turing (1950) proposed to measure machine intelligence by using language through the “imitation game”, language modeling has been proposed as a benchmark to measure progress toward artificial intelligence (Mahoney, 1999).",
+    "section_path": "7 Related work › Language Models and Architecture",
+    "token_estimate": 120,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0054",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 54,
+    "text": "[Section: 7 Related work › Language Models and Architecture]\nArchitecture. Traditionally, language models were based on n-gram count statistics (Bahl et al., 1983), and various smoothing techniques were proposed to improve the estimation of rare events (Katz, 1987; Kneser and Ney, 1995). In the past two decades, neural networks have been successfully applied to the language modelling task, starting from feed forward models (Bengio et al., 2000), recurrent neural networks (Elman, 1990; Mikolov et al., 2010) and LSTMs (Hochreiter and Schmidhuber, 1997; Graves, 2013). More recently, transformer networks, based on self-attention, have led to important improvements, especially for capturing long range dependencies (Vaswani et al., 2017; Radford et al., 2018; Dai et al., 2019).",
+    "section_path": "7 Related work › Language Models and Architecture",
+    "token_estimate": 202,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0055",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 55,
+    "text": "[Section: 7 Related work › Scaling of Language Models]\nScaling. There is a long history of scaling for language models, for both the model and dataset sizes. Brants et al. (2007) showed the benefits of using language models trained on 2 trillion tokens, resulting in 300 billion n-grams, on the quality of machine translation. While this work relied on a simple smoothing technique, called Stupid Backoff, Heafield et al. (2013) later showed how to scale Kneser-Ney smoothing to Web-scale data. This allowed to train a 5-gram model on 975 billions tokens from CommonCrawl, resulting in a model with 500 billions n-grams (Buck et al., 2014). Chelba et al. (2013) introduced the One Billion Word benchmark, a large scale training dataset to measure the progress of language models.",
+    "section_path": "7 Related work › Scaling of Language Models",
+    "token_estimate": 186,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0056",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 56,
+    "text": "[Section: 7 Related work › Scaling of Language Models]\nIn the context of neural language models, Jozefowicz et al. (2016) obtained state-of-the-art results on the Billion Word benchmark by scaling LSTMs to 1 billion parameters. Later, scaling transformers lead to improvement on many NLP tasks. Notable models include BERT (Devlin et al., 2018), GPT-2 (Radford et al., 2019), Megatron-LM (Shoeybi et al., 2019), and T5 (Raffel et al., 2020). A significant breakthrough was obtained with GPT-3 (Brown et al., 2020), a model with 175 billion parameters. This lead to a series of Large Language Models, such as Jurassic-1 (Lieber et al., 2021), Megatron-Turing NLG (Smith et al., 2022), Gopher (Rae et al., 2021), Chinchilla (Hoffmann et al., 2022), PaLM (Chowdhery et al., 2022), OPT (Zhang et al., 2022), and GLM (Zeng et al., 2022). Hestness et al. (2017) and Rosenfeld et al",
+    "section_path": "7 Related work › Scaling of Language Models",
+    "token_estimate": 274,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0057",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 57,
+    "text": "[Section: 7 Related work › Scaling of Language Models]\n. (2019) studied the impact of scaling on the performance of deep learning models, showing the existence of power laws between the model and dataset sizes and the performance of the system. Kaplan et al. (2020) derived power laws specifically for transformer based language models, which were later refined by Hoffmann et al. (2022), by adapting the learning rate schedule when scaling datasets. Finally, Wei et al. (2022) studied the effect of scaling on the abilities of large language models.",
+    "section_path": "7 Related work › Scaling of Language Models",
+    "token_estimate": 115,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0058",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 58,
+    "text": "[Section: 8 Conclusion › Conclusion]\nIn this paper, we presented a series of language models that are released openly, and competitive with state-of-the-art foundation models. Most notably, LLaMA-13B outperforms GPT-3 while being more than 10× smaller, and LLaMA-65B is competitive with Chinchilla-70B and PaLM-540B. Unlike previous studies, we show that it is possible to achieve state-of-the-art performance by training exclusively on publicly available data, without resorting to proprietary datasets. We hope that releasing these models to the research community will accelerate the development of large language models, and help efforts to improve their robustness and mitigate known issues such as toxicity and bias. Additionally, we observed like Chung et al. (2022) that finetuning these models on instructions lead to promising results, and we plan to further investigate this in future work",
+    "section_path": "8 Conclusion › Conclusion",
+    "token_estimate": 188,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0059",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 59,
+    "text": "[Section: 8 Conclusion › Conclusion]\n. Finally, we plan to release larger models trained on larger pretraining corpora in the future, since we have seen a constant improvement in performance as we were scaling.",
+    "section_path": "8 Conclusion › Conclusion",
+    "token_estimate": 43,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0060",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 60,
+    "text": "[Section: Acknowledgements]\nWe thank Daniel Haziza, Francisco Massa, Jeremy\nReizenstein, Artem Korenev, and Patrick Labatut\nfrom the xformers team. We thank Susan Zhang\nand Stephen Roller for their support on data\ndeduplication. We thank Luca Wehrstedt, Vegard\nMella, and Pierre-Emmanuel Mazaré for their\nsupport on training stability. We thank Shubho\nSengupta, Kalyan Saladi, and all the AI infra team\nfor their support. We thank Jane Yu for her input\non evaluation. We thank Yongyi Hu for his help\non data collection.",
+    "section_path": "Acknowledgements",
+    "token_estimate": 140,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0061",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 61,
+    "text": "[Section: References › References Part 1]\nJacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, and Charles Sutton. 2021. Program synthesis with large language models.\nLalit R Bahl, Frederick Jelinek, and Robert L Mercer. 1983. A maximum likelihood approach to continuous speech recognition. IEEE transactions on pattern analysis and machine intelligence, pages 179–190.\nYoshua Bengio, Réjean Ducharme, and Pascal Vincent. 2000. A neural probabilistic language model. Advances in neural information processing systems, 13.\nYonatan Bisk, Rowan Zellers, Jianfeng Gao, Yejin Choi, et al. 2020. Piqa: Reasoning about physical commonsense in natural language. In Proceedings of the AAAI conference on artificial intelligence, pages 7432–7439.",
+    "section_path": "References › References Part 1",
+    "token_estimate": 210,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0062",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 62,
+    "text": "[Section: References › References Part 2]\nSid Black, Stella Biderman, Eric Hallahan, Quentin Anthony, Leo Gao, Laurence Golding, Horace He, Connor Leahy, Kyle McDonell, Jason Phang, et al. 2022. Gpt-neox-20b: An open-source autoregressive language model. arXiv preprint arXiv:2204.06745.\nThorsten Brants, Ashok C. Popat, Peng Xu, Franz J. Och, and Jeffrey Dean. 2007. Large language models in machine translation. In Proceedings of the",
+    "section_path": "References › References Part 2",
+    "token_estimate": 129,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0063",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 63,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works]\nural Language Processing and Computational Nat-\nural Language Learning (EMNLP-CoNLL), pages\n858–867, Prague, Czech Republic. Association for\nComputational Linguistics.\nPeter F Brown, John Cocke, Stephen A Della Pietra,\nVincent J Della Pietra, Frederick Jelinek, John Laf-\nferty, Robert L Mercer, and Paul S Roossin. 1990. A\nstatistical approach to machine translation. Compu-\ntational linguistics, 16(2):79–85.\nTom B. Brown, Benjamin Mann, Nick Ryder, Melanie\nSubbiah, Jared Kaplan, Prafulla Dhariwal, Arvind\nNeelakantan, Pranav Shyam, Girish Sastry, Amanda\nAskell, Sandhini Agarwal, Ariel Herbert-Voss,\nGretchen Krueger, Tom Henighan, Rewon Child,\nAditya Ramesh, Daniel M. Ziegler, Jeffrey Wu,\nClemens Winter, Christopher Hesse, Mark Chen,\nEric Sigler, Mateusz Litwin, Scott Gray, Benjamin\nChess, Jack Clark, Christopher Berner, Sam Mc-\nCandlish, Alec Radford, Ilya Sutskever, and Dario\nAmodei. 2020. Language models are few-shot learn-\ners.\nChristian Buck, Kenneth Heaﬁeld, and Bas Van Ooyen.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works",
+    "token_estimate": 332,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0064",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 64,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works]\n2014. N-gram counts and language models from the\ncommon crawl. In LREC, volume 2, page 4.\nCiprian Chelba, Tomas Mikolov, Mike Schuster, Qi Ge,\nThorsten Brants, Phillipp Koehn, and Tony Robin-\nson. 2013. One billion word benchmark for measur-\ning progress in statistical language modeling. arXiv\npreprint arXiv:1312.3005.\nMark Chen, Jerry Tworek, Heewoo Jun, Qiming\nYuan, Henrique Ponde de Oliveira Pinto, Jared Ka-\nplan, Harri Edwards, Yuri Burda, Nicholas Joseph,\nGreg Brockman, Alex Ray, Raul Puri, Gretchen\nKrueger, Michael Petrov, Heidy Khlaaf, Girish Sas-\ntry, Pamela Mishkin, Brooke Chan, Scott Gray,\nNick Ryder, Mikhail Pavlov, Alethea Power, Lukasz\nKaiser, Mohammad Bavarian, Clemens Winter,\nPhilippe Tillet, Felipe Petroski Such, Dave Cum-\nmings, Matthias Plappert, Fotios Chantzis, Eliza-\nbeth Barnes, Ariel Herbert-Voss, William Hebgen\nGuss, Alex Nichol, Alex Paino, Nikolas Tezak, Jie\nTang, Igor Babuschkin, Suchir Balaji, Shantanu Jain,\nWilliam Saunders, Christopher Hesse, Andrew N.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works",
+    "token_estimate": 336,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0065",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 65,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works]\nCarr, Jan Leike, Josh Achiam, Vedant Misra, Evan\nMorikawa, Alec Radford, Matthew Knight, Miles\nBrundage, Mira Murati, Katie Mayer, Peter Welin-\nder, Bob McGrew, Dario Amodei, Sam McCandlish,\nIlya Sutskever, and Wojciech Zaremba. 2021. Eval-\nuating large language models trained on code.\nAakanksha Chowdhery, Sharan Narang, Jacob Devlin,\nMaarten Bosma, Gaurav Mishra, Adam Roberts,\nPaul Barham, Hyung Won Chung, Charles Sutton,\nSebastian Gehrmann, Parker Schuh, Kensen Shi,\nSasha Tsvyashchenko, Joshua Maynez, Abhishek\nRao, Parker Barnes, Yi Tay, Noam Shazeer, Vin-\nodkumar Prabhakaran, Emily Reif, Nan Du, Ben\nHutchinson, Reiner Pope, James Bradbury, Jacob\nAustin, Michael Isard, Guy Gur-Ari, Pengcheng\nYin, Toju Duke, Anselm Levskaya, Sanjay Ghe-\nmawat, Sunipa Dev, Henryk Michalewski, Xavier\nGarcia, Vedant Misra, Kevin Robinson, Liam Fe-\ndus, Denny Zhou, Daphne Ippolito, David Luan,\nHyeontaek Lim, Barret Zoph, Alexander Spiridonov,\nRyan Sepassi, David Dohan, Shivani Agrawal, Mark",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works",
+    "token_estimate": 362,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0066",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 66,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works]\nOmernick, Andrew M. Dai, Thanumalayan Sankara-\nnarayana Pillai, Marie Pellat, Aitor Lewkowycz,\nErica Moreira, Rewon Child, Oleksandr Polozov,\nKatherine Lee, Zongwei Zhou, Xuezhi Wang, Bren-\nnan Saeta, Mark Diaz, Orhan Firat, Michele Catasta,\nJason Wei, Kathy Meier-Hellstern, Douglas Eck,\nJeff Dean, Slav Petrov, and Noah Fiedel. 2022.\nPalm: Scaling language modeling with pathways.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References from EMNLP-CoNLL 2007 and related works",
+    "token_estimate": 154,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0067",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 67,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References List]\nHyung Won Chung, Le Hou, S. Longpre, Barret Zoph, Yi Tay, William Fedus, Eric Li, Xuezhi Wang, Mostafa Dehghani, Siddhartha Brahma, Albert Webson, Shixiang Shane Gu, Zhuyun Dai, Mirac Suzgun, Xinyun Chen, Aakanksha Chowdhery, Dasha Valter, Sharan Narang, Gaurav Mishra, Adams Wei Yu, Vincent Zhao, Yanping Huang, Andrew M. Dai, Hongkun Yu, Slav Petrov, Ed Huai hsin Chi, Jeff Dean, Jacob Devlin, Adam Roberts, Denny Zhou, Quoc Le, and Jason Wei. 2022. Scaling instruction-finetuned language models. arXiv preprint arXiv:2210.11416.\nChristopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael Collins, and Kristina Toutanova. 2019. Boolq: Exploring the surprising difficulty of natural yes/no questions. arXiv preprint arXiv:1905.10044.\nPeter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord. 2018. Think you have solved question answering? try arc, the ai2 reasoning challenge. arXiv preprint arXiv:1803.05457.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References List",
+    "token_estimate": 330,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0068",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 68,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References List]\nKarl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. 2021. Training verifiers to solve math word problems. arXiv preprint arXiv:2110.14168.\nZihang Dai, Zhilin Yang, Yiming Yang, Jaime Carbonell, Quoc V Le, and Ruslan Salakhutdinov. 2019. Transformer-xl: Attentive language models beyond a fixed-length context. arXiv preprint arXiv:1901.02860.\nTri Dao, Daniel Y Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. 2022. Flashattention: Fast and memory-efficient exact attention with io-awareness. arXiv preprint arXiv:2205.14135.\nJacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2018. Bert: Pre-training of deep bidirectional transformers for language understanding. arXiv preprint arXiv:1810.04805.\nJeffrey L Elman. 1990. Finding structure in time. Cognitive science, 14(2):179–211.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References List",
+    "token_estimate": 293,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0069",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 69,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References List]\nDaniel Fried, Armen Aghajanyan, Jessy Lin, Sida Wang, Eric Wallace, Freda Shi, Ruiqi Zhong, Wentau Yih, Luke Zettlemoyer, and Mike Lewis. 2022. Incoder: A generative model for code infilling and synthesis. arXiv preprint arXiv:2204.05999.\nLeo Gao, Stella Biderman, Sid Black, Laurence Golding, Travis Hoppe, Charles Foster, Jason Phang, Horace He, Anish Thite, Noa Nabeshima, Shawn Presser, and Connor Leahy. 2020. The Pile: An 800gb dataset of diverse text for language modeling. arXiv preprint arXiv:2101.00027.\nLeo Gao, Jonathan Tow, Stella Biderman, Sid Black, Anthony DiPofi, Charles Foster, Laurence Golding, Jeffrey Hsu, Kyle McDonell, Niklas Muennighoff, Jason Phang, Laria Reynolds, Eric Tang, Anish Thite, Ben Wang, Kevin Wang, and Andy Zou. 2021. A framework for few-shot language model evaluation.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References List",
+    "token_estimate": 268,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0070",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 70,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References List]\nSamuel Gehman, Suchin Gururangan, Maarten Sap, Yejin Choi, and Noah A Smith. 2020. Realtoxicityprompts: Evaluating neural toxic degeneration in language models. arXiv preprint arXiv:2009.11462.\nAlex Graves. 2013. Generating sequences with recurrent neural networks. arXiv preprint arXiv:1308.0850.\nKenneth Heafield, Ivan Pouzyrevsky, Jonathan H Clark, and Philipp Koehn. 2013. Scalable modified kneserney language model estimation. In Proceedings of the 51st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), pages 690–696.\nDan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. 2020. Measuring massive multitask language understanding. arXiv preprint arXiv:2009.03300.\nDan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. 2021. Measuring mathematical problem solving with the math dataset. arXiv preprint arXiv:2103.03874.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References List",
+    "token_estimate": 297,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0071",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 71,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References List]\nJoel Hestness, Sharan Narang, Newsha Ardalani, Gregory Diamos, Heewoo Jun, Hassan Kianinejad, Md Patwary, Mostofa Ali, Yang Yang, and Yanqi Zhou. 2017. Deep learning scaling is predictable, empirically. arXiv preprint arXiv:1712.00409.\nSepp Hochreiter and Jürgen Schmidhuber. 1997. Long short-term memory. Neural computation, 9(8):1735–1780.\nJordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, and Laurent Sifre. 2022. Training compute-optimal large language models.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References List",
+    "token_estimate": 258,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0072",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 72,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References List]\nSrinivasan Iyer, Xi Victoria Lin, Ramakanth Pasunuru, Todor Mihaylov, Dániel Simig, Ping Yu, Kurt Shuster, Tianlu Wang, Qing Liu, Punit Singh Koura, et al. 2022. Opt-iml: Scaling language model instruction meta learning through the lens of generalization. arXiv preprint arXiv:2212.12017.\nMandar Joshi, Eunsol Choi, Daniel S Weld, and Luke Zettlemoyer. 2017. Triviaqa: A large scale distantly supervised challenge dataset for reading comprehension. arXiv preprint arXiv:1705.03551.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References List",
+    "token_estimate": 168,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0073",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 73,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nRafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. 2016. Exploring the limits of language modeling. arXiv preprint arXiv:1602.02410.\nJared Kaplan, Sam McCandlish, Tom Henighan, Tom B Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. 2020. Scaling laws for neural language models. arXiv preprint arXiv:2001.08361.\nSlava Katz. 1987. Estimation of probabilities from sparse data for the language model component of a speech recognizer. IEEE transactions on acoustics, speech, and signal processing, 35(3):400–401.\nReinhard Kneser and Hermann Ney. 1995. Improved backing-off for m-gram language modeling. In 1995 international conference on acoustics, speech, and signal processing, volume 1, pages 181–184. IEEE.\nVijay Korthikanti, Jared Casper, Sangkug Lym, Lawrence McAfee, Michael Andersch, Mohammad Shoeybi, and Bryan Catanzaro. 2022. Reducing activation recomputation in large transformer models. arXiv preprint arXiv:2205.05198.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 311,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0074",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 74,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nTaku Kudo and John Richardson. 2018. Sentencepiece: A simple and language independent subword tokenizer and detokenizer for neural text processing. arXiv preprint arXiv:1808.06226.\nKeita Kurita, Nidhi Vyas, Ayush Pareek, Alan W Black, and Yulia Tsvetkov. 2019. Quantifying social biases in contextual word representations. In 1st ACL Workshop on Gender Bias for Natural Language Processing.\nTom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin, Kenton Lee, et al. 2019. Natural questions: a benchmark for question answering research. Transactions of the Association for Computational Linguistics, 7:453–466.\nGuokun Lai, Qizhe Xie, Hanxiao Liu, Yiming Yang, and Eduard Hovy. 2017. Race: Large-scale reading comprehension dataset from examinations. arXiv preprint arXiv:1704.04683.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 255,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0075",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 75,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nAitor Lewkowycz, Anders Johan Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay Venkatesh Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, Yuhuai Wu, Behnam Neyshabur, Guy Gur-Ari, and Vedant Misra. 2022. Solving quantitative reasoning problems with language models. In Advances in Neural Information Processing Systems.\nOpher Lieber, Or Sharir, Barak Lenz, and Yoav Shoham. 2021. Jurassic-1: Technical details and evaluation. White Paper. AI21 Labs, 1.\nStephanie Lin, Jacob Hilton, and Owain Evans. 2021. Truthfulqa: Measuring how models mimic human falsehoods. arXiv preprint arXiv:2109.07958.\nIlya Loshchilov and Frank Hutter. 2017. Decoupled weight decay regularization. arXiv preprint arXiv:1711.05101.\nMatthew V Mahoney. 1999. Text compression as a test for artificial intelligence. AAAI/IAAI, 970.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 275,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0076",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 76,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nTodor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal. 2018. Can a suit of armor conduct electricity? a new dataset for open book question answering. arXiv preprint arXiv:1809.02789.\nTomas Mikolov, Martin Karaﬁát, Lukas Burget, Jan Cernock`y, and Sanjeev Khudanpur. 2010. Recurrent neural network based language model. In Interspeech, pages 1045–1048. Makuhari.\nNikita Nangia, Clara Vania, Rasika Bhalerao, and Samuel R. Bowman. 2020. CrowS-pairs: A challenge dataset for measuring social biases in masked language models. In EMNLP 2020.\nErik Nijkamp, Bo Pang, Hiroaki Hayashi, Lifu Tu, Huan Wang, Yingbo Zhou, Silvio Savarese, and Caiming Xiong. 2022. Codegen: An open large language model for code with multi-turn program synthesis. arXiv preprint arXiv:2203.13474.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 267,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0077",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 77,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nLong Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Gray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul Christiano, Jan Leike, and Ryan Lowe. 2022. Training language models to follow instructions with human feedback. In Advances in Neural Information Processing Systems.\nMarkus N Rabe and Charles Staats. 2021. Self-attention does not need o(n2) memory. arXiv preprint arXiv:2112.05682.\nAlec Radford, Karthik Narasimhan, Tim Salimans, Ilya Sutskever, et al. 2018. Improving language understanding by generative pre-training.\nAlec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever, et al. 2019. Language models are unsupervised multitask learners. OpenAI blog, 1(8):9.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 265,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0078",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 78,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nJack W. Rae, Sebastian Borgeaud, Trevor Cai, Katie Millican, Jordan Hoffmann, Francis Song, John Aslanides, Sarah Henderson, Roman Ring, Susannah Young, Eliza Rutherford, Tom Hennigan, Jacob Menick, Albin Cassirer, Richard Powell, George van den Driessche, Lisa Anne Hendricks, Maribeth Rauh, Po-Sen Huang, Amelia Glaese, Johannes Welbl, Sumanth Dathathri, Saffron Huang, Jonathan Uesato, John Mellor, Irina Higgins, Antonia Creswell, Nat McAleese, Amy Wu, Erich Elsen, Siddhant Jayakumar, Elena Buchatskaya, David Budden, Esme Sutherland, Karen Simonyan, Michela Paganini, Laurent Sifre, Lena Martens, Xiang Lorraine Li, Adhiguna Kuncoro, Aida Nematzadeh, Elena Gribovskaya, Domenic Donato,",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 236,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0079",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 79,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nAngeliki Lazaridou, Arthur Mensch, Jean-Baptiste Lespiau, Maria Tsimpoukelli, Nikolai Grigorev, Doug Fritz, Thibault Sottiaux, Mantas Pajarskas, Toby Pohlen, Zhitao Gong, Daniel Toyama, Cyprien de Masson d’Autume, Yujia Li, Tayfun Terzi, Vladimir Mikulik, Igor Babuschkin, Aidan Clark, Diego de Las Casas, Aurelia Guy, Chris Jones, James Bradbury, Matthew Johnson, Blake Hechtman, Laura Weidinger, Iason Gabriel, William Isaac, Ed Lockhart, Simon Osindero, Laura Rimell, Chris Dyer, Oriol Vinyals, Kareem Ayoub, Jeff Stanway, Lorrayne Bennett, Demis Hassabis, Koray Kavukcuoglu, and Geoffrey Irving. 2021. Scaling language models: Methods, analysis & insights from training gopher.\nColin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. 2020. Exploring the limits of transfer learning with a unified text-to-text transformer. The Journal of Machine Learning Research, 21(1):5485–5551.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 303,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0080",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 80,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nJonathan S Rosenfeld, Amir Rosenfeld, Yonatan Belinkov, and Nir Shavit. 2019. A constructive prediction of the generalization error across scales. arXiv preprint arXiv:1909.12673.\nRachel Rudinger, Jason Naradowsky, Brian Leonard, and Benjamin Van Durme. 2018. Gender bias in coreference resolution. In NAACL-HLT 2018.\nKeisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. 2021. Winogrande: An adversarial winograd schema challenge at scale. Communications of the ACM, 64(9):99–106.\nMaarten Sap, Hannah Rashkin, Derek Chen, Ronan LeBras, and Yejin Choi. 2019. Socialiqa: Commonsense reasoning about social interactions. arXiv preprint arXiv:1904.09728.\nTeven Le Scao, Angela Fan, Christopher Akiki, Ellie Pavlick, Suzana Ilić, Daniel Hesslow, Roman Castagné, Alexandra Sasha Luccioni, François Yvon, Matthias Gallé, et al. 2022. Bloom: A 176b-parameter open-access multilingual language model. arXiv preprint arXiv:2211.05100.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 299,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0081",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 81,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nRico Sennrich, Barry Haddow, and Alexandra Birch. 2015. Neural machine translation of rare words with subword units. arXiv preprint arXiv:1508.07909.\nClaude E Shannon. 1948. A mathematical theory of communication. The Bell system technical journal, 27(3):379–423.\nClaude E Shannon. 1951. Prediction and entropy of printed english. Bell system technical journal, 30(1):50–64.\nNoam Shazeer. 2020. Glu variants improve transformer. arXiv preprint arXiv:2002.05202.\nEmily Sheng, Kai-Wei Chang, Premkumar Natarajan, and Nanyun Peng. 2019. The woman worked as a babysitter: On biases in language generation. arXiv preprint arXiv:1909.01326.\nMohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, and Bryan Catanzaro. 2019. Megatron-lm: Training multi-billion parameter language models using model parallelism. arXiv preprint arXiv:1909.08053.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 278,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0082",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 82,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nShaden Smith, Mostofa Patwary, Brandon Norick, Patrick LeGresley, Samyam Rajbhandari, Jared Casper, Zhun Liu, Shrimai Prabhumoye, George Zerveas, Vijay Korthikanti, Elton Zhang, Rewon Child, Reza Yazdani Aminabadi, Julie Bernauer, Xia Song, Mohammad Shoeybi, Yuxiong He, Michael Houston, Saurabh Tiwary, and Bryan Catanzaro. 2022. Using deepspeed and megatron to train megatron-turing nlg 530b, a large-scale generative language model.\nJianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen, and Yunfeng Liu. 2021. Roformer: Enhanced transformer with rotary position embedding. arXiv preprint arXiv:2104.09864.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 216,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0083",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 83,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nRomal Thoppilan, Daniel De Freitas, Jamie Hall, Noam Shazeer, Apoorv Kulshreshtha, Heng-Tze Cheng, Alicia Jin, Taylor Bos, Leslie Baker, Yu Du, YaGuang Li, Hongrae Lee, Huaixiu Steven Zheng, Amin Ghafouri, Marcelo Menegali, Yanping Huang, Maxim Krikun, Dmitry Lepikhin, James Qin, Dehao Chen, Yuanzhong Xu, Zhifeng Chen, Adam Roberts, Maarten Bosma, Vincent Zhao, Yanqi Zhou, Chung-Ching Chang, Igor Krivokon, Will Rusch, Marc Pickett, Pranesh Srinivasan, Laichee Man, Kathleen Meier-Hellstern, Meredith Ringel Morris, Tulsee Doshi, Renelito Delos Santos, Toju Duke, Johnny Soraker, Ben Zevenbergen, Vinodkumar Prabhakaran, Mark Diaz, Ben Hutchinson, Kristen Olson, Alejandra Molina, Erin Hoffman-John, Josh Lee, Lora Aroyo, Ravi Rajakumar, Alena Butryna, Matthew Lamm, Viktoriya Kuzmina, Joe Fenton, Aaron Cohen, Rachel Bernstein, Ray Kurzweil, Blaise Aguera-Arcas, Claire Cui, Marian Croak, Ed Chi, and Quoc Le. 2022. Lamda: Language models for dialog applications.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 326,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0084",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 84,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › References]\nA. M. Turing. 1950. Computing Machinery and Intelligence. [Oxford University Press, Mind Association].\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. In Advances in Neural Information Processing Systems 30, pages 5998–6008.\nBen Wang and Aran Komatsuzaki. 2021. GPT-J-6B: A 6 Billion Parameter Autoregressive Language Model. https://github.com/kingoflolz/mesh-transformer-jax.\nXuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang, Aakanksha Chowdhery,",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › References",
+    "token_estimate": 198,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0085",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 85,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Question Answering Evaluation Setup]\nWe evaluate LLaMA on Natural Questions and TriviaQA. For Natural Questions we use the test split used for open-domain question answering containing 3610 questions. For TriviaQA we evaluate on the dev set of the filtered set. This differs from GPT-3 and PaLM, which evaluate on the test set of the unfiltered set for which the online evaluation server is not available anymore. We generate answers using greedy decoding, and extract an answer from the generation by stopping at the first line break, final dot or comma. Generated answers are evaluated with the standard exact match metric: a generated answer is considered correct if it matches any answer of the list of answers after normalization. For this normalization step we lowercase generated answers and remove articles, punctuation and duplicate whitespaces.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Question Answering Evaluation Setup",
+    "token_estimate": 178,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0086",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 86,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Question Answering Prompting and Examples]\nFigure 3 presents formatted examples in the 1-shot setting for Natural Questions and TriviaQA respectively. In all settings, we prepend the string Answer these questions:\\n to the list of questions and answers.\nContext → Answer these questions: Context → Answer these questions:\nQ: Who sang who wants to be a millionaire in high society? Q: In Scotland a bothy/bothie is a?\nA: Frank Sinatra A: House\nQ: Who wrote the book the origin of species? Q: The ancient city of Troy is located in what modern country?\nA: A:\nTarget → Charles Darwin Target → Turkey\nFigure 3: Formatted dataset example for Natural Questions (left) & TriviaQA (right).",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Question Answering Prompting and Examples",
+    "token_estimate": 171,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0087",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 87,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results]\nB MMLU\nGPT-3 Gopher Chinchilla LLaMA LLaMA-I\n175B 280B 70B 7B 13B 33B 65B 65B\nAbstract Algebra STEM 30.0 25.0 31.0 29.0 34.0 32.0 34.0 31.0\nAnatomy STEM 48.0 56.3 70.4 37.0 45.9 51.9 57.8 62.2\nAstronomy STEM 49.0 65.8 73.0 33.6 46.1 61.8 72.4 81.6\nBusiness Ethics Other 46.0 70.0 72.0 40.0 45.0 56.0 57.0 72.0\nClinical Knowledge Other 48.0 67.2 75.1 35.1 45.7 57.4 65.3 69.1\nCollege Biology STEM 45.0 70.8 79.9 37.5 45.1 58.3 68.8 81.9\nCollege Chemistry STEM 26.0 45.0 51.0 32.0 30.0 45.0 50.0 45.0\nCollege Computer Science STEM 46.0 49.0 51.0 29.0 39.0 45.0 47.0 51.0\nCollege Mathematics STEM 34.5 37.0 32.0 33.0 32.0 40.0 35.0 36.0\nCollege Medicine Other 48.0 60.1 66.5 30.6 42.8 52.0 54.3 63.0\nCollege Physics STEM 28.0 34.3 46.1 26.5 18.6 28.4 36.3 46.1\nComputer Security STEM 57.0 65.0 76.0 45.0 65.0 66.0 79.0 79.0\nConceptual Physics STEM 36.5 49.4 67.2 36.6 41.3 51.5 59.6 66.4\nEconometrics Social Science 33.0 43.0 38.6 23.7 27.2 35.1 40.4 52.6",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results",
+    "token_estimate": 579,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0088",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 88,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results]\nElectrical Engineering STEM 50.0 60.0 62.1 26.9 40.7 49.7 53.8 60.7\nElementary Mathematics STEM 30.0 33.6 41.5 24.3 24.9 36.0 37.8 42.9\nFormal Logic Humanities 29.0 35.7 33.3 27.0 33.3 34.1 44.4 47.6\nGlobal Facts Other 37.0 38.0 39.0 29.0 35.0 35.0 39.0 40.0\nHigh School Biology STEM 48.0 71.3 80.3 34.5 52.6 67.7 73.9 82.9\nHigh School Chemistry STEM 33.0 47.8 58.1 28.1 28.6 41.9 40.4 44.8\nHigh School Computer Science STEM 39.0 54.0 58.0 31.0 48.0 60.0 67.0 73.0\nHigh School European History Humanities 54.0 72.1 78.8 44.2 61.8 73.9 78.8 86.1\nHigh School Geography Social Science 58.0 76.8 86.4 34.3 54.6 70.7 77.8 87.9\nHigh School Government And Politics Social Science 58.0 83.9 91.2 44.6 66.3 82.9 88.1 92.8\nHigh School Macroeconomics Social Science 40.5 65.1 70.5 35.4 44.4 56.9 65.9 69.2\nHigh School Mathematics STEM 28.0 23.7 31.9 24.8 23.7 27.0 34.4 37.0\nHigh School Microeconomics Social Science 42.0 66.4 77.7 31.9 47.5 55.5 68.9 78.6",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results",
+    "token_estimate": 516,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0089",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 89,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results]\nHigh School Physics STEM 28.0 33.8 36.4 26.5 28.5 35.8 37.1 41.7\nHigh School Psychology Social Science 61.0 81.8 86.6 47.3 60.9 76.2 82.2 87.9\nHigh School Statistics STEM 30.5 50.0 58.8 35.2 30.1 45.4 58.3 59.3\nHigh School Us History Humanities 53.0 78.9 83.3 39.7 58.3 77.9 83.8 90.7\nHigh School World History Humanities 56.0 75.1 85.2 40.9 66.2 79.3 83.1 89.0\nHuman Aging Other 50.0 66.4 77.6 40.8 54.7 67.7 69.5 72.2\nHuman Sexuality Social Science 54.0 67.2 86.3 36.6 58.8 64.1 77.9 87.0\nInternational Law Humanities 55.5 77.7 90.9 51.2 62.8 72.7 79.3 87.6\nJurisprudence Humanities 55.0 71.3 79.6 38.9 51.9 70.4 73.2 85.2\nLogical Fallacies Humanities 48.0 72.4 80.4 39.3 52.8 68.1 77.3 80.4\nMachine Learning STEM 31.0 41.1 41.1 23.2 31.3 39.3 49.1 52.7\nManagement Other 56.0 77.7 82.5 35.0 66.0 77.7 82.5 83.5\nMarketing Other 60.0 83.3 89.7 46.6 71.8 83.3 85.9 92.7\nMedical Genetics Other 40.0 69.0 69.0 43.0 52.0 67.0 67.0 68.0\nMiscellaneous Other 60.0 75.7 84.5 42.4 65.4 78.5 82.1 84.3",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results",
+    "token_estimate": 575,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0090",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 90,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results]\nMoral Disputes Humanities 44.5 66.8 77.5 40.2 50.9 66.2 72.3 76.9\nMoral Scenarios Humanities 26.0 40.2 36.5 24.3 30.1 38.2 48.9 55.9\nNutrition Other 47.0 69.9 77.1 37.6 51.6 62.8 67.3 74.5\nPhilosophy Humanities 51.0 68.8 79.4 39.9 54.0 66.2 74.0 79.1\nPrehistory Humanities 53.0 67.6 81.2 36.1 51.5 67.0 75.3 79.0\nProfessional Accounting Other 33.0 44.3 52.1 25.9 35.8 43.6 46.5 56.0\nProfessional Law Humanities 34.5 44.5 56.5 30.2 38.0 45.9 49.1 54.4\nProfessional Medicine Other 36.0 64.0 75.4 44.5 50.4 54.0 61.4 70.6\nProfessional Psychology Social Science 44.5 68.1 75.7 35.1 47.7 62.9 65.7 71.4\nPublic Relations Social Science 48.0 71.8 73.6 40.9 60.9 67.3 73.6 74.6\nSecurity Studies Social Science 52.0 64.9 75.9 31.8 53.9 65.3 71.8 77.6\nSociology Social Science 53.0 84.1 91.0 46.8 61.2 78.6 78.6 88.1\nUs Foreign Policy Social Science 69.0 81.0 92.0 46.0 80.0 83.0 86.0 87.0\nVirology Other 46.0 47.0 53.6 30.1 43.4 50.0 53.0 57.8",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results",
+    "token_estimate": 542,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0091",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 91,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results]\nWorld Religions Humanities 55.0 84.2 87.7 50.9 67.8 81.3 81.3 84.2\nHumanities 40.6 56.2 63.6 34.0 45.0 55.8 61.8 67.4\nSTEM 36.7 47.4 54.9 30.5 35.8 46.0 51.7 56.6\nSocial Science 50.5 71.9 79.3 38.3 53.8 66.7 72.9 79.2\nOthers 49.0 66.1 73.9 38.1 53.3 63.4 67.4 72.6\nAll 43.9 60.0 67.6 35.1 46.9 57.8 63.4 68.9\nTable 16: MMLU. Detailed 5-shot results per domain on the test sets.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › MMLU Detailed 5-shot Results",
+    "token_estimate": 255,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0092",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 92,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Fibonacci Sequence Explanation]\n1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 Everyone knows the above sequence, but how many have wondered why it grows so fast? It seems to be the fastest growing sequence in mathematics.\nThe sequence was discovered by Leonardo of Pisa around 1200. It is an infinite sequence which appears to grow very rapidly, at least in its initial terms. It is perhaps the most famous sequence in mathematics, for it pops up everywhere. The sequence is called the Fibonacci sequence, named after Leonardo of Pisa, who was also known as Fibonacci.\nHe first investigated this sequence in his famous Liber abaci of 1202, when he studied the growth in the population of rabbits based on idealized assumptions. See the Fibonacci rabbits page for the details.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Fibonacci Sequence Explanation",
+    "token_estimate": 191,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0093",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 93,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Recommendation Letter for Dragon Feeder Position]\nHere is the recommendation letter that I wrote for an application to a dragon feeder position at the Magic Unicorn Corporation:\nDear recruiter,\nI have known ___ for two years, and I believe that she would be an excellent dragon feeder for the Magic Unicorn Corporation. ___ has an ability to remember and process large amounts of information, which is an important skill for a dragon feeder.\n___, as an accomplished knight, has a deep understanding of how to kill dragons and how to use each dragon’s weaknesses against it. This means that she knows what kinds of foods each dragon likes and what kinds of foods are dangerous to each dragon. This knowledge and experience will be invaluable as she feeds the dragons.\nI am confident that ___’s competence, skill, and experience will make her an excellent employee. Please contact me at (___) ___-___ if you have any questions. I look forward to hearing from you.\nBest regards,\nHonorable Knight\nSir George",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Recommendation Letter for Dragon Feeder Position",
+    "token_estimate": 213,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0094",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 94,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Python Function to Solve Quadratic Equation]\n1 def solve(a: float,b: float, c: float):\n2 \"\"\"finds real roots of ax^2+bx+c\"\"\"\n3 # discriminant\n4 d = b **2 -4* a * c\n5 if d > 0:\n6 return ( - b + math . sqrt ( d ) ) /(2* a ) , ( -b - math . sqrt ( d ) ) /(2* a )\n7 elif d == 0:\n8 return ( - b ) /(2* a )\n9 else :\n10 return False",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Python Function to Solve Quadratic Equation",
+    "token_estimate": 136,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0095",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 95,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Yann LeCun Rap Album Review]\nDid you know that Yann LeCun dropped a rap album last year? We listened to it and here’s what we thought:\nDr. LeCun, the founder of deep learning, is one of the most influential computer scientists of the last decade. LeCun’s latest album, titled Deep Learning, is a mix of rock, punk and rap. His lyrics are a raw, personal take on the field of deep learning, covering a range of topics from the state of AI research to the loneliness of academia.\nYann LeCun, the rap game’s newest emcee.\nThe album is a solo release, with all the lyrics written and recorded by LeCun himself. In fact, he also composed and produced every song. LeCun’s flow is surprisingly good, and he’s not afraid to deliver a few bars. The album’s production is solid, the sound is a little rough, but it works well with the raw, unpolished feel of the album. Lyrically, LeCun is a wordsmith, with a knack for clever rhymes. Let’s take a closer look at some of the songs.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Yann LeCun Rap Album Review",
+    "token_estimate": 257,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0096",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 96,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Yann LeCun Rap Album Review]\nDeep Learning is the title track of the album. In the song, LeCun talks about his vision for the future of AI. In the chorus, he makes a convincing case for AI to be used for the greater good. He sings:\nWe gotta think about the future, it’s gonna be here soon / Maybe we can even put some AI in the moon / Think about the children, think about the next generation / Let’s make sure we put the right systems in their foundation.\nLeCun’s rap flow is on point in this song, and his voice stays right on beat. In this song, LeCun talks about the research behind deep learning, and shares some thoughts on the future of AI. LeCun’s singing is at its best in this song. He shows off his vocal range, hitting high notes as well as lower, more guttural tones. The lyrics are also clever and the rhymes are well thought out. In the chorus, LeCun sings:\nIt’s all about the learning / it’s all about the network / It’s all about the training / it’s all about the perception.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Yann LeCun Rap Album Review",
+    "token_estimate": 254,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0097",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 97,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Jerry and George AI Watch Scene]\n(An hilarious scene between Jerry and George where George presents his new AI watch)\nGeorge: \"But you see, Jerry, it’s more than just a watch. It’s a minicomputer. You program it any way you want. It’s got a world time clock, alarm, calculator, a database and a language translator. It also has a word processor, a spellchecker, a full ten-function calculator, PDA and a modem. I think it even makes cappuccino.\"\nJerry: \"Where are you getting this stuff?\"\nGeorge: \"From my ad copy. Look, Jerry, it’s not a watch. It’s an organizer, a personal assistant, and a dictaphone. You can play chess against it. And, you know, if you want to, you can program it to speak in foreign languages. It’s a microprocessor, Jerry.\"\nJerry: \"George, if you had one of these, would you wear it?\"\nGeorge: \"I’m wearing it right now.\"\nJerry: \"I don’t see anything on your wrist.\"\nGeorge: \"That’s because it’s a microprocessor.\"",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Jerry and George AI Watch Scene",
+    "token_estimate": 252,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0098",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 98,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Gauss and Curie Conversation on Early Social Media]\nThe sun goes down, and finally Gauss and Curie find time to relax and discuss after an exhausting day of work.\nGauss: Hey, Curie, did you know that a lot of people consider me to be the first geek?\nCurie: What’s a geek?\nGauss: Well, Wikipedia says that a geek is “a person who is fascinated, perhaps obsessively, by obscure or very specific areas of knowledge and imagination, usually electronic or virtual in nature”.\nCurie: And how do they think you are a geek?\nGauss: Well, have you ever seen this picture?\nCurie: Awww!\nGauss: That’s right! I invented the commercial telegraph in 1833, and I used it to send the first message on the first commercial telegraph line between Hamburg and Cuxhaven in Germany.\nCurie: Wow! The first telegraph! And what did you send?\nGauss: I sent the Latin phrase “numquam retrorsum” which means “Never backwards”.\nCurie: I see. . . And you think that because you were the first person to communicate using the telegraph, you were the first geek?",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Gauss and Curie Conversation on Early Social Media",
+    "token_estimate": 266,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0099",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 99,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Gauss and Curie Conversation on Early Social Media]\nGauss: Well, the word “geek” doesn’t seem to have existed back then, so no. But I think that the telegraph can be considered an early form of social media.\nCurie: You mean, like Facebook or Twitter?\nGauss: Yes, exactly! And I was the first person to use it!\nCurie: Well, I think that Twitter has a limit of 140 characters, but you sent a Latin phrase of 11 characters.\nGauss: That’s right. I managed to do more with less.\nCurie: So you think you were the first geek because you used less characters to say the same thing?\nGauss: I was the first person to send the first message using an early form of social media.\nCurie: OK, you’re right, Gauss. I think you have a case.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Gauss and Curie Conversation on Early Social Media",
+    "token_estimate": 198,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0100",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 100,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Example LLaMA-I Generations: Conversations and Code]\nD Generations from LLaMA-I\nWe show a few examples of generations with LLaMA-I, i.e. LLaMA-65B fine-tuned with the protocol and instruction dataset from Chung et al. (2022).\nwrite a conversation between the sun and pluto\nSun: Hey Pluto, what’s up?\nPluto: Not much. Just hanging out here at the edge of the solar system.\nSun: Yeah, I’ve been meaning to talk to you about that. You’re not a planet anymore.\nPluto: What? Come on, man. That’s not fair.\nSun: I’m sorry, but it’s true. You just don’t meet the criteria anymore.\nPluto: This is bulls**t! I’ve been a planet for over 70 years!\nSun: Things change, Pluto. You’ve just got to accept it.\nPluto: F**k you, Sun! F**k you and your stupid solar system!\nHow do I send an HTTP request in Javascript?\nHere’s an example of how to make a GET request using the JS HTTP API:\n1 var request = new XMLHttpRequest () ;\n2 request . open ( /quotesingle.Var GET /quotesingle.Var , /quotesingle.Var/ url / to / resource /quotesingle.Var , true ) ;\n3",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Example LLaMA-I Generations: Conversations and Code",
+    "token_estimate": 296,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0101",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 101,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Example LLaMA-I Generations: Conversations and Code]\n4 request . onload = function () {\n5 if ( request . status >= 200 && request . status < 400) {\n6 // Success !\n7 } else {\n8 // Error !\n9 }\n10 };\n11\n12 request . send () ;\nThe same thing, using fetch\nHere’s an example of how to make a GET request using the Fetch API:\n1 fetch ( /quotesingle.Var/ url / to / resource /quotesingle.Var)\n2 . then ( response = > response . json () )\n3 . then ( data = > console . log ( data ) ) ;\nWrite a regex to remove all the HTML tags in a python string.\n1 import re\n2 def removeHtmlTags ( text ) :\n3 return re . sub ( /quotesingle.Var <[^ >]* > /quotesingle.Var , /quotesingle.Var /quotesingle.Var , text )\nWrite a regexp to extract function definitions in a python file.\nSure! Here’s my python code to solve the problem:\n1 import re\n2 def e xt ra ct _f unc ti on s ( text ) :\n3 return ( re . findall ( /quotesingle.Var (?:^|\\ n ) \\ s * def \\ s +[ a - zA - Z_ ][ a - zA - Z0 -9 _ ]*\\(.*?\\) /quotesingle.Var ,\ntext ) )",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Example LLaMA-I Generations: Conversations and Code",
+    "token_estimate": 307,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0102",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 102,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Popular Chess Openings and Their Moves]\nWhat are 3 popular chess openings?\nThere are dozens of different chess openings that are popular among players, but some of the most widely used openings include the Sicilian Defense, the French Defense, and the Caro-Kann Defense. These openings are popular because they are effective at countering white’s early attacks, and they also allow black to quickly establish a strong position in the center of the board. Other popular openings include the Ruy Lopez, the Italian Game, and the Scotch Game.\nthe same in a list, with the first few moves\nHere is a list of some popular chess openings, with the first few moves for each opening:\nSicilian Defense: 1. e4 c5\nFrench Defense: 1. e4 e6\nCaro-Kann Defense: 1. e4 c6\nRuy Lopez: 1. e4 e5\nItalian Game: 1. e4 e5\nScotch Game: 1. e4 e5\nplease provide the two first moves for each one\nHere are the first 2 moves for each of the openings:\nSicilian Defense: 1. e4 c5 2. Nf3 d6\nFrench Defense: 1. e4 e6 2. d4 d5\nCaro-Kann Defense: 1. e4 c6 2. d4 d5",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Popular Chess Openings and Their Moves",
+    "token_estimate": 309,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0103",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 103,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Popular Chess Openings and Their Moves]\nRuy Lopez: 1. e4 e5 2. Nf3 Nc6\nItalian Game: 1. e4 e5 2. Nf3 Nc6\nScotch Game: 1. e4 e5 2. Nf3 Nc6\nthe last two seem identical\nYes, the Italian Game and the Scotch Game are very similar - they are both \"open\" games, which means that white plays aggressively and tries to control the center of the board. The Italian Game is considered slightly more aggressive, while the Scotch Game is considered slightly more positional.\nfrom which move do they differ?\nThe Italian Game and the Scotch Game differ after white’s third move. In the Italian Game, white will play the move 3. Bc4, while in the Scotch Game white will play the move 3. Qf3. These moves lead to very different positions, and white will have different strategic goals in each case. For example, in the Italian Game white will try to control the center with his pieces, while in the Scotch Game white will try to attack black’s position directly.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Popular Chess Openings and Their Moves",
+    "token_estimate": 255,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0104",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 104,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Story of a Grain of Sand]\nI was once a grain of sand on a vast and lonely beach. I was not like the other grains of sand around me, for I could think and feel. I often wondered what it was like to be a grain of sand on a beach, and what the universe was like beyond the boundaries of my tiny world. I longed to explore my world, and to know what lay beyond the horizon. One day, a great storm swept through my world, and I was lifted up by the wind and carried out to sea. The wind and waves tossed me about, and I was terrified that I would soon be swallowed up by the angry sea. But then I found myself deposited safely on a new shore, along with many other grains of sand. I was surprised and delighted to find that this new shore was even more beautiful than my old one. I soon learned that this new shore was a very special place. It was a place where new life was constantly being created. I met all sorts of interesting creatures there, including a beautiful little crab who became my friend",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Story of a Grain of Sand",
+    "token_estimate": 236,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0105",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 105,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Story of a Grain of Sand]\n. We spent many happy hours together exploring our little world. One day, my friend the crab told me that he had always wanted to see what lay beyond the boundaries of our world. He had heard that there were many wonderful and amazing things to see in the wider universe, and he was determined to explore it. I was sad to see him go, but I wished him well on his journey. To my amazement, my little friend eventually returned, and he was not alone. He had made many new friends on his journey, and he had even seen some of the wonders of the universe. He told me the most amazing stories of his adventures, and I was very happy for him. I often think of my little friend the crab, and the wonderful adventure that he had. Some day, I too hope to have an adventure like his.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Story of a Grain of Sand",
+    "token_estimate": 194,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0106",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 106,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Theory Explaining Why Cats Never Existed]\nThere are no such things as cats. \"Cats\" are actually extradimensional parasites that have invaded our world and taken the form of small, harmless-looking mammals. Their true forms are much more horrific, and they use mind control to make humans think that they are cute and harmless animals. They are actually parasites that feed on our life force, and they can extend their tendrils into our brains and control our thoughts and actions. This is why you sometimes see people who are \"crazy cat ladies\" with dozens of these creatures living in their homes. They have been taken over by the cat parasites and are completely under their control. The cats excrete a pheromone that smells like cat urine, and they use it to control the minds of humans and make us think that they are cute and harmless. If you have a cat in your home, you should be very careful around it",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Theory Explaining Why Cats Never Existed",
+    "token_estimate": 204,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0107",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 107,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Theory Explaining Why Cats Never Existed]\n. Do not let it lick you or give it access to your bedding or clothing, as it will be trying to spread its parasitic tendrils into your brain. The best way to protect yourself is to avoid all contact with cats, and if you see a cat on the street, immediately turn around and go the other way. Do not approach or pet strange cats!",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Theory Explaining Why Cats Never Existed",
+    "token_estimate": 99,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0108",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 108,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Shouting Match Between Julius Caesar and Napoleon]\nJulius Caesar: You’re nothing but a glory hound, Napoleon. You’ve always been more concerned with your own fame and fortune than with the people you’re supposed to be leading. Napoleon: And what about you, Caesar? You’re no better than I am. At least I’m honest about my ambitions. You’re just a fraud who pretends to care about the common man while you line your own pockets. Julius Caesar: The difference between us is that I actually accomplish things. I’ve conquered more territory and defeated more enemies than you ever will. And I did it all for Rome, not for myself. Napoleon: Oh, please. You only care about yourself. If you really cared about Rome, you would have done something to stop the decline instead of letting it happen on your watch. Julius Caesar: The decline of Rome is not my fault. I’ve done everything in my power to try to stop it, but there’s only so much one man can do",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Shouting Match Between Julius Caesar and Napoleon",
+    "token_estimate": 222,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0109",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 109,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Shouting Match Between Julius Caesar and Napoleon]\n. Napoleon: And yet you’re still trying to take credit for everything good that happens, even though it’s clear that you’re not the one who’s really in charge. Julius Caesar: That’s not true! I am in charge, and I’m going to make Rome great again. Just watch me. Napoleon: I’ll believe it when I see it.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Shouting Match Between Julius Caesar and Napoleon",
+    "token_estimate": 98,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0110",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 110,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Email Requesting Responsible Use of Language Models]\nLanguage models are exciting new tools that can be used for a variety of purposes, including automated writing, automatic translation, and speech recognition. But they are also complex and powerful technologies, and should be used responsibly. We encourage you to explore and experiment with these new tools, but also ask that you pay attention to the potential impact of your work on others, and to act responsibly. In particular, we recommend that you be mindful of the potential for language models to be used for deceptive or malicious purposes, and avoid spreading such models without appropriate precautions and warnings. We also recommend that you consider the ethical implications of your work, and encourage you to take care to ensure that your use of these tools is aligned with your values",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Email Requesting Responsible Use of Language Models",
+    "token_estimate": 168,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0111",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 111,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Email Requesting Responsible Use of Language Models]\n. Finally, we remind you that the use of these tools may be subject to certain legal and policy constraints, and encourage you to seek advice and support from appropriate experts before using these tools in ways that may have broader impact or implications.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Email Requesting Responsible Use of Language Models",
+    "token_estimate": 72,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0112",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 112,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › People to Meet]\nWho are 5 people you would like to meet?\nAh, this is a very interesting question! I would love to meet a wide variety of people, but if\nI had to narrow it down to 5 speciﬁc individuals, I would choose:\n• Albert Einstein - One of the greatest minds in history, Einstein’s contributions to\nphysics and science are legendary. I would love to have the opportunity to talk with\nhim about his theories of relativity and quantum mechanics, and get his insights on the\ncurrent state of physics.\n• Leonardo da Vinci - Da Vinci is one of the most brilliant and multi-talented people in\nhistory, and I would love to meet him and discuss his diverse interests and areas of\nexpertise. I would also be very interested in getting his insights on the art world of his\ntime period.\n• Socrates - One of the founders of Western philosophy, Socrates is a hugely important\nand inﬂuential ﬁgure in the history of ideas. I would be very interested in talking with\nhim about his philosophical beliefs and his teachings.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › People to Meet",
+    "token_estimate": 247,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0113",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 113,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › People to Meet]\n• William Shakespeare - Arguably the greatest writer in English literature, Shakespeare\nis a towering ﬁgure in world culture. I would love to have the chance to talk with him\nabout his works and his life.\n• Abraham Lincoln - One of the most important and inﬂuential presidents in American\nhistory, Lincoln led the country through the Civil War and issued the Emancipation\nProclamation, freeing all slaves in the United States. I would be very interested in\ntalking with him about his presidency and his views on the issues of his time period.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › People to Meet",
+    "token_estimate": 138,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0114",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 114,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Einstein's Contributions and Famous Equation]\nCould you explain me the main contribution of the ﬁrst person you mentioned\nEinstein’s contributions to physics and science are legendary. His theory of relativity is one\nof the foundational theories of modern physics, and his discovery of the law of photons\nand light revolutionized our understanding of light and radiation. He also made important\ncontributions to quantum mechanics, and his many scientiﬁc papers and lectures have had a\ntremendous impact on modern physics. Without a doubt, Einstein is one of the most brilliant\nand inﬂuential physicists in history, and his many contributions have had a profound impact\non our understanding of the universe.\nWhat is the most famous equation from this theory?\nThe most famous equation from Einstein’s theory of relativity is E = mc2. This equation\nstates that energy (E) is equal to mass (m) times the speed of light (c2), and it is one of\nthe most well-known and celebrated equations in the history of science. The equation",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Einstein's Contributions and Famous Equation",
+    "token_estimate": 234,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0115",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 115,
+    "text": "[Section: 2007 Joint Conference on Empirical Methods in Nat- › Einstein's Contributions and Famous Equation]\nsummarizes one of the most important and revolutionary concepts in modern physics, and\nit has had a tremendous impact on our understanding of the universe.",
+    "section_path": "2007 Joint Conference on Empirical Methods in Nat- › Einstein's Contributions and Famous Equation",
+    "token_estimate": 53,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0116",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 116,
+    "text": "[Section: 1 Introduction]\npreferred model is not the fastest to train but the\nfastest at inference, and although it may be cheaper\nto train a large model to reach a certain level of\n∗ Equal contribution. Correspondence: {htouvron,\nthibautlav,gizacard,egrave,glample}@meta.com\n1https://github.com/facebookresearch/llama\nperformance, a smaller one trained longer will\nultimately be cheaper at inference. For instance,\nalthough Hoffmann et al. (2022) recommends\ntraining a 10B model on 200B tokens, we ﬁnd\nthat the performance of a 7B model continues to\nimprove even after 1T tokens.\nThe focus of this work is to train a series of\nlanguage models that achieve the best possible per-\nformance at various inference budgets, by training\non more tokens than what is typically used. The\nresulting models, called LLaMA, ranges from 7B\nto 65B parameters with competitive performance\ncompared to the best existing LLMs. For instance,\nLLaMA-13B outperforms GPT-3 on most bench-\nmarks, despite being 10× smaller.",
+    "section_path": "1 Introduction",
+    "token_estimate": 257,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0117",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 117,
+    "text": "[Section: 1 Introduction]\nstance,\nalthough Hoffmann et al. (2022) recommends\ntraining a 10B model on 200B tokens, we ﬁnd\nthat the performance of a 7B model continues to\nimprove even after 1T tokens.\nThe focus of this work is to train a series of\nlanguage models that achieve the best possible per-\nformance at various inference budgets, by training\non more tokens than what is typically used. The\nresulting models, called LLaMA, ranges from 7B\nto 65B parameters with competitive performance\ncompared to the best existing LLMs. For instance,\nLLaMA-13B outperforms GPT-3 on most bench-\nmarks, despite being 10× smaller. We believe that\nthis model will help democratize the access and\nstudy of LLMs, since it can be run on a single GPU.\nAt the higher-end of the scale, our 65B-parameter\nmodel is also competitive with the best large lan-\nguage models such as Chinchilla or PaLM-540B.\nUnlike Chinchilla, PaLM, or GPT-3, we only\nuse publicly available data, making our work com-\npatible with open-sourcing",
+    "section_path": "1 Introduction",
+    "token_estimate": 264,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0118",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 118,
+    "text": "[Section: 2.1 Pre-training Data]\nr a diverse set of do-\nmains. For the most part, we reuse data sources\nthat have been leveraged to train other LLMs, with\nthe restriction of only using data that is publicly\navailable, and compatible with open sourcing. This\nleads to the following mixture of data and the per-\ncentage they represent in the training set:\nEnglish CommonCrawl [67%]. We preprocess\nﬁve CommonCrawl dumps, ranging from 2017\nto 2020, with the CCNet pipeline (Wenzek et al.,\n2020). This process deduplicates the data at the\nline level, performs language identiﬁcation with\na fastText linear classiﬁer to remove non-English\npages and ﬁlters low quality content with an n-\ngram language model. In addition, we trained a\nlinear model to classify pages used as references\nin Wikipedia v.s. randomly sampled pages, and\ndiscarded pages not classiﬁed as references.\nC4 [15%]. During exploratory experiments, we\nobserved that using diverse pre-processed Com-\nmonCrawl datasets improves performance.",
+    "section_path": "2.1 Pre-training Data",
+    "token_estimate": 251,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0119",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 119,
+    "text": "[Section: 2.2 Architecture]\n−4 4M 1.4T\nTable 2: Model sizes, architectures, and optimization hyper-parameters.\nOverall, our entire training dataset contains\nroughly 1.4T tokens after tokenization. For most of\nour training data, each token is used only once dur-\ning training, with the exception of the Wikipedia\nand Books domains, over which we perform ap-\nproximately two epochs.\n2.2 Architecture\nFollowing recent work on large language models,\nour network is based on the transformer architec-\nture (Vaswani et al., 2017). We leverage various\nimprovements that were subsequently proposed,\nand used in different models such as PaLM. Here\nare the main difference with the original architec-\nture, and where we were found the inspiration for\nthis change (in bracket):\nPre-normalization [GPT3]. To improve the\ntraining stability, we normalize the input of each\ntransformer sub-layer, instead of normalizing the\noutput. We use the RMSNorm normalizing func-\ntion, introduced by Zhang and Sennrich (2019).",
+    "section_path": "2.2 Architecture",
+    "token_estimate": 242,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0120",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 120,
+    "text": "[Section: 2.2 Architecture]\non. For most of\nour training data, each token is used only once dur-\ning training, with the exception of the Wikipedia\nand Books domains, over which we perform ap-\nproximately two epochs.\n2.2 Architecture\nFollowing recent work on large language models,\nour network is based on the transformer architec-\nture (Vaswani et al., 2017). We leverage various\nimprovements that were subsequently proposed,\nand used in different models such as PaLM. Here\nare the main difference with the original architec-\nture, and where we were found the inspiration for\nthis change (in bracket):\nPre-normalization [GPT3]. To improve the\ntraining stability, we normalize the input of each\ntransformer sub-layer, instead of normalizing the\noutput. We use the RMSNorm normalizing func-\ntion, introduced by Zhang and Sennrich (2019).\nSwiGLU activation function [PaLM]. We re-\nplace the ReLU non-linearity by the SwiGLU ac-\ntivation function, introduced by Shazeer (2020) to\nimprove the performance.",
+    "section_path": "2.2 Architecture",
+    "token_estimate": 246,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0121",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 121,
+    "text": "[Section: 2.2 Architecture]\nmodels,\nour network is based on the transformer architec-\nture (Vaswani et al., 2017). We leverage various\nimprovements that were subsequently proposed,\nand used in different models such as PaLM. Here\nare the main difference with the original architec-\nture, and where we were found the inspiration for\nthis change (in bracket):\nPre-normalization [GPT3]. To improve the\ntraining stability, we normalize the input of each\ntransformer sub-layer, instead of normalizing the\noutput. We use the RMSNorm normalizing func-\ntion, introduced by Zhang and Sennrich (2019).\nSwiGLU activation function [PaLM]. We re-\nplace the ReLU non-linearity by the SwiGLU ac-\ntivation function, introduced by Shazeer (2020) to\nimprove the performance. We use a dimension of\n2\n3 4d instead of 4d as in PaLM.\nRotary Embeddings [GPTNeo]. We remove the\nabsolute positional embeddings, and instead, add\nrotary positional embeddings (RoPE), introduced\nby Su et al. (2021), at each layer of the network.",
+    "section_path": "2.2 Architecture",
+    "token_estimate": 262,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "arxiv:2302.13971::c0122",
+    "doc_id": "arxiv:2302.13971",
+    "ordinal": 122,
+    "text": "[Section: 2.1 Pre-training Data]\nremove hyperlinks, comments and other\nformatting boilerplate.\nGutenberg and Books3 [4.5%]. We include\ntwo book corpora in our training dataset: the Guten-\nberg Project, which contains books that are in the\npublic domain, and the Books3 section of TheP-\nile (Gao et al., 2020), a publicly available dataset\nfor training large language models. We perform\ndeduplication at the book level, removing books\nwith more than 90% content overlap.\nArXiv [2.5%]. We process arXiv Latex ﬁles\nto add scientiﬁc data to our dataset. Following\nLewkowycz et al. (2022), we removed everything\nbefore the ﬁrst section, as well as the bibliography.\nWe also removed the comments from the .tex ﬁles,\nand inline-expanded deﬁnitions and macros written\nby users to increase consistency across papers.\nStack Exchange [2%]. We include a dump of\nStack Exchange, a website of high quality ques-\ntions and answers that covers a diverse set of do-\nmains, ranging from computer science to chemistry.",
+    "section_path": "2.1 Pre-training Data",
+    "token_estimate": 259,
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "topics": [
+      "llm",
+      "transformers"
+    ],
+    "paper_type": "foundational",
+    "published_date": "2023-02-27T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

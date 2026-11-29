@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "arxiv:2302.13971",
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "llama_q01",
+      "doc_id": "arxiv:2302.13971",
+      "question": "What parameter range does the LLaMA collection cover?",
+      "answer_reference": "Foundation language models ranging from 7B to 65B parameters.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We introduce LLaMA, a collection of founda-\ntion language models ranging from 7B to 65B\nparameters.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q02",
+      "doc_id": "arxiv:2302.13971",
+      "question": "What claim do the authors make about training data availability?",
+      "answer_reference": "It is possible to train SOTA models using publicly available datasets exclusively, without proprietary/inaccessible datasets.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We train our models on trillions\nof tokens, and show that it is possible to train\nstate-of-the-art models using publicly avail-\nable datasets exclusively, without resorting\nto proprietary and inaccessible datasets.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q03",
+      "doc_id": "arxiv:2302.13971",
+      "question": "How does LLaMA-13B compare to GPT-3, and LLaMA-65B to Chinchilla/PaLM?",
+      "answer_reference": "LLaMA-13B outperforms GPT-3 (175B) on most benchmarks; LLaMA-65B is competitive with Chinchilla-70B and PaLM-540B.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "LLaMA-13B outperforms GPT-3\n(175B) on most benchmarks, and LLaMA-\n65B is competitive with the best models,\nChinchilla-70B and PaLM-540B.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q04",
+      "doc_id": "arxiv:2302.13971",
+      "question": "What do the authors observe about a 7B model trained beyond the Chinchilla-recommended token budget?",
+      "answer_reference": "Performance of a 7B model continues to improve even after 1T tokens.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "we ﬁnd\nthat the performance of a 7B model continues to\nimprove even after 1T tokens.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0003"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q05",
+      "doc_id": "arxiv:2302.13971",
+      "question": "By what factor is LLaMA-13B smaller than GPT-3 while still outperforming it on most benchmarks?",
+      "answer_reference": "Despite being 10× smaller.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "LLaMA-13B outperforms GPT-3 on most bench-\nmarks, despite being 10× smaller.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0116"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0116"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q06",
+      "doc_id": "arxiv:2302.13971",
+      "question": "Why do the authors say using only publicly available data matters for open-sourcing?",
+      "answer_reference": "Unlike Chinchilla, PaLM, or GPT-3, they only use publicly available data, making the work compatible with open-sourcing.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "Unlike Chinchilla, PaLM, or GPT-3, we only\nuse publicly available data, making our work com-\npatible with open-sourcing",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0117"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0117"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q07",
+      "doc_id": "arxiv:2302.13971",
+      "question": "What share of the mixture is CommonCrawl, and how is it preprocessed?",
+      "answer_reference": "67%; five dumps from 2017–2020 via the CCNet pipeline.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1 Pre-training Data",
+          "quote": "CommonCrawl [67%]. We preprocess\nﬁve CommonCrawl dumps, ranging from 2017\nto 2020, with the CCNet pipeline (Wenzek et al.,\n2020).",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0007"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0007"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q08",
+      "doc_id": "arxiv:2302.13971",
+      "question": "Why was the C4 dataset included in the pre-training mixture?",
+      "answer_reference": "Exploratory experiments showed diverse pre-processed CommonCrawl datasets improve performance.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1 Pre-training Data",
+          "quote": "C4 [15%]. During exploratory experiments, we\nobserved that using diverse pre-processed Com-\nmonCrawl datasets improves performance.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0118"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0118"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q09",
+      "doc_id": "arxiv:2302.13971",
+      "question": "Which normalization function from Zhang and Sennrich (2019) do the authors use?",
+      "answer_reference": "RMSNorm.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Architecture",
+          "quote": "RMSNorm normalizing func-\ntion, introduced by Zhang and Sennrich (2019).",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0119"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0119"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q10",
+      "doc_id": "arxiv:2302.13971",
+      "question": "What activation function replaces ReLU in LLaMA, and who introduced it?",
+      "answer_reference": "SwiGLU, introduced by Shazeer (2020).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Architecture",
+          "quote": "SwiGLU activation function [PaLM]. We re-\nplace the ReLU non-linearity by the SwiGLU ac-\ntivation function, introduced by Shazeer (2020) to\nimprove the performance.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0120"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0120"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q11",
+      "doc_id": "arxiv:2302.13971",
+      "question": "Which positional embedding scheme is used at each layer?",
+      "answer_reference": "Rotary positional embeddings (RoPE) from Su et al. (2021).",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.2 Architecture",
+          "quote": "rotary positional embeddings (RoPE), introduced\nby Su et al. (2021), at each layer of the network.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0121"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0121"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q12",
+      "doc_id": "arxiv:2302.13971",
+      "question": "Which optimizer and β hyperparameters are used for training?",
+      "answer_reference": "AdamW with β1=0.9 and β2=0.95.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.3 Optimizer",
+          "quote": "Our models are trained using the AdamW opti-\nmizer (Loshchilov and Hutter, 2017), with the fol-\nlowing hyper-parameters: β1 = 0.9,β2 = 0.95.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0015"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q13",
+      "doc_id": "arxiv:2302.13971",
+      "question": "How does the cosine learning rate schedule set the final learning rate?",
+      "answer_reference": "Final learning rate equals 10% of the maximal learning rate.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "2.3 Optimizer",
+          "quote": "We use a cosine learning rate schedule, such that\nthe ﬁnal learning rate is equal to 10% of the maxi-\nmal learning rate.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0015"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0015"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q14",
+      "doc_id": "arxiv:2302.13971",
+      "question": "What is Stack Exchange’s share of the mixture, and what kind of content does it provide?",
+      "answer_reference": "2%; high-quality Q&A across diverse domains from computer science to chemistry.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "2.1 Pre-training Data",
+          "quote": "Stack Exchange [2%]. We include a dump of\nStack Exchange, a website of high quality ques-\ntions and answers that covers a diverse set of do-\nmains, ranging from computer science to chemistry.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0122"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0122"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "llama_q15",
+      "doc_id": "arxiv:2302.13971",
+      "question": "How do the authors combine public-data exclusivity with architecture choices like RoPE when describing LLaMA’s design?",
+      "answer_reference": "They train only on public data for open-sourcing compatibility, and adopt RoPE at each layer as an architecture improvement over absolute embeddings.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "Unlike Chinchilla, PaLM, or GPT-3, we only\nuse publicly available data, making our work com-\npatible with open-sourcing",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0117"
+          ]
+        },
+        {
+          "page": 3,
+          "section": "2.2 Architecture",
+          "quote": "rotary positional embeddings (RoPE), introduced\nby Su et al. (2021), at each layer of the network.",
+          "chunk_ids": [
+            "arxiv:2302.13971::c0121"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "arxiv:2302.13971::c0117",
+        "arxiv:2302.13971::c0121"
+      ],
+      "human_approved": true,
+      "approved_by": "pdf-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": "Multi-hop: public-data open-sourcing claim + RoPE architecture."
+    }
+  ]
+}
