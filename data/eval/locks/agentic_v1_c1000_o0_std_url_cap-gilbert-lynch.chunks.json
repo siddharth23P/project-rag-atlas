@@ -1,0 +1,1005 @@
+[
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0000",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 0,
+    "text": "[Section: Preamble]\nPerspectives on the CAP Theorem\nSeth Gilbert\nNational University of Singapore\nNancy A. Lynch\nMassachusetts Institute of Technology",
+    "section_path": "Preamble",
+    "token_estimate": 34,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0001",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 1,
+    "text": "[Section: Abstract]\nAlmost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between\nconsistency, availability, and partition tolerance. This trade-off, which has become known as the CAP Theorem, has\nbeen widely discussed ever since. In this paper, we review the CAP Theorem and situate it within the broader context\nof distributed computing theory. We then discuss the practical implications of the CAP Theorem, and explore some\ngeneral techniques for coping with the inherent trade-offs that it implies.",
+    "section_path": "Abstract",
+    "token_estimate": 113,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0002",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 2,
+    "text": "[Section: 1 Introduction]\nAlmost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between\nconsistency, availability, and partition tolerance. This trade-off, which has become known as the CAP Theorem, has\nbeen widely discussed ever since.\nTheoretical context. Our ﬁrst goal in this paper is to situate the CAP Theorem in the broader context of distributed\ncomputing theory. Some of the interest in the CAP Theorem, perhaps, derives from the fact that it illustrates a more\ngeneral trade-off that appears everywhere (e.g., [4,7,15,17,23]) in the study of distributed computing: the impossibility\nof guaranteeing both safety and liveness in an unreliable distributed system:\nSafety: Informally, an algorithm is safe if nothing bad ever happens. A quiet, uneventful room is perfectly safe.\nConsistency (as deﬁned in the CAP Theorem) is a classic safety property: every response sent to a client is correct.",
+    "section_path": "1 Introduction",
+    "token_estimate": 216,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0003",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 3,
+    "text": "[Section: 1 Introduction]\nLiveness: By contrast, an algorithm is live if eventually something good happens. In a busy pub, there may be some\ngood things happening, and there may be some bad things happening—but overall, it is quite lively. Availability is a\nclassic liveness property: eventually, every request receives a response.\nUnreliable: There are many different ways in which a system can be unreliable. There may be partitions, as is dis-\ncussed in the CAP Theorem. Alternatively, there may be crash failures, message loss, malicious attacks (or Byzantine\nfailures), etc.\nThe CAP Theorem, in this light, is simply one example of the fundamental fact that you cannot achieve both safety\nand liveness in an unreliable distributed system.\nPractical implications. Our second goal in this paper is to discuss some of the practical implications of the CAP\nTheorem. Since it is impossible to achieve both consistency and availability in an unreliable system, it is necessary",
+    "section_path": "1 Introduction",
+    "token_estimate": 203,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0004",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 4,
+    "text": "[Section: 1 Introduction]\nin practice to sacriﬁce one of these two desired properties. On the one hand, there are systems that guarantee strong\nconsistency and provide best effort availability. On the other hand, there are systems that guarantee availability,\nand provide best effort consistency. Perhaps surprisingly, there is a third option: some systems may sacriﬁce both\nconsistency and availability! In doing so they may achieve a trade-off better suited for the application at hand.\nRoadmap. We begin in Section 2 by reviewing the CAP Theorem, as it was formalized in [16]. We then examine in\nSection 3 how the CAP Theorem ﬁts into the general framework of a trade-off between safety and liveness. Finally,\nin Section 4, we discuss the implications of this trade-off, and various strategies for coping with it. We conclude in\nSection 5 with a short discussion of some new directions to consider in the context of the CAP Theorem.\n1",
+    "section_path": "1 Introduction",
+    "token_estimate": 207,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0005",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 5,
+    "text": "[Section: 2 The CAP Theorem]\nWe begin, in this section, by reviewing Brewer’s original conjecture (or, more speciﬁcally, one interpretation of the\noriginal conjecture). We discuss how the conjecture can be proved, closely following the presentation in [16].\nBrewer ﬁrst presented the CAP Theorem in the context of a web service. A web service is implemented by a\nset of servers, perhaps distributed over a set of geographically distant data centers. Clients make requests of the\nservice. When a server receives a request from the service, it sends a response. Notice that such a generic notion of a\nweb service can capture a wide variety of applications, such as search engines, e-commerce, on-line music services,\nor cloud-based data storage. For the purpose of this discussion, we will imagine the service to consist of servers\np1,p2,...,pn, along with an arbitrary set of clients.\nThe CAP Theorem was introduced as a trade-off between consistency, availability, and partition tolerance. We\nnow discuss each of these terms.",
+    "section_path": "2 The CAP Theorem",
+    "token_estimate": 227,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0006",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 6,
+    "text": "[Section: 2 The CAP Theorem]\nConsistency. Consistency, informally, simply means that each server returns the right response to each request, i.e.,\na response that is correct according to the desired service speciﬁcation. (There may, of course, be multiple possible\ncorrect responses.) The meaning of consistency depends on the service.\nTrivial services: Some services are trivial in the sense that they do not require any coordination among the servers.\nFor example, if the service is supposed to return the value of the constant π to 100 decimal places, then a correct\nresponse is exactly that. Since no coordination among the servers is required, trivial services do not fall within the\nscope of the CAP Theorem.\nWeakly consistent services: In response to the inherent trade-offs implied by the CAP Theorem, there has been\nmuch work attempting to develop weaker consistency requirements that still provide useful services and yet avoid",
+    "section_path": "2 The CAP Theorem",
+    "token_estimate": 190,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0007",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 7,
+    "text": "[Section: 2 The CAP Theorem]\nsacriﬁcing availability. A distributed web cache is an example of one such system. We will discuss such systems later\nin Section 4.2.\nSimple services: For the purposes of discussing the CAP Theorem, we focus on simple services that have straightfor-\nward correctness requirements: the semantics of the service are speciﬁed by a sequential speciﬁcation, and operations\nare atomic. A sequential speciﬁcation deﬁnes a service in terms of its execution on a single, centralized server: the\ncentralized server maintains some state, and each request is processed in order, updating the state and generating a\nresponse. A web service is atomic if, for every operation, there is a single instant in between the request and the\nresponse at which the operation appears to occur. (Alternatively, this is equivalent to saying that, from the perspective\nof the clients, it is as if all the operations were executed by a single centralized server.) While there are several weaker",
+    "section_path": "2 The CAP Theorem",
+    "token_estimate": 218,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0008",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 8,
+    "text": "[Section: 2 The CAP Theorem]\nconsistency conditions used in practice (e.g., sequential consistency, causal consistency, etc.), we focus on atomicity\ndue to its simplicity.\nComplicated services: Many real services have more complicated semantics. Some services cannot be speciﬁed by\nsequential speciﬁcations. Others simply require more complicated coordination, transactional semantics, etc. The\nsame CAP trade-offs typically apply, but for simplicity we do not focus on these cases.\nFor the purpose of this section, we focus on a service that implements a read/write atomic shared memory: the service\nprovides its clients with a single (emulated) register, and each client can read or write from that register.\nAvailability. The second requirement of the CAP Theorem is that the service guarantee availability. Availability\nsimply means that each request eventually receive a response. Obviously, a fast response is better than a slow response,",
+    "section_path": "2 The CAP Theorem",
+    "token_estimate": 193,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0009",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 9,
+    "text": "[Section: 2 The CAP Theorem]\nbut for the purpose of CAP, it turns out that even requiring an eventual response is sufﬁcient to create problems. (In\nmost real systems, of course, a response that is sufﬁciently late is just as bad as a response that never occurs.)\nPartition-tolerance. The third requirement of the CAP theorem is that the service be partition tolerant. Unlike\nthe other two requirements, this property can be seen as a statement regarding the underlying system: communication\namong the servers is not reliable, and the servers may be partitioned into multiple groups that cannot communicate with\neach other. For our purposes, we simply treat communication as faulty: messages may be delayed and, sometimes, lost\nforever. (Again, it is worth pointing out that a message that is delayed for sufﬁciently long may as well be considered\nlost, at least in the context of practical systems.)\n2",
+    "section_path": "2 The CAP Theorem",
+    "token_estimate": 195,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0010",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 10,
+    "text": "[Section: 2 The CAP Theorem]\nThe CAP Theorem. Thus, for the purpose of this section, the CAP Theorem can be stated as follows: In a network\nsubject to communication failures, it is impossible for any web service to implement an atomic read/write shared\nmemory that guarantees a response to every request.\nProof sketch. Having stated the CAP Theorem, it is relatively straightforward to prove it correct. (See [16] for more\ndetails.) Consider an execution in which the servers are partitioned into two disjoint sets: {p1} and {p2,...,pn}.\nSome client sends a read request to server p2. Since p1 is in a different component of the partition from p2, every\nmessage from p1 to p2 is lost. Thus, it is impossible for p2 to distinguish the following two cases:\n• There has been a previous write of value v1 requested of p1, and p1 has sent an ok response.\n• There has been a previous write of value v2 requested of p1, and p1 has sent an ok response.",
+    "section_path": "2 The CAP Theorem",
+    "token_estimate": 226,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0011",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 11,
+    "text": "[Section: 2 The CAP Theorem]\nNo matter how long p2 waits, it cannot distinguish these two cases, and hence it cannot determine whether to return\nresponse v1 or response v2. It has the choice to either eventually return a response (and risk returning the wrong\nresponse) or to never return a response.\nIn fact, if communication is asynchronous (i.e., processes have no a priori bound on how long it takes for a message\nto be delivered), it is possible for the same situation to occur even in executions in which there are no messages lost,\ni.e., no actual partition! Notably, in the scenario describe above, server p2 eventually must return a response, even\nif the system is partitioned; if the message delay from p1 to p2 is sufﬁciently large that p2 believes the system to\nbe partitioned, then it may return an incorrect response, despite the lack of partitions. Thus it is even impossible to\nguarantee consistency when there are no partitions, and return a bad (inconsistent) answer only when partitions occur.",
+    "section_path": "2 The CAP Theorem",
+    "token_estimate": 227,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0012",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 12,
+    "text": "[Section: 3 Theoretical Context]\nThe trade-off between consistency and availability in a partition-prone system is a particular example of the more\ngeneral trade-off between safety and liveness in an unreliable system. This impossibility has played a key role in the\nstudy of distributed computing, and perhaps provides some insight into both the CAP Theorem and the manner in\nwhich algorithm designers and software engineers have circumvented it.\n3.1 Consistent, Availability, and Partition-Tolerance\nWe ﬁrst review what it means for a property to be a “safety property” or a “liveness property,” indicating their connec-\ntion to the CAP Theorem.\nA safety property is one that states nothing bad ever happens. That is, it requires that at every point in every\nexecution, the property holds. Consistency requirements are almost always safety properties. For example, when we\nsay that an algorithm guarantees atomic consistency, we are claiming that in every execution, every response is correct",
+    "section_path": "3 Theoretical Context",
+    "token_estimate": 202,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0013",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 13,
+    "text": "[Section: 3 Theoretical Context]\n(with respect to the other “prior” operations).\nA liveness property is one that states that eventually something good happens. A liveness property says nothing\nabout the state at any instant in time; it requires only that if an execution continues for long enough, then something\ndesirable happens. Availability is a classic liveness property: it states that eventually, every request receives a response.\nThus, from this perspective, the CAP Theorem states that it is impossible for any protocol implementing an atomic\nread/write register to guarantee both safety and liveness in a system prone to partitions.",
+    "section_path": "3 Theoretical Context",
+    "token_estimate": 126,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0014",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 14,
+    "text": "[Section: 3.2 Agreement is Impossible]\nUnderstanding the relationship between safety and liveness properties has been a long-standing question in distributed\ncomputing. It achieved widespread prominence when, in 1985, Fischer, Lynch, and Paterson [15] showed that fault-\ntolerant agreement is impossible in an asynchronous system.\nThey focused on the problem of consensus, in which each process pi begins with an initial value vi, and the\nprocesses all have to agree on one of those values. There are three requirements: (i) agreement: every process must\noutput the same value; (ii) validity: every value output must have been provided as the input for some process; and\n3",
+    "section_path": "3.2 Agreement is Impossible",
+    "token_estimate": 144,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0015",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 15,
+    "text": "[Section: 3.2 Agreement is Impossible]\n(iii) termination: eventually, every process must output a value. It should be immediately clear that agreement and\nvalidity are safety properties, while termination is a liveness property, and hence the impossibility of consensus is an\nimportant example of the inherent trade-off between safety and liveness.\nThe problem of consensus has attracted signiﬁcant interest, as it is at the heart of the replicated state machine\napproach [8,19–21], one of the most common techniques for building reliable distributed systems. In order to improve\navailability, a service may be replicated at a set of servers. In order to maintain consistency, the servers agree on every\nupdate to the service—and notably, on the order of the updates1.\nThe safety requirements of consensus are strictly harder than those we have considered with respect to the CAP\nTheorem: achieving agreement is (provably) harder than simply implementing an atomic read/write register. This",
+    "section_path": "3.2 Agreement is Impossible",
+    "token_estimate": 202,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0016",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 16,
+    "text": "[Section: 3.2 Agreement is Impossible]\nmeans that the CAP Theorem also implies that you cannot achieve consensus in a system subject to partitions.\nIn [15], Fischer et al. considered a system with no partitions2. Instead, the focus on an even more benign failure\nmodel: crash failures. Speciﬁcally, they assume that one (unknown) process in the system may fail by crashing, i.e.,\nit may cease operation. No partitions are possible, and almost all of the processes in the system can continue to\ncommunicate reliably.\nThe surprising conclusion of [15] is that in such a system, consensus is impossible. In fact, for every purported\nconsensus protocol that guarantees agreement and validity, there is some execution in which there are no failures\nwhere the algorithm never terminates! In the case of consensus, safety and liveness are impossible if the system is\neven potentially slightly faulty.",
+    "section_path": "3.2 Agreement is Impossible",
+    "token_estimate": 189,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0017",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 17,
+    "text": "[Section: 3.3 Coping with the Safety/Liveness Trade-off for Consensus]\nAlmost immediately after the publication of [15], researchers in distributed computing began examining this inherent\ntrade-off between safety and liveness in more depth. While the results discussed in this section focus on the problem\nof consensus, they provide context for the analogous questions raised by the CAP Theorem.\nGiven that safety and liveness are impossible in systems that are sufﬁciently unreliable, the ﬁrst natural question\nwas under what conditions it is possible to achieve both. Much research has focused on the issue of network synchrony:\nwhat level of synchrony is necessary to avoid the inherent trade-off? How many failures can be tolerated? In the\nlanguage of the CAP Theorem: what level of network reliability is needed to achieve both consistency and availability?\nIn Section 3.3.1, we brieﬂy review the connection between network synchrony and the (im)possibility of achieving\nconsensus.",
+    "section_path": "3.3 Coping with the Safety/Liveness Trade-off for Consensus",
+    "token_estimate": 208,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0018",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 18,
+    "text": "[Section: 3.3 Coping with the Safety/Liveness Trade-off for Consensus]\nA second natural question focuses on the question of consistency: given that the network is unreliable, what is the\nmaximum level of consistency that can be achieved? In Section 3.3.2 we brieﬂy review one answer to this question.",
+    "section_path": "3.3 Coping with the Safety/Liveness Trade-off for Consensus",
+    "token_estimate": 73,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0019",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 19,
+    "text": "[Section: 3.3.1 Synchrony]\nIn an attempt to answer the question of how much reliability is needed to solve consensus (i.e., to satisfy both the\nsafety and liveness properties), researchers have focused on the issue of network synchrony.\nA network is synchronous if it satisﬁes the following properties: (i) every process has a clock, and all the clocks are\nsynchronized; (ii) every message is delivered within a ﬁxed and known amount of time; and (iii) every process takes\nsteps at a ﬁxed and known rate. We can think of such systems as progressing in rounds, where within each round, each\nprocess: sends some messages, receives all the messages that were sent to it in that round, and performs some local\ncomputation.\nTime complexity. If a system is wholly synchronous, consensus can be solved, i.e., the trade-off between safety and\nliveness can be avoided. Notably, consensus requires f + 1 rounds, if up to f servers may crash (see [18, 22]). Since",
+    "section_path": "3.3.1 Synchrony",
+    "token_estimate": 228,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0020",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 20,
+    "text": "[Section: 3.3.1 Synchrony]\nconsensus is impossible in an asynchronous system if there is even one crash failure, this motivates the question: how\nmuch synchrony is needed to solve consensus? And do real systems provide that necessary level of synchrony?\nSoon after [15], Dwork et al. [14] attempted to answer this question, exploring a variety of models of partial\nsynchrony. Most notably, they introduced the idea of eventual synchrony: a system may experience some periods\n1Many distributed applications deployed today actually have more similarity to consensus than they do to atomic registers.\n2Notice that as a result, the CAP Theorem does not imply the results in [15]. Conversely, [15] does not immediately imply the CAP Theorem.\n4",
+    "section_path": "3.3.1 Synchrony",
+    "token_estimate": 162,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0021",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 21,
+    "text": "[Section: 3.3.1 Synchrony]\nof synchrony and some periods of asynchrony, but as long as it eventually stabilizes and maintains synchrony for a\nsufﬁciently long period of time, we can solve consensus.\nHow long a “window of synchrony” is necessary to solve consensus? Dutta and Guerraoui [13] showed that at least\nf + 2 rounds are necessary. Alistarh et al. [3] recently resolved the question, showing that f + 2 rounds of synchrony\nare also sufﬁcient.\nThere is also a connection between the synchrony of a system and the crash-tolerance. In a synchronous system,\nwe can solve consensus for any number of failures. In an asynchronous system, consensus is impossible for even\none failure. In an eventually synchronous system, however, we can solve consensus only if there are < n/2 crash\nfailures, where n is the number of servers. If there are ≥ n/2 crash failures, consensus is again impossible. (In this\ncase, a partitioning argument, much as in the CAP Theorem, leads to the impossibility.) Most practical consensus",
+    "section_path": "3.3.1 Synchrony",
+    "token_estimate": 248,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0022",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 22,
+    "text": "[Section: 3.3.1 Synchrony]\nimplementations today are designed (either explicitly or implicitly) for eventually synchronous systems [6, 8, 20].\nFailure detectors. Another line of research has pursued a different approach to answering the question of how much\nsynchrony is needed to solve consensus. Chandra et al. [7] introduced the idea of a failure detector, an oracle that\nprovides sufﬁcient information for processes to solve consensus in an asynchronous crash-prone system. In many\nways, a failure detector exactly encapsulates the synchrony requirements for consensus. They showed [9] that a\nparticular failure detector Ω is the weakest failure detector for solving consensus. The failure detector Ω essentially\nencapsulates a leader election service, and in fact, most practical consensus protocols today use such a service as an\nimportant component of their system—the leader is often referred to as the “master” or the “primary.”",
+    "section_path": "3.3.1 Synchrony",
+    "token_estimate": 199,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0023",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 23,
+    "text": "[Section: 3.3.1 Synchrony]\nExplicit assumptions. Finally, Aguilera et al. [1, 2] have explored a speciﬁc minimal set of link reliability and\nsynchrony assumptions sufﬁcient for solving consensus. The protocols developed in these papers establish quite\nminimal conditions for solving consensus.",
+    "section_path": "3.3.1 Synchrony",
+    "token_estimate": 72,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0024",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 24,
+    "text": "[Section: 3.3.2 Consistency]\nAnother response to the impossibility of agreement has been an attempt to answer the question: what is the strongest\nform of consistency we can guarantee in a system with f crash failures?\nIn an attempt to answer this question, Chaudhuri [10] introduced the problem of set agreement. Much like in con-\nsensus, each process begins with some value and eventually chooses an output. (That is, the validity and termination\nconditions are identical.) Unlike consensus, however, some disagreement in the output is allowed. Speciﬁcally, for the\nproblem of k-set agreement, there may be up to k-different output values.\nThis weaker consistency guarantee leads to a sequence of problems: 1-set agreement, 2-set agreement, 3-set\nagreement, ..., n-set agreement. Notice that 1-set agreement is identical to consensus, and n-set agreement is trivial\n(i.e., each process simply outputs its own initial value). Thus we know that 1-set agreement is impossible if there is",
+    "section_path": "3.3.2 Consistency",
+    "token_estimate": 219,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0025",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 25,
+    "text": "[Section: 3.3.2 Consistency]\neven one crash failure, and n-set agreement can tolerate an arbitrary number of crash failures.\nIn a seminal sequence of papers (a subset of which were awarded the G¨odel Prize in 2004) Borowski, Gafni,\nHerlihy, Saks, Shavit, and Zaharoglou [4, 17, 23] showed that k-set agreement can be solved if and only if there are\nat most k− 1 crash failures. (At the same time, they revealed a deep connection between distributed computing and\nalgebraic topology). Thus, in a sense, k-set agreement is the “most” agreement you can get in a system with k− 1\nfailures, if you want to ensure availability.\nChaudhuri et al. [11] further developed the techniques of [17], relating the degree of consistency to the running\ntime of k-set agreement: in a synchronous system with t failures, at least ⌊t/k⌋+1 rounds are necessary and sufﬁcient.\nFrom a theoretical perspective, these results for k-set agreement relate the strength of the consistency requirement\nto the availability of the system.",
+    "section_path": "3.3.2 Consistency",
+    "token_estimate": 254,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0026",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 26,
+    "text": "[Section: 4 Practical Implications]\nDespite the negative implications of the CAP Theorem, practitioners building distributed services must still do the\nimpossible. And in fact, they have continued to successfully build and deploy systems, addressing and overcoming the\nchallenges posed by the CAP Theorem in various ways.\n5",
+    "section_path": "4 Practical Implications",
+    "token_estimate": 63,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0027",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 27,
+    "text": "[Section: 4 Practical Implications]\nWhen dealing with unreliable networks, there are seemingly only two reasonable approaches: sacriﬁce availability\nor sacriﬁce consistency. This is the implication of the CAP Theorem: we cannot achieve consistency and availability\nin a partition-prone network. However, there is also another interesting approach that shows up frequently in practice:\na larger system is segmented into different subsystems, each of which may choose a different trade-off. Moreover,\nthis segmentation may take place along several different dimensions. From the perspective of the entire system, it\nmay seem as if the software architects have sacriﬁced both consistency and availability! Yet the resulting design often\nyields a system that both responds well to most user requests, even under bad network conditions, and also provides\nhigh levels of consistency where consistency is required.\nIn this section, we will give some examples of designs that weaken availability (Section 4.1) and consistency",
+    "section_path": "4 Practical Implications",
+    "token_estimate": 198,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0028",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 28,
+    "text": "[Section: 4 Practical Implications]\n(Section 4.2), and then discuss several approaches that guarantee neither consistency nor availability (Sections 4.3\nand 4.4).",
+    "section_path": "4 Practical Implications",
+    "token_estimate": 40,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0029",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 29,
+    "text": "[Section: 4.1 Best Effort Availability]\nPerhaps the most common approach to dealing with unreliable networks is to design a service that guarantees consis-\ntency, i.e., correct operation, regardless of the network behavior. The service is then optimized to provide best effort\navailability, i.e., to be as responsive as is possible given the current network conditions.\nThis design makes sense when operating in a network in which communication is typically reliable and timely, and\nit is only on rare occasions that partitions or other network anomalies occur. When all the servers running a service\nare located in the same data center, this approach is a good one.\nA recent popular example of this approach is the Chubby Lock Service [5, 8], which was built by Google and is\nused extensively in the Google infrastructure (e.g., it supports the Google File System, BigTable, etc.). The Chubby\nService, essentially, provides a simple ﬁle system optimized for small ﬁles. It is used, primarily, to share metadata and",
+    "section_path": "4.1 Best Effort Availability",
+    "token_estimate": 213,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0030",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 30,
+    "text": "[Section: 4.1 Best Effort Availability]\nto provide a centralized point to manage coarse-grained locks in a distrusted manner. (Google has reported that one of\nits primary uses, today, is as a naming service that replaces DNS.)\nChubby provides strong consistency: at its heart is a distributed database, based on a primary-backup design.\nConsistency among the servers is ensured by using a replicated state machine protocol (speciﬁcally, Paxos [20]) to\nmaintain synchronized logs. Chubby continues to operate as long as no more than half the servers fail, and it is\nguaranteed to make progress whenever the network is reliable. If the Chubby servers were to be partitioned, the\nservice would become unavailable.\nOn the other hand, Chubby is optimized for the case where there is a stable primary and there are no partitions.\nIn this case, it delivers a very high degree of availability. Signiﬁcant design and engineering efforts have gone into",
+    "section_path": "4.1 Best Effort Availability",
+    "token_estimate": 207,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0031",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 31,
+    "text": "[Section: 4.1 Best Effort Availability]\nensuring that under such circumstances, Chubby can respond to requests very quickly. (For example, “read-only”\nrequests are prioritized, and the replicated state machine protocol is modiﬁed so that such requests do not need to\nincur any additional network trafﬁc.)\nThis design works well for Chubby, as each Chubby “cell” is deployed in a single data center3. Communication\nwithin a Chubby cell is typically fast and reliable, and the failure of a primary is not too frequent. (Users of the Chubby\nservice are still encouraged to expect, and not treat as an error, occasional delays due to changes in the primary.) Thus\nChubby provides guaranteed consistency, and a very high level of availability in the common case.",
+    "section_path": "4.1 Best Effort Availability",
+    "token_estimate": 170,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0032",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 32,
+    "text": "[Section: 4.2 Best Effort Consistency]\nFor some applications, sacriﬁcing availability is not an option: users require that it be responsive in all situations.\nMoreover, when the application is deployed over a wide area (rather than within a data center), the level of availability\nthat can be achieved by a strongly consistent service may degrade rapidly. In such situations, designers sacriﬁce\nconsistency: a response (and preferably a fast response) is guaranteed at all times. As a result, the response may not\nalways be correct. Consistency is provided only in a best effort sense.\nThe classic example of this is web caching, as pioneered by Akamai (and others). Web content (e.g., images and\nvideo) is cached on servers that are placed in data centers throughout the world. Whenever a user requests a given\n3There is, in fact, a global Chubby cell with servers deployed around the world. It would be interesting to know more about the availability and\nperformance of this cell.\n6",
+    "section_path": "4.2 Best Effort Consistency",
+    "token_estimate": 216,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0033",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 33,
+    "text": "[Section: 4.2 Best Effort Consistency]\nweb page, the content can be delivered from a nearby web cache. Such a system guarantees a very high level of\navailability: the proximity of the cache servers to the end users ensure both that the responses are rapid, and also that\nnetwork connectivity issues rarely prevent a response.\nOn the other hand, the consistency guarantees are (potentially) quite minimal. When a web page is updated, it may\ntake some time for the new content to propagate to all the cache servers. There is no guarantee that all users accessing\na web page at any given time receive the exact same content. The caching service does its best to provide up-to-date\ncontent.\nFor Akamai (and other content delivery networks), this trade-off makes sense. Users viewing content on the web\ndo not necessarily require strong consistency (i.e., two different users in different locations may view two slightly\ndifferent versions of a web page). If the content viewed by a user is slightly out-of-date, there is usually little harm.",
+    "section_path": "4.2 Best Effort Consistency",
+    "token_estimate": 217,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0034",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 34,
+    "text": "[Section: 4.2 Best Effort Consistency]\nOn the other hand, users loading a web page have little patience: a fast response is critical. (The problem of fast\nresponse time is even more problematic on mobile wireless devices.) In addition, users are geographically located\naround the world. (This can be contrasted with Chubby, which is primarily used within a single data center.) The\ngeographic dispersal implies that to achieve sufﬁcient availability (and performance), consistency must be sacriﬁced.",
+    "section_path": "4.2 Best Effort Consistency",
+    "token_estimate": 111,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0035",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 35,
+    "text": "[Section: 4.3 Trading Consistency for Availability]\nThere has also been some effort to more precisely tune the trade-off between consistency and availability. For example,\nit may be acceptable for some content to be one hour out of date, but not one day out of date. As long as the network\nconnectivity has been good recently (i.e., in the last hour), we should be able to provide this level of consistency with\ngood availability. On the other hand, if there are long-lasting partitions (e.g., more than one day), than it will be\nimpossible to remain available. By setting the threshold for how out of date the data can be, the system designer can\nprecisely specify the CAP trade-off.\nThis idea was explored in some detail by Yu and Vahdat [24, 25]. They developed a theory of “continuous con-\nsistency” and implemented the TACT toolkit, which enables replicated applications to specify exactly the desired\nconsistency (in terms of conits, a unit of continuous consistency).",
+    "section_path": "4.3 Trading Consistency for Availability",
+    "token_estimate": 215,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0036",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 36,
+    "text": "[Section: 4.3 Trading Consistency for Availability]\nAn interesting component of the TACT toolkit is that the desired level of consistency can be updated dynamically,\nas the application executes. An airline reservation system is one example (discussed in [24]) of why this might be\nuseful. When most of the seats on the airplane are available, it is usually safe for the reservation system to rely\non somewhat out-of-date data—even if a few additional seats have been reserved, the new reservation can likely be\naccommodated. As the plane is ﬁlled, however, the reservation system requires increasingly accurate data to ensure\nthat the plane is not overbooked. Using TACT, the reservation system could request increasing levels of consistency\nas the number of available seats diminishes.\nNotice that such a system provides neither strong consistency nor guaranteed availability: data can be out of date\n(i.e,. inconsistent), and yet if there is a signiﬁcant network partition, the service may still be unavailable. Even so, this",
+    "section_path": "4.3 Trading Consistency for Availability",
+    "token_estimate": 213,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0037",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 37,
+    "text": "[Section: 4.3 Trading Consistency for Availability]\ntype of trade-off often makes sense as it may signiﬁcantly increase the level of network disruption that the service can\ntolerate before it must compromise consistency or availability.",
+    "section_path": "4.3 Trading Consistency for Availability",
+    "token_estimate": 50,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0038",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 38,
+    "text": "[Section: 4.4 Segmenting Consistency and Availability]\nMany systems do not have a single uniform requirement. Some aspects of the system require strong consistency, and\nsome require high availability. A quite natural approach to the limitations of the CAP Theorem is to redesign the\nsystem, segmenting it into components that provide different types of guarantees. In doing so, we again may end up\nwith a service that, as a whole, guarantees neither consistency nor availability. Yet in the end, each part of the service\nprovides exactly what is needed.\nIn this section, we discuss some of the dimensions along which a system might be partitioned. It is not always\nclear the precise guarantees that such segmentation provides, as it tends to be speciﬁc to the given application and the\nparticular partitioning. It remains an open question to better understand these types of partitioning schemes.\nData partitioning. Different types of data may require different levels of consistency and availability. For ex-",
+    "section_path": "4.4 Segmenting Consistency and Availability",
+    "token_estimate": 204,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0039",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 39,
+    "text": "[Section: 4.4 Segmenting Consistency and Availability]\nample, an on-line shopping cart may be highly available, responding rapidly to user requests; yet it may be occa-\n7",
+    "section_path": "4.4 Segmenting Consistency and Availability",
+    "token_estimate": 40,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0040",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 40,
+    "text": "[Section: 4.4 Segmenting Consistency and Availability]\nsionally inconsistent, losing a recent update in anomalous circumstances. The on-line product information for an\ne-commerce site may be somewhat inconsistent: users will tolerate somewhat out-of-date inventory information. The\ncheck-out/billing/shipping records, however, have to be strongly consistent: a user will be very unhappy if a ﬁnalized\norder does not reﬂect her intended purchase. When designing a system, different data may require different trade-offs.\nOperation partitioning. A second line along which an application can be partitioned is the operational dimension.\nDifferent operations may require different levels of consistency and availability. As a simple example, consider a\nsystem that guarantees high availability for read-only operations, while operations that modify the database may not\nrespond during network partitions4. Moreover, different types of updates might provide different levels of consistency:",
+    "section_path": "4.4 Segmenting Consistency and Availability",
+    "token_estimate": 187,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0041",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 41,
+    "text": "[Section: 4.4 Segmenting Consistency and Availability]\na “purchase” operation should guarantee consistency, while a “query” operation might return out of date data. The\nPNUTS system [12], implemented by Yahoo, provides exactly this style of guarantee with differing trade-offs for\ndifferent types of read and write operations. In order to achieve a good user experience, different operations may\nrequire different trade-offs.\nFunctional partitioning. Many services can be divided into different subservices which have different requirements.\nFor example, an application might use a service such as Chubby (discussed in Section 4.1) for coarse-grained locks\nand distributed coordination (i.e., strong consistency). It might at the same time use a service such as DNS to handle\nnaming: DNS is a classic example of caching, providing relatively weak consistency but high availability. The same\nservice might use yet a third subservice, with a different consistency/availability trade-off for content distribution.",
+    "section_path": "4.4 Segmenting Consistency and Availability",
+    "token_estimate": 202,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0042",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 42,
+    "text": "[Section: 4.4 Segmenting Consistency and Availability]\nUser partitioning. Network partitions, and poor network performance in general, typically correlate with real geo-\ngraphic distance: users that are far away are more likely to see poor performance. Thus a service like Craigslist might\nelect to divide its servers among two different data centers—one on the east coast of the US and one on the west coast\nof the US. Craigslist users from cities in California rely on the west coast data center, and hence get high availability.\nMoreover, since the California data is stored and maintained within a single west coast data center, consistency among\nthe west coast servers can be readily achieved. The same holds true for east coast users that rely on the east coast data\ncenter. (On the other hand, users from New York inquiring about Craigslist ads in San Francisco may see less good\nperformance, under this design.) Similarly, one could imagine that a social networking site might try to partition its",
+    "section_path": "4.4 Segmenting Consistency and Availability",
+    "token_estimate": 198,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0043",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 43,
+    "text": "[Section: 4.4 Segmenting Consistency and Availability]\nusers, ensuring high availability among groups of friends. (Again, the geographic correlation of friendships makes this\nmore feasible.)\nHierarchical partitioning. Some applications are organized hierarchically, partitioning along these different dimen-\nsions multiple times. At the top level, an application encompasses the entire world or the entire database; subsequent\nlevels of the hierarchy partition the world into geographically smaller pieces, or the database into smaller parts. At each\nlevel of the hierarchy, the system may provide a different level of performance: better availability toward the leaves,\nor less consistency toward the root. For example, as you descend a geographically-organized hierarchy, the limitations\nof the CAP Theorem becomes less and less onerous as the relevant servers become better and better connected.",
+    "section_path": "4.4 Segmenting Consistency and Availability",
+    "token_estimate": 171,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0044",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 44,
+    "text": "[Section: 5 The CAP Theorem in Future Systems]\nAs we have discussed in this paper, the CAP Theorem is one example of a fundamental trade-off between safety\nand liveness in fault-prone systems. Examining this inherent trade-off yields some insights into how systems can\nbe designed to meet an application’s needs, despite unreliable networks: software architects have explored strongly\nconsistent solutions, with best-effort availability; they have explored weakly consistent solutions with high availability;\nand they have explored systems that mix both weaker availability and weaker consistency in varying ways.\nAt the same time, the networked world has changed signiﬁcantly in the last ten years, creating new challenges for\nsystem designers, and new areas in which these same inherent trade-offs can be explored. We need new theoretical\ninsights to address these challenges, and new techniques for coping with the problem in real-world systems.",
+    "section_path": "5 The CAP Theorem in Future Systems",
+    "token_estimate": 185,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0045",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 45,
+    "text": "[Section: 5 The CAP Theorem in Future Systems]\n4Note that if every read operation returns a response, and every write operation is consistent, then in the presence of a crashed server, such a\nsystem would necessarily become unresponsive for all write operations.\n8",
+    "section_path": "5 The CAP Theorem in Future Systems",
+    "token_estimate": 55,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0046",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 46,
+    "text": "[Section: 5 The CAP Theorem in Future Systems]\nScalability: Increasingly, we require that our systems be scalable, designed not just for today’s customers but also for\ngrowth tomorrow. Intuitively, we think of a system as scalable if it can grow efﬁciently, using new resources efﬁciently\nto handle more load. There appear to be inherent trade-offs between scalability and consistency. For example, in order\nto efﬁciently use new resources, there must be coordination among those resources; the consistency required for this\ncoordination appears subject to the CAP Theorem trade-offs. Studying this question may help to explain why even\nwithin a data center, where there are rarely partitions, it seems difﬁcult to efﬁciently scale strongly consistent protocols\n(like Paxos [20]).\nTolerating attacks: The CAP Theorem focuses on network partitions: sometimes, some servers cannot communi-\ncate reliably. Increasingly, however, we are seeing more severe attacks on networks. For example, denial-of-service",
+    "section_path": "5 The CAP Theorem in Future Systems",
+    "token_estimate": 222,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0047",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 47,
+    "text": "[Section: 5 The CAP Theorem in Future Systems]\nattacks are becoming a near continuous threat to everyday network operations. A denial-of-service attack, however,\ncannot simply be modeled as a network partition. Similarly, we are seeing problems with malicious users hacking\nservers and otherwise disrupting major internet services. Tolerating these more problematic forms of disruption re-\nquires a somewhat different understanding of the fundamental consistency/availability trade-offs.\nMobile wireless networks: The CAP Theorem initially focused on wide-area internet services. Today, however, a\nsigniﬁcant (and increasing) percentage of internet trafﬁc is initiated by mobile devices. Many of the same trade-offs\nexplored in the context of the CAP Theorem also hold in mobile networks—and many of the problems are even harder\nto resolve.\nNotably, wireless communication is notoriously unreliable. The key problem that motivated the CAP Theorem",
+    "section_path": "5 The CAP Theorem in Future Systems",
+    "token_estimate": 182,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0048",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 48,
+    "text": "[Section: 5 The CAP Theorem in Future Systems]\nwas the frequency of semi-stable partitions that change every few minutes. In a wireless networks, partitions are less\ncommon. However, unpredictable message loss is very common, and message latencies can vary signiﬁcantly.\nIn addition, the types of applications being deployed in wireless networks may be somewhat different. The CAP\nTheorem was motivated by internet search engines and e-commerce web sites. There is a new generation of wireless\napplications, however, that tend to focus on different priorities: geography and proximity are critical; social inter-\nactions are primary; and privacy has a somewhat more immediate meaning. For example, consider foursquare, an\napplication in which users check-in to locations, and initiate comments and discussion based on where they are.\nBy re-examining the CAP Theorem in the context of wireless networks, we may hope to better understand the\nunique trade-offs that occur in these types of scenarios.",
+    "section_path": "5 The CAP Theorem in Future Systems",
+    "token_estimate": 200,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0049",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 49,
+    "text": "[Section: References]\n[1] Marcos Kawazoe Aguilera, Carole Delporte-Gallet, Hugues Fauconnier, and Sam Toueg. Communication-\nefﬁcient leader election and consensus with limited link synchrony. In The Proceedings of the International\nSymposium on Principles of Distributed Computing (PODC), pages 328–337, 2004.\n[2] Marcos Kawazoe Aguilera, Carole Delporte-Gallet, Hugues Fauconnier, and Sam Toueg. On implementing\nomega in systems with weak reliability and synchrony assumptions. Distributed Computing, 21(4):285–314,\n2008.\n[3] Dan Alistarh, Seth Gilbert, Rachid Guerraoui, and Corentin Travers. How to solve consensus in the smallest\nwindow of synchrony. In The Proceedings of the International Symposium on Distributed Computing (DISC),\npages 32–46, 2008.\n[4] E. Borowsky and E. Gafni. Generalized FLP impossibility result for t-resilient asynchronous computations. In\nThe Proceedings of the Symposium on Theory of Computing (STOC), pages 91–100, 1993.",
+    "section_path": "References",
+    "token_estimate": 257,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0050",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 50,
+    "text": "[Section: References]\n[5] Michael Burrows. The chubby lock service for loosely-coupled distributed systems. In The Proceedings of the\nSymposium on Operating System Design and Implementation (OSDI), pages 335–350, 2006.\n[6] Miguel Castro and Barbara Liskov. Practical byzantine fault tolerance and proactive recovery. ACM Transactions\non Computer Systems, 20(4):398–461, 2002.\n9",
+    "section_path": "References",
+    "token_estimate": 94,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0051",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 51,
+    "text": "[Section: References]\n[7] T. D. Chandra and S. Toueg. Unreliable failure detectors for reliable distributed systems. Journal of the ACM,\n43(2):225–267, 1996.\n[8] Tushar D. Chandra, Robert Griesemer, and Joshua Redstone. Paxos made live: an engineering perspective. In The\nProceedings of the International Symposium on Principles of Distributed Computing (PODC), pages 398–407,\nNew York, NY, USA, 2007.\n[9] Tushar Deepak Chandra, Vassos Hadzilacos, and Sam Toueg. The weakest failure detector for solving consensus.\nJournal of the ACM, 43(4):685–722, 1996.\n[10] S. Chaudhuri. More choices allow more faults: Set consensus problems in totally asynchronous systems. Infor-\nmation & Computation, 105(1):132–158, 1993.\n[11] S. Chaudhuri, M. Herlihy, N. A. Lynch, and M. R. Tuttle. A tight lower bound for k-set agreement. In The\nProceedings of the Symposium on Foundations of Computer Science (FOCS), pages 206–215. IEEE, 1993.",
+    "section_path": "References",
+    "token_estimate": 276,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0052",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 52,
+    "text": "[Section: References]\n[12] Brian F. Cooper, Raghu Ramakrishnan, Utkarsh Srivastava, Adam Silberstein, Philip Bohannon, Hans-Arno\nJacobsen, Nick Puz, Daniel Weaver, and Ramana Yerneni. Pnuts: Yahoo!’s hosted data serving platform. PVLDB,\n1(2):1277–1288, 2008.\n[13] P. Dutta and R. Guerraoui. The inherent price of indulgence. In The Proceedings of the International Symposium\non Principles of Distributed Computing (PODC), pages 88–97, 2002.\n[14] C. Dwork, N. Lynch, and L. Stockmeyer. Consensus in the presence of partial synchrony. Journal of the ACM,\n35(2):288–323, 1988.\n[15] M. J. Fischer, N. A. Lynch, and M. S. Paterson. Impossibility of distributed consensus with one faulty process.\nJournal of the ACM, 32(2):374–382, 1985.\n[16] Seth Gilbert and Nancy Lynch. Brewer’s conjecture and the feasibility of consistent, available, partition-tolerant\nweb services. SigAct News, June 2002.\n[17] M. Herlihy and N. Shavit. The topological structure of asynchronous computability. Journal of the ACM,\n46(6):858–923, 1999.",
+    "section_path": "References",
+    "token_estimate": 314,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0053",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 53,
+    "text": "[Section: References]\n[18] L. Lamport and M. Fischer. Byzantine generals and transaction commit protocols. Unpublished, April 1982.\n[19] Leslie Lamport. Time, clocks, and the ordering of events in a distributed system. Communications of the ACM,\n21(7):558–565, 1978.\n[20] Leslie Lamport. The part-time parliament. ACM Transactions on Computer Systems, 16(2):133–169, 1998.\n[21] Butler W. Lampson. How to build a highly available system using consensus. In Workship on Distributed\nAlgorithms (WDAG), pages 1–17, London, UK, 1996. Springer-Verlag.\n[22] Nancy A. Lynch. Distributed Algorithms. Morgan Kaufman, 1996.\n[23] M. E. Saks and F. Zaharoglou. Wait-free k-set agreement is impossible: The topology of public knowledge.\nSIAM Journal of Computing, 29(5):1449–1483, 2000.\n[24] Haifeng Yu and Amin Vahdat. Design and evaluation of a conit-based continuous consistency model for repli-\ncated services. ACM Transactions on Computer Systems, 20(3):239–282, 2002.",
+    "section_path": "References",
+    "token_estimate": 275,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0054",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 54,
+    "text": "[Section: References]\n[25] Haifeng Yu and Amin Vahdat. The costs and limits of availability for replicated services. ACM Transactions on\nComputer Systems, 24(1):70–113, 2006.\n10",
+    "section_path": "References",
+    "token_estimate": 50,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0055",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 55,
+    "text": "[Section: Introduction]\nade-offs that it implies.\n1 Introduction\nAlmost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between\nconsistency, availability, and partition tolerance. This trade-off, which has become known as the CAP Theorem, has\nbeen widely discussed ever since.\nTheoretical context. Our ﬁrst goal in this paper is to situate the CAP Theorem in the broader context of distributed\ncomputing theory. Some of the interest in the CAP Theorem, perhaps, derives from the fact that it illustrates a more\ngeneral trade-off that appears everywhere (e.g., [4,7,15,17,23]) in the study of distributed computing: the impossibility\nof guaranteeing both safety and liveness in an unreliable distributed system:\nSafety: Informally, an algorithm is safe if nothing bad ever happens. A quiet, uneventful room is perfectly safe.\nConsistency (as deﬁned in the CAP Theorem) is a classic safety property: every response sent to a client is correct.\nLiveness:",
+    "section_path": "Introduction",
+    "token_estimate": 226,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0056",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 56,
+    "text": "[Section: Introduction]\nyears ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between\nconsistency, availability, and partition tolerance. This trade-off, which has become known as the CAP Theorem, has\nbeen widely discussed ever since.\nTheoretical context. Our ﬁrst goal in this paper is to situate the CAP Theorem in the broader context of distributed\ncomputing theory. Some of the interest in the CAP Theorem, perhaps, derives from the fact that it illustrates a more\ngeneral trade-off that appears everywhere (e.g., [4,7,15,17,23]) in the study of distributed computing: the impossibility\nof guaranteeing both safety and liveness in an unreliable distributed system:\nSafety: Informally, an algorithm is safe if nothing bad ever happens. A quiet, uneventful room is perfectly safe.\nConsistency (as deﬁned in the CAP Theorem) is a classic safety property: every response sent to a client is correct.\nLiveness: By contrast, an algorithm is live if eventually somet",
+    "section_path": "Introduction",
+    "token_estimate": 226,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0057",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 57,
+    "text": "[Section: The CAP Theorem]\nentralized server.) While there are several weaker\nconsistency conditions used in practice (e.g., sequential consistency, causal consistency, etc.), we focus on atomicity\ndue to its simplicity.\nComplicated services: Many real services have more complicated semantics. Some services cannot be speciﬁed by\nsequential speciﬁcations. Others simply require more complicated coordination, transactional semantics, etc. The\nsame CAP trade-offs typically apply, but for simplicity we do not focus on these cases.\nFor the purpose of this section, we focus on a service that implements a read/write atomic shared memory: the service\nprovides its clients with a single (emulated) register, and each client can read or write from that register.\nAvailability. The second requirement of the CAP Theorem is that the service guarantee availability. Availability\nsimply means that each request eventually receive a response. Obviously, a fast response is better than a slow response,\nbut fo",
+    "section_path": "The CAP Theorem",
+    "token_estimate": 203,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:cap-gilbert-lynch::c0058",
+    "doc_id": "url:cap-gilbert-lynch",
+    "ordinal": 58,
+    "text": "[Section: Theoretical Context]\nbad ever happens. That is, it requires that at every point in every\nexecution, the property holds. Consistency requirements are almost always safety properties. For example, when we\nsay that an algorithm guarantees atomic consistency, we are claiming that in every execution, every response is correct\n(with respect to the other “prior” operations).\nA liveness property is one that states that eventually something good happens. A liveness property says nothing\nabout the state at any instant in time; it requires only that if an execution continues for long enough, then something\ndesirable happens. Availability is a classic liveness property: it states that eventually, every request receives a response.\nThus, from this perspective, the CAP Theorem states that it is impossible for any protocol implementing an atomic\nread/write register to guarantee both safety and liveness in a system prone to partitions.\n3.2 Agreement is Impossible\nUnderstanding the relations",
+    "section_path": "Theoretical Context",
+    "token_estimate": 192,
+    "title": "Perspectives on the CAP Theorem",
+    "topics": [
+      "distributed"
+    ],
+    "paper_type": "systems",
+    "published_date": "2012-02-01T00:00:00Z",
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

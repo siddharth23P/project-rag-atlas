@@ -398,3 +398,9 @@ python -m scripts.validate_eval --doc-id url:mapreduce-osdi04
 python -m scripts.index_doc --doc-id url:mapreduce-osdi04 --from-lock --batch
 python -m scripts.run_eval --doc-id url:mapreduce-osdi04 --batch
 
+# cap-gilbert-lynch (Batch 7D OA PDF):
+python -m scripts.ingest_oa_pdf --slug cap-gilbert-lynch
+python -m scripts.validate_eval --doc-id url:cap-gilbert-lynch
+python -m scripts.index_doc --doc-id url:cap-gilbert-lynch --from-lock --batch
+python -m scripts.run_eval --doc-id url:cap-gilbert-lynch --batch
+

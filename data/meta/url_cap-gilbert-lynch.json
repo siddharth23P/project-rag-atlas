@@ -1,0 +1,27 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:cap-gilbert-lynch",
+  "title": "Perspectives on the CAP Theorem",
+  "authors": [
+    "Seth Gilbert",
+    "Nancy A. Lynch"
+  ],
+  "published_date": "2012-02-01",
+  "source": "url",
+  "source_url": "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+  "abstract": "Almost twelve years ago, in 2000, Eric Brewer introduced the idea that there is a fundamental trade-off between consistency, availability, and partition tolerance. This trade-off, which has become known as the CAP Theorem, has been widely discussed ever since. In this paper, we review the CAP Theorem and situate it within the broader context of distributed computing theory.",
+  "topics": [
+    "distributed"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "334c117f3b583a8b5f445c78e142574046a21d6464408a51a4cce9f042baa054",
+  "ingested_at": "2026-11-29T03:17:05.853278Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": [
+    "related_papers"
+  ]
+}

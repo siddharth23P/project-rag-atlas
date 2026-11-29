@@ -325,6 +325,11 @@ def test_mapreduce_pdf_host_allowlisted() -> None:
     assert host_allowed("https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf")
     assert host_allowed("https://research.google.com/archive/mapreduce-osdi04.pdf")
     assert not host_allowed("https://evil.example/mapreduce.pdf")
+def test_cap_pdf_host_allowlisted() -> None:
+    assert host_allowed("https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf")
+    assert host_allowed("https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf")
+    assert not host_allowed("https://evil.example/cap.pdf")
+
 
 
 
