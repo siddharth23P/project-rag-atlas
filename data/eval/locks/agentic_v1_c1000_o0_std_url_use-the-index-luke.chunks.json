@@ -1,0 +1,3385 @@
+[
+  {
+    "chunk_id": "url:use-the-index-luke::c0000",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 0,
+    "text": "[Section: 1 SQL Indexing and Tuning e-Book for developers: Use The Index, Luke covers Oracle, MySQL, PostgreSQL, SQL Server, ... › Introduction to Use The Index, Luke]\nSQL Indexing and Tuning e-Book for developers: Use The Index, Luke covers Oracle, MySQL, PostgreSQL, SQL Server, ...\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.",
+    "section_path": "1 SQL Indexing and Tuning e-Book for developers: Use The Index, Luke covers Oracle, MySQL, PostgreSQL, SQL Server, ... › Introduction to Use The Index, Luke",
+    "token_estimate": 98,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0001",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 1,
+    "text": "[Section: SQL Indexing and Tuning e-Book]\nA site explaining SQL indexing to developers—no crap about administration.\nSQL indexing is the most effective tuning method—yet it is often neglected during development. Use The Index, Luke explains SQL indexing from grounds up and doesn’t stop at ORM tools like Hibernate.\nUse The Index, Luke is the free web-edition of my book SQL Performance Explained (from Є9.95). Be sure to subscribe my free newsletter.",
+    "section_path": "SQL Indexing and Tuning e-Book",
+    "token_estimate": 98,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0002",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 2,
+    "text": "[Section: SQL Indexing in MySQL, Oracle, SQL Server, etc. › Overview of Indexing Coverage]\nUse The Index, Luke presents indexing in a vendor agnostic fashion. Product specific notes are provided like here:",
+    "section_path": "SQL Indexing in MySQL, Oracle, SQL Server, etc. › Overview of Indexing Coverage",
+    "token_estimate": 45,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0003",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 3,
+    "text": "[Section: SQL Indexing in MySQL, Oracle, SQL Server, etc. › Db2 (LUW) Indexing]\nDb2 (LUW)Use The Index, Luke covers SQL indexing for IBM Db2. Tests were conducted with Db2 for Linux, UNIX and Windows, (LUW) V10.5 through 12.1.",
+    "section_path": "SQL Indexing in MySQL, Oracle, SQL Server, etc. › Db2 (LUW) Indexing",
+    "token_estimate": 72,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0004",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 4,
+    "text": "[Section: SQL Indexing in MySQL, Oracle, SQL Server, etc. › MySQL Indexing]\nMySQLUse The Index, Luke covers SQL indexing for MySQL. Tests were conducted with MySQL 5.5 through 26.7.0.",
+    "section_path": "SQL Indexing in MySQL, Oracle, SQL Server, etc. › MySQL Indexing",
+    "token_estimate": 50,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0005",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 5,
+    "text": "[Section: SQL Indexing in MySQL, Oracle, SQL Server, etc. › Oracle Indexing]\nOracleUse The Index, Luke covers SQL indexing for the Oracle database. Tests were conducted with Oracle 11g through 26ai (23.26.2).",
+    "section_path": "SQL Indexing in MySQL, Oracle, SQL Server, etc. › Oracle Indexing",
+    "token_estimate": 54,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0006",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 6,
+    "text": "[Section: SQL Indexing in MySQL, Oracle, SQL Server, etc. › PostgreSQL Indexing]\nPostgreSQLUse The Index, Luke covers SQL indexing for PostgreSQL. Tests were conducted with PostgreSQL 9.0 through 17.",
+    "section_path": "SQL Indexing in MySQL, Oracle, SQL Server, etc. › PostgreSQL Indexing",
+    "token_estimate": 47,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0007",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 7,
+    "text": "[Section: SQL Indexing in MySQL, Oracle, SQL Server, etc. › SQL Server Indexing]\nSQL ServerUse The Index, Luke covers SQL indexing for Microsoft SQL Server. Tests were conducted with SQL Server 2008R2 through 2025.",
+    "section_path": "SQL Indexing in MySQL, Oracle, SQL Server, etc. › SQL Server Indexing",
+    "token_estimate": 53,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0008",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 8,
+    "text": "[Section: SQL Indexing in MySQL, Oracle, SQL Server, etc. › Additional Resources]\nHave more questions about SQL indexing or tuning? No problem—have a look at my training and tuning services at winand.at.",
+    "section_path": "SQL Indexing in MySQL, Oracle, SQL Server, etc. › Additional Resources",
+    "token_estimate": 46,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0009",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 9,
+    "text": "[Section: Table of Contents › Preface and Index Basics]\nPreface — Why is indexing a development task?\n\nAnatomy of an Index — What does an index look like?\nThe Leaf Nodes — A doubly linked list\n\nThe B-Tree — It’s a balanced tree\n\nSlow Indexes, Part I — Two ingredients make the index slow",
+    "section_path": "Table of Contents › Preface and Index Basics",
+    "token_estimate": 69,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0010",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 10,
+    "text": "[Section: Table of Contents › Indexing Techniques and Usage]\nThe Where Clause — Indexing to improve search performance\nThe Equals Operator — Exact key lookup\nPrimary Keys — Verifying index usage\n\nConcatenated Keys — Multi-column indexes\n\nSlow Indexes, Part II — The first ingredient, revisited\n\nFunctions — Using functions in the where clause\nCase-Insensitive Search — UPPER and LOWER\n\nUser-Defined Functions — Limitations of function-based indexes\n\nOver-Indexing — Avoid redundancy\n\nBind Variables — For security and performance",
+    "section_path": "Table of Contents › Indexing Techniques and Usage",
+    "token_estimate": 108,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0011",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 11,
+    "text": "[Section: Table of Contents › Advanced Indexing Concepts]\nSearching for Ranges — Beyond equality\nGreater, Less and BETWEEN — The column order revisited\n\nIndexing SQL LIKE Filters — LIKE is not for full-text search\n\nIndex Combine — Why not using one index for every column?\n\nPartial Indexes — Indexing selected rows\n\nNULL in the Oracle Database — An important curiosity\nNULL in Indexes — Every index is a partial index\n\nNOT NULL Constraints — affect index usage\n\nEmulating Partial Indexes — using function-based indexing\n\nObfuscated Conditions — Common anti-patterns\nDates — Pay special attention to DATE types\n\nNumeric Strings — Don’t mix types\n\nCombining Columns — use redundant where clauses\n\nSmart Logic — The smartest way to make SQL slow\n\nMath — Databases don’t solve equations",
+    "section_path": "Table of Contents › Advanced Indexing Concepts",
+    "token_estimate": 163,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0012",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 12,
+    "text": "[Section: Table of Contents › Performance and Scalability]\nTesting and Scalability — About hardware\nData Volume — Sloppy indexing bites back\n\nSystem Load — Production load affects response time\n\nResponse Time and Throughput — Horizontal scalability\n\nThe Join Operation — Not slow, if done right\nNested Loops — About the N+1 selects problem in ORM\n\nHash Join — Requires an entirely different indexing approach\n\nSort-Merge Join ‌— Like a zipper on two sorted sets\n\nClustering Data — To reduce IO\nIndex Filter Predicates Intentionally Used — to tune LIKE\n\nIndex-Only Scan — Avoiding table access\n\nIndex-Organized Table — Clustered indexes without tables",
+    "section_path": "Table of Contents › Performance and Scalability",
+    "token_estimate": 139,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0013",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 13,
+    "text": "[Section: Table of Contents › Sorting, Grouping, and Pagination]\nSorting and Grouping — Pipelined order by: the third power\nIndexed Order By — where clause interactions\n\nASC/DESC and NULL FIRST/LAST — changing index order\n\nIndexed Group By — Pipelining group by\n\nPartial Results — Paging efficiently\nSelecting Top-N Rows — if you need the first few rows only\n\nFetching The Next Page — The offset and seek methods compared\n\nWindow-Functions — Pagination using analytic queries",
+    "section_path": "Table of Contents › Sorting, Grouping, and Pagination",
+    "token_estimate": 102,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0014",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 14,
+    "text": "[Section: Table of Contents › Indexing Impact on Data Modification]\nInsert, Delete and Update — Indexing impacts on DML statements\nInsert — cannot take direct benefit from indexes\n\nDelete — uses indexes for the where clause\n\nUpdate — does not affect all indexes of the table",
+    "section_path": "Table of Contents › Indexing Impact on Data Modification",
+    "token_estimate": 56,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0015",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 15,
+    "text": "[Section: Table of Contents › Additional Resources]\nYou can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.",
+    "section_path": "Table of Contents › Additional Resources",
+    "token_estimate": 48,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0016",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 16,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0017",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 17,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0018",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 18,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0019",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 19,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0020",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 20,
+    "text": "[Section: Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nClustering Data\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents",
+    "token_estimate": 58,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0021",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 21,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0022",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 22,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0023",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 23,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0024",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 24,
+    "text": "[Section: 2 The Equals Operator for SQL WHERE clause performance › The Equals Operator for SQL WHERE clause performance]\nURL: https://use-the-index-luke.com/sql/where-clause/the-equals-operator\n\nThe Equals Operator for SQL WHERE clause performance\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents › The Where Clause ›",
+    "section_path": "2 The Equals Operator for SQL WHERE clause performance › The Equals Operator for SQL WHERE clause performance",
+    "token_estimate": 88,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0025",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 25,
+    "text": "[Section: The Equality Operator]\nThe equality operator is both the most trivial and the most frequently used SQL operator. Indexing mistakes that affect performance are still very common and where clauses that combine multiple conditions are particularly vulnerable.\nThis section shows how to verify index usage and explains how concatenated indexes can optimize combined conditions. To aid understanding, we will analyze a slow query to see the real world impact of the causes explained in Chapter 1.",
+    "section_path": "The Equality Operator",
+    "token_estimate": 87,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0026",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 26,
+    "text": "[Section: Contents › Primary Keys — Verifying index usage]\nPrimary Keys — Verifying index usage",
+    "section_path": "Contents › Primary Keys — Verifying index usage",
+    "token_estimate": 20,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0027",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 27,
+    "text": "[Section: Contents › Concatenated Keys — Multi-column indexes]\nConcatenated Keys — Multi-column indexes",
+    "section_path": "Contents › Concatenated Keys — Multi-column indexes",
+    "token_estimate": 22,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0028",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 28,
+    "text": "[Section: Contents › Slow Indexes, Part II — The first ingredient, revisited]\nSlow Indexes, Part II — The first ingredient, revisited",
+    "section_path": "Contents › Slow Indexes, Part II — The first ingredient, revisited",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0029",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 29,
+    "text": "[Section: Contents › Subscription and Resources]\nYou can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.",
+    "section_path": "Contents › Subscription and Resources",
+    "token_estimate": 47,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0030",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 30,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0031",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 31,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0032",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 32,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0033",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 33,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0034",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 34,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where ClauseThe Equality OperatorPrimary Keys\nConcatenated Indexes\nSlow Indexes, Part II\n\nFunctions\nParameterized Queries\nSearching for Ranges\nPartial Indexes\nNULL in the Oracle Database\nObfuscated Conditions\n\nPerformance and Scalability\nThe Join Operation\nClustering Data\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 105,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0035",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 35,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0036",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 36,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0037",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 37,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0038",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 38,
+    "text": "[Section: 3 Tuning SQL range conditions › Tuning SQL range conditions]\nURL: https://use-the-index-luke.com/sql/where-clause/searching-for-ranges\n\nTuning SQL range conditions\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents › The Where Clause ›",
+    "section_path": "3 Tuning SQL range conditions › Tuning SQL range conditions",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0039",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 39,
+    "text": "[Section: Searching for Ranges]\nInequality operators such as <, > and between can use indexes just like the equals operator explained above. Even a LIKE filter can—under certain circumstances—use an index just like range conditions do.\nUsing these operations limits the choice of the column order in multi-column indexes. This limitation can even rule out all optimal indexing options—there are queries where you simply cannot define a “correct” column order at all.",
+    "section_path": "Searching for Ranges",
+    "token_estimate": 91,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0040",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 40,
+    "text": "[Section: Contents › Greater, Less and BETWEEN — The column order revisited]\nGreater, Less and BETWEEN — The column order revisited",
+    "section_path": "Contents › Greater, Less and BETWEEN — The column order revisited",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0041",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 41,
+    "text": "[Section: Contents › Indexing SQL LIKE Filters — LIKE is not for full-text search]\nIndexing SQL LIKE Filters — LIKE is not for full-text search",
+    "section_path": "Contents › Indexing SQL LIKE Filters — LIKE is not for full-text search",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0042",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 42,
+    "text": "[Section: Contents › Index Combine — Why not using one index for every column?]\nIndex Combine — Why not using one index for every column?",
+    "section_path": "Contents › Index Combine — Why not using one index for every column?",
+    "token_estimate": 30,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0043",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 43,
+    "text": "[Section: Contents › Subscription and Further Learning]\nPrevious pageNext page\nYou can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.",
+    "section_path": "Contents › Subscription and Further Learning",
+    "token_estimate": 53,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0044",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 44,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0045",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 45,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0046",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 46,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0047",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 47,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0048",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 48,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nThe Equality Operator\nFunctions\nParameterized Queries\nSearching for Ranges\nGreater, Less and BETWEEN\nIndexing LIKE Filters\nIndex Merge\n\nPartial Indexes\nNULL in the Oracle Database\nObfuscated Conditions\n\nPerformance and Scalability\nThe Join Operation\nClustering Data\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 105,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0049",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 49,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0050",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 50,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0051",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 51,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0052",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 52,
+    "text": "[Section: 4 Nested Loops, ORMs and the N+1 Problem in ORMs › Nested Loops, ORMs and the N+1 Problem in ORMs]\nNested Loops, ORMs and the N+1 Problem in ORMs\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents › The Join Operation ›",
+    "section_path": "4 Nested Loops, ORMs and the N+1 Problem in ORMs › Nested Loops, ORMs and the N+1 Problem in ORMs",
+    "token_estimate": 97,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0053",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 53,
+    "text": "[Section: Nested Loops › Nested Loops Join Overview]\nThe nested loops join is the most fundamental join algorithm. It works like using two nested queries: the outer or driving query to fetch the results from one table and a second query for each row from the driving query to fetch the corresponding data from the other table.\nYou can actually use “nested selects” to implement the nested loops algorithm on your own. Nevertheless that is a troublesome approach because network latencies occur on top of disk latencies—making the overall response time even worse. “Nested selects” are still very common because it is easy to implement them without being aware of it. Object-relational mapping (ORM) tools are particularly “helpful” in this respect…to the extent that the so-called N+1 selects problem has gained a sad notoriety in the field.",
+    "section_path": "Nested Loops › Nested Loops Join Overview",
+    "token_estimate": 171,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0054",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 54,
+    "text": "[Section: Nested Loops › Example: Java JPA CriteriaBuilder]\nThe following examples show these “accidental nested select” joins produced with different ORM tools. The examples search for employees whose last name starts with 'WIN' and fetches all SALES for these employees.\nJavaThe JPA example uses the CriteriaBuilder interface.\nCriteriaBuilder queryBuilder = em.getCriteriaBuilder();\nCriteriaQuery<Employees>\n query = queryBuilder.createQuery(Employees.class);\nRoot<Employees> r = query.from(Employees.class); \nquery.where(\n queryBuilder.like(\n queryBuilder.upper(r.get(Employees_.lastName)),\n \"WIN%\"\n )\n);\n\nList<Employees> emp = em.createQuery(query).getResultList();\n\nfor (Employees e: emp) {\n // process Employee\n for (Sales s: e.getSales()) {\n // process sale for Employee\n }\n}",
+    "section_path": "Nested Loops › Example: Java JPA CriteriaBuilder",
+    "token_estimate": 175,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0055",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 55,
+    "text": "[Section: Nested Loops › Hibernate JPA N+1 Select Queries]\nHibernate JPA 3.6.0 generates N+1 select queries:\nselect employees0_.subsidiary_id as subsidiary1_0_\n -- MORE COLUMNS\n from employees employees0_ \n where upper(employees0_.last_name) like ?\n select sales0_.subsidiary_id as subsidiary4_0_1_\n -- MORE COLUMNS\n from sales sales0_\n where sales0_.subsidiary_id=? \n and sales0_.employee_id=?\n select sales0_.subsidiary_id as subsidiary4_0_1_\n -- MORE COLUMNS\n from sales sales0_\n where sales0_.subsidiary_id=? \n and sales0_.employee_id=?",
+    "section_path": "Nested Loops › Hibernate JPA N+1 Select Queries",
+    "token_estimate": 155,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0056",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 56,
+    "text": "[Section: process Employee]\nforeach my $sale ($employee->sales) {",
+    "section_path": "process Employee",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0057",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 57,
+    "text": "[Section: process Sale for Employee › N+1 Select Queries in DBIx::Class and Doctrine]\nDBIx::Class 0.08192 generates N+1 select queries:\nSELECT me.employee_id, me.subsidiary_id\n , me.last_name, me.first_name, me.date_of_birth \n FROM employees me \n WHERE ( UPPER(last_name) LIKE ? )\n SELECT me.sale_id, me.employee_id, me.subsidiary_id\n , me.sale_date, me.eur_value\n FROM sales me\n WHERE ( ( me.employee_id = ? \n AND me.subsidiary_id = ? ) )\n SELECT me.sale_id, me.employee_id, me.subsidiary_id\n , me.sale_date, me.eur_value\n FROM sales me\n WHERE ( ( me.employee_id = ? \n AND me.subsidiary_id = ? ) )\nPHPThe Doctrine sample uses the query builder interface:\n$qb = $em->createQueryBuilder();\n$qb->select('e')\n ->from('Employees', 'e')\n ->where(\"upper(e.last_name) like :last_name\")\n ->setParameter('last_name', 'WIN%');\n$r = $qb->getQuery()->getResult();\nforeach ($r as $row) {\n // process Employee\n foreach ($row->getSales() as $sale) {\n // process Sale for Employee\n }\n}\nDoctrine 2.0.5 generates N+1 select queries:\nSELECT e0_.employee_id AS employee_id0 -- MORE COLUMNS",
+    "section_path": "process Sale for Employee › N+1 Select Queries in DBIx::Class and Doctrine",
+    "token_estimate": 301,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0058",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 58,
+    "text": "[Section: process Sale for Employee › N+1 Select Queries in DBIx::Class and Doctrine]\nFROM employees e0_\n WHERE UPPER(e0_.last_name) LIKE ?\n SELECT t0.sale_id AS SALE_ID1 -- MORE COLUMNS\n FROM sales t0 \n WHERE t0.subsidiary_id = ? \n AND t0.employee_id = ?\n SELECT t0.sale_id AS SALE_ID1 -- MORE COLUMNS\n FROM sales t0 \n WHERE t0.subsidiary_id = ? \n AND t0.employee_id = ?",
+    "section_path": "process Sale for Employee › N+1 Select Queries in DBIx::Class and Doctrine",
+    "token_estimate": 110,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0059",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 59,
+    "text": "[Section: process Sale for Employee › N+1 Select Queries in DBIx::Class and Doctrine]\nThe ORMs don’t generate SQL joins—instead they query the SALES table with nested selects. This effect is known as the “N+1 selects problem” or shorter the “N+1 problem” because it executes N+1 selects in total if the driving query returns N rows.",
+    "section_path": "process Sale for Employee › N+1 Select Queries in DBIx::Class and Doctrine",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0060",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 60,
+    "text": "[Section: process Sale for Employee › Enabling SQL Logging and Indexing for Nested Loops Join]\nEnabling SQL Logging\nEnable SQL logging during development and review the generated SQL statements.\nDBIx::Classexport DBIC_TRACE=1 in your shell.\nDoctrineOnly on source code level—don’t forget to disable this for production. Consider building your own configurable logger.\n$logger = new \\Doctrine\\DBAL\\Logging\\EchoSqlLogger;\n$config->setSQLLogger($logger);\nHibernate (native)<property name=\"show_sql\">true</property> in App.config or hibernate.cfg.xml\nJPAIn persistence.xml but depending on the JPA provider—e.g., for eclipselink, Hibernate and OpenJPA:\n<property name=\"eclipselink.logging.level\" value=\"FINE\"/>\n<property name=\"hibernate.show_sql\" value=\"TRUE\"/>\n<property name=\"openjpa.Log\" value=\"SQL=TRACE\"/>\nMost ORMs offer a programmatic way to enable SQL logging as well. That involves the risk of accidentally deploying the setting in production.",
+    "section_path": "process Sale for Employee › Enabling SQL Logging and Indexing for Nested Loops Join",
+    "token_estimate": 222,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0061",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 61,
+    "text": "[Section: process Sale for Employee › Enabling SQL Logging and Indexing for Nested Loops Join]\nEven though the “nested selects” approach is an anti-pattern, it still explains the nested loops join pretty well. The database executes the join exactly as the ORM tools above. Indexing for a nested loops join is therefore like indexing for the above shown select statements. That is a function-based index on the table EMPLOYEES and a concatenated index for the join predicates on the SALES table:\nCREATE INDEX emp_up_name ON employees (UPPER(last_name))\nCREATE INDEX sales_emp ON sales (subsidiary_id, employee_id)",
+    "section_path": "process Sale for Employee › Enabling SQL Logging and Indexing for Nested Loops Join",
+    "token_estimate": 129,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0062",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 62,
+    "text": "[Section: process Sale for Employee › Enabling SQL Logging and Indexing for Nested Loops Join]\nAn SQL join is still more efficient than the nested selects approach—even though it performs the same index lookups—because it avoids a lot of network communication. It is even faster if the total amount of transferred data is bigger because of the duplication of employee attributes for each sale. That is because of the two dimensions of performance: response time and throughput; in computer networks we call them latency and bandwidth. Bandwidth has only a minor impact on the response time but latencies have a huge impact. That means that the number of database round trips is more important for the response time than the amount of data transferred.",
+    "section_path": "process Sale for Employee › Enabling SQL Logging and Indexing for Nested Loops Join",
+    "token_estimate": 143,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0063",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 63,
+    "text": "[Section: process Sale for Employee › Tips for Executing Joins and Eager Fetching]\nTip\nExecute joins in the database.\n\nMost ORM tools offer some way to create SQL joins. The so-called eager fetching mode is probably the most important one. It is typically configured at the property level in the entity mappings—e.g., for the employees property in the Sales class. The ORM tool will then always join the EMPLOYEES table when accessing the SALES table. Configuring eager fetching in the entity mappings only makes sense if you always need the employee details along with the sales data.\n\nEager fetching is counterproductive if you do not need the child records every time you access the parent object. For a telephone directory application, it does not make sense to load the SALES records when showing employee details. You might need the related sales data in other cases—but not always. A static configuration is no solution.",
+    "section_path": "process Sale for Employee › Tips for Executing Joins and Eager Fetching",
+    "token_estimate": 186,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0064",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 64,
+    "text": "[Section: process Sale for Employee › Tips for Executing Joins and Eager Fetching]\nFor optimal performance, you need to gain full control over joins. The following examples show how to get the greatest flexibility by controlling the join behavior at runtime.",
+    "section_path": "process Sale for Employee › Tips for Executing Joins and Eager Fetching",
+    "token_estimate": 51,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0065",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 65,
+    "text": "[Section: process Sale for Employee › Controlling Joins at Runtime with JPA CriteriaBuilder]\nJavaThe JPA CriteriaBuilder interface provides the Root<>.fetch() method for controlling joins. It allows you to specify when and how to join referred objects to the main query. In this example we use a left join to retrieve all employees even if some of them do not have sales.\n\nWarning\nJPA and Hibernate return the employees for each sale.\nThat means that an employee with 30 sales will appear 30 times. Although it is very disturbing, it is the specified behavior (EJB 3.0 persistency, paragraph 4.4.5.3 “Fetch Joins”). You can either manually de-duplicate the parent relation e.g. using a LinkedHashSet or use the function distinct() as shown in the example.\n\nCriteriaBuilder qb = em.getCriteriaBuilder();\nCriteriaQuery<Employees> q = qb.createQuery(Employees.class);\nRoot<Employees> r = q.from(Employees.class); \nq.where(queryBuilder.like(\n queryBuilder.upper(r.get(Employees_.lastName)),\n \"WIN%\")\n);",
+    "section_path": "process Sale for Employee › Controlling Joins at Runtime with JPA CriteriaBuilder",
+    "token_estimate": 231,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0066",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 66,
+    "text": "[Section: process Sale for Employee › Controlling Joins at Runtime with JPA CriteriaBuilder]\nr.fetch(\"sales\", JoinType.LEFT);\n// needed to avoid duplication of Employee records\nq.distinct(true);",
+    "section_path": "process Sale for Employee › Controlling Joins at Runtime with JPA CriteriaBuilder",
+    "token_estimate": 43,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0067",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 67,
+    "text": "[Section: process Sale for Employee › Hibernate Query and Result Set Transformer]\nList<Employees> emp = em.createQuery(q).getResultList();\nHibernate 3.6.0 generates the following SQL statement:\nselect distinct \n employees0_.subsidiary_id as subsidiary1_0_0_\n , employees0_.employee_id as employee2_0_0_\n -- MORE COLUMNS\n , sales1_.sale_id as sale1_0__\n from employees employees0_\n left outer join sales sales1_ \n on employees0_.subsidiary_id=sales1_.subsidiary_id\n and employees0_.employee_id=sales1_.employee_id \n where upper(employees0_.last_name) like ?\nThe query has the expected left join but also an unnecessary distinct keyword. Unfortunately, JPA does not provide separate API calls to filter duplicated parent entries without de-duplicating the child records as well. The distinct keyword in the SQL query is alarming because most databases will actually filter duplicate records. Only a few databases recognize that the primary keys guarantees uniqueness in that case anyway.\nThe native Hibernate API solves the problem on the client side using a result set transformer:",
+    "section_path": "process Sale for Employee › Hibernate Query and Result Set Transformer",
+    "token_estimate": 236,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0068",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 68,
+    "text": "[Section: process Sale for Employee › Hibernate Query and Result Set Transformer]\nCriteria c = session.createCriteria(Employees.class);\nc.add(Restrictions.ilike(\"lastName\", 'Win%'));",
+    "section_path": "process Sale for Employee › Hibernate Query and Result Set Transformer",
+    "token_estimate": 40,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0069",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 69,
+    "text": "[Section: process Sale for Employee › Hibernate Query and Result Set Transformer]\nc.setFetchMode(\"sales\", FetchMode.JOIN);\nc.setResultTransformer(Criteria.DISTINCT_ROOT_ENTITY);\n\nList<Employees> result = c.list();\nIt generates the following query:\nselect this_.subsidiary_id as subsidiary1_0_1_\n , this_.employee_id as employee2_0_1_\n -- MORE this_ columns on employees\n , sales2_.sale_id as sale1_3_\n -- MORE sales2_ columns on sales\n from employees this_ \n left outer join sales sales2_ \n on this_.subsidiary_id=sales2_.subsidiary_id \n and this_.employee_id=sales2_.employee_id \n where lower(this_.last_name) like ?\nThis method produces straight SQL without unintended clauses. Note that Hibernate uses lower() for case-insensitive queries—an important detail for function-based indexing.",
+    "section_path": "process Sale for Employee › Hibernate Query and Result Set Transformer",
+    "token_estimate": 190,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0070",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 70,
+    "text": "[Section: process Sale for Employee › Perl DBIx::Class Example]\nPerlThe following example uses Perl’s DBIx::Class framework:\nmy @employees = \n $schema->resultset('Employees')\n ->search({ 'UPPER(last_name)' => {-like => 'WIN%'}\n , {prefetch => ['sales']}\n });\nDBIx::Class 0.08192 generates the following SQL statement:\nSELECT me.employee_id, me.subsidiary_id, me.last_name\n -- MORE COLUMNS\n FROM employees me \n LEFT JOIN sales sales \n ON (sales.employee_id = me.employee_id \n AND sales.subsidiary_id = me.subsidiary_id) \n WHERE ( UPPER(last_name) LIKE ? )\n ORDER BY sales.employee_id, sales.subsidiary_id\nNote the order by clause—it was not requested by the application. The database has to sort the result set accordingly, and that might take a while.",
+    "section_path": "process Sale for Employee › Perl DBIx::Class Example",
+    "token_estimate": 190,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0071",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 71,
+    "text": "[Section: process Sale for Employee › PHP Doctrine Framework Example]\nPHPThe following example uses PHP’s Doctrine framework:\n$qb = $em->createQueryBuilder();\n$qb->select('e,s')\n ->from('Employees', 'e')\n ->leftJoin('e.sales', 's')\n ->where(\"upper(e.last_name) like :last_name\")\n ->setParameter('last_name', 'WIN%');\n$r = $qb->getQuery()->getResult();\nDoctrine 2.0.5 generates the following SQL statement:\nSELECT e0_.employee_id AS employee_id0\n -- MORE COLUMNS\n FROM employees e0_ \n LEFT JOIN sales s1_ \n ON e0_.subsidiary_id = s1_.subsidiary_id \n AND e0_.employee_id = s1_.employee_id \n WHERE UPPER(e0_.last_name) LIKE ?",
+    "section_path": "process Sale for Employee › PHP Doctrine Framework Example",
+    "token_estimate": 170,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0072",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 72,
+    "text": "[Section: process Sale for Employee › PHP Doctrine Framework Example]\nThe execution plan shows the NESTED LOOPS OUTER operation:\nDb2 (LUW)Explain Plan\n---------------------------------------------------------------\nID | Operation | Rows | Cost\n 1 | RETURN | | 10501\n 2 | NLJOIN (LEFT) | 5745 of 57 | 10501\n 3 | FETCH EMPLOYEES | 57 of 57 (100.00%) | 49\n 4 | RIDSCN | 57 of 57 (100.00%) | 6\n 5 | SORT (UNIQUE) | 57 of 57 (100.00%) | 6\n 6 | IXSCAN EMP_NAME | 57 of 10000 ( .57%) | 6\n 7 | FETCH SALES | 101 of 101 (100.00%) | 183\n 8 | IXSCAN SALES_SUB_EMP | 101 of 1011118 ( .01%) | 13",
+    "section_path": "process Sale for Employee › PHP Doctrine Framework Example",
+    "token_estimate": 210,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0073",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 73,
+    "text": "[Section: process Sale for Employee › PHP Doctrine Framework Example]\nPredicate Information\n 2 - JOIN (Q2.EMPLOYEE_ID = Q3.EMPLOYEE_ID)\n JOIN (Q2.SUBSIDIARY_ID = Q3.SUBSIDIARY_ID)\n 3 - SARG (Q1.LAST_NAME LIKE ?)\n 6 - START ($INTERNAL_FUNC$() <= Q1.LAST_NAME)\n STOP (Q1.LAST_NAME <= $INTERNAL_FUNC$())\n SARG (Q1.LAST_NAME LIKE ?)\n 8 - START (Q2.SUBSIDIARY_ID = Q3.SUBSIDIARY_ID)\n START (Q2.EMPLOYEE_ID = Q3.EMPLOYEE_ID)\n STOP (Q2.SUBSIDIARY_ID = Q3.SUBSIDIARY_ID)\n STOP (Q2.EMPLOYEE_ID = Q3.EMPLOYEE_ID)\nThe UPPER was removed from the where-clause to get the expected result.",
+    "section_path": "process Sale for Employee › PHP Doctrine Framework Example",
+    "token_estimate": 193,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0074",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 74,
+    "text": "[Section: process Sale for Employee › Oracle Execution Plan and Predicate Information]\nOracle---------------------------------------------------------------\n|Id |Operation | Name | Rows | Cost |\n---------------------------------------------------------------\n| 0 |SELECT STATEMENT | | 822 | 38 |\n| 1 | NESTED LOOPS OUTER | | 822 | 38 |\n| 2 | TABLE ACCESS BY INDEX ROWID| EMPLOYEES | 1 | 4 |\n|*3 | INDEX RANGE SCAN | EMP_UP_NAME | 1 | |\n| 4 | TABLE ACCESS BY INDEX ROWID| SALES | 821 | 34 |\n|*5 | INDEX RANGE SCAN | SALES_EMP | 31 | |\n---------------------------------------------------------------\n\nPredicate Information (identified by operation id):\n---------------------------------------------------\n 3 - access(UPPER(\"LAST_NAME\") LIKE 'WIN%')\n filter(UPPER(\"LAST_NAME\") LIKE 'WIN%')\n 5 - access(\"E0_\".\"SUBSIDIARY_ID\"=\"S1_\".\"SUBSIDIARY_ID\"(+)\n AND \"E0_\".\"EMPLOYEE_ID\" =\"S1_\".\"EMPLOYEE_ID\"(+))\n\nThe database retrieves the result from the EMPLOYEES table via EMP_UP_NAME first and fetches the corresponding records from the SALES table for each employee afterwards.",
+    "section_path": "process Sale for Employee › Oracle Execution Plan and Predicate Information",
+    "token_estimate": 262,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0075",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 75,
+    "text": "[Section: process Sale for Employee › Tip: ORM Join Control and Performance]\nTip\nGet to know your ORM and take control of joins.\nDifferent ORM tools offer different ways to control join behavior. Eager fetching is just one example that is not even provided by every object-relational mapper. It is good practice to implement a small set of samples that explores the capabilities of your ORM. That’s not only a good exercise, it can also serve as reference during development, and will show you unexpected behavior—like duplication of parent records as a side effect of using joins. Download the samples to get started.\n\nThe nested loops join delivers good performance if the driving query returns a small result set. Otherwise, the optimizer might choose an entirely different join algorithm—like the hash join described in the next section, but this is only possible if the application uses a join to tell the database what data it actually needs.\nLinks\nComplete Java, Perl and PHP samples [ZIP]",
+    "section_path": "process Sale for Employee › Tip: ORM Join Control and Performance",
+    "token_estimate": 194,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0076",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 76,
+    "text": "[Section: process Sale for Employee › CREATE and INSERT statements for the samples]\nCREATE and INSERT statements for the samples\n\nArticle: “Latency: Security vs. Performance” about network latencies and SQL applications.\n\nPrevious pageNext page\nYou can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.",
+    "section_path": "process Sale for Employee › CREATE and INSERT statements for the samples",
+    "token_estimate": 86,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0077",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 77,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0078",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 78,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0079",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 79,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0080",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 80,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0081",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 81,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nNested Loops\nHash Join\nSort Merge\n\nClustering Data\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 72,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0082",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 82,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0083",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 83,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0084",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 84,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0085",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 85,
+    "text": "[Section: 5 Partial Objects in ORMs: loading a subset of properties › Partial Objects in ORMs: loading a subset of properties]\nPartial Objects in ORMs: loading a subset of properties\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents › The Join Operation ›",
+    "section_path": "5 Partial Objects in ORMs: loading a subset of properties › Partial Objects in ORMs: loading a subset of properties",
+    "token_estimate": 77,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0086",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 86,
+    "text": "[Section: Hash Join › Hash Join Overview and Indexing Strategy]\nThe hash join algorithm aims for the weak spot of the nested loops join: the many B-tree traversals when executing the inner query. Instead it loads the candidate records from one side of the join into a hash table that can be probed very quickly for each row from the other side of the join. Tuning a hash join requires an entirely different indexing approach than the nested loops join. Beyond that, it is also possible to improve hash join performance by selecting fewer columns—a challenge for most ORM tools.\nThe indexing strategy for a hash join is very different because there is no need to index the join columns. Only indexes for independent where predicates improve hash join performance.\nTip\nIndex the independent where predicates to improve hash join performance.",
+    "section_path": "Hash Join › Hash Join Overview and Indexing Strategy",
+    "token_estimate": 160,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0087",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 87,
+    "text": "[Section: Hash Join › Example Query and Execution Plans]\nConsider the following example. It selects all sales for the past six months with the corresponding employee details:\nSELECT *\n FROM sales s\n JOIN employees e ON (s.subsidiary_id = e.subsidiary_id\n AND s.employee_id = e.employee_id )\n WHERE s.sale_date > trunc(sysdate) - INTERVAL '6' MONTH\nThe SALE_DATE filter is the only independent where clause—that means it refers to one table only and does not belong to the join predicates.\nDb2 (LUW)Explain Plan\n------------------------------------------------------------\nID | Operation | Rows | Cost\n 1 | RETURN | | 60750\n 2 | HSJOIN | 50795 of 10000 | 60750\n 3 | TBSCAN SALES | 50795 of 1011118 ( 5.02%) | 60053\n 4 | TBSCAN EMPLOYEES | 10000 of 10000 (100.00%) | 688",
+    "section_path": "Hash Join › Example Query and Execution Plans",
+    "token_estimate": 209,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0088",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 88,
+    "text": "[Section: Hash Join › Example Query and Execution Plans]\nPredicate Information\n 2 - JOIN (Q2.SUBSIDIARY_ID = DECIMAL(Q1.SUBSIDIARY_ID, 10, 0))\n JOIN (Q2.EMPLOYEE_ID = DECIMAL(Q1.EMPLOYEE_ID, 10, 0))\n 3 - SARG ((CURRENT DATE - 6 MONTHS) < Q2.SALE_DATE)\nThe where clause was changed like this to get the desired result: WHERE s.sale_date > current_date - 6 MONTH.\nOracle--------------------------------------------------------------\n| Id | Operation | Name | Rows | Bytes | Cost |\n--------------------------------------------------------------\n| 0 | SELECT STATEMENT | | 49244 | 59M| 12049|\n|* 1 | HASH JOIN | | 49244 | 59M| 12049|\n| 2 | TABLE ACCESS FULL| EMPLOYEES | 10000 | 9M| 478|\n|* 3 | TABLE ACCESS FULL| SALES | 49244 | 10M| 10521|\n--------------------------------------------------------------",
+    "section_path": "Hash Join › Example Query and Execution Plans",
+    "token_estimate": 224,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0089",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 89,
+    "text": "[Section: Hash Join › Example Query and Execution Plans]\nPredicate Information (identified by operation id):\n---------------------------------------------------\n 1 - access(\"S\".\"SUBSIDIARY_ID\"=\"E\".\"SUBSIDIARY_ID\"\n AND \"S\".\"EMPLOYEE_ID\" =\"E\".\"EMPLOYEE_ID\")\n 3 - filter(\"S\".\"SALE_DATE\">TRUNC(SYSDATE@!)\n -INTERVAL'+00-06' YEAR(2) TO MONTH)",
+    "section_path": "Hash Join › Example Query and Execution Plans",
+    "token_estimate": 93,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0090",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 90,
+    "text": "[Section: Hash Join › Hash Join Execution Details and Indexing Effects]\nThe first execution step is a full table scan to load all employees into a hash table (plan id 2). The hash table uses the join predicates as key. In the next step, the database does another full table scan on the SALES table and discards all sales that do not satisfy the condition on SALE_DATE (plan id 3). For the remaining SALES records, the database accesses the hash table to load the corresponding employee details.\nIf you like this page, you might also like …\n… to subscribe my mailing lists, get free stickers, buy my book or join a training.",
+    "section_path": "Hash Join › Hash Join Execution Details and Indexing Effects",
+    "token_estimate": 136,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0091",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 91,
+    "text": "[Section: Hash Join › Hash Join Execution Details and Indexing Effects]\nThe sole purpose of the hash table is to act as a temporary in-memory structure to avoid accessing the EMPLOYEE table many times. The hash table is initially loaded in one shot so that there is no need for an index to efficiently fetch single records. The predicate information confirms that not a single filter is applied on the EMPLOYEES table (plan id 2). The query doesn’t have any independent predicates on this table.\nImportant\nIndexing join predicates doesn’t improve hash join performance.",
+    "section_path": "Hash Join › Hash Join Execution Details and Indexing Effects",
+    "token_estimate": 114,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0092",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 92,
+    "text": "[Section: Hash Join › Hash Join Execution Details and Indexing Effects]\nThat does not mean it is impossible to index a hash join. The independent predicates can be indexed. These are the conditions which are applied during one of the two table access operations. In the above example, it is the filter on SALE_DATE.\nCREATE INDEX sales_date ON sales (sale_date)\nThe following execution plan uses this index. Nevertheless it uses a full table scan for the EMPLOYEES table because the query has no independent where predicate on EMPLOYEES.\nDb2 (LUW)Explain Plan\n----------------------------------------------------------------\nID | Operation | Rows | Cost\n 1 | RETURN | | 16655\n 2 | HSJOIN | 50795 of 10000 | 16655\n 3 | FETCH SALES | 50795 of 50795 (100.00%) | 15958\n 4 | RIDSCN | 50795 of 50795 (100.00%) | 1655\n 5 | SORT (UNIQUE) | 50795 of 50795 (100.00%) | 1655\n 6 | IXSCAN SALES_DATE | 50795 of 1011118 ( 5.02%) | 1631\n 7 | TBSCAN EMPLOYEES | 10000 of 10000 (100.00%) | 688",
+    "section_path": "Hash Join › Hash Join Execution Details and Indexing Effects",
+    "token_estimate": 285,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0093",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 93,
+    "text": "[Section: Hash Join › Hash Join Execution Details and Indexing Effects]\nPredicate Information\n 2 - JOIN (Q2.SUBSIDIARY_ID = DECIMAL(Q1.SUBSIDIARY_ID, 10, 0))\n JOIN (Q2.EMPLOYEE_ID = DECIMAL(Q1.EMPLOYEE_ID, 10, 0))\n 3 - SARG ((CURRENT DATE - 6 MONTHS) < Q2.SALE_DATE)\n 6 - START ((CURRENT DATE - 6 MONTHS) < Q2.SALE_DATE)\nThe where clause was changed like this to get the desired result: WHERE s.sale_date > current_date - 6 MONTH.\nOracle--------------------------------------------------------------\n| Id | Operation | Name | Bytes| Cost|\n--------------------------------------------------------------\n| 0 | SELECT STATEMENT | | 59M| 3252|\n|* 1 | HASH JOIN | | 59M| 3252|\n| 2 | TABLE ACCESS FULL | EMPLOYEES | 9M| 478|\n| 3 | TABLE ACCESS BY INDEX ROWID| SALES | 10M| 1724|\n|* 4 | INDEX RANGE SCAN | SALES_DATE| | |\n--------------------------------------------------------------",
+    "section_path": "Hash Join › Hash Join Execution Details and Indexing Effects",
+    "token_estimate": 246,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0094",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 94,
+    "text": "[Section: Hash Join › Hash Join Execution Details and Indexing Effects]\nPredicate Information (identified by operation id):\n---------------------------------------------------\n 1 - access(\"S\".\"SUBSIDIARY_ID\"=\"E\".\"SUBSIDIARY_ID\"\n AND \"S\".\"EMPLOYEE_ID\" =\"E\".\"EMPLOYEE_ID\" )\n 4 - access(\"S\".\"SALE_DATE\" > TRUNC(SYSDATE@!)\n -INTERVAL'+00-06' YEAR(2) TO MONTH)\n\nIndexing a hash join is—contrary to the nested loops join—symmetric. That means that the join order does not influence indexing. The SALES_DATE index can be used to load the hash table if the join order is reversed.\nNote\nIndexing a hash join is independent of the join order.",
+    "section_path": "Hash Join › Hash Join Execution Details and Indexing Effects",
+    "token_estimate": 161,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0095",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 95,
+    "text": "[Section: Hash Join › Minimizing Hash Table Size for Hash Join Performance]\nA rather different approach to optimizing hash join performance is to minimize the hash table size. This method works because an optimal hash join is only possible if the entire hash table fits into memory. The optimizer will therefore automatically use the smaller side of the join for the hash table. The Oracle execution plan shows the estimated memory requirement in the “Bytes” column. In the above execution plan, the EMPLOYEES table needs nine megabytes and is thus the smaller one.",
+    "section_path": "Hash Join › Minimizing Hash Table Size for Hash Join Performance",
+    "token_estimate": 110,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0096",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 96,
+    "text": "[Section: Hash Join › Minimizing Hash Table Size for Hash Join Performance]\nIt is also possible to reduce the hash table size by changing the SQL query, for example by adding extra conditions so that the database loads fewer candidate records into the hash table. Continuing the above example it would mean adding a filter on the DEPARTMENT attribute so only sales staff is considered. This improves hash join performance even if there is no index on the DEPARTMENT attribute because the database does not need to store employees who cannot have sales in the hash table. When doing so you have to make sure there are no SALES records for employees that do not work in the respective department. Use constraints to guard your assumptions.\nWhen minimizing the hash table size, the relevant factor is not the number of rows but the memory footprint. It is, in fact, also possible to reduce the hash table size by selecting fewer columns—only the attributes you really need:",
+    "section_path": "Hash Join › Minimizing Hash Table Size for Hash Join Performance",
+    "token_estimate": 187,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0097",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 97,
+    "text": "[Section: Hash Join › Example SQL to Reduce Hash Table Size by Selecting Fewer Columns]\nSELECT s.sale_date, s.eur_value\n , e.last_name, e.first_name\n FROM sales s\n JOIN employees e ON (s.subsidiary_id = e.subsidiary_id\n AND s.employee_id = e.employee_id )\n WHERE s.sale_date > trunc(sysdate) - INTERVAL '6' MONTH\nThat method seldom introduces bugs because dropping the wrong column will probably quickly result in an error message. Nevertheless it is possible to cut the hash table size considerably, in this particular case from 9 megabyte down to 234 kilobytes—a reduction of 97%.\n--------------------------------------------------------------\n| Id | Operation | Name | Bytes| Cost|\n--------------------------------------------------------------\n| 0 | SELECT STATEMENT | | 2067K| 2202|\n|* 1 | HASH JOIN | | 2067K| 2202|\n| 2 | TABLE ACCESS FULL | EMPLOYEES | 234K| 478|\n| 3 | TABLE ACCESS BY INDEX ROWID| SALES | 913K| 1724|\n|* 4 | INDEX RANGE SCAN | SALES_DATE| | 133|\n--------------------------------------------------------------\nTip",
+    "section_path": "Hash Join › Example SQL to Reduce Hash Table Size by Selecting Fewer Columns",
+    "token_estimate": 254,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0098",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 98,
+    "text": "[Section: Hash Join › Example SQL to Reduce Hash Table Size by Selecting Fewer Columns]\nSelect fewer columns to improve hash join performance.",
+    "section_path": "Hash Join › Example SQL to Reduce Hash Table Size by Selecting Fewer Columns",
+    "token_estimate": 29,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0099",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 99,
+    "text": "[Section: Hash Join › Challenges of Selecting Fewer Columns Using ORM Tools]\nAlthough at first glance it seems simple to remove a few columns from an SQL statement, it is a real challenge when using an object-relational mapping (ORM) tool. Support for so-called partial objects is very sparse. The following examples show some possibilities.JavaJPA defines the FetchType.LAZY in the @Basic annotation. It can be applied on property level:\n@Column(name=\"junk\")\n@Basic(fetch=FetchType.LAZY)\nprivate String junk;\nJPA providers are free to ignore it:\nThe LAZY strategy is a hint to the persistence provider runtime that data should be fetched lazily when it is first accessed. The implementation is permitted to eagerly fetch data for which the LAZY strategy hint has been specified.\n— EJB 3.0 JPA, paragraph 9.1.18",
+    "section_path": "Hash Join › Challenges of Selecting Fewer Columns Using ORM Tools",
+    "token_estimate": 176,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0100",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 100,
+    "text": "[Section: Hash Join › Challenges of Selecting Fewer Columns Using ORM Tools]\nHibernate 3.6 implements lazy property fetching via compile time bytecode instrumentation. The instrumentation adds extra code to the compiled classes that does not fetch the LAZY properties until accessed. The approach is fully transparent to the application but it opens the door to a new dimension of N+1 problems: one select for each record and property. This is particularly dangerous because JPA does not offer runtime control to fetch eagerly if needed.",
+    "section_path": "Hash Join › Challenges of Selecting Fewer Columns Using ORM Tools",
+    "token_estimate": 101,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0101",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 101,
+    "text": "[Section: Hash Join › Hibernate Solutions for Partial Object Fetching]\nHibernate’s native query language HQL solves the problem with the FETCH ALL PROPERTIES clause (see FewerColumnsInstrumentedHibernate.java):\nselect s from Sales s FETCH ALL PROPERTIES\n inner join fetch s.employee e FETCH ALL PROPERTIES\n where s.saleDate >:dt\nThe FETCH ALL PROPERTIES clause forces Hibernate to eagerly fetch the entity—even when using instrumented code and the LAZY annotation.\nAnother option for loading only selected columns is to use data transport objects (DTOs) instead of entities. This method works the same way in HQL and JPQL, that is you initialize an object in the query (FewerColumnsJPA.java sample):\nselect new SalesHeadDTO(s.saleDate , s.eurValue\n ,e.firstName, e.lastName)\n from Sales s\n join s.employee e\n where s.saleDate > :dt\nThe query selects the requested data only and returns a SalesHeadDTO object—a simple Java object (POJO), not an entity.",
+    "section_path": "Hash Join › Hibernate Solutions for Partial Object Fetching",
+    "token_estimate": 211,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0102",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 102,
+    "text": "[Section: Hash Join › Hibernate Solutions for Partial Object Fetching]\nSolving a real world performance problem does often involve a lot of existing code. Migrating that code to new classes is probably unreasonable. But byte-code instrumentation causes N+1 problems, which is likely worse than the original performance issue. The FewerColumnsJPA.java example uses a common interface for the entity and the DTO to solve the problem. The interface defines the getter methods only so that a read-only consumer can easily be changed to accept the the DTO as input. That is often sufficient because large hash joins are usually triggered by reporting procedures that do not update anything.\nIf you are building a new report, you could consider fetching the data via DTOs or a simple Map, like demonstrated in the FewerColumnsHibernate.java sample.",
+    "section_path": "Hash Join › Hibernate Solutions for Partial Object Fetching",
+    "token_estimate": 163,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0103",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 103,
+    "text": "[Section: Hash Join › Partial Object Fetching in Perl DBIx::Class Framework]\nPerlThe DBIx::Class framework does not act as entity manager so that inheritance doesn’t cause aliasing problems. The cookbook supports this approach. The following schema definition defines the Sales class on two levels:\npackage UseTheIndexLuke::Schema::Result::SalesHead;\nuse base qw/DBIx::Class::Core/;\n\n__PACKAGE__->table('sales');\n__PACKAGE__->add_columns(qw/sale_id employee_id subsidiary_id\n sale_date eur_value/);\n__PACKAGE__->set_primary_key(qw/sale_id/);\n__PACKAGE__->belongs_to('employee', 'Employees', \n {'foreign.employee_id' => 'self.employee_id'\n ,'foreign.subsidiary_id' => 'self.subsidiary_id'});\n\npackage UseTheIndexLuke::Schema::Result::Sales;\nuse base qw/UseTheIndexLuke::Schema::Result::SalesHead/;",
+    "section_path": "Hash Join › Partial Object Fetching in Perl DBIx::Class Framework",
+    "token_estimate": 200,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0104",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 104,
+    "text": "[Section: Hash Join › Sales Class and Prefetch Example]\n__PACKAGE__->table('sales');\n__PACKAGE__->add_columns(qw/junk/);\nThe Sales class is derived from the SalesHead class and adds the missing attribute. You can use both classes as you need them. Please note that the table setup is required in the derived class as well.\nYou can fetch all employee details via prefetch or just selected columns as shown below:\nmy @sales =\n $schema->resultset('SalesHead')\n ->search($cond\n ,{ join => 'employee'\n ,'+columns' => ['employee.first_name'\n ,'employee.last_name']\n }\n );\nIt is not possible to load only selected columns from the root table—SalesHead in this case.",
+    "section_path": "Hash Join › Sales Class and Prefetch Example",
+    "token_estimate": 152,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0105",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 105,
+    "text": "[Section: Hash Join › DBIx::Class SQL Example]\nDBIx::Class 0.08192 generates the following SQL. It fetches all columns from the SALES table and the selected attributes from EMPLOYEES:\nSELECT me.sale_id,\n me.employee_id,\n me.subsidiary_id,\n me.sale_date,\n me.eur_value,\n employee.first_name,\n employee.last_name\n FROM sales me\n JOIN employees employee\n ON( employee.employee_id = me.employee_id\n AND employee.subsidiary_id = me.subsidiary_id)\n WHERE(sale_date > ?)",
+    "section_path": "Hash Join › DBIx::Class SQL Example",
+    "token_estimate": 120,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0106",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 106,
+    "text": "[Section: Hash Join › Doctrine PHP Partial Object Loading]\nPHPVersion 2 of the Doctrine framework supports attribute selection at runtime. The documentation states that the partially loaded objects might behave oddly and requires the partial keyword to acknowledge the risks. Furthermore, you must select the primary key columns explicitly:\n$qb = $em->createQueryBuilder();\n$qb->select('partial s.{sale_id, sale_date, eur_value},'\n . 'partial e.{employee_id, subsidiary_id, '\n . 'first_name , last_name}')\n ->from('Sales', 's')\n ->join('s.employee', 'e')\n ->where(\"s.sale_date > :dt\")\n ->setParameter('dt', $dt, Type::DATETIME);\nThe generated SQL contains the requested columns and once more the SUBSIDIARY_ID and EMPLOYEE_ID from the SALES table.\nSELECT s0_.sale_id AS sale_id0,\n s0_.sale_date AS sale_date1,\n s0_.eur_value AS eur_value2,\n e1_.employee_id AS employee_id3,\n e1_.subsidiary_id AS subsidiary_id4,\n e1_.first_name AS first_name5,\n e1_.last_name AS last_name6,\n s0_.subsidiary_id AS subsidiary_id7,\n s0_.employee_id AS employee_id8",
+    "section_path": "Hash Join › Doctrine PHP Partial Object Loading",
+    "token_estimate": 266,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0107",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 107,
+    "text": "[Section: Hash Join › Doctrine PHP Partial Object Loading]\nFROM sales s0_\n INNER JOIN employees e1_\n ON s0_.subsidiary_id = e1_.subsidiary_id\n AND s0_.employee_id = e1_.employee_id\n WHERE s0_.sale_date > ?\nThe returned objects are compatible with fully loaded objects, but the missing columns remain uninitialized. Accessing them does not trigger an exception.",
+    "section_path": "Hash Join › Doctrine PHP Partial Object Loading",
+    "token_estimate": 87,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0108",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 108,
+    "text": "[Section: Hash Join › Hash Join Notes and Facts]\nNote\nMySQL introduced the hash join with version 8.0.18 in 2019.\n\nFactbox\nHash joins do not need indexes on the join predicates. They use the hash table instead.\n\nA hash join uses indexes only if the index supports the independent predicates.\n\nReduce the hash table size to improve performance; either horizontally (less rows) or vertically (less columns).\n\nHash joins cannot perform joins that have range conditions in the join predicates (theta joins).",
+    "section_path": "Hash Join › Hash Join Notes and Facts",
+    "token_estimate": 105,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0109",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 109,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0110",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 110,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0111",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 111,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0112",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 112,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0113",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 113,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nNested Loops\nHash Join\nSort Merge\n\nClustering Data\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 72,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0114",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 114,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0115",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 115,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0116",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 116,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0117",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 117,
+    "text": "[Section: 6 Sort-Merge Join in SQL databases: Oracle, SQL Server, PostgreSQL › Sort-Merge Join Overview]\nSort-Merge Join in SQL databases: Oracle, SQL Server, PostgreSQL\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents › The Join Operation ›",
+    "section_path": "6 Sort-Merge Join in SQL databases: Oracle, SQL Server, PostgreSQL › Sort-Merge Join Overview",
+    "token_estimate": 77,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0118",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 118,
+    "text": "[Section: Sort Merge]\nThe sort-merge join combines two sorted lists like a zipper. Both sides of the join must be sorted by the join predicates.\nA sort-merge join needs the same indexes as the hash join, that is an index for the independent conditions to read all candidate records in one shot. Indexing the join predicates is useless. Everything is just like a hash join so far. Nevertheless there is one aspect that is unique to the sort-merge join: absolute symmetry. The join order does not make any difference—not even for performance. This property is very useful for outer joins. For other algorithms the direction of the outer joins (left or right) implies the join order—but not for the sort-merge join. The sort-merge join can even do a left and right outer join at the same time—a so-called full outer join, like shown in the following animation.",
+    "section_path": "Sort Merge",
+    "token_estimate": 180,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0119",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 119,
+    "text": "[Section: Figure 4.1 Sort-Merge Join Executing a FULL OUTER JOIN › Sort-Merge Join Performance and Usage]\nAlthough the sort-merge join performs very well once the inputs are sorted, it is hardly used because sorting both sides is very expensive. The hash join, on the other hand, needs to preprocess only one side.",
+    "section_path": "Figure 4.1 Sort-Merge Join Executing a FULL OUTER JOIN › Sort-Merge Join Performance and Usage",
+    "token_estimate": 70,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0120",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 120,
+    "text": "[Section: Figure 4.1 Sort-Merge Join Executing a FULL OUTER JOIN › Advantages of Sort-Merge Join with Sorted Inputs]\nThe strength of the sort-merge join emerges if the inputs are already sorted. This is possible by exploiting the index order to avoid the sort operations entirely. Chapter 6, “Sorting and Grouping”, explains this concept in detail. The hash join algorithm is superior in many cases nevertheless.",
+    "section_path": "Figure 4.1 Sort-Merge Join Executing a FULL OUTER JOIN › Advantages of Sort-Merge Join with Sorted Inputs",
+    "token_estimate": 88,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0121",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 121,
+    "text": "[Section: Figure 4.1 Sort-Merge Join Executing a FULL OUTER JOIN › Additional Facts about Sort-Merge Join]\nFactbox\nSort-merge joins do not need indexes on the join predicates.\n\nMySQL does not support sort-merge joins at all.",
+    "section_path": "Figure 4.1 Sort-Merge Join Executing a FULL OUTER JOIN › Additional Facts about Sort-Merge Join",
+    "token_estimate": 54,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0122",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 122,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0123",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 123,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0124",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 124,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0125",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 125,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0126",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 126,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nNested Loops\nHash Join\nSort Merge\n\nClustering Data\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 72,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0127",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 127,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0128",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 128,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0129",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 129,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0130",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 130,
+    "text": "[Section: 7 Effects of ORDER BY and GROUP BY on SQL performance › Effects of ORDER BY and GROUP BY on SQL performance]\nURL: https://use-the-index-luke.com/sql/sorting-grouping\n\nEffects of ORDER BY and GROUP BY on SQL performance\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents ›",
+    "section_path": "7 Effects of ORDER BY and GROUP BY on SQL performance › Effects of ORDER BY and GROUP BY on SQL performance",
+    "token_estimate": 86,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0131",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 131,
+    "text": "[Section: Sorting and Grouping › Sorting and Index Usage]\nSorting is a very resource intensive operation. It needs a fair amount of CPU time, but the main problem is that the database must temporarily buffer the results. After all, a sort operation must read the complete input before it can produce the first output. Sort operations cannot be executed in a pipelined manner—this can become a problem for large data sets.\nAn index provides an ordered representation of the indexed data: this principle was already described in Chapter 1. We could also say that an index stores the data in a presorted fashion. The index is, in fact, sorted just like when using the index definition in an order by clause. It is therefore no surprise that we can use indexes to avoid the sort operation to satisfy an order by clause.",
+    "section_path": "Sorting and Grouping › Sorting and Index Usage",
+    "token_estimate": 165,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0132",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 132,
+    "text": "[Section: Sorting and Grouping › Sorting and Index Usage]\nIronically, an INDEX RANGE SCAN also becomes inefficient for large data sets—especially when followed by a table access. This can nullify the savings from avoiding the sort operation. A FULL TABLE SCAN with an explicit sort operation might be even faster in this case. Again, it is the optimizer’s job to evaluate the different execution plans and select the best one.",
+    "section_path": "Sorting and Grouping › Sorting and Index Usage",
+    "token_estimate": 85,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0133",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 133,
+    "text": "[Section: Sorting and Grouping › Pipelined Order By and Indexing Powers]\nAn indexed order by execution not only saves the sorting effort, however; it is also able to return the first results without processing all input data. The order by is thus executed in a pipelined manner. Chapter 7Partial Results, explains how to exploit the pipelined execution to implement efficient pagination queries. This makes the pipelined order by so important that I refer to it as the third power of indexing.\nNote\nThe B-Tree traversal is the first power of indexing.\nClustering is the second power of indexing.\nPipelined order by is the third power of indexing.",
+    "section_path": "Sorting and Grouping › Pipelined Order By and Indexing Powers",
+    "token_estimate": 138,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0134",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 134,
+    "text": "[Section: Sorting and Grouping › Chapter Overview]\nThis chapter explains how to use an index for a pipelined order by execution. To this end we have to pay special attention to the interactions with the where clause and also to ASC and DESC modifiers. The chapter concludes by applying these techniques to group by clauses as well.",
+    "section_path": "Sorting and Grouping › Chapter Overview",
+    "token_estimate": 66,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0135",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 135,
+    "text": "[Section: Contents › Indexed Order By — where clause interactions]\nIndexed Order By — where clause interactions\n\nASC/DESC and NULL FIRST/LAST — changing index order\n\nIndexed Group By — Pipelining group by",
+    "section_path": "Contents › Indexed Order By — where clause interactions",
+    "token_estimate": 43,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0136",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 136,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0137",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 137,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0138",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 138,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0139",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 139,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0140",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 140,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nClustering Data\nSorting and GroupingIndexing Order By\nIndexing ASC, DESC and NULLS FIRST/LAST\nIndexing Group By\n\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 83,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0141",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 141,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0142",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 142,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0143",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 143,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0144",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 144,
+    "text": "[Section: 8 Partial results: getting rows X to Y efficiently › Partial results: getting rows X to Y efficiently]\nPartial results: getting rows X to Y efficiently\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents ›",
+    "section_path": "8 Partial results: getting rows X to Y efficiently › Partial results: getting rows X to Y efficiently",
+    "token_estimate": 67,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0145",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 145,
+    "text": "[Section: Partial Results › Introduction to Partial Results and Pipelined Order By]\nSometimes you do not need the full result of an SQL query but only the first few rows—e.g., to show only the ten most recent messages. In this case, it is also common to allow users to browse through older messages—either using traditional paging navigation or the more modern “infinite scrolling” variant. The related SQL queries used for this function can, however, cause serious performance problems if all messages must be sorted in order to find the most recent ones. A pipelined order by is therefore a very powerful means of optimization for such queries.\nUsing a pipelined order by is not only about saving the effort to sort the result, it is more about delivering the first results without reading and sorting all rows. That means the pipelined order by has very low startup costs. It is therefore possible to abort the execution after fetching a few rows without discarding the efforts to prepare the final result.",
+    "section_path": "Partial Results › Introduction to Partial Results and Pipelined Order By",
+    "token_estimate": 202,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0146",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 146,
+    "text": "[Section: Partial Results › Purpose and Demonstration of Pipelined Order By]\nThis chapter demonstrates how to use a pipelined order by to efficiently retrieve partial results. Although the syntax of these queries varies from database to database, they still execute the queries in a very similar way. Once again, this illustrates that they all put their pants on one leg at a time.",
+    "section_path": "Partial Results › Purpose and Demonstration of Pipelined Order By",
+    "token_estimate": 76,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0147",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 147,
+    "text": "[Section: Contents › Selecting Top-N Rows]\nSelecting Top-N Rows — if you need the first few rows only",
+    "section_path": "Contents › Selecting Top-N Rows",
+    "token_estimate": 25,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0148",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 148,
+    "text": "[Section: Contents › Fetching The Next Page]\nFetching The Next Page — The offset and seek methods compared",
+    "section_path": "Contents › Fetching The Next Page",
+    "token_estimate": 22,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0149",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 149,
+    "text": "[Section: Contents › Window-Functions]\nWindow-Functions — Pagination using analytic queries",
+    "section_path": "Contents › Window-Functions",
+    "token_estimate": 17,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0150",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 150,
+    "text": "[Section: Contents › Subscription Note]\nPrevious pageNext page\nYou can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.",
+    "section_path": "Contents › Subscription Note",
+    "token_estimate": 51,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0151",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 151,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0152",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 152,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0153",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 153,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0154",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 154,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0155",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 155,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nClustering Data\nSorting and Grouping\nPartial ResultsQuerying Top-N Rows\nPaging Through Results\nUsing Window Functions for Efficient Pagination\n\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 79,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0156",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 156,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0157",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 157,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0158",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 158,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0159",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 159,
+    "text": "[Section: 9 Clustered indexes are index-organized tables › Clustered indexes are index-organized tables]\nClustered indexes are index-organized tables\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents › Clustering Data ›",
+    "section_path": "9 Clustered indexes are index-organized tables › Clustered indexes are index-organized tables",
+    "token_estimate": 76,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0160",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 160,
+    "text": "[Section: Index-Organized Tables and Clustered Indexes › Index-Only Scan and Index-Organized Tables]\nThe index-only scan executes an SQL statement using only the redundant data stored in the index. The original data in the heap table is not needed. If we take that concept to the next level and put all columns into the index, you may wonder why we need the heap table.\nSome databases can indeed use an index as primary table store. The Oracle database calls this concept index-organized tables (IOT), other databases use the term clustered index. In this section, both terms are used to either put the emphasis on the table or the index characteristics as needed.\nAn index-organized table is thus a B-tree index without a heap table. This results in two benefits: (1) it saves the space for the heap structure; (2) every access on a clustered index is automatically an index-only scan. Both benefits sound promising but are hardly achievable in practice.",
+    "section_path": "Index-Organized Tables and Clustered Indexes › Index-Only Scan and Index-Organized Tables",
+    "token_estimate": 199,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0161",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 161,
+    "text": "[Section: Index-Organized Tables and Clustered Indexes › Drawbacks of Index-Organized Tables and Secondary Indexes]\nThe drawbacks of an index-organized table become apparent when creating another index on the same table. Analogous to a regular index, a so-called secondary index refers to the original table data—which is stored in the clustered index. There, the data is not stored statically as in a heap table but can move at any time to maintain the index order. It is therefore not possible to store the physical location of the rows in the index-organized table in the secondary index. The database must use a logical key instead.\nThe following figures show an index lookup for finding all sales on May 23rd 2012. For comparison, we will first look at Figure 5.2 that shows the process when using a heap table. The execution involves two steps: (1) the INDEX RANGE SCAN; (2) the TABLE ACCESS BY INDEX ROWID.",
+    "section_path": "Index-Organized Tables and Clustered Indexes › Drawbacks of Index-Organized Tables and Secondary Indexes",
+    "token_estimate": 198,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0162",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 162,
+    "text": "[Section: Figure 5.2 Index-Based Access on a Heap Table › Index-Based Access on a Heap Table]\nAlthough the table access might become a bottleneck, it is still limited to one read operation per row because the index has the ROWID as a direct pointer to the table row. The database can immediately load the row from the heap table because the index has its exact position. The picture changes, however, when using a secondary index on an index-organized table. A secondary index does not store a physical pointer (ROWID) but only the key values of the clustered index—the so-called clustering key. Often that is the primary key of the index-organized table.",
+    "section_path": "Figure 5.2 Index-Based Access on a Heap Table › Index-Based Access on a Heap Table",
+    "token_estimate": 137,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0163",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 163,
+    "text": "[Section: Why Secondary Indexes have no ROWID › Limitations of Direct Pointers in Secondary Indexes]\nA direct pointer to the table row would be desirable for a secondary index as well. But that is only possible, if the table row stays at fixed storage positions. That is, unfortunately, not possible if the row is part of an index structure, which is kept in order. Keeping the index order needs to move rows occasionally. This is also true for operations that do not affect the row itself. An insert statement, for example, might split a leaf node to gain space for the new entry. That means that some entries are moved to a new data block at a different place.",
+    "section_path": "Why Secondary Indexes have no ROWID › Limitations of Direct Pointers in Secondary Indexes",
+    "token_estimate": 140,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0164",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 164,
+    "text": "[Section: Why Secondary Indexes have no ROWID › Heap Tables and Row Stability]\nA heap table, on the other hand, doesn’t keep the rows in any order. The database saves new entries wherever it finds enough space. Once written, data doesn’t move in heap tables.",
+    "section_path": "Why Secondary Indexes have no ROWID › Heap Tables and Row Stability",
+    "token_estimate": 58,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0165",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 165,
+    "text": "[Section: Why Secondary Indexes have no ROWID › Accessing Data via Secondary Indexes]\nAccessing a secondary index does not deliver a ROWID but a logical key for searching the clustered index. A single access, however, is not sufficient for searching clustered index—it requires a full tree traversal. That means that accessing a table via a secondary index searches two indexes: the secondary index once (INDEX RANGE SCAN), then the clustered index for each row found in the secondary index (INDEX UNIQUE SCAN).",
+    "section_path": "Why Secondary Indexes have no ROWID › Accessing Data via Secondary Indexes",
+    "token_estimate": 101,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0166",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 166,
+    "text": "[Section: Figure 5.3 Secondary Index on an IOT › Secondary Index and Index-Organized Table Overview]\nFigure 5.3 makes it clear, that the B-tree of the clustered index stands between the secondary index and the table data. Accessing an index-organized table via a secondary index is very inefficient, and it can be prevented in the same way one prevents a table access on a heap table: by using an index-only scan—in this case better described as “secondary-index-only scan”. The performance advantage of an index-only scan is even bigger because it not only prevents a single access but an entire INDEX UNIQUE SCAN.\nImportant\nAccessing an index-organized table via a secondary index is very inefficient.",
+    "section_path": "Figure 5.3 Secondary Index on an IOT › Secondary Index and Index-Organized Table Overview",
+    "token_estimate": 147,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0167",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 167,
+    "text": "[Section: Figure 5.3 Secondary Index on an IOT › Secondary Index Stores Clustering Key]\nUsing this example we can also see that databases exploit all the redundancies they have. Bear in mind that a secondary index stores the clustering key for each index entry. Consequently, we can query the clustering key from a secondary index without accessing the index-organized table:\nSELECT sale_id\n FROM sales_iot\n WHERE sale_date = ?\n-------------------------------------------------\n| Id | Operation | Name | Cost |\n-------------------------------------------------\n| 0 | SELECT STATEMENT | | 4 |\n|* 1 | INDEX RANGE SCAN| SALES_IOT_DATE | 4 |\n-------------------------------------------------\n\nPredicate Information (identified by operation id):\n---------------------------------------------------\n 1 - access(\"SALE_DATE\"=:DT)\nThe table SALES_IOT is an index-organized table that uses SALE_ID as clustering key. Although the index SALE_IOT_DATE is on the SALE_DATE column only, it still has a copy of the clustering key SALE_ID so it can satisfy the query using the secondary index only.",
+    "section_path": "Figure 5.3 Secondary Index on an IOT › Secondary Index Stores Clustering Key",
+    "token_estimate": 214,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0168",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 168,
+    "text": "[Section: Figure 5.3 Secondary Index on an IOT › Selecting Other Columns Requires Additional Access]\nWhen selecting other columns, the database has to run an INDEX UNIQUE SCAN on the clustered index for each row:\nSELECT eur_value\n FROM sales_iot\n WHERE sale_date = ?\n---------------------------------------------------\n| Id | Operation | Name | Cost |\n---------------------------------------------------\n| 0 | SELECT STATEMENT | | 13 |\n|* 1 | INDEX UNIQUE SCAN| SALES_IOT_PK | 13 |\n|* 2 | INDEX RANGE SCAN| SALES_IOT_DATE | 4 |\n---------------------------------------------------",
+    "section_path": "Figure 5.3 Secondary Index on an IOT › Selecting Other Columns Requires Additional Access",
+    "token_estimate": 123,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0169",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 169,
+    "text": "[Section: Figure 5.3 Secondary Index on an IOT › Selecting Other Columns Requires Additional Access]\nPredicate Information (identified by operation id):\n---------------------------------------------------\n 1 - access(\"SALE_DATE\"=:DT)\n 2 - access(\"SALE_DATE\"=:DT)\nIndex-organized tables and clustered indexes are, after all, not as useful as it seems at first sight. Performance improvements on the clustered index are easily lost on when using a secondary index. The clustering key is usually longer than a ROWID so that the secondary indexes are larger than they would be on a heap table, often eliminating the savings from the omission of the heap table. The strength of index-organized tables and clustered indexes is mostly limited to tables that do not need a second index. Heap tables have the benefit of providing a stationary master copy that can be easily referenced.\nImportant\nTables with one index only are best implemented as clustered indexes or index-organized tables.",
+    "section_path": "Figure 5.3 Secondary Index on an IOT › Selecting Other Columns Requires Additional Access",
+    "token_estimate": 192,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0170",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 170,
+    "text": "[Section: Figure 5.3 Secondary Index on an IOT › Selecting Other Columns Requires Additional Access]\nTables with more indexes can often benefit from heap tables. You can still use index-only scans to avoid the table access. This gives you the select performance of a clustered index without slowing down other indexes.",
+    "section_path": "Figure 5.3 Secondary Index on an IOT › Selecting Other Columns Requires Additional Access",
+    "token_estimate": 63,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0171",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 171,
+    "text": "[Section: Figure 5.3 Secondary Index on an IOT › Database Support for Index-Organized Tables and Clustered Indexes]\nDatabase support for index-organized tables and clustered index is very inconsistent. The following overview explains the most important specifics.\nDb2 (LUW)\nDb2 doesn’t have index-organized tables but uses the term “clustered index“ for a different feature. It uses a heap table, but tries to insert new rows in the same block as nearby rows in the index.\nMySQL\nThe MyISAM engine only uses heap tables while the InnoDB engine always uses clustered indexes. That means you do not directly have a choice.\nOracle\nThe Oracle database uses heap tables by default. Index-organized tables can be created using the ORGANIZATION INDEX clause:\nCREATE TABLE (\n id NUMBER NOT NULL PRIMARY KEY,\n [...]\n) ORGANIZATION INDEX\nThe Oracle database always uses the primary key as the clustering key.\nPostgreSQL\nPostgreSQL only uses heap tables.\nYou can, however, use the CLUSTER clause to align the contents of the heap table with an index.\nSQL Server",
+    "section_path": "Figure 5.3 Secondary Index on an IOT › Database Support for Index-Organized Tables and Clustered Indexes",
+    "token_estimate": 226,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0172",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 172,
+    "text": "[Section: Figure 5.3 Secondary Index on an IOT › Database Support for Index-Organized Tables and Clustered Indexes]\nBy default SQL Server uses clustered indexes (index-organized tables) using the primary key as clustering key. Nevertheless you can use arbitrary columns for the clustering key—even non-unique columns.\nTo create a heap table you must use the NONCLUSTERED clause in the primary key definition:\nCREATE TABLE (\n id NUMBER NOT NULL,\n [...]\n CONSTRAINT pk PRIMARY KEY NONCLUSTERED (id)\n)\nDropping a clustered index transforms the table into a heap table.\nSQL Server’s default behavior often causes performance problems when using secondary indexes.",
+    "section_path": "Figure 5.3 Secondary Index on an IOT › Database Support for Index-Organized Tables and Clustered Indexes",
+    "token_estimate": 135,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0173",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 173,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0174",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 174,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0175",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 175,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0176",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 176,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0177",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 177,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nClustering DataIntentional Index Filter-Predicates\nIndex-Only Scan\nIndex-Organized Tables\n\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 81,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0178",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 178,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0179",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 179,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0180",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 180,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0181",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 181,
+    "text": "[Section: 10 Reading Database Execution Plans › Reading Database Execution Plans]\nURL: https://use-the-index-luke.com/sql/explain-plan\n\nReading Database Execution Plans\n\nDeutschFrançaisEnglishEspañol日本語\n[ DE | FR | ES | JA ]\nby Markus Winand.\n\nTable of Contents ›",
+    "section_path": "10 Reading Database Execution Plans › Reading Database Execution Plans",
+    "token_estimate": 67,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0182",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 182,
+    "text": "[Section: Execution Plans]\nBefore the database can execute an SQL statement, the optimizer has to create an execution plan for it. The database then executes this plan in a step-by-step manner. In this respect, the optimizer is very similar to a compiler because it translates the source code (SQL statement) into an executable program (execution plan).\nThe execution plan is the first place to look when searching for the cause of slow statements. The following sections explain how to retrieve and read an execution plan to optimize performance in various databases.",
+    "section_path": "Execution Plans",
+    "token_estimate": 106,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0183",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 183,
+    "text": "[Section: Contents › Db2 (LUW)]\nDb2 (LUW) : Getting • Operations • Access vs. filter predicates",
+    "section_path": "Contents › Db2 (LUW)",
+    "token_estimate": 27,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0184",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 184,
+    "text": "[Section: Contents › MySQL]\nMySQL : Getting • Operations • Access vs. filter predicates",
+    "section_path": "Contents › MySQL",
+    "token_estimate": 18,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0185",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 185,
+    "text": "[Section: Contents › Oracle]\nOracle : Getting • Operations • Access vs. filter predicates",
+    "section_path": "Contents › Oracle",
+    "token_estimate": 18,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0186",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 186,
+    "text": "[Section: Contents › PostgreSQL]\nPostgreSQL : Getting • Operations • Access vs. filter predicates",
+    "section_path": "Contents › PostgreSQL",
+    "token_estimate": 19,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0187",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 187,
+    "text": "[Section: Contents › SQL Server]\nSQL Server : Getting • Operations • Access vs. filter predicates",
+    "section_path": "Contents › SQL Server",
+    "token_estimate": 20,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0188",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 188,
+    "text": "[Section: Contents › SQLite]\nSQLite : Getting • Operations",
+    "section_path": "Contents › SQLite",
+    "token_estimate": 12,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0189",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 189,
+    "text": "[Section: Contents › Gupta SQLBase]\nGupta SQLBase : Getting • Operations",
+    "section_path": "Contents › Gupta SQLBase",
+    "token_estimate": 18,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0190",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 190,
+    "text": "[Section: Contents › Additional Information]\nPrevious pageNext page\nYou can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.",
+    "section_path": "Contents › Additional Information",
+    "token_estimate": 51,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0191",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 191,
+    "text": "[Section: About the Author]\nMarkus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.",
+    "section_path": "About the Author",
+    "token_estimate": 59,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0192",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 192,
+    "text": "[Section: Buy the Book]\nThe essence of SQL tuning in 200 pages\nBuy now!\n(paperback and/or PDF)\nPaperback also available at Amazon.com.",
+    "section_path": "Buy the Book",
+    "token_estimate": 35,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0193",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 193,
+    "text": "[Section: Hire Markus]\nMarkus offers SQL training and consulting for developers working at companies of all sizes. \nLearn more »",
+    "section_path": "Hire Markus",
+    "token_estimate": 28,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0194",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 194,
+    "text": "[Section: The 3-Minute Quiz]\nExpert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›",
+    "section_path": "The 3-Minute Quiz",
+    "token_estimate": 32,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0195",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 195,
+    "text": "[Section: Table of Contents › Table of Contents]\nPreface\nAnatomy of an Index\nThe Where Clause\nPerformance and Scalability\nThe Join Operation\nClustering Data\nSorting and Grouping\nPartial Results\nModifying Data\nExecution Plans\nDb2 (LUW)\nMySQL\nOracle\nPostgreSQL\nSQL Server\nSQLite\nGupta SQLBase\nMyth Directory\nExample Schema\nGlossary",
+    "section_path": "Table of Contents › Table of Contents",
+    "token_estimate": 86,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0196",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 196,
+    "text": "[Section: Latest Blog Posts]\nAutomatic Rewrite of Date and Time Ranges\nA Close Look at the Index Include Clause\nUpcoming Training: SQL Performance Kick-Start and modern SQL\nSpanish Anyone?\nNews Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases\nBig News: new SQL standard, cloud wars, ACIDRain\nBig News in Databases\nOn Uber’s Choice of Databases\nModern SQL in PostgreSQL [and other databases]",
+    "section_path": "Latest Blog Posts",
+    "token_estimate": 96,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0197",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 197,
+    "text": "[Section: Geek Ware]\nStickers\nCoasters\nBooks\nMugs",
+    "section_path": "Geek Ware",
+    "token_estimate": 16,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:use-the-index-luke::c0198",
+    "doc_id": "url:use-the-index-luke",
+    "ordinal": 198,
+    "text": "[Section: Connect with Markus Winand › Connect with Markus Winand]\nSubscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky\n\nCopyright 2010-2026 Markus Winand. All righs reserved.\nLegal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR",
+    "section_path": "Connect with Markus Winand › Connect with Markus Winand",
+    "token_estimate": 80,
+    "title": "Use The Index, Luke (SQL indexing)",
+    "topics": [
+      "databases"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]

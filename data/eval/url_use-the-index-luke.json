@@ -1,0 +1,402 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:use-the-index-luke",
+  "title": "Use The Index, Luke (SQL indexing)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "util_q01",
+      "doc_id": "url:use-the-index-luke",
+      "question": "According to Use The Index, Luke, how effective is SQL indexing as a tuning method, and how often is it neglected?",
+      "answer_reference": "SQL indexing is the most effective tuning method, yet it is often neglected during development.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "SQL Indexing and Tuning e-Book",
+          "quote": "SQL indexing is the most effective tuning method—yet it is often neglected during development.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q02",
+      "doc_id": "url:use-the-index-luke",
+      "question": "What must the optimizer create before the database can execute an SQL statement, and why inspect it for slow queries?",
+      "answer_reference": "An execution plan; it is the first place to look for the cause of slow statements.",
+      "relevant_anchors": [
+        {
+          "page": 10,
+          "section": "Execution Plans",
+          "quote": "Before the database can execute an SQL statement, the optimizer has to create an execution plan for it. The database then executes this plan in a step-by-step manner. In this respect, the optimizer is very similar to a compiler because it translates the source code (SQL statement) into an executable program (execution plan).",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0182"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0182"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q03",
+      "doc_id": "url:use-the-index-luke",
+      "question": "Why is the SQL equality operator still a performance risk despite being trivial?",
+      "answer_reference": "It is the most frequently used operator, yet indexing mistakes are common—especially for combined conditions.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "The Equality Operator",
+          "quote": "The equality operator is both the most trivial and the most frequently used SQL operator. Indexing mistakes that affect performance are still very common and where clauses that combine multiple conditions are particularly vulnerable.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0025"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0025"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q04",
+      "doc_id": "url:use-the-index-luke",
+      "question": "Can inequality operators like <, >, and BETWEEN use indexes?",
+      "answer_reference": "Yes—they can use indexes just like the equals operator.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Searching for Ranges",
+          "quote": "Inequality operators such as <, > and between can use indexes just like the equals operator explained above.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0039"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q05",
+      "doc_id": "url:use-the-index-luke",
+      "question": "How do range operations affect multi-column index column order?",
+      "answer_reference": "They limit the choice of column order and can even rule out all optimal indexing options.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "Searching for Ranges",
+          "quote": "Using these operations limits the choice of the column order in multi-column indexes. This limitation can even rule out all optimal indexing options—there are queries where you simply cannot define a “correct” column order at all.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0039"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0039"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q06",
+      "doc_id": "url:use-the-index-luke",
+      "question": "What is the nested loops join and how does it work?",
+      "answer_reference": "It is the most fundamental join algorithm: an outer driving query plus a second query per driving row for the other table.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Nested Loops",
+          "quote": "The nested loops join is the most fundamental join algorithm. It works like using two nested queries: the outer or driving query to fetch the results from one table and a second query for each row from the driving query to fetch the corresponding data from the other table.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0053"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q07",
+      "doc_id": "url:use-the-index-luke",
+      "question": "Why are ORM tools associated with the N+1 selects problem?",
+      "answer_reference": "ORMs make accidental nested selects easy, and N+1 selects have gained sad notoriety.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Nested Loops",
+          "quote": "Object-relational mapping (ORM) tools are particularly “helpful” in this respect…to the extent that the so-called N+1 selects problem has gained a sad notoriety in the field.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0053"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0053"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q08",
+      "doc_id": "url:use-the-index-luke",
+      "question": "What weak spot of nested loops does the hash join algorithm target?",
+      "answer_reference": "The many B-tree traversals when executing the inner query.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Hash Join",
+          "quote": "The hash join algorithm aims for the weak spot of the nested loops join: the many B-tree traversals when executing the inner query.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0086"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q09",
+      "doc_id": "url:use-the-index-luke",
+      "question": "What should you index to improve hash join performance?",
+      "answer_reference": "Independent WHERE predicates only—not the join columns.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "Hash Join",
+          "quote": "The indexing strategy for a hash join is very different because there is no need to index the join columns. Only indexes for independent where predicates improve hash join performance.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0086"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q10",
+      "doc_id": "url:use-the-index-luke",
+      "question": "How does a sort-merge join combine its inputs?",
+      "answer_reference": "Like a zipper over two lists sorted by the join predicates.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Sort Merge",
+          "quote": "The sort-merge join combines two sorted lists like a zipper. Both sides of the join must be sorted by the join predicates.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0118"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0118"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q11",
+      "doc_id": "url:use-the-index-luke",
+      "question": "Why is the sort-merge join rarely used despite performing well on sorted inputs?",
+      "answer_reference": "Sorting both sides is very expensive; hash join only preprocesses one side.",
+      "relevant_anchors": [
+        {
+          "page": 6,
+          "section": "Sort Merge",
+          "quote": "Although the sort-merge join performs very well once the inputs are sorted, it is hardly used because sorting both sides is very expensive. The hash join, on the other hand, needs to preprocess only one side.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0119"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0119"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q12",
+      "doc_id": "url:use-the-index-luke",
+      "question": "Why is sorting resource intensive for SQL queries?",
+      "answer_reference": "It uses CPU and must buffer the full input before producing the first output—no pipelined execution.",
+      "relevant_anchors": [
+        {
+          "page": 7,
+          "section": "Sorting and Grouping",
+          "quote": "Sorting is a very resource intensive operation. It needs a fair amount of CPU time, but the main problem is that the database must temporarily buffer the results. After all, a sort operation must read the complete input before it can produce the first output. Sort operations cannot be executed in a pipelined manner—this can become a problem for large data sets.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0131"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0131"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q13",
+      "doc_id": "url:use-the-index-luke",
+      "question": "How does a pipelined ORDER BY help partial-result / pagination queries?",
+      "answer_reference": "It delivers the first rows without reading and sorting all rows, enabling early abort after fetching a few rows.",
+      "relevant_anchors": [
+        {
+          "page": 8,
+          "section": "Partial Results",
+          "quote": "Using a pipelined order by is not only about saving the effort to sort the result, it is more about delivering the first results without reading and sorting all rows. That means the pipelined order by has very low startup costs. It is therefore possible to abort the execution after fetching a few rows without discarding the efforts to prepare the final result.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0145"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0145"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q14",
+      "doc_id": "url:use-the-index-luke",
+      "question": "What are index-organized tables and clustered indexes?",
+      "answer_reference": "Using an index as the primary table store: Oracle calls it IOT; other databases call it a clustered index—a B-tree without a heap table.",
+      "relevant_anchors": [
+        {
+          "page": 9,
+          "section": "Index-Organized Tables and Clustered Indexes",
+          "quote": "Some databases can indeed use an index as primary table store. The Oracle database calls this concept index-organized tables (IOT), other databases use the term clustered index.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0160"
+          ]
+        },
+        {
+          "page": 9,
+          "section": "Index-Organized Tables and Clustered Indexes",
+          "quote": "An index-organized table is thus a B-tree index without a heap table.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0160"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0160"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "util_q15",
+      "doc_id": "url:use-the-index-luke",
+      "question": "How do nested loops and hash joins differ in indexing strategy, and why does that matter for ORM-heavy apps?",
+      "answer_reference": "Nested loops (and accidental ORM N+1 selects) drive many inner B-tree lookups; hash joins avoid that by probing a hash table and only need indexes on independent WHERE predicates, not join columns.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "Nested Loops",
+          "quote": "Object-relational mapping (ORM) tools are particularly “helpful” in this respect…to the extent that the so-called N+1 selects problem has gained a sad notoriety in the field.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0053"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "Hash Join",
+          "quote": "The indexing strategy for a hash join is very different because there is no need to index the join columns. Only indexes for independent where predicates improve hash join performance.",
+          "chunk_ids": [
+            "url:use-the-index-luke::c0086"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:use-the-index-luke::c0053",
+        "url:use-the-index-luke::c0086"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T02:45:00Z",
+      "notes": null
+    }
+  ]
+}

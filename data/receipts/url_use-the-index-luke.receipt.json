@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:use-the-index-luke",
+  "arxiv_id": null,
+  "pdf_url": "https://use-the-index-luke.com/",
+  "pdf_path": "data/raw/url_use-the-index-luke.txt",
+  "pdf_sha256": "dac98ed4702a2ae5e73b786092d8ea27986d930c1c6af168ed14e627677ee585",
+  "byte_size": 71924,
+  "fetched_at": "2026-11-29T02:42:37.029853Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://use-the-index-luke.com/",
+    "https://use-the-index-luke.com/sql/where-clause/the-equals-operator",
+    "https://use-the-index-luke.com/sql/where-clause/searching-for-ranges",
+    "https://use-the-index-luke.com/sql/join/nested-loops-join-n1-problem",
+    "https://use-the-index-luke.com/sql/join/hash-join-partial-objects",
+    "https://use-the-index-luke.com/sql/join/sort-merge-join",
+    "https://use-the-index-luke.com/sql/sorting-grouping",
+    "https://use-the-index-luke.com/sql/partial-results",
+    "https://use-the-index-luke.com/sql/clustering/index-organized-clustered-index",
+    "https://use-the-index-luke.com/sql/explain-plan"
+  ]
+}

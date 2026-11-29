@@ -1,6 +1,9 @@
 {
   "schema_version": "v1",
   "description": "Curated Phase 1 seed list \u2014 no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 6B gRPC docs (url:grpc-docs) done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 4D LLaMA (arxiv:2302.13971) done. Batch 4D LLM survey (arxiv:2303.18223) done; Batch 7C Chinchilla (arxiv:2203.15556) done; Batch 7C AWQ (arxiv:2306.00978) done; Batch 4B Reflexion (arxiv:2303.11366) done; Batch 4B Voyager (arxiv:2305.16291) done; Batch 4B MemGPT (arxiv:2310.08560) done; Batch 4B HuggingGPT (arxiv:2303.17580) done; Batch 4B Toolformer (arxiv:2302.04761) done; Batch 4B Generative Agents (arxiv:2304.03442) done; SWE-bench done; Batch 6B SRE Book (url:sre-book) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C Use The Index, Luke (url:use-the-index-luke) seeded.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C Use The Index, Luke (url:use-the-index-luke) seeded.; Batch 6C Use The Index, Luke (url:use-the-index-luke) done.",
+  "description": "Curated Phase 1 seed list — no open crawl. Wave E papers through GPT-3 + SpecDec + StreamingLLM + Universal Adversarial Attacks + Indirect Prompt Injection + SmoothQuant + LLM Privacy survey + FlashAttention + Medusa + Jailbroken + vLLM/PagedAttention + ZeRO done; Batch 3 URL docs done; Batch 7B Orca OA PDF (url:orca-osdi22) done; Batch 6A Docker/Redis/Kubernetes/PostgreSQL docs done; Batch 7D Paxos Made Simple (url:paxos-simple) done; Batch 7C Scaling Laws (arxiv:2001.08361) done; Batch 4A HELM (arxiv:2211.09110) done; Batch 4A MMLU (arxiv:2009.03300) done; HyDE done; Batch 4C Constitutional AI (arxiv:2212.08073) done; Batch 4C Zephyr (arxiv:2310.16944) done; Batch 4C Self-Instruct (arxiv:2212.10560) done; Batch 4C InstructGPT (arxiv:2203.02155) done; Batch 4C DSPy (arxiv:2310.03714) done; Batch 4C DPO (arxiv:2305.18290) done; Batch 6C Use The Index, Luke (url:use-the-index-luke) done.",
   "papers": [
     {
       "doc_id": "arxiv:1706.03762",
@@ -571,6 +574,15 @@
       "status": "done",
       "seed_pages": 8,
       "notes": "Wave E Batch 6B; RFC 6455 + MDN WebSockets + nginx proxy; formal @k R@5=0.700 MRR@5=0.530 (run 20261129T042724Z_url_websocket-docs_agentic_v1_c1000_o0_std)"
+      "doc_id": "url:use-the-index-luke",
+      "source": "url",
+      "title": "Use The Index, Luke (SQL indexing)",
+      "primary_url": "https://use-the-index-luke.com/",
+      "bucket": "databases",
+      "priority": 15,
+      "status": "done",
+      "seed_pages": 10,
+      "notes": "Wave E Batch 6C; Index Luke bounded seeds only (not postgresql.org). Live path remaps for renamed pages that 404 under legacy stub URLs."
     }
   ]
 }

@@ -63,6 +63,7 @@ data/eval/url_sre-book.json         # Google SRE Book (Batch 6B, source=url)
 data/eval/url_kubernetes-docs.json  # Kubernetes Concepts (Batch 6A, source=url)
 data/eval/url_kafka-docs.json       # Apache Kafka docs (Batch 6B, source=url)
 data/eval/url_websocket-docs.json  # WebSocket RFC+MDN+nginx (Batch 6B, source=url)
+data/eval/url_use-the-index-luke.json  # Use The Index, Luke (Batch 6C, source=url)
 ```
 
 Validated by Pydantic models in `rag/models/eval_case.py` (`EvalSet` / `EvalCase` / `RelevantAnchor`).
@@ -130,6 +131,7 @@ python -m scripts.validate_eval --doc-id arxiv:2304.03442
 python -m scripts.validate_eval --doc-id arxiv:2305.16291
 python -m scripts.validate_eval --doc-id arxiv:2310.06770
 python -m scripts.validate_eval --doc-id arxiv:2310.08560
+python -m scripts.validate_eval --doc-id url:use-the-index-luke
 python -m scripts.validate_eval --doc-id url:paxos-simple
 python -m scripts.validate_eval --doc-id url:grpc-docs
 python -m scripts.validate_eval --doc-id url:sre-book
