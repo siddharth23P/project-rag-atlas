@@ -192,7 +192,7 @@
       "title": "Zephyr: Direct Distillation of LM Alignment",
       "bucket": "alignment_instruct",
       "priority": 23,
-      "status": "in_progress"
+      "status": "done"
     }
   ],
   "docs": [
