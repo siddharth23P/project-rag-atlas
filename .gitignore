@@ -350,6 +350,9 @@ data/runs/**
 # Wave E Voyager formal @k run (stable alias; timestamped dirs stay ignored)
 !data/runs/voyager_agentic_formal/
 !data/runs/voyager_agentic_formal/**
+# Wave E MemGPT formal @k run (stable alias; timestamped dirs stay ignored)
+!data/runs/memgpt_agentic_formal/
+!data/runs/memgpt_agentic_formal/**
 # Step 1 receipts + curated seed list are tracked
 !data/receipts/
 !data/receipts/**
