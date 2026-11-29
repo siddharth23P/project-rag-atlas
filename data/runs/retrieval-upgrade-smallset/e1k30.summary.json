@@ -1,0 +1,9 @@
+{
+  "experiment": "e1k30",
+  "n_docs": 16,
+  "docs_over_floor": 5,
+  "a2_docs_over_floor": 1,
+  "mean_r3": 0.8545,
+  "mean_r5": 0.8897,
+  "out": "data/runs/retrieval-upgrade-smallset/e1k30.jsonl"
+}

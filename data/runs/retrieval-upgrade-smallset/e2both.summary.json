@@ -1,0 +1,9 @@
+{
+  "experiment": "e2both",
+  "n_docs": 16,
+  "docs_over_floor": 9,
+  "a2_docs_over_floor": 1,
+  "mean_r3": 0.8814,
+  "mean_r5": 0.9302,
+  "out": "data/runs/retrieval-upgrade-smallset/e2both.jsonl"
+}
