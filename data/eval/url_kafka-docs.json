@@ -1,0 +1,394 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:kafka-docs",
+  "title": "Apache Kafka Documentation (official)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "PDF-verified quotes remapped onto locked agentic_v1_c1000_o0_std (2026-11-29). Integrity uses data/eval/locks snapshot (full-quote match). Coverage chunks appended when agentic windows omitted a gold span.",
+  "questions": [
+    {
+      "question_id": "kafka_q01",
+      "doc_id": "url:kafka-docs",
+      "question": "How do the Kafka docs define event streaming?",
+      "answer_reference": "Capturing real-time data from event sources as streams, storing them durably, processing/reacting in real-time and retrospectively, and routing streams to destinations.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction › What is event streaming?",
+          "quote": "Technically speaking, event streaming is the practice of capturing data in real-time from event sources like databases, sensors, mobile devices, cloud services, and software applications in the form of streams of events; storing these event streams durably for later retrieval; manipulating, processing, and reacting to the event streams in real-time as well as retrospectively; and routing the event streams to different destination tech",
+          "chunk_ids": [
+            "url:kafka-docs::c0003"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q02",
+      "doc_id": "url:kafka-docs",
+      "question": "What are producers and consumers in Kafka?",
+      "answer_reference": "Producers publish (write) events to Kafka; consumers subscribe to (read and process) those events. They are fully decoupled.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction › How does Kafka work in a nutshell?",
+          "quote": "Producers are those client applications that publish (write) events to Kafka, and consumers are those that subscribe to (read and process) these events. In Kafka, producers and consumers are fully decoupled and agnostic of each other, which is a key design element to achieve the high scalability that Kafka is known for.",
+          "chunk_ids": [
+            "url:kafka-docs::c0010"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0010"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q03",
+      "doc_id": "url:kafka-docs",
+      "question": "How does the intro analogize Kafka topics and events?",
+      "answer_reference": "A topic is like a folder in a filesystem; events are the files in that folder.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction › How does Kafka work in a nutshell?",
+          "quote": "Events are organized and durably stored in topics. Very simplified, a topic is similar to a folder in a filesystem, and the events are the files in that folder. An example topic name could be “payments”.",
+          "chunk_ids": [
+            "url:kafka-docs::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q04",
+      "doc_id": "url:kafka-docs",
+      "question": "What does it mean that Kafka topics are multi-producer and multi-subscriber?",
+      "answer_reference": "A topic can have zero, one, or many producers and consumers; events are not deleted after consumption and are retained per topic config.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction › How does Kafka work in a nutshell?",
+          "quote": "Topics in Kafka are always multi-producer and multi-subscriber: a topic can have zero, one, or many producers that write events to it, as well as zero, one, or many consumers that subscribe to these events. Events in a topic can be read as often as needed-unlike traditional messaging systems, events are not deleted after consumption.",
+          "chunk_ids": [
+            "url:kafka-docs::c0011"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0011"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q05",
+      "doc_id": "url:kafka-docs",
+      "question": "How are topics partitioned and why does that matter for scalability?",
+      "answer_reference": "A topic is spread over buckets on different brokers so clients can read/write many brokers at once; same-key events go to the same partition with order guarantees.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction › How does Kafka work in a nutshell?",
+          "quote": "Topics are partitioned , meaning a topic is spread over a number of “buckets” located on different Kafka brokers. This distributed placement of your data is very important for scalability because it allows client applications to both read and write the data from/to many brokers at the same time. When a new event is published to a topic, it is actually appended to one of the topic’s partitions. Events with the same event key (e.g., a customer or vehicle ID) are written to the same partition, and Kafka guarantees that any consumer of a given topic-partition will always read that partition’s events in exactly the same order as they were written.",
+          "chunk_ids": [
+            "url:kafka-docs::c0012"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0012"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q06",
+      "doc_id": "url:kafka-docs",
+      "question": "What replication factor do the Kafka docs cite as a common production setting?",
+      "answer_reference": "A replication factor of 3 (three copies), performed at the topic-partition level.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction › How does Kafka work in a nutshell?",
+          "quote": "A common production setting is a replication factor of 3, i.e., there will always be three copies of your data. This replication is performed at the level of topic-partitions.",
+          "chunk_ids": [
+            "url:kafka-docs::c0013"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0013"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q07",
+      "doc_id": "url:kafka-docs",
+      "question": "Why do the docs say Kafka works well as a traditional message-broker replacement?",
+      "answer_reference": "Better throughput plus built-in partitioning, replication, and fault-tolerance for large-scale message processing.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Use Cases › Messaging",
+          "quote": "Kafka works well as a replacement for a more traditional message broker. Message brokers are used for a variety of reasons (to decouple processing from data producers, to buffer unprocessed messages, etc). In comparison to most messaging systems Kafka has better throughput, built-in partitioning, replication, and fault-tolerance which makes it a good solution for large scale message processing applications.",
+          "chunk_ids": [
+            "url:kafka-docs::c0021"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0021"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q08",
+      "doc_id": "url:kafka-docs",
+      "question": "How does Kafka represent a consumer’s position within a partition?",
+      "answer_reference": "As a single integer offset of the next message to consume; one number per partition that can be checkpointed.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Design › The Consumer",
+          "quote": "Our topic is divided into a set of totally ordered partitions, each of which is consumed by exactly one consumer within each subscribing consumer group at any given time. This means that the position of a consumer in each partition is just a single integer, the offset of the next message to consume. This makes the state about what has been consumed very small, just one number for each partition.",
+          "chunk_ids": [
+            "url:kafka-docs::c0093"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0093"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q09",
+      "doc_id": "url:kafka-docs",
+      "question": "When is a published Kafka message considered committed under replication?",
+      "answer_reference": "When all in-sync replicas (ISR) for that partition have applied it to their log; then it won’t be lost while one replicating broker remains alive.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Design › Replication",
+          "quote": "A message is considered committed only when all replicas in the in-sync replicas (ISR) for that partition have applied it to their log. Once a published message is committed, it will not be lost as long as one broker that replicates the partition to which this message was written remains “alive”.",
+          "chunk_ids": [
+            "url:kafka-docs::c0099"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0099"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q10",
+      "doc_id": "url:kafka-docs",
+      "question": "What does log compaction guarantee for message keys?",
+      "answer_reference": "Kafka always retains at least the last known value for each message key within a topic partition’s log.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Design › Log Compaction",
+          "quote": "Log compaction ensures that Kafka will always retain at least the last known value for each message key within the log of data for a single topic partition. It addresses use cases and scenarios such as restoring state after application crashes or system failure, or reloading caches after application restarts during operational maintenance.",
+          "chunk_ids": [
+            "url:kafka-docs::c0147"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0147"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q11",
+      "doc_id": "url:kafka-docs",
+      "question": "How do you enable log compaction for an individual topic?",
+      "answer_reference": "Set topic configuration cleanup.policy=compact when creating or altering the topic (overrides broker default).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Design › Log Compaction",
+          "quote": "To enable compaction for an individual topic, set the topic configuration cleanup.policy=compact when creating or altering the topic. Topic-level configuration overrides the broker default, as documented here.",
+          "chunk_ids": [
+            "url:kafka-docs::c0162"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0162"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q12",
+      "doc_id": "url:kafka-docs",
+      "question": "How does a consumer control its read position in the log?",
+      "answer_reference": "It specifies its offset with each request and can rewind to re-consume data.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Design › The Consumer",
+          "quote": "The consumer specifies its offset in the log with each request and receives back a chunk of log beginning from that position. The consumer thus has significant control over this position and can rewind it to re-consume data if need be.",
+          "chunk_ids": [
+            "url:kafka-docs::c0084"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0084"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q13",
+      "doc_id": "url:kafka-docs",
+      "question": "Where can consumer group offsets be stored, and what is the group coordinator?",
+      "answer_reference": "Offsets for a consumer group can be stored on a designated broker called the group coordinator; instances commit/fetch offsets there.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Distribution › Consumer Offset Tracking",
+          "quote": "Kafka consumer tracks the maximum offset it has consumed in each partition and has the capability to commit offsets so that it can resume from those offsets in the event of a restart. Kafka provides the option to store all the offsets for a given consumer group in a designated broker (for that group) called the group coordinator. i.e., any consumer instance in that consumer group should send its offset commits and fetches to that group coordinator (broker).",
+          "chunk_ids": [
+            "url:kafka-docs::c0207"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0207"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q14",
+      "doc_id": "url:kafka-docs",
+      "question": "What three message delivery guarantees does Kafka discuss between producer and consumer?",
+      "answer_reference": "At most once, at least once, and exactly once.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Design › Message Delivery Semantics",
+          "quote": "At most once –Messages may be lost but are never redelivered.\nAt least once –Messages are never lost but may be redelivered.\nExactly once –Each message is processed once and only",
+          "chunk_ids": [
+            "url:kafka-docs::c0098"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0098"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "kafka_q15",
+      "doc_id": "url:kafka-docs",
+      "question": "How do Kafka topic partitions and log compaction relate when retaining keyed state versus scaling reads and writes?",
+      "answer_reference": "Partitions spread a topic across brokers for scalable concurrent client I/O and per-partition ordering; log compaction retains the last value per key within each partition for state/cache rebuild.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "Introduction › How does Kafka work in a nutshell?",
+          "quote": "Topics are partitioned , meaning a topic is spread over a number of “buckets” located on different Kafka brokers. This distributed placement of your data is very important for scalability because it allows client applications to both read and write the data from/to many brokers at the same time.",
+          "chunk_ids": [
+            "url:kafka-docs::c0012"
+          ]
+        },
+        {
+          "page": 1,
+          "section": "Design › Log Compaction",
+          "quote": "Log compaction ensures that Kafka will always retain at least the last known value for each message key within the log of data for a single topic partition.",
+          "chunk_ids": [
+            "url:kafka-docs::c0147"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:kafka-docs::c0012",
+        "url:kafka-docs::c0147"
+      ],
+      "human_approved": true,
+      "approved_by": "url-docs-manual-review",
+      "approved_at": "2026-11-29T02:50:00Z",
+      "notes": null
+    }
+  ]
+}

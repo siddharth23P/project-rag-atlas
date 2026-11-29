@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:kafka-docs",
+  "title": "Apache Kafka Documentation (official)",
+  "authors": [
+    "Apache Software Foundation",
+    "Apache Kafka"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://kafka.apache.org/documentation/",
+  "abstract": "Official Apache Kafka documentation seed: introduction and use cases, quickstart, design (topics/partitions/producers/consumers/replication/log compaction), log and message implementation, basic operations, and topic configuration.",
+  "topics": [
+    "memory"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "f2576df27cb7b35cc79b9e999a436405e0ae8a011222892ba9f32a2b259eb67e",
+  "ingested_at": "2026-11-29T02:43:20.919122Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}

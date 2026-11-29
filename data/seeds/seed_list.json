@@ -549,6 +549,17 @@
       "status": "done",
       "seed_pages": 9,
       "notes": "Bounded free OA chapters from sre.google only; no whole-book TOC crawl"
+    },
+    {
+      "doc_id": "url:kafka-docs",
+      "source": "url",
+      "title": "Apache Kafka Documentation (official)",
+      "primary_url": "https://kafka.apache.org/documentation/",
+      "bucket": "backend_messaging",
+      "priority": 22,
+      "status": "done",
+      "seed_pages": 10,
+      "notes": "Wave E Batch 6B; bounded AK 4.4 HTML pages (no documentation/ crawl)"
     }
   ]
 }
