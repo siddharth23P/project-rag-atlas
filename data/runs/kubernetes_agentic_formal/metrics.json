@@ -1,0 +1,36 @@
+{
+  "doc_id": "url:kubernetes-docs",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "embed_model": "text-embedding-3-small",
+  "n_questions": 15,
+  "collection_points": 492,
+  "run_id": "20261129T020851Z_url_kubernetes-docs_agentic_v1_c1000_o0_std",
+  "blocked": false,
+  "batch": true,
+  "aggregate_atk": {
+    "k3": {
+      "recall_at_k": 0.833,
+      "precision_at_k": 0.289,
+      "mrr": 0.644
+    },
+    "k5": {
+      "recall_at_k": 0.867,
+      "precision_at_k": 0.187,
+      "mrr": 0.644
+    },
+    "k10": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.107,
+      "mrr": 0.664
+    }
+  },
+  "ragas": {
+    "context_recall": 1.0,
+    "context_precision": 0.833,
+    "faithfulness": 0.97,
+    "answer_relevancy": 0.845,
+    "judge": "gpt-4.1-mini",
+    "n_scored": 15,
+    "n_errors": 7
+  }
+}
