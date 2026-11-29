@@ -1,0 +1,369 @@
+{
+  "schema_version": "eval_v1",
+  "doc_id": "url:ietf-tcp-http-tls",
+  "title": "IETF TCP / HTTP / TLS RFCs (bounded)",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_approved": true,
+  "notes": "Source-verified quotes from RFC Editor HTML seeds (TCP/HTTP/TLS). Chunk ids provisional until remap_agentic_gold.",
+  "questions": [
+    {
+      "question_id": "ietf_q01",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "What does RFC 9293 specify, and how does it describe TCP's role?",
+      "answer_reference": "It specifies TCP, an important transport-layer protocol in the Internet protocol stack that has evolved over decades.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "RFC 9293 Abstract",
+          "quote": "This document specifies the Transmission Control Protocol (TCP). TCP is an important transport-layer protocol in the Internet protocol stack, and it has continuously evolved over decades of use and growth of the Internet. Over this time, a number of changes have been made to TCP as it was specified in RFC 793, though these have only been documented in a piecemeal fashion. This document collects and brings those changes together with the protocol specification from RFC 793. This document obsoletes RFC 793, as well as RFCs 879, 2873, 6093, 6429, 6528, and 6691 that updated parts of RFC 793. It updates RFCs 1011 and 1122, and it should be considered as a replacement for the portions of those documents dealing with TCP requirements. It also updates RFC 5961 by adding a small clarification in reset handling while in the SYN-RECEIVED state.",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0001"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q02",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "Is TCP connection-oriented, and does it include liveness detection?",
+      "answer_reference": "TCP is connection oriented but does not inherently include a liveness detection capability; data flow is bidirectional though apps may send unidirectionally.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "RFC 9293",
+          "quote": "TCP is connection oriented, though it does not inherently include a liveness\ndetection capability.¶\n\nData flow is supported bidirectionally over TCP connections, though\napplications are free to send data only unidirectionally, if they so\nchoose.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q03",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "How do TCP peers synchronize initial sequence numbers during connection setup?",
+      "answer_reference": "Each side sends its own ISN and receives a confirming ACK of the peer's ISN (SYN/ACK exchange).",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "RFC 9293 Connection Establishment",
+          "quote": "The synchronization requires each side to send its own initial\n sequence number and to receive a confirmation of it in acknowledgment\n from the remote TCP peer. Each side must also receive the remote peer's\n initial sequence number and send a confirming acknowledgment.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0001"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q04",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "What events cause a TCP connection to progress between states?",
+      "answer_reference": "User calls (OPEN, SEND, RECEIVE, CLOSE, ABORT, STATUS), incoming segments with SYN/ACK/RST/FIN, and timeouts.",
+      "relevant_anchors": [
+        {
+          "page": 1,
+          "section": "RFC 9293 State Machine",
+          "quote": "A TCP connection progresses from one state to another in response to\n events. The events are the user calls, OPEN, SEND, RECEIVE, CLOSE,\n ABORT, and STATUS; the incoming segments, particularly those\n containing the SYN, ACK, RST, and FIN flags; and timeouts.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0001"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0001"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q05",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "How does RFC 9110 define the Hypertext Transfer Protocol (HTTP)?",
+      "answer_reference": "A stateless application-level protocol for distributed, collaborative, hypertext information systems; the RFC defines shared architecture and terminology across versions.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "RFC 9110 Abstract",
+          "quote": "The Hypertext Transfer Protocol (HTTP) is a stateless application-level\n protocol for distributed, collaborative, hypertext information systems.\n This document describes the overall architecture of HTTP, establishes common\n terminology, and defines aspects of the protocol that are shared by all\n versions. In this definition are core protocol elements, extensibility\n mechanisms, and the \"http\" and \"https\" Uniform Resource Identifier (URI)\n schemes.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q06",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "When are HTTP request methods considered \"safe\"?",
+      "answer_reference": "When their defined semantics are essentially read-only: the client does not request or expect origin-server state change, and reasonable use should not cause harm or unusual burden.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "RFC 9110 Safe Methods",
+          "quote": "Request methods are considered \"safe\" if\n their defined semantics are essentially read-only; i.e., the client does\n not request, and does not expect, any state change on the origin server\n as a result of applying a safe method to a target resource. Likewise,\n reasonable use of a safe method is not expected to cause any harm,\n loss of property, or unusual burden on the origin server.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0002"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q07",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "What does the HTTP GET method request?",
+      "answer_reference": "Transfer of a current selected representation for the target resource; success reflects sameness identified by the target URI.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "RFC 9110 GET",
+          "quote": "The GET method requests transfer of a current\n selected representation for the\n target resource.\n A successful response reflects the quality of \"sameness\" identified by\n the target URI (Section 1.2.2 of [URI]). Hence,\n retrieving identifiable information via HTTP is usually performed by\n making a GET request on an identifier associated with the potential for\n providing that information in a 200 (OK) response.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q08",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "Which request methods defined by RFC 9110 are idempotent?",
+      "answer_reference": "PUT, DELETE, and safe request methods are idempotent.",
+      "relevant_anchors": [
+        {
+          "page": 2,
+          "section": "RFC 9110 Idempotent Methods",
+          "quote": "Of the request methods defined by this\n specification, PUT, DELETE, and safe request\n methods are idempotent.¶\n\n Like the definition of safe, the idempotent property only applies to\n what has been req",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0002"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0002"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q09",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "What design goals did HTTP/1.1 pursue relative to earlier HTTP messaging?",
+      "answer_reference": "Refine features while retaining text-based messaging syntax, improving interoperability, scalability, and robustness, including length-based delimiters for fixed and chunked content.",
+      "relevant_anchors": [
+        {
+          "page": 3,
+          "section": "RFC 9112 / HTTP evolution",
+          "quote": "HTTP/1.1 was designed to refine the protocol's features while retaining\n compatibility with the existing text-based messaging syntax, improving\n its interoperability, scalability, and robustness across the Internet.",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0003"
+          ]
+        }
+      ],
+      "question_type": "method",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0003"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q10",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "How does HTTP/2 improve efficiency and latency according to RFC 9113?",
+      "answer_reference": "By introducing field compression and allowing multiple concurrent exchanges on the same connection.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "RFC 9113 Abstract",
+          "quote": "HTTP/2 enables a more\n efficient use of network resources and a\n reduced latency by introducing field compression and allowing multiple\n concurrent exchanges on the same connection.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0004"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q11",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "What is the basic protocol unit in HTTP/2, and which frame types form requests and responses?",
+      "answer_reference": "A frame; HEADERS and DATA frames form the basis of HTTP requests and responses.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "RFC 9113",
+          "quote": "The basic protocol unit in HTTP/2 is a frame (Section 4.1). Each frame\n type serves a different purpose. For example, HEADERS and\n DATA frames form the basis of HTTP requests and\n responses (Section 8.",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0004"
+          ]
+        }
+      ],
+      "question_type": "factual",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0004"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q12",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "What does RFC 8446 specify about TLS 1.3's purpose?",
+      "answer_reference": "Version 1.3 of TLS, allowing client/server apps to communicate over the Internet in a way designed to prevent eavesdropping, tampering, and message forgery.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "RFC 8446 Abstract",
+          "quote": "This document specifies version 1.3 of the Transport Layer Security\n (TLS) protocol. TLS allows client/server applications to communicate\n over the Internet in a way that is designed to prevent eavesdropping,\n tampering, and message forgery.",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0005"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "easy",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q13",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "What is the primary goal of TLS and what properties should the secure channel provide?",
+      "answer_reference": "Provide a secure channel over a reliable in-order transport, with authentication (server always; client optional), confidentiality, and integrity.",
+      "relevant_anchors": [
+        {
+          "page": 5,
+          "section": "RFC 8446 Goals",
+          "quote": "The primary goal of TLS is to provide a secure channel between two\n communicating peers; the only requirement from the underlying\n transport is a reliable, in-order data stream. Specifically, the\n secure channel should provide the following properties:\n\n - Authentication: The server side of the channel is always\n authenticated; the client side is optionally authenticated.\n Authentication can happen via asymmetric cryptography (e.g., RSA\n [RSA], the Elliptic Curve Digital Signature Algorithm (ECDSA)\n [ECDSA], or the Edwards-Curve Digital Signature Algorithm (EdDSA)\n [RFC8032]) or a symmetric pre-shared key (PSK).",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0005"
+          ]
+        }
+      ],
+      "question_type": "definition",
+      "difficulty": "medium",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    },
+    {
+      "question_id": "ietf_q14",
+      "doc_id": "url:ietf-tcp-http-tls",
+      "question": "How do HTTP/2 and TLS 1.3 together relate efficiency of HTTP exchange to transport security?",
+      "answer_reference": "HTTP/2 reduces latency via field compression and concurrent exchanges on one connection, while TLS 1.3 provides a secure channel designed to prevent eavesdropping, tampering, and message forgery for client/server communication.",
+      "relevant_anchors": [
+        {
+          "page": 4,
+          "section": "RFC 9113 Abstract",
+          "quote": "HTTP/2 enables a more\n efficient use of network resources and a\n reduced latency by introducing field compression and allowing multiple\n concurrent exchanges on the same connection.¶",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0004"
+          ]
+        },
+        {
+          "page": 5,
+          "section": "RFC 8446 Abstract",
+          "quote": "This document specifies version 1.3 of the Transport Layer Security\n (TLS) protocol. TLS allows client/server applications to communicate\n over the Internet in a way that is designed to prevent eavesdropping,\n tampering, and message forgery.",
+          "chunk_ids": [
+            "url:ietf-tcp-http-tls::c0005"
+          ]
+        }
+      ],
+      "question_type": "multi_hop_within_doc",
+      "difficulty": "hard",
+      "relevant_chunk_ids": [
+        "url:ietf-tcp-http-tls::c0004",
+        "url:ietf-tcp-http-tls::c0005"
+      ],
+      "human_approved": true,
+      "approved_by": "source-manual-review",
+      "approved_at": "2026-11-29T03:00:00Z",
+      "notes": null
+    }
+  ]
+}

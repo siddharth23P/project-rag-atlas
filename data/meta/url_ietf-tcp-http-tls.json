@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:ietf-tcp-http-tls",
+  "title": "IETF TCP / HTTP / TLS RFCs (bounded)",
+  "authors": [
+    "IETF",
+    "RFC Editor"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+  "abstract": "Bounded IETF RFC Editor HTML seeds for TCP (RFC 9293), HTTP Semantics (RFC 9110), HTTP/1.1 (RFC 9112), HTTP/2 (RFC 9113), and TLS 1.3 (RFC 8446).",
+  "topics": [
+    "networking"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 5,
+  "pdf_sha256": "c91961bf8010dc40c84098c345eb705f8709a3b7d65850615555c23a5b5edf67",
+  "ingested_at": "2026-11-29T02:42:19.177887Z",
+  "chunk_strategy_id": "",
+  "human_locked": false,
+  "needs_human_edit": []
+}
