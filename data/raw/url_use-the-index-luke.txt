@@ -1,0 +1,1540 @@
+# 1 SQL Indexing and Tuning e-Book for developers: Use The Index, Luke covers Oracle, MySQL, PostgreSQL, SQL Server, ...
+URL: https://use-the-index-luke.com/
+
+SQL Indexing and Tuning e-Book for developers: Use The Index, Luke covers Oracle, MySQL, PostgreSQL, SQL Server, ...
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+# SQL Indexing and Tuning e-Book
+A site explaining SQL indexing to developers—no crap about administration.
+SQL indexing is the most effective tuning method—yet it is often neglected during development. Use The Index, Luke explains SQL indexing from grounds up and doesn’t stop at ORM tools like Hibernate.
+Use The Index, Luke is the free web-edition of my book SQL Performance Explained (from Є9.95). Be sure to subscribe my free newsletter.
+
+## SQL Indexing in MySQL, Oracle, SQL Server, etc.
+Use The Index, Luke presents indexing in a vendor agnostic fashion. Product specific notes are provided like here:
+Db2 (LUW)Use The Index, Luke covers SQL indexing for IBM Db2. Tests were conducted with Db2 for Linux, UNIX and Windows, (LUW) V10.5 through 12.1.
+MySQLUse The Index, Luke covers SQL indexing for MySQL. Tests were conducted with MySQL 5.5 through 26.7.0.
+OracleUse The Index, Luke covers SQL indexing for the Oracle database. Tests were conducted with Oracle 11g through 26ai (23.26.2).
+PostgreSQLUse The Index, Luke covers SQL indexing for PostgreSQL. Tests were conducted with PostgreSQL 9.0 through 17.
+SQL ServerUse The Index, Luke covers SQL indexing for Microsoft SQL Server. Tests were conducted with SQL Server 2008R2 through 2025.
+
+Have more questions about SQL indexing or tuning? No problem—have a look at my training and tuning services at winand.at.
+
+## Table of Contents
+Preface — Why is indexing a development task?
+
+Anatomy of an Index — What does an index look like?
+The Leaf Nodes — A doubly linked list
+
+The B-Tree — It’s a balanced tree
+
+Slow Indexes, Part I — Two ingredients make the index slow
+
+The Where Clause — Indexing to improve search performance
+The Equals Operator — Exact key lookup
+Primary Keys — Verifying index usage
+
+Concatenated Keys — Multi-column indexes
+
+Slow Indexes, Part II — The first ingredient, revisited
+
+Functions — Using functions in the where clause
+Case-Insensitive Search — UPPER and LOWER
+
+User-Defined Functions — Limitations of function-based indexes
+
+Over-Indexing — Avoid redundancy
+
+Bind Variables — For security and performance
+
+Searching for Ranges — Beyond equality
+Greater, Less and BETWEEN — The column order revisited
+
+Indexing SQL LIKE Filters — LIKE is not for full-text search
+
+Index Combine — Why not using one index for every column?
+
+Partial Indexes — Indexing selected rows
+
+NULL in the Oracle Database — An important curiosity
+NULL in Indexes — Every index is a partial index
+
+NOT NULL Constraints — affect index usage
+
+Emulating Partial Indexes — using function-based indexing
+
+Obfuscated Conditions — Common anti-patterns
+Dates — Pay special attention to DATE types
+
+Numeric Strings — Don’t mix types
+
+Combining Columns — use redundant where clauses
+
+Smart Logic — The smartest way to make SQL slow
+
+Math — Databases don’t solve equations
+
+Testing and Scalability — About hardware
+Data Volume — Sloppy indexing bites back
+
+System Load — Production load affects response time
+
+Response Time and Throughput — Horizontal scalability
+
+The Join Operation — Not slow, if done right
+Nested Loops — About the N+1 selects problem in ORM
+
+Hash Join — Requires an entirely different indexing approach
+
+Sort-Merge Join ‌— Like a zipper on two sorted sets
+
+Clustering Data — To reduce IO
+Index Filter Predicates Intentionally Used — to tune LIKE
+
+Index-Only Scan — Avoiding table access
+
+Index-Organized Table — Clustered indexes without tables
+
+Sorting and Grouping — Pipelined order by: the third power
+Indexed Order By — where clause interactions
+
+ASC/DESC and NULL FIRST/LAST — changing index order
+
+Indexed Group By — Pipelining group by
+
+Partial Results — Paging efficiently
+Selecting Top-N Rows — if you need the first few rows only
+
+Fetching The Next Page — The offset and seek methods compared
+
+Window-Functions — Pagination using analytic queries
+
+Insert, Delete and Update — Indexing impacts on DML statements
+Insert — cannot take direct benefit from indexes
+
+Delete — uses indexes for the where clause
+
+Update — does not affect all indexes of the table
+
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join Operation
+Clustering Data
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 2 The Equals Operator for SQL WHERE clause performance
+URL: https://use-the-index-luke.com/sql/where-clause/the-equals-operator
+
+The Equals Operator for SQL WHERE clause performance
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › The Where Clause › 
+
+# The Equality Operator
+The equality operator is both the most trivial and the most frequently used SQL operator. Indexing mistakes that affect performance are still very common and where clauses that combine multiple conditions are particularly vulnerable.
+This section shows how to verify index usage and explains how concatenated indexes can optimize combined conditions. To aid understanding, we will analyze a slow query to see the real world impact of the causes explained in Chapter 1.
+
+## Contents
+Primary Keys — Verifying index usage
+
+Concatenated Keys — Multi-column indexes
+
+Slow Indexes, Part II — The first ingredient, revisited
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where ClauseThe Equality OperatorPrimary Keys
+Concatenated Indexes
+Slow Indexes, Part II
+
+Functions
+Parameterized Queries
+Searching for Ranges
+Partial Indexes
+NULL in the Oracle Database
+Obfuscated Conditions
+
+Performance and Scalability
+The Join Operation
+Clustering Data
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 3 Tuning SQL range conditions
+URL: https://use-the-index-luke.com/sql/where-clause/searching-for-ranges
+
+Tuning SQL range conditions
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › The Where Clause › 
+
+# Searching for Ranges
+Inequality operators such as <, > and between can use indexes just like the equals operator explained above. Even a LIKE filter can—under certain circumstances—use an index just like range conditions do.
+Using these operations limits the choice of the column order in multi-column indexes. This limitation can even rule out all optimal indexing options—there are queries where you simply cannot define a “correct” column order at all.
+
+## Contents
+Greater, Less and BETWEEN — The column order revisited
+
+Indexing SQL LIKE Filters — LIKE is not for full-text search
+
+Index Combine — Why not using one index for every column?
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where ClauseThe Equality Operator
+Functions
+Parameterized Queries
+Searching for RangesGreater, Less and BETWEEN
+Indexing LIKE Filters
+Index Merge
+
+Partial Indexes
+NULL in the Oracle Database
+Obfuscated Conditions
+
+Performance and Scalability
+The Join Operation
+Clustering Data
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 4 Nested Loops, ORMs and the N+1 Problem in ORMs
+URL: https://use-the-index-luke.com/sql/join/nested-loops-join-n1-problem
+
+Nested Loops, ORMs and the N+1 Problem in ORMs
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › The Join Operation › 
+
+# Nested Loops
+The nested loops join is the most fundamental join algorithm. It works like using two nested queries: the outer or driving query to fetch the results from one table and a second query for each row from the driving query to fetch the corresponding data from the other table.
+You can actually use “nested selects” to implement the nested loops algorithm on your own. Nevertheless that is a troublesome approach because network latencies occur on top of disk latencies—making the overall response time even worse. “Nested selects” are still very common because it is easy to implement them without being aware of it. Object-relational mapping (ORM) tools are particularly “helpful” in this respect…to the extent that the so-called N+1 selects problem has gained a sad notoriety in the field.
+If you like this page, you might also like …
+… to subscribe my mailing lists, get free stickers, buy my book or join a training.
+
+The following examples show these “accidental nested select” joins produced with different ORM tools. The examples search for employees whose last name starts with 'WIN' and fetches all SALES for these employees.
+JavaThe JPA example uses the CriteriaBuilder interface.
+CriteriaBuilder queryBuilder = em.getCriteriaBuilder();
+CriteriaQuery<Employees>
+ query = queryBuilder.createQuery(Employees.class);
+Root<Employees> r = query.from(Employees.class); 
+query.where(
+ queryBuilder.like(
+ queryBuilder.upper(r.get(Employees_.lastName)),
+ "WIN%"
+ )
+);
+
+List<Employees> emp = em.createQuery(query).getResultList();
+
+for (Employees e: emp) {
+ // process Employee
+ for (Sales s: e.getSales()) {
+ // process sale for Employee
+ }
+}
+Hibernate JPA 3.6.0 generates N+1 select queries:
+select employees0_.subsidiary_id as subsidiary1_0_
+ -- MORE COLUMNS
+ from employees employees0_ 
+ where upper(employees0_.last_name) like ?
+ select sales0_.subsidiary_id as subsidiary4_0_1_
+ -- MORE COLUMNS
+ from sales sales0_
+ where sales0_.subsidiary_id=? 
+ and sales0_.employee_id=?
+ select sales0_.subsidiary_id as subsidiary4_0_1_
+ -- MORE COLUMNS
+ from sales sales0_
+ where sales0_.subsidiary_id=? 
+ and sales0_.employee_id=?
+PerlThe following sample demonstrates Perl’s DBIx::Class framework:
+my @employees = 
+ $schema->resultset('Employees')
+ ->search({'UPPER(last_name)' => {-like=>'WIN%'}});
+
+foreach my $employee (@employees) {
+ # process Employee
+ foreach my $sale ($employee->sales) {
+ # process Sale for Employee
+ }
+}
+DBIx::Class 0.08192 generates N+1 select queries:
+SELECT me.employee_id, me.subsidiary_id
+ , me.last_name, me.first_name, me.date_of_birth 
+ FROM employees me 
+ WHERE ( UPPER(last_name) LIKE ? )
+ SELECT me.sale_id, me.employee_id, me.subsidiary_id
+ , me.sale_date, me.eur_value
+ FROM sales me
+ WHERE ( ( me.employee_id = ? 
+ AND me.subsidiary_id = ? ) )
+ SELECT me.sale_id, me.employee_id, me.subsidiary_id
+ , me.sale_date, me.eur_value
+ FROM sales me
+ WHERE ( ( me.employee_id = ? 
+ AND me.subsidiary_id = ? ) )
+PHPThe Doctrine sample uses the query builder interface:
+$qb = $em->createQueryBuilder();
+$qb->select('e')
+ ->from('Employees', 'e')
+ ->where("upper(e.last_name) like :last_name")
+ ->setParameter('last_name', 'WIN%');
+$r = $qb->getQuery()->getResult();
+foreach ($r as $row) {
+ // process Employee
+ foreach ($row->getSales() as $sale) {
+ // process Sale for Employee
+ }
+}
+Doctrine 2.0.5 generates N+1 select queries:
+SELECT e0_.employee_id AS employee_id0 -- MORE COLUMNS
+ FROM employees e0_
+ WHERE UPPER(e0_.last_name) LIKE ?
+ SELECT t0.sale_id AS SALE_ID1 -- MORE COLUMNS
+ FROM sales t0 
+ WHERE t0.subsidiary_id = ? 
+ AND t0.employee_id = ?
+ SELECT t0.sale_id AS SALE_ID1 -- MORE COLUMNS
+ FROM sales t0 
+ WHERE t0.subsidiary_id = ? 
+ AND t0.employee_id = ?
+
+The ORMs don’t generate SQL joins—instead they query the SALES table with nested selects. This effect is known as the “N+1 selects problem” or shorter the “N+1 problem” because it executes N+1 selects in total if the driving query returns N rows.
+Enabling SQL Logging
+Enable SQL logging during development and review the generated SQL statements.
+DBIx::Classexport DBIC_TRACE=1 in your shell.
+DoctrineOnly on source code level—don’t forget to disable this for production. Consider building your own configurable logger.
+$logger = new \Doctrine\DBAL\Logging\EchoSqlLogger;
+$config->setSQLLogger($logger);
+Hibernate (native)<property name="show_sql">true</property> in App.config or hibernate.cfg.xml
+JPAIn persistence.xml but depending on the JPA provider—e.g., for eclipselink, Hibernate and OpenJPA:
+<property name="eclipselink.logging.level" value="FINE"/>
+<property name="hibernate.show_sql" value="TRUE"/>
+<property name="openjpa.Log" value="SQL=TRACE"/>
+Most ORMs offer a programmatic way to enable SQL logging as well. That involves the risk of accidentally deploying the setting in production.
+
+Even though the “nested selects” approach is an anti-pattern, it still explains the nested loops join pretty well. The database executes the join exactly as the ORM tools above. Indexing for a nested loops join is therefore like indexing for the above shown select statements. That is a function-based index on the table EMPLOYEES and a concatenated index for the join predicates on the SALES table:
+CREATE INDEX emp_up_name ON employees (UPPER(last_name))
+CREATE INDEX sales_emp ON sales (subsidiary_id, employee_id)
+An SQL join is still more efficient than the nested selects approach—even though it performs the same index lookups—because it avoids a lot of network communication. It is even faster if the total amount of transferred data is bigger because of the duplication of employee attributes for each sale. That is because of the two dimensions of performance: response time and throughput; in computer networks we call them latency and bandwidth. Bandwidth has only a minor impact on the response time but latencies have a huge impact. That means that the number of database round trips is more important for the response time than the amount of data transferred.
+Tip
+Execute joins in the database.
+
+Most ORM tools offer some way to create SQL joins. The so-called eager fetching mode is probably the most important one. It is typically configured at the property level in the entity mappings—e.g., for the employees property in the Sales class. The ORM tool will then always join the EMPLOYEES table when accessing the SALES table. Configuring eager fetching in the entity mappings only makes sense if you always need the employee details along with the sales data.
+Eager fetching is counterproductive if you do not need the child records every time you access the parent object. For a telephone directory application, it does not make sense to load the SALES records when showing employee details. You might need the related sales data in other cases—but not always. A static configuration is no solution.
+For optimal performance, you need to gain full control over joins. The following examples show how to get the greatest flexibility by controlling the join behavior at runtime.
+JavaThe JPA CriteriaBuilder interface provides the Root<>.fetch() method for controlling joins. It allows you to specify when and how to join referred objects to the main query. In this example we use a left join to retrieve all employees even if some of them do not have sales.
+Warning
+JPA and Hibernate return the employees for each sale.
+That means that an employee with 30 sales will appear 30 times. Although it is very disturbing, it is the specified behavior (EJB 3.0 persistency, paragraph 4.4.5.3 “Fetch Joins”). You can either manually de-duplicate the parent relation e.g. using a LinkedHashSet or use the function distinct() as shown in the example.
+
+CriteriaBuilder qb = em.getCriteriaBuilder();
+CriteriaQuery<Employees> q = qb.createQuery(Employees.class);
+Root<Employees> r = q.from(Employees.class); 
+q.where(queryBuilder.like(
+ queryBuilder.upper(r.get(Employees_.lastName)),
+ "WIN%")
+);
+
+r.fetch("sales", JoinType.LEFT);
+// needed to avoid duplication of Employee records
+q.distinct(true);
+
+List<Employees> emp = em.createQuery(q).getResultList();
+Hibernate 3.6.0 generates the following SQL statement:
+select distinct 
+ employees0_.subsidiary_id as subsidiary1_0_0_
+ , employees0_.employee_id as employee2_0_0_
+ -- MORE COLUMNS
+ , sales1_.sale_id as sale1_0__
+ from employees employees0_
+ left outer join sales sales1_ 
+ on employees0_.subsidiary_id=sales1_.subsidiary_id
+ and employees0_.employee_id=sales1_.employee_id 
+ where upper(employees0_.last_name) like ?
+The query has the expected left join but also an unnecessary distinct keyword. Unfortunately, JPA does not provide separate API calls to filter duplicated parent entries without de-duplicating the child records as well. The distinct keyword in the SQL query is alarming because most databases will actually filter duplicate records. Only a few databases recognize that the primary keys guarantees uniqueness in that case anyway.
+The native Hibernate API solves the problem on the client side using a result set transformer:
+Criteria c = session.createCriteria(Employees.class);
+c.add(Restrictions.ilike("lastName", 'Win%'));
+
+c.setFetchMode("sales", FetchMode.JOIN);
+c.setResultTransformer(Criteria.DISTINCT_ROOT_ENTITY);
+
+List<Employees> result = c.list();
+It generates the following query:
+select this_.subsidiary_id as subsidiary1_0_1_
+ , this_.employee_id as employee2_0_1_
+ -- MORE this_ columns on employees
+ , sales2_.sale_id as sale1_3_
+ -- MORE sales2_ columns on sales
+ from employees this_ 
+ left outer join sales sales2_ 
+ on this_.subsidiary_id=sales2_.subsidiary_id 
+ and this_.employee_id=sales2_.employee_id 
+ where lower(this_.last_name) like ?
+This method produces straight SQL without unintended clauses. Note that Hibernate uses lower() for case-insensitive queries—an important detail for function-based indexing.
+PerlThe following example uses Perl’s DBIx::Class framework:
+my @employees = 
+ $schema->resultset('Employees')
+ ->search({ 'UPPER(last_name)' => {-like => 'WIN%'}
+ , {prefetch => ['sales']}
+ });
+DBIx::Class 0.08192 generates the following SQL statement:
+SELECT me.employee_id, me.subsidiary_id, me.last_name
+ -- MORE COLUMNS
+ FROM employees me 
+ LEFT JOIN sales sales 
+ ON (sales.employee_id = me.employee_id 
+ AND sales.subsidiary_id = me.subsidiary_id) 
+ WHERE ( UPPER(last_name) LIKE ? )
+ ORDER BY sales.employee_id, sales.subsidiary_id
+Note the order by clause—it was not requested by the application. The database has to sort the result set accordingly, and that might take a while.
+PHPThe following example uses PHP’s Doctrine framework:
+$qb = $em->createQueryBuilder();
+$qb->select('e,s')
+ ->from('Employees', 'e')
+ ->leftJoin('e.sales', 's')
+ ->where("upper(e.last_name) like :last_name")
+ ->setParameter('last_name', 'WIN%');
+$r = $qb->getQuery()->getResult();
+Doctrine 2.0.5 generates the following SQL statement:
+SELECT e0_.employee_id AS employee_id0
+ -- MORE COLUMNS
+ FROM employees e0_ 
+ LEFT JOIN sales s1_ 
+ ON e0_.subsidiary_id = s1_.subsidiary_id 
+ AND e0_.employee_id = s1_.employee_id 
+ WHERE UPPER(e0_.last_name) LIKE ?
+
+The execution plan shows the NESTED LOOPS OUTER operation:
+Db2 (LUW)Explain Plan
+---------------------------------------------------------------
+ID | Operation | Rows | Cost
+ 1 | RETURN | | 10501
+ 2 | NLJOIN (LEFT) | 5745 of 57 | 10501
+ 3 | FETCH EMPLOYEES | 57 of 57 (100.00%) | 49
+ 4 | RIDSCN | 57 of 57 (100.00%) | 6
+ 5 | SORT (UNIQUE) | 57 of 57 (100.00%) | 6
+ 6 | IXSCAN EMP_NAME | 57 of 10000 ( .57%) | 6
+ 7 | FETCH SALES | 101 of 101 (100.00%) | 183
+ 8 | IXSCAN SALES_SUB_EMP | 101 of 1011118 ( .01%) | 13
+
+Predicate Information
+ 2 - JOIN (Q2.EMPLOYEE_ID = Q3.EMPLOYEE_ID)
+ JOIN (Q2.SUBSIDIARY_ID = Q3.SUBSIDIARY_ID)
+ 3 - SARG (Q1.LAST_NAME LIKE ?)
+ 6 - START ($INTERNAL_FUNC$() <= Q1.LAST_NAME)
+ STOP (Q1.LAST_NAME <= $INTERNAL_FUNC$())
+ SARG (Q1.LAST_NAME LIKE ?)
+ 8 - START (Q2.SUBSIDIARY_ID = Q3.SUBSIDIARY_ID)
+ START (Q2.EMPLOYEE_ID = Q3.EMPLOYEE_ID)
+ STOP (Q2.SUBSIDIARY_ID = Q3.SUBSIDIARY_ID)
+ STOP (Q2.EMPLOYEE_ID = Q3.EMPLOYEE_ID)
+The UPPER was removed from the where-clause to get the expected result.
+Oracle---------------------------------------------------------------
+|Id |Operation | Name | Rows | Cost |
+---------------------------------------------------------------
+| 0 |SELECT STATEMENT | | 822 | 38 |
+| 1 | NESTED LOOPS OUTER | | 822 | 38 |
+| 2 | TABLE ACCESS BY INDEX ROWID| EMPLOYEES | 1 | 4 |
+|*3 | INDEX RANGE SCAN | EMP_UP_NAME | 1 | |
+| 4 | TABLE ACCESS BY INDEX ROWID| SALES | 821 | 34 |
+|*5 | INDEX RANGE SCAN | SALES_EMP | 31 | |
+---------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 3 - access(UPPER("LAST_NAME") LIKE 'WIN%')
+ filter(UPPER("LAST_NAME") LIKE 'WIN%')
+ 5 - access("E0_"."SUBSIDIARY_ID"="S1_"."SUBSIDIARY_ID"(+)
+ AND "E0_"."EMPLOYEE_ID" ="S1_"."EMPLOYEE_ID"(+))
+
+The database retrieves the result from the EMPLOYEES table via EMP_UP_NAME first and fetches the corresponding records from the SALES table for each employee afterwards.
+Tip
+Get to know your ORM and take control of joins.
+Different ORM tools offer different ways to control join behavior. Eager fetching is just one example that is not even provided by every object-relational mapper. It is good practice to implement a small set of samples that explores the capabilities of your ORM. That’s not only a good exercise, it can also serve as reference during development, and will show you unexpected behavior—like duplication of parent records as a side effect of using joins. Download the samples to get started.
+
+The nested loops join delivers good performance if the driving query returns a small result set. Otherwise, the optimizer might choose an entirely different join algorithm—like the hash join described in the next section, but this is only possible if the application uses a join to tell the database what data it actually needs.
+Links
+Complete Java, Perl and PHP samples [ZIP]
+
+CREATE and INSERT statements for the samples
+
+Article: “Latency: Security vs. Performance” about network latencies and SQL applications.
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join OperationNested Loops
+Hash Join
+Sort Merge
+
+Clustering Data
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 5 Partial Objects in ORMs: loading a subset of properties
+URL: https://use-the-index-luke.com/sql/join/hash-join-partial-objects
+
+Partial Objects in ORMs: loading a subset of properties
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › The Join Operation › 
+
+# Hash Join
+The hash join algorithm aims for the weak spot of the nested loops join: the many B-tree traversals when executing the inner query. Instead it loads the candidate records from one side of the join into a hash table that can be probed very quickly for each row from the other side of the join. Tuning a hash join requires an entirely different indexing approach than the nested loops join. Beyond that, it is also possible to improve hash join performance by selecting fewer columns—a challenge for most ORM tools.
+The indexing strategy for a hash join is very different because there is no need to index the join columns. Only indexes for independent where predicates improve hash join performance.
+Tip
+Index the independent where predicates to improve hash join performance.
+
+Consider the following example. It selects all sales for the past six months with the corresponding employee details:
+SELECT *
+ FROM sales s
+ JOIN employees e ON (s.subsidiary_id = e.subsidiary_id
+ AND s.employee_id = e.employee_id )
+ WHERE s.sale_date > trunc(sysdate) - INTERVAL '6' MONTH
+The SALE_DATE filter is the only independent where clause—that means it refers to one table only and does not belong to the join predicates.
+Db2 (LUW)Explain Plan
+------------------------------------------------------------
+ID | Operation | Rows | Cost
+ 1 | RETURN | | 60750
+ 2 | HSJOIN | 50795 of 10000 | 60750
+ 3 | TBSCAN SALES | 50795 of 1011118 ( 5.02%) | 60053
+ 4 | TBSCAN EMPLOYEES | 10000 of 10000 (100.00%) | 688
+
+Predicate Information
+ 2 - JOIN (Q2.SUBSIDIARY_ID = DECIMAL(Q1.SUBSIDIARY_ID, 10, 0))
+ JOIN (Q2.EMPLOYEE_ID = DECIMAL(Q1.EMPLOYEE_ID, 10, 0))
+ 3 - SARG ((CURRENT DATE - 6 MONTHS) < Q2.SALE_DATE)
+The where clause was changed like this to get the desired result: WHERE s.sale_date > current_date - 6 MONTH.
+Oracle--------------------------------------------------------------
+| Id | Operation | Name | Rows | Bytes | Cost |
+--------------------------------------------------------------
+| 0 | SELECT STATEMENT | | 49244 | 59M| 12049|
+|* 1 | HASH JOIN | | 49244 | 59M| 12049|
+| 2 | TABLE ACCESS FULL| EMPLOYEES | 10000 | 9M| 478|
+|* 3 | TABLE ACCESS FULL| SALES | 49244 | 10M| 10521|
+--------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 1 - access("S"."SUBSIDIARY_ID"="E"."SUBSIDIARY_ID"
+ AND "S"."EMPLOYEE_ID" ="E"."EMPLOYEE_ID")
+ 3 - filter("S"."SALE_DATE">TRUNC(SYSDATE@!)
+ -INTERVAL'+00-06' YEAR(2) TO MONTH)
+
+The first execution step is a full table scan to load all employees into a hash table (plan id 2). The hash table uses the join predicates as key. In the next step, the database does another full table scan on the SALES table and discards all sales that do not satisfy the condition on SALE_DATE (plan id 3). For the remaining SALES records, the database accesses the hash table to load the corresponding employee details.
+If you like this page, you might also like …
+… to subscribe my mailing lists, get free stickers, buy my book or join a training.
+
+The sole purpose of the hash table is to act as a temporary in-memory structure to avoid accessing the EMPLOYEE table many times. The hash table is initially loaded in one shot so that there is no need for an index to efficiently fetch single records. The predicate information confirms that not a single filter is applied on the EMPLOYEES table (plan id 2). The query doesn’t have any independent predicates on this table.
+Important
+Indexing join predicates doesn’t improve hash join performance.
+
+That does not mean it is impossible to index a hash join. The independent predicates can be indexed. These are the conditions which are applied during one of the two table access operations. In the above example, it is the filter on SALE_DATE.
+CREATE INDEX sales_date ON sales (sale_date)
+The following execution plan uses this index. Nevertheless it uses a full table scan for the EMPLOYEES table because the query has no independent where predicate on EMPLOYEES.
+Db2 (LUW)Explain Plan
+----------------------------------------------------------------
+ID | Operation | Rows | Cost
+ 1 | RETURN | | 16655
+ 2 | HSJOIN | 50795 of 10000 | 16655
+ 3 | FETCH SALES | 50795 of 50795 (100.00%) | 15958
+ 4 | RIDSCN | 50795 of 50795 (100.00%) | 1655
+ 5 | SORT (UNIQUE) | 50795 of 50795 (100.00%) | 1655
+ 6 | IXSCAN SALES_DATE | 50795 of 1011118 ( 5.02%) | 1631
+ 7 | TBSCAN EMPLOYEES | 10000 of 10000 (100.00%) | 688
+
+Predicate Information
+ 2 - JOIN (Q2.SUBSIDIARY_ID = DECIMAL(Q1.SUBSIDIARY_ID, 10, 0))
+ JOIN (Q2.EMPLOYEE_ID = DECIMAL(Q1.EMPLOYEE_ID, 10, 0))
+ 3 - SARG ((CURRENT DATE - 6 MONTHS) < Q2.SALE_DATE)
+ 6 - START ((CURRENT DATE - 6 MONTHS) < Q2.SALE_DATE)
+The where clause was changed like this to get the desired result: WHERE s.sale_date > current_date - 6 MONTH.
+Oracle--------------------------------------------------------------
+| Id | Operation | Name | Bytes| Cost|
+--------------------------------------------------------------
+| 0 | SELECT STATEMENT | | 59M| 3252|
+|* 1 | HASH JOIN | | 59M| 3252|
+| 2 | TABLE ACCESS FULL | EMPLOYEES | 9M| 478|
+| 3 | TABLE ACCESS BY INDEX ROWID| SALES | 10M| 1724|
+|* 4 | INDEX RANGE SCAN | SALES_DATE| | |
+--------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 1 - access("S"."SUBSIDIARY_ID"="E"."SUBSIDIARY_ID"
+ AND "S"."EMPLOYEE_ID" ="E"."EMPLOYEE_ID" )
+ 4 - access("S"."SALE_DATE" > TRUNC(SYSDATE@!)
+ -INTERVAL'+00-06' YEAR(2) TO MONTH)
+
+Indexing a hash join is—contrary to the nested loops join—symmetric. That means that the join order does not influence indexing. The SALES_DATE index can be used to load the hash table if the join order is reversed.
+Note
+Indexing a hash join is independent of the join order.
+
+A rather different approach to optimizing hash join performance is to minimize the hash table size. This method works because an optimal hash join is only possible if the entire hash table fits into memory. The optimizer will therefore automatically use the smaller side of the join for the hash table. The Oracle execution plan shows the estimated memory requirement in the “Bytes” column. In the above execution plan, the EMPLOYEES table needs nine megabytes and is thus the smaller one.
+It is also possible to reduce the hash table size by changing the SQL query, for example by adding extra conditions so that the database loads fewer candidate records into the hash table. Continuing the above example it would mean adding a filter on the DEPARTMENT attribute so only sales staff is considered. This improves hash join performance even if there is no index on the DEPARTMENT attribute because the database does not need to store employees who cannot have sales in the hash table. When doing so you have to make sure there are no SALES records for employees that do not work in the respective department. Use constraints to guard your assumptions.
+When minimizing the hash table size, the relevant factor is not the number of rows but the memory footprint. It is, in fact, also possible to reduce the hash table size by selecting fewer columns—only the attributes you really need:
+SELECT s.sale_date, s.eur_value
+ , e.last_name, e.first_name
+ FROM sales s
+ JOIN employees e ON (s.subsidiary_id = e.subsidiary_id
+ AND s.employee_id = e.employee_id )
+ WHERE s.sale_date > trunc(sysdate) - INTERVAL '6' MONTH
+That method seldom introduces bugs because dropping the wrong column will probably quickly result in an error message. Nevertheless it is possible to cut the hash table size considerably, in this particular case from 9 megabyte down to 234 kilobytes—a reduction of 97%.
+--------------------------------------------------------------
+| Id | Operation | Name | Bytes| Cost|
+--------------------------------------------------------------
+| 0 | SELECT STATEMENT | | 2067K| 2202|
+|* 1 | HASH JOIN | | 2067K| 2202|
+| 2 | TABLE ACCESS FULL | EMPLOYEES | 234K| 478|
+| 3 | TABLE ACCESS BY INDEX ROWID| SALES | 913K| 1724|
+|* 4 | INDEX RANGE SCAN | SALES_DATE| | 133|
+--------------------------------------------------------------
+Tip
+Select fewer columns to improve hash join performance.
+
+Although at first glance it seems simple to remove a few columns from an SQL statement, it is a real challenge when using an object-relational mapping (ORM) tool. Support for so-called partial objects is very sparse. The following examples show some possibilities.JavaJPA defines the FetchType.LAZY in the @Basic annotation. It can be applied on property level:
+@Column(name="junk")
+@Basic(fetch=FetchType.LAZY)
+private String junk;
+JPA providers are free to ignore it:
+The LAZY strategy is a hint to the persistence provider runtime that data should be fetched lazily when it is first accessed. The implementation is permitted to eagerly fetch data for which the LAZY strategy hint has been specified.
+— EJB 3.0 JPA, paragraph 9.1.18
+
+Hibernate 3.6 implements lazy property fetching via compile time bytecode instrumentation. The instrumentation adds extra code to the compiled classes that does not fetch the LAZY properties until accessed. The approach is fully transparent to the application but it opens the door to a new dimension of N+1 problems: one select for each record and property. This is particularly dangerous because JPA does not offer runtime control to fetch eagerly if needed.
+Hibernate’s native query language HQL solves the problem with the FETCH ALL PROPERTIES clause (see FewerColumnsInstrumentedHibernate.java):
+select s from Sales s FETCH ALL PROPERTIES
+ inner join fetch s.employee e FETCH ALL PROPERTIES
+ where s.saleDate >:dt
+The FETCH ALL PROPERTIES clause forces Hibernate to eagerly fetch the entity—even when using instrumented code and the LAZY annotation.
+Another option for loading only selected columns is to use data transport objects (DTOs) instead of entities. This method works the same way in HQL and JPQL, that is you initialize an object in the query (FewerColumnsJPA.java sample):
+select new SalesHeadDTO(s.saleDate , s.eurValue
+ ,e.firstName, e.lastName)
+ from Sales s
+ join s.employee e
+ where s.saleDate > :dt
+The query selects the requested data only and returns a SalesHeadDTO object—a simple Java object (POJO), not an entity.
+Solving a real world performance problem does often involve a lot of existing code. Migrating that code to new classes is probably unreasonable. But byte-code instrumentation causes N+1 problems, which is likely worse than the original performance issue. The FewerColumnsJPA.java example uses a common interface for the entity and the DTO to solve the problem. The interface defines the getter methods only so that a read-only consumer can easily be changed to accept the the DTO as input. That is often sufficient because large hash joins are usually triggered by reporting procedures that do not update anything.
+If you are building a new report, you could consider fetching the data via DTOs or a simple Map, like demonstrated in the FewerColumnsHibernate.java sample.
+PerlThe DBIx::Class framework does not act as entity manager so that inheritance doesn’t cause aliasing problems. The cookbook supports this approach. The following schema definition defines the Sales class on two levels:
+package UseTheIndexLuke::Schema::Result::SalesHead;
+use base qw/DBIx::Class::Core/;
+
+__PACKAGE__->table('sales');
+__PACKAGE__->add_columns(qw/sale_id employee_id subsidiary_id
+ sale_date eur_value/);
+__PACKAGE__->set_primary_key(qw/sale_id/);
+__PACKAGE__->belongs_to('employee', 'Employees', 
+ {'foreign.employee_id' => 'self.employee_id'
+ ,'foreign.subsidiary_id' => 'self.subsidiary_id'});
+
+package UseTheIndexLuke::Schema::Result::Sales;
+use base qw/UseTheIndexLuke::Schema::Result::SalesHead/;
+
+__PACKAGE__->table('sales');
+__PACKAGE__->add_columns(qw/junk/);
+The Sales class is derived from the SalesHead class and adds the missing attribute. You can use both classes as you need them. Please note that the table setup is required in the derived class as well.
+You can fetch all employee details via prefetch or just selected columns as shown below:
+my @sales =
+ $schema->resultset('SalesHead')
+ ->search($cond
+ ,{ join => 'employee'
+ ,'+columns' => ['employee.first_name'
+ ,'employee.last_name']
+ }
+ );
+It is not possible to load only selected columns from the root table—SalesHead in this case.
+DBIx::Class 0.08192 generates the following SQL. It fetches all columns from the SALES table and the selected attributes from EMPLOYEES:
+SELECT me.sale_id,
+ me.employee_id,
+ me.subsidiary_id,
+ me.sale_date,
+ me.eur_value,
+ employee.first_name,
+ employee.last_name
+ FROM sales me
+ JOIN employees employee
+ ON( employee.employee_id = me.employee_id
+ AND employee.subsidiary_id = me.subsidiary_id)
+ WHERE(sale_date > ?)
+PHPVersion 2 of the Doctrine framework supports attribute selection at runtime. The documentation states that the partially loaded objects might behave oddly and requires the partial keyword to acknowledge the risks. Furthermore, you must select the primary key columns explicitly:
+$qb = $em->createQueryBuilder();
+$qb->select('partial s.{sale_id, sale_date, eur_value},'
+ . 'partial e.{employee_id, subsidiary_id, '
+ . 'first_name , last_name}')
+ ->from('Sales', 's')
+ ->join('s.employee', 'e')
+ ->where("s.sale_date > :dt")
+ ->setParameter('dt', $dt, Type::DATETIME);
+The generated SQL contains the requested columns and once more the SUBSIDIARY_ID and EMPLOYEE_ID from the SALES table.
+SELECT s0_.sale_id AS sale_id0,
+ s0_.sale_date AS sale_date1,
+ s0_.eur_value AS eur_value2,
+ e1_.employee_id AS employee_id3,
+ e1_.subsidiary_id AS subsidiary_id4,
+ e1_.first_name AS first_name5,
+ e1_.last_name AS last_name6,
+ s0_.subsidiary_id AS subsidiary_id7,
+ s0_.employee_id AS employee_id8
+ FROM sales s0_
+ INNER JOIN employees e1_
+ ON s0_.subsidiary_id = e1_.subsidiary_id
+ AND s0_.employee_id = e1_.employee_id
+ WHERE s0_.sale_date > ?
+The returned objects are compatible with fully loaded objects, but the missing columns remain uninitialized. Accessing them does not trigger an exception.
+
+Note
+MySQL introduced the hash join with version 8.0.18 in 2019.
+
+Factbox
+Hash joins do not need indexes on the join predicates. They use the hash table instead.
+
+A hash join uses indexes only if the index supports the independent predicates.
+
+Reduce the hash table size to improve performance; either horizontally (less rows) or vertically (less columns).
+
+Hash joins cannot perform joins that have range conditions in the join predicates (theta joins).
+
+Links
+Complete Java, Perl and PHP samples [ZIP]
+
+CREATE and INSERT statements for the samples
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join OperationNested Loops
+Hash Join
+Sort Merge
+
+Clustering Data
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 6 Sort-Merge Join in SQL databases: Oracle, SQL Server, PostgreSQL
+URL: https://use-the-index-luke.com/sql/join/sort-merge-join
+
+Sort-Merge Join in SQL databases: Oracle, SQL Server, PostgreSQL
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › The Join Operation › 
+
+# Sort Merge
+The sort-merge join combines two sorted lists like a zipper. Both sides of the join must be sorted by the join predicates.
+A sort-merge join needs the same indexes as the hash join, that is an index for the independent conditions to read all candidate records in one shot. Indexing the join predicates is useless. Everything is just like a hash join so far. Nevertheless there is one aspect that is unique to the sort-merge join: absolute symmetry. The join order does not make any difference—not even for performance. This property is very useful for outer joins. For other algorithms the direction of the outer joins (left or right) implies the join order—but not for the sort-merge join. The sort-merge join can even do a left and right outer join at the same time—a so-called full outer join, like shown in the following animation.
+
+## Figure 4.1 Sort-Merge Join Executing a FULL OUTER JOIN
+
+Although the sort-merge join performs very well once the inputs are sorted, it is hardly used because sorting both sides is very expensive. The hash join, on the other hand, needs to preprocess only one side.
+If you like this page, you might also like …
+… to subscribe my mailing lists, get free stickers, buy my book or join a training.
+
+The strength of the sort-merge join emerges if the inputs are already sorted. This is possible by exploiting the index order to avoid the sort operations entirely. Chapter 6, “Sorting and Grouping”, explains this concept in detail. The hash join algorithm is superior in many cases nevertheless.
+Factbox
+Sort-merge joins do not need indexes on the join predicates.
+
+MySQL does not support sort-merge joins at all.
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join OperationNested Loops
+Hash Join
+Sort Merge
+
+Clustering Data
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 7 Effects of ORDER BY and GROUP BY on SQL performance
+URL: https://use-the-index-luke.com/sql/sorting-grouping
+
+Effects of ORDER BY and GROUP BY on SQL performance
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › 
+
+# Sorting and Grouping
+Sorting is a very resource intensive operation. It needs a fair amount of CPU time, but the main problem is that the database must temporarily buffer the results. After all, a sort operation must read the complete input before it can produce the first output. Sort operations cannot be executed in a pipelined manner—this can become a problem for large data sets.
+An index provides an ordered representation of the indexed data: this principle was already described in Chapter 1. We could also say that an index stores the data in a presorted fashion. The index is, in fact, sorted just like when using the index definition in an order by clause. It is therefore no surprise that we can use indexes to avoid the sort operation to satisfy an order by clause.
+Ironically, an INDEX RANGE SCAN also becomes inefficient for large data sets—especially when followed by a table access. This can nullify the savings from avoiding the sort operation. A FULL TABLE SCAN with an explicit sort operation might be even faster in this case. Again, it is the optimizer’s job to evaluate the different execution plans and select the best one.
+If you like this page, you might also like …
+… to subscribe my mailing lists, get free stickers, buy my book or join a training.
+
+An indexed order by execution not only saves the sorting effort, however; it is also able to return the first results without processing all input data. The order by is thus executed in a pipelined manner. Chapter 7Partial Results, explains how to exploit the pipelined execution to implement efficient pagination queries. This makes the pipelined order by so important that I refer to it as the third power of indexing.
+Note
+The B-Tree traversal is the first power of indexing.
+Clustering is the second power of indexing.
+Pipelined order by is the third power of indexing.
+
+This chapter explains how to use an index for a pipelined order by execution. To this end we have to pay special attention to the interactions with the where clause and also to ASC and DESC modifiers. The chapter concludes by applying these techniques to group by clauses as well.
+
+## Contents
+Indexed Order By — where clause interactions
+
+ASC/DESC and NULL FIRST/LAST — changing index order
+
+Indexed Group By — Pipelining group by
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join Operation
+Clustering Data
+Sorting and GroupingIndexing Order By
+Indexing ASC, DESC and NULLS FIRST/LAST
+Indexing Group By
+
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 8 Partial results: getting rows X to Y efficiently
+URL: https://use-the-index-luke.com/sql/partial-results
+
+Partial results: getting rows X to Y efficiently
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › 
+
+# Partial Results
+Sometimes you do not need the full result of an SQL query but only the first few rows—e.g., to show only the ten most recent messages. In this case, it is also common to allow users to browse through older messages—either using traditional paging navigation or the more modern “infinite scrolling” variant. The related SQL queries used for this function can, however, cause serious performance problems if all messages must be sorted in order to find the most recent ones. A pipelined order by is therefore a very powerful means of optimization for such queries.
+Using a pipelined order by is not only about saving the effort to sort the result, it is more about delivering the first results without reading and sorting all rows. That means the pipelined order by has very low startup costs. It is therefore possible to abort the execution after fetching a few rows without discarding the efforts to prepare the final result.
+If you like this page, you might also like …
+… to subscribe my mailing lists, get free stickers, buy my book or join a training.
+
+This chapter demonstrates how to use a pipelined order by to efficiently retrieve partial results. Although the syntax of these queries varies from database to database, they still execute the queries in a very similar way. Once again, this illustrates that they all put their pants on one leg at a time.
+
+## Contents
+Selecting Top-N Rows — if you need the first few rows only
+
+Fetching The Next Page — The offset and seek methods compared
+
+Window-Functions — Pagination using analytic queries
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join Operation
+Clustering Data
+Sorting and Grouping
+Partial ResultsQuerying Top-N Rows
+Paging Through Results
+Using Window Functions for Efficient Pagination
+
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 9 Clustered indexes are index-organized tables
+URL: https://use-the-index-luke.com/sql/clustering/index-organized-clustered-index
+
+Clustered indexes are index-organized tables
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › Clustering Data › 
+
+# Index-Organized Tables and Clustered Indexes
+The index-only scan executes an SQL statement using only the redundant data stored in the index. The original data in the heap table is not needed. If we take that concept to the next level and put all columns into the index, you may wonder why we need the heap table.
+Some databases can indeed use an index as primary table store. The Oracle database calls this concept index-organized tables (IOT), other databases use the term clustered index. In this section, both terms are used to either put the emphasis on the table or the index characteristics as needed.
+An index-organized table is thus a B-tree index without a heap table. This results in two benefits: (1) it saves the space for the heap structure; (2) every access on a clustered index is automatically an index-only scan. Both benefits sound promising but are hardly achievable in practice.
+If you like this page, you might also like …
+… to subscribe my mailing lists, get free stickers, buy my book or join a training.
+
+The drawbacks of an index-organized table become apparent when creating another index on the same table. Analogous to a regular index, a so-called secondary index refers to the original table data—which is stored in the clustered index. There, the data is not stored statically as in a heap table but can move at any time to maintain the index order. It is therefore not possible to store the physical location of the rows in the index-organized table in the secondary index. The database must use a logical key instead.
+The following figures show an index lookup for finding all sales on May 23rd 2012. For comparison, we will first look at Figure 5.2 that shows the process when using a heap table. The execution involves two steps: (1) the INDEX RANGE SCAN; (2) the TABLE ACCESS BY INDEX ROWID.
+
+## Figure 5.2 Index-Based Access on a Heap Table
+238721209.994.992010-02-232012-05-23447344842.495.992011-07-042012-05-23SALE_IDEMPLOYEE_IDEUR_VALUESALE_DATEB-Tree IndexHeap-TableINDEX RANGE SCANTABLE ACCESS BY INDEX ROWID
+ROWID
+
+-->2012-05-202012-05-202012-05-23ROWIDROWIDROWID2012-05-232012-05-242012-05-24ROWIDROWIDROWID2012-05-202012-05-232012-05-242012-05-25
+
+Although the table access might become a bottleneck, it is still limited to one read operation per row because the index has the ROWID as a direct pointer to the table row. The database can immediately load the row from the heap table because the index has its exact position. The picture changes, however, when using a secondary index on an index-organized table. A secondary index does not store a physical pointer (ROWID) but only the key values of the clustered index—the so-called clustering key. Often that is the primary key of the index-organized table.
+
+## Why Secondary Indexes have no ROWID
+A direct pointer to the table row would be desirable for a secondary index as well. But that is only possible, if the table row stays at fixed storage positions. That is, unfortunately, not possible if the row is part of an index structure, which is kept in order. Keeping the index order needs to move rows occasionally. This is also true for operations that do not affect the row itself. An insert statement, for example, might split a leaf node to gain space for the new entry. That means that some entries are moved to a new data block at a different place.
+A heap table, on the other hand, doesn’t keep the rows in any order. The database saves new entries wherever it finds enough space. Once written, data doesn’t move in heap tables.
+
+Accessing a secondary index does not deliver a ROWID but a logical key for searching the clustered index. A single access, however, is not sufficient for searching clustered index—it requires a full tree traversal. That means that accessing a table via a secondary index searches two indexes: the secondary index once (INDEX RANGE SCAN), then the clustered index for each row found in the secondary index (INDEX UNIQUE SCAN).
+## Figure 5.3 Secondary Index on an IOT
+Secondary IndexIndex-Organized Table(Clustered Index)SALE_IDEMPLOYEE_IDEUR_VALUESALE_DATEINDEX RANGE SCANINDEX UNIQUE SCAN2012-05-202012-05-202012-05-236546732012-05-232012-05-242012-05-248722502012-05-202012-05-232012-05-242012-05-25727354208.994.992009-09-232012-05-23878884145.992.492012-05-232008-03-25717375868890758290
+
+Figure 5.3 makes it clear, that the B-tree of the clustered index stands between the secondary index and the table data.
+Accessing an index-organized table via a secondary index is very inefficient, and it can be prevented in the same way one prevents a table access on a heap table: by using an index-only scan—in this case better described as “secondary-index-only scan”. The performance advantage of an index-only scan is even bigger because it not only prevents a single access but an entire INDEX UNIQUE SCAN.
+Important
+Accessing an index-organized table via a secondary index is very inefficient.
+
+Using this example we can also see that databases exploit all the redundancies they have. Bear in mind that a secondary index stores the clustering key for each index entry. Consequently, we can query the clustering key from a secondary index without accessing the index-organized table:
+SELECT sale_id
+ FROM sales_iot
+ WHERE sale_date = ?
+-------------------------------------------------
+| Id | Operation | Name | Cost |
+-------------------------------------------------
+| 0 | SELECT STATEMENT | | 4 |
+|* 1 | INDEX RANGE SCAN| SALES_IOT_DATE | 4 |
+-------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 1 - access("SALE_DATE"=:DT)
+The table SALES_IOT is an index-organized table that uses SALE_ID as clustering key. Although the index SALE_IOT_DATE is on the SALE_DATE column only, it still has a copy of the clustering key SALE_ID so it can satisfy the query using the secondary index only.
+When selecting other columns, the database has to run an INDEX UNIQUE SCAN on the clustered index for each row:
+SELECT eur_value
+ FROM sales_iot
+ WHERE sale_date = ?
+---------------------------------------------------
+| Id | Operation | Name | Cost |
+---------------------------------------------------
+| 0 | SELECT STATEMENT | | 13 |
+|* 1 | INDEX UNIQUE SCAN| SALES_IOT_PK | 13 |
+|* 2 | INDEX RANGE SCAN| SALES_IOT_DATE | 4 |
+---------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 1 - access("SALE_DATE"=:DT)
+ 2 - access("SALE_DATE"=:DT)
+Index-organized tables and clustered indexes are, after all, not as useful as it seems at first sight. Performance improvements on the clustered index are easily lost on when using a secondary index. The clustering key is usually longer than a ROWID so that the secondary indexes are larger than they would be on a heap table, often eliminating the savings from the omission of the heap table. The strength of index-organized tables and clustered indexes is mostly limited to tables that do not need a second index. Heap tables have the benefit of providing a stationary master copy that can be easily referenced.
+Important
+Tables with one index only are best implemented as clustered indexes or index-organized tables.
+Tables with more indexes can often benefit from heap tables. You can still use index-only scans to avoid the table access. This gives you the select performance of a clustered index without slowing down other indexes.
+
+Database support for index-organized tables and clustered index is very inconsistent. The following overview explains the most important specifics.
+Db2 (LUW)Db2 doesn’t have index-organized tables but uses the term “clustered index“ for a different feature. It uses a heap table, but tries to insert new rows in the same block as nearby rows in the index.
+MySQLThe MyISAM engine only uses heap tables while the InnoDB engine always uses clustered indexes. That means you do not directly have a choice.
+OracleThe Oracle database uses heap tables by default. Index-organized tables can be created using the ORGANIZATION INDEX clause:
+CREATE TABLE (
+ id NUMBER NOT NULL PRIMARY KEY,
+ [...]
+) ORGANIZATION INDEX
+The Oracle database always uses the primary key as the clustering key.
+PostgreSQLPostgreSQL only uses heap tables.
+You can, however, use the CLUSTER clause to align the contents of the heap table with an index.
+SQL ServerBy default SQL Server uses clustered indexes (index-organized tables) using the primary key as clustering key. Nevertheless you can use arbitrary columns for the clustering key—even non-unique columns.
+To create a heap table you must use the NONCLUSTERED clause in the primary key definition:
+CREATE TABLE (
+ id NUMBER NOT NULL,
+ [...]
+ CONSTRAINT pk PRIMARY KEY NONCLUSTERED (id)
+)
+Dropping a clustered index transforms the table into a heap table.
+SQL Server’s default behavior often causes performance problems when using secondary indexes.
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join Operation
+Clustering DataIntentional Index Filter-Predicates
+Index-Only Scan
+Index-Organized Tables
+
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution Plans
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR
+
+
+# 10 Reading Database Execution Plans
+URL: https://use-the-index-luke.com/sql/explain-plan
+
+Reading Database Execution Plans
+
+DeutschFrançaisEnglishEspañol日本語
+[ DE | FR | ES | JA ]
+by Markus Winand.
+
+Table of Contents › 
+
+# Execution Plans
+Before the database can execute an SQL statement, the optimizer has to create an execution plan for it. The database then executes this plan in a step-by-step manner. In this respect, the optimizer is very similar to a compiler because it translates the source code (SQL statement) into an executable program (execution plan).
+The execution plan is the first place to look when searching for the cause of slow statements. The following sections explain how to retrieve and read an execution plan to optimize performance in various databases.
+
+## Contents
+Db2 (LUW) : Getting • Operations • Access vs. filter predicates
+
+MySQL : Getting • Operations • Access vs. filter predicates
+
+Oracle : Getting • Operations • Access vs. filter predicates
+
+PostgreSQL : Getting • Operations • Access vs. filter predicates
+
+SQL Server : Getting • Operations • Access vs. filter predicates
+
+SQLite : Getting • Operations
+
+Gupta SQLBase : Getting • Operations
+
+Previous pageNext page
+You can’t learn everything in one day. Subscribe the newsletter via E-Mail, Bluesky or RSS to gradually catch up. Have a look at modern-⁠sql.com as well.
+
+## About the Author
+Markus Winand provides insights into SQL and shows how different systems support it at modern-sql.com. Previously he made use-the-index-luke.com, which is still actively maintained. Markus can be hired as trainer, speaker and consultant via winand.at.
+
+## Buy the Book
+The essence of SQL tuning in 200 pages
+Buy now!
+(paperback and/or PDF)
+Paperback also available at Amazon.com.
+
+## Hire Markus
+Markus offers SQL training and consulting for developers working at companies of all sizes. 
+Learn more »
+
+## The 3-Minute Quiz
+
+Expert, competent, or just a greenhorn? Test your SQL performance skills in just three minutes. ›
+
+## Table of Contents
+
+Preface
+Anatomy of an Index
+The Where Clause
+Performance and Scalability
+The Join Operation
+Clustering Data
+Sorting and Grouping
+Partial Results
+Modifying Data
+Execution PlansDb2 (LUW)
+MySQL
+Oracle
+PostgreSQL
+SQL Server
+SQLite
+Gupta SQLBase
+
+Myth Directory
+Example Schema
+Glossary
+
+## Latest Blog Posts
+
+Automatic Rewrite of Date and Time Ranges
+A Close Look at the Index Include Clause
+Upcoming Training: SQL Performance Kick-Start and modern SQL
+Spanish Anyone?
+News Review: Cloud Wars, IBM’s Renaming Insanity, and Three Major Releases
+Big News: new SQL standard, cloud wars, ACIDRain
+Big News in Databases
+On Uber’s Choice of Databases
+Modern SQL in PostgreSQL [and other databases]
+
+## Geek Ware
+
+Stickers
+Coasters
+Books
+Mugs
+
+## Connect with Markus Winand
+Subscribe mailinglistsSubscribe the RSS feedMarkus Winand on LinkedInMarkus Winand on XINGMarkus Winand on MastodonMarkus Winand on Bluesky
+
+Copyright 2010-2026 Markus Winand. All righs reserved.
+Legal | Contact | NO WARRANTY | Trademarks | Privacy and GDPR

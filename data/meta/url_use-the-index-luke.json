@@ -1,0 +1,24 @@
+{
+  "schema_version": "v1",
+  "doc_id": "url:use-the-index-luke",
+  "title": "Use The Index, Luke (SQL indexing)",
+  "authors": [
+    "Markus Winand"
+  ],
+  "published_date": null,
+  "source": "url",
+  "source_url": "https://use-the-index-luke.com/",
+  "abstract": "Use The Index, Luke — SQL indexing guide: equals and range predicates, nested loops / hash / merge joins, sorting, partial results, clustered indexes, and reading EXPLAIN plans.",
+  "topics": [
+    "databases"
+  ],
+  "paper_type": "systems",
+  "related_papers": [],
+  "language": "en",
+  "page_count": 10,
+  "pdf_sha256": "dac98ed4702a2ae5e73b786092d8ea27986d930c1c6af168ed14e627677ee585",
+  "ingested_at": "2026-11-29T02:42:36.370055Z",
+  "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+  "human_locked": false,
+  "needs_human_edit": []
+}
