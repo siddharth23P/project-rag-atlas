@@ -1,0 +1,29 @@
+{
+  "doc_id": "url:grpc-docs",
+  "arxiv_id": null,
+  "pdf_url": "https://grpc.io/docs/",
+  "pdf_path": "data/raw/url_grpc-docs.txt",
+  "pdf_sha256": "6c0706a0b4d007857f6992098dedb100149ada751c432307d21ca2bb107cb5d2",
+  "byte_size": 60365,
+  "fetched_at": "2026-11-29T02:42:11.493004Z",
+  "source": "url",
+  "ok": true,
+  "notes": [
+    "source=url",
+    "html_to_text",
+    "seed_pages=10",
+    "no_crawl"
+  ],
+  "seed_urls": [
+    "https://grpc.io/docs/",
+    "https://grpc.io/docs/what-is-grpc/introduction/",
+    "https://grpc.io/docs/what-is-grpc/core-concepts/",
+    "https://grpc.io/docs/guides/deadlines/",
+    "https://grpc.io/docs/guides/metadata/",
+    "https://grpc.io/docs/guides/performance/",
+    "https://grpc.io/docs/guides/error/",
+    "https://grpc.io/docs/guides/auth/",
+    "https://grpc.io/docs/guides/cancellation/",
+    "https://grpc.io/docs/guides/keepalive/"
+  ]
+}

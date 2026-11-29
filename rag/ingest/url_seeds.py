@@ -923,6 +923,34 @@ POSTGRESQL_DOCS = UrlSeedSpec(
     authors=("The PostgreSQL Global Development Group",),
 )
 
+# Primary: https://grpc.io/docs/
+# Wave E Batch 6B — concept + core guides only; never expand via link crawl.
+GRPC_DOCS = UrlSeedSpec(
+    slug="grpc-docs",
+    title="gRPC Documentation (official)",
+    source_url="https://grpc.io/docs/",
+    seed_urls=(
+        "https://grpc.io/docs/",
+        "https://grpc.io/docs/what-is-grpc/introduction/",
+        "https://grpc.io/docs/what-is-grpc/core-concepts/",
+        "https://grpc.io/docs/guides/deadlines/",
+        "https://grpc.io/docs/guides/metadata/",
+        "https://grpc.io/docs/guides/performance/",
+        "https://grpc.io/docs/guides/error/",
+        "https://grpc.io/docs/guides/auth/",
+        "https://grpc.io/docs/guides/cancellation/",
+        "https://grpc.io/docs/guides/keepalive/",
+    ),
+    topics=("networking",),
+    paper_type=PaperType.systems,
+    abstract=(
+        "Official gRPC documentation seed: docs hub, introduction and core "
+        "concepts (RPC types / streaming), deadlines, metadata, performance, "
+        "error handling, authentication, cancellation, and keepalive."
+    ),
+    authors=("gRPC Authors", "CNCF"),
+)
+
 URL_SEEDS: dict[str, UrlSeedSpec] = {
     PYDANTIC_DOCS.slug: PYDANTIC_DOCS,
     LANGGRAPH_DOCS.slug: LANGGRAPH_DOCS,
@@ -940,4 +968,5 @@ URL_SEEDS: dict[str, UrlSeedSpec] = {
     REDIS_DOCS.slug: REDIS_DOCS,
     KUBERNETES_DOCS.slug: KUBERNETES_DOCS,
     POSTGRESQL_DOCS.slug: POSTGRESQL_DOCS,
+    GRPC_DOCS.slug: GRPC_DOCS,
 }

@@ -1,0 +1,2603 @@
+[
+  {
+    "chunk_id": "url:grpc-docs::c0000",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 0,
+    "text": "[Section: 1 Documentation › Documentation Overview]\nURL: https://grpc.io/docs/\n\nDocs",
+    "section_path": "1 Documentation › Documentation Overview",
+    "token_estimate": 19,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0001",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 1,
+    "text": "[Section: Documentation › Introduction to gRPC]\nLearn about key gRPC concepts, try a quick start, find tutorials and reference material for all supported languages and platforms:\nNew to gRPC? Start with the following pages:\nIntroduction to gRPC\nCore concepts, architecture and lifecycle\nFAQ",
+    "section_path": "Documentation › Introduction to gRPC",
+    "token_estimate": 58,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0002",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 2,
+    "text": "[Section: Documentation › Getting Started with gRPC]\nEager to see gRPC in action?\nSelect a language or platform, then choose its Quick start.",
+    "section_path": "Documentation › Getting Started with gRPC",
+    "token_estimate": 32,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0003",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 3,
+    "text": "[Section: Documentation › gRPC Feature Details]\nInterested in gRPC feature details?\nTry one of the following:\nSelect a language or platform, then choose Tutorial or API reference\nGuides",
+    "section_path": "Documentation › gRPC Feature Details",
+    "token_estimate": 38,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0004",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 4,
+    "text": "[Section: Official support › Officially Supported gRPC Languages, Platforms, and OS Versions]\nThese are the officially supported gRPC language, platform and OS versions:\nLanguageOSCompilers / SDK\nC/C++Linux, Mac, WindowsSee https://opensource.google/documentation/policies/cplusplus-support\nC#Windows, Linux, Mac.NET Core 3.0+\nDartWindows, Linux, MacDart 2.12+\nGoWindows, Linux, MacGo 1.13+\nJavaWindows, Linux, MacJava 8+ (KitKat+ for Android)\nKotlinWindows, Linux, MacKotlin 1.3+\nNode.jsWindows, Linux, MacNode v8+\nObjective-CmacOS, iOSSee https://opensource.google/documentation/policies/cplusplus-support\nPHPLinux, MacPHP 7.0+\nPythonWindows, Linux, MacPython 3.10+\nRubyWindows, Linux, MacRuby 3.1+",
+    "section_path": "Official support › Officially Supported gRPC Languages, Platforms, and OS Versions",
+    "token_estimate": 197,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0005",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 5,
+    "text": "[Section: 2 Introduction to gRPC › Introduction to gRPC]\ngRPC is a modern open source high performance Remote Procedure Call (RPC) framework that can run in any environment. It enables client and server applications to communicate transparently, and makes it easier to build connected systems. gRPC is based on the HTTP/2 protocol, supports multiple languages, and provides features such as authentication, bidirectional streaming, flow control, blocking or nonblocking bindings, and cancellation and timeouts.\n\nThe core idea behind gRPC is to define service methods and message types using Protocol Buffers (protobuf), a language-neutral, platform-neutral extensible mechanism for serializing structured data. This allows for efficient and robust communication between services, regardless of the languages they are implemented in.",
+    "section_path": "2 Introduction to gRPC › Introduction to gRPC",
+    "token_estimate": 153,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0006",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 6,
+    "text": "[Section: 2 Introduction to gRPC › Introduction to gRPC]\ngRPC is widely used for microservices architectures, where it helps to connect services in a performant and scalable way. It supports code generation for client and server stubs in multiple languages, making it easier to implement services and clients consistently.\n\nOverall, gRPC simplifies the process of building distributed systems by providing a framework that handles the complexities of network communication, serialization, and service definition.",
+    "section_path": "2 Introduction to gRPC › Introduction to gRPC",
+    "token_estimate": 93,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0007",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 7,
+    "text": "[Section: Introduction to gRPC › Introduction to gRPC and Protocol Buffers]\nAn introduction to gRPC and protocol buffers.\nContentsOverviewWorking with Protocol Buffers\n\nProtocol buffer versions",
+    "section_path": "Introduction to gRPC › Introduction to gRPC and Protocol Buffers",
+    "token_estimate": 37,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0008",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 8,
+    "text": "[Section: Introduction to gRPC]\nAn introduction to gRPC and protocol buffers.\nThis page introduces you to gRPC and protocol buffers. gRPC can use\nprotocol buffers as both its Interface Definition Language (IDL) and as its underlying message\ninterchange format. If you’re new to gRPC and/or protocol buffers, read this!\nIf you just want to dive in and see gRPC in action first,\nselect a language and try its Quick start.",
+    "section_path": "Introduction to gRPC",
+    "token_estimate": 93,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0009",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 9,
+    "text": "[Section: Overview › gRPC Overview]\nIn gRPC, a client application can directly call a method on a server application on a different machine as if it were a local object, making it easier for you to create distributed applications and services. As in many RPC systems, gRPC is based around the idea of defining a service, specifying the methods that can be called remotely with their parameters and return types. On the server side, the server implements this interface and runs a gRPC server to handle client calls. On the client side, the client has a stub (referred to as just a client in some languages) that provides the same methods as the server.",
+    "section_path": "Overview › gRPC Overview",
+    "token_estimate": 134,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0010",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 10,
+    "text": "[Section: Overview › gRPC Overview]\ngRPC clients and servers can run and talk to each other in a variety of environments - from servers inside Google to your own desktop - and can be written in any of gRPC’s supported languages. So, for example, you can easily create a gRPC server in Java with clients in Go, Python, or Ruby. In addition, the latest Google APIs will have gRPC versions of their interfaces, letting you easily build Google functionality into your applications.",
+    "section_path": "Overview › gRPC Overview",
+    "token_estimate": 100,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0011",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 11,
+    "text": "[Section: Working with Protocol Buffers › Introduction to Protocol Buffers]\nBy default, gRPC uses Protocol Buffers, Google’s mature open source mechanism for serializing structured data (although it can be used with other data formats such as JSON). Here’s a quick intro to how it works. If you’re already familiar with protocol buffers, feel free to skip ahead to the next section.",
+    "section_path": "Working with Protocol Buffers › Introduction to Protocol Buffers",
+    "token_estimate": 79,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0012",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 12,
+    "text": "[Section: Working with Protocol Buffers › Defining Protocol Buffer Messages]\nThe first step when working with protocol buffers is to define the structure for the data you want to serialize in a proto file: this is an ordinary text file with a .proto extension. Protocol buffer data is structured as messages, where each message is a small logical record of information containing a series of name-value pairs called fields. Here’s a simple example:\nmessage Person {\n string name = 1;\n int32 id = 2;\n bool has_ponycopter = 3;\n}",
+    "section_path": "Working with Protocol Buffers › Defining Protocol Buffer Messages",
+    "token_estimate": 114,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0013",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 13,
+    "text": "[Section: Working with Protocol Buffers › Generating Code from Proto Files]\nThen, once you’ve specified your data structures, you use the protocol buffer compiler protoc to generate data access classes in your preferred language(s) from your proto definition. These provide simple accessors for each field, like name() and set_name(), as well as methods to serialize/parse the whole structure to/from raw bytes. So, for instance, if your chosen language is C++, running the compiler on the example above will generate a class called Person. You can then use this class in your application to populate, serialize, and retrieve Person protocol buffer messages.",
+    "section_path": "Working with Protocol Buffers › Generating Code from Proto Files",
+    "token_estimate": 128,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0014",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 14,
+    "text": "[Section: Working with Protocol Buffers › Defining gRPC Services in Proto Files]\nYou define gRPC services in ordinary proto files, with RPC method parameters and return types specified as protocol buffer messages:\n// The greeter service definition.\nservice Greeter {\n // Sends a greeting\n rpc SayHello (HelloRequest) returns (HelloReply) {}\n}\n\n// The request message containing the user's name.\nmessage HelloRequest {\n string name = 1;\n}\n\n// The response message containing the greetings\nmessage HelloReply {\n string message = 1;\n}",
+    "section_path": "Working with Protocol Buffers › Defining gRPC Services in Proto Files",
+    "token_estimate": 111,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0015",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 15,
+    "text": "[Section: Working with Protocol Buffers › Generating gRPC Code with protoc]\ngRPC uses protoc with a special gRPC plugin to generate code from your proto file: you get generated gRPC client and server code, as well as the regular protocol buffer code for populating, serializing, and retrieving your message types. To learn more about protocol buffers, including how to install protoc with the gRPC plugin in your chosen language, see the protocol buffers documentation.",
+    "section_path": "Working with Protocol Buffers › Generating gRPC Code with protoc",
+    "token_estimate": 96,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0016",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 16,
+    "text": "[Section: Protocol buffer versions › Protocol buffer versions overview]\nWhile protocol buffers have been available to open source users for some time, most examples from this site use protocol buffers version 3 (proto3), which has a slightly simplified syntax, some useful new features, and supports more languages. Proto3 is currently available in Java, C++, Dart, Python, Objective-C, C#, a lite-runtime (Android Java), Ruby, and JavaScript from the protocol buffers GitHub repo, as well as a Go language generator from the golang/protobuf official package, with more languages in development. You can find out more in the proto3 language guide and the reference documentation available for each language. The reference documentation also includes a formal specification for the .proto file format.",
+    "section_path": "Protocol buffer versions › Protocol buffer versions overview",
+    "token_estimate": 152,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0017",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 17,
+    "text": "[Section: Protocol buffer versions › Recommendation for proto3 usage]\nIn general, while you can use proto2 (the current default protocol buffers version), we recommend that you use proto3 with gRPC as it lets you use the full range of gRPC-supported languages, as well as avoiding compatibility issues with proto2 clients talking to proto3 servers and vice versa.",
+    "section_path": "Protocol buffer versions › Recommendation for proto3 usage",
+    "token_estimate": 73,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0018",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 18,
+    "text": "[Section: 3 Core concepts, architecture and lifecycle › Core concepts of gRPC]\ngRPC is a modern open source high performance Remote Procedure Call (RPC) framework that can run in any environment. It enables client and server applications to communicate transparently, and makes it easier to build connected systems. gRPC is based on the HTTP/2 protocol, supports multiple languages, and provides features such as authentication, bidirectional streaming, flow control, blocking or nonblocking bindings, and cancellation and timeouts.\n\nThe core concepts of gRPC include:\n\n1. Service Definition: Services and their methods are defined using Protocol Buffers (protobuf), a language-neutral, platform-neutral extensible mechanism for serializing structured data.\n\n2. Stub: The client-side object that provides the same methods as the service. It hides the details of the network communication.\n\n3. Server: The server-side object that implements the service methods.\n\n4. Channel: Represents a connection to a gRPC server.\n\n5. Call: Represents a single RPC invocation.",
+    "section_path": "3 Core concepts, architecture and lifecycle › Core concepts of gRPC",
+    "token_estimate": 205,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0019",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 19,
+    "text": "[Section: 3 Core concepts, architecture and lifecycle › Core concepts of gRPC]\n6. Messages: The data exchanged between client and server, defined as protobuf message types.\n\n7. Streaming: gRPC supports unary RPCs (single request, single response), server streaming RPCs (single request, stream of responses), client streaming RPCs (stream of requests, single response), and bidirectional streaming RPCs (stream of requests and responses).\n\nThese concepts form the foundation of gRPC's architecture and lifecycle, enabling efficient and scalable communication between distributed systems.",
+    "section_path": "3 Core concepts, architecture and lifecycle › Core concepts of gRPC",
+    "token_estimate": 112,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0020",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 20,
+    "text": "[Section: Core concepts, architecture and lifecycle › Introduction and Contents]\nAn introduction to key gRPC concepts, with an overview of gRPC architecture and RPC life cycle.\nContentsOverviewService definition\nUsing the API\nSynchronous vs. asynchronous",
+    "section_path": "Core concepts, architecture and lifecycle › Introduction and Contents",
+    "token_estimate": 48,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0021",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 21,
+    "text": "[Section: Core concepts, architecture and lifecycle › RPC life cycle and Types]\nRPC life cycle\nUnary RPC\nServer streaming RPC\nClient streaming RPC\nBidirectional streaming RPC\nDeadlines/Timeouts\nRPC termination\nCancelling an RPC\nMetadata\nChannels",
+    "section_path": "Core concepts, architecture and lifecycle › RPC life cycle and Types",
+    "token_estimate": 54,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0022",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 22,
+    "text": "[Section: Core concepts, architecture and lifecycle]\nAn introduction to key gRPC concepts, with an overview of gRPC architecture and RPC life cycle.\nNot familiar with gRPC? First read Introduction to gRPC. For\nlanguage-specific details, see the quick start, tutorial, and reference\ndocumentation for your language of choice.",
+    "section_path": "Core concepts, architecture and lifecycle",
+    "token_estimate": 66,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0023",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 23,
+    "text": "[Section: Overview › Service definition]\nLike many RPC systems, gRPC is based around the idea of defining a service, specifying the methods that can be called remotely with their parameters and return types. By default, gRPC uses protocol buffers as the Interface Definition Language (IDL) for describing both the service interface and the structure of the payload messages. It is possible to use other alternatives if desired.\nservice HelloService {\n rpc SayHello (HelloRequest) returns (HelloResponse);\n}\n\nmessage HelloRequest {\n string greeting = 1;\n}\n\nmessage HelloResponse {\n string reply = 1;\n}\n\ngRPC lets you define four kinds of service method:\nUnary RPCs where the client sends a single request to the server and gets a single response back, just like a normal function call.\nrpc SayHello(HelloRequest) returns (HelloResponse);",
+    "section_path": "Overview › Service definition",
+    "token_estimate": 169,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0024",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 24,
+    "text": "[Section: Overview › Service definition]\nServer streaming RPCs where the client sends a request to the server and gets a stream to read a sequence of messages back. The client reads from the returned stream until there are no more messages. gRPC guarantees message ordering within an individual RPC call.\nrpc LotsOfReplies(HelloRequest) returns (stream HelloResponse);\n\nClient streaming RPCs where the client writes a sequence of messages and sends them to the server, again using a provided stream. Once the client has finished writing the messages, it waits for the server to read them and return its response. Again gRPC guarantees message ordering within an individual RPC call.\nrpc LotsOfGreetings(stream HelloRequest) returns (HelloResponse);",
+    "section_path": "Overview › Service definition",
+    "token_estimate": 145,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0025",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 25,
+    "text": "[Section: Overview › Service definition]\nBidirectional streaming RPCs where both sides send a sequence of messages using a read-write stream. The two streams operate independently, so clients and servers can read and write in whatever order they like: for example, the server could wait to receive all the client messages before writing its responses, or it could alternately read a message then write a message, or some other combination of reads and writes. The order of messages in each stream is preserved.\nrpc BidiHello(stream HelloRequest) returns (stream HelloResponse);\n\nYou’ll learn more about the different types of RPC in the RPC life cycle section below.",
+    "section_path": "Overview › Service definition",
+    "token_estimate": 129,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0026",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 26,
+    "text": "[Section: Overview › Using the API]\nStarting from a service definition in a .proto file, gRPC provides protocol buffer compiler plugins that generate client- and server-side code. gRPC users typically call these APIs on the client side and implement the corresponding API on the server side.\nOn the server side, the server implements the methods declared by the service and runs a gRPC server to handle client calls. The gRPC infrastructure decodes incoming requests, executes service methods, and encodes service responses.\nOn the client side, the client has a local object known as stub (for some languages, the preferred term is client) that implements the same methods as the service. The client can then just call those methods on the local object, and the methods wrap the parameters for the call in the appropriate protocol buffer message type, send the requests to the server, and return the server’s protocol buffer responses.",
+    "section_path": "Overview › Using the API",
+    "token_estimate": 181,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0027",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 27,
+    "text": "[Section: Overview › Synchronous vs. asynchronous]\nSynchronous RPC calls that block until a response arrives from the server are the closest approximation to the abstraction of a procedure call that RPC aspires to. On the other hand, networks are inherently asynchronous and in many scenarios it’s useful to be able to start RPCs without blocking the current thread.\nThe gRPC programming API in most languages comes in both synchronous and asynchronous flavors. You can find out more in each language’s tutorial and reference documentation (complete reference docs are coming soon).",
+    "section_path": "Overview › Synchronous vs. asynchronous",
+    "token_estimate": 107,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0028",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 28,
+    "text": "[Section: RPC life cycle › Unary RPC]\nFirst consider the simplest type of RPC where the client sends a single request and gets back a single response. Once the client calls a stub method, the server is notified that the RPC has been invoked with the client’s metadata for this call, the method name, and the specified deadline if applicable. The server can then either send back its own initial metadata (which must be sent before any response) straight away, or wait for the client’s request message. Which happens first, is application-specific. Once the server has the client’s request message, it does whatever work is necessary to create and populate a response. The response is then returned (if successful) to the client together with status details (status code and optional status message) and optional trailing metadata. If the response status is OK, then the client gets the response, which completes the call on the client side.",
+    "section_path": "RPC life cycle › Unary RPC",
+    "token_estimate": 184,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0029",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 29,
+    "text": "[Section: RPC life cycle › Server streaming RPC]\nA server-streaming RPC is similar to a unary RPC, except that the server returns a stream of messages in response to a client’s request. After sending all its messages, the server’s status details (status code and optional status message) and optional trailing metadata are sent to the client. This completes processing on the server side. The client completes once it has all the server’s messages.",
+    "section_path": "RPC life cycle › Server streaming RPC",
+    "token_estimate": 89,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0030",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 30,
+    "text": "[Section: RPC life cycle › Client streaming RPC]\nA client-streaming RPC is similar to a unary RPC, except that the client sends a stream of messages to the server instead of a single message. The server responds with a single message (along with its status details and optional trailing metadata), typically but not necessarily after it has received all the client’s messages.",
+    "section_path": "RPC life cycle › Client streaming RPC",
+    "token_estimate": 73,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0031",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 31,
+    "text": "[Section: RPC life cycle › Bidirectional streaming RPC]\nIn a bidirectional streaming RPC, the call is initiated by the client invoking the method and the server receiving the client metadata, method name, and deadline. The server can choose to send back its initial metadata or wait for the client to start streaming messages. Client- and server-side stream processing is application specific. Since the two streams are independent, the client and server can read and write messages in any order. For example, a server can wait until it has received all of a client’s messages before writing its messages, or the server and client can play “ping-pong” – the server gets a request, then sends back a response, then the client sends another request based on the response, and so on.",
+    "section_path": "RPC life cycle › Bidirectional streaming RPC",
+    "token_estimate": 156,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0032",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 32,
+    "text": "[Section: RPC life cycle › Deadlines/Timeouts]\ngRPC allows clients to specify how long they are willing to wait for an RPC to complete before the RPC is terminated with a DEADLINE_EXCEEDED error. On the server side, the server can query to see if a particular RPC has timed out, or how much time is left to complete the RPC. Specifying a deadline or timeout is language specific: some language APIs work in terms of timeouts (durations of time), and some language APIs work in terms of a deadline (a fixed point in time) and may or may not have a default deadline.",
+    "section_path": "RPC life cycle › Deadlines/Timeouts",
+    "token_estimate": 125,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0033",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 33,
+    "text": "[Section: RPC life cycle › RPC termination]\nIn gRPC, both the client and server make independent and local determinations of the success of the call, and their conclusions may not match. This means that, for example, you could have an RPC that finishes successfully on the server side (“I have sent all my responses!”) but fails on the client side (“The responses arrived after my deadline!”). It’s also possible for a server to decide to complete before a client has sent all its requests.",
+    "section_path": "RPC life cycle › RPC termination",
+    "token_estimate": 102,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0034",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 34,
+    "text": "[Section: RPC life cycle › Cancelling an RPC]\nEither the client or the server can cancel an RPC at any time. A cancellation terminates the RPC immediately so that no further work is done. Warning: Changes made before a cancellation are not rolled back.",
+    "section_path": "RPC life cycle › Cancelling an RPC",
+    "token_estimate": 52,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0035",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 35,
+    "text": "[Section: RPC life cycle › Metadata]\nMetadata is information about a particular RPC call (such as authentication details) in the form of a list of key-value pairs, where the keys are strings and the values are typically strings, but can be binary data. Keys are case insensitive and consist of ASCII letters, digits, and special characters -, _, . and must not start with grpc- (which is reserved for gRPC itself). Binary-valued keys end in -bin while ASCII-valued keys do not. User-defined metadata is not used by gRPC, which allows the client to provide information associated with the call to the server and vice versa. Access to metadata is language dependent.",
+    "section_path": "RPC life cycle › Metadata",
+    "token_estimate": 137,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0036",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 36,
+    "text": "[Section: RPC life cycle › Channels]\nA gRPC channel provides a connection to a gRPC server on a specified host and port. It is used when creating a client stub. Clients can specify channel arguments to modify gRPC’s default behavior, such as switching message compression on or off. A channel has state, including connected and idle. How gRPC deals with closing a channel is language dependent. Some languages also permit querying channel state.",
+    "section_path": "RPC life cycle › Channels",
+    "token_estimate": 89,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0037",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 37,
+    "text": "[Section: 4 Deadlines › Deadlines Overview]\nDeadlines are a way to specify how long an RPC should take before it is cancelled. They help prevent clients from waiting indefinitely for a response and allow servers to stop work on requests that are no longer needed. In gRPC, deadlines are propagated from the client to the server, enabling coordinated cancellation and timeout handling.",
+    "section_path": "4 Deadlines › Deadlines Overview",
+    "token_estimate": 75,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0038",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 38,
+    "text": "[Section: 4 Deadlines › Setting Deadlines]\nClients can set deadlines on RPC calls by specifying a timeout duration or an absolute deadline timestamp. This deadline is sent to the server as part of the call metadata. If the server does not complete the RPC before the deadline, the call is cancelled automatically. Deadlines can be set per-call or inherited from parent contexts.",
+    "section_path": "4 Deadlines › Setting Deadlines",
+    "token_estimate": 75,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0039",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 39,
+    "text": "[Section: 4 Deadlines › Handling Deadlines on the Server]\nServers receive the deadline information from the client and can use it to manage request processing. If the deadline expires, the server should stop processing the request and return an error status indicating the deadline was exceeded. Servers can also check the remaining time before the deadline to prioritize or abort long-running operations.",
+    "section_path": "4 Deadlines › Handling Deadlines on the Server",
+    "token_estimate": 73,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0040",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 40,
+    "text": "[Section: Deadlines › Overview]\nExplains how deadlines can be used to effectively deal with unreliable backends.",
+    "section_path": "Deadlines › Overview",
+    "token_estimate": 23,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0041",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 41,
+    "text": "[Section: Deadlines › Deadlines on the Client]\nDeadlines on the Client",
+    "section_path": "Deadlines › Deadlines on the Client",
+    "token_estimate": 17,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0042",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 42,
+    "text": "[Section: Deadlines › Deadlines on the Server]\nDeadlines on the Server",
+    "section_path": "Deadlines › Deadlines on the Server",
+    "token_estimate": 17,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0043",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 43,
+    "text": "[Section: Deadlines › Deadline Propagation]\nDeadline Propagation",
+    "section_path": "Deadlines › Deadline Propagation",
+    "token_estimate": 13,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0044",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 44,
+    "text": "[Section: Deadlines › Language Support]\nLanguage Support",
+    "section_path": "Deadlines › Language Support",
+    "token_estimate": 11,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0045",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 45,
+    "text": "[Section: Deadlines › Other Resources]\nOther Resources",
+    "section_path": "Deadlines › Other Resources",
+    "token_estimate": 11,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0046",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 46,
+    "text": "[Section: Deadlines]\nExplains how deadlines can be used to effectively deal with unreliable backends.",
+    "section_path": "Deadlines",
+    "token_estimate": 21,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0047",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 47,
+    "text": "[Section: Overview]\nA deadline is used to specify a point in time past which a client is unwilling\nto wait for a response from a server. This simple idea is very important in\nbuilding robust distributed systems. Clients that do not wait around\nunnecessarily and servers that know when to give up processing requests will\nimprove the resource utilization and latency of your system.\nNote that while some language APIs have the concept of a deadline, others\nuse the idea of a timeout. When an API asks for a deadline, you provide a\npoint in time which the call should not go past. A timeout is the max duration\nof time that the call can take. A timeout can be converted to a deadline by\nadding the timeout to the current time when the application starts a call. For\nsimplicity, we will only refer to deadline in this document.",
+    "section_path": "Overview",
+    "token_estimate": 175,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0048",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 48,
+    "text": "[Section: Deadlines on the Client]\nBy default, gRPC does not set a deadline which means it is possible for a\nclient to end up waiting for a response effectively forever. To avoid this you\nshould always explicitly set a realistic deadline in your clients. To determine\nthe appropriate deadline you would ideally start with an educated guess based on\nwhat you know about your system (network latency, server processing time, etc.),\nvalidated by some load testing.\nIf a server has gone past the deadline when processing a request, the client\nwill give up and fail the RPC with the DEADLINE_EXCEEDED status.",
+    "section_path": "Deadlines on the Client",
+    "token_estimate": 125,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0049",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 49,
+    "text": "[Section: Deadlines on the Server › Server Handling of Unrealistic Deadlines]\nA server might receive RPCs from a client with an unrealistically short deadline that would not give the server enough time to ever respond in time. This would result in the server just wasting valuable resources and in the worst case scenario, crash the server. A gRPC server deals with this situation by automatically cancelling a call (CANCELLED status) once a deadline set by the client has passed. Please note that the server application is responsible for stopping any activity it has spawned to service the RPC. If your application is running a long-running process you should periodically check if the RPC that initiated it has been cancelled and if so, stop the processing.",
+    "section_path": "Deadlines on the Server › Server Handling of Unrealistic Deadlines",
+    "token_estimate": 145,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0050",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 50,
+    "text": "[Section: Deadlines on the Server › Deadline Propagation in gRPC]\nYour server might need to call another server to produce a response. In these cases where your server also acts as a client you would want to honor the deadline set by the original client. Automatically propagating the deadline from an incoming RPC to an outgoing one is supported by some gRPC implementations. In some languages this behavior needs to be explicitly enabled (e.g. C++) and in others it is enabled by default (e.g. Java and Go). Using this capability lets you avoid the error-prone approach of manually including the deadline for each outgoing RPC. Since a deadline is set point in time, propagating it as-is to a server can be problematic as the clocks on the two servers might not be synchronized. To address this gRPC converts the deadline to a timeout from which the already elapsed time is already deducted. This shields your system from any clock skew issues.",
+    "section_path": "Deadlines on the Server › Deadline Propagation in gRPC",
+    "token_estimate": 190,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0051",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 51,
+    "text": "[Section: Deadlines on the Server › Sequence Diagram Explanation]\nsequenceDiagram\n participant c as Client\n participant us as User Server\n participant bs as Billing Server\n note right of c: Request at 13:00:00<br>Should complete in 2s\n activate c\n c ->> us: GetUserProfile<br>(deadline: 13:00:02)\n activate us\n note right of us: 0.5s spent before<br>calling billing server\n us ->> bs: GetTransactionHistory<br>(timeout: 1.5s)\n activate bs\n bs ->> bs: Retrieve transactions\n note left of bs: It's 13:00:02<br>Time's up!\n note right of c: Stop waiting for server\n c ->> c: Stop waiting for server<br>DEADLINE_EXCEEDED\n deactivate c\n us ->> us: Stop waiting for server\n us -->> c: Cancel\n deactivate us\n bs -->> us: Cancel\n bs ->> bs: Clean up resources<br>(after noticing that the<br>call was cancelled)\n deactivate bs",
+    "section_path": "Deadlines on the Server › Sequence Diagram Explanation",
+    "token_estimate": 224,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0052",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 52,
+    "text": "[Section: Language Support]\nLanguageExample\nJavaJava example\nGoGo example\nC++C++ example\nPythonPython example",
+    "section_path": "Language Support",
+    "token_estimate": 26,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0053",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 53,
+    "text": "[Section: Other Resources › Deadlines blogpost]\nDeadlines blogpost\nLast modified July 7, 2025: Add link to C++ deadline example (#1445) (78db5a6)\n\n View page source\n Edit this page\n Create child page\n Create documentation issue\n Create project issue",
+    "section_path": "Other Resources › Deadlines blogpost",
+    "token_estimate": 63,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0054",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 54,
+    "text": "[Section: 5 Metadata › Metadata Overview]\nURL: https://grpc.io/docs/guides/metadata/\n\nDocs\nGuides\nMetadata",
+    "section_path": "5 Metadata › Metadata Overview",
+    "token_estimate": 29,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0055",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 55,
+    "text": "[Section: Metadata › Metadata Overview]\nExplains what metadata is, how it is transmitted, and what it is used for.",
+    "section_path": "Metadata › Metadata Overview",
+    "token_estimate": 26,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0056",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 56,
+    "text": "[Section: Metadata › Contents Overview]\nContentsOverviewBe Aware",
+    "section_path": "Metadata › Contents Overview",
+    "token_estimate": 12,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0057",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 57,
+    "text": "[Section: Metadata › Headers and Trailers]\nHeaders\nTrailers",
+    "section_path": "Metadata › Headers and Trailers",
+    "token_estimate": 14,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0058",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 58,
+    "text": "[Section: Metadata › Additional Information]\nFor more details, please see the following gRFCs\nLanguage Support",
+    "section_path": "Metadata › Additional Information",
+    "token_estimate": 22,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0059",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 59,
+    "text": "[Section: Metadata]\nExplains what metadata is, how it is transmitted, and what it is used for.",
+    "section_path": "Metadata",
+    "token_estimate": 23,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0060",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 60,
+    "text": "[Section: Overview › Metadata Overview]\nMetadata is a side channel that allows clients and servers to provide information to each other that is associated with an RPC. gRPC metadata is a key-value pair of data that is sent with initial or final gRPC requests or responses. It is used to provide additional information about the call, such as authentication credentials, tracing information, or custom headers. gRPC metadata is implemented using HTTP/2 headers. The keys are ASCII strings, while the values can be either ASCII strings or binary data. The keys are case insensitive and must not start with the prefix grpc-, which is reserved for gRPC itself. gRPC metadata can be sent and received by both the client and the server. Headers are sent from the client to the server before the initial request and from the server to the client before the initial response of an RPC call. Trailers are sent by the server when it closes an RPC.",
+    "section_path": "Overview › Metadata Overview",
+    "token_estimate": 186,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0061",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 61,
+    "text": "[Section: Overview › Uses of gRPC Metadata]\ngRPC metadata is useful for a variety of purposes, such as: Authentication: gRPC metadata can be used to send authentication credentials to the server. This can be used to implement different authentication schemes, such as OAuth2 or JWT using the standard HTTP Authorization header. Tracing: gRPC metadata can be used to send tracing information to the server. This can be used to track the progress of a request through a distributed system. Custom headers: gRPC metadata can be used to send custom headers to the server or from the server to the client. This can be used to implement application-specific features, such as load balancing, rate limiting or providing detailed error messages from the server to the client. Internal usages: gRPC uses HTTP/2 headers and trailers, which will be integrated with the metadata specified by your application. See Core Concepts.",
+    "section_path": "Overview › Uses of gRPC Metadata",
+    "token_estimate": 180,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0062",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 62,
+    "text": "[Section: Overview › Important Considerations and Format]\nBe Aware WARNING: Servers may limit the size of Request-Headers, with a default of 8 KiB suggested. Custom metadata must follow the “Custom-Metadata” format listed in PROTOCOL-HTTP2, with the exception of binary headers not needing to be base64 encoded.",
+    "section_path": "Overview › Important Considerations and Format",
+    "token_estimate": 67,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0063",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 63,
+    "text": "[Section: Overview › Headers in gRPC Metadata]\nHeaders are sent before the initial request data message from the client to the server and similarly before the initial response data from the server to the client. The header includes things like authentication credentials and how to handle the RPC. Some of the headers, such as authorization, are generated by gRPC for you. Custom header handling is language dependent, generally through interceptors.",
+    "section_path": "Overview › Headers in gRPC Metadata",
+    "token_estimate": 83,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0064",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 64,
+    "text": "[Section: Overview › Trailers in gRPC Metadata]\nTrailers are a special kind of header that is sent after the message data. They are used internally to communicate the outcome of an RPC. At the application level, custom trailers can be used to communicate things not directly part of the data, such as server utilization and query cost. Trailers are sent only by the server.",
+    "section_path": "Overview › Trailers in gRPC Metadata",
+    "token_estimate": 77,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0065",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 65,
+    "text": "[Section: For more details, please see the following gRFCs]\nproposal: G1 true binary metadata\nproposal: L7 go metadata api\nproposal: L48 node metadata options\nproposal: L42 python metadata flags\nproposal: L11 ruby interceptors",
+    "section_path": "For more details, please see the following gRFCs",
+    "token_estimate": 54,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0066",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 66,
+    "text": "[Section: Language Support › Language Support Overview]\nLanguageExamplesNotes\nJavaJava Header\nJava Error Handling\nGoGo Metadata\nGo Metadata InterceptorGo Documentation\nC++C++ Metadata\nNodeNode Metadata\nPythonPython Metadata\nRubyExample upcoming\nLast modified November 12, 2024: Embed YouTube videos in different webpages (#1380) (196f408)",
+    "section_path": "Language Support › Language Support Overview",
+    "token_estimate": 77,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0067",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 67,
+    "text": "[Section: 6 Performance Best Practices › Performance Best Practices]\nDocs\nGuides\nPerformance Best Practices",
+    "section_path": "6 Performance Best Practices › Performance Best Practices",
+    "token_estimate": 21,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0068",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 68,
+    "text": "[Section: Performance Best Practices]\nA user guide of both general and language-specific best practices to improve performance.\nContentsGeneral\nC++\nJava\nPython",
+    "section_path": "Performance Best Practices",
+    "token_estimate": 30,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0069",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 69,
+    "text": "[Section: Performance Best Practices]\nA user guide of both general and language-specific best practices to improve performance.",
+    "section_path": "Performance Best Practices",
+    "token_estimate": 22,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0070",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 70,
+    "text": "[Section: General › Connection Reuse and Keepalive]\nAlways re-use stubs and channels when possible.\n\nUse keepalive pings to keep HTTP/2 connections alive during periods of inactivity to allow initial RPCs to be made quickly without a delay (i.e. C++ channel arg GRPC_ARG_KEEPALIVE_TIME_MS).",
+    "section_path": "General › Connection Reuse and Keepalive",
+    "token_estimate": 68,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0071",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 71,
+    "text": "[Section: General › Use of Streaming RPCs]\nUse streaming RPCs when handling a long-lived logical flow of data from the client-to-server, server-to-client, or in both directions. Streams can avoid continuous RPC initiation, which includes connection load balancing at the client-side, starting a new HTTP/2 request at the transport layer, and invoking a user-defined method handler on the server side.\nStreams, however, cannot be load balanced once they have started and can be hard to debug for stream failures. They also might increase performance at a small scale but can reduce scalability due to load balancing and complexity, so they should only be used when they provide substantial performance or simplicity benefit to application logic. Use streams to optimize the application, not gRPC.\nSide note: This does not apply to Python (see Python section for details).",
+    "section_path": "General › Use of Streaming RPCs",
+    "token_estimate": 167,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0072",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 72,
+    "text": "[Section: General › HTTP/2 Connection Limits and Channel Pooling]\n(Special topic) Each gRPC channel uses 0 or more HTTP/2 connections and each connection usually has a limit on the number of concurrent streams. When the number of active RPCs on the connection reaches this limit, additional RPCs are queued in the client and must wait for active RPCs to finish before they are sent.\nApplications with high load or long-lived streaming RPCs might see performance issues because of this queueing. There are two possible solutions:\nCreate a separate channel for each area of high load in the application.\n\nUse a pool of gRPC channels to distribute RPCs over multiple connections (channels must have different channel args to prevent re-use so define a use-specific channel arg such as channel number).\n\nSide note: The gRPC team has plans to add a feature to fix these performance issues (see grpc/grpc#21386 for more info), so any solution involving creating multiple channels is a temporary workaround that should eventually not be needed.",
+    "section_path": "General › HTTP/2 Connection Limits and Channel Pooling",
+    "token_estimate": 206,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0073",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 73,
+    "text": "[Section: C++ › Sync API Usage]\nDo not use Sync API for performance sensitive servers. If performance and/or resource consumption are not concerns, use the Sync API as it is the simplest to implement for low-QPS services.",
+    "section_path": "C++ › Sync API Usage",
+    "token_estimate": 47,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0074",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 74,
+    "text": "[Section: C++ › Callback API Recommendation]\nFavor callback API over other APIs for most RPCs, given that the application can avoid all blocking operations or blocking operations can be moved to a separate thread. The callback API is easier to use than the completion-queue async API but is currently slower for truly high-QPS workloads.",
+    "section_path": "C++ › Callback API Recommendation",
+    "token_estimate": 68,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0075",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 75,
+    "text": "[Section: C++ › Async Completion-Queue API Scalability]\nIf having to use the async completion-queue API, the best scalability trade-off is having numcpu’s threads. The ideal number of completion queues in relation to the number of threads can change over time (as gRPC C++ evolves), but as of gRPC 1.41 (Sept 2021), using 2 threads per completion queue seems to give the best performance.",
+    "section_path": "C++ › Async Completion-Queue API Scalability",
+    "token_estimate": 91,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0076",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 76,
+    "text": "[Section: C++ › Concurrency in Async Completion-Queue API]\nFor the async completion-queue API, make sure to register enough server requests for the desired level of concurrency to avoid the server continuously getting stuck in a slow path that results in essentially serial request processing.",
+    "section_path": "C++ › Concurrency in Async Completion-Queue API",
+    "token_estimate": 55,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0077",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 77,
+    "text": "[Section: C++ › gRPC::GenericStub Usage]\n(Special topic) gRPC::GenericStub can be useful in certain cases when there is high contention / CPU time spent on proto serialization. This class allows the application to directly send raw gRPC::ByteBuffer as data rather than serializing from some proto. This can also be helpful if the same data is being sent multiple times, with one explicit proto-to-ByteBuffer serialization followed by multiple ByteBuffer sends.",
+    "section_path": "C++ › gRPC::GenericStub Usage",
+    "token_estimate": 93,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0078",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 78,
+    "text": "[Section: Java › Non-blocking Stubs for Parallel RPCs]\nUse non-blocking stubs to parallelize RPCs.",
+    "section_path": "Java › Non-blocking Stubs for Parallel RPCs",
+    "token_estimate": 25,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0079",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 79,
+    "text": "[Section: Java › Custom Executor for Thread Limiting]\nProvide a custom executor that limits the number of threads, based on your workload (cached (default), fixed, forkjoin, etc).",
+    "section_path": "Java › Custom Executor for Thread Limiting",
+    "token_estimate": 39,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0080",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 80,
+    "text": "[Section: Python › Streaming RPCs Performance in gRPC Python]\nStreaming RPCs create extra threads for receiving and possibly sending the messages, which makes streaming RPCs much slower than unary RPCs in gRPC Python, unlike the other languages supported by gRPC.",
+    "section_path": "Python › Streaming RPCs Performance in gRPC Python",
+    "token_estimate": 53,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0081",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 81,
+    "text": "[Section: Python › Improving Performance with asyncio]\nUsing asyncio could improve performance.",
+    "section_path": "Python › Improving Performance with asyncio",
+    "token_estimate": 17,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0082",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 82,
+    "text": "[Section: Python › Avoiding the Future API in Sync Stack]\nUsing the future API in the sync stack results in the creation of an extra thread. Avoid the future API if possible.",
+    "section_path": "Python › Avoiding the Future API in Sync Stack",
+    "token_estimate": 38,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0083",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 83,
+    "text": "[Section: Python › Experimental Single-Threaded Unary-Stream Implementation]\n(Experimental) An experimental single-threaded unary-stream implementation is available via the SingleThreadedUnaryStream channel option, which can save up to 7% latency per message.",
+    "section_path": "Python › Experimental Single-Threaded Unary-Stream Implementation",
+    "token_estimate": 50,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0084",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 84,
+    "text": "[Section: 7 Error handling › Error handling]\nDocs\nGuides\nError handling",
+    "section_path": "7 Error handling › Error handling",
+    "token_estimate": 18,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0085",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 85,
+    "text": "[Section: Error handling › How gRPC deals with errors, and gRPC error codes]\nHow gRPC deals with errors, and gRPC error codes.\nContentsStandard error model\nRicher error model\nError status codesGeneral errors\nNetwork failures\nProtocol errors\n\nLanguage Support",
+    "section_path": "Error handling › How gRPC deals with errors, and gRPC error codes",
+    "token_estimate": 56,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0086",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 86,
+    "text": "[Section: Error handling]\nHow gRPC deals with errors, and gRPC error codes.",
+    "section_path": "Error handling",
+    "token_estimate": 19,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0087",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 87,
+    "text": "[Section: Standard error model]\nAs you’ll have seen in our concepts document and examples, when a gRPC call\ncompletes successfully the server returns an OK status to the client\n(depending on the language the OK status may or may not be directly used in\nyour code). But what happens if the call isn’t successful?\nIf an error occurs, gRPC returns one of its error status codes instead, with an\noptional string error message that provides further details about what happened.\nError information is available to gRPC clients in all supported languages.",
+    "section_path": "Standard error model",
+    "token_estimate": 113,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0088",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 88,
+    "text": "[Section: Richer error model › Overview of the official gRPC error model]\nThe error model described above is the official gRPC error model, is supported by all gRPC client/server libraries, and is independent of the gRPC data format (whether protocol buffers or something else). You may have noticed that it’s quite limited and doesn’t include the ability to communicate error details.",
+    "section_path": "Richer error model › Overview of the official gRPC error model",
+    "token_estimate": 77,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0089",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 89,
+    "text": "[Section: Richer error model › Richer error model using protocol buffers]\nIf you’re using protocol buffers as your data format, however, you may wish to consider using the richer error model developed and used by Google as described here. This model enables servers to return and clients to consume additional error details expressed as one or more protobuf messages. It further specifies a standard set of error message types to cover the most common needs (such as invalid parameters, quota violations, and stack traces). The protobuf binary encoding of this extra error information is provided as trailing metadata in the response.",
+    "section_path": "Richer error model › Richer error model using protocol buffers",
+    "token_estimate": 116,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0090",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 90,
+    "text": "[Section: Richer error model › Library support and compatibility]\nThis richer error model is already supported in the C++, Go, Java, Python, and Ruby libraries, and at least the grpc-web and Node.js libraries have open issues requesting it. Other language libraries may add support in the future if there’s demand, so check their github repos if interested. Note however that the grpc-core library written in C will not likely ever support it since it is purposely data format agnostic.",
+    "section_path": "Richer error model › Library support and compatibility",
+    "token_estimate": 97,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0091",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 91,
+    "text": "[Section: Richer error model › Using richer error details without protocol buffers]\nYou could use a similar approach (put error details in trailing response metadata) if you’re not using protocol buffers, but you’d likely need to find or develop library support for accessing this data in order to make practical use of it in your APIs.",
+    "section_path": "Richer error model › Using richer error details without protocol buffers",
+    "token_estimate": 66,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0092",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 92,
+    "text": "[Section: Richer error model › Considerations when using the extended error model]\nThere are important considerations to be aware of when deciding whether to use such an extended error model, however, including:\nLibrary implementations of the extended error model may not be consistent across languages in terms of requirements for and expectations of the error details payload\nExisting proxies, loggers, and other standard HTTP request processors don’t have visibility into the error details and thus wouldn’t be able to leverage them for monitoring or other purposes\nAdditional error detail in the trailers interferes with head-of-line blocking, and will decrease HTTP/2 header compression efficiency due to more frequent cache misses\nLarger error detail payloads may run into protocol limits (like max headers size), effectively losing the original error",
+    "section_path": "Richer error model › Considerations when using the extended error model",
+    "token_estimate": 152,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0093",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 93,
+    "text": "[Section: Error status codes › General errors]\nErrors are raised by gRPC under various circumstances, from network failures to unauthenticated connections, each of which is associated with a particular status code. The following error status codes are supported in all gRPC languages.\nGeneral errors\nCaseStatus code\nClient application cancelled the requestGRPC_STATUS_CANCELLED\nDeadline expired before server returned statusGRPC_STATUS_DEADLINE_EXCEEDED\nMethod not found on serverGRPC_STATUS_UNIMPLEMENTED\nServer shutting downGRPC_STATUS_UNAVAILABLE\nServer threw an exception (or did something other than returning a status code to terminate the RPC)GRPC_STATUS_UNKNOWN",
+    "section_path": "Error status codes › General errors",
+    "token_estimate": 128,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0094",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 94,
+    "text": "[Section: Error status codes › Network failures]\nNetwork failures\nCaseStatus code\nNo data transmitted before deadline expires. Also applies to cases where some data is transmitted and no other failures are detected before the deadline expiresGRPC_STATUS_DEADLINE_EXCEEDED\nSome data transmitted (for example, the request metadata has been written to the TCP connection) before the connection breaksGRPC_STATUS_UNAVAILABLE",
+    "section_path": "Error status codes › Network failures",
+    "token_estimate": 78,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0095",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 95,
+    "text": "[Section: Error status codes › Protocol errors]\nProtocol errors\nCaseStatus code\nCould not decompress but compression algorithm supportedGRPC_STATUS_INTERNAL\nCompression mechanism used by client not supported by the serverGRPC_STATUS_UNIMPLEMENTED\nFlow-control resource limits reachedGRPC_STATUS_RESOURCE_EXHAUSTED\nFlow-control protocol violationGRPC_STATUS_INTERNAL\nError parsing returned statusGRPC_STATUS_UNKNOWN\nUnauthenticated: credentials failed to get metadataGRPC_STATUS_UNAUTHENTICATED\nInvalid host set in authority metadataGRPC_STATUS_UNAUTHENTICATED\nError parsing response protocol bufferGRPC_STATUS_INTERNAL\nError parsing request protocol bufferGRPC_STATUS_INTERNAL",
+    "section_path": "Error status codes › Protocol errors",
+    "token_estimate": 128,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0096",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 96,
+    "text": "[Section: Language Support › Language Support Examples]\nExamples code is available for multiple languages on how to deal with standard errors as well as with the richer error details.\nLanguageExample\nC++C++ error handling example\nC++ error details example\nGoGo error handling example\nGo error details example\nJavaJava error handling example\nJava error details example\nNodeNode error handling example\nPythonPython error details example\nThe grpc-errors repo also contains additional error handling examples.",
+    "section_path": "Language Support › Language Support Examples",
+    "token_estimate": 95,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0097",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 97,
+    "text": "[Section: 8 Authentication › Authentication Overview]\nURL: https://grpc.io/docs/guides/auth/\n\nDocs\nGuides\nAuthentication",
+    "section_path": "8 Authentication › Authentication Overview",
+    "token_estimate": 28,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0098",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 98,
+    "text": "[Section: Authentication › Overview of gRPC Authentication]\nAn overview of gRPC authentication, including built-in auth mechanisms, and how to plug in your own authentication systems.",
+    "section_path": "Authentication › Overview of gRPC Authentication",
+    "token_estimate": 34,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0099",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 99,
+    "text": "[Section: Authentication › Contents]\nContentsOverview\nSupported auth mechanisms\nAuthentication API\nCredential types\nUsing client-side SSL/TLS\nUsing OAuth token-based authentication\nUsing Google token-based authentication\nExtending gRPC to support other authentication mechanisms",
+    "section_path": "Authentication › Contents",
+    "token_estimate": 48,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0100",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 100,
+    "text": "[Section: Authentication › Language Guides and Examples]\nLanguage guides and examples for OAuth token-based authentication\nAdditional Examples\nRuby\nBase case - no encryption or authentication\nWith server authentication SSL/TLS\nAuthenticate with Google\n\nNode.js\nBase case - No encryption/authentication\nWith server authentication SSL/TLS\nAuthenticate with Google\nAuthenticate with Google using OAuth2 token (legacy approach)\nWith server authentication SSL/TLS and a custom header with token\n\nPHP\nBase case - No encryption/authorization\nWith server authentication SSL/TLS\nAuthenticate with Google\nAuthenticate with Google using OAuth2 token (legacy approach)\n\nDart\nBase case - no encryption or authentication\nWith server authentication SSL/TLS\nAuthenticate with Google\nAuthenticate a single RPC call",
+    "section_path": "Authentication › Language Guides and Examples",
+    "token_estimate": 148,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0101",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 101,
+    "text": "[Section: Authentication]\nAn overview of gRPC authentication, including built-in auth mechanisms, and how to plug in your own authentication systems.",
+    "section_path": "Authentication",
+    "token_estimate": 28,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0102",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 102,
+    "text": "[Section: Overview]\ngRPC is designed to work with a variety of authentication mechanisms, making it\neasy to safely use gRPC to talk to other systems. You can use our supported\nmechanisms - SSL/TLS with or without Google token-based authentication - or you\ncan plug in your own authentication system by extending our provided code.\ngRPC also provides a simple authentication API that lets you provide all the\nnecessary authentication information as Credentials when creating a channel or\nmaking a call.",
+    "section_path": "Overview",
+    "token_estimate": 100,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0103",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 103,
+    "text": "[Section: Supported auth mechanisms › SSL/TLS Authentication]\nThe following authentication mechanisms are built-in to gRPC:\nSSL/TLS: gRPC has SSL/TLS integration and promotes the use of SSL/TLS to authenticate the server, and to encrypt all the data exchanged between the client and the server. Optional mechanisms are available for clients to provide certificates for mutual authentication.",
+    "section_path": "Supported auth mechanisms › SSL/TLS Authentication",
+    "token_estimate": 74,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0104",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 104,
+    "text": "[Section: Supported auth mechanisms › ALTS Authentication]\nALTS: gRPC supports ALTS as a transport security mechanism, if the application is running on Compute Engine or Google Kubernetes Engine (GKE). For details, see one of the following language-specific pages: ALTS in C++, ALTS in Go, ALTS in Java, ALTS in Python.",
+    "section_path": "Supported auth mechanisms › ALTS Authentication",
+    "token_estimate": 73,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0105",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 105,
+    "text": "[Section: Supported auth mechanisms › Token-based Authentication with Google]\nToken-based authentication with Google: gRPC provides a generic mechanism (described below) to attach metadata based credentials to requests and responses. Additional support for acquiring access tokens (typically OAuth2 tokens) while accessing Google APIs through gRPC is provided for certain auth flows: you can see how this works in our code examples below. In general this mechanism must be used as well as SSL/TLS on the channel - Google will not allow connections without SSL/TLS, and most gRPC language implementations will not let you send credentials on an unencrypted channel.\nWarning\nGoogle credentials should only be used to connect to Google services. Sending a Google issued OAuth2 token to a non-Google service could result in this token being stolen and used to impersonate the client to Google services.",
+    "section_path": "Supported auth mechanisms › Token-based Authentication with Google",
+    "token_estimate": 168,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0106",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 106,
+    "text": "[Section: Authentication API › Overview of gRPC Authentication API]\ngRPC provides a simple authentication API based around the unified concept of Credentials objects, which can be used when creating an entire gRPC channel or an individual call.",
+    "section_path": "Authentication API › Overview of gRPC Authentication API",
+    "token_estimate": 45,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0107",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 107,
+    "text": "[Section: Authentication API › Credential Types]\nCredentials can be of two types:\nChannel credentials, which are attached to a Channel, such as SSL credentials.\nCall credentials, which are attached to a call (or ClientContext in C++).\nYou can also combine these in a CompositeChannelCredentials, allowing you to specify, for example, SSL details for the channel along with call credentials for each call made on the channel. A CompositeChannelCredentials associates a ChannelCredentials and a CallCredentials to create a new ChannelCredentials. The result will send the authentication data associated with the composed CallCredentials with every call made on the channel.\nFor example, you could create a ChannelCredentials from an SslCredentials and an AccessTokenCredentials. The result when applied to a Channel would send the appropriate access token for each call on this channel.",
+    "section_path": "Authentication API › Credential Types",
+    "token_estimate": 163,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0108",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 108,
+    "text": "[Section: Authentication API › Credential Types]\nIndividual CallCredentials can also be composed using CompositeCallCredentials. The resulting CallCredentials when used in a call will trigger the sending of the authentication data associated with the two CallCredentials.",
+    "section_path": "Authentication API › Credential Types",
+    "token_estimate": 45,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0109",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 109,
+    "text": "[Section: Authentication API › Using client-side SSL/TLS]\nNow let’s look at how Credentials work with one of our supported auth mechanisms. This is the simplest authentication scenario, where a client just wants to authenticate the server and encrypt all data. The example is in C++, but the API is similar for all languages: you can see how to enable SSL/TLS in more languages in our Examples section below.\n// Create a default SSL ChannelCredentials object.\nauto channel_creds = grpc::SslCredentials(grpc::SslCredentialsOptions());\n// Create a channel using the credentials created in the previous step.\nauto channel = grpc::CreateChannel(server_name, channel_creds);\n// Create a stub on the channel.\nstd::unique_ptr<Greeter::Stub> stub(Greeter::NewStub(channel));\n// Make actual RPC calls on the stub.\ngrpc::Status s = stub->sayHello(&context, *request, response);",
+    "section_path": "Authentication API › Using client-side SSL/TLS",
+    "token_estimate": 190,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0110",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 110,
+    "text": "[Section: Authentication API › Using client-side SSL/TLS]\nFor advanced use cases such as modifying the root CA or using client certs, the corresponding options can be set in the SslCredentialsOptions parameter passed to the factory method.\nNote\nNon-POSIX-compliant systems (such as Windows) need to specify the root certificates in SslCredentialsOptions, since the defaults are only configured for POSIX filesystems.",
+    "section_path": "Authentication API › Using client-side SSL/TLS",
+    "token_estimate": 84,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0111",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 111,
+    "text": "[Section: Authentication API › Using OAuth token-based authentication]\nOAuth 2.0 Protocol is the industry-standard protocol for authorization. It enables websites or applications to obtain limited access to user accounts using OAuth tokens. gRPC offers a set of simple APIs to integrate OAuth 2.0 into applications, streamlining authentication.\nAt a high level, using OAuth token-based authentication includes 3 steps:\nGet or generate an OAuth token on client side. You can generate Google-specific tokens following instructions below.\nCreate credentials with the OAuth token. OAuth token is always part of per-call credentials, you can also attach the per-call credentials to some channel credentials. The token will be sent to server, normally as part of HTTP Authorization header.\nServer side verifies the token. In most implementations, the validation is done using a server side interceptor.\nFor details of how to use OAuth token in different languages, please refer to our examples below.",
+    "section_path": "Authentication API › Using OAuth token-based authentication",
+    "token_estimate": 184,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0112",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 112,
+    "text": "[Section: Authentication API › Using Google token-based authentication]\ngRPC applications can use a simple API to create a credential that works for authentication with Google in various deployment scenarios. Again, our example is in C++ but you can find examples in other languages in our Examples section.\nauto creds = grpc::GoogleDefaultCredentials();\n// Create a channel, stub and make RPC calls (same as in the previous example)\nauto channel = grpc::CreateChannel(server_name, creds);\nstd::unique_ptr<Greeter::Stub> stub(Greeter::NewStub(channel));\ngrpc::Status s = stub->sayHello(&context, *request, response);",
+    "section_path": "Authentication API › Using Google token-based authentication",
+    "token_estimate": 131,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0113",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 113,
+    "text": "[Section: Authentication API › Using Google token-based authentication]\nThis channel credentials object works for applications using Service Accounts as well as for applications running in Google Compute Engine (GCE). In the former case, the service account’s private keys are loaded from the file named in the environment variable GOOGLE_APPLICATION_CREDENTIALS. The keys are used to generate bearer tokens that are attached to each outgoing RPC on the corresponding channel.\nFor applications running in GCE, a default service account and corresponding OAuth2 scopes can be configured during VM setup. At run-time, this credential handles communication with the authentication systems to obtain OAuth2 access tokens and attaches them to each outgoing RPC on the corresponding channel.",
+    "section_path": "Authentication API › Using Google token-based authentication",
+    "token_estimate": 136,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0114",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 114,
+    "text": "[Section: Authentication API › Extending gRPC to support other authentication mechanisms]\nThe Credentials plugin API allows developers to plug in their own type of credentials. This consists of:\nThe MetadataCredentialsPlugin abstract class, which contains the pure virtual GetMetadata method that needs to be implemented by a sub-class created by the developer.\nThe MetadataCredentialsFromPlugin function, which creates a CallCredentials from the MetadataCredentialsPlugin.\nHere is example of a simple credentials plugin which sets an authentication ticket in a custom header.\nclass MyCustomAuthenticator : public grpc::MetadataCredentialsPlugin {\n public:\n MyCustomAuthenticator(const grpc::string& ticket) : ticket_(ticket) {}\n\ngrpc::Status GetMetadata(\n grpc::string_ref service_url, grpc::string_ref method_name,\n const grpc::AuthContext& channel_auth_context,\n std::multimap<grpc::string, grpc::string>* metadata) override {\n metadata->insert(std::make_pair(\"x-custom-auth-ticket\", ticket_));\n return grpc::Status::OK;\n }\n\nprivate:\n grpc::string ticket_;\n};",
+    "section_path": "Authentication API › Extending gRPC to support other authentication mechanisms",
+    "token_estimate": 210,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0115",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 115,
+    "text": "[Section: Authentication API › Extending gRPC to support other authentication mechanisms]\nauto call_creds = grpc::MetadataCredentialsFromPlugin(\n std::unique_ptr<grpc::MetadataCredentialsPlugin>(\n new MyCustomAuthenticator(\"super-secret-ticket\")));",
+    "section_path": "Authentication API › Extending gRPC to support other authentication mechanisms",
+    "token_estimate": 49,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0116",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 116,
+    "text": "[Section: Authentication API]\nA deeper integration can be achieved by plugging in a gRPC credentials\nimplementation at the core level. gRPC internals also allow switching out\nSSL/TLS with other encryption mechanisms.",
+    "section_path": "Authentication API",
+    "token_estimate": 43,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0117",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 117,
+    "text": "[Section: Language guides and examples]\nThese authentication mechanisms will be available in all gRPC’s supported\nlanguages. The following table links to examples demonstrating authentication\nand authorization in various languages.\nLanguageExampleDocumentation\nC++N/AN/A\nGoGo ExampleGo Documentation\nJavaJava Example TLS (Java Example ATLS)Java Documentation\nPythonPython ExamplePython Documentation",
+    "section_path": "Language guides and examples",
+    "token_estimate": 73,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0118",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 118,
+    "text": "[Section: Language guides and examples for OAuth token-based authentication]\nThe following table links to examples demonstrating OAuth token-based\nauthentication and authorization in various languages.\nLanguageExampleDocumentation\nC++N/AN/A\nGoGo OAuth ExampleGo OAuth Documentation\nJavaJava OAuth ExampleJava OAuth Documentation\nPythonPython OAuth ExamplePython OAuth Documentation",
+    "section_path": "Language guides and examples for OAuth token-based authentication",
+    "token_estimate": 65,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0119",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 119,
+    "text": "[Section: Additional Examples › Ruby Authentication Examples]\nThe following sections demonstrate how authentication and authorization features described above appear in other languages not listed above.\nRuby\nBase case - no encryption or authentication\n\nstub = Helloworld::Greeter::Stub.new('localhost:50051', :this_channel_is_insecure)\n...\n\nWith server authentication SSL/TLS\ncreds = GRPC::Core::ChannelCredentials.new(load_certs) # load_certs typically loads a CA roots file\nstub = Helloworld::Greeter::Stub.new('myservice.example.com', creds)\n\nAuthenticate with Google\nrequire 'googleauth' # from http://www.rubydoc.info/gems/googleauth/0.1.0\n...\nssl_creds = GRPC::Core::ChannelCredentials.new(load_certs) # load_certs typically loads a CA roots file\nauthentication = Google::Auth.get_application_default()\ncall_creds = GRPC::Core::CallCredentials.new(authentication.updater_proc)\ncombined_creds = ssl_creds.compose(call_creds)\nstub = Helloworld::Greeter::Stub.new('greeter.googleapis.com', combined_creds)",
+    "section_path": "Additional Examples › Ruby Authentication Examples",
+    "token_estimate": 229,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0120",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 120,
+    "text": "[Section: Additional Examples › Node.js Authentication Examples]\nNode.js\nBase case - No encryption/authentication\nvar stub = new helloworld.Greeter('localhost:50051', grpc.credentials.createInsecure());\n\nWith server authentication SSL/TLS\nconst root_cert = fs.readFileSync('path/to/root-cert');\nconst ssl_creds = grpc.credentials.createSsl(root_cert);\nconst stub = new helloworld.Greeter('myservice.example.com', ssl_creds);\n\nAuthenticate with Google\n// Authenticating with Google\nvar GoogleAuth = require('google-auth-library'); // from https://www.npmjs.com/package/google-auth-library\n...\nvar ssl_creds = grpc.credentials.createSsl(root_certs);\n(new GoogleAuth()).getApplicationDefault(function(err, auth) {\n var call_creds = grpc.credentials.createFromGoogleCredential(auth);\n var combined_creds = grpc.credentials.combineChannelCredentials(ssl_creds, call_creds);\n var stub = new helloworld.Greeter('greeter.googleapis.com', combined_credentials);\n});",
+    "section_path": "Additional Examples › Node.js Authentication Examples",
+    "token_estimate": 204,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0121",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 121,
+    "text": "[Section: Additional Examples › Node.js Authentication Examples]\nAuthenticate with Google using OAuth2 token (legacy approach)\nvar GoogleAuth = require('google-auth-library'); // from https://www.npmjs.com/package/google-auth-library\n...\nvar ssl_creds = grpc.Credentials.createSsl(root_certs); // load_certs typically loads a CA roots file\nvar scope = 'https://www.googleapis.com/auth/grpc-testing';\n(new GoogleAuth()).getApplicationDefault(function(err, auth) {\n if (auth.createScopeRequired()) {\n auth = auth.createScoped(scope);\n }\n var call_creds = grpc.credentials.createFromGoogleCredential(auth);\n var combined_creds = grpc.credentials.combineChannelCredentials(ssl_creds, call_creds);\n var stub = new helloworld.Greeter('greeter.googleapis.com', combined_credentials);\n});",
+    "section_path": "Additional Examples › Node.js Authentication Examples",
+    "token_estimate": 164,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0122",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 122,
+    "text": "[Section: Additional Examples › Node.js Authentication Examples]\nWith server authentication SSL/TLS and a custom header with token\nconst rootCert = fs.readFileSync('path/to/root-cert');\nconst channelCreds = grpc.credentials.createSsl(rootCert);\nconst metaCallback = (_params, callback) => {\n const meta = new grpc.Metadata();\n meta.add('custom-auth-header', 'token');\n callback(null, meta);\n}\nconst callCreds = grpc.credentials.createFromMetadataGenerator(metaCallback);\nconst combCreds = grpc.credentials.combineChannelCredentials(channelCreds, callCreds);\nconst stub = new helloworld.Greeter('myservice.example.com', combCreds);",
+    "section_path": "Additional Examples › Node.js Authentication Examples",
+    "token_estimate": 133,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0123",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 123,
+    "text": "[Section: Additional Examples › PHP Authentication Examples]\nPHP\nBase case - No encryption/authorization\n$client = new helloworld\\GreeterClient('localhost:50051', [\n 'credentials' => Grpc\\ChannelCredentials::createInsecure(),\n]);\n\nWith server authentication SSL/TLS\n$client = new helloworld\\GreeterClient('myservice.example.com', [\n 'credentials' => Grpc\\ChannelCredentials::createSsl(file_get_contents('roots.pem')),\n]);\n\nAuthenticate with Google\nfunction updateAuthMetadataCallback($context)\n{\n $auth_credentials = ApplicationDefaultCredentials::getCredentials();\n return $auth_credentials->updateMetadata($metadata = [], $context->service_url);\n}\n$channel_credentials = Grpc\\ChannelCredentials::createComposite(\n Grpc\\ChannelCredentials::createSsl(file_get_contents('roots.pem')),\n Grpc\\CallCredentials::createFromPlugin('updateAuthMetadataCallback')\n);\n$opts = [\n 'credentials' => $channel_credentials\n];\n$client = new helloworld\\GreeterClient('greeter.googleapis.com', $opts);",
+    "section_path": "Additional Examples › PHP Authentication Examples",
+    "token_estimate": 212,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0124",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 124,
+    "text": "[Section: Additional Examples › PHP Authentication Examples]\nAuthenticate with Google using OAuth2 token (legacy approach)\n// the environment variable \"GOOGLE_APPLICATION_CREDENTIALS\" needs to be set\n$scope = \"https://www.googleapis.com/auth/grpc-testing\";\n$auth = Google\\Auth\\ApplicationDefaultCredentials::getCredentials($scope);\n$opts = [\n 'credentials' => Grpc\\Credentials::createSsl(file_get_contents('roots.pem'));\n 'update_metadata' => $auth->getUpdateMetadataFunc(),\n];\n$client = new helloworld\\GreeterClient('greeter.googleapis.com', $opts);",
+    "section_path": "Additional Examples › PHP Authentication Examples",
+    "token_estimate": 119,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0125",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 125,
+    "text": "[Section: Additional Examples › Dart Authentication Examples]\nDart\nBase case - no encryption or authentication\nfinal channel = new ClientChannel('localhost',\n port: 50051,\n options: const ChannelOptions(\n credentials: const ChannelCredentials.insecure()));\nfinal stub = new GreeterClient(channel);\n\nWith server authentication SSL/TLS\n// Load a custom roots file.\nfinal trustedRoot = new File('roots.pem').readAsBytesSync();\nfinal channelCredentials =\n new ChannelCredentials.secure(certificates: trustedRoot);\nfinal channelOptions = new ChannelOptions(credentials: channelCredentials);\nfinal channel = new ClientChannel('myservice.example.com',\n options: channelOptions);\nfinal client = new GreeterClient(channel);",
+    "section_path": "Additional Examples › Dart Authentication Examples",
+    "token_estimate": 141,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0126",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 126,
+    "text": "[Section: Additional Examples › Dart Authentication Examples]\nAuthenticate with Google\n// Uses publicly trusted roots by default.\nfinal channel = new ClientChannel('greeter.googleapis.com');\nfinal serviceAccountJson =\n new File('service-account.json').readAsStringSync();\nfinal credentials = new JwtServiceAccountAuthenticator(serviceAccountJson);\nfinal client =\n new GreeterClient(channel, options: credentials.toCallOptions);\n\nAuthenticate a single RPC call\n// Uses publicly trusted roots by default.\nfinal channel = new ClientChannel('greeter.googleapis.com');\nfinal client = new GreeterClient(channel);\n...\nfinal serviceAccountJson =\n new File('service-account.json').readAsStringSync();\nfinal credentials = new JwtServiceAccountAuthenticator(serviceAccountJson);\nfinal response =\n await client.sayHello(request, options: credentials.toCallOptions);",
+    "section_path": "Additional Examples › Dart Authentication Examples",
+    "token_estimate": 160,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0127",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 127,
+    "text": "[Section: Additional Examples › Additional Examples]\nLast modified January 12, 2024: Add OAuth token-based authentication to guide (#1245) (d90b5f9)\n\nView page source\n Edit this page\n Create child page\n Create documentation issue\n Create project issue",
+    "section_path": "Additional Examples › Additional Examples",
+    "token_estimate": 57,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0128",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 128,
+    "text": "[Section: 9 Cancellation › Cancellation]\nURL: https://grpc.io/docs/guides/cancellation/\n\nDocs\nGuides\nCancellation",
+    "section_path": "9 Cancellation › Cancellation",
+    "token_estimate": 30,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0129",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 129,
+    "text": "[Section: Cancellation]\nExplains how and when to cancel RPCs.\nContentsOverview\nCancelling an RPC Call on the Client Side\nLanguage Support",
+    "section_path": "Cancellation",
+    "token_estimate": 32,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0130",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 130,
+    "text": "[Section: Cancellation]\nExplains how and when to cancel RPCs.",
+    "section_path": "Cancellation",
+    "token_estimate": 16,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0131",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 131,
+    "text": "[Section: Overview]\nWhen a gRPC client is no longer interested in the result of an RPC call, it may\ncancel to signal this discontinuation of interest to the server.\nDeadline expiration and I/O errors\nalso trigger cancellation. When an RPC is cancelled, the server should stop\nany ongoing computation and end its side of the stream. Often, servers are also\nclients to upstream servers, so that cancellation operation should ideally\npropagate to all ongoing computation in the system that was initiated due to\nthe original client RPC call.\nA client may cancel an RPC for several reasons. The data it requested may have\nbeen made irrelevant or the author of the client may want to be a good citizen\nof the server and conserve compute resources.\nsequenceDiagram\n Client ->> Server 1: Cancel\n Server 1 ->> Server 2: Cancel",
+    "section_path": "Overview",
+    "token_estimate": 173,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0132",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 132,
+    "text": "[Section: Cancelling an RPC Call on the Client Side › Client-side RPC Cancellation]\nA client cancels an RPC call by calling a method on the call object or, in some languages, on the accompanying context object. While gRPC clients do not provide additional details to the server about the reason for the cancellation, the cancel API call takes a string describing the reason, which will result in a client-side exception and/or log containing the provided reason.",
+    "section_path": "Cancelling an RPC Call on the Client Side › Client-side RPC Cancellation",
+    "token_estimate": 92,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0133",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 133,
+    "text": "[Section: Cancelling an RPC Call on the Client Side › Server-side Handling of RPC Cancellation]\nWhen a server is notified of the cancellation of an RPC, the application-provided server handler may be busy processing the request. The gRPC library in general does not have a mechanism to interrupt the application-provided server handler, so the server handler must coordinate with the gRPC library to ensure that local processing of the request ceases. Therefore, if an RPC is long-lived, its server handler must periodically check if the RPC it is servicing has been cancelled and if it has, cease processing. Some languages will also support automatic cancellation of any outgoing RPCs, while in others, the author of the server handler is responsible for this.",
+    "section_path": "Cancelling an RPC Call on the Client Side › Server-side Handling of RPC Cancellation",
+    "token_estimate": 148,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0134",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 134,
+    "text": "[Section: Cancelling an RPC Call on the Client Side › Cancellation Flowchart]\nflowchart LR\n subgraph Client\n end\n subgraph Server1\n direction TB\n cancelled{cancelled?} -->|false| perform(\"perform some work\")\n perform --> cancelled\n cancelled -->|true| cleanup(\"cancel upstream RPCs\")\n cleanup --> exit(\"exit RPC handler\")\n end\n subgraph Server2\n end\n\n Client -->|CANCEL| Server1\n Server1 -->|CANCEL| Server2",
+    "section_path": "Cancelling an RPC Call on the Client Side › Cancellation Flowchart",
+    "token_estimate": 100,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0135",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 135,
+    "text": "[Section: Language Support › Language Support Examples]\nLanguageExampleNotes\nJavaExampleAutomatically cancels outgoing RPCs\nGoExampleAutomatically cancels outgoing RPCs\nC++ExampleAutomatically cancels outgoing RPCs\nPythonExample\nLast modified February 29, 2024: Use absolute paths instead of absolute URLs (#1268) (4f733b4)",
+    "section_path": "Language Support › Language Support Examples",
+    "token_estimate": 76,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0136",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 136,
+    "text": "[Section: 10 Keepalive › Keepalive]\nKeepalive is a mechanism used in gRPC to check if a connection is still alive and to prevent it from being closed due to inactivity. It involves sending periodic pings between the client and server to ensure that the connection remains open and responsive.\n\nIn gRPC, keepalive settings can be configured to control the frequency and behavior of these pings. This helps in detecting dead connections and maintaining long-lived connections, especially in environments where network intermediaries might close idle connections.\n\nKey parameters for keepalive include:\n- keepalive_time: The duration (in milliseconds) after which a keepalive ping is sent on the transport.\n- keepalive_timeout: The amount of time (in milliseconds) the sender waits for an acknowledgment of the keepalive ping before considering the connection dead.\n- keepalive_permit_without_calls: Allows keepalive pings to be sent even when there are no active calls on the connection.",
+    "section_path": "10 Keepalive › Keepalive",
+    "token_estimate": 193,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0137",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 137,
+    "text": "[Section: 10 Keepalive › Keepalive]\nProper configuration of keepalive is important to balance between timely detection of dead connections and avoiding unnecessary network traffic or connection closures.",
+    "section_path": "10 Keepalive › Keepalive",
+    "token_estimate": 36,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0138",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 138,
+    "text": "[Section: Keepalive]\nHow to use HTTP/2 PING-based keepalives in gRPC.\nContentsOverview\nBackground\nHow configuring keepalive affects a call\nCommon situations where keepalives can be useful\nKeepalive configuration specification\nTCP User Timeout\nLanguage guides and examples\nAdditional Resources",
+    "section_path": "Keepalive",
+    "token_estimate": 61,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0139",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 139,
+    "text": "[Section: Keepalive]\nHow to use HTTP/2 PING-based keepalives in gRPC.",
+    "section_path": "Keepalive",
+    "token_estimate": 22,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0140",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 140,
+    "text": "[Section: Overview]\nHTTP/2 PING-based keepalives are a way to keep an HTTP/2 connection alive even when there is no data being transferred. This is done by periodically sending a PING frame to the other end of the connection. HTTP/2 keepalives can improve performance and reliability of HTTP/2 connections, but it is important to configure the keepalive interval carefully.\nNote\nThere is a related but separate concern called [Health Checking]. Health checking allows a server to signal whether a service is healthy while keepalive is only about the connection.",
+    "section_path": "Overview",
+    "token_estimate": 116,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0141",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 141,
+    "text": "[Section: Background › TCP Keepalive Overview]\nTCP keepalive is a well-known method of maintaining connections and detecting broken connections. When TCP keepalive was enabled, either side of the connection can send redundant packets. Once ACKed by the other side, the connection will be considered as good. If no ACK is received after repeated attempts, the connection is deemed broken.",
+    "section_path": "Background › TCP Keepalive Overview",
+    "token_estimate": 74,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0142",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 142,
+    "text": "[Section: Background › gRPC Keepalive Using HTTP/2 PING]\nUnlike TCP keepalive, gRPC uses HTTP/2 which provides a mandatory PING frame which can be used to estimate round-trip time, bandwidth-delay product, or test the connection. The interval and retry in TCP keepalive don’t quite apply to PING because the transport is reliable, so they’re replaced with timeout (equivalent to interval * retry) in gRPC PING-based keepalive implementation.",
+    "section_path": "Background › gRPC Keepalive Using HTTP/2 PING",
+    "token_estimate": 99,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0143",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 143,
+    "text": "[Section: Background › Keepalive Support and Coordination]\nNote\nIt’s not required for service owners to support keepalive. Client authors must coordinate with service owners for whether a particular client-side setting is acceptable. Service owners decide what they are willing to support, including whether they are willing to receive keepalives at all (If the service does not support keepalive, the first few keepalive pings will be ignored, and the server will eventually send a GOAWAY message with debug data equal to the ASCII code for too_many_pings).",
+    "section_path": "Background › Keepalive Support and Coordination",
+    "token_estimate": 111,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0144",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 144,
+    "text": "[Section: How configuring keepalive affects a call]\nKeepalive is less likely to be triggered for unary RPCs with quick replies. Keepalive is primarily triggered when there is a long-lived RPC, which will fail if the keepalive check fails and the connection is closed.\nFor streaming RPCs, if the connection is closed, any in-progress RPCs will fail. If a call is streaming data, the stream will also be closed and any data that has not yet been sent will be lost.\nWarning\nTo avoid DDoSing, it’s important to take caution when setting the keepalive configurations. Thus, it is recommended to avoid enabling keepalive without calls and for clients to avoid configuring their keepalive much below one minute.",
+    "section_path": "How configuring keepalive affects a call",
+    "token_estimate": 147,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0145",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 145,
+    "text": "[Section: Common situations where keepalives can be useful]\ngRPC HTTP/2 keepalives can be useful in a variety of situations, including but not limited to:\nWhen sending data over a long-lived connection which might be considered as idle by proxy or load balancers.\nWhen the network is less reliable (For example, mobile applications).\nWhen using a connection after a long period of inactivity.",
+    "section_path": "Common situations where keepalives can be useful",
+    "token_estimate": 82,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0146",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 146,
+    "text": "[Section: Keepalive configuration specification › Keepalive Time and Timeout]\nKEEPALIVE_TIME Client and Server The interval in milliseconds between PING frames. INT_MAX (Disabled) 7200000 (2 hours)\nKEEPALIVE_TIMEOUT Client and Server The timeout in milliseconds for a PING frame to be acknowledged. If sender does not receive an acknowledgment within this time, it will close the connection. 20000 (20 seconds) 20000 (20 seconds)",
+    "section_path": "Keepalive configuration specification › Keepalive Time and Timeout",
+    "token_estimate": 94,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0147",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 147,
+    "text": "[Section: Keepalive configuration specification › Keepalive Without Calls Options]\nKEEPALIVE_WITHOUT_CALLS Client Is it permissible to send keepalive pings from the client without any outstanding streams. 0 (false) N/A\nPERMIT_KEEPALIVE_WITHOUT_CALLS Server Is it permissible to send keepalive pings from the client without any outstanding streams. N/A 0 (false)",
+    "section_path": "Keepalive configuration specification › Keepalive Without Calls Options",
+    "token_estimate": 81,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0148",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 148,
+    "text": "[Section: Keepalive configuration specification › Server Keepalive Timing and Connection Limits]\nPERMIT_KEEPALIVE_TIME Server Minimum allowed time between a server receiving successive ping frames without sending any data/header frame. N/A 300000 (5 minutes)\nMAX_CONNECTION_IDLE Server Maximum time that a channel may have no outstanding rpcs, after which the server will close the connection. N/A INT_MAX (Infinite)\nMAX_CONNECTION_AGE Server Maximum time that a channel may exist. N/A INT_MAX (Infinite)\nMAX_CONNECTION_AGE_GRACE Server Grace period after the channel reaches its max age. N/A INT_MAX (Infinite)",
+    "section_path": "Keepalive configuration specification › Server Keepalive Timing and Connection Limits",
+    "token_estimate": 128,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0149",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 149,
+    "text": "[Section: Keepalive configuration specification › Additional Notes]\nNote\nSome languages may provide additional options, please refer to language examples and additional resource for more details.",
+    "section_path": "Keepalive configuration specification › Additional Notes",
+    "token_estimate": 32,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0150",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 150,
+    "text": "[Section: TCP User Timeout]\nLinux provides a TCP_USER_TIMEOUT socket option that fails a connection when\nany sent packet fails to receive a TCP acknowledgement before the timeout.\ngRPC implementations may enable TCP_USER_TIMEOUT (or equivalent on another\nplatform) automatically when keepalive is enabled, and use the same\nKEEPALIVE_TIMEOUT for TCP_USER_TIMEOUT. This has the advantage of monitoring the\nconnection more often, with no additional networking cost nor configuration.\nIf a TCP load balancer is used, then TCP_USER_TIMEOUT will only monitor the\nconnection between gRPC and the load balancer. The regular keepalive PINGs,\nhowever, are propagated through TCP load balancers, so they can detect broken\nconnections “hidden” by the TCP load balancer from TCP_USER_TIMEOUT.",
+    "section_path": "TCP User Timeout",
+    "token_estimate": 158,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0151",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 151,
+    "text": "[Section: Language guides and examples]\nLanguageExampleDocumentation\nC++C++ ExampleC++ Documentation\nGoGo ExampleGo Documentation\nJavaJava ExampleJava Documentation\nPythonPython ExamplePython Documentation",
+    "section_path": "Language guides and examples",
+    "token_estimate": 38,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  },
+  {
+    "chunk_id": "url:grpc-docs::c0152",
+    "doc_id": "url:grpc-docs",
+    "ordinal": 152,
+    "text": "[Section: Additional Resources › Additional Resources]\ngRFC for Client-side Keepalive\ngRFC for Server-side Connection Management\ngRFC for TCP User Timeout\nUsing gRPC for Long-lived and Streaming RPCs\nLast modified November 10, 2025: guides/keepalive: Mention TCP_USER_TIMEOUT from gRFC A18 (#1477) (fa42595)",
+    "section_path": "Additional Resources › Additional Resources",
+    "token_estimate": 76,
+    "title": "gRPC Documentation (official)",
+    "topics": [
+      "networking"
+    ],
+    "paper_type": "systems",
+    "published_date": null,
+    "chunk_strategy_id": "agentic_v1_c1000_o0_std",
+    "embed_model": "integrity-lock",
+    "schema_version": "chunk_v1"
+  }
+]
