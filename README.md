@@ -29,19 +29,24 @@ cp .env.example .env
 
 ### 2. Docker (Qdrant + Langfuse) — solo laptop
 
+One-shot (starts Colima if needed, waits for health):
+
 ```bash
-docker compose up -d
+./scripts/start_stack.sh              # or ./start.sh
+./scripts/start_stack.sh --with-api   # also serve FastAPI on :8000
 ```
 
-Wait until Langfuse is healthy (often 1–3 minutes on first pull):
+Manual:
 
 ```bash
+docker compose up -d
 curl -sf http://localhost:3000/api/public/health
 # → {"status":"OK",...}
 ```
 
 - Qdrant UI: http://localhost:6333/dashboard  
-- Langfuse UI: http://localhost:3000 (sign in with `dev@example.com` / `changeme-local-only` from `.env.example`)
+- Langfuse UI: http://localhost:3000 (sign in with `dev@example.com` / `changeme-local-only` from `.env.example`)  
+- API (optional): `GET /health`, `POST /retrieve`, `POST /chat` — see [`docs/rag-db-usage-and-hosting.md`](docs/rag-db-usage-and-hosting.md)
 
 ### 3. Python + smoke
 
