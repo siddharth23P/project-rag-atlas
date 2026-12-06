@@ -103,3 +103,35 @@ def test_retrieve_endpoint_resolves_default_dense_mode(
     resp = app_mod.retrieve_endpoint(body)
     assert calls and calls[0].get("mode") == "dense"
     assert resp.mode == "dense"
+
+
+def test_chat_endpoint_resolves_default_dense_mode(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Omitted chat mode must pass settings.retrieve_mode into run_rag()."""
+    from backend import app as app_mod
+
+    calls: list[dict[str, Any]] = []
+
+    class _S:
+        retrieve_mode = "dense"
+        openai_api_key = "sk-test"
+        openai_chat_model = "gpt-4.1-mini"
+
+    def fake_run_rag(query: str, **kwargs: Any) -> dict[str, Any]:
+        calls.append({"query": query, **kwargs})
+        return {
+            "answer": "ok",
+            "hits": [],
+            "retrieve_mode": kwargs.get("mode") or "dense",
+            "model": "gpt-4.1-mini",
+        }
+
+    monkeypatch.setattr(app_mod, "get_settings", lambda: _S())
+    monkeypatch.setattr(app_mod, "run_rag", fake_run_rag)
+
+    body = ChatRequest(query="hello")
+    assert body.mode is None
+    resp = app_mod.chat_endpoint(body)
+    assert calls and calls[0].get("mode") == "dense"
+    assert resp.mode == "dense"

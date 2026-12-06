@@ -196,6 +196,7 @@ def chat_endpoint(body: ChatRequest) -> ChatResponse:
     settings = get_settings()
     if not settings.openai_api_key:
         raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    mode = body.mode or settings.retrieve_mode
     try:
         state = run_rag(
             body.query,
@@ -204,7 +205,7 @@ def chat_endpoint(body: ChatRequest) -> ChatResponse:
             topics=body.topics,
             paper_type=body.paper_type,
             chunk_strategy_id=body.chunk_strategy_id,
-            mode=body.mode,
+            mode=mode,
             rerank=body.rerank,
         )
     except Exception as exc:
@@ -215,6 +216,6 @@ def chat_endpoint(body: ChatRequest) -> ChatResponse:
         query=body.query,
         answer=str(state.get("answer") or ""),
         hits=hits,
-        mode=str(state.get("retrieve_mode") or body.mode or settings.retrieve_mode),
+        mode=str(state.get("retrieve_mode") or mode),
         model=str(state.get("model") or settings.openai_chat_model),
     )
