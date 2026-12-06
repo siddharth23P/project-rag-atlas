@@ -126,6 +126,6 @@ if [[ "$WITH_API" -eq 1 ]]; then
   log "Starting API on http://${API_HOST}:${API_PORT} …"
   log "  GET  /health"
   log "  POST /retrieve"
-  log "  POST /chat  (alias POST /graph/invoke)"
+  log "  POST /chat"
   exec "$UVICORN" backend.app:app --host "$API_HOST" --port "$API_PORT"
 fi

@@ -6,8 +6,8 @@ from typing import Any
 
 import pytest
 
+from backend.app import ChatRequest, RetrieveRequest
 from backend.graph import RAGState, build_graph, generate_node, retrieve_node
-from backend.schemas import ChatRequest, RetrieveRequest
 
 
 def test_schema_defaults() -> None:
@@ -54,9 +54,7 @@ def test_generate_node_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
         openai_chat_model = "gpt-4.1-mini"
 
     monkeypatch.setattr("backend.graph.get_settings", lambda: _S())
-    out = generate_node(
-        RAGState(query="q", contexts=["ctx"], hits=[])
-    )
+    out = generate_node(RAGState(query="q", contexts=["ctx"], hits=[]))
     assert out["answer"] == ""
     assert out["model"] == "gpt-4.1-mini"
 

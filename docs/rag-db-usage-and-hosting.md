@@ -90,14 +90,20 @@ If Colima was stopped (sleep / update), re-run `./scripts/start_stack.sh` — th
 
 ### Backend API (retrieve + LangGraph chat)
 
-Minimal FastAPI app in `backend/` (Langfuse spans on retrieve/generate; formal default still **dense** via `RETRIEVE_MODE`):
+Two modules under `backend/`:
+
+| File | Role |
+|------|------|
+| `backend/app.py` | FastAPI entry (`uvicorn backend.app:app`) — schemas, health, `/retrieve`, `/chat` |
+| `backend/graph.py` | LangGraph retrieve → generate (`gpt-4.1-mini`) with Langfuse `traced_span` |
+
+Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 
 | Method | Path | Purpose |
 |--------|------|---------|
 | `GET` | `/health` | Qdrant + Langfuse reachability + collection point count |
 | `POST` | `/retrieve` | Hybrid/dense retrieve via `rag.retrieve` against `research_chunks_v1` |
-| `POST` | `/chat` | LangGraph: retrieve → generate (`gpt-4.1-mini`) |
-| `POST` | `/graph/invoke` | Alias of `/chat` |
+| `POST` | `/chat` | LangGraph: retrieve → generate |
 
 ```bash
 # after stack is up

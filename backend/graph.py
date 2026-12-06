@@ -1,8 +1,6 @@
-"""Minimal LangGraph RAG: retrieve → generate (gpt-4.1-mini).
+"""LangGraph RAG: retrieve → generate (gpt-4.1-mini).
 
-Uses project settings + existing ``rag.retrieve`` / ``rag.eval.generate``.
-Langfuse spans via ``traced_span`` (and optional Langfuse LangChain callback
-when the installed langfuse+langchain pair supports it).
+Uses ``rag.retrieve`` + ``rag.eval.generate`` with Langfuse ``traced_span``.
 """
 
 from __future__ import annotations
@@ -32,27 +30,6 @@ class RAGState(TypedDict, total=False):
     answer: str
     model: str
     retrieve_mode: str
-
-
-def _langfuse_callbacks() -> list[Any]:
-    """Best-effort Langfuse LangChain callback; empty when unavailable."""
-    settings = get_settings()
-    if not settings.langfuse_tracing_enabled:
-        return []
-    if not settings.langfuse_public_key or not settings.langfuse_secret_key:
-        return []
-    try:
-        from langfuse.callback import CallbackHandler
-
-        return [
-            CallbackHandler(
-                public_key=settings.langfuse_public_key,
-                secret_key=settings.langfuse_secret_key,
-                host=settings.langfuse_host,
-            )
-        ]
-    except Exception:  # noqa: BLE001 — langchain layout / host issues
-        return []
 
 
 def _hit_text(hit: dict[str, Any]) -> str:
@@ -116,10 +93,7 @@ def generate_node(state: RAGState) -> RAGState:
     query = state["query"]
     contexts = list(state.get("contexts") or [])
     if not settings.openai_api_key:
-        return {
-            "answer": "",
-            "model": model,
-        }
+        return {"answer": "", "model": model}
 
     with traced_span(
         "graph.generate",
@@ -165,13 +139,7 @@ def run_rag(
     rerank: bool | None = None,
 ) -> RAGState:
     """Invoke retrieve → generate; returns final graph state."""
-    app = get_compiled_graph()
-    callbacks = _langfuse_callbacks()
-    config: dict[str, Any] = {}
-    if callbacks:
-        config["callbacks"] = callbacks
-
-    result = app.invoke(
+    return get_compiled_graph().invoke(
         {
             "query": query,
             "k": k,
@@ -181,15 +149,5 @@ def run_rag(
             "chunk_strategy_id": chunk_strategy_id,
             "mode": mode,
             "rerank": rerank,
-        },
-        config=config or None,
+        }
     )
-    # Flush Langfuse callback handlers when present.
-    for cb in callbacks:
-        flush = getattr(cb, "flush", None)
-        if callable(flush):
-            try:
-                flush()
-            except Exception:  # noqa: BLE001
-                pass
-    return result
