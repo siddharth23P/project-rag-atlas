@@ -601,7 +601,23 @@ def _diagnose_root_causes(
                     "diagnosed_at": _utc_now(),
                 }
             )
-        span.update(output={"diagnoses": diagnoses})
+        # Overflow misses beyond the Decisions batch still get a learning-gap
+        # label so deferred N+2 / graph remediation never see an unlabeled miss.
+        for r in weak[len(batch) :]:
+            topic = str(r.get("topic") or "").strip() or focus_pool[0]
+            diagnoses.append(
+                {
+                    "question_id": r.get("question_id"),
+                    "topic": r.get("topic"),
+                    "paper_id": r.get("paper_id"),
+                    "root_cause": "shallow_pattern",
+                    "remediation_focus": topic,
+                    "source": source,
+                    "diagnosed_at": _utc_now(),
+                    "fallback": True,
+                }
+            )
+        span.update(output={"diagnoses": diagnoses, "n_fallback": max(0, len(weak) - len(batch))})
 
     prior = list(session.get("root_cause_diagnoses") or [])
     prior.extend(diagnoses)
@@ -859,7 +875,15 @@ def pick_paper_pair(
     if len(eligible) < 1:
         raise RuntimeError("no papers available in inventory for tutoring")
     if len(eligible) == 1:
-        chosen = eligible
+        # Prefer a true pair: last under-gate paper + a cleared/other inventory
+        # paper for contrast revisit (plan is always two papers when possible).
+        alone = eligible[0]
+        inventory = list(session.get("inventory") or [])
+        others = [p for p in inventory if p.get("doc_id") and p["doc_id"] != alone["doc_id"]]
+        if others:
+            chosen = [alone, rng.choice(others)]
+        else:
+            chosen = eligible
     else:
         chosen = rng.sample(eligible, 2)
     for p in chosen:

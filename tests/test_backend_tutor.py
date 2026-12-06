@@ -441,6 +441,54 @@ def test_tutor_cache_exact_hit(tutor_tmp: Path) -> None:
     assert calls["n"] == 1
 
 
+def test_root_cause_overflow_miss_gets_fallback_label(tutor_tmp: Path) -> None:
+    """Misses beyond the Decisions batch of 5 still receive a learning-gap cause."""
+    session = {
+        "session_id": "overflow01",
+        "subject": "A · B",
+        "mastery_gate": 0.8,
+        "active_pair": ["arxiv:a", "arxiv:b"],
+        "papers": {},
+        "mind_map": {"nodes": [], "edges": []},
+        "mental_model": {"papers": []},
+        "root_cause_diagnoses": [],
+        "deferred_corrections": [],
+    }
+
+    def decide(*, input, questions):
+        answers = []
+        for q in questions:
+            if q["type"] == "choice":
+                vals = [c["value"] for c in q.get("choices") or []]
+                answers.append(
+                    {
+                        "type": "choice",
+                        "name": q["name"],
+                        "choice": vals[0],
+                        "confidence": 0.6,
+                    }
+                )
+        return {"answers": answers}
+
+    ratings = [
+        {
+            "question_id": f"m{i}",
+            "topic": f"topic-{i}",
+            "paper_id": "arxiv:a",
+            "passed": False,
+            "understanding": 0.2,
+            "answer": "idk",
+        }
+        for i in range(7)
+    ]
+    diagnoses = tutor_svc._diagnose_root_causes(
+        session, ratings=ratings, decision_fn=decide, source="diagnostic"
+    )
+    assert len(diagnoses) == 7
+    assert all(d["root_cause"] in tutor_svc.ROOT_CAUSES for d in diagnoses)
+    assert sum(1 for d in diagnoses if d.get("fallback")) == 2
+
+
 def test_root_cause_is_learning_gap_not_ux(tutor_tmp: Path) -> None:
     """Root cause diagnoses why they can't learn — not click/repeat friction."""
     session = {
