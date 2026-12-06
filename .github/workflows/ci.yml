@@ -66,72 +66,43 @@ jobs:
           python -m scripts.validate_eval --doc-id arxiv:2305.18290
           python -m scripts.validate_eval --doc-id arxiv:2211.09110
           python -m scripts.validate_eval --doc-id arxiv:2302.04761
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-pydantic-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-langgraph
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-langchain-python-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-ragas-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-openai-api-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-qdrant-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-fastapi-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-hf-transformers
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-vllm-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-httpx-tenacity
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-langsmith-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-pydantic-ai-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-orca-osdi22
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-docker-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-redis-docs
+          python -m scripts.validate_eval --doc-id url:pydantic-docs
+          python -m scripts.validate_eval --doc-id url:langgraph
+          python -m scripts.validate_eval --doc-id url:langchain-python-docs
+          python -m scripts.validate_eval --doc-id url:ragas-docs
+          python -m scripts.validate_eval --doc-id url:openai-api-docs
+          python -m scripts.validate_eval --doc-id url:qdrant-docs
+          python -m scripts.validate_eval --doc-id url:fastapi-docs
+          python -m scripts.validate_eval --doc-id url:hf-transformers
+          python -m scripts.validate_eval --doc-id url:vllm-docs
+          python -m scripts.validate_eval --doc-id url:httpx-tenacity
+          python -m scripts.validate_eval --doc-id url:langsmith-docs
+          python -m scripts.validate_eval --doc-id url:pydantic-ai-docs
+          python -m scripts.validate_eval --doc-id url:orca-osdi22
+          python -m scripts.validate_eval --doc-id url:docker-docs
+          python -m scripts.validate_eval --doc-id url:redis-docs
           python -m scripts.validate_eval --doc-id arxiv:2302.13971
           python -m scripts.validate_eval --doc-id arxiv:2303.11366
           python -m scripts.validate_eval --doc-id arxiv:2303.17580
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-kubernetes-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-postgresql-docs
+          python -m scripts.validate_eval --doc-id url:kubernetes-docs
+          python -m scripts.validate_eval --doc-id url:postgresql-docs
           python -m scripts.validate_eval --doc-id arxiv:2303.18223
           python -m scripts.validate_eval --doc-id arxiv:2304.03442
           python -m scripts.validate_eval --doc-id arxiv:2305.16291
           python -m scripts.validate_eval --doc-id arxiv:2310.06770
           python -m scripts.validate_eval --doc-id arxiv:2310.08560
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-paxos-simple
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-grpc-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-sre-book
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-kafka-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-websocket-docs
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-use-the-index-luke
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-linux-man7-kernel
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-ietf-tcp-http-tls
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-owasp-top-ten
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-prometheus-otel
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-python-concurrency
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-raft-consensus
+          python -m scripts.validate_eval --doc-id url:paxos-simple
+          python -m scripts.validate_eval --doc-id url:grpc-docs
+          python -m scripts.validate_eval --doc-id url:sre-book
+          python -m scripts.validate_eval --doc-id url:kafka-docs
+          python -m scripts.validate_eval --doc-id url:websocket-docs
+          python -m scripts.validate_eval --doc-id url:use-the-index-luke
+          python -m scripts.validate_eval --doc-id url:linux-man7-kernel
+          python -m scripts.validate_eval --doc-id url:ietf-tcp-http-tls
+          python -m scripts.validate_eval --doc-id url:owasp-top-ten
+          python -m scripts.validate_eval --doc-id url:prometheus-otel
+          python -m scripts.validate_eval --doc-id url:python-concurrency
+          python -m scripts.validate_eval --doc-id url:raft-consensus
 
-          python -m scripts.validate_eval --doc-id url:          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
-actions-pytest
+          python -m scripts.validate_eval --doc-id url:actions-pytest
+          python -m scripts.validate_eval --doc-id url:dynamo-sosp07
