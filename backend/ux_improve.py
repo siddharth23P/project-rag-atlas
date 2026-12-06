@@ -1255,7 +1255,14 @@ def run_improve_cycle(
         dry_run=dry_run,
     )
     result["pr_gate"] = gate
-    result["status"] = "approved" if gate.get("approved") else "rejected"
+    if dry_run:
+        result["status"] = "dry_run_complete"
+        result["message"] = (
+            "Dry-run / heuristic gate only — not a live gpt-6-luna approval; "
+            "merge_allowed stays false."
+        )
+    else:
+        result["status"] = "approved" if gate.get("approved") else "rejected"
     return result
 
 
@@ -1356,7 +1363,14 @@ def _run_langgraph(
             "Skipped patch: need a justified learning-blocker root cause with evidence."
         )
     elif out.get("pr_gate"):
-        out["status"] = "approved" if out["pr_gate"].get("approved") else "rejected"
+        if dry_run:
+            out["status"] = "dry_run_complete"
+            out["message"] = (
+                "Dry-run / heuristic gate only — not a live gpt-6-luna approval; "
+                "merge_allowed stays false."
+            )
+        else:
+            out["status"] = "approved" if out["pr_gate"].get("approved") else "rejected"
     elif out.get("proposal"):
         out["status"] = "proposal_only"
     elif out.get("lever") and not (out.get("lever") or {}).get("act_now"):

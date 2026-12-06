@@ -69,17 +69,27 @@ def test_improve_cycle_dry_run_force(ux_tmp: Path) -> None:
     assert result.get("lever")
     assert result.get("proposal")
     assert result.get("pr_gate")
+    assert result["status"] == "dry_run_complete"
     gate = result["pr_gate"]
     assert gate["silent_merge_forbidden"] is True
+    assert gate["dry_run"] is True
+    assert gate["merge_allowed"] is False
+    assert gate["approved"] is False
     assert "decision_record_path" in gate
     path = Path(gate["decision_record_path"])
     assert path.is_file()
     payload = json.loads(path.read_text(encoding="utf-8"))
-    assert payload["decision"]["model"] == "gpt-6-luna"
-    assert payload["decision"]["silent_merge_forbidden"] is True
-    # Merge only when Decisions approved.
-    allowed = ux_pr_gate.assert_merge_allowed(payload)
-    assert allowed is bool(payload["decision"]["approved"])
+    decision = payload["decision"]
+    assert decision["dry_run"] is True
+    assert decision["heuristic"] is True
+    assert decision["live_decisions"] is False
+    assert decision["model"] == ux_pr_gate.DRY_RUN_MODEL
+    assert decision["model"] != "gpt-6-luna"
+    assert decision["approved"] is False
+    assert decision["merge_allowed"] is False
+    assert decision["silent_merge_forbidden"] is True
+    # Dry-run / heuristic records must never authorize merge.
+    assert ux_pr_gate.assert_merge_allowed(payload) is False
 
 
 def test_improve_cycle_injected_decisions(ux_tmp: Path) -> None:
@@ -228,6 +238,45 @@ def test_weekly_cli_receipt(ux_tmp: Path, monkeypatch: pytest.MonkeyPatch) -> No
     # Workflow stays read-only: receipt must never claim a silent merge path.
     assert receipt.get("merged") is None
     assert receipt.get("auto_merged") is not True
+
+
+def test_weekly_dry_run_seed_cannot_authorize_merge(ux_tmp: Path) -> None:
+    """Keyless Monday path (--weekly --dry-run --seed) must not mint a live gate."""
+    from scripts import run_ux_improve as cli
+
+    code = cli.main(["--weekly", "--dry-run", "--seed"])
+    assert code == 0
+
+    decisions = sorted((ux_tmp / "decisions").glob("pr_gate_*.json"))
+    # Seeded proxies are unhealthy → cycle reaches a gate record.
+    assert decisions, "expected a dry-run gate record from seeded unhealthy metrics"
+    payload = json.loads(decisions[-1].read_text(encoding="utf-8"))
+    decision = payload["decision"]
+    assert decision["dry_run"] is True
+    assert decision["heuristic"] is True
+    assert decision["live_decisions"] is False
+    assert decision["model"] == ux_pr_gate.DRY_RUN_MODEL
+    assert decision["model"] != "gpt-6-luna"
+    assert decision["approved"] is False
+    assert decision["merge_allowed"] is False
+    assert ux_pr_gate.assert_merge_allowed(payload) is False
+    assert ux_pr_gate.assert_merge_allowed(None) is False
+
+    # Even a tampered copy that flips approved/merge_allowed stays refused.
+    forged = {
+        "dry_run": True,
+        "live_decisions": False,
+        "decision": {
+            **decision,
+            "approved": True,
+            "merge_allowed": True,
+            "model": "gpt-6-luna",
+            "dry_run": True,
+            "heuristic": True,
+            "live_decisions": False,
+        },
+    }
+    assert ux_pr_gate.assert_merge_allowed(forged) is False
 
 
 def test_healthy_noop(ux_tmp: Path) -> None:

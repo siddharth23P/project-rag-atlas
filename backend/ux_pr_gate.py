@@ -32,6 +32,9 @@ DecisionFn = Callable[..., dict[str, Any]]
 # Merge automation MUST check this — silent merges are forbidden.
 GATE_REQUIRED = True
 
+# Dry-run / keyless weekly cron must never mint a live gpt-6-luna gate record.
+DRY_RUN_MODEL = "heuristic-dry-run"
+
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -246,15 +249,71 @@ def decide_pr_approval(
     return record
 
 
+def _dry_run_gate_record(
+    suggestion: dict[str, Any],
+    *,
+    simulated: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build a clearly labeled heuristic gate record that can never authorize merge.
+
+    Keyless weekly cron (``--dry-run --seed``) injects a heuristic ``decision_fn``,
+    so the old ``dry_run and decision_fn is None`` stub never ran. Always mint a
+    non-live record: ``merge_allowed=false``, model ≠ ``gpt-6-luna``.
+    """
+    sim = simulated or {}
+    return {
+        "decision_id": str(sim.get("decision_id") or uuid.uuid4()),
+        "created_at": _utc_now(),
+        "model": DRY_RUN_MODEL,
+        "live_decisions": False,
+        "dry_run": True,
+        "heuristic": True,
+        "suggestion_id": suggestion["suggestion_id"],
+        "branch_name": suggestion["branch_name"],
+        # Never authorize merge from a dry-run / heuristic path.
+        "approved": False,
+        "merge_allowed": False,
+        "approve_probability": float(sim.get("approve_probability") or 0.0),
+        "scope_ok_probability": float(sim.get("scope_ok_probability") or 0.0),
+        "root_cause_named_probability": float(
+            sim.get("root_cause_named_probability") or 0.0
+        ),
+        "attribution_ready": bool(sim.get("attribution_ready")),
+        "risk": str(sim.get("risk") or "medium"),
+        "raw_answers": dict(sim.get("raw_answers") or {}),
+        "gate_required": GATE_REQUIRED,
+        "silent_merge_forbidden": True,
+        "simulated_would_approve": bool(sim.get("approved")),
+        "simulated_merge_allowed": bool(sim.get("merge_allowed")),
+        "simulated_model": str(sim.get("model") or ""),
+        "note": (
+            "Dry-run / heuristic stand-in — not a live gpt-6-luna Decisions "
+            "approval. Merge automation must refuse this record."
+        ),
+    }
+
+
 def persist_decision_record(record: dict[str, Any], suggestion: dict[str, Any]) -> Any:
     """Write decision + suggestion JSON under data/ux_metrics/decisions/."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     sid = str(record.get("decision_id") or uuid.uuid4())[:8]
     path = ux_metrics.decisions_dir() / f"pr_gate_{stamp}_{sid}.json"
+    dry = bool(record.get("dry_run") or record.get("heuristic"))
+    note = (
+        "Dry-run/heuristic gate record — merge_allowed must stay false; "
+        "assert_merge_allowed refuses these. Not a live gpt-6-luna approval."
+        if dry
+        else (
+            "Merge automation must require decision.approved==true, "
+            "live gpt-6-luna model, and dry_run/heuristic unset; no silent merges."
+        )
+    )
     payload = {
         "decision": record,
         "suggestion": suggestion,
-        "note": "Merge automation must require decision.approved==true; no silent merges.",
+        "note": note,
+        "dry_run": dry,
+        "live_decisions": (not dry) and bool(record.get("live_decisions", True)),
     }
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
@@ -277,23 +336,20 @@ def suggest_and_gate(
         lever=lever,
         metrics_summary=metrics_summary,
     )
-    if dry_run and decision_fn is None:
-        record = {
-            "decision_id": str(uuid.uuid4()),
-            "created_at": _utc_now(),
-            "model": DECISIONS_MODEL,
-            "suggestion_id": suggestion["suggestion_id"],
-            "branch_name": suggestion["branch_name"],
-            "approved": False,
-            "approve_probability": 0.0,
-            "scope_ok_probability": 1.0,
-            "risk": "medium",
-            "raw_answers": {},
-            "gate_required": GATE_REQUIRED,
-            "merge_allowed": False,
-            "silent_merge_forbidden": True,
-            "dry_run": True,
-        }
+    if dry_run:
+        # Heuristic may still run for observability, but the persisted gate
+        # record must never look like a live gpt-6-luna approval.
+        simulated = None
+        if decision_fn is not None:
+            simulated = decide_pr_approval(
+                suggestion=suggestion,
+                proposal=proposal,
+                health=health,
+                attribution=attribution,
+                lever=lever,
+                decision_fn=decision_fn,
+            )
+        record = _dry_run_gate_record(suggestion, simulated=simulated)
     else:
         record = decide_pr_approval(
             suggestion=suggestion,
@@ -303,6 +359,12 @@ def suggest_and_gate(
             lever=lever,
             decision_fn=decision_fn,
         )
+        record = {
+            **record,
+            "dry_run": False,
+            "heuristic": False,
+            "live_decisions": True,
+        }
     path = persist_decision_record(record, suggestion)
     return {
         "suggestion": suggestion,
@@ -310,13 +372,20 @@ def suggest_and_gate(
         "decision_record_path": str(path),
         "approved": bool(record.get("approved")),
         "merge_allowed": bool(record.get("merge_allowed")),
+        "dry_run": bool(record.get("dry_run")),
+        "heuristic": bool(record.get("heuristic")),
         "silent_merge_forbidden": True,
         "how_to_proceed": (
-            "If approved: create branch from suggestion.branch_name, implement "
-            "proposal.files_hint, open PR stacked on #113, attach decision record. "
-            "Human/CI merge only — never auto-merge without this record."
-            if record.get("approved")
-            else "Rejected by Decisions — do not merge; revise proposal or gather metrics."
+            "Dry-run / heuristic only — record is not a live gpt-6-luna approval; "
+            "merge automation must refuse. Re-run without --dry-run for a real gate."
+            if dry_run
+            else (
+                "If approved: create branch from suggestion.branch_name, implement "
+                "proposal.files_hint, open PR stacked on #113, attach decision record. "
+                "Human/CI merge only — never auto-merge without this record."
+                if record.get("approved")
+                else "Rejected by Decisions — do not merge; revise proposal or gather metrics."
+            )
         ),
     }
 
@@ -334,9 +403,10 @@ def load_latest_decision() -> dict[str, Any] | None:
 
 
 def assert_merge_allowed(decision_payload: dict[str, Any] | None = None) -> bool:
-    """Return True only when an explicit Decisions approve record exists.
+    """Return True only when an explicit live Decisions approve record exists.
 
     Callers that automate merges MUST call this; returning False means abort.
+    Dry-run / heuristic records (keyless weekly cron) are always refused.
     """
     payload = decision_payload if decision_payload is not None else load_latest_decision()
     if not payload:
@@ -346,5 +416,14 @@ def assert_merge_allowed(decision_payload: dict[str, Any] | None = None) -> bool
         return False
     if decision.get("silent_merge_forbidden") is False:
         # Tampered / incomplete — still refuse.
+        return False
+    # Keyless weekly / --dry-run path must never authorize merge.
+    if payload.get("dry_run") or decision.get("dry_run") or decision.get("heuristic"):
+        return False
+    if decision.get("live_decisions") is False or payload.get("live_decisions") is False:
+        return False
+    model = str(decision.get("model") or "")
+    if model != DECISIONS_MODEL:
+        # Refuse heuristic-dry-run labels and any non-live model stamp.
         return False
     return bool(decision.get("approved")) and bool(decision.get("merge_allowed"))
