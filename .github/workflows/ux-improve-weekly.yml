@@ -1,0 +1,75 @@
+# Weekly ATLAS UX self-improvement cycle (Decisions-only; never merges).
+name: UX improve (weekly)
+
+on:
+  schedule:
+    # Monday 06:00 UTC — once per week
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force attribution even if metrics look healthy"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Heuristic Decisions stand-in (no OpenAI)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ux-improve-weekly
+  cancel-in-progress: false
+
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Restore UX metrics cache
+        uses: actions/cache@v4
+        with:
+          path: data/ux_metrics
+          key: ux-metrics-${{ github.repository }}-${{ github.run_id }}
+          restore-keys: |
+            ux-metrics-${{ github.repository }}-
+
+      - name: Run weekly UX improve cycle
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_PROMPT_CACHE: "1"
+          UX_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force || false }}
+          UX_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          UX_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          ARGS=(--weekly)
+          if [ "${UX_FORCE}" = "true" ]; then ARGS+=(--force); fi
+          if [ "${UX_DRY_RUN}" = "true" ]; then ARGS+=(--dry-run); fi
+          # Scheduled runs: live Decisions when key present; otherwise dry-run so
+          # the cron still exercises the pipeline without failing the schedule.
+          if [ "${UX_EVENT}" = "schedule" ] && [ -z "${OPENAI_API_KEY:-}" ]; then
+            echo "OPENAI_API_KEY unset — weekly schedule falling back to --dry-run"
+            ARGS+=(--dry-run --seed)
+          fi
+          python -m scripts.run_ux_improve "${ARGS[@]}"
+
+      - name: Upload UX metrics + decision artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux-metrics-${{ github.run_id }}
+          path: data/ux_metrics
+          if-no-files-found: warn
+          retention-days: 90

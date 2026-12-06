@@ -131,6 +131,20 @@ def test_improve_cycle_injected_decisions(ux_tmp: Path) -> None:
     )
 
 
+def test_weekly_cli_receipt(ux_tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    ux_metrics.seed_demo_events()
+    from scripts import run_ux_improve as cli
+
+    code = cli.main(["--weekly", "--dry-run", "--force"])
+    assert code == 0
+    runs = list((ux_tmp / "runs").glob("weekly_*.json"))
+    assert runs, "weekly receipt should be written"
+    receipt = json.loads(runs[-1].read_text(encoding="utf-8"))
+    assert receipt["kind"] == "weekly_ux_improve"
+    assert receipt["cadence"] == "weekly"
+    assert receipt["silent_merge_forbidden"] is True
+
+
 def test_healthy_noop(ux_tmp: Path) -> None:
     # One completed session, no abandons — should look healthy vs baseline.
     sid = "ok_sess"

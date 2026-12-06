@@ -3,9 +3,18 @@
 Parallel to the adaptive tutor learning loop. Full plan + flowchart live in the
 Project store: `docs/ux-self-improvement-plan.md`.
 
+## Cadence
+
+**Once per week** (Monday 06:00 UTC via GitHub Actions; optional local cron).
+
+- Workflow: `.github/workflows/ux-improve-weekly.yml`
+- CLI: `python -m scripts.run_ux_improve --weekly`
+- Local crontab example: `scripts/cron_ux_improve.example`
+
 ## Quick run
 
 ```bash
+python -m scripts.run_ux_improve --weekly
 python -m scripts.run_ux_improve --dry-run --seed --force
 python -m scripts.run_ux_improve --aggregate-only --seed
 # live (needs OPENAI_API_KEY):
