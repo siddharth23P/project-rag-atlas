@@ -489,6 +489,12 @@ data/tutor_sessions/
 data/tutor_sessions/**
 data/tutor_lab/
 data/tutor_lab/**
+data/tutor_cache/
+data/tutor_cache/**
+data/tutor_memory/
+data/tutor_memory/**
+data/exports/
+data/exports/**
 
 # Local Drive/Qdrant export packages (large snapshots; do not commit)
 exports/

@@ -96,10 +96,14 @@ Modules under `backend/`:
 |------|------|
 | `backend/app.py` | FastAPI entry (`uvicorn backend.app:app`) — schemas, health, `/retrieve`, `/chat`, `/tutor/*`, `/ui` |
 | `backend/graph.py` | LangGraph retrieve → generate (`gpt-4.1-mini`) with Langfuse `traced_span` |
-| `backend/tutor.py` | Adaptive tutor: diagnostic → graph mind map → 5-topic chapter → test → advance |
-| `backend/mind_graph.py` | Knowledge graph memory (nodes + prereq/related/mastery edges) |
+| `backend/tutor.py` | Paper-pair tutor: inventory → 2 papers → mental model → diagnose → chapter/Q&A → gates |
+| `backend/tutor_cache.py` | Stable prompt prefixes + semantic cache (retrieve/chapter/score) |
+| `backend/tutor_memory.py` | SQLite memory DB (episodic, graph, paper mastery, semantic cache) |
+| `backend/tutor_bundle.py` | Portable export/import zip for new PCs |
+| `backend/mind_graph.py` | Knowledge graph memory (nodes + `paper_id` + prereq/related/mastery edges) |
 | `backend/demo_lab.py` | Interactive demo + lesson registry (MCP-shared) |
 | `backend/mcp_tutor_server.py` | Stdio MCP for agents to register demos / lesson sections |
+| `scripts/qdrant_snapshot.py` | Create / restore `research_chunks_v1` snapshots |
 | `frontend/` | Bright ATLAS tutor UI + live algo demos + graph viz |
 
 Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
@@ -109,17 +113,39 @@ Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 | `GET` | `/health` | Qdrant + Langfuse reachability + collection point count |
 | `POST` | `/retrieve` | Hybrid/dense retrieve via `rag.retrieve` against `research_chunks_v1` |
 | `POST` | `/chat` | LangGraph: retrieve → generate |
-| `POST` | `/tutor/diagnostic/start` | Start diagnostic (RAG + Chat questions; no hints) |
-| `POST` | `/tutor/diagnostic/answer` | Score answer via Decisions (`gpt-6-luna`); advance / mind map |
-| `GET` | `/tutor/chapter` | Generate/get chapter with **exactly 5** topics |
-| `POST` | `/tutor/test` | Grade test (Decisions); queue N+2 deferred coaching (no immediate explain) |
+| `POST` | `/tutor/start` | Inventory DB → pick 2 papers → mental model → diagnostic Q |
+| `POST` | `/tutor/diagnostic/start` | Deprecated alias of `/tutor/start` (subject/doc_id ignored) |
+| `POST` | `/tutor/diagnostic/answer` | Score answer via Decisions (`gpt-6-luna`); mind map when done |
+| `GET` | `/tutor/chapter` | Generate/get chapter with **exactly 5** topics + demos |
+| `POST` | `/tutor/test` | Grade test (Decisions); queue N+2 deferred coaching; update mastery |
 | `POST` | `/tutor/advance` | Materialize next chapter from plan |
+| `POST` | `/tutor/advance-pair` | After both papers ≥ gate: pick 2 new papers + diagnostic |
 | `GET` | `/tutor/next-chapter` | Next-chapter plan from Decisions |
-| `GET` | `/tutor/mind-map` | Graph knowledge memory (nodes + edges) |
+| `GET` | `/tutor/mind-map` | Graph knowledge memory (nodes + edges + paper mastery) |
+| `GET` | `/tutor/papers` | Corpus inventory (+ optional session mastery overlay) |
 | `GET` | `/tutor/session` | Session status snapshot |
+| `GET` | `/tutor/memory/stats` | SQLite memory DB counts |
+| `POST` | `/tutor/export` | Write portable zip under `data/exports/` |
+| `POST` | `/tutor/import` | Import zip/dir by server path |
 | `GET` | `/ui/` | Interactive tutor frontend |
 
-Tutor sessions: `data/tutor_sessions/`; demo lab: `data/tutor_lab/` (both gitignored). MCP: `python -m backend.mcp_tutor_server`. Model split: Decisions = `gpt-6-luna`; Chat = `gpt-4.1-mini`; embed = `text-embedding-3-small`.
+Tutor loop: both papers in the active pair must reach the current gate (80% → 90% → 95% → 100%) before drawing the next pair; after corpus coverage at a gate, the ceiling rises. Cost: `OPENAI_PROMPT_CACHE=1` stable prefixes + semantic cache under `data/tutor_cache/`. Durable memory: `data/tutor_memory/atlas_memory.sqlite` (episodic + graph + paper mastery + semantic cache). Sessions mirror: `data/tutor_sessions/`; demo lab: `data/tutor_lab/` (gitignored). MCP: `python -m backend.mcp_tutor_server`. **Model split (Decisions-first):** Decisions `gpt-6-luna` for mental-model structure, diagnostic Q structure, scores, gates, graph, chapter topics, and **learning-gap root causes** (why they can't learn / keep failing a concept — not UX friction); Chat `gpt-4.1-mini` **only** for long free-form chapter / N+2 coaching prose; embed = `text-embedding-3-small`.
+
+### Move tutor + RAG DB to a new PC
+
+```bash
+# --- source machine ---
+python -m backend.tutor_bundle export -o exports/atlas-tutor-bundle.zip --with-qdrant-snapshot
+# or without live snapshot (bundle still includes qdrant/README.md):
+# python -m backend.tutor_bundle export -o exports/atlas-tutor-bundle.zip
+# python -m scripts.qdrant_snapshot create -o exports/qdrant_snapshots
+
+# --- new PC ---
+./scripts/start_stack.sh --qdrant-only
+python -m scripts.qdrant_snapshot restore path/to/research_chunks_v1-….snapshot
+python -m backend.tutor_bundle import exports/atlas-tutor-bundle.zip
+uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
 
 ```bash
 # after stack is up

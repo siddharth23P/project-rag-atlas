@@ -11,6 +11,7 @@
     chapter: null,
     testQuestions: [],
     mindMap: null,
+    activePair: null,
     lastView: "boot",
   };
 
@@ -31,9 +32,15 @@
     $("phaseChip").className =
       "chip " + (state.phase === "diagnostic" || state.phase === "ready" ? "chip-warn" : "");
     $("chapterChip").textContent = `CH ${state.chapterIndex ?? "—"}`;
+    const pair = state.activePair;
+    const gate = pair && pair.gate_pct != null ? `${pair.gate_pct}%` : "";
     $("sessionChip").textContent = state.sessionId
-      ? state.sessionId.slice(0, 8)
+      ? `${state.sessionId.slice(0, 8)}${gate ? " · g" + gate : ""}`
       : "no session";
+  }
+
+  function rememberPair(data) {
+    if (data && data.active_pair) state.activePair = data.active_pair;
   }
 
   function showView(name) {
@@ -174,6 +181,22 @@
       li.innerHTML = `<span>${r.topic}</span><span>${r.passed ? "PASS" : "MISS"} · u=${Number(r.understanding).toFixed(2)}</span>`;
       ul.appendChild(li);
     });
+    rememberPair(data);
+    const pair = data.active_pair || state.activePair;
+    const gateLine = $("pairGateLine");
+    if (pair && pair.papers) {
+      gateLine.textContent = pair.papers
+        .map(
+          (p) =>
+            `${p.title || p.doc_id}: ${Number(p.mastery_pct || 0).toFixed(0)}% / gate ${pair.gate_pct}%`
+        )
+        .join(" · ");
+    } else {
+      gateLine.textContent = "";
+    }
+    const cleared = data.pair_gate && data.pair_gate.pair_cleared;
+    $("resultsAdvance").hidden = !!cleared;
+    $("resultsNextPair").hidden = !cleared;
     state.mindMap = data.mind_map || state.mindMap;
     showView("results");
   }
@@ -293,22 +316,22 @@
     $("bootError").hidden = true;
     state.apiBase = $("apiBaseInput").value.trim();
     try {
-      const body = {
-        subject: $("subjectInput").value.trim(),
-        doc_id: $("docIdInput").value.trim() || null,
-        n_questions: 5,
-      };
-      const data = await api("/tutor/diagnostic/start", {
+      const data = await api("/tutor/start", {
         method: "POST",
-        body: JSON.stringify(body),
+        body: JSON.stringify({ n_questions: 6 }),
       });
       state.sessionId = data.session_id;
       state.phase = data.phase;
       state.chapterIndex = data.chapter_index ?? 0;
       state.quizMode = "diagnostic";
       state.question = data.question;
+      state.mindMap = data.mind_map || null;
+      rememberPair(data);
       renderQuiz();
-      toast("Diagnostic started — no hints.");
+      const titles = (data.active_pair && data.active_pair.papers || [])
+        .map((p) => p.title || p.doc_id)
+        .join(" · ");
+      toast(titles ? `Pair: ${titles}` : "Diagnostic started — no hints.");
     } catch (err) {
       $("bootError").hidden = false;
       $("bootError").textContent = String(err.message || err);
@@ -358,6 +381,7 @@
       });
       state.phase = data.phase;
       state.chapterIndex = data.chapter_index ?? state.chapterIndex;
+      rememberPair(data);
       const sc = data.scored || {};
       $("quizScore").hidden = false;
       $("quizScore").textContent = `${sc.passed ? "PASS signal" : "MISS signal"} · understanding ${Number(sc.understanding || 0).toFixed(2)} (coaching deferred)`;
@@ -365,6 +389,7 @@
         toast("Diagnostic done — loading chapter…");
         state.mindMap = data.mind_map;
         const ch = await api(`/tutor/chapter?session_id=${encodeURIComponent(state.sessionId)}`);
+        rememberPair(ch);
         renderChapter(ch);
       } else {
         state.question = data.question;
@@ -383,8 +408,29 @@
       });
       const ch = await api(`/tutor/chapter?session_id=${encodeURIComponent(state.sessionId)}`);
       state.phase = ch.phase;
+      rememberPair(ch);
       renderChapter(ch);
       toast(`Chapter ${ch.chapter_index} — check deferred coaching.`);
+    } catch (err) {
+      toast(String(err.message || err));
+    }
+  });
+
+  $("resultsNextPair").addEventListener("click", async () => {
+    try {
+      const data = await api("/tutor/advance-pair", {
+        method: "POST",
+        body: JSON.stringify({ session_id: state.sessionId, n_questions: 6 }),
+      });
+      state.sessionId = data.session_id;
+      state.phase = data.phase;
+      state.chapterIndex = data.chapter_index ?? 0;
+      state.quizMode = "diagnostic";
+      state.question = data.question;
+      state.mindMap = data.mind_map || state.mindMap;
+      rememberPair(data);
+      renderQuiz();
+      toast("New paper pair — diagnostic (no hints).");
     } catch (err) {
       toast(String(err.message || err));
     }

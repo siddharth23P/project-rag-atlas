@@ -31,25 +31,20 @@
       <p class="brand-hero reveal-slam">ATLAS</p>
       <h1 class="hero-line reveal-rise">Learn RAG like it is hunting you.</h1>
       <p class="hero-sub reveal-rise delay-1">
-        Diagnostic → mind map → five-topic chapters. No hints in quizzes.
-        Misses come back two chapters later. Reasoning beats buzzwords.
+        Inventory the corpus → two random papers → mental model → diagnose →
+        coach. Gates climb 80% → 90% → 95% → 100%. Misses return at N+2.
       </p>
       <form id="bootForm" class="boot-form reveal-rise delay-2">
-        <label class="field">
-          <span>Subject</span>
-          <input id="subjectInput" name="subject" value="transformers" required autocomplete="off" />
-        </label>
-        <label class="field">
-          <span>Doc id (optional)</span>
-          <input id="docIdInput" name="doc_id" value="arxiv:1706.03762" autocomplete="off" />
-        </label>
         <label class="field">
           <span>API base</span>
           <input id="apiBaseInput" name="api_base" value="" placeholder="same origin" autocomplete="off" />
         </label>
+        <p id="bootPairHint" class="hero-sub" style="margin:0;font-size:0.95rem">
+          Picks 2 papers from <code>research_chunks_v1</code> not yet at the active gate.
+        </p>
         <button type="submit" class="cta cta-urgent">
           <span class="cta-flash"></span>
-          Start diagnostic
+          Start paper pair
         </button>
       </form>
       <p id="bootError" class="err" hidden></p>
@@ -108,8 +103,10 @@
       <h2 id="resultsTitle" class="results-title">Scores only — coaching waits.</h2>
       <p id="resultsSub" class="hero-sub"></p>
       <ul id="resultsList" class="results-list"></ul>
+      <p id="pairGateLine" class="hero-sub"></p>
       <div class="results-actions">
         <button type="button" id="resultsAdvance" class="cta cta-urgent">Advance chapter</button>
+        <button type="button" id="resultsNextPair" class="cta cta-ghost" hidden>Next paper pair</button>
         <button type="button" id="resultsMind" class="cta cta-ghost">Mind map</button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 """Graph-based knowledge memory for the adaptive tutor.
 
-Nodes = concepts/topics with mastery ratings.
+Nodes = concepts/topics with mastery ratings and optional ``paper_id``.
 Edges = prereq | related | mastery links (Decisions-authored + heuristic seed).
 """
 
@@ -20,9 +20,13 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def node_id_for(label: str) -> str:
+def node_id_for(label: str, *, paper_id: str | None = None) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", (label or "").strip().lower()).strip("-")
-    return f"n_{slug or uuid.uuid4().hex[:8]}"
+    base = f"n_{slug or uuid.uuid4().hex[:8]}"
+    if paper_id:
+        pslug = re.sub(r"[^a-z0-9]+", "-", paper_id.strip().lower()).strip("-")
+        return f"{base}__{pslug}"[:96]
+    return base
 
 
 def empty_graph(subject: str | None = None) -> dict[str, Any]:
@@ -31,6 +35,7 @@ def empty_graph(subject: str | None = None) -> dict[str, Any]:
         "edges": [],
         "growth_areas": [],
         "needs_remediation": False,
+        "paper_mastery": {},
         "updated_at": _utc_now(),
     }
     if subject:
@@ -51,8 +56,12 @@ def ensure_graph(raw: dict[str, Any] | None, *, subject: str | None = None) -> d
         label = str(n.get("label") or n.get("topic") or "").strip()
         if not label:
             continue
-        nid = str(n.get("id") or node_id_for(label))
-        understanding = float(n.get("understanding") if n.get("understanding") is not None else n.get("mastery") or 0)
+        paper_id = n.get("paper_id")
+        paper_id = str(paper_id).strip() if paper_id else None
+        nid = str(n.get("id") or node_id_for(label, paper_id=paper_id))
+        understanding = float(
+            n.get("understanding") if n.get("understanding") is not None else n.get("mastery") or 0
+        )
         status = n.get("status") or (
             "known" if understanding >= 0.66 else ("learning" if understanding >= 0.33 else "gap")
         )
@@ -61,8 +70,11 @@ def ensure_graph(raw: dict[str, Any] | None, *, subject: str | None = None) -> d
                 "id": nid,
                 "label": label,
                 "kind": n.get("kind") or "concept",
+                "paper_id": paper_id,
                 "understanding": understanding,
-                "mastery": float(n.get("mastery") if n.get("mastery") is not None else understanding),
+                "mastery": float(
+                    n.get("mastery") if n.get("mastery") is not None else understanding
+                ),
                 "status": status,
                 "source": n.get("source") or "unknown",
             }
@@ -90,6 +102,7 @@ def ensure_graph(raw: dict[str, Any] | None, *, subject: str | None = None) -> d
         "edges": normalized_edges,
         "growth_areas": list(raw.get("growth_areas") or []),
         "needs_remediation": bool(raw.get("needs_remediation")),
+        "paper_mastery": dict(raw.get("paper_mastery") or {}),
         "subject": raw.get("subject") or subject,
         "updated_at": raw.get("updated_at") or _utc_now(),
     }
@@ -102,10 +115,12 @@ def upsert_node(
     understanding: float,
     source: str,
     kind: str = "concept",
+    paper_id: str | None = None,
 ) -> dict[str, Any]:
     graph = ensure_graph(graph)
     label = label.strip()
-    nid = node_id_for(label)
+    paper_id = str(paper_id).strip() if paper_id else None
+    nid = node_id_for(label, paper_id=paper_id)
     understanding = max(0.0, min(1.0, float(understanding)))
     status = (
         "known" if understanding >= 0.66 else ("learning" if understanding >= 0.33 else "gap")
@@ -113,7 +128,11 @@ def upsert_node(
     nodes = list(graph.get("nodes") or [])
     found = False
     for n in nodes:
-        if n.get("id") == nid or str(n.get("label") or "").lower() == label.lower():
+        same_id = n.get("id") == nid
+        same_label = str(n.get("label") or "").lower() == label.lower() and (
+            (n.get("paper_id") or None) == paper_id
+        )
+        if same_id or same_label:
             n["id"] = nid
             n["label"] = label
             n["understanding"] = understanding
@@ -121,6 +140,7 @@ def upsert_node(
             n["status"] = status
             n["source"] = source
             n["kind"] = kind
+            n["paper_id"] = paper_id
             found = True
             break
     if not found:
@@ -129,6 +149,7 @@ def upsert_node(
                 "id": nid,
                 "label": label,
                 "kind": kind,
+                "paper_id": paper_id,
                 "understanding": understanding,
                 "mastery": understanding,
                 "status": status,
@@ -147,20 +168,33 @@ def upsert_edge(
     target_label: str,
     rel: str,
     weight: float = 0.7,
+    paper_id: str | None = None,
 ) -> dict[str, Any]:
     graph = ensure_graph(graph)
     if rel not in EDGE_RELS:
         rel = "related"
-    src = node_id_for(source_label)
-    tgt = node_id_for(target_label)
+    src = node_id_for(source_label, paper_id=paper_id)
+    tgt = node_id_for(target_label, paper_id=paper_id)
     if src == tgt:
         return graph
     # Ensure endpoints exist as stubs if needed.
     labels = {n.get("id"): n.get("label") for n in graph.get("nodes") or []}
     if src not in labels:
-        graph = upsert_node(graph, label=source_label, understanding=0.0, source="edge_stub")
+        graph = upsert_node(
+            graph,
+            label=source_label,
+            understanding=0.0,
+            source="edge_stub",
+            paper_id=paper_id,
+        )
     if tgt not in labels:
-        graph = upsert_node(graph, label=target_label, understanding=0.0, source="edge_stub")
+        graph = upsert_node(
+            graph,
+            label=target_label,
+            understanding=0.0,
+            source="edge_stub",
+            paper_id=paper_id,
+        )
 
     edges = list(graph.get("edges") or [])
     for e in edges:
@@ -184,6 +218,37 @@ def upsert_edge(
     return graph
 
 
+def paper_mastery_pct(graph: dict[str, Any] | None, paper_id: str) -> float:
+    """Mean node mastery for a paper (0–1). Falls back to paper_mastery map."""
+    g = ensure_graph(graph)
+    nodes = [
+        n
+        for n in (g.get("nodes") or [])
+        if str(n.get("paper_id") or "") == str(paper_id)
+    ]
+    if nodes:
+        return sum(float(n.get("mastery") or 0) for n in nodes) / len(nodes)
+    stored = (g.get("paper_mastery") or {}).get(paper_id)
+    if stored is not None:
+        return float(stored)
+    return 0.0
+
+
+def recompute_paper_mastery(graph: dict[str, Any]) -> dict[str, Any]:
+    g = ensure_graph(graph)
+    by_paper: dict[str, list[float]] = {}
+    for n in g.get("nodes") or []:
+        pid = n.get("paper_id")
+        if not pid:
+            continue
+        by_paper.setdefault(str(pid), []).append(float(n.get("mastery") or 0))
+    g["paper_mastery"] = {
+        pid: (sum(vals) / len(vals) if vals else 0.0) for pid, vals in by_paper.items()
+    }
+    g["updated_at"] = _utc_now()
+    return g
+
+
 def _answers_by_name(decision: dict[str, Any]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for ans in decision.get("answers") or []:
@@ -192,10 +257,22 @@ def _answers_by_name(decision: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return out
 
 
-def seed_chain_edges(graph: dict[str, Any], labels: list[str]) -> dict[str, Any]:
+def seed_chain_edges(
+    graph: dict[str, Any],
+    labels: list[str],
+    *,
+    paper_id: str | None = None,
+) -> dict[str, Any]:
     """Heuristic related-chain until Decisions refines relations."""
     for a, b in zip(labels, labels[1:]):
-        graph = upsert_edge(graph, source_label=a, target_label=b, rel="related", weight=0.45)
+        graph = upsert_edge(
+            graph,
+            source_label=a,
+            target_label=b,
+            rel="related",
+            weight=0.45,
+            paper_id=paper_id,
+        )
     return graph
 
 
@@ -210,21 +287,31 @@ def decisions_update_graph(
     """Upsert nodes from ratings; Decisions picks growth + edge relations."""
     graph = ensure_graph(graph, subject=subject)
     labels: list[str] = []
+    label_paper: dict[str, str | None] = {}
     for r in ratings:
         label = str(r.get("topic") or "").strip()
         if not label:
             continue
+        paper_id = r.get("paper_id") or r.get("doc_id")
+        paper_id = str(paper_id).strip() if paper_id else None
         graph = upsert_node(
             graph,
             label=label,
             understanding=float(r.get("understanding") or 0),
             source=source,
+            paper_id=paper_id,
         )
         if label not in labels:
             labels.append(label)
+            label_paper[label] = paper_id
 
-    if len(labels) >= 2:
-        graph = seed_chain_edges(graph, labels)
+    # Seed chains per paper when possible.
+    by_paper: dict[str | None, list[str]] = {}
+    for lab in labels:
+        by_paper.setdefault(label_paper.get(lab), []).append(lab)
+    for pid, labs in by_paper.items():
+        if len(labs) >= 2:
+            graph = seed_chain_edges(graph, labs, paper_id=pid)
 
     weak = [
         str(n.get("label"))
@@ -237,10 +324,20 @@ def decisions_update_graph(
         {"value": "balanced_review", "description": "No single weak area; review evenly."}
     )
 
-    # Ask Decisions for edge types on up to 4 consecutive pairs.
+    # Ask Decisions for edge types on up to 4 consecutive pairs (same paper preferred).
     pair_questions = []
-    pairs = list(zip(labels, labels[1:]))[:4]
-    for i, (a, b) in enumerate(pairs):
+    pairs: list[tuple[str, str, str | None]] = []
+    for pid, labs in by_paper.items():
+        for a, b in zip(labs, labs[1:]):
+            pairs.append((a, b, pid))
+            if len(pairs) >= 4:
+                break
+        if len(pairs) >= 4:
+            break
+    if not pairs and len(labels) >= 2:
+        pairs = [(labels[i], labels[i + 1], label_paper.get(labels[i])) for i in range(min(4, len(labels) - 1))]
+
+    for i, (a, b, _pid) in enumerate(pairs):
         pair_questions.append(
             {
                 "type": "choice",
@@ -282,6 +379,7 @@ def decisions_update_graph(
             {
                 "id": n.get("id"),
                 "label": n.get("label"),
+                "paper_id": n.get("paper_id"),
                 "understanding": n.get("understanding"),
                 "status": n.get("status"),
             }
@@ -291,6 +389,7 @@ def decisions_update_graph(
         "ratings": [
             {
                 "topic": r.get("topic"),
+                "paper_id": r.get("paper_id") or r.get("doc_id"),
                 "passed": r.get("passed"),
                 "understanding": r.get("understanding"),
             }
@@ -328,7 +427,7 @@ def decisions_update_graph(
         needs.get("type") == "predicate" and float(needs.get("probability") or 0) >= 0.5
     )
 
-    for i, (a, b) in enumerate(pairs):
+    for i, (a, b, pid) in enumerate(pairs):
         ans = by_name.get(f"edge_{i}") or {}
         rel = (
             str(ans.get("choice"))
@@ -336,8 +435,7 @@ def decisions_update_graph(
             else "related"
         )
         if rel == "none":
-            # Remove heuristic edge if Decisions rejects it.
-            sid, tid = node_id_for(a), node_id_for(b)
+            sid, tid = node_id_for(a, paper_id=pid), node_id_for(b, paper_id=pid)
             graph["edges"] = [
                 e
                 for e in (graph.get("edges") or [])
@@ -347,11 +445,14 @@ def decisions_update_graph(
         if rel not in EDGE_RELS:
             rel = "related"
         weight = 0.85 if rel == "prereq" else (0.75 if rel == "mastery" else 0.55)
-        graph = upsert_edge(graph, source_label=a, target_label=b, rel=rel, weight=weight)
+        graph = upsert_edge(
+            graph, source_label=a, target_label=b, rel=rel, weight=weight, paper_id=pid
+        )
 
     graph["growth_areas"] = [growth_area] if growth_area != "balanced_review" else weak[:3]
     graph["needs_remediation"] = needs_remediation
     graph["subject"] = subject
+    graph = recompute_paper_mastery(graph)
     graph["updated_at"] = _utc_now()
     return graph
 
@@ -363,6 +464,7 @@ def public_graph(graph: dict[str, Any] | None) -> dict[str, Any]:
         "edges": g.get("edges") or [],
         "growth_areas": g.get("growth_areas") or [],
         "needs_remediation": bool(g.get("needs_remediation")),
+        "paper_mastery": g.get("paper_mastery") or {},
         "subject": g.get("subject"),
         "updated_at": g.get("updated_at"),
     }

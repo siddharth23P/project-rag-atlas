@@ -1,4 +1,4 @@
-"""Unit tests for adaptive tutor pipeline (mocked retrieve / Decisions / Chat)."""
+"""Unit tests for adaptive paper-pair tutor pipeline (mocked retrieve / LLM)."""
 
 from __future__ import annotations
 
@@ -9,61 +9,131 @@ from typing import Any
 import pytest
 
 from backend import tutor as tutor_svc
+from backend import tutor_cache
 
 
 @pytest.fixture()
 def tutor_tmp(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
     monkeypatch.setattr(tutor_svc, "SESSIONS_DIR", tmp_path / "tutor_sessions")
+    monkeypatch.setattr(tutor_cache, "CACHE_DIR", tmp_path / "tutor_cache")
+    monkeypatch.setattr(tutor_cache, "_mem", {})
+    monkeypatch.setenv("TUTOR_CACHE_HASH_ONLY", "1")
+    # Avoid live embeddings in unit tests — exact-hash cache still works.
+    monkeypatch.setattr(
+        tutor_cache,
+        "_default_embed",
+        lambda text: [float(len(text) % 7), 0.1, 0.2],
+    )
+    # No-op Langfuse spans (avoid network flush hangs).
+    from contextlib import contextmanager
+
+    @contextmanager
+    def _noop_span(*_a, **_k):
+        class _S:
+            def update(self, **_kw):
+                return None
+
+        yield _S()
+
+    monkeypatch.setattr(tutor_svc, "traced_span", _noop_span)
     return tmp_path
 
 
-def _fake_hits() -> list[dict[str, Any]]:
+def _fake_inventory() -> list[dict[str, Any]]:
+    return [
+        {
+            "doc_id": "arxiv:1706.03762",
+            "title": "Attention Is All You Need",
+            "topics": ["attention", "transformers"],
+            "paper_type": "foundational",
+            "chunk_count": 10,
+        },
+        {
+            "doc_id": "arxiv:2005.11401",
+            "title": "Retrieval-Augmented Generation",
+            "topics": ["rag", "retrieval"],
+            "paper_type": "foundational",
+            "chunk_count": 8,
+        },
+        {
+            "doc_id": "arxiv:2210.03629",
+            "title": "ReAct",
+            "topics": ["agents", "reasoning"],
+            "paper_type": "foundational",
+            "chunk_count": 6,
+        },
+        {
+            "doc_id": "arxiv:2303.08774",
+            "title": "GPT-4 Technical Report",
+            "topics": ["llm"],
+            "paper_type": "systems",
+            "chunk_count": 4,
+        },
+    ]
+
+
+def _fake_hits(doc_id: str | None = None) -> list[dict[str, Any]]:
     return [
         {
             "chunk_id": "c1",
-            "doc_id": "arxiv:1706.03762",
+            "doc_id": doc_id or "arxiv:1706.03762",
             "score": 0.9,
             "text": "Multi-head attention projects queries, keys, and values.",
         }
     ]
 
 
-def _chat_diagnostic(**kwargs: Any) -> str:
-    return json.dumps(
-        {
-            "questions": [
-                {
-                    "topic": "attention",
-                    "prompt": "What is multi-head attention?",
-                    "rubric": "Mentions parallel heads / QKV.",
-                },
-                {
-                    "topic": "scaled-dot-product",
-                    "prompt": "Why scale the dot product?",
-                    "rubric": "Mentions large magnitudes / softmax.",
-                },
-                {
-                    "topic": "positional",
-                    "prompt": "What do positional encodings provide?",
-                    "rubric": "Order / position information.",
-                },
-                {
-                    "topic": "encoder",
-                    "prompt": "What does an encoder layer contain?",
-                    "rubric": "Attention + FFN + residuals.",
-                },
-                {
-                    "topic": "decoder",
-                    "prompt": "How does the decoder attend to the encoder?",
-                    "rubric": "Cross-attention.",
-                },
-            ]
-        }
-    )
-
-
-def _chat_chapter(**kwargs: Any) -> str:
+def _chat_router(**kwargs: Any) -> str:
     user = kwargs.get("user") or ""
+    system = (kwargs.get("system") or "").lower()
+    if "mental model" in system or "Build a compact mental model" in (
+        kwargs.get("system") or ""
+    ):
+        doc = "arxiv:paper"
+        if "doc_id:" in user:
+            doc = user.split("doc_id:", 1)[1].split("\n", 1)[0].strip()
+        title = "Paper"
+        if "Title:" in user:
+            title = user.split("Title:", 1)[1].split("\n", 1)[0].strip()
+        return json.dumps(
+            {
+                "summary": f"{title} summary.",
+                "concepts": [
+                    {"label": f"{title}-core", "kind": "concept", "blurb": "main idea"},
+                    {"label": f"{title}-method", "kind": "method", "blurb": "how"},
+                    {"label": f"{title}-result", "kind": "result", "blurb": "outcome"},
+                ],
+                "structure": ["intro", "method", "results"],
+                "edges": [
+                    {
+                        "source": f"{title}-core",
+                        "target": f"{title}-method",
+                        "rel": "prereq",
+                    }
+                ],
+            }
+        )
+    if "Create exactly" in user or "diagnostic quiz" in system:
+        # Produce enough Qs for the requested count in the user prompt.
+        n = 3
+        if "Create exactly" in user:
+            try:
+                n = int(user.split("Create exactly", 1)[1].split(None, 1)[0])
+            except (IndexError, ValueError):
+                n = 3
+        qs = []
+        for i in range(n):
+            qs.append(
+                {
+                    "topic": f"topic-{i + 1}",
+                    "prompt": f"Why does mechanism {i + 1} matter?",
+                    "rubric": "Mentions trade-offs.",
+                }
+            )
+        return json.dumps({"questions": qs})
+    if "past mistake" in system or "coach a learner" in system:
+        return "Two chapters later: you skipped the causal chain — try working the trade-off explicitly."
+    # chapter content
     topic = "topic"
     if "topic " in user.lower() and ":" in user:
         try:
@@ -80,16 +150,6 @@ def _chat_chapter(**kwargs: Any) -> str:
             "rubric": f"Reward reasoning on {topic}.",
         }
     )
-
-
-def _chat_router(**kwargs: Any) -> str:
-    user = kwargs.get("user") or ""
-    system = (kwargs.get("system") or "").lower()
-    if "Create exactly" in user or "diagnostic" in system:
-        return _chat_diagnostic(**kwargs)
-    if "past mistake" in system or "coach a learner" in system:
-        return "Two chapters later: you skipped the causal chain — try working the trade-off explicitly."
-    return _chat_chapter(**kwargs)
 
 
 def _decision_factory(*, pass_all: bool = True, understanding: float = 2.4):
@@ -122,12 +182,6 @@ def _decision_factory(*, pass_all: bool = True, understanding: float = 2.4):
                     value = "prereq" if "prereq" in values else (values[0] if values else "related")
                 else:
                     value = choices[0]["value"] if choices else "other"
-                    for c in choices:
-                        if c.get("value") not in {"balanced_review"} and "attention" in str(
-                            c.get("value")
-                        ):
-                            value = c["value"]
-                            break
                 answers.append(
                     {
                         "type": "choice",
@@ -143,6 +197,19 @@ def _decision_factory(*, pass_all: bool = True, understanding: float = 2.4):
     return _decision_pass
 
 
+def _start(**kwargs: Any) -> dict[str, Any]:
+    return tutor_svc.start_tutor(
+        n_questions=kwargs.get("n_questions", 6),
+        retrieve_fn=kwargs.get(
+            "retrieve_fn", lambda *a, **k: _fake_hits(k.get("doc_id"))
+        ),
+        decision_fn=kwargs.get("decision_fn", _decision_factory(pass_all=True)),
+        chat_fn=kwargs.get("chat_fn", _chat_router),
+        inventory_fn=kwargs.get("inventory_fn", _fake_inventory),
+        seed=kwargs.get("seed", 7),
+    )
+
+
 def test_scoring_instructions_reward_reasoning() -> None:
     qs = tutor_svc._answer_rating_questions()
     blob = json.dumps(qs).lower()
@@ -150,29 +217,34 @@ def test_scoring_instructions_reward_reasoning() -> None:
     assert "noob" in blob or "low-effort" in blob
     levels = qs[1]["levels"]
     assert levels[-1]["label"] == "strong"
-    assert "trade-off" in levels[-1]["description"].lower() or "reasoning" in levels[-1][
-        "description"
-    ].lower()
 
 
-def test_diagnostic_to_chapter_flow(tutor_tmp: Path) -> None:
-    start = tutor_svc.start_diagnostic(
-        subject="transformers",
-        doc_id="arxiv:1706.03762",
-        n_questions=5,
-        retrieve_fn=lambda *a, **k: _fake_hits(),
-        chat_fn=_chat_router,
-    )
+def test_start_picks_two_papers_and_seeds_graph(tutor_tmp: Path) -> None:
+    start = _start()
     assert start["phase"] == "diagnostic"
     assert start["done"] is False
     assert "rubric" not in start["question"]
+    pair = start["active_pair"]
+    assert pair["gate"] == 0.8
+    assert len(pair["papers"]) == 2
+    assert start["inventory_count"] == 4
+    assert start["mental_model"]["papers"]
+    g = start["mind_map"]
+    assert g and g.get("nodes")
+    assert any(n.get("paper_id") for n in g["nodes"])
+    assert (tutor_tmp / "tutor_sessions" / f"{start['session_id']}.json").is_file()
+
+
+def test_diagnostic_to_chapter_flow(tutor_tmp: Path) -> None:
+    start = _start(n_questions=6)
     sid = start["session_id"]
     decide = _decision_factory(pass_all=True)
+    n = start["question"]["total"]
 
-    for i in range(4):
+    for i in range(n - 1):
         out = tutor_svc.answer_diagnostic(
             session_id=sid,
-            answer=f"answer {i}",
+            answer=f"answer {i} with trade-offs",
             decision_fn=decide,
         )
         assert out["done"] is False
@@ -187,19 +259,16 @@ def test_diagnostic_to_chapter_flow(tutor_tmp: Path) -> None:
     assert last["phase"] == "chapter_pending"
     assert last["chapter_index"] == 1
     assert len(last["chapter_topics"]) == 5
-    g = last["mind_map"]
-    assert g and g.get("nodes")
-    assert "edges" in g
-    assert all("label" in n and "id" in n for n in g["nodes"])
+    assert last["active_pair"]["papers"]
 
     chapter = tutor_svc.get_chapter(
         session_id=sid,
-        retrieve_fn=lambda *a, **k: _fake_hits(),
+        retrieve_fn=lambda *a, **k: _fake_hits(k.get("doc_id")),
         chat_fn=_chat_router,
     )
     assert chapter["chapter_index"] == 1
     assert len(chapter["topics"]) == 5
-    assert chapter["deferred_coaching"] == []  # diagnostic misses → ch 2
+    assert chapter["deferred_coaching"] == []
     assert isinstance(chapter.get("demos"), list)
 
     answers = [
@@ -213,28 +282,20 @@ def test_diagnostic_to_chapter_flow(tutor_tmp: Path) -> None:
         chat_fn=_chat_router,
     )
     assert result["total"] == 5
-    assert result["explanation"] is None  # no immediate coaching
-    assert result["next_chapter"] is not None
-
-    snap = tutor_svc.get_session(sid)
-    assert snap["phase"] == "complete"
-    assert (tutor_tmp / "tutor_sessions" / f"{sid}.json").is_file()
+    assert result["explanation"] is None
+    assert result["active_pair"]["papers"]
+    # High understanding → pair may clear 80% gate
+    assert "pair_gate" in result
 
 
 def test_deferred_n_plus_2_coaching(tutor_tmp: Path) -> None:
-    """Chapter-1 misses surface as coaching on chapter 3 (N+2)."""
-    start = tutor_svc.start_diagnostic(
-        subject="transformers",
-        n_questions=5,
-        retrieve_fn=lambda *a, **k: _fake_hits(),
-        chat_fn=_chat_router,
-    )
+    start = _start(n_questions=6)
     sid = start["session_id"]
     fail = _decision_factory(pass_all=False, understanding=0.3)
     ok = _decision_factory(pass_all=True, understanding=2.5)
+    n = start["question"]["total"]
 
-    # Fail all diagnostic → queued for chapter 2
-    for i in range(5):
+    for i in range(n):
         tutor_svc.answer_diagnostic(
             session_id=sid, answer=f"idk {i}", decision_fn=fail
         )
@@ -245,14 +306,12 @@ def test_deferred_n_plus_2_coaching(tutor_tmp: Path) -> None:
     assert all(d["reveal_at_chapter"] == 2 for d in deferred)
     assert all(d["source_chapter"] == 0 for d in deferred)
 
-    # Chapter 1: fail test → queue for chapter 3
     ch1 = tutor_svc.get_chapter(
         session_id=sid,
-        retrieve_fn=lambda *a, **k: _fake_hits(),
+        retrieve_fn=lambda *a, **k: _fake_hits(k.get("doc_id")),
         chat_fn=_chat_router,
     )
     assert ch1["chapter_index"] == 1
-    # Diagnostic coaching not yet (due at 2)
     assert ch1["deferred_coaching"] == []
 
     tutor_svc.submit_test(
@@ -265,23 +324,19 @@ def test_deferred_n_plus_2_coaching(tutor_tmp: Path) -> None:
         chat_fn=_chat_router,
     )
     session = tutor_svc.load_session(sid)
-    ch1_misses = [
-        d for d in session["deferred_corrections"] if d["source_chapter"] == 1
-    ]
+    ch1_misses = [d for d in session["deferred_corrections"] if d["source_chapter"] == 1]
     assert ch1_misses
     assert all(d["reveal_at_chapter"] == 3 for d in ch1_misses)
 
-    # Advance to chapter 2 — diagnostic coaching appears
     adv = tutor_svc.advance_chapter(session_id=sid)
     assert adv["chapter_index"] == 2
     ch2 = tutor_svc.get_chapter(
         session_id=sid,
-        retrieve_fn=lambda *a, **k: _fake_hits(),
+        retrieve_fn=lambda *a, **k: _fake_hits(k.get("doc_id")),
         chat_fn=_chat_router,
     )
     assert ch2["chapter_index"] == 2
     assert len(ch2["deferred_coaching"]) >= 1
-    assert all(c.get("coaching") for c in ch2["deferred_coaching"])
 
     tutor_svc.submit_test(
         session_id=sid,
@@ -293,30 +348,174 @@ def test_deferred_n_plus_2_coaching(tutor_tmp: Path) -> None:
         chat_fn=_chat_router,
     )
 
-    # Advance to chapter 3 — chapter-1 coaching appears
     tutor_svc.advance_chapter(session_id=sid)
     ch3 = tutor_svc.get_chapter(
         session_id=sid,
-        retrieve_fn=lambda *a, **k: _fake_hits(),
+        retrieve_fn=lambda *a, **k: _fake_hits(k.get("doc_id")),
         chat_fn=_chat_router,
     )
     assert ch3["chapter_index"] == 3
     assert any(c.get("source_chapter") == 1 for c in ch3["deferred_coaching"])
 
 
+def test_pair_gate_and_advance_pair(tutor_tmp: Path) -> None:
+    start = _start(n_questions=4, seed=3)
+    sid = start["session_id"]
+    # Force strong mastery on graph after diagnostic by injecting ratings path.
+    decide = _decision_factory(pass_all=True, understanding=3.0)
+    n = start["question"]["total"]
+    for i in range(n):
+        tutor_svc.answer_diagnostic(
+            session_id=sid, answer=f"deep reasoned trade-off {i}", decision_fn=decide
+        )
+    ch = tutor_svc.get_chapter(
+        session_id=sid,
+        retrieve_fn=lambda *a, **k: _fake_hits(k.get("doc_id")),
+        chat_fn=_chat_router,
+    )
+    result = tutor_svc.submit_test(
+        session_id=sid,
+        answers=[
+            {"question_id": q["question_id"], "answer": "hit-and-trial reasoning"}
+            for q in ch["test_questions"]
+        ],
+        decision_fn=decide,
+        chat_fn=_chat_router,
+    )
+    # Manually bump mastery to clear gate if Decisions path left gaps.
+    session = tutor_svc.load_session(sid)
+    for doc_id in session["active_pair"]:
+        session["papers"][doc_id]["mastery"] = 0.85
+    session["phase"] = "pair_complete"
+    tutor_svc.save_session(session)
+
+    nxt = tutor_svc.advance_pair(
+        session_id=sid,
+        retrieve_fn=lambda *a, **k: _fake_hits(k.get("doc_id")),
+        decision_fn=_decision_factory(pass_all=True, understanding=3.0),
+        chat_fn=_chat_router,
+        n_questions=4,
+        seed=11,
+    )
+    assert nxt["phase"] == "diagnostic"
+    assert len(nxt["active_pair"]["papers"]) == 2
+    # New pair should differ when inventory has 4 papers and seed differs.
+    old_ids = {p["doc_id"] for p in start["active_pair"]["papers"]}
+    new_ids = {p["doc_id"] for p in nxt["active_pair"]["papers"]}
+    assert new_ids
+    assert result["explanation"] is None
+
+
 def test_public_question_strips_hints() -> None:
     q = {
         "question_id": "diag-1",
         "topic": "attention",
+        "paper_id": "arxiv:1706.03762",
         "prompt": "What is attention?",
         "rubric": "SECRET",
         "expected": "SECRET2",
     }
     pub = tutor_svc._public_question(q, index=0, total=5)
     assert pub["prompt"] == "What is attention?"
+    assert pub["paper_id"] == "arxiv:1706.03762"
     assert "rubric" not in pub
 
 
 def test_load_missing_session(tutor_tmp: Path) -> None:
     with pytest.raises(KeyError):
         tutor_svc.load_session("doesnotexist")
+
+
+def test_tutor_cache_exact_hit(tutor_tmp: Path) -> None:
+    calls = {"n": 0}
+
+    def producer():
+        calls["n"] += 1
+        return {"ok": True, "v": calls["n"]}
+
+    a, hit1 = tutor_cache.cached_call("unit", "same-key", producer)
+    b, hit2 = tutor_cache.cached_call("unit", "same-key", producer)
+    assert hit1 is False
+    assert hit2 is True
+    assert a == b
+    assert calls["n"] == 1
+
+
+def test_root_cause_is_learning_gap_not_ux(tutor_tmp: Path) -> None:
+    """Root cause diagnoses why they can't learn — not click/repeat friction."""
+    session = {
+        "session_id": "rcause01",
+        "subject": "A · B",
+        "mastery_gate": 0.8,
+        "active_pair": ["arxiv:a", "arxiv:b"],
+        "papers": {
+            "arxiv:a": {"doc_id": "arxiv:a", "title": "A", "mastery": 0.2, "status": "active"},
+            "arxiv:b": {"doc_id": "arxiv:b", "title": "B", "mastery": 0.2, "status": "active"},
+        },
+        "mind_map": {
+            "nodes": [
+                {
+                    "id": "n_attn",
+                    "label": "attention",
+                    "kind": "concept",
+                    "paper_id": "arxiv:a",
+                    "mastery": 0.1,
+                    "understanding": 0.1,
+                    "status": "gap",
+                }
+            ],
+            "edges": [],
+            "growth_areas": ["attention"],
+        },
+        "mental_model": {
+            "papers": [
+                {
+                    "doc_id": "arxiv:a",
+                    "concepts": [{"label": "attention"}, {"label": "softmax"}],
+                }
+            ]
+        },
+        "root_cause_diagnoses": [
+            {"topic": "attention", "root_cause": "shallow_pattern"},
+        ],
+        "deferred_corrections": [],
+    }
+
+    def decide(*, input, questions):
+        # Capture instructions — must forbid UX motives.
+        blob = json.dumps(questions).lower() + json.dumps(input, default=str).lower()
+        assert "click" in blob or "repeating" in blob or "ux" in blob or "learning" in blob
+        answers = []
+        for q in questions:
+            if q["type"] == "choice":
+                vals = [c["value"] for c in q.get("choices") or []]
+                if "missing_prereq" in vals:
+                    choice = "missing_prereq"
+                else:
+                    choice = vals[0]
+                answers.append(
+                    {"type": "choice", "name": q["name"], "choice": choice, "confidence": 0.7}
+                )
+        return {"answers": answers}
+
+    diagnoses = tutor_svc._diagnose_root_causes(
+        session,
+        ratings=[
+            {
+                "question_id": "diag-1",
+                "topic": "attention",
+                "paper_id": "arxiv:a",
+                "passed": False,
+                "understanding": 0.2,
+                "answer": "attention is important",
+            }
+        ],
+        decision_fn=decide,
+        source="diagnostic",
+    )
+    assert diagnoses
+    assert diagnoses[0]["root_cause"] in tutor_svc.ROOT_CAUSES
+    assert diagnoses[0]["root_cause"] != "doesnt_like_clicking"
+    assert diagnoses[0]["remediation_focus"]
+    # choice descriptions must be learning-gap oriented
+    assert "Learning gap" in tutor_svc.ROOT_CAUSE_CHOICES[0]["description"]

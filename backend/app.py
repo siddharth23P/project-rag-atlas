@@ -84,12 +84,23 @@ class ChatResponse(BaseModel):
     model: str
 
 
+class TutorStartRequest(BaseModel):
+    """Paper-pair start: inventory → pick 2 → mental model → diagnostic."""
+
+    k: int = Field(default=8, ge=1, le=50)
+    n_questions: int = Field(default=6, ge=2, le=10)
+    seed: int | None = None
+
+
 class TutorDiagnosticStartRequest(BaseModel):
-    subject: str = Field(..., min_length=1)
+    """Deprecated alias fields — subject/doc_id ignored; runs paper-pair start."""
+
+    subject: str | None = None
     doc_id: str | None = None
     topics: list[str] | None = None
     k: int = Field(default=8, ge=1, le=50)
-    n_questions: int = Field(default=5, ge=1, le=10)
+    n_questions: int = Field(default=6, ge=2, le=10)
+    seed: int | None = None
 
 
 class TutorAnswerRequest(BaseModel):
@@ -111,6 +122,24 @@ class TutorTestRequest(BaseModel):
 
 class TutorAdvanceRequest(BaseModel):
     session_id: str = Field(..., min_length=1)
+
+
+class TutorAdvancePairRequest(BaseModel):
+    session_id: str = Field(..., min_length=1)
+    n_questions: int = Field(default=6, ge=2, le=10)
+    seed: int | None = None
+
+
+class TutorExportRequest(BaseModel):
+    with_qdrant_snapshot: bool = False
+    session_ids: list[str] | None = None
+
+
+class TutorImportRequest(BaseModel):
+    """Import from a path already on the server, or paste a base64 zip (small)."""
+
+    path: str | None = None
+    merge: bool = False
 
 
 # --- helpers -----------------------------------------------------------------
@@ -268,8 +297,25 @@ def _tutor_http(exc: Exception) -> HTTPException:
     return HTTPException(status_code=502, detail=str(exc) or exc.__class__.__name__)
 
 
+@app.post("/tutor/start")
+def tutor_start(body: TutorStartRequest):
+    """Inventory research_chunks_v1 → pick 2 papers → mental model → diagnostic."""
+    settings = get_settings()
+    if not settings.openai_api_key:
+        raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    try:
+        return tutor_svc.start_tutor(
+            k=body.k,
+            n_questions=body.n_questions,
+            seed=body.seed,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
 @app.post("/tutor/diagnostic/start")
 def tutor_diagnostic_start(body: TutorDiagnosticStartRequest):
+    """Deprecated alias for ``POST /tutor/start`` (subject/doc_id ignored)."""
     settings = get_settings()
     if not settings.openai_api_key:
         raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
@@ -280,6 +326,7 @@ def tutor_diagnostic_start(body: TutorDiagnosticStartRequest):
             topics=body.topics,
             k=body.k,
             n_questions=body.n_questions,
+            seed=body.seed,
         )
     except Exception as exc:  # noqa: BLE001
         raise _tutor_http(exc) from exc
@@ -333,6 +380,22 @@ def tutor_advance(body: TutorAdvanceRequest):
         raise _tutor_http(exc) from exc
 
 
+@app.post("/tutor/advance-pair")
+def tutor_advance_pair(body: TutorAdvancePairRequest):
+    """After both papers clear the gate: pick 2 new papers + restart diagnostic."""
+    settings = get_settings()
+    if not settings.openai_api_key:
+        raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    try:
+        return tutor_svc.advance_pair(
+            session_id=body.session_id,
+            n_questions=body.n_questions,
+            seed=body.seed,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
 @app.get("/tutor/next-chapter")
 def tutor_next_chapter(session_id: str = Query(..., min_length=1)):
     try:
@@ -349,10 +412,69 @@ def tutor_mind_map(session_id: str = Query(..., min_length=1)):
         raise _tutor_http(exc) from exc
 
 
+@app.get("/tutor/papers")
+def tutor_papers(session_id: str | None = Query(default=None)):
+    try:
+        return tutor_svc.get_papers(session_id=session_id)
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
 @app.get("/tutor/session")
 def tutor_session(session_id: str = Query(..., min_length=1)):
     try:
         return tutor_svc.get_session(session_id=session_id)
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.get("/tutor/memory/stats")
+def tutor_memory_stats():
+    from backend import tutor_memory
+
+    try:
+        tutor_memory.ensure_schema()
+        return tutor_memory.stats()
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.post("/tutor/export")
+def tutor_export(body: TutorExportRequest | None = None):
+    """Write a portable zip under ``data/exports/`` and return its path + manifest."""
+    from datetime import datetime, timezone
+
+    from backend import tutor_bundle
+    from rag.config.paths import DATA_DIR
+
+    body = body or TutorExportRequest()
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = DATA_DIR / "exports" / f"atlas-tutor-bundle-{stamp}.zip"
+    try:
+        manifest = tutor_bundle.export_bundle(
+            out,
+            with_qdrant_snapshot=body.with_qdrant_snapshot,
+            session_ids=body.session_ids,
+        )
+        return {"ok": True, "path": str(out), **manifest}
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.post("/tutor/import")
+def tutor_import(body: TutorImportRequest):
+    """Import a zip/dir already present on this machine (path relative or absolute)."""
+    from backend import tutor_bundle
+
+    if not body.path:
+        raise HTTPException(
+            status_code=400,
+            detail="path is required (upload the zip to the server, then pass its path)",
+        )
+    try:
+        return tutor_bundle.import_bundle(body.path, replace_memory=not body.merge)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
         raise _tutor_http(exc) from exc
 
