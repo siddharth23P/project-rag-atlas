@@ -31,3 +31,7 @@ python -m scripts.run_ux_improve --force
 
 **Hard preference:** UX loop uses Decisions (`gpt-6-luna`) only — no Chat in this
 pipeline. Stable `UX_IMPROVE_PROTOCOL` prefix on every Decisions call.
+
+**Root cause ≠ click preference.** Attribute why the learner can’t learn / keeps
+repeating failures; skip shallow button/CTA cosmetics. Tutor coaching root-cause
+is owned by the tutor loop.

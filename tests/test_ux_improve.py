@@ -91,24 +91,33 @@ def test_improve_cycle_injected_decisions(ux_tmp: Path) -> None:
             name = q.get("name")
             qtype = q.get("type")
             if qtype == "predicate":
-                # Unhealthy → act → approve
-                p = 0.2 if name == "healthy" else 0.85
+                if name == "healthy":
+                    p = 0.2
+                elif name in {"is_shallow_fix", "is_click_preference", "shallow_rejected"}:
+                    p = 0.1
+                else:
+                    p = 0.85
                 answers.append({"type": "predicate", "name": name, "probability": p})
             elif qtype == "choice":
                 choices = q.get("choices") or []
                 values = [c.get("value") for c in choices]
-                if name == "ui_surface":
-                    value = "chapter" if "chapter" in values else values[0]
-                elif name == "backend_path":
-                    value = "/tutor/chapter" if "/tutor/chapter" in values else values[0]
-                elif name == "target":
-                    value = "ui"
-                elif name == "patch":
-                    value = "abandon_recovery" if "abandon_recovery" in values else values[0]
-                elif name == "risk":
-                    value = "low"
+                prefer = {
+                    "symptom": "high_retry",
+                    "ui_surface": "chapter",
+                    "backend_path": "/tutor/chapter",
+                    "root_cause": "unaddressed_concept_gap",
+                    "evidence_chain": "same_topic_miss_cluster",
+                    "target": "both",
+                    "patch": "focus_gap_topics",
+                    "risk": "low",
+                    "primary_file": "backend/tutor.py",
+                    "acceptance": "retry_down",
+                    "urgency": "high",
+                }.get(str(name))
+                if prefer and prefer in values:
+                    value = prefer
                 else:
-                    value = values[0]
+                    value = values[0] if values else "unknown"
                 answers.append(
                     {"type": "choice", "name": name, "choice": value, "confidence": 0.7}
                 )
@@ -123,12 +132,64 @@ def test_improve_cycle_injected_decisions(ux_tmp: Path) -> None:
         use_graph=False,
     )
     assert result["healthy"] is False
-    assert result["attribution"]["ui_surface"] == "chapter"
-    assert result["lever"]["patch"] == "abandon_recovery"
+    assert result["attribution"]["root_cause"] == "unaddressed_concept_gap"
+    assert result["attribution"]["ready"] is True
+    assert result["lever"]["patch"] == "focus_gap_topics"
     assert result["pr_gate"]["approved"] is True
     assert ux_pr_gate.assert_merge_allowed(
         json.loads(Path(result["pr_gate"]["decision_record_path"]).read_text())
     )
+
+
+def test_shallow_click_preference_skipped(ux_tmp: Path) -> None:
+    ux_metrics.seed_demo_events()
+
+    def decide(*, input: Any, questions: list[dict[str, Any]]) -> dict[str, Any]:
+        answers: list[dict[str, Any]] = []
+        for q in questions:
+            name = q.get("name")
+            qtype = q.get("type")
+            if qtype == "predicate":
+                if name == "healthy":
+                    p = 0.2
+                elif name in {"is_click_preference", "is_shallow_fix"}:
+                    p = 0.9
+                elif name in {
+                    "digs_past_symptom",
+                    "blocks_learning",
+                    "evidence_sufficient",
+                    "root_cause_justified",
+                }:
+                    p = 0.1
+                else:
+                    p = 0.4
+                answers.append({"type": "predicate", "name": name, "probability": p})
+            elif qtype == "choice":
+                choices = q.get("choices") or []
+                values = [c.get("value") for c in choices]
+                prefer = {
+                    "symptom": "chapter_abandon",
+                    "ui_surface": "chapter",
+                    "backend_path": "/tutor/chapter",
+                    "root_cause": "click_preference_not_root",
+                    "evidence_chain": "insufficient_evidence",
+                }.get(str(name))
+                value = prefer if prefer in values else (values[0] if values else "unknown")
+                answers.append(
+                    {"type": "choice", "name": name, "choice": value, "confidence": 0.6}
+                )
+            else:
+                answers.append({"type": "refusal", "name": name})
+        return {"model": "gpt-6-luna", "answers": answers}
+
+    result = ux_improve.run_improve_cycle(
+        decision_fn=decide,
+        force=True,
+        use_graph=False,
+    )
+    assert result["status"] == "shallow_attribution_skip"
+    assert "proposal" not in result or result.get("proposal") is None
+    assert result["attribution"]["ready"] is False
 
 
 def test_weekly_cli_receipt(ux_tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:

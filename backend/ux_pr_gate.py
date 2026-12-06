@@ -20,8 +20,11 @@ from rag.observability.langfuse_tracing import traced_span
 # circular import: improve → pr_gate → improve).
 _UX_GATE_PROTOCOL = (
     "ATLAS UX self-improvement gate. Separate from the learning tutor. "
-    "Approve only scoped UX/tutor UI-backend fixes. Never flip formal retrieve "
-    "defaults or re-embed locked docs. No silent merges — decision record required."
+    "Approve ONLY when a justified learning-blocker root cause is named with "
+    "evidence (why the learner cannot learn / keeps repeating failures). "
+    "Reject symptom-only, click-preference, or shallow button/CTA cosmetics. "
+    "Never flip formal retrieve defaults or re-embed locked docs. "
+    "No silent merges — decision record required."
 )
 
 DecisionFn = Callable[..., dict[str, Any]]
@@ -69,11 +72,16 @@ def build_pr_suggestion(
             "",
             "Parallel loop — not the learning tutor path. **No silent merges.**",
             "",
-            "### Attribution",
+            "### Attribution (learning-blocker root cause required)",
+            f"- Symptom: `{(attribution or {}).get('symptom') or proposal.get('symptom')}`",
+            f"- Root cause: `{(attribution or {}).get('root_cause') or proposal.get('root_cause')}`",
+            f"- Evidence chain: `{(attribution or {}).get('evidence_chain') or proposal.get('evidence_chain')}`",
             f"- UI surface: `{surface}`",
             f"- Backend path: `{(attribution or {}).get('backend_path') or proposal.get('backend_path')}`",
             f"- Lever: target=`{(lever or {}).get('target') or proposal.get('target')}`, "
             f"patch=`{(lever or {}).get('patch') or patch}`",
+            "",
+            "Root cause ≠ UI preference friction. Patches must fix blocked understanding / repeated failures.",
             "",
             "### Metrics snapshot (proxies)",
             "```json",
@@ -116,12 +124,13 @@ def decide_pr_approval(
     """POST /v1/decisions — approve or reject the suggested PR (gpt-6-luna only)."""
     body = (
         "Approve or reject this ATLAS UX improvement PR suggestion. "
-        "Reject if attribution is weak, the patch is out of scope (retrieve "
-        "defaults / re-embed), or risk outweighs benefit.\n\n"
+        "Reject if learning-blocker root cause is missing/unjustified, the fix is "
+        "symptom-only or click-preference cosmetics, out of scope (retrieve defaults "
+        "/ re-embed), or risk outweighs benefit.\n\n"
         f"SUGGESTION:\n{json.dumps({k: suggestion.get(k) for k in ('branch_name', 'title', 'files_hint')}, indent=2)}\n\n"
-        f"PROPOSAL:\n{json.dumps({k: proposal.get(k) for k in ('target', 'patch', 'ui_surface', 'backend_path', 'summary_md')}, indent=2)}\n\n"
+        f"PROPOSAL:\n{json.dumps({k: proposal.get(k) for k in ('target', 'patch', 'ui_surface', 'backend_path', 'symptom', 'root_cause', 'evidence_chain', 'not_shallow_button_fix', 'summary_md')}, indent=2)}\n\n"
         f"HEALTH:\n{json.dumps((health or {}).get('concerns') or {}, indent=2)}\n\n"
-        f"ATTRIBUTION:\n{json.dumps(attribution or {}, indent=2, default=str)}\n\n"
+        f"ATTRIBUTION:\n{json.dumps({k: (attribution or {}).get(k) for k in ('symptom', 'root_cause', 'evidence_chain', 'blocks_learning', 'ready', 'is_shallow_fix', 'is_click_preference')}, indent=2, default=str)}\n\n"
         f"LEVER:\n{json.dumps(lever or {}, indent=2, default=str)}\n"
     )
     decide = decision_fn or create_decision
@@ -131,8 +140,17 @@ def decide_pr_approval(
             "name": "approve",
             "type": "predicate",
             "statement": (
-                "Approve opening/merging this UX improvement PR after human/CI review. "
+                "Approve opening this UX improvement PR after human/CI review. "
                 "False means reject — do not merge."
+            ),
+        },
+        {
+            "id": "root_cause_named",
+            "name": "root_cause_named",
+            "type": "predicate",
+            "statement": (
+                "A justified learning-blocker root cause is named with evidence "
+                "(why the learner cannot learn / keeps failing) — not click preference."
             ),
         },
         {
@@ -140,7 +158,7 @@ def decide_pr_approval(
             "name": "scope_ok",
             "type": "predicate",
             "statement": (
-                "The change stays in UX/tutor UI-backend scope and does not flip "
+                "The change stays in product/pedagogy UX-tutor scope and does not flip "
                 "formal retrieve defaults or re-embed locked docs."
             ),
         },
@@ -150,8 +168,8 @@ def decide_pr_approval(
             "type": "choice",
             "question": "What is the residual risk if this ships?",
             "choices": [
-                {"value": "low", "description": "Small reversible UX tweak"},
-                {"value": "medium", "description": "Noticeable flow change; needs CI + spot check"},
+                {"value": "low", "description": "Reversible pedagogy/product tweak"},
+                {"value": "medium", "description": "Noticeable learning-path change; needs CI + spot check"},
                 {"value": "high", "description": "Risky; prefer reject or redesign"},
             ],
         },
@@ -181,9 +199,32 @@ def decide_pr_approval(
             scope_p = float(scope_ans.get("probability") or 0.0)
         except (TypeError, ValueError):
             scope_p = 0.0
+        root_ans = by_name.get("root_cause_named") or {}
+        try:
+            root_p = float(root_ans.get("probability") or 0.0)
+        except (TypeError, ValueError):
+            root_p = 0.0
+        # Code-side: refuse if attribution is not learning-blocker ready.
+        attr_ready = bool((attribution or {}).get("ready"))
+        if (attribution or {}).get("is_click_preference") or (attribution or {}).get(
+            "is_shallow_fix"
+        ):
+            attr_ready = False
+        if str((attribution or {}).get("root_cause") or "") in {
+            "",
+            "unknown_needs_more_data",
+            "click_preference_not_root",
+        }:
+            attr_ready = False
         risk_ans = by_name.get("risk") or {}
         risk = str(risk_ans.get("choice") or "medium")
-        approved = approve_p >= 0.5 and scope_p >= 0.5 and risk != "high"
+        approved = (
+            approve_p >= 0.5
+            and scope_p >= 0.5
+            and root_p >= 0.5
+            and attr_ready
+            and risk != "high"
+        )
         record = {
             "decision_id": str(uuid.uuid4()),
             "created_at": _utc_now(),
@@ -193,13 +234,15 @@ def decide_pr_approval(
             "approved": approved,
             "approve_probability": approve_p,
             "scope_ok_probability": scope_p,
+            "root_cause_named_probability": root_p,
+            "attribution_ready": attr_ready,
             "risk": risk,
             "raw_answers": by_name,
             "gate_required": GATE_REQUIRED,
             "merge_allowed": bool(approved),  # still needs human/CI — never silent
             "silent_merge_forbidden": True,
         }
-        span.update(output={"approved": approved, "risk": risk})
+        span.update(output={"approved": approved, "risk": risk, "attr_ready": attr_ready})
     return record
 
 
