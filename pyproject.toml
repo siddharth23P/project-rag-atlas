@@ -24,6 +24,8 @@ dependencies = [
   "httpx>=0.27",
   "pypdf>=5.0",
   "tiktoken>=0.7",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
 ]
 
 [project.optional-dependencies]
@@ -33,13 +35,17 @@ eval = [
 rerank = [
   "sentence-transformers>=3.0",
 ]
+api = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+]
 dev = [
   "pytest>=8.0",
   "ruff>=0.6",
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["rag"]
+packages = ["rag", "backend"]
 
 [tool.ruff]
 line-length = 100

@@ -62,26 +62,62 @@ Hybrid / CE extras need: `uv pip install -e '.[dev,rerank]'` (or `pip install -e
 
 ---
 
-## Start Qdrant on Mac (Colima + Compose)
+## Start stack on Mac (one script)
 
-Shared Mac corpus uses the **Docker volume** behind compose (not a fresh empty DB).
+Shared Mac corpus uses the **Docker volume** behind compose (not a fresh empty DB). Prefer the startup script — it starts Colima if needed, brings up Compose, and waits for health:
 
 ```bash
-# 1) Docker runtime
-colima start
-
-# 2) Qdrant only (skip full Langfuse stack if you just need retrieve)
 cd /path/to/project-rag-atlas
-docker compose up -d qdrant
-
-# 3) Health
-curl -s http://localhost:6333/collections/research_chunks_v1 | python3 -m json.tool
-# expect points_count ≈ 18225, status green, payload_schema includes special_tokens
+./scripts/start_stack.sh              # Colima + Qdrant + Langfuse
+./scripts/start_stack.sh --qdrant-only
+./scripts/start_stack.sh --with-api   # also uvicorn backend.app:app on :8000
+# or: ./start.sh --with-api
 ```
 
-Dashboard: http://localhost:6333/dashboard
+Manual equivalent:
 
-If Colima was stopped (sleep / update), run `colima start` then `docker compose up -d qdrant` again — the volume usually keeps the collection.
+```bash
+colima start
+docker compose up -d                  # or: docker compose up -d qdrant
+curl -s http://localhost:6333/collections/research_chunks_v1 | python3 -m json.tool
+# expect points_count ≈ 18225, status green, payload_schema includes special_tokens
+curl -sf http://localhost:3000/api/public/health
+```
+
+Dashboards: Qdrant http://localhost:6333/dashboard · Langfuse http://localhost:3000 (`dev@example.com` / `changeme-local-only`).
+
+If Colima was stopped (sleep / update), re-run `./scripts/start_stack.sh` — the volume usually keeps the collection.
+
+### Backend API (retrieve + LangGraph chat)
+
+Two modules under `backend/`:
+
+| File | Role |
+|------|------|
+| `backend/app.py` | FastAPI entry (`uvicorn backend.app:app`) — schemas, health, `/retrieve`, `/chat` |
+| `backend/graph.py` | LangGraph retrieve → generate (`gpt-4.1-mini`) with Langfuse `traced_span` |
+
+Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| `GET` | `/health` | Qdrant + Langfuse reachability + collection point count |
+| `POST` | `/retrieve` | Hybrid/dense retrieve via `rag.retrieve` against `research_chunks_v1` |
+| `POST` | `/chat` | LangGraph: retrieve → generate |
+
+```bash
+# after stack is up
+uvicorn backend.app:app --host 127.0.0.1 --port 8000
+# or: ./scripts/start_stack.sh --with-api
+
+curl -s http://127.0.0.1:8000/health | python3 -m json.tool
+curl -s http://127.0.0.1:8000/retrieve -H 'Content-Type: application/json' \
+  -d '{"query":"What is multi-head attention?","k":5,"doc_id":"arxiv:1706.03762"}'
+curl -s http://127.0.0.1:8000/chat -H 'Content-Type: application/json' \
+  -d '{"query":"What is multi-head attention?","k":5,"doc_id":"arxiv:1706.03762"}'
+```
+
+Secrets stay in `.env` (`OPENAI_API_KEY`, Langfuse keys, `QDRANT_URL`) — never commit them.
 
 ---
 
@@ -224,9 +260,10 @@ Do **not** point parallel agents at disposable empty compose instances — that 
 
 ## Quick checklist
 
-1. `colima start` → `docker compose up -d qdrant`  
+1. `./scripts/start_stack.sh` (or `colima start` → `docker compose up -d`)  
 2. Confirm ~18225 points + `special_tokens` in payload schema  
 3. `.env` has `OPENAI_API_KEY` + `QDRANT_URL` (no secrets in git)  
-4. Query via `scripts.retrieve` or `retrieve()`  
-5. New docs: `--from-lock --batch`; skip if already indexed  
-6. Experimental hybrid+BGE K=50 via env only until default flip approved  
+4. Query via `scripts.retrieve`, `retrieve()`, or `POST /retrieve`  
+5. Optional chat graph: `./scripts/start_stack.sh --with-api` → `POST /chat`  
+6. New docs: `--from-lock --batch`; skip if already indexed  
+7. Experimental hybrid+BGE K=50 via env only until default flip approved  
