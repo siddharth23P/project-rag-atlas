@@ -484,5 +484,9 @@ data/runs/**
 .DS_Store
 Thumbs.db
 
+# Adaptive tutor local session store
+data/tutor_sessions/
+data/tutor_sessions/**
+
 # Local Drive/Qdrant export packages (large snapshots; do not commit)
 exports/

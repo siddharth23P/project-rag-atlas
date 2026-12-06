@@ -1,4 +1,4 @@
-"""FastAPI entry: health, retrieve, LangGraph chat.
+"""FastAPI entry: health, retrieve, LangGraph chat, adaptive tutor.
 
 Run: ``uvicorn backend.app:app --host 127.0.0.1 --port 8000``
 """
@@ -9,9 +9,10 @@ from typing import Any, Literal
 from urllib.error import URLError
 from urllib.request import urlopen
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from backend import tutor as tutor_svc
 from backend.graph import run_rag
 from rag.config import get_settings
 from rag.observability.langfuse_tracing import traced_span
@@ -77,6 +78,30 @@ class ChatResponse(BaseModel):
     hits: list[RetrieveHit]
     mode: str
     model: str
+
+
+class TutorDiagnosticStartRequest(BaseModel):
+    subject: str = Field(..., min_length=1)
+    doc_id: str | None = None
+    topics: list[str] | None = None
+    k: int = Field(default=8, ge=1, le=50)
+    n_questions: int = Field(default=5, ge=1, le=10)
+
+
+class TutorAnswerRequest(BaseModel):
+    session_id: str = Field(..., min_length=1)
+    answer: str = Field(default="")
+
+
+class TutorTestAnswerItem(BaseModel):
+    question_id: str | None = None
+    answer: str = ""
+
+
+class TutorTestRequest(BaseModel):
+    session_id: str = Field(..., min_length=1)
+    answers: list[TutorTestAnswerItem] = Field(..., min_length=1)
+    explain: bool = True
 
 
 # --- helpers -----------------------------------------------------------------
@@ -148,8 +173,8 @@ def check_health() -> HealthResponse:
 
 app = FastAPI(
     title="project-rag-atlas API",
-    description="Retrieval + LangGraph RAG over research_chunks_v1",
-    version="0.1.0",
+    description="Retrieval + LangGraph RAG + adaptive tutor over research_chunks_v1",
+    version="0.2.0",
 )
 
 
@@ -219,3 +244,97 @@ def chat_endpoint(body: ChatRequest) -> ChatResponse:
         mode=str(state.get("retrieve_mode") or mode),
         model=str(state.get("model") or settings.openai_chat_model),
     )
+
+
+# --- adaptive tutor ----------------------------------------------------------
+
+
+def _tutor_http(exc: Exception) -> HTTPException:
+    if isinstance(exc, KeyError):
+        return HTTPException(status_code=404, detail=str(exc))
+    if isinstance(exc, ValueError):
+        return HTTPException(status_code=400, detail=str(exc))
+    if isinstance(exc, RuntimeError) and "OPENAI_API_KEY" in str(exc):
+        return HTTPException(status_code=503, detail=str(exc))
+    return HTTPException(status_code=502, detail=str(exc) or exc.__class__.__name__)
+
+
+@app.post("/tutor/diagnostic/start")
+def tutor_diagnostic_start(body: TutorDiagnosticStartRequest):
+    settings = get_settings()
+    if not settings.openai_api_key:
+        raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    try:
+        return tutor_svc.start_diagnostic(
+            subject=body.subject,
+            doc_id=body.doc_id,
+            topics=body.topics,
+            k=body.k,
+            n_questions=body.n_questions,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.post("/tutor/diagnostic/answer")
+def tutor_diagnostic_answer(body: TutorAnswerRequest):
+    settings = get_settings()
+    if not settings.openai_api_key:
+        raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    try:
+        return tutor_svc.answer_diagnostic(
+            session_id=body.session_id,
+            answer=body.answer,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.get("/tutor/chapter")
+def tutor_chapter(session_id: str = Query(..., min_length=1)):
+    settings = get_settings()
+    if not settings.openai_api_key:
+        raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    try:
+        return tutor_svc.get_chapter(session_id=session_id)
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.post("/tutor/test")
+def tutor_test(body: TutorTestRequest):
+    settings = get_settings()
+    if not settings.openai_api_key:
+        raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    try:
+        return tutor_svc.submit_test(
+            session_id=body.session_id,
+            answers=[a.model_dump() for a in body.answers],
+            explain=body.explain,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.get("/tutor/next-chapter")
+def tutor_next_chapter(session_id: str = Query(..., min_length=1)):
+    try:
+        return tutor_svc.get_next_chapter(session_id=session_id)
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.get("/tutor/mind-map")
+def tutor_mind_map(session_id: str = Query(..., min_length=1)):
+    try:
+        return tutor_svc.get_mind_map(session_id=session_id)
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.get("/tutor/session")
+def tutor_session(session_id: str = Query(..., min_length=1)):
+    try:
+        return tutor_svc.get_session(session_id=session_id)
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc

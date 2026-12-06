@@ -46,7 +46,7 @@ curl -sf http://localhost:3000/api/public/health
 
 - Qdrant UI: http://localhost:6333/dashboard  
 - Langfuse UI: http://localhost:3000 (sign in with `dev@example.com` / `changeme-local-only` from `.env.example`)  
-- API (optional): `GET /health`, `POST /retrieve`, `POST /chat` — see [`docs/rag-db-usage-and-hosting.md`](docs/rag-db-usage-and-hosting.md)
+- API (optional): `GET /health`, `POST /retrieve`, `POST /chat`, tutor routes under `/tutor/*` — see [`docs/rag-db-usage-and-hosting.md`](docs/rag-db-usage-and-hosting.md)
 
 ### 3. Python + smoke
 

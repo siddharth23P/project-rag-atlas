@@ -88,14 +88,15 @@ Dashboards: Qdrant http://localhost:6333/dashboard · Langfuse http://localhost:
 
 If Colima was stopped (sleep / update), re-run `./scripts/start_stack.sh` — the volume usually keeps the collection.
 
-### Backend API (retrieve + LangGraph chat)
+### Backend API (retrieve + LangGraph chat + adaptive tutor)
 
-Two modules under `backend/`:
+Modules under `backend/`:
 
 | File | Role |
 |------|------|
-| `backend/app.py` | FastAPI entry (`uvicorn backend.app:app`) — schemas, health, `/retrieve`, `/chat` |
+| `backend/app.py` | FastAPI entry (`uvicorn backend.app:app`) — schemas, health, `/retrieve`, `/chat`, `/tutor/*` |
 | `backend/graph.py` | LangGraph retrieve → generate (`gpt-4.1-mini`) with Langfuse `traced_span` |
+| `backend/tutor.py` | Adaptive tutor: diagnostic → mind map → 5-topic chapter → test → next plan |
 
 Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 
@@ -104,6 +105,15 @@ Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 | `GET` | `/health` | Qdrant + Langfuse reachability + collection point count |
 | `POST` | `/retrieve` | Hybrid/dense retrieve via `rag.retrieve` against `research_chunks_v1` |
 | `POST` | `/chat` | LangGraph: retrieve → generate |
+| `POST` | `/tutor/diagnostic/start` | Start diagnostic (RAG + Chat questions; no hints) |
+| `POST` | `/tutor/diagnostic/answer` | Score answer via Decisions (`gpt-6-luna`); advance / mind map |
+| `GET` | `/tutor/chapter` | Generate/get chapter with **exactly 5** topics |
+| `POST` | `/tutor/test` | Grade chapter test (Decisions); optional post-test explanation (Chat) |
+| `GET` | `/tutor/next-chapter` | Next-chapter plan from Decisions |
+| `GET` | `/tutor/mind-map` | Persisted knowledge mind map |
+| `GET` | `/tutor/session` | Session status snapshot |
+
+Tutor sessions persist under `data/tutor_sessions/` (gitignored). Model split: Decisions = `gpt-6-luna` only; Chat = `gpt-4.1-mini`; retrieve uses `text-embedding-3-small`.
 
 ```bash
 # after stack is up
