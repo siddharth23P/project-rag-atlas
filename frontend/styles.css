@@ -449,6 +449,27 @@ html, body {
   font-size: 0.85rem;
 }
 .results-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.rating-form {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.field select {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.55rem 0.7rem;
+  background: rgba(5, 5, 8, 0.72);
+  color: var(--ink);
+  border: 1px solid rgba(200, 255, 0, 0.35);
+  border-radius: 2px;
+  min-width: 10rem;
+}
+.field select:focus {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
 
 .mind-nodes { margin: 1rem 0 1.5rem; }
 #mindCanvas {

@@ -46,7 +46,7 @@ curl -sf http://localhost:3000/api/public/health
 
 - Qdrant UI: http://localhost:6333/dashboard  
 - Langfuse UI: http://localhost:3000 (sign in with `dev@example.com` / `changeme-local-only` from `.env.example`)  
-- API (optional): `GET /health`, `POST /retrieve`, `POST /chat`, tutor routes under `/tutor/*`, UI at `/ui/` — see [`docs/rag-db-usage-and-hosting.md`](docs/rag-db-usage-and-hosting.md). MCP demo lab: `python -m backend.mcp_tutor_server`.
+- API (optional): `GET /health`, `POST /retrieve`, `POST /chat`, tutor routes under `/tutor/*`, UX improve under `/ux/*`, UI at `/ui/` — see [`docs/rag-db-usage-and-hosting.md`](docs/rag-db-usage-and-hosting.md) and [`docs/ux-self-improvement.md`](docs/ux-self-improvement.md). MCP demo lab: `python -m backend.mcp_tutor_server`. UX loop: `python -m scripts.run_ux_improve --dry-run --seed --force`.
 
 ### 3. Python + smoke
 
