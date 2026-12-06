@@ -274,6 +274,28 @@ def export_bundle(
     return manifest
 
 
+def _safe_zip_extract(zf: zipfile.ZipFile, dest: Path) -> None:
+    """Extract zip members only if they stay under ``dest`` (block zip-slip)."""
+    dest = dest.resolve()
+    dest.mkdir(parents=True, exist_ok=True)
+    for info in zf.infolist():
+        name = info.filename
+        if not name or name.startswith("/") or name.startswith("\\"):
+            raise ValueError(f"refusing absolute zip member: {name!r}")
+        # Normalize Windows separators before join.
+        target = (dest / name.replace("\\", "/")).resolve()
+        try:
+            target.relative_to(dest)
+        except ValueError as exc:
+            raise ValueError(f"zip slip blocked: {name!r}") from exc
+        if info.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with zf.open(info, "r") as src, target.open("wb") as out:
+            out.write(src.read())
+
+
 def _extract_to(path: Path, dest: Path) -> Path:
     if path.is_dir():
         # Prefer nested atlas-tutor-bundle if present.
@@ -281,7 +303,7 @@ def _extract_to(path: Path, dest: Path) -> Path:
         return nested if nested.is_dir() else path
     dest.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path, "r") as zf:
-        zf.extractall(dest)
+        _safe_zip_extract(zf, dest)
     nested = dest / "atlas-tutor-bundle"
     if nested.is_dir():
         return nested

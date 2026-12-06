@@ -519,3 +519,60 @@ def test_root_cause_is_learning_gap_not_ux(tutor_tmp: Path) -> None:
     assert diagnoses[0]["remediation_focus"]
     # choice descriptions must be learning-gap oriented
     assert "Learning gap" in tutor_svc.ROOT_CAUSE_CHOICES[0]["description"]
+
+
+def test_root_cause_updates_graph_edges() -> None:
+    """missing_prereq strengthens prereq edges; paper_gap re-seeds nodes."""
+    from backend import mind_graph as mg
+
+    graph = mg.empty_graph("pair")
+    graph = mg.upsert_node(
+        graph, label="attention", understanding=0.2, source="t", paper_id="arxiv:a"
+    )
+    graph = mg.apply_root_cause_diagnoses(
+        graph,
+        [
+            {
+                "topic": "attention",
+                "paper_id": "arxiv:a",
+                "root_cause": "missing_prereq",
+                "remediation_focus": "softmax",
+            }
+        ],
+    )
+    assert graph["needs_remediation"] is True
+    prereq_edges = [
+        e
+        for e in graph["edges"]
+        if e.get("rel") == "prereq"
+        and e.get("source") == mg.node_id_for("softmax", paper_id="arxiv:a")
+        and e.get("target") == mg.node_id_for("attention", paper_id="arxiv:a")
+    ]
+    assert prereq_edges
+    assert any(n.get("label") == "softmax" for n in graph["nodes"])
+
+    mental = {
+        "papers": [
+            {
+                "doc_id": "arxiv:b",
+                "title": "Paper B",
+                "concepts": [{"label": "retrieval"}, {"label": "index"}],
+                "edges": [{"source": "retrieval", "target": "index", "rel": "prereq"}],
+            }
+        ]
+    }
+    graph = mg.apply_root_cause_diagnoses(
+        graph,
+        [
+            {
+                "topic": "retrieval",
+                "paper_id": "arxiv:b",
+                "root_cause": "paper_gap",
+                "remediation_focus": "retrieval",
+            }
+        ],
+        mental_model=mental,
+    )
+    labels = {n.get("label") for n in graph["nodes"] if n.get("paper_id") == "arxiv:b"}
+    assert "retrieval" in labels and "index" in labels
+    assert any(n.get("source") == "paper_gap_reseed" for n in graph["nodes"])

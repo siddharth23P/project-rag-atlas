@@ -463,18 +463,33 @@ def tutor_export(body: TutorExportRequest | None = None):
 
 @app.post("/tutor/import")
 def tutor_import(body: TutorImportRequest):
-    """Import a zip/dir already present on this machine (path relative or absolute)."""
+    """Import a zip/dir under ``DATA_DIR`` (relative to data/ or absolute under it)."""
     from backend import tutor_bundle
+    from rag.config.paths import DATA_DIR
 
     if not body.path:
         raise HTTPException(
             status_code=400,
-            detail="path is required (upload the zip to the server, then pass its path)",
+            detail="path is required (place the zip under data/, then pass its path)",
+        )
+    raw = Path(body.path)
+    base = DATA_DIR.resolve()
+    candidate = raw if raw.is_absolute() else (base / raw)
+    try:
+        resolved = candidate.resolve()
+    except OSError as exc:
+        raise HTTPException(status_code=400, detail=f"invalid path: {exc}") from exc
+    if base != resolved and base not in resolved.parents:
+        raise HTTPException(
+            status_code=400,
+            detail="import path must resolve under the app data directory",
         )
     try:
-        return tutor_bundle.import_bundle(body.path, replace_memory=not body.merge)
+        return tutor_bundle.import_bundle(resolved, replace_memory=not body.merge)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
         raise _tutor_http(exc) from exc
 

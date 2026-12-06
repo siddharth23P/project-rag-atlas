@@ -276,6 +276,195 @@ def seed_chain_edges(
     return graph
 
 
+def apply_root_cause_diagnoses(
+    graph: dict[str, Any] | None,
+    diagnoses: list[dict[str, Any]] | None,
+    *,
+    mental_model: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Mutate the knowledge graph to fix named learning gaps (not UX friction).
+
+    | Cause | Graph fix |
+    |-------|-----------|
+    | missing_prereq | Upsert focus node; strengthen ``prereq`` edge focus→topic |
+    | wrong_mental_model | Mark topic as gap/rebuild; drop stale related edges; contrast link |
+    | shallow_pattern | Keep topic in ``learning``/gap; flag needs_remediation |
+    | paper_gap | Re-seed that paper's concept nodes from mental model |
+    """
+    graph = ensure_graph(graph)
+    if not diagnoses:
+        return graph
+
+    paper_gaps: list[str] = []
+    for d in diagnoses:
+        if not isinstance(d, dict):
+            continue
+        cause = str(d.get("root_cause") or "")
+        topic = str(d.get("topic") or "").strip()
+        focus = str(d.get("remediation_focus") or "").strip()
+        paper_id = d.get("paper_id")
+        paper_id = str(paper_id).strip() if paper_id else None
+
+        if cause == "missing_prereq":
+            prereq = focus or topic
+            if prereq:
+                graph = upsert_node(
+                    graph,
+                    label=prereq,
+                    understanding=0.15,
+                    source="root_cause_missing_prereq",
+                    paper_id=paper_id,
+                )
+            if prereq and topic and prereq.lower() != topic.lower():
+                graph = upsert_edge(
+                    graph,
+                    source_label=prereq,
+                    target_label=topic,
+                    rel="prereq",
+                    weight=0.92,
+                    paper_id=paper_id,
+                )
+            if topic:
+                # Topic stays weak until prereq is taught.
+                graph = upsert_node(
+                    graph,
+                    label=topic,
+                    understanding=0.2,
+                    source="root_cause_missing_prereq",
+                    paper_id=paper_id,
+                )
+            graph["needs_remediation"] = True
+
+        elif cause == "wrong_mental_model":
+            if topic:
+                graph = upsert_node(
+                    graph,
+                    label=topic,
+                    understanding=0.1,
+                    source="root_cause_wrong_mental_model",
+                    paper_id=paper_id,
+                )
+                tid = node_id_for(topic, paper_id=paper_id)
+                # Drop stale related edges touching this topic so structure can rebuild.
+                graph["edges"] = [
+                    e
+                    for e in (graph.get("edges") or [])
+                    if not (
+                        e.get("rel") == "related"
+                        and (e.get("source") == tid or e.get("target") == tid)
+                    )
+                ]
+            if focus and topic and focus.lower() != topic.lower():
+                # Contrast link: correct focus related to the broken topic.
+                graph = upsert_edge(
+                    graph,
+                    source_label=focus,
+                    target_label=topic,
+                    rel="related",
+                    weight=0.7,
+                    paper_id=paper_id,
+                )
+                graph = upsert_node(
+                    graph,
+                    label=focus,
+                    understanding=0.25,
+                    source="root_cause_wrong_mental_model",
+                    paper_id=paper_id,
+                )
+            graph["needs_remediation"] = True
+
+        elif cause == "shallow_pattern":
+            if topic:
+                graph = upsert_node(
+                    graph,
+                    label=topic,
+                    understanding=0.25,
+                    source="root_cause_shallow_pattern",
+                    paper_id=paper_id,
+                )
+            graph["needs_remediation"] = True
+
+        elif cause == "paper_gap" and paper_id:
+            paper_gaps.append(paper_id)
+            graph["needs_remediation"] = True
+
+    for pid in dict.fromkeys(paper_gaps):
+        graph = reseed_paper_nodes(graph, paper_id=pid, mental_model=mental_model)
+
+    growth = list(graph.get("growth_areas") or [])
+    for d in diagnoses:
+        focus = str((d or {}).get("remediation_focus") or "").strip()
+        if focus and focus not in growth:
+            growth.insert(0, focus)
+    graph["growth_areas"] = growth[:8]
+    return recompute_paper_mastery(graph)
+
+
+def reseed_paper_nodes(
+    graph: dict[str, Any] | None,
+    *,
+    paper_id: str,
+    mental_model: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Re-seed concept nodes for a paper whose content never landed (paper_gap)."""
+    graph = ensure_graph(graph)
+    paper_id = str(paper_id).strip()
+    pm = None
+    for cand in (mental_model or {}).get("papers") or []:
+        if str(cand.get("doc_id") or "") == paper_id:
+            pm = cand
+            break
+    title = str((pm or {}).get("title") or paper_id)
+    graph = upsert_node(
+        graph,
+        label=title,
+        understanding=0.0,
+        source="paper_gap_reseed",
+        kind="paper",
+        paper_id=paper_id,
+    )
+    labels: list[str] = []
+    for c in (pm or {}).get("concepts") or []:
+        label = str(c.get("label") or "").strip()
+        if not label:
+            continue
+        graph = upsert_node(
+            graph,
+            label=label,
+            understanding=0.0,
+            source="paper_gap_reseed",
+            kind=str(c.get("kind") or "concept"),
+            paper_id=paper_id,
+        )
+        labels.append(label)
+        graph = upsert_edge(
+            graph,
+            source_label=title,
+            target_label=label,
+            rel="related",
+            weight=0.45,
+            paper_id=paper_id,
+        )
+    if len(labels) >= 2:
+        graph = seed_chain_edges(graph, labels, paper_id=paper_id)
+    for e in (pm or {}).get("edges") or []:
+        if not isinstance(e, dict):
+            continue
+        src = str(e.get("source") or "").strip()
+        tgt = str(e.get("target") or "").strip()
+        rel = str(e.get("rel") or "related")
+        if src and tgt:
+            graph = upsert_edge(
+                graph,
+                source_label=src,
+                target_label=tgt,
+                rel=rel if rel in EDGE_RELS else "related",
+                weight=0.55,
+                paper_id=paper_id,
+            )
+    return recompute_paper_mastery(graph)
+
+
 def decisions_update_graph(
     graph: dict[str, Any],
     *,

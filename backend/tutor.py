@@ -1755,6 +1755,13 @@ def _build_mind_map_and_topics(
             decision_fn=decision_fn,
             source="diagnostic",
         )
+        # Plan hard rule: fix the named learning gap in the graph (prereq /
+        # wrong model / paper_gap re-seed), not only chapter topic strings.
+        graph = mind_graph_svc.apply_root_cause_diagnoses(
+            graph,
+            diagnoses,
+            mental_model=session.get("mental_model"),
+        )
         session["mind_map"] = graph
 
         candidates = list(remediation) + list(topics_seen)
@@ -2133,13 +2140,19 @@ def submit_test(
     _attach_root_causes_to_deferred(session, diagnoses)
 
     # Single Decisions graph update (no separate score+branch duplicate).
-    session["mind_map"] = mind_graph_svc.decisions_update_graph(
+    graph = mind_graph_svc.decisions_update_graph(
         session.get("mind_map"),
         subject=session.get("subject") or "active pair",
         ratings=ratings,
         decision_fn=decide,
         source="chapter_test",
     )
+    graph = mind_graph_svc.apply_root_cause_diagnoses(
+        graph,
+        diagnoses,
+        mental_model=session.get("mental_model"),
+    )
+    session["mind_map"] = graph
     _sync_paper_mastery_from_graph(session)
 
     session["test"]["ratings"] = ratings
@@ -2336,6 +2349,7 @@ def _plan_next_chapter(
             "focus": focus,
             "topics": next_topics[:CHAPTER_TOPIC_COUNT],
             "repeat_weak_topics": repeat_weak,
+            "root_causes": list((session.get("test") or {}).get("root_causes") or []),
             "planned_at": _utc_now(),
         }
         session["phase"] = "complete"
@@ -2369,9 +2383,12 @@ def advance_chapter(
         "index": new_index,
         "topics": list(plan["topics"])[:CHAPTER_TOPIC_COUNT],
         "topic_papers": topic_papers,
+        # Carry learning-gap diagnoses that drove this plan into the next chapter.
+        "root_causes": list(plan.get("root_causes") or (session.get("test") or {}).get("root_causes") or []),
         "title": None,
         "sections": None,
         "generated": False,
+        "demos": [],
     }
     session["test"] = None
     session["next_chapter"] = None

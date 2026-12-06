@@ -170,3 +170,31 @@ def test_save_session_writes_sqlite(mem_tmp: Path) -> None:
         }
     )
     assert tutor_memory.load_session("cafe01") is not None
+
+
+def test_zip_slip_rejected(mem_tmp: Path) -> None:
+    import zipfile
+
+    evil = mem_tmp / "evil.zip"
+    with zipfile.ZipFile(evil, "w") as zf:
+        zf.writestr("../outside.txt", "nope")
+        zf.writestr("MANIFEST.json", "{}")
+    with pytest.raises(ValueError, match="zip slip|absolute"):
+        tutor_bundle._extract_to(evil, mem_tmp / "extracted")
+
+
+def test_import_path_must_stay_under_data_dir(mem_tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from backend import app as app_mod
+    from rag.config.paths import DATA_DIR
+
+    monkeypatch.setattr(app_mod, "DATA_DIR", mem_tmp, raising=False)
+    # Endpoint uses rag.config.paths.DATA_DIR — patch that.
+    import rag.config.paths as paths_mod
+
+    monkeypatch.setattr(paths_mod, "DATA_DIR", mem_tmp)
+    body = app_mod.TutorImportRequest(path="/etc/passwd")
+    with pytest.raises(Exception) as exc:
+        app_mod.tutor_import(body)
+    # FastAPI HTTPException or our 400
+    detail = getattr(exc.value, "detail", str(exc.value))
+    assert "data directory" in str(detail).lower() or "under" in str(detail).lower()
