@@ -189,19 +189,26 @@ def lookup(
     *,
     threshold: float = DEFAULT_SIM_THRESHOLD,
     embed_fn: EmbedFn | None = None,
+    exact_only: bool = False,
 ) -> Any | None:
-    """Return cached value if a near-duplicate key exists, else None."""
+    """Return cached value if a near-duplicate key exists, else None.
+
+    ``exact_only=True`` disables cosine matching (required for Decisions scores —
+    near-duplicate evidence must not reuse another answer's verdict).
+    """
     if not (key_text or "").strip():
         return None
     rows = _load_ns(namespace)
     if not rows:
         return None
-    embed = embed_fn or _default_embed
     # Exact hash short-circuit before embedding.
     digest = hashlib.sha256(key_text.encode("utf-8")).hexdigest()
     for row in reversed(rows):
         if row.get("sha256") == digest:
             return row.get("value")
+    if exact_only:
+        return None
+    embed = embed_fn or _default_embed
     try:
         vec = embed(key_text)
     except Exception:  # noqa: BLE001 — cache miss on embed failure
@@ -227,19 +234,23 @@ def store(
     value: Any,
     *,
     embed_fn: EmbedFn | None = None,
+    exact_only: bool = False,
 ) -> None:
-    embed = embed_fn or _default_embed
     digest = hashlib.sha256(key_text.encode("utf-8")).hexdigest()
-    try:
-        vec = embed(key_text)
-    except Exception:  # noqa: BLE001
-        vec = []
+    vec: list[float] = []
+    if not exact_only:
+        embed = embed_fn or _default_embed
+        try:
+            vec = embed(key_text)
+        except Exception:  # noqa: BLE001
+            vec = []
     row = {
         "sha256": digest,
         "key_preview": key_text[:240],
         "embedding": vec,
         "value": value,
         "stored_at": time.time(),
+        "exact_only": bool(exact_only),
     }
     _append_ns(namespace, row)
     try:
@@ -265,13 +276,20 @@ def cached_call(
     threshold: float = DEFAULT_SIM_THRESHOLD,
     embed_fn: EmbedFn | None = None,
     enabled: bool = True,
+    exact_only: bool = False,
 ) -> tuple[Any, bool]:
     """Return ``(value, cache_hit)``. Producer runs only on miss."""
     if enabled:
-        hit = lookup(namespace, key_text, threshold=threshold, embed_fn=embed_fn)
+        hit = lookup(
+            namespace,
+            key_text,
+            threshold=threshold,
+            embed_fn=embed_fn,
+            exact_only=exact_only,
+        )
         if hit is not None:
             return hit, True
     value = producer()
     if enabled:
-        store(namespace, key_text, value, embed_fn=embed_fn)
+        store(namespace, key_text, value, embed_fn=embed_fn, exact_only=exact_only)
     return value, False

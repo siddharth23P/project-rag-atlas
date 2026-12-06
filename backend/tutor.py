@@ -22,6 +22,7 @@ Sessions: ``data/tutor_sessions/``.
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import uuid
@@ -162,7 +163,11 @@ def session_path(session_id: str) -> Path:
 def save_session(session: dict[str, Any]) -> None:
     session["updated_at"] = _utc_now()
     path = session_path(str(session["session_id"]))
-    path.write_text(json.dumps(session, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = json.dumps(session, indent=2, ensure_ascii=False) + "\n"
+    # Atomic replace so concurrent readers never see a partial JSON write.
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(payload, encoding="utf-8")
+    os.replace(tmp, path)
     # Durable typed memory (SQLite) — survives restarts / export-import.
     try:
         from backend import tutor_memory
@@ -239,11 +244,13 @@ def create_decision(
             resp.raise_for_status()
             return resp.json()
 
+    # Exact-key only: semantic near-hits must never reuse another answer's score.
     value, _hit = tutor_cache.cached_call(
         "decisions",
         cache_key,
         _call,
         enabled=use_cache,
+        exact_only=True,
     )
     return value
 
@@ -995,6 +1002,21 @@ def _begin_next_pair(
     retrieve_fn: RetrieveFn,
     n_questions: int = DEFAULT_DIAGNOSTIC_N,
 ) -> dict[str, Any]:
+    # Archive unrevealed N+2 items from the prior pair so they cannot fire on the
+    # new pair's early chapters (absolute reveal_at_chapter would mis-align).
+    prior_deferred = list(session.get("deferred_corrections") or [])
+    if prior_deferred:
+        archive = list(session.get("deferred_archive") or [])
+        for item in prior_deferred:
+            if item.get("revealed"):
+                continue
+            archived = dict(item)
+            archived["archived_at_pair_rotate"] = True
+            archived["archived_at"] = _utc_now()
+            archive.append(archived)
+        session["deferred_archive"] = archive[-80:]
+    session["deferred_corrections"] = []
+
     pair = pick_paper_pair(session, rng=rng)
     mental = _build_mental_model(
         session, papers=pair, retrieve_fn=retrieve_fn, decision_fn=decision_fn
@@ -1214,8 +1236,11 @@ def _build_mental_model(
             )
             decision = decision_fn(input=evidence, questions=questions)
             by_name = _answers_by_name(decision)
-            concepts: list[dict[str, Any]] = []
-            labels_ordered: list[str] = []
+            # Keep slot indices stable so edge_i always maps slot i → i+1
+            # (even when duplicates are skipped and later back-filled).
+            slot_labels: list[str | None] = [None] * 5
+            slot_kinds: list[str] = ["concept"] * 5
+            seen_labels: set[str] = set()
             for i in range(5):
                 ans = by_name.get(f"concept_{i}") or {}
                 label = (
@@ -1223,8 +1248,7 @@ def _build_mental_model(
                     if ans.get("type") == "choice" and ans.get("choice") is not None
                     else candidates[min(i, len(candidates) - 1)]
                 )
-                if label.lower() in {x.lower() for x in labels_ordered}:
-                    # Skip duplicates — fill later if needed.
+                if label.lower() in seen_labels:
                     continue
                 kind_ans = by_name.get(f"kind_{i}") or {}
                 kind = (
@@ -1234,25 +1258,37 @@ def _build_mental_model(
                 )
                 if kind not in {"concept", "method", "result"}:
                     kind = "concept"
-                labels_ordered.append(label)
-                concepts.append({"label": label, "kind": kind, "blurb": ""})
-            while len(concepts) < 4:
-                filler = candidates[len(concepts) % len(candidates)]
-                if filler.lower() not in {c["label"].lower() for c in concepts}:
-                    concepts.append({"label": filler, "kind": "concept", "blurb": ""})
-                    labels_ordered.append(filler)
-                else:
-                    concepts.append(
-                        {
-                            "label": f"{title} concept-{len(concepts) + 1}",
-                            "kind": "concept",
-                            "blurb": "",
-                        }
-                    )
-                    labels_ordered.append(concepts[-1]["label"])
+                slot_labels[i] = label
+                slot_kinds[i] = kind
+                seen_labels.add(label.lower())
+            # Back-fill empty slots without shifting existing indices.
+            for i in range(5):
+                if slot_labels[i] is not None:
+                    continue
+                filler = None
+                for c in candidates:
+                    if c.lower() not in seen_labels:
+                        filler = c
+                        break
+                if filler is None:
+                    filler = f"{title} concept-{i + 1}"
+                slot_labels[i] = filler
+                slot_kinds[i] = "concept"
+                seen_labels.add(filler.lower())
+
+            concepts = [
+                {"label": slot_labels[i], "kind": slot_kinds[i], "blurb": ""}
+                for i in range(5)
+                if slot_labels[i]
+            ]
+            labels_ordered = [str(x) for x in slot_labels if x]
 
             edges: list[dict[str, Any]] = []
-            for i in range(min(3, len(labels_ordered) - 1)):
+            for i in range(3):
+                src = slot_labels[i]
+                tgt = slot_labels[i + 1]
+                if not src or not tgt:
+                    continue
                 ans = by_name.get(f"edge_{i}") or {}
                 rel = (
                     str(ans.get("choice"))
@@ -1265,8 +1301,8 @@ def _build_mental_model(
                     rel = "related"
                 edges.append(
                     {
-                        "source": labels_ordered[i],
-                        "target": labels_ordered[i + 1],
+                        "source": src,
+                        "target": tgt,
                         "rel": rel,
                     }
                 )

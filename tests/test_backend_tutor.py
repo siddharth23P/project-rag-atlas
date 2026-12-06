@@ -576,3 +576,109 @@ def test_root_cause_updates_graph_edges() -> None:
     labels = {n.get("label") for n in graph["nodes"] if n.get("paper_id") == "arxiv:b"}
     assert "retrieval" in labels and "index" in labels
     assert any(n.get("source") == "paper_gap_reseed" for n in graph["nodes"])
+
+
+def test_paper_hub_does_not_dilute_mastery() -> None:
+    from backend import mind_graph as mg
+
+    graph = mg.empty_graph("pair")
+    graph = mg.upsert_node(
+        graph,
+        label="Paper A",
+        understanding=0.0,
+        source="mental_model",
+        kind="paper",
+        paper_id="arxiv:a",
+    )
+    graph = mg.upsert_node(
+        graph, label="attention", understanding=1.0, source="t", paper_id="arxiv:a"
+    )
+    graph = mg.upsert_node(
+        graph, label="softmax", understanding=1.0, source="t", paper_id="arxiv:a"
+    )
+    graph = mg.recompute_paper_mastery(graph)
+    assert mg.paper_mastery_pct(graph, "arxiv:a") == pytest.approx(1.0)
+
+
+def test_decisions_cache_exact_only(tutor_tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Near-duplicate Decisions keys must not reuse another answer's verdict."""
+    from backend import tutor_cache
+
+    monkeypatch.setenv("TUTOR_CACHE_HASH_ONLY", "1")
+    monkeypatch.setattr(tutor_cache, "CACHE_DIR", tutor_tmp / "cache")
+    monkeypatch.setattr(tutor_cache, "_mem", {})
+    # Same embedding under hash-only for different keys would collide at cosine —
+    # exact_only must still miss.
+    tutor_cache.store("decisions", "score|q1|answer-alpha", {"ok": 1}, exact_only=True)
+    hit = tutor_cache.lookup("decisions", "score|q1|answer-beta", exact_only=True)
+    assert hit is None
+    exact = tutor_cache.lookup("decisions", "score|q1|answer-alpha", exact_only=True)
+    assert exact == {"ok": 1}
+
+
+def test_pair_rotate_archives_deferred(tutor_tmp: Path) -> None:
+    session = {
+        "session_id": "pairrot01",
+        "subject": "A · B",
+        "mastery_gate": 0.8,
+        "inventory": [
+            {"doc_id": "arxiv:c", "title": "C", "topics": ["c"]},
+            {"doc_id": "arxiv:d", "title": "D", "topics": ["d"]},
+        ],
+        "papers": {
+            "arxiv:a": {"doc_id": "arxiv:a", "title": "A", "mastery": 0.9, "status": "cleared", "cleared_gates": [0.8]},
+            "arxiv:b": {"doc_id": "arxiv:b", "title": "B", "mastery": 0.9, "status": "cleared", "cleared_gates": [0.8]},
+            "arxiv:c": {"doc_id": "arxiv:c", "title": "C", "mastery": 0.1, "status": "pending", "cleared_gates": []},
+            "arxiv:d": {"doc_id": "arxiv:d", "title": "D", "mastery": 0.1, "status": "pending", "cleared_gates": []},
+        },
+        "active_pair": ["arxiv:a", "arxiv:b"],
+        "deferred_corrections": [
+            {
+                "id": "d1",
+                "question_id": "q1",
+                "reveal_at_chapter": 2,
+                "revealed": False,
+                "topic": "old-topic",
+            }
+        ],
+        "chapter_index": 3,
+        "retrieve_k": 4,
+    }
+
+    def decide(*, input, questions):
+        answers = []
+        for q in questions:
+            if q["type"] == "choice":
+                vals = [c["value"] for c in q.get("choices") or []]
+                answers.append(
+                    {"type": "choice", "name": q["name"], "choice": vals[0], "confidence": 0.6}
+                )
+            elif q["type"] == "predicate":
+                answers.append(
+                    {"type": "predicate", "name": q["name"], "probability": 0.2}
+                )
+        return {"answers": answers}
+
+    def retrieve_fn(query, **kwargs):
+        return [
+            {
+                "chunk_id": "c1",
+                "doc_id": kwargs.get("doc_id") or "arxiv:c",
+                "score": 0.9,
+                "text": "concept alpha beta gamma delta",
+                "payload": {"text": "concept alpha beta gamma delta"},
+            }
+        ]
+
+    out = tutor_svc._begin_next_pair(
+        session,
+        rng=__import__("random").Random(0),
+        decision_fn=decide,
+        retrieve_fn=retrieve_fn,
+        n_questions=4,
+    )
+    assert out["deferred_corrections"] == []
+    assert out["deferred_archive"]
+    assert out["deferred_archive"][0]["topic"] == "old-topic"
+    assert out["deferred_archive"][0].get("archived_at_pair_rotate") is True
+    assert out["chapter_index"] == 0

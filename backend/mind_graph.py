@@ -218,14 +218,23 @@ def upsert_edge(
     return graph
 
 
-def paper_mastery_pct(graph: dict[str, Any] | None, paper_id: str) -> float:
-    """Mean node mastery for a paper (0–1). Falls back to paper_mastery map."""
-    g = ensure_graph(graph)
-    nodes = [
+def _concept_nodes_for_paper(graph: dict[str, Any], paper_id: str) -> list[dict[str, Any]]:
+    """Concept/method/result nodes only — exclude ``kind=paper`` hubs (mastery 0 stubs)."""
+    return [
         n
-        for n in (g.get("nodes") or [])
+        for n in (graph.get("nodes") or [])
         if str(n.get("paper_id") or "") == str(paper_id)
+        and str(n.get("kind") or "concept") != "paper"
     ]
+
+
+def paper_mastery_pct(graph: dict[str, Any] | None, paper_id: str) -> float:
+    """Mean *concept* mastery for a paper (0–1). Falls back to paper_mastery map.
+
+    Paper hub nodes are excluded so a permanent 0 hub cannot dilute gates.
+    """
+    g = ensure_graph(graph)
+    nodes = _concept_nodes_for_paper(g, paper_id)
     if nodes:
         return sum(float(n.get("mastery") or 0) for n in nodes) / len(nodes)
     stored = (g.get("paper_mastery") or {}).get(paper_id)
@@ -240,6 +249,8 @@ def recompute_paper_mastery(graph: dict[str, Any]) -> dict[str, Any]:
     for n in g.get("nodes") or []:
         pid = n.get("paper_id")
         if not pid:
+            continue
+        if str(n.get("kind") or "concept") == "paper":
             continue
         by_paper.setdefault(str(pid), []).append(float(n.get("mastery") or 0))
     g["paper_mastery"] = {

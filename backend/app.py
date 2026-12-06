@@ -5,6 +5,7 @@ Run: ``uvicorn backend.app:app --host 127.0.0.1 --port 8000``
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Literal
 from urllib.error import URLError
@@ -22,6 +23,28 @@ from rag.retrieve import retrieve
 from rag.retrieve.qdrant_ops import collection_point_count, get_qdrant_client
 
 _FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
+
+def _tutor_control_plane_enabled() -> bool:
+    """HTTP export/import is a local control-plane action — off unless opted in."""
+    return os.environ.get("TUTOR_HTTP_CONTROL", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
+def _require_tutor_control_plane() -> None:
+    if not _tutor_control_plane_enabled():
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "tutor export/import via HTTP is disabled; "
+                "set TUTOR_HTTP_CONTROL=1 for local control-plane access, "
+                "or use `python -m backend.tutor_bundle`"
+            ),
+        )
 
 # --- schemas -----------------------------------------------------------------
 
@@ -441,12 +464,13 @@ def tutor_memory_stats():
 
 @app.post("/tutor/export")
 def tutor_export(body: TutorExportRequest | None = None):
-    """Write a portable zip under ``data/exports/`` and return its path + manifest."""
+    """Write a portable zip under ``data/exports/`` (requires ``TUTOR_HTTP_CONTROL=1``)."""
     from datetime import datetime, timezone
 
     from backend import tutor_bundle
     from rag.config.paths import DATA_DIR
 
+    _require_tutor_control_plane()
     body = body or TutorExportRequest()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = DATA_DIR / "exports" / f"atlas-tutor-bundle-{stamp}.zip"
@@ -463,10 +487,11 @@ def tutor_export(body: TutorExportRequest | None = None):
 
 @app.post("/tutor/import")
 def tutor_import(body: TutorImportRequest):
-    """Import a zip/dir under ``DATA_DIR`` (relative to data/ or absolute under it)."""
+    """Import a zip/dir under ``DATA_DIR`` (requires ``TUTOR_HTTP_CONTROL=1``)."""
     from backend import tutor_bundle
     from rag.config.paths import DATA_DIR
 
+    _require_tutor_control_plane()
     if not body.path:
         raise HTTPException(
             status_code=400,
