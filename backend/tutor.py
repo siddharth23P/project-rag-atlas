@@ -1338,11 +1338,24 @@ def _build_mental_model(
 def _seed_graph_from_mental_model(
     session: dict[str, Any],
     mental: dict[str, Any],
+    *,
+    replace: bool = False,
 ) -> dict[str, Any]:
-    graph = mind_graph_svc.empty_graph(session.get("subject"))
+    """Seed (or merge) mental-model nodes into the session knowledge graph.
+
+    Default **merges** into the existing mind map so prior-pair concepts, prereq
+    edges, and mastery survive pair rotation / gate revisit. Pass ``replace=True``
+    only for a cold start.
+    """
+    if replace or not (session.get("mind_map") or {}).get("nodes"):
+        graph = mind_graph_svc.empty_graph(session.get("subject"))
+    else:
+        graph = mind_graph_svc.ensure_graph(
+            session.get("mind_map"), subject=session.get("subject")
+        )
     for pm in mental.get("papers") or []:
         doc_id = pm.get("doc_id")
-        # Paper hub node
+        # Paper hub node — preserve any prior hub mastery if revisiting.
         graph = mind_graph_svc.upsert_node(
             graph,
             label=str(pm.get("title") or doc_id),
@@ -1350,6 +1363,7 @@ def _seed_graph_from_mental_model(
             source="mental_model",
             kind="paper",
             paper_id=doc_id,
+            preserve_mastery=True,
         )
         labels = []
         for c in pm.get("concepts") or []:
@@ -1363,6 +1377,7 @@ def _seed_graph_from_mental_model(
                 source="mental_model",
                 kind=str(c.get("kind") or "concept"),
                 paper_id=doc_id,
+                preserve_mastery=True,
             )
             labels.append(label)
             graph = mind_graph_svc.upsert_edge(
@@ -1949,23 +1964,64 @@ def get_chapter(
 
             hits, _ = tutor_cache.cached_call("retrieve", cache_key, _retrieve)
             contexts = _contexts_blob(hits, max_chars=6_000)
+            # Attach learning-gap diagnoses for this topic so prose repairs the
+            # core gap (prereq / wrong model / shallow / paper), not just the label.
+            topic_causes = [
+                d
+                for d in (chapter.get("root_causes") or [])
+                if isinstance(d, dict)
+                and (
+                    str(d.get("remediation_focus") or "").strip() == topic
+                    or str(d.get("topic") or "").strip() == topic
+                    or (
+                        str(d.get("root_cause") or "") == "shallow_pattern"
+                        and topic.startswith(str(d.get("topic") or ""))
+                    )
+                )
+            ]
+            cause_block = ""
+            if topic_causes:
+                lines = []
+                for d in topic_causes[:3]:
+                    lines.append(
+                        f"- root_cause={d.get('root_cause')}; "
+                        f"failed_topic={d.get('topic')}; "
+                        f"remediation_focus={d.get('remediation_focus')}"
+                    )
+                cause_block = (
+                    "Learning-gap diagnosis (fix this core gap — not UX friction):\n"
+                    + "\n".join(lines)
+                    + "\n"
+                    "If missing_prereq: teach the remediation_focus first, then bridge to the failed topic.\n"
+                    "If wrong_mental_model: contrast the incorrect structure vs the right one.\n"
+                    "If shallow_pattern: force causal / hit-and-trial mechanism drills.\n"
+                    "If paper_gap: re-ground definitions from the excerpts for that paper.\n"
+                )
             system = (
                 f"{tutor_cache.TUTOR_SYSTEM_CORE} "
                 "You are a concise technical tutor. Write chapter content grounded "
                 "in the provided excerpts. Emphasize mechanisms and trade-offs so "
-                "learners can practice stronger reasoning. Return ONLY JSON."
+                "learners can practice stronger reasoning. When a learning-gap "
+                "root cause is provided, the content must repair that gap. "
+                "Return ONLY JSON."
             )
             user = (
                 f"Active pair: {session.get('subject')}\n"
                 f"Paper focus: {paper_id or 'pair'}\n"
                 f"Chapter {chapter_index}, topic {i + 1}/{CHAPTER_TOPIC_COUNT}: {topic}\n"
+                f"{cause_block}"
                 "Return JSON: "
                 '{"title":"...","content":"2-4 short paragraphs for study",'
                 '"test_prompt":"one open question that invites reasoning (why/how/trade-off), no hints",'
                 '"rubric":"teacher-only grading notes emphasizing reasoning quality"}\n\n'
                 f"Context excerpts:\n{contexts or '(no hits)'}"
             )
-            chapter_cache_key = f"chapter|{paper_id}|{topic}|{chapter_index}|{contexts[:500]}"
+            cause_key = "|".join(
+                f"{d.get('root_cause')}:{d.get('remediation_focus')}" for d in topic_causes[:3]
+            )
+            chapter_cache_key = (
+                f"chapter|{paper_id}|{topic}|{chapter_index}|{cause_key}|{contexts[:500]}"
+            )
 
             def _gen(user: str = user, system: str = system) -> str:
                 return chat_impl(system=system, user=user)

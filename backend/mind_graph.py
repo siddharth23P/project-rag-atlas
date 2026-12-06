@@ -116,15 +116,13 @@ def upsert_node(
     source: str,
     kind: str = "concept",
     paper_id: str | None = None,
+    preserve_mastery: bool = False,
 ) -> dict[str, Any]:
     graph = ensure_graph(graph)
     label = label.strip()
     paper_id = str(paper_id).strip() if paper_id else None
     nid = node_id_for(label, paper_id=paper_id)
     understanding = max(0.0, min(1.0, float(understanding)))
-    status = (
-        "known" if understanding >= 0.66 else ("learning" if understanding >= 0.33 else "gap")
-    )
     nodes = list(graph.get("nodes") or [])
     found = False
     for n in nodes:
@@ -133,17 +131,38 @@ def upsert_node(
             (n.get("paper_id") or None) == paper_id
         )
         if same_id or same_label:
+            if preserve_mastery:
+                understanding = max(
+                    understanding,
+                    float(n.get("understanding") if n.get("understanding") is not None else n.get("mastery") or 0),
+                )
+            status = (
+                "known"
+                if understanding >= 0.66
+                else ("learning" if understanding >= 0.33 else "gap")
+            )
             n["id"] = nid
             n["label"] = label
             n["understanding"] = understanding
             n["mastery"] = understanding
             n["status"] = status
-            n["source"] = source
-            n["kind"] = kind
+            # Keep prior source if we only merged a seed without new assessment.
+            if not preserve_mastery or not n.get("source"):
+                n["source"] = source
+            elif source and source != n.get("source"):
+                n["source"] = f"{n.get('source')}+{source}"
+            n["kind"] = n.get("kind") or kind
+            if kind == "paper":
+                n["kind"] = "paper"
             n["paper_id"] = paper_id
             found = True
             break
     if not found:
+        status = (
+            "known"
+            if understanding >= 0.66
+            else ("learning" if understanding >= 0.33 else "gap")
+        )
         nodes.append(
             {
                 "id": nid,

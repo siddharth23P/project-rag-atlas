@@ -616,6 +616,72 @@ def test_decisions_cache_exact_only(tutor_tmp: Path, monkeypatch: pytest.MonkeyP
     assert exact == {"ok": 1}
 
 
+def test_pair_rotate_merges_graph_not_wipe(tutor_tmp: Path) -> None:
+    """Prior-pair concept mastery must survive next-pair mental-model seed."""
+    from backend import mind_graph as mg
+
+    session = {
+        "session_id": "mergegraph",
+        "subject": "A · B",
+        "mind_map": mg.empty_graph("A · B"),
+    }
+    session["mind_map"] = mg.upsert_node(
+        session["mind_map"],
+        label="attention",
+        understanding=0.85,
+        source="diagnostic",
+        paper_id="arxiv:a",
+    )
+    session["mind_map"] = mg.upsert_edge(
+        session["mind_map"],
+        source_label="softmax",
+        target_label="attention",
+        rel="prereq",
+        weight=0.9,
+        paper_id="arxiv:a",
+    )
+    mental = {
+        "papers": [
+            {
+                "doc_id": "arxiv:c",
+                "title": "Paper C",
+                "concepts": [{"label": "retrieval", "kind": "concept"}],
+                "edges": [],
+            }
+        ]
+    }
+    graph = tutor_svc._seed_graph_from_mental_model(session, mental)
+    # Old concept kept with mastery
+    attn = next(n for n in graph["nodes"] if n.get("label") == "attention")
+    assert float(attn["mastery"]) >= 0.85
+    # New paper concepts added
+    assert any(n.get("label") == "retrieval" and n.get("paper_id") == "arxiv:c" for n in graph["nodes"])
+    # Prereq edge retained
+    assert any(e.get("rel") == "prereq" for e in graph["edges"])
+
+
+def test_remediation_focus_becomes_chapter_topic_and_prereq_edge() -> None:
+    from backend import mind_graph as mg
+
+    diagnoses = [
+        {
+            "question_id": "q1",
+            "topic": "attention",
+            "paper_id": "arxiv:a",
+            "root_cause": "missing_prereq",
+            "remediation_focus": "softmax",
+        }
+    ]
+    topics = tutor_svc._remediation_topics_from_diagnoses(diagnoses)
+    assert topics[0] == "softmax"
+    graph = mg.apply_root_cause_diagnoses(mg.empty_graph("pair"), diagnoses)
+    assert any(
+        e.get("rel") == "prereq"
+        and e.get("source") == mg.node_id_for("softmax", paper_id="arxiv:a")
+        for e in graph["edges"]
+    )
+
+
 def test_pair_rotate_archives_deferred(tutor_tmp: Path) -> None:
     session = {
         "session_id": "pairrot01",
