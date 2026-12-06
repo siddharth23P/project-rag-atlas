@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATLAS — Adaptive RAG Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="stripes" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand-mark" href="#boot" data-nav="boot">
+      <span class="brand-pulse"></span>
+      ATLAS
+    </a>
+    <div class="top-meta">
+      <span id="phaseChip" class="chip chip-warn">BOOT</span>
+      <span id="chapterChip" class="chip">CH —</span>
+      <span id="sessionChip" class="chip chip-mute">no session</span>
+    </div>
+  </header>
+
+  <!-- VIEW: BOOT / HERO -->
+  <section id="view-boot" class="view view-active" data-view="boot">
+    <div class="hero-composition">
+      <p class="brand-hero reveal-slam">ATLAS</p>
+      <h1 class="hero-line reveal-rise">Learn RAG like it is hunting you.</h1>
+      <p class="hero-sub reveal-rise delay-1">
+        Inventory the corpus → two random papers → mental model → diagnose →
+        coach. Gates climb 80% → 90% → 95% → 100%. Misses return at N+2.
+      </p>
+      <form id="bootForm" class="boot-form reveal-rise delay-2">
+        <label class="field">
+          <span>API base</span>
+          <input id="apiBaseInput" name="api_base" value="" placeholder="same origin" autocomplete="off" />
+        </label>
+        <p id="bootPairHint" class="hero-sub" style="margin:0;font-size:0.95rem">
+          Picks 2 papers from <code>research_chunks_v1</code> not yet at the active gate.
+        </p>
+        <button type="submit" class="cta cta-urgent">
+          <span class="cta-flash"></span>
+          Start paper pair
+        </button>
+      </form>
+      <p id="bootError" class="err" hidden></p>
+    </div>
+  </section>
+
+  <!-- VIEW: DIAGNOSTIC / TEST Q -->
+  <section id="view-quiz" class="view" data-view="quiz">
+    <div class="quiz-composition">
+      <p class="eyebrow urgency-blink" id="quizEyebrow">DIAGNOSTIC · NO HINTS</p>
+      <h2 class="quiz-prompt" id="quizPrompt">…</h2>
+      <p class="quiz-meta" id="quizMeta"></p>
+      <form id="quizForm" class="quiz-form">
+        <textarea id="quizAnswer" rows="6" placeholder="Reason out loud: mechanisms, trade-offs, hit-and-trial…" required></textarea>
+        <div class="quiz-actions">
+          <button type="submit" class="cta">Lock answer</button>
+          <p class="hint-ban">Hints banned. Low-effort one-liners score lower.</p>
+        </div>
+      </form>
+      <div id="quizScore" class="score-flash" hidden></div>
+    </div>
+  </section>
+
+  <!-- VIEW: CHAPTER + DEMOS + DEFERRED -->
+  <section id="view-chapter" class="view" data-view="chapter">
+    <div class="chapter-layout">
+      <aside class="chapter-rail">
+        <p class="eyebrow" id="chapterEyebrow">CHAPTER</p>
+        <h2 id="chapterTitle" class="chapter-title">—</h2>
+        <ol id="topicList" class="topic-list"></ol>
+        <button type="button" id="toTestBtn" class="cta cta-block">Enter chapter test</button>
+        <button type="button" id="advanceBtn" class="cta cta-ghost cta-block" hidden>Advance to next chapter</button>
+      </aside>
+      <div class="chapter-main">
+        <div id="deferredPanel" class="deferred-panel" hidden>
+          <p class="deferred-label urgency-blink">DEFERRED COACHING · from N−2</p>
+          <div id="deferredList"></div>
+        </div>
+        <article id="sectionReader" class="section-reader"></article>
+        <div id="demoDock" class="demo-dock">
+          <header class="demo-head">
+            <h3>Live algorithm lab</h3>
+            <p>Tweak params. Watch the math move. Tied to chapter topics when possible.</p>
+            <div id="demoTabs" class="demo-tabs"></div>
+          </header>
+          <div id="demoStage" class="demo-stage"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: RESULTS -->
+  <section id="view-results" class="view" data-view="results">
+    <div class="results-composition">
+      <p class="eyebrow">TEST LOCKED</p>
+      <h2 id="resultsTitle" class="results-title">Scores only — coaching waits.</h2>
+      <p id="resultsSub" class="hero-sub"></p>
+      <ul id="resultsList" class="results-list"></ul>
+      <p id="pairGateLine" class="hero-sub"></p>
+      <div class="results-actions">
+        <button type="button" id="resultsAdvance" class="cta cta-urgent">Advance chapter</button>
+        <button type="button" id="resultsNextPair" class="cta cta-ghost" hidden>Next paper pair</button>
+        <button type="button" id="resultsMind" class="cta cta-ghost">Mind map</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: MIND MAP -->
+  <section id="view-mind" class="view" data-view="mind">
+    <div class="mind-composition">
+      <p class="eyebrow">MIND MAP</p>
+      <h2 class="chapter-title">What you know / where you leak</h2>
+      <div id="mindNodes" class="mind-nodes"></div>
+      <button type="button" id="mindBack" class="cta cta-ghost">Back</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="./demos.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

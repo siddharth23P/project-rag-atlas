@@ -1,1 +1,1 @@
-"""FastAPI + LangGraph RAG backend. Entry: ``backend.app:app``."""
+"""FastAPI + LangGraph RAG + adaptive tutor. Entry: ``backend.app:app``."""
