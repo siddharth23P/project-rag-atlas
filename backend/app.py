@@ -177,7 +177,7 @@ def retrieve_endpoint(body: RetrieveRequest) -> RetrieveResponse:
                 topics=body.topics,
                 paper_type=body.paper_type,
                 chunk_strategy_id=body.chunk_strategy_id,
-                mode=body.mode,
+                mode=mode,
                 rerank=body.rerank,
             )
         except Exception as exc:

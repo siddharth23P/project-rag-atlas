@@ -71,3 +71,35 @@ def test_generate_node_calls_openai_helper(monkeypatch: pytest.MonkeyPatch) -> N
     )
     out = generate_node(RAGState(query="q", contexts=["excerpt"]))
     assert out["answer"] == "grounded answer"
+
+
+def test_retrieve_endpoint_resolves_default_dense_mode(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Omitted request mode must pass settings.retrieve_mode into retrieve()."""
+    from backend import app as app_mod
+
+    calls: list[dict[str, Any]] = []
+
+    class _S:
+        retrieve_mode = "dense"
+
+    def fake_retrieve(query: str, **kwargs: Any) -> list[dict[str, Any]]:
+        calls.append({"query": query, **kwargs})
+        return [{"chunk_id": "c1", "doc_id": "d1", "score": 0.9, "text": "t"}]
+
+    monkeypatch.setattr(app_mod, "get_settings", lambda: _S())
+    monkeypatch.setattr(app_mod, "retrieve", fake_retrieve)
+    monkeypatch.setattr(
+        app_mod,
+        "traced_span",
+        lambda *a, **k: __import__("contextlib").nullcontext(
+            type("S", (), {"update": lambda self, **kw: None})()
+        ),
+    )
+
+    body = RetrieveRequest(query="attention")
+    assert body.mode is None
+    resp = app_mod.retrieve_endpoint(body)
+    assert calls and calls[0].get("mode") == "dense"
+    assert resp.mode == "dense"
