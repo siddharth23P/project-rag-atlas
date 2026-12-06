@@ -201,9 +201,33 @@ def test_weekly_cli_receipt(ux_tmp: Path, monkeypatch: pytest.MonkeyPatch) -> No
     runs = list((ux_tmp / "runs").glob("weekly_*.json"))
     assert runs, "weekly receipt should be written"
     receipt = json.loads(runs[-1].read_text(encoding="utf-8"))
+    # Schema assert (PR #115 review nit): keep weekly receipts stable for CI/cron.
+    required = {
+        "kind",
+        "created_at",
+        "cadence",
+        "dry_run",
+        "force",
+        "status",
+        "healthy",
+        "model",
+        "pr_gate_approved",
+        "decision_record_path",
+        "silent_merge_forbidden",
+        "note",
+    }
+    assert required <= set(receipt.keys()), f"missing receipt fields: {required - set(receipt)}"
     assert receipt["kind"] == "weekly_ux_improve"
     assert receipt["cadence"] == "weekly"
+    assert receipt["dry_run"] is True
+    assert receipt["force"] is True
     assert receipt["silent_merge_forbidden"] is True
+    assert isinstance(receipt["created_at"], str) and "T" in receipt["created_at"]
+    assert isinstance(receipt["status"], str) and receipt["status"]
+    assert "never auto-merges" in str(receipt["note"]).lower()
+    # Workflow stays read-only: receipt must never claim a silent merge path.
+    assert receipt.get("merged") is None
+    assert receipt.get("auto_merged") is not True
 
 
 def test_healthy_noop(ux_tmp: Path) -> None:
