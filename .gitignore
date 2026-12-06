@@ -498,3 +498,7 @@ data/exports/**
 
 # Local Drive/Qdrant export packages (large snapshots; do not commit)
 exports/
+
+# UX self-improvement metrics + decision records
+data/ux_metrics/
+data/ux_metrics/**

@@ -109,6 +109,20 @@
         <button type="button" id="resultsNextPair" class="cta cta-ghost" hidden>Next paper pair</button>
         <button type="button" id="resultsMind" class="cta cta-ghost">Mind map</button>
       </div>
+      <form id="ratingForm" class="rating-form" aria-label="Session rating">
+        <label class="field">
+          <span>Rate this session (optional)</span>
+          <select id="ratingSelect" name="rating">
+            <option value="">—</option>
+            <option value="1">1 · rough</option>
+            <option value="2">2</option>
+            <option value="3">3 · ok</option>
+            <option value="4">4</option>
+            <option value="5">5 · sharp</option>
+          </select>
+        </label>
+        <button type="submit" class="cta cta-ghost">Send rating</button>
+      </form>
     </div>
   </section>
 

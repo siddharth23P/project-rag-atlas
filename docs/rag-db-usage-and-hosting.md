@@ -104,7 +104,10 @@ Modules under `backend/`:
 | `backend/demo_lab.py` | Interactive demo + lesson registry (MCP-shared) |
 | `backend/mcp_tutor_server.py` | Stdio MCP for agents to register demos / lesson sections |
 | `scripts/qdrant_snapshot.py` | Create / restore `research_chunks_v1` snapshots |
-| `frontend/` | Bright ATLAS tutor UI + live algo demos + graph viz |
+| `backend/ux_metrics.py` | UX satisfaction event collector → `data/ux_metrics/` |
+| `backend/ux_improve.py` | Parallel UX improve loop (Decisions health/attribution/lever) |
+| `backend/ux_pr_gate.py` | PR suggestion + Decisions approve/reject (no silent merges) |
+| `frontend/` | Bright ATLAS tutor UI + live algo demos + graph viz + UX track hooks |
 
 Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 
@@ -127,9 +130,13 @@ Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 | `GET` | `/tutor/memory/stats` | SQLite memory DB counts |
 | `POST` | `/tutor/export` | Write portable zip under `data/exports/` |
 | `POST` | `/tutor/import` | Import zip/dir by server path |
+| `POST` | `/ux/events` | Record UX satisfaction proxy event |
+| `GET` | `/ux/metrics` | Aggregate UX proxies + baseline |
+| `POST` | `/ux/improve` | Run one Decisions-gated UX improve cycle |
+| `POST` | `/ux/pr-gate/check` | Whether merge is allowed (decision record required) |
 | `GET` | `/ui/` | Interactive tutor frontend |
 
-Tutor loop: both papers in the active pair must reach the current gate (80% → 90% → 95% → 100%) before drawing the next pair; after corpus coverage at a gate, the ceiling rises. Cost: `OPENAI_PROMPT_CACHE=1` stable prefixes + semantic cache under `data/tutor_cache/`. Durable memory: `data/tutor_memory/atlas_memory.sqlite` (episodic + graph + paper mastery + semantic cache). Sessions mirror: `data/tutor_sessions/`; demo lab: `data/tutor_lab/` (gitignored). MCP: `python -m backend.mcp_tutor_server`. **Model split (Decisions-first):** Decisions `gpt-6-luna` for mental-model structure, diagnostic Q structure, scores, gates, graph, chapter topics, and **learning-gap root causes** (why they can't learn / keep failing a concept — not UX friction); Chat `gpt-4.1-mini` **only** for long free-form chapter / N+2 coaching prose; embed = `text-embedding-3-small`.
+Tutor loop: both papers in the active pair must reach the current gate (80% → 90% → 95% → 100%) before drawing the next pair; after corpus coverage at a gate, the ceiling rises. Cost: `OPENAI_PROMPT_CACHE=1` stable prefixes + semantic cache under `data/tutor_cache/`. Durable memory: `data/tutor_memory/atlas_memory.sqlite` (episodic + graph + paper mastery + semantic cache). Sessions mirror: `data/tutor_sessions/`; demo lab: `data/tutor_lab/`; UX metrics: `data/ux_metrics/` (all gitignored). MCP: `python -m backend.mcp_tutor_server`. UX loop CLI: `python -m scripts.run_ux_improve --weekly` (also `--dry-run --seed --force`). Weekly cron: GitHub Actions Monday 06:00 UTC (`.github/workflows/ux-improve-weekly.yml`, `contents: read` only — never merges) + optional `scripts/cron_ux_improve.example`. **Model split (Decisions-first):** Decisions `gpt-6-luna` for mental-model structure, diagnostic Q structure, scores, gates, graph, chapter topics, and **learning-gap root causes** (why they can't learn / keep failing a concept — not UX friction); Chat `gpt-4.1-mini` **only** for long free-form chapter / N+2 coaching prose; embed = `text-embedding-3-small`. UX improve loop is Decisions-only (no Chat).
 
 ### Move tutor + RAG DB to a new PC
 

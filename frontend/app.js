@@ -13,6 +13,10 @@
     mindMap: null,
     activePair: null,
     lastView: "boot",
+    sessionStartedAt: null,
+    firstAnswerSent: false,
+    chapterEnteredAt: null,
+    testAttempt: 0,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -49,6 +53,26 @@
     if (el) el.classList.add("view-active");
     state.lastView = name;
     setChips();
+    track("surface_view", { surface: name });
+  }
+
+  /** Fire-and-forget UX metric (parallel self-improve loop). */
+  function track(event, extra = {}) {
+    const payload = {
+      event,
+      session_id: state.sessionId,
+      surface: extra.surface || state.lastView || null,
+      backend_path: extra.backend_path || null,
+      value: extra.value != null ? extra.value : null,
+      props: extra.props || {},
+    };
+    const base = (state.apiBase || "").replace(/\/$/, "");
+    fetch(`${base}/ux/events`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
   }
 
   async function api(path, opts = {}) {
@@ -123,10 +147,18 @@
         tabs.querySelectorAll(".demo-tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         window.AtlasDemos.mountDemo(stage, demo);
+        track("demo_engage", {
+          surface: "demo_lab",
+          props: { engine: demo.engine || demo.title || "demo" },
+        });
       });
       tabs.appendChild(btn);
     });
     window.AtlasDemos.mountDemo(stage, demos[0]);
+    track("demo_engage", {
+      surface: "demo_lab",
+      props: { engine: demos[0].engine || demos[0].title || "demo", auto: true },
+    });
   }
 
   function renderChapter(ch) {
@@ -154,6 +186,7 @@
     $("advanceBtn").hidden = true;
     $("toTestBtn").hidden = !(ch.test_questions && ch.test_questions.length);
     state.testQuestions = ch.test_questions || [];
+    state.chapterEnteredAt = performance.now();
     showView("chapter");
   }
 
@@ -327,6 +360,13 @@
       state.question = data.question;
       state.mindMap = data.mind_map || null;
       rememberPair(data);
+      state.sessionStartedAt = performance.now();
+      state.firstAnswerSent = false;
+      state.testAttempt = 0;
+      track("session_start", {
+        surface: "boot",
+        backend_path: "/tutor/start",
+      });
       renderQuiz();
       const titles = (data.active_pair && data.active_pair.papers || [])
         .map((p) => p.title || p.doc_id)
@@ -343,6 +383,14 @@
     state.quizMode = "test";
     state._testIdx = 0;
     state._testAnswers = [];
+    state.testAttempt += 1;
+    if (state.testAttempt > 1) {
+      track("test_retry", {
+        surface: "test",
+        backend_path: "/tutor/test",
+        value: state.testAttempt,
+      });
+    }
     state.question = state.testQuestions[0];
     renderQuiz();
   });
@@ -351,6 +399,15 @@
     ev.preventDefault();
     const answer = $("quizAnswer").value;
     try {
+      if (!state.firstAnswerSent && state.sessionStartedAt != null) {
+        track("first_answer", {
+          surface: state.quizMode === "test" ? "test" : "diagnostic",
+          backend_path:
+            state.quizMode === "test" ? "/tutor/test" : "/tutor/diagnostic/answer",
+          value: Math.round(performance.now() - state.sessionStartedAt),
+        });
+        state.firstAnswerSent = true;
+      }
       if (state.quizMode === "test") {
         const q = state.question;
         state._testAnswers.push({ question_id: q.question_id, answer });
@@ -371,6 +428,14 @@
           }),
         });
         state.phase = data.phase;
+        track("session_complete", {
+          surface: "results",
+          backend_path: "/tutor/test",
+          props: {
+            passed_count: data.passed_count,
+            total: data.total,
+          },
+        });
         renderResults(data);
         return;
       }
@@ -448,8 +513,42 @@
   document.querySelectorAll("[data-nav='boot']").forEach((a) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
+      if (state.sessionId && state.phase === "chapter" && state.chapterEnteredAt != null) {
+        track("chapter_abandon", {
+          surface: "chapter",
+          backend_path: "/tutor/chapter",
+          props: { chapter_index: state.chapterIndex },
+        });
+      }
       showView("boot");
     });
+  });
+
+  $("ratingForm").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const v = $("ratingSelect").value;
+    if (!v) {
+      toast("Pick a rating first.");
+      return;
+    }
+    track("rating", { surface: "results", value: Number(v) });
+    toast("Rating recorded — thanks.");
+  });
+
+  // Heuristic abandon: leaving the tab mid-chapter.
+  document.addEventListener("visibilitychange", () => {
+    if (
+      document.visibilityState === "hidden" &&
+      state.sessionId &&
+      state.lastView === "chapter" &&
+      state.chapterEnteredAt != null
+    ) {
+      track("chapter_abandon", {
+        surface: "chapter",
+        backend_path: "/tutor/chapter",
+        props: { chapter_index: state.chapterIndex, reason: "visibility" },
+      });
+    }
   });
 
   setChips();

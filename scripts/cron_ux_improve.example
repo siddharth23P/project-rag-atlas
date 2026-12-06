@@ -1,0 +1,11 @@
+# Optional local crontab entry for ATLAS UX self-improve (once per week).
+# Monday 06:00 local machine time — align with GHA Monday 06:00 UTC if desired.
+#
+# Install:
+#   crontab -e
+#   # paste the line below (edit REPO and PYTHON paths)
+#
+# 0 6 * * 1 cd /path/to/project-rag-atlas && /path/to/python -m scripts.run_ux_improve --weekly >> /tmp/atlas-ux-improve.log 2>&1
+#
+# Requires OPENAI_API_KEY in the cron environment (e.g. via crontab env line or dotenv).
+# Decisions-only (gpt-6-luna). Never merges — check data/ux_metrics/decisions/ + runs/.

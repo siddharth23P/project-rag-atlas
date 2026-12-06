@@ -16,6 +16,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend import tutor as tutor_svc
+from backend import ux_improve as ux_improve_svc
+from backend import ux_metrics as ux_metrics_svc
+from backend import ux_pr_gate as ux_pr_gate_svc
 from backend.graph import run_rag
 from rag.config import get_settings
 from rag.observability.langfuse_tracing import traced_span
@@ -163,6 +166,27 @@ class TutorImportRequest(BaseModel):
 
     path: str | None = None
     merge: bool = False
+
+
+class UxEventRequest(BaseModel):
+    event: str = Field(..., min_length=1)
+    surface: str | None = None
+    backend_path: str | None = None
+    session_id: str | None = None
+    value: float | int | None = None
+    props: dict[str, Any] | None = None
+
+
+class UxImproveRequest(BaseModel):
+    dry_run: bool = False
+    force: bool = False
+    skip_pr: bool = False
+    seed_if_empty: bool = False
+    use_graph: bool = True
+
+
+class UxPrGateCheckRequest(BaseModel):
+    decision_record_path: str | None = None
 
 
 # --- helpers -----------------------------------------------------------------
@@ -517,6 +541,81 @@ def tutor_import(body: TutorImportRequest):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
         raise _tutor_http(exc) from exc
+
+
+# --- UX self-improvement (parallel to tutor learning loop) -------------------
+
+
+@app.post("/ux/events")
+def ux_record_event(body: UxEventRequest):
+    try:
+        return ux_metrics_svc.record_event(
+            event=body.event,
+            surface=body.surface,
+            backend_path=body.backend_path,
+            session_id=body.session_id,
+            value=body.value,
+            props=body.props,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/ux/metrics")
+def ux_metrics_snapshot(limit: int | None = Query(default=None, ge=1, le=100000)):
+    events = ux_metrics_svc.load_events(limit=limit)
+    agg = ux_metrics_svc.aggregate_metrics(events)
+    return {"baseline": ux_metrics_svc.load_baseline(), "metrics": agg}
+
+
+@app.post("/ux/improve")
+def ux_improve_cycle(body: UxImproveRequest):
+    settings = get_settings()
+    if not body.dry_run and not settings.openai_api_key:
+        raise HTTPException(status_code=503, detail="OPENAI_API_KEY is not set")
+    try:
+        return ux_improve_svc.run_improve_cycle(
+            dry_run=body.dry_run,
+            force=body.force,
+            skip_pr=body.skip_pr,
+            use_graph=body.use_graph and not body.dry_run,
+            seed_if_empty=body.seed_if_empty,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.post("/ux/pr-gate/check")
+def ux_pr_gate_check(body: UxPrGateCheckRequest):
+    """Return whether merge automation may proceed (decision record required)."""
+    payload = None
+    if body.decision_record_path:
+        from pathlib import Path
+
+        path = Path(body.decision_record_path)
+        # Only allow reads under the metrics decisions dir.
+        allowed = ux_metrics_svc.decisions_dir().resolve()
+        try:
+            resolved = path.resolve()
+            if allowed not in resolved.parents and resolved.parent != allowed:
+                raise HTTPException(status_code=400, detail="decision path outside store")
+            if not resolved.is_file():
+                raise HTTPException(status_code=404, detail="decision record not found")
+            import json
+
+            payload = json.loads(resolved.read_text(encoding="utf-8"))
+        except HTTPException:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+    allowed_merge = ux_pr_gate_svc.assert_merge_allowed(payload)
+    latest = payload or ux_pr_gate_svc.load_latest_decision()
+    return {
+        "merge_allowed": allowed_merge,
+        "silent_merge_forbidden": True,
+        "gate_required": True,
+        "latest": latest,
+    }
 
 
 # --- tutor UI (static) -------------------------------------------------------
