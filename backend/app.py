@@ -5,11 +5,13 @@ Run: ``uvicorn backend.app:app --host 127.0.0.1 --port 8000``
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, Literal
 from urllib.error import URLError
 from urllib.request import urlopen
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend import tutor as tutor_svc
@@ -18,6 +20,8 @@ from rag.config import get_settings
 from rag.observability.langfuse_tracing import traced_span
 from rag.retrieve import retrieve
 from rag.retrieve.qdrant_ops import collection_point_count, get_qdrant_client
+
+_FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 # --- schemas -----------------------------------------------------------------
 
@@ -101,7 +105,12 @@ class TutorTestAnswerItem(BaseModel):
 class TutorTestRequest(BaseModel):
     session_id: str = Field(..., min_length=1)
     answers: list[TutorTestAnswerItem] = Field(..., min_length=1)
-    explain: bool = True
+    # Kept for API compat; ignored — wrong-answer coaching is deferred to chapter N+2.
+    explain: bool = False
+
+
+class TutorAdvanceRequest(BaseModel):
+    session_id: str = Field(..., min_length=1)
 
 
 # --- helpers -----------------------------------------------------------------
@@ -310,8 +319,16 @@ def tutor_test(body: TutorTestRequest):
         return tutor_svc.submit_test(
             session_id=body.session_id,
             answers=[a.model_dump() for a in body.answers],
-            explain=body.explain,
+            explain=False,
         )
+    except Exception as exc:  # noqa: BLE001
+        raise _tutor_http(exc) from exc
+
+
+@app.post("/tutor/advance")
+def tutor_advance(body: TutorAdvanceRequest):
+    try:
+        return tutor_svc.advance_chapter(session_id=body.session_id)
     except Exception as exc:  # noqa: BLE001
         raise _tutor_http(exc) from exc
 
@@ -338,3 +355,14 @@ def tutor_session(session_id: str = Query(..., min_length=1)):
         return tutor_svc.get_session(session_id=session_id)
     except Exception as exc:  # noqa: BLE001
         raise _tutor_http(exc) from exc
+
+
+# --- tutor UI (static) -------------------------------------------------------
+
+if _FRONTEND_DIR.is_dir():
+    # Served at /ui/ (index.html) with sibling CSS/JS.
+    app.mount(
+        "/ui",
+        StaticFiles(directory=str(_FRONTEND_DIR), html=True),
+        name="tutor-ui",
+    )

@@ -94,9 +94,13 @@ Modules under `backend/`:
 
 | File | Role |
 |------|------|
-| `backend/app.py` | FastAPI entry (`uvicorn backend.app:app`) — schemas, health, `/retrieve`, `/chat`, `/tutor/*` |
+| `backend/app.py` | FastAPI entry (`uvicorn backend.app:app`) — schemas, health, `/retrieve`, `/chat`, `/tutor/*`, `/ui` |
 | `backend/graph.py` | LangGraph retrieve → generate (`gpt-4.1-mini`) with Langfuse `traced_span` |
-| `backend/tutor.py` | Adaptive tutor: diagnostic → mind map → 5-topic chapter → test → next plan |
+| `backend/tutor.py` | Adaptive tutor: diagnostic → graph mind map → 5-topic chapter → test → advance |
+| `backend/mind_graph.py` | Knowledge graph memory (nodes + prereq/related/mastery edges) |
+| `backend/demo_lab.py` | Interactive demo + lesson registry (MCP-shared) |
+| `backend/mcp_tutor_server.py` | Stdio MCP for agents to register demos / lesson sections |
+| `frontend/` | Bright ATLAS tutor UI + live algo demos + graph viz |
 
 Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 
@@ -108,12 +112,14 @@ Formal retrieve default stays **dense** via `RETRIEVE_MODE`.
 | `POST` | `/tutor/diagnostic/start` | Start diagnostic (RAG + Chat questions; no hints) |
 | `POST` | `/tutor/diagnostic/answer` | Score answer via Decisions (`gpt-6-luna`); advance / mind map |
 | `GET` | `/tutor/chapter` | Generate/get chapter with **exactly 5** topics |
-| `POST` | `/tutor/test` | Grade chapter test (Decisions); optional post-test explanation (Chat) |
+| `POST` | `/tutor/test` | Grade test (Decisions); queue N+2 deferred coaching (no immediate explain) |
+| `POST` | `/tutor/advance` | Materialize next chapter from plan |
 | `GET` | `/tutor/next-chapter` | Next-chapter plan from Decisions |
-| `GET` | `/tutor/mind-map` | Persisted knowledge mind map |
+| `GET` | `/tutor/mind-map` | Graph knowledge memory (nodes + edges) |
 | `GET` | `/tutor/session` | Session status snapshot |
+| `GET` | `/ui/` | Interactive tutor frontend |
 
-Tutor sessions persist under `data/tutor_sessions/` (gitignored). Model split: Decisions = `gpt-6-luna` only; Chat = `gpt-4.1-mini`; retrieve uses `text-embedding-3-small`.
+Tutor sessions: `data/tutor_sessions/`; demo lab: `data/tutor_lab/` (both gitignored). MCP: `python -m backend.mcp_tutor_server`. Model split: Decisions = `gpt-6-luna`; Chat = `gpt-4.1-mini`; embed = `text-embedding-3-small`.
 
 ```bash
 # after stack is up

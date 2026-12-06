@@ -1,10 +1,14 @@
-"""Adaptive RAG learning tutor: diagnostic → mind map → 5-topic chapter → test.
+"""Adaptive RAG learning tutor: diagnostic → mind map → chapters → deferred coaching.
 
 Model split (prefs):
 - Decisions API (``gpt-6-luna`` only): scoring, pass/fail, growth areas,
   topic/chapter choice, mind-node updates, next-chapter plan.
-- Chat (``gpt-4.1-mini``): diagnostic Qs, chapter content, post-test explanation.
+- Chat (``gpt-4.1-mini``): diagnostic Qs, chapter content, deferred coaching
+  (revealed at chapter N+2 — never immediately after a miss).
 - Embeddings + ``rag.retrieve``: grounding over ``research_chunks_v1``.
+
+Scoring preference: reward hit-and-trial / stronger reasoning; downrank
+low-effort noob-level answers.
 
 Sessions persist as JSON under ``data/tutor_sessions/``.
 """
@@ -21,6 +25,8 @@ from typing import Any, Callable
 import httpx
 from openai import OpenAI
 
+from backend import demo_lab
+from backend import mind_graph as mind_graph_svc
 from rag.config.paths import DATA_DIR
 from rag.config.settings import get_settings
 from rag.observability.langfuse_tracing import traced_span
@@ -30,30 +36,61 @@ DECISIONS_MODEL = "gpt-6-luna"
 DECISIONS_URL = "https://api.openai.com/v1/decisions"
 DEFAULT_DIAGNOSTIC_N = 5
 CHAPTER_TOPIC_COUNT = 5
+DEFERRED_OFFSET = 2  # chapter N misses surface in chapter N+2
 SESSIONS_DIR = DATA_DIR / "tutor_sessions"
 
 RetrieveFn = Callable[..., list[dict[str, Any]]]
 DecisionFn = Callable[..., dict[str, Any]]
 ChatFn = Callable[..., str]
 
+# Reasoning-weighted understanding levels for Decisions score questions.
 UNDERSTANDING_LEVELS = [
     {
         "label": "none",
-        "description": "Answer is wrong, empty, or unrelated to the question.",
+        "description": (
+            "Wrong, empty, unrelated, or pure buzzwords with no mechanism. "
+            "Also: copy of the question restated as an answer."
+        ),
     },
     {
         "label": "partial",
-        "description": "Some relevant points but missing key ideas or incorrect details.",
+        "description": (
+            "Low-effort / noob-level: a basic one-liner or vague textbook platitude "
+            "that names a concept but shows little reasoning, no trade-offs, and no "
+            "how/why chain. Some correct fragments only."
+        ),
     },
     {
         "label": "solid",
-        "description": "Mostly correct with the main ideas present.",
+        "description": (
+            "Correct core ideas with some causal or structural reasoning. Mentions "
+            "how pieces connect, not only what they are called."
+        ),
     },
     {
         "label": "strong",
-        "description": "Accurate, complete, and shows clear understanding.",
+        "description": (
+            "Hit-and-trial or exploratory reasoning: works through alternatives, "
+            "trade-offs, failure modes, or multi-step mechanism. Shows how the "
+            "learner arrived at the answer — reward this highest."
+        ),
     },
 ]
+
+CORRECTNESS_INSTRUCTIONS = (
+    "Does the learner answer correctly with meaningful substance? Prefer answers "
+    "that demonstrate reasoning (causal steps, trade-offs, hit-and-trial exploration) "
+    "over fluent but shallow noob-level one-liners. A vague buzzword dump that "
+    "happens to name the right topic should still score as weaker evidence of "
+    "correctness than a reasoned partial answer."
+)
+
+UNDERSTANDING_INSTRUCTIONS = (
+    "Rate demonstrated understanding with a bias toward reasoning quality. "
+    "Reward hit-and-trial / stronger multi-step reasoning with higher levels. "
+    "Assign lower levels to low-effort basic noob-level explanations even when "
+    "they are loosely on-topic."
+)
 
 
 # --- store -------------------------------------------------------------------
@@ -188,6 +225,177 @@ def _public_question(q: dict[str, Any], *, index: int, total: int) -> dict[str, 
     }
 
 
+def _answer_rating_questions() -> list[dict[str, Any]]:
+    return [
+        {
+            "type": "predicate",
+            "name": "answer_correct",
+            "instructions": CORRECTNESS_INSTRUCTIONS,
+        },
+        {
+            "type": "score",
+            "name": "understanding",
+            "instructions": UNDERSTANDING_INSTRUCTIONS,
+            "levels": UNDERSTANDING_LEVELS,
+        },
+    ]
+
+
+def _parse_rating(decision: dict[str, Any]) -> tuple[bool, float, float]:
+    by_name = _answers_by_name(decision)
+    pred = by_name.get("answer_correct") or {}
+    score_ans = by_name.get("understanding") or {}
+    passed = pred.get("type") == "predicate" and float(pred.get("probability") or 0) >= 0.5
+    understanding = (
+        float(score_ans.get("score"))
+        if score_ans.get("type") == "score" and score_ans.get("score") is not None
+        else (3.0 if passed else 0.0)
+    )
+    understanding_01 = max(0.0, min(1.0, understanding / 3.0))
+    prob = (
+        float(pred.get("probability") or 0.0)
+        if pred.get("type") == "predicate"
+        else None
+    )
+    return passed, understanding_01, understanding if prob is None else understanding
+
+
+def _parse_rating_full(decision: dict[str, Any]) -> dict[str, Any]:
+    by_name = _answers_by_name(decision)
+    pred = by_name.get("answer_correct") or {}
+    score_ans = by_name.get("understanding") or {}
+    passed = pred.get("type") == "predicate" and float(pred.get("probability") or 0) >= 0.5
+    understanding = (
+        float(score_ans.get("score"))
+        if score_ans.get("type") == "score" and score_ans.get("score") is not None
+        else (3.0 if passed else 0.0)
+    )
+    understanding_01 = max(0.0, min(1.0, understanding / 3.0))
+    return {
+        "passed": passed,
+        "probability_correct": float(pred.get("probability") or 0.0)
+        if pred.get("type") == "predicate"
+        else None,
+        "understanding": understanding_01,
+        "understanding_raw": understanding,
+    }
+
+
+def _is_miss(rating: dict[str, Any]) -> bool:
+    """Queue deferred coaching for fails and low-effort / weak understanding."""
+    if not rating.get("passed"):
+        return True
+    return float(rating.get("understanding") or 0) < 0.66
+
+
+def _queue_deferred(
+    session: dict[str, Any],
+    *,
+    source: str,
+    source_chapter: int,
+    topic: str | None,
+    question: str | None,
+    learner_answer: str,
+    rubric: str | None,
+    rating: dict[str, Any],
+    question_id: str | None = None,
+) -> None:
+    if not _is_miss(rating):
+        return
+    items = list(session.get("deferred_corrections") or [])
+    items.append(
+        {
+            "id": uuid.uuid4().hex[:12],
+            "source": source,
+            "source_chapter": int(source_chapter),
+            "reveal_at_chapter": int(source_chapter) + DEFERRED_OFFSET,
+            "question_id": question_id,
+            "topic": topic,
+            "question": question,
+            "learner_answer": learner_answer,
+            "rubric": rubric or "",
+            "passed": bool(rating.get("passed")),
+            "understanding": rating.get("understanding"),
+            "coaching": None,
+            "revealed": False,
+            "queued_at": _utc_now(),
+        }
+    )
+    session["deferred_corrections"] = items
+
+
+def _public_deferred(item: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": item.get("id"),
+        "source": item.get("source"),
+        "source_chapter": item.get("source_chapter"),
+        "reveal_at_chapter": item.get("reveal_at_chapter"),
+        "topic": item.get("topic"),
+        "question": item.get("question"),
+        "coaching": item.get("coaching"),
+        # Intentionally omit learner_answer + rubric from public until coached;
+        # coaching text may reference the miss without dumping the raw answer key.
+    }
+
+
+def _materialize_deferred_coaching(
+    session: dict[str, Any],
+    *,
+    chapter_index: int,
+    chat_fn: ChatFn,
+) -> list[dict[str, Any]]:
+    """Generate Chat coaching for items due at this chapter (N+2 rule)."""
+    due = [
+        d
+        for d in (session.get("deferred_corrections") or [])
+        if int(d.get("reveal_at_chapter") or -1) == int(chapter_index)
+    ]
+    if not due:
+        return []
+
+    with traced_span(
+        "tutor.deferred",
+        trace_name="tutor-deferred-coaching",
+        metadata={
+            "session_id": session["session_id"],
+            "chapter_index": chapter_index,
+            "n": len(due),
+        },
+        tags=["tutor", "chat", "deferred"],
+        input={"chapter_index": chapter_index},
+    ) as span:
+        for item in due:
+            if item.get("revealed") and item.get("coaching"):
+                continue
+            system = (
+                "You coach a learner on a past mistake — revealed two chapters later. "
+                "Be clear, specific, and mechanistic. Do not scold. Return plain text."
+            )
+            user = (
+                f"Subject: {session['subject']}\n"
+                f"Original chapter: {item.get('source_chapter')}\n"
+                f"Topic: {item.get('topic')}\n"
+                f"Question: {item.get('question')}\n"
+                f"Learner answer then: {item.get('learner_answer') or '(empty)'}\n"
+                f"Teacher rubric: {item.get('rubric') or 'n/a'}\n"
+                f"Understanding then: {item.get('understanding')}\n\n"
+                "Write 2-4 sentences explaining the gap and the stronger reasoning "
+                "pattern they should practice (hit-and-trial / causal steps)."
+            )
+            item["coaching"] = chat_fn(system=system, user=user)
+            item["revealed"] = True
+            item["revealed_at"] = _utc_now()
+        span.update(output={"coached": len(due)})
+
+    # Write back into session list by id
+    by_id = {d["id"]: d for d in due if d.get("id")}
+    merged = []
+    for d in session.get("deferred_corrections") or []:
+        merged.append(by_id.get(d.get("id"), d))
+    session["deferred_corrections"] = merged
+    return [_public_deferred(d) for d in due]
+
+
 # --- pipeline steps ----------------------------------------------------------
 
 
@@ -235,7 +443,8 @@ def start_diagnostic(
         user = (
             f"Subject: {subject}\n"
             f"Create exactly {n_questions} open-ended diagnostic questions "
-            "grounded ONLY in the context excerpts.\n"
+            "grounded ONLY in the context excerpts. Prefer questions that invite "
+            "reasoning (why/how/trade-offs), not yes/no recall.\n"
             "JSON schema:\n"
             '{"questions":[{"topic":"short topic label","prompt":"question text",'
             '"rubric":"grading notes for the teacher only"}]}\n\n'
@@ -264,15 +473,17 @@ def start_diagnostic(
                 }
             )
         if len(questions) < n_questions:
-            # Pad with generic prompts if the model under-delivered.
             while len(questions) < n_questions:
                 i = len(questions) + 1
                 questions.append(
                     {
                         "question_id": f"diag-{i}",
                         "topic": f"{subject}-core-{i}",
-                        "prompt": f"In your own words, explain one core idea about {subject} (item {i}).",
-                        "rubric": "Look for accurate, specific concepts.",
+                        "prompt": (
+                            f"Reason step-by-step about one core idea in {subject} "
+                            f"(item {i}): what it is, why it matters, and a trade-off."
+                        ),
+                        "rubric": "Look for causal reasoning, not buzzwords.",
                     }
                 )
 
@@ -283,6 +494,7 @@ def start_diagnostic(
             "doc_id": doc_id,
             "topics": list(topics or []),
             "phase": "diagnostic",
+            "chapter_index": 0,  # diagnostic epoch; first study chapter becomes 1
             "created_at": _utc_now(),
             "updated_at": _utc_now(),
             "retrieve_k": k,
@@ -292,10 +504,11 @@ def start_diagnostic(
                 "cursor": 0,
                 "ratings": [],
             },
-            "mind_map": {"nodes": [], "growth_areas": []},
+            "mind_map": mind_graph_svc.empty_graph(subject),
             "chapter": None,
             "test": None,
             "next_chapter": None,
+            "deferred_corrections": [],
             "models": {
                 "chat": settings.openai_chat_model,
                 "decisions": DECISIONS_MODEL,
@@ -316,6 +529,7 @@ def start_diagnostic(
         "session_id": session_id,
         "phase": "diagnostic",
         "subject": subject,
+        "chapter_index": 0,
         "question": _public_question(first, index=0, total=len(questions)),
         "done": False,
     }
@@ -327,7 +541,7 @@ def answer_diagnostic(
     answer: str,
     decision_fn: DecisionFn | None = None,
 ) -> dict[str, Any]:
-    """Score one diagnostic answer via Decisions; advance or finish → mind map."""
+    """Score one diagnostic answer via Decisions; queue deferred misses (→ ch 2)."""
     session = load_session(session_id)
     if session.get("phase") != "diagnostic":
         raise ValueError(f"session phase is {session.get('phase')}, expected diagnostic")
@@ -354,57 +568,37 @@ def answer_diagnostic(
             f"Topic: {q.get('topic')}\n"
             f"Question: {q.get('prompt')}\n"
             f"Teacher rubric: {q.get('rubric') or 'n/a'}\n"
-            f"Learner answer: {answer_text or '(empty)'}"
+            f"Learner answer: {answer_text or '(empty)'}\n\n"
+            "Scoring preference: reward hit-and-trial / stronger reasoning; "
+            "downrank low-effort noob-level answers."
         )
-        decision = decide(
-            input=evidence,
-            questions=[
-                {
-                    "type": "predicate",
-                    "name": "answer_correct",
-                    "instructions": (
-                        "Does the learner answer correctly address the question "
-                        "with accurate substance (allowing minor wording differences)?"
-                    ),
-                },
-                {
-                    "type": "score",
-                    "name": "understanding",
-                    "instructions": "Rate the learner's demonstrated understanding.",
-                    "levels": UNDERSTANDING_LEVELS,
-                },
-            ],
-        )
-        by_name = _answers_by_name(decision)
-        pred = by_name.get("answer_correct") or {}
-        score_ans = by_name.get("understanding") or {}
-        passed = pred.get("type") == "predicate" and float(pred.get("probability") or 0) >= 0.5
-        understanding = (
-            float(score_ans.get("score"))
-            if score_ans.get("type") == "score" and score_ans.get("score") is not None
-            else (3.0 if passed else 0.0)
-        )
-        # Normalize 0..3 index average → 0..1 for mind map.
-        understanding_01 = max(0.0, min(1.0, understanding / 3.0))
-
+        decision = decide(input=evidence, questions=_answer_rating_questions())
+        parsed = _parse_rating_full(decision)
         rating = {
             "question_id": q["question_id"],
             "topic": q.get("topic"),
             "answer": answer_text,
-            "passed": passed,
-            "probability_correct": float(pred.get("probability") or 0.0)
-            if pred.get("type") == "predicate"
-            else None,
-            "understanding": understanding_01,
-            "understanding_raw": understanding,
+            **parsed,
         }
         diag["ratings"].append(rating)
         diag["cursor"] = cursor + 1
+        _queue_deferred(
+            session,
+            source="diagnostic",
+            source_chapter=0,
+            topic=q.get("topic"),
+            question=q.get("prompt"),
+            learner_answer=answer_text,
+            rubric=q.get("rubric"),
+            rating=rating,
+            question_id=q["question_id"],
+        )
         span.update(
             output={
-                "passed": passed,
-                "understanding": understanding_01,
+                "passed": rating["passed"],
+                "understanding": rating["understanding"],
                 "cursor": diag["cursor"],
+                "deferred_queued": _is_miss(rating),
             }
         )
 
@@ -412,6 +606,7 @@ def answer_diagnostic(
     next_question = None
     if done:
         session["phase"] = "chapter_pending"
+        session["chapter_index"] = 1
         session = _build_mind_map_and_topics(session, decision_fn=decide)
     else:
         nq = questions[diag["cursor"]]
@@ -420,18 +615,25 @@ def answer_diagnostic(
         )
 
     save_session(session)
+    # Never return coaching / explanations during diagnostic Q&A.
     return {
         "session_id": session_id,
         "phase": session["phase"],
+        "chapter_index": session.get("chapter_index", 0),
         "scored": {
             "question_id": q["question_id"],
-            "passed": passed,
-            "understanding": understanding_01,
+            "passed": rating["passed"],
+            "understanding": rating["understanding"],
         },
         "done": done,
         "question": next_question,
-        "mind_map": session.get("mind_map") if done else None,
+        "mind_map": mind_graph_svc.public_graph(session.get("mind_map")) if done else None,
         "chapter_topics": (session.get("chapter") or {}).get("topics") if done else None,
+        "deferred_pending_count": sum(
+            1
+            for d in (session.get("deferred_corrections") or [])
+            if not d.get("revealed")
+        ),
     }
 
 
@@ -440,7 +642,7 @@ def _build_mind_map_and_topics(
     *,
     decision_fn: DecisionFn,
 ) -> dict[str, Any]:
-    """Decisions: growth areas + choose exactly 5 chapter topics from gaps."""
+    """Decisions updates graph nodes/edges; pick exactly 5 chapter topics from gaps."""
     ratings = list(session["diagnostic"]["ratings"])
     topics_seen = []
     for r in ratings:
@@ -452,24 +654,19 @@ def _build_mind_map_and_topics(
         "tutor.mind_map",
         trace_name="tutor-mind-map",
         metadata={"session_id": session["session_id"]},
-        tags=["tutor", "decisions"],
+        tags=["tutor", "decisions", "mind-graph"],
         input={"n_ratings": len(ratings)},
     ) as span:
-        evidence = {
-            "subject": session["subject"],
-            "ratings": [
-                {
-                    "topic": r.get("topic"),
-                    "passed": r.get("passed"),
-                    "understanding": r.get("understanding"),
-                }
-                for r in ratings
-            ],
-            "candidate_topics": topics_seen
-            or [f"{session['subject']} fundamentals", f"{session['subject']} practice"],
-        }
-        # Expand candidates so Decisions always has ≥5 choices when possible.
-        candidates = list(evidence["candidate_topics"])
+        graph = mind_graph_svc.decisions_update_graph(
+            session.get("mind_map"),
+            subject=session["subject"],
+            ratings=ratings,
+            decision_fn=decision_fn,
+            source="diagnostic",
+        )
+        session["mind_map"] = graph
+
+        candidates = list(topics_seen)
         fillers = [
             f"{session['subject']} foundations",
             f"{session['subject']} core mechanisms",
@@ -484,85 +681,12 @@ def _build_mind_map_and_topics(
             if len(candidates) >= 8:
                 break
 
-        # Build mind nodes from ratings first (local), then Decisions picks growth + chapter topics.
-        nodes = []
-        for r in ratings:
-            nodes.append(
-                {
-                    "topic": r.get("topic"),
-                    "understanding": r.get("understanding"),
-                    "status": "known"
-                    if float(r.get("understanding") or 0) >= 0.66
-                    else ("learning" if float(r.get("understanding") or 0) >= 0.33 else "gap"),
-                    "source": "diagnostic",
-                }
-            )
-
-        # Growth area: choice among weak topics + "balanced_review"
-        weak = [
-            str(n["topic"])
-            for n in nodes
-            if n.get("status") in {"gap", "learning"} and n.get("topic")
-        ] or candidates[:3]
-        growth_choices = [{"value": t, "description": f"Prioritize growth in {t}."} for t in weak[:6]]
-        growth_choices.append(
-            {
-                "value": "balanced_review",
-                "description": "No single weak area; review evenly.",
-            }
-        )
-
-        decision = decision_fn(
-            input=[
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "input_text",
-                            "text": (
-                                "Update the learner mind map and choose the next "
-                                f"study chapter topics. Need exactly {CHAPTER_TOPIC_COUNT} topics."
-                            ),
-                        },
-                        {"type": "input_json", "data": evidence},
-                    ],
-                }
-            ],
-            questions=[
-                {
-                    "type": "choice",
-                    "name": "primary_growth_area",
-                    "instructions": "Which area should the learner grow first?",
-                    "choices": growth_choices,
-                },
-                {
-                    "type": "predicate",
-                    "name": "needs_remediation",
-                    "instructions": (
-                        "Does the diagnostic show meaningful gaps that need remediation "
-                        "before advancing?"
-                    ),
-                },
-            ],
-        )
-        by_name = _answers_by_name(decision)
-        growth = by_name.get("primary_growth_area") or {}
-        growth_area = (
-            str(growth.get("choice"))
-            if growth.get("type") == "choice" and growth.get("choice") is not None
-            else (weak[0] if weak else "balanced_review")
-        )
-        needs = by_name.get("needs_remediation") or {}
-        needs_remediation = (
-            needs.get("type") == "predicate" and float(needs.get("probability") or 0) >= 0.5
-        )
-
-        # Pick 5 chapter topics: prioritize gaps, then candidates (deterministic after Decisions growth).
+        growth_area = (graph.get("growth_areas") or [None])[0] or "balanced_review"
         chapter_topics: list[str] = []
         if growth_area != "balanced_review" and growth_area not in chapter_topics:
             chapter_topics.append(growth_area)
-        for n in nodes:
-            t = str(n.get("topic") or "")
+        for n in graph.get("nodes") or []:
+            t = str(n.get("label") or "")
             if n.get("status") == "gap" and t and t not in chapter_topics:
                 chapter_topics.append(t)
             if len(chapter_topics) >= CHAPTER_TOPIC_COUNT:
@@ -576,23 +700,23 @@ def _build_mind_map_and_topics(
         while len(chapter_topics) < CHAPTER_TOPIC_COUNT:
             chapter_topics.append(f"{session['subject']} topic {len(chapter_topics) + 1}")
 
-        session["mind_map"] = {
-            "nodes": nodes,
-            "growth_areas": [growth_area] if growth_area != "balanced_review" else weak[:3],
-            "needs_remediation": needs_remediation,
-            "updated_at": _utc_now(),
-        }
+        idx = int(session.get("chapter_index") or 1)
         session["chapter"] = {
+            "index": idx,
             "topics": chapter_topics,
             "title": None,
             "sections": None,
             "generated": False,
+            "demos": [],
         }
         span.update(
             output={
                 "growth_area": growth_area,
                 "chapter_topics": chapter_topics,
-                "needs_remediation": needs_remediation,
+                "needs_remediation": graph.get("needs_remediation"),
+                "chapter_index": idx,
+                "n_nodes": len(graph.get("nodes") or []),
+                "n_edges": len(graph.get("edges") or []),
             }
         )
     return session
@@ -605,33 +729,42 @@ def get_chapter(
     chat_fn: ChatFn | None = None,
     decision_fn: DecisionFn | None = None,
 ) -> dict[str, Any]:
-    """Return the 5-topic chapter; generate content via Chat+RAG on first call."""
+    """Return the 5-topic chapter; surface deferred coaching due at this index."""
     session = load_session(session_id)
     chapter = session.get("chapter")
     if not chapter or not chapter.get("topics"):
         raise ValueError("chapter topics not ready — finish diagnostic first")
 
-    if chapter.get("generated") and chapter.get("sections"):
-        return _public_chapter(session)
-
-    if session.get("phase") not in {"chapter_pending", "ready", "tested", "complete"}:
-        # Allow generation once topics exist.
-        pass
-
     retrieve_impl = retrieve_fn or retrieve
     chat_impl = chat_fn or (
         lambda **kw: chat_complete(system=kw["system"], user=kw["user"])
     )
-    # decision_fn reserved for future re-ranking of topic order; topics already set.
     _ = decision_fn
+    chapter_index = int(session.get("chapter_index") or chapter.get("index") or 1)
+
+    if chapter.get("generated") and chapter.get("sections"):
+        if not chapter.get("demos"):
+            chapter["demos"] = demo_lab.resolve_demos_for_topics(
+                list(chapter.get("topics") or []), limit=3
+            )
+            session["chapter"] = chapter
+        deferred = _materialize_deferred_coaching(
+            session, chapter_index=chapter_index, chat_fn=chat_impl
+        )
+        save_session(session)
+        return _public_chapter(session, deferred_coaching=deferred)
 
     topics = list(chapter["topics"])[:CHAPTER_TOPIC_COUNT]
     with traced_span(
         "tutor.chapter",
         trace_name="tutor-chapter",
-        metadata={"session_id": session_id, "n_topics": len(topics)},
+        metadata={
+            "session_id": session_id,
+            "n_topics": len(topics),
+            "chapter_index": chapter_index,
+        },
         tags=["tutor", "chapter"],
-        input={"topics": topics},
+        input={"topics": topics, "chapter_index": chapter_index},
     ) as span:
         sections: list[dict[str, Any]] = []
         test_questions: list[dict[str, Any]] = []
@@ -645,14 +778,16 @@ def get_chapter(
             contexts = _contexts_blob(hits, max_chars=6_000)
             system = (
                 "You are a concise technical tutor. Write chapter content grounded "
-                "in the provided excerpts. Return ONLY JSON."
+                "in the provided excerpts. Emphasize mechanisms and trade-offs so "
+                "learners can practice stronger reasoning. Return ONLY JSON."
             )
             user = (
-                f"Subject: {session['subject']}\nTopic {i + 1}/{CHAPTER_TOPIC_COUNT}: {topic}\n"
+                f"Subject: {session['subject']}\n"
+                f"Chapter {chapter_index}, topic {i + 1}/{CHAPTER_TOPIC_COUNT}: {topic}\n"
                 "Return JSON: "
                 '{"title":"...","content":"2-4 short paragraphs for study",'
-                '"test_prompt":"one open question to test this topic (no hints)",'
-                '"rubric":"teacher-only grading notes"}\n\n'
+                '"test_prompt":"one open question that invites reasoning (why/how/trade-off), no hints",'
+                '"rubric":"teacher-only grading notes emphasizing reasoning quality"}\n\n'
                 f"Context excerpts:\n{contexts or '(no hits)'}"
             )
             raw = chat_impl(system=system, user=user)
@@ -662,8 +797,11 @@ def get_chapter(
                 parsed = {
                     "title": topic,
                     "content": raw,
-                    "test_prompt": f"Explain {topic} in the context of {session['subject']}.",
-                    "rubric": "Look for accurate core ideas.",
+                    "test_prompt": (
+                        f"Reason about {topic} in {session['subject']}: "
+                        "what it is, why it matters, and one trade-off."
+                    ),
+                    "rubric": "Reward causal reasoning over buzzwords.",
                 }
             title = str(parsed.get("title") or topic).strip()
             content = str(parsed.get("content") or "").strip()
@@ -677,34 +815,54 @@ def get_chapter(
             )
             test_questions.append(
                 {
-                    "question_id": f"test-{i + 1}",
+                    "question_id": f"ch{chapter_index}-test-{i + 1}",
                     "topic": topic,
                     "prompt": str(
                         parsed.get("test_prompt")
-                        or f"Explain {topic} in the context of {session['subject']}."
+                        or (
+                            f"Reason about {topic} in {session['subject']}: "
+                            "mechanism + trade-off."
+                        )
                     ).strip(),
                     "rubric": str(parsed.get("rubric") or "").strip(),
                 }
             )
 
-        chapter["title"] = f"{session['subject']}: five-topic study chapter"
+        # Attach interactive demos from the lab registry (MCP-seedable).
+        demos = demo_lab.resolve_demos_for_topics(topics, limit=3)
+        chapter["index"] = chapter_index
+        chapter["title"] = f"{session['subject']} · Chapter {chapter_index}"
         chapter["sections"] = sections
+        chapter["demos"] = demos
         chapter["generated"] = True
         session["chapter"] = chapter
         session["test"] = {
+            "chapter_index": chapter_index,
             "questions": test_questions,
             "ratings": [],
             "submitted": False,
-            "explanation": None,
         }
         session["phase"] = "ready"
+        deferred = _materialize_deferred_coaching(
+            session, chapter_index=chapter_index, chat_fn=chat_impl
+        )
         save_session(session)
-        span.update(output={"sections": len(sections)})
+        span.update(
+            output={
+                "sections": len(sections),
+                "deferred": len(deferred),
+                "demos": [d.get("id") for d in demos],
+            }
+        )
 
-    return _public_chapter(session)
+    return _public_chapter(session, deferred_coaching=deferred)
 
 
-def _public_chapter(session: dict[str, Any]) -> dict[str, Any]:
+def _public_chapter(
+    session: dict[str, Any],
+    *,
+    deferred_coaching: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     chapter = session.get("chapter") or {}
     sections = []
     for s in chapter.get("sections") or []:
@@ -721,10 +879,14 @@ def _public_chapter(session: dict[str, Any]) -> dict[str, Any]:
     return {
         "session_id": session["session_id"],
         "phase": session.get("phase"),
+        "chapter_index": session.get("chapter_index") or chapter.get("index"),
         "title": chapter.get("title"),
         "topics": list(chapter.get("topics") or []),
         "sections": sections,
+        "demos": list(chapter.get("demos") or []),
         "test_questions": test_qs,
+        "deferred_coaching": deferred_coaching or [],
+        "mind_map": mind_graph_svc.public_graph(session.get("mind_map")),
     }
 
 
@@ -732,11 +894,13 @@ def submit_test(
     *,
     session_id: str,
     answers: list[dict[str, Any]],
-    explain: bool = True,
+    explain: bool = False,  # ignored — coaching is deferred to N+2
     decision_fn: DecisionFn | None = None,
     chat_fn: ChatFn | None = None,
 ) -> dict[str, Any]:
-    """Grade chapter test via Decisions; optional Chat explanation after."""
+    """Grade chapter test via Decisions; queue misses for chapter N+2. No immediate coaching."""
+    _ = explain
+    _ = chat_fn  # coaching deferred — Chat used later at reveal chapter
     session = load_session(session_id)
     if not session.get("test") or not session["test"].get("questions"):
         raise ValueError("chapter/test not ready — call GET /tutor/chapter first")
@@ -744,8 +908,10 @@ def submit_test(
         raise ValueError("test already submitted")
 
     decide = decision_fn or create_decision
-    chat_impl = chat_fn or (
-        lambda **kw: chat_complete(system=kw["system"], user=kw["user"])
+    chapter_index = int(
+        session.get("chapter_index")
+        or (session.get("test") or {}).get("chapter_index")
+        or 1
     )
 
     questions = list(session["test"]["questions"])
@@ -756,7 +922,6 @@ def submit_test(
         qid = str(item.get("question_id") or "").strip()
         if qid:
             answer_map[qid] = str(item.get("answer") or "").strip()
-    # Also allow positional answers without ids.
     if not answer_map and len(answers) == len(questions):
         for q, item in zip(questions, answers):
             if isinstance(item, dict):
@@ -765,10 +930,11 @@ def submit_test(
                 answer_map[q["question_id"]] = str(item or "").strip()
 
     ratings: list[dict[str, Any]] = []
+    deferred_queued = 0
     with traced_span(
         "tutor.test",
         trace_name="tutor-test",
-        metadata={"session_id": session_id},
+        metadata={"session_id": session_id, "chapter_index": chapter_index},
         tags=["tutor", "decisions", "test"],
         input={"n_questions": len(questions)},
     ) as span:
@@ -777,115 +943,55 @@ def submit_test(
             ans = answer_map.get(qid, "")
             evidence = (
                 f"Subject: {session['subject']}\n"
+                f"Chapter: {chapter_index}\n"
                 f"Topic: {q.get('topic')}\n"
                 f"Question: {q.get('prompt')}\n"
                 f"Teacher rubric: {q.get('rubric') or 'n/a'}\n"
-                f"Learner answer: {ans or '(empty)'}"
+                f"Learner answer: {ans or '(empty)'}\n\n"
+                "Scoring preference: reward hit-and-trial / stronger reasoning; "
+                "downrank low-effort noob-level answers."
             )
-            decision = decide(
-                input=evidence,
-                questions=[
-                    {
-                        "type": "predicate",
-                        "name": "answer_correct",
-                        "instructions": (
-                            "Does the learner answer correctly and adequately cover "
-                            "the topic question?"
-                        ),
-                    },
-                    {
-                        "type": "score",
-                        "name": "understanding",
-                        "instructions": "Rate understanding of this chapter topic.",
-                        "levels": UNDERSTANDING_LEVELS,
-                    },
-                ],
+            decision = decide(input=evidence, questions=_answer_rating_questions())
+            parsed = _parse_rating_full(decision)
+            rating = {
+                "question_id": qid,
+                "topic": q.get("topic"),
+                "answer": ans,
+                **parsed,
+            }
+            ratings.append(rating)
+            before = len(session.get("deferred_corrections") or [])
+            _queue_deferred(
+                session,
+                source="chapter_test",
+                source_chapter=chapter_index,
+                topic=q.get("topic"),
+                question=q.get("prompt"),
+                learner_answer=ans,
+                rubric=q.get("rubric"),
+                rating=rating,
+                question_id=qid,
             )
-            by_name = _answers_by_name(decision)
-            pred = by_name.get("answer_correct") or {}
-            score_ans = by_name.get("understanding") or {}
-            passed = (
-                pred.get("type") == "predicate"
-                and float(pred.get("probability") or 0) >= 0.5
-            )
-            understanding = (
-                float(score_ans.get("score"))
-                if score_ans.get("type") == "score" and score_ans.get("score") is not None
-                else (3.0 if passed else 0.0)
-            )
-            understanding_01 = max(0.0, min(1.0, understanding / 3.0))
-            ratings.append(
-                {
-                    "question_id": qid,
-                    "topic": q.get("topic"),
-                    "answer": ans,
-                    "passed": passed,
-                    "probability_correct": float(pred.get("probability") or 0.0)
-                    if pred.get("type") == "predicate"
-                    else None,
-                    "understanding": understanding_01,
-                }
-            )
+            if len(session.get("deferred_corrections") or []) > before:
+                deferred_queued += 1
         span.update(
             output={
                 "passed_count": sum(1 for r in ratings if r["passed"]),
                 "n": len(ratings),
+                "deferred_queued": deferred_queued,
             }
         )
 
-    # Update mind map nodes from test.
-    nodes = list((session.get("mind_map") or {}).get("nodes") or [])
-    by_topic = {str(n.get("topic")): n for n in nodes if n.get("topic")}
-    for r in ratings:
-        t = str(r.get("topic") or "")
-        status = (
-            "known"
-            if r["understanding"] >= 0.66
-            else ("learning" if r["understanding"] >= 0.33 else "gap")
-        )
-        if t in by_topic:
-            by_topic[t]["understanding"] = r["understanding"]
-            by_topic[t]["status"] = status
-            by_topic[t]["source"] = "chapter_test"
-        else:
-            nodes.append(
-                {
-                    "topic": t,
-                    "understanding": r["understanding"],
-                    "status": status,
-                    "source": "chapter_test",
-                }
-            )
-    mind = session.get("mind_map") or {"nodes": [], "growth_areas": []}
-    mind["nodes"] = nodes
-    mind["updated_at"] = _utc_now()
-    session["mind_map"] = mind
-
-    explanation = None
-    if explain:
-        with traced_span(
-            "tutor.test.explain",
-            trace_name="tutor-test-explain",
-            metadata={"session_id": session_id},
-            tags=["tutor", "chat"],
-            input={"n": len(ratings)},
-        ) as span:
-            system = (
-                "You explain chapter-test results AFTER the quiz. Be encouraging "
-                "and specific. Do not invent sources beyond the topics listed."
-            )
-            user = (
-                f"Subject: {session['subject']}\n"
-                f"Results JSON:\n{json.dumps(ratings, ensure_ascii=False)}\n"
-                "Write a short post-test explanation (3-6 sentences) covering strengths "
-                "and what to review next."
-            )
-            explanation = chat_impl(system=system, user=user)
-            span.update(output={"chars": len(explanation or "")})
+    session["mind_map"] = mind_graph_svc.decisions_update_graph(
+        session.get("mind_map"),
+        subject=session["subject"],
+        ratings=ratings,
+        decision_fn=decide,
+        source="chapter_test",
+    )
 
     session["test"]["ratings"] = ratings
     session["test"]["submitted"] = True
-    session["test"]["explanation"] = explanation
     session["phase"] = "tested"
     session = _plan_next_chapter(session, decision_fn=decide)
     save_session(session)
@@ -893,6 +999,7 @@ def submit_test(
     return {
         "session_id": session_id,
         "phase": session["phase"],
+        "chapter_index": chapter_index,
         "results": [
             {
                 "question_id": r["question_id"],
@@ -904,8 +1011,13 @@ def submit_test(
         ],
         "passed_count": sum(1 for r in ratings if r["passed"]),
         "total": len(ratings),
-        "explanation": explanation,
-        "mind_map": session.get("mind_map"),
+        # No immediate wrong-answer explanation — coaching deferred to N+2.
+        "explanation": None,
+        "coaching_deferred_to_chapter": chapter_index + DEFERRED_OFFSET
+        if deferred_queued
+        else None,
+        "deferred_queued": deferred_queued,
+        "mind_map": mind_graph_svc.public_graph(session.get("mind_map")),
         "next_chapter": session.get("next_chapter"),
     }
 
@@ -917,9 +1029,15 @@ def _plan_next_chapter(
 ) -> dict[str, Any]:
     mind = session.get("mind_map") or {}
     nodes = list(mind.get("nodes") or [])
-    gaps = [str(n.get("topic")) for n in nodes if n.get("status") == "gap" and n.get("topic")]
+    gaps = [
+        str(n.get("label") or n.get("topic"))
+        for n in nodes
+        if n.get("status") == "gap" and (n.get("label") or n.get("topic"))
+    ]
     learning = [
-        str(n.get("topic")) for n in nodes if n.get("status") == "learning" and n.get("topic")
+        str(n.get("label") or n.get("topic"))
+        for n in nodes
+        if n.get("status") == "learning" and (n.get("label") or n.get("topic"))
     ]
     candidates = gaps + learning
     fillers = [
@@ -933,11 +1051,12 @@ def _plan_next_chapter(
         if f not in candidates:
             candidates.append(f)
     candidates = candidates[:8] or [f"{session['subject']} review"]
+    chapter_index = int(session.get("chapter_index") or 1)
 
     with traced_span(
         "tutor.next_chapter",
         trace_name="tutor-next-chapter",
-        metadata={"session_id": session["session_id"]},
+        metadata={"session_id": session["session_id"], "chapter_index": chapter_index},
         tags=["tutor", "decisions"],
         input={"candidates": candidates},
     ) as span:
@@ -952,17 +1071,27 @@ def _plan_next_chapter(
                         {
                             "type": "input_text",
                             "text": (
-                                "Plan the learner's next chapter after the current "
-                                f"{CHAPTER_TOPIC_COUNT}-topic chapter test."
+                                f"Plan chapter {chapter_index + 1} after chapter "
+                                f"{chapter_index} ({CHAPTER_TOPIC_COUNT} topics). "
+                                "Prefer areas where reasoning was shallow."
                             ),
                         },
                         {
                             "type": "input_json",
                             "data": {
                                 "subject": session["subject"],
+                                "chapter_index": chapter_index,
                                 "mind_map": mind,
                                 "test_ratings": (session.get("test") or {}).get("ratings"),
                                 "candidates": candidates,
+                                "deferred_due_soon": [
+                                    {
+                                        "topic": d.get("topic"),
+                                        "reveal_at_chapter": d.get("reveal_at_chapter"),
+                                    }
+                                    for d in (session.get("deferred_corrections") or [])
+                                    if not d.get("revealed")
+                                ],
                             },
                         },
                     ],
@@ -1009,6 +1138,8 @@ def _plan_next_chapter(
             next_topics.append(f"{session['subject']} next-{len(next_topics) + 1}")
 
         session["next_chapter"] = {
+            "from_chapter": chapter_index,
+            "to_chapter": chapter_index + 1,
             "focus": focus,
             "topics": next_topics[:CHAPTER_TOPIC_COUNT],
             "repeat_weak_topics": repeat_weak,
@@ -1019,6 +1150,47 @@ def _plan_next_chapter(
     return session
 
 
+def advance_chapter(
+    *,
+    session_id: str,
+    decision_fn: DecisionFn | None = None,
+) -> dict[str, Any]:
+    """Materialize the planned next chapter (N → N+1) so deferred N+2 can surface later."""
+    session = load_session(session_id)
+    plan = session.get("next_chapter")
+    if not plan or not plan.get("topics"):
+        raise ValueError("next chapter not planned — submit the chapter test first")
+    if not session.get("test") or not session["test"].get("submitted"):
+        raise ValueError("finish the current chapter test before advancing")
+
+    decide = decision_fn or create_decision
+    _ = decide  # plan already decided; hook kept for future re-plan
+    new_index = int(plan.get("to_chapter") or (int(session.get("chapter_index") or 1) + 1))
+    session["chapter_index"] = new_index
+    session["chapter"] = {
+        "index": new_index,
+        "topics": list(plan["topics"])[:CHAPTER_TOPIC_COUNT],
+        "title": None,
+        "sections": None,
+        "generated": False,
+    }
+    session["test"] = None
+    session["next_chapter"] = None
+    session["phase"] = "chapter_pending"
+    save_session(session)
+    return {
+        "session_id": session_id,
+        "phase": session["phase"],
+        "chapter_index": new_index,
+        "chapter_topics": session["chapter"]["topics"],
+        "deferred_due_here": [
+            _public_deferred(d)
+            for d in (session.get("deferred_corrections") or [])
+            if int(d.get("reveal_at_chapter") or -1) == new_index
+        ],
+    }
+
+
 def get_next_chapter(session_id: str) -> dict[str, Any]:
     session = load_session(session_id)
     plan = session.get("next_chapter")
@@ -1027,39 +1199,54 @@ def get_next_chapter(session_id: str) -> dict[str, Any]:
     return {
         "session_id": session_id,
         "phase": session.get("phase"),
+        "chapter_index": session.get("chapter_index"),
         "next_chapter": plan,
     }
 
 
 def get_mind_map(session_id: str) -> dict[str, Any]:
     session = load_session(session_id)
+    graph = mind_graph_svc.public_graph(session.get("mind_map"))
     return {
         "session_id": session_id,
         "phase": session.get("phase"),
-        "mind_map": session.get("mind_map") or {"nodes": [], "growth_areas": []},
+        "chapter_index": session.get("chapter_index"),
+        "mind_map": graph,
+        "deferred_pending_count": sum(
+            1
+            for d in (session.get("deferred_corrections") or [])
+            if not d.get("revealed")
+        ),
     }
 
 
 def get_session(session_id: str) -> dict[str, Any]:
     session = load_session(session_id)
-    # Public snapshot — strip rubrics.
-    diag_qs = [
-        _public_question(q, index=i, total=len(session["diagnostic"]["questions"]))
-        for i, q in enumerate(session.get("diagnostic", {}).get("questions") or [])
-    ]
+    diag_qs = session.get("diagnostic", {}).get("questions") or []
     return {
         "session_id": session_id,
         "subject": session.get("subject"),
         "doc_id": session.get("doc_id"),
         "topics": session.get("topics"),
         "phase": session.get("phase"),
+        "chapter_index": session.get("chapter_index"),
         "diagnostic_cursor": session.get("diagnostic", {}).get("cursor"),
         "diagnostic_question_count": len(diag_qs),
-        "mind_map": session.get("mind_map"),
+        "mind_map": mind_graph_svc.public_graph(session.get("mind_map")),
         "chapter_topics": (session.get("chapter") or {}).get("topics"),
         "chapter_generated": bool((session.get("chapter") or {}).get("generated")),
         "test_submitted": bool((session.get("test") or {}).get("submitted")),
         "next_chapter": session.get("next_chapter"),
+        "deferred_pending_count": sum(
+            1
+            for d in (session.get("deferred_corrections") or [])
+            if not d.get("revealed")
+        ),
+        "deferred_corrections_public": [
+            _public_deferred(d)
+            for d in (session.get("deferred_corrections") or [])
+            if d.get("revealed")
+        ],
         "models": session.get("models"),
         "created_at": session.get("created_at"),
         "updated_at": session.get("updated_at"),
